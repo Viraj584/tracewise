@@ -43,3 +43,9 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Copper current pulse along a trace (board, roadmaps) */
+@keyframes tw-flow { to { stroke-dashoffset: -96; } }
+.tw-pulse { stroke-dasharray: 10 86; animation: tw-flow 1.1s linear infinite; }
+.tw-pulse-slow { stroke-dasharray: 6 140; animation: tw-flow 3.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tw-pulse, .tw-pulse-slow { animation: none; stroke-dasharray: none; opacity: .5 } }

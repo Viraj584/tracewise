@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { LevelTag, Tag } from '@/components/ui/tag'
@@ -8,38 +8,10 @@ import { books, byId, certifications, languages, roadmaps } from '@/content'
 import type { Roadmap, RoadmapNode } from '@/content/schema'
 import { ProjectList, ResourceList } from '@/features/curriculum/Projects'
 import { Instrument } from '@/features/curriculum/Instrument'
-import { route45 } from '@/features/board/layout'
+import { layoutRoadmap, NH, NW } from './roadmap-layout'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
-
-const NW = 210
-const NH = 58
-const COL = NW + 96
-const ROW = NH + 26
-
-function layout(r: Roadmap) {
-  const ids = new Set(r.nodes.map((n) => n.id))
-  const depth = new Map<string, number>()
-  const get = (n: RoadmapNode, seen = new Set<string>()): number => {
-    if (depth.has(n.id)) return depth.get(n.id)!
-    if (seen.has(n.id)) return 0
-    seen.add(n.id)
-    const deps = n.dependsOn.filter((d) => ids.has(d))
-    const d = deps.length ? 1 + Math.max(...deps.map((x) => get(r.nodes.find((y) => y.id === x)!, seen))) : 0
-    depth.set(n.id, d)
-    return d
-  }
-  r.nodes.forEach((n) => get(n))
-  const cols: RoadmapNode[][] = []
-  for (const n of r.nodes) (cols[depth.get(n.id)!] ??= []).push(n)
-  const pos = new Map<string, { x: number; y: number }>()
-  const maxRows = Math.max(...cols.map((c) => c.length))
-  cols.forEach((c, ci) =>
-    c.forEach((n, ri) => pos.set(n.id, { x: 20 + ci * COL, y: 20 + (ri + (maxRows - c.length) / 2) * ROW })),
-  )
-  return { pos, width: 40 + cols.length * COL - (COL - NW), height: 40 + maxRows * ROW - (ROW - NH), cols }
-}
 
 export default function RoadmapPage() {
   const { id } = useParams()
@@ -52,7 +24,9 @@ function RoadmapView({ r }: { r: Roadmap }) {
   const [params, setParams] = useSearchParams()
   const selected = r.nodes.find((n) => n.id === params.get('node'))
   const done = useProgress((s) => s.done)
-  const { pos, width, height, cols } = useMemo(() => layout(r), [r])
+  const { pos, width, height, cols, edges } = useMemo(() => layoutRoadmap(r), [r])
+  const [hover, setHover] = useState<string | null>(null)
+  const focus = hover ?? selected?.id ?? null
   const select = (nid: string | null) => setParams(nid ? { node: nid } : {}, { replace: true })
   const certs = r.certifications.map((c) => byId(certifications, c)).filter(Boolean)
   const bks = r.books.map((b) => byId(books, b)).filter(Boolean)
@@ -79,28 +53,27 @@ function RoadmapView({ r }: { r: Roadmap }) {
       <div className="relative hidden overflow-x-auto rounded-[6px] border border-line bg-mask-sunken md:block">
         <div className="relative" style={{ width, height }}>
           <svg width={width} height={height} className="absolute inset-0" aria-hidden>
-            {r.nodes.flatMap((n) =>
-              n.dependsOn
-                .filter((d) => pos.has(d))
-                .map((d) => {
-                  const a = pos.get(d)!
-                  const b = pos.get(n.id)!
-                  const hot = selected && (selected.id === n.id || selected.id === d)
-                  const lit = `roadmap:${r.id}:${d}` in done
-                  return (
-                    <path
-                      key={`${d}-${n.id}`}
-                      d={route45({ x: a.x + NW, y: a.y + NH / 2 }, { x: b.x, y: b.y + NH / 2 }, 14)}
-                      fill="none"
-                      stroke={hot ? 'var(--copper-bright)' : 'var(--copper)'}
-                      strokeWidth={hot ? 3 : 2}
-                      strokeDasharray={n.optional ? '6 6' : undefined}
-                      opacity={hot || lit ? 0.95 : 0.5}
-                      strokeLinejoin="round"
-                    />
-                  )
-                }),
-            )}
+            {edges.map((e) => {
+              const hot = focus !== null && (e.from === focus || e.to === focus)
+              const lit = `roadmap:${r.id}:${e.from}` in done
+              return (
+                <path
+                  key={`${e.from}-${e.to}`}
+                  d={e.d}
+                  fill="none"
+                  stroke={hot ? 'var(--copper-bright)' : 'var(--copper)'}
+                  strokeWidth={hot ? 3 : 2}
+                  strokeDasharray={e.optional ? '6 6' : undefined}
+                  opacity={focus ? (hot ? 1 : 0.18) : lit ? 0.95 : 0.55}
+                  strokeLinejoin="round"
+                  style={{ transition: 'opacity .2s, stroke .2s' }}
+                />
+              )
+            })}
+            {focus &&
+              edges
+                .filter((e) => e.from === focus || e.to === focus)
+                .map((e) => <path key={`p-${e.from}-${e.to}`} d={e.d} fill="none" stroke="var(--copper-bright)" strokeWidth="3" className="tw-pulse" />)}
           </svg>
           {r.nodes.map((n) => {
             const p = pos.get(n.id)!
@@ -110,6 +83,10 @@ function RoadmapView({ r }: { r: Roadmap }) {
                 key={n.id}
                 type="button"
                 onClick={() => select(n.id)}
+                onMouseEnter={() => setHover(n.id)}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(n.id)}
+                onBlur={() => setHover(null)}
                 aria-pressed={selected?.id === n.id}
                 style={{ left: p.x, top: p.y, width: NW, height: NH }}
                 className={cn(
@@ -139,7 +116,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
           <li key={i}>
             <p className="text-sm text-silk-dim">Step {i + 1}</p>
             <ul className="mt-1 space-y-1.5">
-              {c.map((n) => (
+              {c.map((nid) => r.nodes.find((x) => x.id === nid)!).map((n) => (
                 <li key={n.id}>
                   <button type="button" onClick={() => select(n.id)} className="w-full rounded-[3px] border border-chip-edge bg-chip px-3 py-2.5 text-left text-chip-ink">
                     {n.title}

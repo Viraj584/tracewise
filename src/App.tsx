@@ -1,3 +1,54 @@
+import { lazy, Suspense, type ComponentType } from 'react'
+import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router'
+import { Shell } from './app/Shell'
+import HomePage from './features/board/HomePage'
+import NotFound from './features/pages/NotFound'
+
+const LanguagesPage = lazy(() => import('./features/pages/LanguagesPage'))
+const LanguagePage = lazy(() => import('./features/pages/LanguagePage'))
+const TrackPage = lazy(() => import('./features/pages/TrackPage'))
+const DistroPage = lazy(() => import('./features/pages/DistroPage'))
+const RoadmapsPage = lazy(() => import('./features/pages/RoadmapsPage'))
+const RoadmapPage = lazy(() => import('./features/pages/RoadmapPage'))
+const LibraryPage = lazy(() => import('./features/pages/LibraryPage'))
+const CertificationsPage = lazy(() => import('./features/pages/CertificationsPage'))
+const ProjectsPage = lazy(() => import('./features/pages/ProjectsPage'))
+
+// Agent-owned modules are picked up if present.
+const coa = Object.values(import.meta.glob<{ coaRoutes?: RouteObject[] }>('./features/coa/index.ts', { eager: true }))[0]
+const galleryLoader = Object.values(import.meta.glob<{ default: ComponentType }>('./visuals/Gallery.tsx'))[0]
+const Gallery = galleryLoader ? lazy(galleryLoader) : null
+
+const page = (el: React.ReactNode) => <Suspense fallback={<div className="min-h-[60vh]" />}>{el}</Suspense>
+
+const coaRoutes: RouteObject[] = coa?.coaRoutes?.length
+  ? coa.coaRoutes.map((r) => ({ ...r, path: r.path?.replace(/^\/?coa\/?/, '') || undefined, index: r.path === '/coa' || r.path === 'coa' || r.index ? true : undefined } as RouteObject))
+  : [{ index: true, element: <NotFound what="architecture module (still being built)" /> }]
+
+const router = createBrowserRouter([
+  {
+    element: <Shell />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'languages', element: page(<LanguagesPage />) },
+      { path: 'languages/:id', element: page(<LanguagePage />) },
+      { path: 'linux', element: page(<TrackPage id="linux" />) },
+      { path: 'linux/:id', element: page(<DistroPage />) },
+      { path: 'git', element: page(<TrackPage id="git" />) },
+      { path: 'hardware', element: page(<TrackPage id="hardware" />) },
+      { path: 'dsa', element: page(<TrackPage id="dsa" />) },
+      { path: 'roadmaps', element: page(<RoadmapsPage />) },
+      { path: 'roadmaps/:id', element: page(<RoadmapPage />) },
+      { path: 'library', element: page(<LibraryPage />) },
+      { path: 'certifications', element: page(<CertificationsPage />) },
+      { path: 'projects', element: page(<ProjectsPage />) },
+      { path: 'coa', children: coaRoutes },
+      { path: 'lab/visuals', element: Gallery ? page(<Gallery />) : <NotFound what="visual lab (still being built)" /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
+
 export default function App() {
-  return <main className="p-8 font-display text-4xl">Tracewise</main>
+  return <RouterProvider router={router} />
 }

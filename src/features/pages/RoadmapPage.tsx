@@ -1,0 +1,242 @@
+import { X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useMemo } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router'
+import { SolderPad } from '@/components/ui/solder-pad'
+import { LevelTag, Tag } from '@/components/ui/tag'
+import { books, byId, certifications, languages, roadmaps } from '@/content'
+import type { Roadmap, RoadmapNode } from '@/content/schema'
+import { ProjectList, ResourceList } from '@/features/curriculum/Projects'
+import { Instrument } from '@/features/curriculum/Instrument'
+import { route45 } from '@/features/board/layout'
+import { useProgress } from '@/lib/progress'
+import { cn } from '@/lib/utils'
+import NotFound from './NotFound'
+
+const NW = 210
+const NH = 58
+const COL = NW + 96
+const ROW = NH + 26
+
+function layout(r: Roadmap) {
+  const ids = new Set(r.nodes.map((n) => n.id))
+  const depth = new Map<string, number>()
+  const get = (n: RoadmapNode, seen = new Set<string>()): number => {
+    if (depth.has(n.id)) return depth.get(n.id)!
+    if (seen.has(n.id)) return 0
+    seen.add(n.id)
+    const deps = n.dependsOn.filter((d) => ids.has(d))
+    const d = deps.length ? 1 + Math.max(...deps.map((x) => get(r.nodes.find((y) => y.id === x)!, seen))) : 0
+    depth.set(n.id, d)
+    return d
+  }
+  r.nodes.forEach((n) => get(n))
+  const cols: RoadmapNode[][] = []
+  for (const n of r.nodes) (cols[depth.get(n.id)!] ??= []).push(n)
+  const pos = new Map<string, { x: number; y: number }>()
+  const maxRows = Math.max(...cols.map((c) => c.length))
+  cols.forEach((c, ci) =>
+    c.forEach((n, ri) => pos.set(n.id, { x: 20 + ci * COL, y: 20 + (ri + (maxRows - c.length) / 2) * ROW })),
+  )
+  return { pos, width: 40 + cols.length * COL - (COL - NW), height: 40 + maxRows * ROW - (ROW - NH), cols }
+}
+
+export default function RoadmapPage() {
+  const { id } = useParams()
+  const r = byId(roadmaps, id)
+  if (!r) return <NotFound what="roadmap" />
+  return <RoadmapView key={r.id} r={r} />
+}
+
+function RoadmapView({ r }: { r: Roadmap }) {
+  const [params, setParams] = useSearchParams()
+  const selected = r.nodes.find((n) => n.id === params.get('node'))
+  const done = useProgress((s) => s.done)
+  const { pos, width, height, cols } = useMemo(() => layout(r), [r])
+  const select = (nid: string | null) => setParams(nid ? { node: nid } : {}, { replace: true })
+  const certs = r.certifications.map((c) => byId(certifications, c)).filter(Boolean)
+  const bks = r.books.map((b) => byId(books, b)).filter(Boolean)
+
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
+      <header className="grid gap-8 pb-6 pt-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div>
+          <Link to="/roadmaps" className="text-sm text-silk-dim hover:text-copper-bright">Roadmaps</Link>
+          <h1 className="mt-1 text-[clamp(2.6rem,6vw,4.6rem)] font-[790] leading-[0.95] tracking-[-0.03em] [font-stretch:76%]">{r.title}</h1>
+          <p className="mt-3 max-w-[60ch] text-[18px] text-silk-dim">{r.summary}</p>
+          <p className="mt-3 text-[15px]">
+            <span className="text-silk-dim">Where it leads: </span>
+            {r.outcome}
+          </p>
+          <p className="mt-1 text-[15px] text-silk-dim">
+            {r.nodes.filter((n) => `roadmap:${r.id}:${n.id}` in done).length} of {r.nodes.length} nodes soldered. Select a node to study it.
+          </p>
+        </div>
+        <Instrument visual={r.visual} compact />
+      </header>
+
+      {/* desktop: routed graph */}
+      <div className="relative hidden overflow-x-auto rounded-[6px] border border-line bg-mask-sunken md:block">
+        <div className="relative" style={{ width, height }}>
+          <svg width={width} height={height} className="absolute inset-0" aria-hidden>
+            {r.nodes.flatMap((n) =>
+              n.dependsOn
+                .filter((d) => pos.has(d))
+                .map((d) => {
+                  const a = pos.get(d)!
+                  const b = pos.get(n.id)!
+                  const hot = selected && (selected.id === n.id || selected.id === d)
+                  const lit = `roadmap:${r.id}:${d}` in done
+                  return (
+                    <path
+                      key={`${d}-${n.id}`}
+                      d={route45({ x: a.x + NW, y: a.y + NH / 2 }, { x: b.x, y: b.y + NH / 2 }, 14)}
+                      fill="none"
+                      stroke={hot ? 'var(--copper-bright)' : 'var(--copper)'}
+                      strokeWidth={hot ? 3 : 2}
+                      strokeDasharray={n.optional ? '6 6' : undefined}
+                      opacity={hot || lit ? 0.95 : 0.5}
+                      strokeLinejoin="round"
+                    />
+                  )
+                }),
+            )}
+          </svg>
+          {r.nodes.map((n) => {
+            const p = pos.get(n.id)!
+            const isDone = `roadmap:${r.id}:${n.id}` in done
+            return (
+              <button
+                key={n.id}
+                type="button"
+                onClick={() => select(n.id)}
+                aria-pressed={selected?.id === n.id}
+                style={{ left: p.x, top: p.y, width: NW, height: NH }}
+                className={cn(
+                  'absolute flex items-center gap-2.5 rounded-[3px] border px-3 text-left text-[14.5px] leading-tight transition-colors',
+                  'bg-chip text-chip-ink hover:border-copper-bright',
+                  selected?.id === n.id ? 'border-copper-bright' : 'border-chip-edge',
+                  n.optional && 'border-dashed',
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    'size-3.5 shrink-0 rounded-full border-2',
+                    isDone ? 'border-transparent bg-[radial-gradient(circle_at_35%_30%,#fff_0,var(--tin)_45%,#6f7a76_100%)]' : 'border-copper',
+                  )}
+                />
+                <span className="line-clamp-2">{n.title}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* mobile: ordered layers */}
+      <ol className="space-y-6 md:hidden">
+        {cols.map((c, i) => (
+          <li key={i}>
+            <p className="text-sm text-silk-dim">Step {i + 1}</p>
+            <ul className="mt-1 space-y-1.5">
+              {c.map((n) => (
+                <li key={n.id}>
+                  <button type="button" onClick={() => select(n.id)} className="w-full rounded-[3px] border border-chip-edge bg-chip px-3 py-2.5 text-left text-chip-ink">
+                    {n.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+
+      <AnimatePresence>
+        {selected && <NodePanel key={selected.id} r={r} n={selected} onClose={() => select(null)} />}
+      </AnimatePresence>
+
+      <section className="mt-14">
+        <h2 className="text-3xl font-[720] [font-stretch:84%]">Projects</h2>
+        <div className="mt-4">
+          <ProjectList scope={`roadmap:${r.id}`} projects={r.projects} />
+        </div>
+      </section>
+      <div className="mt-14 grid gap-12 lg:grid-cols-2">
+        {certs.length > 0 && (
+          <section>
+            <h2 className="text-3xl font-[720] [font-stretch:84%]">Certifications</h2>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {certs.map((c) => (
+                <li key={c!.id} className="py-3">
+                  <Link to={`/certifications#${c!.id}`} className="font-semibold hover:text-copper-bright">{c!.name}</Link>
+                  <span className="text-silk-dim">, {c!.issuer}</span>
+                  <span className="ml-2"><Tag>{c!.value}</Tag></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {bks.length > 0 && (
+          <section>
+            <h2 className="text-3xl font-[720] [font-stretch:84%]">Books</h2>
+            <ResourceList items={bks.map((b) => ({ title: b!.title, author: b!.authors, kind: 'book' as const, note: b!.why, url: b!.url, free: b!.free }))} />
+          </section>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function NodePanel({ r, n, onClose }: { r: Roadmap; n: RoadmapNode; onClose: () => void }) {
+  return (
+    <motion.aside
+      role="dialog"
+      aria-label={n.title}
+      initial={{ x: 40, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      exit={{ x: 40, opacity: 0 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 bottom-0 z-40 max-h-[70vh] overflow-y-auto border-t border-line-strong bg-mask-raised p-6 md:inset-y-0 md:left-auto md:right-0 md:top-14 md:max-h-none md:w-[440px] md:border-l md:border-t-0"
+    >
+      <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 grid size-9 place-items-center rounded-[4px] text-silk-dim hover:text-silk">
+        <X className="size-4" />
+      </button>
+      <div className="flex items-center gap-2">
+        <LevelTag level={n.level} />
+        {n.optional && <Tag>optional</Tag>}
+      </div>
+      <h2 className="mt-3 pr-10 text-3xl font-[740] [font-stretch:82%]">{n.title}</h2>
+      <p className="mt-3">{n.summary}</p>
+      <label className="mt-5 flex items-center gap-3">
+        <SolderPad id={`roadmap:${r.id}:${n.id}`} label={n.title} />
+        <span className="text-[15px]">I can do this</span>
+      </label>
+      <h3 className="mt-6 text-sm text-silk-dim">Study</h3>
+      <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-copper">
+        {n.topics.map((t) => <li key={t}>{t}</li>)}
+      </ul>
+      {n.languages && n.languages.length > 0 && (
+        <>
+          <h3 className="mt-6 text-sm text-silk-dim">Languages</h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {n.languages.map((lid) => {
+              const l = byId(languages, lid)
+              return <li key={lid}>{l ? <Link className="text-copper hover:underline" to={`/languages/${lid}`}>{l.name}</Link> : lid}</li>
+            })}
+          </ul>
+        </>
+      )}
+      {n.dependsOn.length > 0 && (
+        <>
+          <h3 className="mt-6 text-sm text-silk-dim">Comes after</h3>
+          <p className="mt-1 text-[15px]">{n.dependsOn.map((d) => r.nodes.find((x) => x.id === d)?.title ?? d).join(', ')}</p>
+        </>
+      )}
+      {n.resources && n.resources.length > 0 && (
+        <div className="mt-6">
+          <ResourceList items={n.resources} />
+        </div>
+      )}
+    </motion.aside>
+  )
+}

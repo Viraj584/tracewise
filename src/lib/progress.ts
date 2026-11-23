@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware'
 
 /**
  * Local progress store. Keys are namespaced strings:
- *   lang:<id>:<level>:<lessonId>   distro:<id>:<stage>:<lessonId>   track:<id>:<level>:<lessonId>
+ *   lang:<id>:s<stageIdx>:<lessonId>   distro:<id>:s<stageIdx>:<lessonId>   track:<id>:s<stageIdx>:<lessonId>  (use lessonKey())
  *   roadmap:<id>:<nodeId>          coa:<chapter>:<section>          project:<scope>:<projectId>
  */
 interface ProgressState {
@@ -39,3 +39,8 @@ export const useProgress = create<ProgressState>()(
     { name: 'tracewise-progress', version: 1 },
   ),
 )
+
+/** Canonical progress key for a lesson in a staged curriculum. scope: 'lang:rust' | 'track:git' | 'distro:arch' */
+export const lessonKey = (scope: string, stageIdx: number, lessonId: string) => `${scope}:s${stageIdx}:${lessonId}`
+/** DOM anchor id for a lesson. */
+export const lessonAnchor = (stageIdx: number, lessonId: string) => `s${stageIdx}-${lessonId}`

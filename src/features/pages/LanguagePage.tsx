@@ -1,0 +1,53 @@
+import { Link, useParams } from 'react-router'
+import { CodeBlock } from '@/components/ui/code-block'
+import { Tag } from '@/components/ui/tag'
+import { byId, languages } from '@/content'
+import { CurriculumLayout } from '@/features/curriculum/CurriculumLayout'
+import NotFound from './NotFound'
+
+export default function LanguagePage() {
+  const { id } = useParams()
+  const l = byId(languages, id)
+  if (!l) return <NotFound what="language" />
+  const header = (
+    <header className="grid gap-8 pb-8 pt-10 lg:grid-cols-[minmax(0,1fr)_420px]">
+      <div>
+        <Link to="/languages" className="text-sm text-silk-dim hover:text-copper-bright">Languages</Link>
+        <h1 className="mt-1 text-[clamp(2.8rem,7vw,5.2rem)] font-[790] leading-[0.95] tracking-[-0.03em] [font-stretch:75%]">{l.name}</h1>
+        <p className="mt-3 max-w-[58ch] text-[19px] text-silk-dim">{l.tagline}</p>
+        <dl className="mt-6 grid max-w-[640px] grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:grid-cols-4">
+          <div><dt className="text-silk-dim">First appeared</dt><dd>{l.year}</dd></div>
+          <div><dt className="text-silk-dim">Created by</dt><dd>{l.creators}</dd></div>
+          <div className="col-span-2"><dt className="text-silk-dim">Typing</dt><dd>{l.typing}</dd></div>
+        </dl>
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {[...l.paradigms, ...l.usedFor].map((t) => <li key={t}><Tag>{t}</Tag></li>)}
+        </ul>
+      </div>
+      <CodeBlock snippet={{ ...l.hello, caption: l.hello.caption ?? 'Your first program' }} className="self-end" />
+    </header>
+  )
+  return (
+    <CurriculumLayout
+      scope={`lang:${l.id}`}
+      header={header}
+      stages={l.stages}
+      visual={l.visual}
+      projects={l.projects}
+      resources={[...l.books, ...l.resources]}
+      aside={
+        l.related?.length ? (
+          <div>
+            <h2 className="text-sm text-silk-dim">Related languages</h2>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {l.related.map((r) => {
+                const rl = byId(languages, r)
+                return <li key={r}>{rl ? <Link to={`/languages/${r}`} className="text-copper hover:underline">{rl.name}</Link> : <span className="text-silk-dim">{r}</span>}</li>
+              })}
+            </ul>
+          </div>
+        ) : null
+      }
+    />
+  )
+}

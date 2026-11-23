@@ -1,0 +1,3786 @@
+Computer Organization & Architecture
+Theory Study Guide
+Mumbai University · SE Computer Engineering / AIDS / CSE · Semester III · NEP 2020 (N2113114)
+
+Strictly according to the syllabus · built from the class notes, the May–June 2026 and
+December 2025 papers and the MUSA question bank
+
+
+  How to use this guide. Each chapter opens with its syllabus and the exam questions asked from it. Headings carry
+  tags such as    Jun 26 Q5A or    QB 12 showing where the topic was asked. Green boxes are memory aids; boxed "exam
+  tip" notes show how to structure an answer. Every chapter with numericals ends with practice questions and an
+  answer key. The appendix maps every paper and question-bank question to its section and page.
+
+
+Note: in this subject's notes some sections (memory cache/coherency, 80386 modes, pipelining) contain only headings; those
+sections follow the standard textbooks (Stallings, Hamacher, Mano).
+
+
+
+
+                                                  COA Theory Study Guide · Page 1 of 55
+Table of Contents
+Chapter 1 · Computer Fundamentals                                                        5
+   1.1 Number Systems: Binary, Octal and Hexadecimal                                      5
+
+       A. Decimal → any base (binary, octal, hex)                                        6
+       B. Any base → decimal                                                              7
+       C. Binary ↔ octal ↔ hexadecimal (grouping method)                                  7
+   1.2 Binary Number Representation: Sign Magnitude, 1's and 2's Complement               7
+
+       A. Sign-magnitude representation                                                   7
+       B. 1's complement representation                                                   7
+       C. 2's complement representation                                                   7
+
+   1.3 Logic Gates: AND, OR, NOT, NAND, NOR, EX-OR                                       8
+   1.4 Basic Organisation of Computer and Von Neumann Model                              9
+       Von Neumann model (stored-program concept)                                        9
+       Instruction execution in the Von Neumann machine                                  10
+
+       Von Neumann bottleneck                                                            10
+
+Chapter 2 · ALU Operations                                                               12
+   2.1 Addition and Subtraction on Binary, Octal and Hexadecimal Numbers                 12
+       A. Binary addition and subtraction                                                12
+       B. Octal addition and subtraction                                                 12
+
+       C. Hexadecimal addition and subtraction                                           12
+       D. Subtraction using 1's and 2's complement (how the ALU subtracts)               13
+   2.2 Booth's Algorithm                                                                 13
+   2.2 (contd.) Restoring Division Algorithm                                             15
+
+   2.2 (contd.) Non-Restoring Division Algorithm                                         16
+   2.3 IEEE 754 Floating Point Representation and Conversion                             18
+
+Chapter 3 · Processor Organisation and Control Unit Design                               21
+   3.1 8086 Processor                                                                    21
+
+       A. Architecture of 8086                                                           21
+       B. Register organisation of 8086                                                  22
+       C. Instruction formats of 8086                                                    23
+       D. Instruction cycle                                                              23
+
+       E. Addressing modes of 8086                                                       24
+   3.2 Control Unit                                                                      25
+       A. Instruction interpretation and sequencing                                      25
+       B. Hardwired control unit and its design methods                                  25
+
+       C. Microprogrammed control unit                                                   26
+       D. Microinstruction sequencing and execution                                      26
+       E. Micro programs                                                                 27
+
+       F. Horizontal and vertical microinstructions                                      28
+
+
+
+                                                 COA Theory Study Guide · Page 2 of 55
+       G. Hardwired vs microprogrammed control unit                                      28
+   3.3 RISC and CISC Architectures                                                       28
+
+Chapter 4 · Memory System Organisation                                                   31
+
+   4.1 Memory System                                                                     31
+       A. Memory and memory parameters                                                   31
+       B. Classification of primary and secondary memories                               31
+
+       C. Types of RAM and ROM                                                           32
+       D. Memory hierarchy                                                               32
+       E. Characteristics of memory                                                      33
+   4.2 Virtual Memory: Paging and Segmentation                                           33
+
+       A. Paging                                                                         33
+       B. Segmentation                                                                   34
+       C. Difference between paging and segmentation                                     34
+   4.3 Cache Memory                                                                      35
+
+       A. Concept of cache memory                                                        35
+       B. Cache hierarchy (L1, L2, L3)                                                   35
+       C. Cache mapping techniques                                                       36
+       D. Cache coherency and techniques to resolve it                                   37
+
+   4.4 Interleaved and Associative Memory                                                37
+       A. Interleaved memory                                                             37
+       B. Associative memory (content addressable memory)                                38
+
+Chapter 5 · I/O Organisation                                                             40
+
+   5.1 Buses                                                                             40
+       A. Bus and types of buses                                                         40
+       B. Bus arbitration                                                                40
+       C. Bus standards and their comparative study                                      42
+
+   5.2 I/O Interface, I/O Modules, I/O Channels and I/O Processor                        42
+       A. I/O interface                                                                  42
+       B. I/O module — functions and structure                                           42
+       C. I/O channels                                                                   43
+
+       D. I/O processor (IOP)                                                            43
+   5.3 Data Transfer Techniques: Programmed I/O, Interrupt-Driven I/O and DMA            43
+       A. Programmed I/O                                                                 43
+
+       B. Interrupt-driven I/O                                                           44
+       C. Direct Memory Access (DMA)                                                     45
+       D. Comparison                                                                     45
+
+Chapter 6 · Parallel Processing                                                          46
+   6.1 Advanced Processor Model: 80386DX                                                 46
+
+       A. Real mode                                                                      46
+       B. Protected mode                                                                 46
+
+
+
+                                                 COA Theory Study Guide · Page 3 of 55
+      C. Virtual 8086 mode                                                             46
+  6.2 Pipelined Architecture                                                           47
+
+      A. Pipeline stages                                                               47
+      B. Superscalar architecture                                                      47
+      C. Pipeline hazards                                                              48
+      D. Mitigation of hazards: data forwarding and branch prediction                  49
+
+      E. Amdahl's law                                                                  50
+  6.3 Introduction to Parallel Processing and Flynn's Classification                   50
+      A. Parallel processing concepts                                                  50
+
+      B. Flynn's classification                                                        51
+
+Appendix · Where each exam question is answered                                        53
+
+
+
+
+                                               COA Theory Study Guide · Page 4 of 55
+Chapter 1 · Computer Fundamentals                                                               QQc1QQ
+
+
+
+
+  Syllabus: 1.1 Number systems: binary, octal and hexadecimal · 1.2 Binary number representation: sign magnitude, 1's and 2's
+  complement · 1.3 Logic gates: AND, OR, NOT, NAND, NOR, EX-OR · 1.4 Basic organisation of computer, Von Neumann model.
+  Asked in exams: number conversion (Jun 2026 Q1A, Dec 2025 Q1A) · logic gates with truth tables (QB 24) · Von Neumann
+  model (QB 15).
+
+
+
+1.1 Number Systems: Binary, Octal and Hexadecimal                                           Jun 26 Q1A · Dec 25 Q1A    QQs1-1QQ
+
+
+
+
+A number system is a way of representing numbers using a set of symbols (digits). The number of distinct digits is
+called the base or radix (r). In a positional number system, each digit has a weight = rposition; positions to the left
+of the point are 0, 1, 2 … and to the right are −1, −2 …
+                             N = dn−1·rn−1 + … + d1·r1 + d0·r0 + d−1·r−1 + d−2·r−2 + …
+
+ Number system                  Base         Digits                                         Weights                               Example
+
+ Binary                         2            0, 1                                           …8421.½¼                              (1011.1)2
+
+ Octal                          8            0–7                                            … 64 8 1 . 1/8                        (275.4)8
+
+ Decimal                        10           0–9                                            … 100 10 1 . 0.1                      (194.5)10
+
+ Hexadecimal                    16           0 – 9, A(10) – F(15)                           … 256 16 1 . 1/16                     (C2.8)16
+
+Why computers use them: binary matches the two states of an electronic switch (ON/OFF). Octal and hexadecimal
+are short-hand for binary: 1 octal digit = 3 bits, 1 hex digit = 4 bits, so long bit patterns become easy to read (e.g.
+addresses and machine code are written in hex).
+
+ Dec           Binary                Octal            Hex               Dec                 Binary                Octal                 Hex
+
+ 0             0000                  0                0                 8                   1000                  10                    8
+
+ 1             0001                  1                1                 9                   1001                  11                    9
+
+ 2             0010                  2                2                 10                  1010                  12                    A
+
+ 3             0011                  3                3                 11                  1011                  13                    B
+
+ 4             0100                  4                4                 12                  1100                  14                    C
+
+ 5             0101                  5                5                 13                  1101                  15                    D
+
+ 6             0110                  6                6                 14                  1110                  16                    E
+
+ 7             0111                  7                7                 15                  1111                  17                    F
+
+
+
+
+                                                    COA Theory Study Guide · Page 5 of 55
+A. Decimal → any base (binary, octal, hex)                    QQt1QQ
+
+
+
+
+                                                                       Start: decimal number N
+
+
+
+                                                              Split N into integer I and fraction F
+
+
+
+                                   Divide I by r; write remainder                                    Multiply F by r; write integer part
+                                           I ← quotient                                                     F ← fractional part
+
+
+
+
+                                                                       No               No                    F = 0 or enough
+                                               I=0?
+                                                                                                                  digits ?
+
+
+                                                   Yes                                                                  Yes
+
+                                  Read remainders bottom → top                                       Read integer parts top → bottom
+
+
+
+
+                                                                       Result = integer . fraction
+
+
+
+                                      Figure 1.1: Flowchart for converting a decimal number to base r
+
+   Integer part: divide by r repeatedly; write down each remainder; stop when the quotient is 0. Read the
+   remainders from bottom to top (last remainder = MSD).
+   Fractional part: multiply by r repeatedly; write down the integer part of each product; continue with the
+   fraction. Read the integer parts from top to bottom. Stop when the fraction becomes 0 or after the required
+   number of digits (many fractions repeat for ever).
+
+Worked example: (156.625)10 → binary
+Integer part (156): divide repeatedly by 2, note remainders.
+
+ 2 | Dividend     Quotient   Remainder
+
+ 2 | 156             78           0
+
+ 2 | 78             39            0
+
+ 2 | 39              19           1
+
+ 2 | 19              9            1
+
+ 2 | 9               4            1
+
+ 2 | 4               2            0
+
+ 2 | 2               1            0
+
+ 2 | 1               0            1
+
+Reading remainders from bottom to top: (156)10 = (10011100)2
+
+Fractional part (0.625): multiply repeatedly by 2, note the integer part.
+
+ Multiplication    Result    Integer part
+
+ 0.625 × 2          1.250         1
+
+ 0.250 × 2          0.500         0
+
+ 0.500 × 2          1.000         1
+
+Reading from top to bottom: (0.625)10 = (0.101)2
+
+  (156.625)10 = (10011100.101)2
+
+
+
+
+                                                           COA Theory Study Guide · Page 6 of 55
+B. Any base → decimal       QQt2QQ
+
+
+
+
+Multiply each digit by its weight and add.
+(1011.101)2 = 1·8 + 0·4 + 1·2 + 1·1 + 1·½ + 0·¼ + 1·⅛ = 11.625
+(372.4)8 = 3·64 + 7·8 + 2·1 + 4·(1/8) = 192 + 56 + 2 + 0.5 = 250.5
+(2F.8)16 = 2·16 + 15·1 + 8·(1/16) = 32 + 15 + 0.5 = 47.5
+
+
+C. Binary ↔ octal ↔ hexadecimal (grouping method)                        QQt3QQ
+
+
+
+
+Binary → octal / hex: starting from the binary point, form groups of 3 bits (octal) or 4 bits (hex) — towards the left
+for the integer part and towards the right for the fraction part; pad with 0s at the outer ends; replace each group
+by its digit. Octal / hex → binary: replace each digit by its 3-bit / 4-bit group. Octal ↔ hex: go through binary.
+
+ Conversion                                          Working                                     Result
+
+ (10110101.1011)2 → octal                            010 110 101 . 101 100                       (265.54)8
+
+ (10110101.1011)2 → hex                              1011 0101 . 1011                            (B5.B)16
+
+ (7A.C)16 → binary                                   0111 1010 . 1100                            (1111010.11)2
+
+ (57)8 → hex                                         101 111 → 0010 1111                         (2F)16
+
+
+  Remember: Integer — Divide, read Up. Fraction — Multiply, read Down. Octal = groups of 3, Hex = groups of 4, always
+  grouped outward from the point.
+
+
+
+1.2 Binary Number Representation: Sign Magnitude, 1's and 2's Complement                                    QQs1-2QQ
+
+
+
+
+Unsigned binary represents only positive numbers. To represent signed numbers, the leftmost bit (MSB) is used as
+the sign bit: 0 = positive, 1 = negative. Positive numbers are the same in all three methods; they differ only for
+negative numbers.
+
+A. Sign-magnitude representation            QQt4QQ
+
+
+
+
+MSB = sign, remaining n − 1 bits = magnitude. +13 = 0 0001101, −13 = 1 0001101. Drawbacks: two representations of
+zero (+0 = 00000000, −0 = 10000000), and addition/subtraction need separate sign handling.
+
+B. 1's complement representation        QQt5QQ
+
+
+
+
+A negative number is obtained by inverting every bit of the positive number. −13 = complement of 00001101 =
+11110010. Still has two zeros (00000000 and 11111111). Subtraction uses an end-around carry.
+
+C. 2's complement representation        QQt6QQ
+
+
+
+
+2's complement = 1's complement + 1. −13 = 11110010 + 1 = 11110011. Only one zero; subtraction becomes addition;
+used by all modern computers. Shortcut: copy bits from the right up to and including the first 1, then invert the
+remaining bits.
+
+
+
+
+                                                     COA Theory Study Guide · Page 7 of 55
+ Decimal                  Sign-magnitude                            1's complement                                      2's complement
+
+ +7                       0111                                      0111                                                0111
+
+ +1                       0001                                      0001                                                0001
+
+ +0                       0000                                      0000                                                0000
+
+ −0                       1000                                      1111                                                —
+
+ −1                       1001                                      1110                                                1111
+
+ −7                       1111                                      1000                                                1001
+
+ −8                       —                                         —                                                   1000
+
+ Range (n bits)           −(2n−1−1) to +(2n−1−1)                    −(2n−1−1) to +(2n−1−1)                              −2n−1 to +(2n−1−1)
+
+Sign extension: to increase the number of bits of a 2's complement number, copy the sign bit to the left: −3 = 1101
+(4-bit) = 11111101 (8-bit).
+
+ Remember: 2's complement = flip all, add 1. It is the only method with a single zero, which is why the ALU uses it.
+
+
+
+1.3 Logic Gates: AND, OR, NOT, NAND, NOR, EX-OR                                   QB 24(i)   QQs1-3QQ
+
+
+
+
+A logic gate is an electronic circuit that takes one or more binary inputs and produces one binary output according
+to a logical rule. Gates are the building blocks of all digital circuits including the ALU.
+
+
+                  A                                                                          A
+                                          Y                                                                                       Y
+
+
+                  B                                                                          B
+
+                        AND: Y = A·B                                                                           OR: Y = A + B
+
+
+
+
+                                                                                             A
+                  A                       Y                                                                                       Y
+
+
+                                                                                             B
+
+                        NOT: Y = A′                                                                           NAND: Y = (A·B)′
+
+
+
+
+                  A                                                                          A
+                                          Y                                                                                       Y
+
+
+                  B                                                                          B
+
+                      NOR: Y = (A + B)′                                                                 EX-OR: Y = A ⊕ B = A′B + AB′
+
+
+
+
+                                                   COA Theory Study Guide · Page 8 of 55
+    A        B          AND            OR                   NAND                            NOR            EX-OR             NOT A
+
+    0        0            0             0                       1                             1               0                1
+
+    0        1            0             1                       1                             0               1                1
+
+    1        0            0             1                       1                             0               1               0
+
+    1        1             1            1                       0                             0               0               0
+
+   AND — output HIGH only if all inputs are HIGH. Analogy: two switches in series with a bulb.
+   OR — output HIGH if any input is HIGH. Analogy: two switches in parallel.
+   NOT (inverter) — one input; output is the complement.
+   NAND — AND followed by NOT; output LOW only when all inputs are HIGH.
+   NOR — OR followed by NOT; output HIGH only when all inputs are LOW.
+   EX-OR — output HIGH when the inputs are different; used in adders (sum bit), parity generators and
+   comparators. (EX-NOR is its complement: HIGH when inputs are equal.)
+Universal gates: NAND and NOR are called universal gates because any Boolean function — and hence any other
+gate — can be built using only NAND gates or only NOR gates. With NAND: NOT A = (A·A)′; A·B = ((A·B)′)′; A + B = (A′·B′)′.
+
+  Remember: AND = "all", OR = "any", EX-OR = "odd one out" (different inputs). NAND/NOR = universal.
+
+
+
+1.4 Basic Organisation of Computer and Von Neumann Model                                                  QB 15   QQs1-4QQ
+
+
+
+
+A digital computer consists of five functional units: input unit, memory unit, arithmetic and logic unit (ALU), control
+unit (CU) and output unit. The ALU and CU together with registers form the Central Processing Unit (CPU). The units
+are interconnected by the system bus (address, data and control lines).
+
+                                         Central Processing Unit (CPU)
+
+                                                                     Control unit
+                                                            PC, IR, timing & control
+
+
+
+                                                                                     Registers
+                                                      ALU
+                                                                                 AC, MAR, MDR,
+                      Input unit               arithmetic, logic                                              Output unit
+                                                                                general purpose
+
+
+
+
+                                                 address                            data / instructions
+
+
+                                                                Main memory
+                                                      program + data (stored program)
+
+
+
+
+                                              Figure 1.2: Von Neumann architecture
+
+Von Neumann model (stored-program concept)                       QQt7QQ
+
+
+
+
+Proposed by John von Neumann (1945, EDVAC). Its key idea is the stored-program concept: the program
+instructions and the data are stored together in the same read–write memory, and the CPU fetches and executes
+instructions one after another from that memory.
+   Input unit: accepts data and programs from the outside world (keyboard, mouse, sensors) and converts them
+   into binary.
+   Memory unit: stores the program and data; each location has a unique address. MAR holds the address, MDR
+   (MBR) holds the data being transferred.
+   ALU: performs arithmetic (add, subtract) and logical (AND, OR, compare) operations; results go to the
+   accumulator (AC).
+
+
+
+
+                                                  COA Theory Study Guide · Page 9 of 55
+     Control unit: fetches instructions from memory, decodes them and generates the timing and control signals
+     that direct all other units. Uses PC (address of next instruction) and IR (current instruction).
+     Output unit: sends results to the outside world (monitor, printer).
+
+Instruction execution in the Von Neumann machine                            QQt8QQ
+
+
+
+
+ 1. MAR ← PC; memory read; MDR ← M[MAR] (fetch)
+ 2. IR ← MDR; PC ← PC + 1
+ 3. Decode the instruction in IR
+ 4. Fetch the operand (if needed) and execute in ALU; store the result
+ 5. Repeat for the next instruction
+
+Von Neumann bottleneck               QQt9QQ
+
+
+
+
+Because instructions and data share one memory and one bus, the CPU cannot fetch an instruction and read/write
+data at the same time; the limited bandwidth between CPU and memory limits overall speed. Remedies: cache
+memory, separate instruction and data caches (Harvard architecture inside the CPU), instruction prefetch queues
+and pipelining.
+
+ Point                         Von Neumann architecture                                    Harvard architecture
+
+ Memory                        Single memory for instructions and data                     Separate instruction and data memories
+
+ Buses                         One set of buses                                            Separate buses for each memory
+
+ Simultaneous fetch            Not possible (bottleneck)                                   Instruction fetch and data access in parallel
+
+ Cost / complexity             Simpler, cheaper                                            More complex
+
+ Used in                       General purpose computers                                   DSPs, microcontrollers, CPU caches
+
+
+ Exam tip (QB 15): draw Figure 1.2 first, then: stored-program concept → function of each unit → fetch–execute steps →
+ bottleneck → advantages (simple, flexible, cheaper) and disadvantages (bottleneck, sequential execution).
+
+
+
+Practice Questions — Chapter 1 (numericals)
+ 1. Convert (156.625)10 to octal and hexadecimal.
+
+ 2. Convert (725.25)10 to binary, octal and hexadecimal.
+
+ 3. Convert (3A7.C)16 and (657.4)8 to decimal.
+
+ 4. Convert (110101101.10111)2 to octal and hexadecimal.
+
+ 5. Convert (0.8125)10 and (0.3)10 to binary (up to 8 places).
+
+ 6. Represent −45 and −100 in 8-bit sign-magnitude, 1's complement and 2's complement.
+ 7. What decimal value is 10110110 if it is (a) unsigned, (b) sign-magnitude, (c) 1's complement, (d) 2's
+     complement?
+ 8. Find the range of numbers that can be represented in 8-bit and 16-bit 2's complement.
+
+Answer key
+
+ Q       Answer
+
+ 1       (234.5)8, (9C.A)16
+
+ 2       (1011010101.01)2, (1325.2)8, (2D5.4)16
+
+ 3       (3A7.C)16 = 768 + 160 + 7 + 0.75 = 935.75; (657.4)8 = 384 + 40 + 7 + 0.5 = 431.5
+
+
+
+
+                                                         COA Theory Study Guide · Page 10 of 55
+4   110 101 101 . 101 110 → (655.56)8; 0001 1010 1101 . 1011 1000 → (1AD.B8)16
+
+5   0.8125 = (0.1101)2 exactly; 0.3 ≈ (0.01001100)2 (repeats 1001)
+
+6   −45: SM 10101101, 1's 11010010, 2's 11010011; −100: SM 11100100, 1's 10011011, 2's 10011100
+
+7   (a) 182 (b) −54 (c) −73 (d) −74
+
+8   8-bit: −128 to +127; 16-bit: −32768 to +32767
+
+
+
+
+                                                    COA Theory Study Guide · Page 11 of 55
+Chapter 2 · ALU Operations                                                       QQc2QQ
+
+
+
+
+  Syllabus: 2.1 ALU operation: addition and subtraction on binary, octal, hexadecimal numbers · 2.2 Booth's algorithm,
+  restoring and non-restoring division algorithms · 2.3 IEEE 754 floating point representation and conversion.
+  Asked in exams: hex conversion + addition (Jun 26 Q1A) · Booth's (Jun 26 Q5B: −8 × −3; Dec 25 Q5B: 12 × −5; QB numerical) ·
+  non-restoring division (Jun 26 Q3A: 15/2; Dec 25 Q2A: 13/3; QB) · IEEE 754 (Jun 26 Q2A: 56.45; QB 18 and numerical) · 1's/2's
+  complement subtraction (QB numerical).
+
+
+
+2.1 Addition and Subtraction on Binary, Octal and Hexadecimal Numbers                                                           Jun 26 Q1A   QQs2-1QQ
+
+
+
+
+A. Binary addition and subtraction                  QQt10QQ
+
+
+
+
+ Addition rule                    Sum                         Carry                       Subtraction rule              Diff.      Borrow
+
+ 0+0                              0                           0                           0−0                           0          0
+
+ 0+1=1+0                          1                           0                           1−0                           1          0
+
+ 1+1                              0                           1                           1−1                           0          0
+
+ 1+1+1                            1                           1                           0−1                           1          1
+
+Example: 1010 (10) + 1001 (9) = 10011 (19)                                     1101 (13) − 0110 (6) = 0111 (7)
+
+B. Octal addition and subtraction         QQt11QQ
+
+
+
+
+Addition: add each column in decimal; if the sum ≥ 8, write (sum − 8) and carry 1. Subtraction: if the top digit is
+smaller, borrow 1 from the next column — the borrowed 1 is worth 8.
+
+ Problem                   Column working (right → left)                                                                               Result
+
+ (657)8 + (476)8           7+6 = 13 → 5 c1; 5+7+1 = 13 → 5 c1; 6+4+1 = 11 → 3 c1                                                       (1355)8
+
+ (743)8 − (265)8           3−5: borrow → 11−5 = 6; 3−6: borrow → 11−6 = 5; 6−2 = 4                                                     (456)8
+
+
+C. Hexadecimal addition and subtraction                             QQt12QQ
+
+
+
+
+Addition: if a column sum ≥ 16, write (sum − 16) and carry 1. Subtraction: a borrow is worth 16. (A=10, B=11, C=12,
+D=13, E=14, F=15.)
+
+ Problem                        Column working (right → left)                                                                          Result
+
+ (9AF)16 + (5CB)16              F+B = 26 → A c1; A+C+1 = 23 → 7 c1; 9+5+1 = 15 → F                                                     (F7A)16
+
+ (A2C)16 − (5F7)16              C−7 = 5; 2−F: borrow → 18−15 = 3; (A−1)−5 = 4                                                          (435)16
+
+
+Worked example (Jun 2026 Q1A style): (4A.4)16 + (2F.8)16
+
+ Column (right → left)          Sum                                                                  Result
+
+ Fraction column 1              4(4) + 8(8) = 12                                                     write C, carry 0
+
+ Integer column 1               A(10) + F(15) = 25                                                   25 − 16 = 9 → write 9, carry 1
+
+ Integer column 2               4(4) + 2(2) + 1 carry = 7                                            write 7, carry 0
+
+
+     4A.4
+
+ +   2F.8
+
+     79.C
+
+
+
+
+                                                                  COA Theory Study Guide · Page 12 of 55
+  (4A.4)16 + (2F.8)16 = (79.C)16
+
+
+D. Subtraction using 1's and 2's complement (how the ALU subtracts)                                           QQt13QQ
+
+
+
+
+  1's complement method (A − B)                                                          2's complement method (A − B)
+   1. Take 1's complement of B.                                                            1. Take 2's complement of B.
+   2. Add it to A.                                                                         2. Add it to A.
+   3. If an end carry is produced, add it back to the LSB                                  3. If an end carry is produced, discard it → result is
+      (end-around carry) → result is positive.                                               positive.
+   4. If no carry, the result is negative: take 1's                                        4. If no carry, the result is negative: take 2's
+      complement of the sum and attach a − sign.                                             complement of the sum and attach a − sign.
+
+
+
+ Problem (8-bit)                                  1's complement                                             2's complement
+
+ 25 − 18                                          00011001 + 11101101                                        00011001 + 11101110
+ 00011001 − 00010010                              = 1 00000110 → +1                                          = 1 00000111 → discard
+                                                  = 00000111 = +7                                            = 00000111 = +7
+
+ 18 − 25                                          00010010 + 11100110                                        00010010 + 11100111
+ 00010010 − 00011001                              = 11111000 (no carry)                                      = 11111001 (no carry)
+                                                  → −(00000111) = −7                                         → −(00000111) = −7
+
+Overflow: in 2's complement addition, overflow occurs when two numbers of the same sign give a result of the
+opposite sign (carry into MSB ≠ carry out of MSB).
+
+
+2.2 Booth's Algorithm                     Jun 26 Q5B · Dec 25 Q5B · QB       QQs2-2QQ
+
+
+
+
+Booth's algorithm multiplies two signed binary integers in 2's complement form. It speeds up multiplication by
+skipping over runs of 1s. Booth's principle: "The value of a series of 1's in binary can be given as the weight of the
+bit preceding the series minus the weight of the last bit in the series." E.g. 0011100 = 25 − 22 = 32 − 4 = 28, so a run of
+1s needs only one subtraction and one addition.
+
+                                                                                        Algorithm
+            BR (multiplicand)
+                                                                                         1. Multiplicand is placed in BR and multiplier in QR.
+                                                                                         2. Accumulator AC and the extra bit Qn+1 are set to 0.
+                                              Control logic
+         n-bit adder / subtractor                                                        3. Sequence counter SC = n (number of bits).
+                                              SC (counter)
+                                                                                         4. Check Qn Qn+1 (Qn = LSB of QR):
+                                             Qn Qn+1
+                                                                                           01 → AC = AC + BR
+                     AC                  QR (multiplier)       Qn+1
+                                                                                           10 → AC = AC + BR′ + 1 (i.e. AC − BR)
+                                                                                           00 or 11 → no arithmetic operation
+                     ASHR: AC → QR → Qn+1 (sign of AC kept)                              5. ASHR (arithmetic shift right) AC, QR, Qn+1; the sign
+                                                                                           bit of AC is retained.
+           Figure 2.1: Hardware for Booth's algorithm                                    6. SC = SC − 1; if SC ≠ 0 go to step 4.
+                                                                                         7. The product is in AC and QR (2n bits).
+
+
+
+
+                                                              COA Theory Study Guide · Page 13 of 55
+                                                                                 Start
+
+
+
+                                                                   BR ← Multiplicand, QR ← Multiplier
+                                                                       AC ← 0, Qn+1 ← 0, SC ← n
+
+
+
+
+                                                      10                                                     01
+                                                                              Qn Qn+1 = ?
+
+
+
+
+                                         AC ← AC + BR′ + 1                           00 / 11                      AC ← AC + BR
+
+
+
+
+                                                                          ASHR (AC, QR, Qn+1)
+                                                                              SC ← SC − 1
+
+
+
+
+                                                                                                        No
+                                                                                SC = 0 ?
+
+
+
+                                                                                     Yes
+
+
+                                                                          Product is in AC, QR
+
+
+
+                                                                                  End
+
+
+
+                                                  Figure 2.2: Flowchart of Booth's algorithm
+
+Worked example (from the notes): (−7) × 3
+Step 1 — Choose number of bits. BR must hold -7 and also −BR = 7 (used for subtraction); QR must hold 3. In 2's
+complement, n = 4 bits gives the range −8 to +7, so n = 4.
+Step 2 — Load registers.
+
+ BR = Multiplicand = -7           1001
+
+ BR′ + 1 = −BR (2's complement)   0111
+
+ QR = Multiplier = 3              0011
+
+ AC = 0, Qn+1 = 0, SC = n         0000, 0, 4
+
+
+Step 3 — Execute the algorithm (Qn = LSB of QR).
+
+  SC         AC             QR    Qn+1           Operation
+
+   4       0000           0011     0             Initial values
+
+   4       0111           0011     0             QnQn+1 = 10 → AC = AC + BR′ + 1
+
+   3       0011           1001     1             ASHR (AC, QR, Qn+1), SC = SC − 1
+
+   2       0001           1100     1             QnQn+1 = 11 → no add; ASHR (AC, QR, Qn+1), SC = SC − 1
+
+   2       1010           1100     1             QnQn+1 = 01 → AC = AC + BR
+
+   1       1101           0110     0             ASHR (AC, QR, Qn+1), SC = SC − 1
+
+   0       1110           1011     0             QnQn+1 = 00 → no add; ASHR (AC, QR, Qn+1), SC = SC − 1
+
+Step 4 — Result. Product = AC QR = 1110 1011. MSB = 1, so the result is negative: 2's complement of it = 00010101 =
+21, so the product is −21.
+
+ (-7) × (3) = 11101011 = -21. Check: -7 × 3 = -21 ✓
+
+
+
+
+                                                             COA Theory Study Guide · Page 14 of 55
+ Remember: "1-0 take off (subtract), 0-1 put on (add), then always shift." Choose n so that the multiplicand, its negative
+ and the multiplier all fit (−8 needs 5 bits because +8 must fit).
+
+
+
+2.2 (contd.) Restoring Division Algorithm                                   QQs2-3QQ
+
+
+
+
+Restoring division divides two unsigned binary numbers by repeated shift and subtraction. If the subtraction
+makes the partial remainder negative, the previous value is restored by adding the divisor back. Registers: M =
+divisor, Q = dividend (becomes quotient), A = partial remainder (starts at 0), n = number of bits of the dividend. A
+and M have n + 1 bits so the sign of A can be seen.
+
+                                                                                                   Algorithm
+           M (divisor), n+1 bits
+                                                                                                      1. A = 0, M = divisor, Q = dividend, count = n.
+                                                                                                      2. Shift A and Q left one bit.
+                                          Control logic
+             (n+1)-bit adder                                                                          3. A = A − M.
+                                         add / sub, shift
+                                                                                                      4. If MSB of A = 1 (negative): Q[0] = 0 and restore A = A +
+                                                                                                         M.
+              A (remainder)              Q (dividend)                                                    Else (MSB = 0): Q[0] = 1.
+                                                                                                      5. count = count − 1; if count ≠ 0 go to step 2.
+                       shift left A, Q                                                                6. Quotient is in Q, remainder in A.
+
+            Figure 2.3: Hardware for binary division
+
+
+                                                                                           Start
+
+
+
+                                                                     A ← 0, M ← Divisor, Q ← Dividend
+                                                                     n ← number of bits of dividend
+
+
+
+
+                                                                                       Shift left A, Q
+
+
+
+
+                                                                                        A←A−M
+
+
+
+
+                                                        Yes                                                      No
+                                                                                       MSB of A = 1 ?
+
+
+
+
+                                                Q[0] ← 0
+                                                                                                                      Q[0] ← 1
+                                           A ← A + M (restore)
+
+
+
+
+                                                                                         n←n−1
+
+
+
+
+                                                                                                            No
+                                                                                          n=0?
+
+
+
+                                                                                                Yes
+
+                                                                      Quotient in Q, Remainder in A
+
+
+
+                                                                                            End
+
+
+
+                                                   Figure 2.4: Flowchart of restoring division
+
+Worked example: 11 ÷ 3 (restoring)
+Given: Dividend Q = 11 = 1011 (n = 4 bits), Divisor M = 3 = 00011, −M (2's complement) = 11101, A = 00000. A and M use
+n + 1 = 5 bits so that the sign of A can be seen.
+
+  n         M                      A           Q                 Operation
+
+          00011                00000        1011                 Initialize
+
+
+
+
+                                                              COA Theory Study Guide · Page 15 of 55
+  4        00011          00001          011_       Shift left AQ
+
+           00011          11110          011_       A = A − M (A + (−M))
+
+           00011          00001          0110       MSB of A = 1 → Q[0] = 0 and restore A = A + M
+
+  3        00011          00010          110_       Shift left AQ
+
+           00011          11111          110_       A = A − M (A + (−M))
+
+           00011          00010          1100       MSB of A = 1 → Q[0] = 0 and restore A = A + M
+
+  2        00011          00101          100_       Shift left AQ
+
+           00011          00010          100_       A = A − M (A + (−M))
+
+           00011          00010          1001       MSB of A = 0 → set Q[0] = 1
+
+  1        00011          00101          001_       Shift left AQ
+
+           00011          00010          001_       A = A − M (A + (−M))
+
+           00011          00010          0011       MSB of A = 0 → set Q[0] = 1
+
+
+ Quotient Q = 0011 = 3 Remainder A = 00010 = 2. Check: 3 × 3 + 2 = 11 ✓
+
+
+2.2 (contd.) Non-Restoring Division Algorithm                               Jun 26 Q3A · Dec 25 Q2A · QB   QQs2-4QQ
+
+
+
+
+Non-restoring division avoids the restore step: when A becomes negative it is left negative, and in the next cycle
+the divisor is added instead of subtracted. A single correction is done at the end if the remainder is negative. So
+each cycle needs only one addition or subtraction.
+
+Algorithm
+ 1. A = 0, M = divisor, Q = dividend, count = n.
+ 2. Shift A and Q left one bit.
+ 3. If the sign of A (before shift) was 0: A = A − M; if it was 1: A = A + M.
+ 4. If MSB of A = 0: Q[0] = 1, else Q[0] = 0.
+ 5. count = count − 1; if count ≠ 0 go to step 2.
+ 6. Finally, if MSB of A = 1: A = A + M (remainder correction).
+ 7. Quotient is in Q, remainder in A.
+
+
+
+
+                                                  COA Theory Study Guide · Page 16 of 55
+                                                                        Start
+
+
+
+                                                           A ← 0, M ← Divisor, Q ← Dividend
+                                                            n ← number of bits of dividend
+
+
+
+
+                                                                    Shift left A, Q
+
+
+
+
+                                                Yes                                                 No
+                                                                    MSB of A = 1 ?
+
+
+
+
+                                        A←A+M                                                            A←A−M
+
+
+
+
+                                                Yes                                                 No
+                                                                    MSB of A = 1 ?
+
+
+
+
+                                         Q[0] ← 0                                                        Q[0] ← 1
+
+
+
+
+                                                                      n←n−1
+
+
+
+
+                                                                                              No
+                                                                       n=0?
+
+
+                                                                             Yes
+
+                                                                                              Yes
+                                                                    MSB of A = 1 ?                       A←A+M
+
+
+
+
+                                                                             No
+
+                                                            Quotient in Q, Remainder in A
+
+
+
+                                                                         End
+
+
+
+                                        Figure 2.5: Flowchart of non-restoring division
+
+Worked example: 11 ÷ 3 (non-restoring) — compare with the restoring table above
+Given: Dividend Q = 11 = 1011 (n = 4 bits), Divisor M = 3 = 00011, −M (2's complement) = 11101, A = 00000. A and M use
+n + 1 = 5 bits so that the sign of A can be seen.
+
+   n            M                 A                         Q                     Operation
+
+              00011             00000                    1011                     Initialize
+
+   4          00011             00001                    011_                     Shift left AQ
+
+              00011             11110                    011_                     A = A − M (A + (−M))
+
+              00011             11110                    0110                     MSB of A = 1 → set Q[0] = 0
+
+   3          00011             11100                    110_                     Shift left AQ
+
+              00011             11111                    110_                     A=A+M
+
+              00011             11111                    1100                     MSB of A = 1 → set Q[0] = 0
+
+   2          00011             11111                    100_                     Shift left AQ
+
+              00011             00010                    100_                     A=A+M
+
+              00011             00010                    1001                     MSB of A = 0 → set Q[0] = 1
+
+   1          00011             00101                    001_                     Shift left AQ
+
+              00011             00010                    001_                     A = A − M (A + (−M))
+
+              00011             00010                    0011                     MSB of A = 0 → set Q[0] = 1
+
+
+
+
+                                                    COA Theory Study Guide · Page 17 of 55
+  Quotient Q = 0011 = 3 Remainder A = 00010 = 2. Check: 3 × 3 + 2 = 11 ✓
+
+ Point                                       Restoring division                                                    Non-restoring division
+
+ When A becomes negative                     Restore immediately: A = A + M                                        Keep it; add M in the next cycle
+
+ Operations per cycle                        Subtract, and sometimes add (restore)                                 Exactly one add or subtract
+
+ Final correction                            Not needed                                                            A = A + M if remainder negative
+
+ Speed                                       Slower                                                                Faster
+
+ Control logic                               Simpler                                                               Slightly more complex
+
+
+2.3 IEEE 754 Floating Point Representation and Conversion                                                            Jun 26 Q2A · QB 18   QQs2-5QQ
+
+
+
+
+The IEEE 754 standard represents real numbers using three fields: a sign bit, a biased exponent and a normalised
+mantissa. Value = (−1)S × 1.M × 2E − bias. It defines single precision (32-bit) and double precision (64-bit) formats so
+that very large and very small numbers can be stored with a fixed number of bits, and so that results are the same
+on every computer.
+
+                    Single precision (32 bits)
+
+                         S            Exponent (8 bits)                                   Mantissa / fraction (23 bits)
+
+                    31         30                             23 22                                                                                  0
+                    Double precision (64 bits)
+
+                         S               Exponent (11 bits)                                   Mantissa / fraction (52 bits)
+
+                    63         62                                     52 51                                                                          0
+
+
+                                                                  Figure 2.6: IEEE 754 formats
+
+ Field                       Single precision                                                      Double precision
+
+ Sign (S)                    1 bit: 0 = +, 1 = −                                                   1 bit
+
+ Exponent (E)                8 bits, bias = 127 (27 − 1)                                           11 bits, bias = 1023 (210 − 1)
+
+ Mantissa (M)                23 bits (+ hidden 1 = 24-bit precision)                               52 bits (+ hidden 1 = 53-bit precision)
+
+ Approx. range               ±1.2 × 10−38 to ±3.4 × 1038                                           ±2.2 × 10−308 to ±1.8 × 10308
+
+Biased exponent: a bias is added so that both positive and negative exponents are stored as unsigned numbers
+(easy comparison). Hidden bit: a normalised number always starts with 1, so this 1 is not stored — one extra bit of
+precision for free.
+
+
+
+
+                                                                COA Theory Study Guide · Page 18 of 55
+                                       Start                                           Special values
+
+                                                                                         Exponent          Mantissa     Meaning
+                          S = 0 if positive, 1 if negative
+
+                                                                                         All 0s            0            ±0
+                          Convert integer and fraction
+                                 parts to binary                                         All 0s            ≠0           Denormalised (very small)
+                                                                                                                        number
+                             Normalise to 1.M × 2^e
+                                                                                         All 1s            0            ±∞
+
+                          Biased exponent E = e + bias
+                                                                                         All 1s            ≠0           NaN (not a number, e.g. 0/0)
+                           (127 single / 1023 double)
+                                                                                         1 to 254          any          Normalised number
+                                                                                         (single)
+                         Mantissa = bits after the point,
+                            pad / cut to 23 or 52 bits
+
+                                                                                       IEEE 754 → decimal
+                                                                                       Split S | E | M; e = E − bias; value = (−1)S × (1.M)2 × 2e.
+                                  Write S | E | M
+                            (convert to hex if asked)
+
+                                                                                       Example: 0 10000010 01101000… → e = 130 − 127 = 3;
+                                       End
+                                                                                       1.01101 × 23 = 1011.01 = 11.25.
+
+            Figure 2.7: Decimal → IEEE 754 conversion
+
+
+Worked example: (−12.375)10 in single precision
+Step 1 — Sign bit. The number is negative, so S = 1.
+Step 2 — Convert to binary. Integer: 1210 = 11002 (by repeated division by 2).
+
+ Fraction × 2   Result        Bit
+
+ 0.375 × 2       0.750          0
+
+ 0.750 × 2       1.500          1
+
+ 0.500 × 2       1.000          1
+
+0.37510 = 0.0112. Combined: 12.37510 = 1100.011…2
+
+Step 3 — Normalize. Move the binary point 3 places left: 1100.011… = 1.100011… × 23. True exponent e = 3.
+Step 4 — Biased exponent. E = e + 127 = 3 + 127 = 13010 = 100000102.
+
+Step 5 — Mantissa (23 bits after the leading 1). 1000 1100 0000 0000 0000 000 (padded with zeros).
+
+       Sign (bit 31)                                Exponent (bits 30–23)                                        Mantissa (bits 22–0)
+
+            1                                                10000010                                      10001100000000000000000
+
+
+  (-12.375)10 = 1 10000010 10001100000000000000000 = (C1460000)16 in IEEE 754 single precision.
+
+
+Worked example: (9.625)10 in double precision
+Step 1 — Sign bit. The number is positive, so S = 0.
+Step 2 — Convert to binary. Integer: 910 = 10012 (by repeated division by 2).
+
+ Fraction × 2   Result        Bit
+
+ 0.625 × 2       1.250          1
+
+ 0.250 × 2      0.500           0
+
+ 0.500 × 2       1.000          1
+
+
+
+
+                                                                  COA Theory Study Guide · Page 19 of 55
+0.62510 = 0.1012. Combined: 9.62510 = 1001.101…2
+
+Step 3 — Normalize. Move the binary point 3 places left: 1001.101… = 1.001101… × 23. True exponent e = 3.
+Step 4 — Biased exponent. E = e + 1023 = 3 + 1023 = 102610 = 100000000102.
+
+Step 5 — Mantissa (52 bits after the leading 1).
+0011 0100 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 (padded with zeros).
+
+     Sign (bit 63)       Exponent (bits 62–52)                                               Mantissa (bits 51–0)
+
+          0                  10000000010                      0011010000000000000000000000000000000000000000000000
+
+
+  (9.625)10 = 0 10000000010 0011010000000000000000000000000000000000000000000000 =
+  (4023400000000000)16 in IEEE 754 double precision.
+
+
+  Remember: "1-8-23, bias 127" and "1-11-52, bias 1023". Steps: Sign → Binary → Normalise → Bias → Pad.
+
+
+
+Practice Questions — Chapter 2 (numericals)
+ 1. Add: (a) (1011.01)2 + (110.11)2 (b) (567)8 + (345)8 (c) (9AF.8)16 + (5C.C)16
+
+ 2. Subtract: (a) (11010)2 − (1011)2 (b) (652)8 − (377)8 (c) (B3E)16 − (6F9)16
+
+ 3. Using 8-bit 1's and 2's complement, find (a) 45 − 27 (b) 27 − 45.
+ 4. Convert (125.75)10 and (63.3)10 to hexadecimal and add the results.
+
+ 5. Multiply using Booth's algorithm: (a) 7 × 3 (b) (−6) × 5 (c) 9 × (−4) (d) (−5) × (−7) (e) (−13) × 6.
+ 6. Divide using restoring division: (a) 7 ÷ 2 (b) 14 ÷ 3.
+ 7. Divide using non-restoring division: (a) 9 ÷ 4 (b) 20 ÷ 6 (c) 25 ÷ 4.
+ 8. Represent in IEEE 754 single precision: (a) 85.125 (b) −0.75 (c) 263.3 (d) 1259.125.
+ 9. Represent in IEEE 754 double precision: (a) −45.5 (b) 0.15625.
+10. Convert the single-precision pattern 0 10000101 10100100000000000000000 to decimal.
+
+Answer key
+
+ Q      Answer
+
+ 1      (a) (10010.00)2 = 18 (b) (1134)8 (c) (A0C.4)16
+
+ 2      (a) (1111)2 (b) (253)8 (c) (445)16
+
+ 3      (a) +18 = 00010010 (1's: end-around carry added; 2's: carry discarded) (b) −18 (no carry; 1's result 11101101, 2's result
+        11101110 → complement)
+
+ 4      125.75 = (7D.C)16; 63.3 ≈ (3F.4CCC)16; sum ≈ (BD.0CCC)16 (= 189.05)
+
+ 5      (a) n = 4: 0001 0101 = 21 (b) n = 4: 1110 0010 = −30 (c) n = 5: 11110 11100 = −36 (d) n = 4: 0010 0011 = 35 (e) n = 5:
+        11101 10010 = −78
+
+ 6      (a) Q = 011 = 3, R = 1 (b) Q = 0100 = 4, R = 2
+
+ 7      (a) Q = 0010 = 2, R = 1 (b) Q = 00011 = 3, R = 2 (c) Q = 00110 = 6, R = 1
+
+ 8      (a) 0 10000101 01010100100… = 42AA4000H (b) 1 01111110 1000… = BF400000H (c) 0 10000111 00000111010011001100110 =
+        4383A666H (truncated) (d) 0 10001001 0011101011001… = 449D6400H
+
+ 9      (a) C046C00000000000H (S = 1, E = 1028) (b) 3FC4000000000000H (S = 0, E = 1020)
+
+ 10     e = 133 − 127 = 6; 1.101001 × 26 = 11010012 = 105
+
+
+
+
+                                                         COA Theory Study Guide · Page 20 of 55
+Chapter 3 · Processor Organisation and Control Unit
+Design          QQc3QQ
+
+
+
+
+ Syllabus: 3.1 8086 processor: architecture, register organisation, instruction formats, instruction cycle, addressing modes ·
+ 3.2 Control unit: instruction interpretation and sequencing, microprogrammed and hardwired control unit design methods,
+ microinstruction sequencing and execution, micro programs · 3.3 RISC and CISC: introduction to RISC and CISC
+ architectures and design issues.
+ Asked in exams: 8086 architecture (Jun 26 Q5A, Dec 25 Q5A, QB 2) · addressing modes (Dec 25 Q1B, QB 8) · register
+ organisation (QB 12) · instruction formats (QB 20) · hardwired CU and design methods (QB 13) · microprogrammed CU (Dec
+ 25 Q4A, QB 14) · hardwired vs microprogrammed (Jun 26 Q4B, QB 23) · horizontal vs vertical (Dec 25 Q6C) · microinstruction
+ sequencing and execution (QB 17) · RISC vs CISC (QB 23).
+
+
+
+3.1 8086 Processor               QQs3-1QQ
+
+
+
+
+A. Architecture of 8086                     Jun 26 Q5A · Dec 25 Q5A · QB 2      QQt14QQ
+
+
+
+
+Features: 16-bit microprocessor introduced by Intel in 1978 · 16-bit ALU, registers and data bus · 20-bit address bus
+→ 220 = 1 MB memory · 40-pin DIP, 5/8/10 MHz clock · 6-byte instruction queue for pipelining · memory
+segmentation · multiplexed address/data bus (AD15–AD0). The CPU is divided into two units that work in parallel:
+the Bus Interface Unit (BIU) and the Execution Unit (EU).
+
+         BUS INTERFACE UNIT (BIU)
+
+            Segment registers
+                                                                                                 Bus control logic             System bus (A19–A0, D15–D0)
+            CS — Code segment
+                                                             Σ                                memory & I/O interface
+            DS — Data segment                              adder
+            SS — Stack segment
+            ES — Extra segment                   20-bit physical address                                    6-byte instruction queue (FIFO)
+
+
+            IP — Instruction pointer                                                      1           2            3       4          5            6
+
+
+
+
+                                                                                                                                                       instruction bytes from queue
+
+         EXECUTION UNIT (EU)
+
+            General purpose registers                 Pointer & index                             Operand register                            Control system
+
+            AX = AH | AL                              SP — stack pointer                                                             Instruction register & decoder
+
+            BX = BH | BL                              BP — base pointer
+            CX = CH | CL                              SI — source index                             ALU (16-bit)
+                                                                                                                                   Flag register
+            DX = DH | DL                              DI — dest. index
+
+
+
+
+            16-bit internal data bus (connects registers, ALU, flags and BIU)
+
+
+
+
+                                                   Figure: Architecture (functional block diagram) of 8086
+
+Bus Interface Unit (BIU)
+   Provides the interface of 8086 to external memory and I/O devices; operates with respect to bus cycles
+   (memory read, I/O read, etc.).
+   Functions: generates the 20-bit physical address; fetches instructions from memory; transfers data to and from
+   memory and I/O; supports pipelining using the 6-byte queue.
+   Segment registers: CS (code), DS (data), SS (stack), ES (extra) — each holds the upper 16 bits of a segment's
+   starting address. E.g. CS = 4321H → code segment starts at 43210H.
+   Instruction Pointer (IP): offset of the next instruction within the code segment; next instruction at CS × 10H + IP.
+
+
+
+                                                                   COA Theory Study Guide · Page 21 of 55
+   Address generation circuit (Σ): physical address = segment × 10H + offset.
+   6-byte pre-fetch queue: FIFO holding the next 6 instruction bytes. The BIU fetches the next bytes while the EU
+   executes (pipelining). The BIU refills the queue when at least 2 bytes are empty; the queue is flushed on a
+   branch.
+
+Execution Unit (EU)
+   Fetches instructions from the queue, decodes and executes them; operates with respect to T-states (clock
+   cycles); asks the BIU for any external access.
+   General purpose registers AX, BX, CX, DX (each splits into 8-bit high/low halves).
+   Special purpose (pointer/index) registers: SP, BP, SI, DI.
+   ALU: 16-bit, performs 8/16-bit arithmetic and logic operations.
+   Operand register: temporary register used by the processor, not available to the programmer.
+   Instruction register and decoder: decodes the opcode and passes control information to the control circuit.
+   Flag register: 16-bit, 9 flags (6 status, 3 control).
+
+Need for memory segmentation
+
+   8086 has 20 address lines but 16-bit registers;                                                                      00000H
+   segmentation lets 16-bit registers address 1 MB                                            CS→
+
+   (segment × 10H + 16-bit offset).                                                                     Code segment
+
+   The 1 MB memory is divided into segments of up to                                          DS→
+
+   64 KB; four segments (code, data, stack, extra) are                                                  Data segment
+
+   active at a time.
+                                                                                              SS→
+   Keeps code, data and stack separate; programs                                                       Stack segment
+   become relocatable (only the segment register
+                                                                                              ES→
+   changes) and re-entrant.                                                                             Extra segment
+   Allows the address ability of the processor to be                                                                    FFFFFH
+   extended and supports multiprogramming.
+                                                                                          Figure 3.1: Segments in the 1 MB memory
+Physical address = Segment × 10H + Offset
+CS = 2000H, IP = 0350H → 20000H + 0350H = 20350H
+
+
+B. Register organisation of 8086             QB 12   QQt15QQ
+
+
+
+
+ Group                 Register                                Use
+
+ General purpose       AX (AH, AL) — accumulator               Arithmetic, logic, multiply/divide, I/O transfers
+
+                       BX (BH, BL) — base                      Holds base/offset address of data in memory
+
+                       CX (CH, CL) — count                     Loop counter (LOOP), shift/rotate count (CL), string repeat count
+
+                       DX (DH, DL) — data                      I/O port address; upper word of 32-bit result in MUL/DIV
+
+ Pointer and index     SP — stack pointer                      Offset of top of stack (with SS)
+
+                       BP — base pointer                       Random access to data in the stack (with SS)
+
+                       SI — source index                       Source offset in string operations (with DS)
+
+                       DI — destination index                  Destination offset in string operations (with ES)
+
+ Segment               CS, DS, SS, ES                          Base of code, data, stack and extra segments
+
+ Special               IP                                      Offset of next instruction in CS
+
+ Flags                 Flag register                           Status of result and processor control
+
+
+
+
+                                                     COA Theory Study Guide · Page 22 of 55
+                      15                             11                10     9     8        7      6             4          2           0
+
+                                                    OF                 DF     IF   TF       SF      ZF           AF         PF          CF
+
+                    unused bits are blank
+
+                                                                        Figure 3.2: Flag register of 8086
+
+Status (condition) flags: CF carry/borrow out of MSB · PF parity — set if the low byte of the result has an even
+number of 1s · AF auxiliary carry from bit 3 to bit 4 (BCD) · ZF zero result · SF sign = MSB of result · OF signed
+overflow (e.g. 100 + 50 in bytes, result out of −128…127). Control flags: TF trap — single-step debugging · IF interrupt
+enable for INTR · DF direction — 0 = string auto-increment, 1 = auto-decrement.
+
+C. Instruction formats of 8086                     QB 20     QQt16QQ
+
+
+
+
+8086 instructions are 1 to 6 bytes long. An instruction may contain: opcode, direction bit (D), word bit (W), MOD,
+REG, R/M fields, displacement (0–2 bytes) and immediate data (0–2 bytes).
+
+                    Byte 1                          Byte 2                           Bytes 3–4 (optional)             Bytes 5–6 (optional)
+
+               Opcode (6)            D   W   MOD      REG                   R/M         Disp. low        Disp. high      Data low      Data high
+
+
+             MOD: 00 = memory, no displacement (R/M = 110: direct address) · 01 = 8-bit disp. · 10 = 16-bit disp. · 11 = register mode
+             REG (W = 1): AX 000, CX 001, DX 010, BX 011, SP 100, BP 101, SI 110, DI 111
+
+
+                                                    Figure 3.3: General instruction format of 8086
+
+   Opcode (6 bits): specifies the operation (MOV, ADD …).
+   D (direction): 1 = the REG field is the destination; 0 = REG is the source.
+   W (word): 1 = word (16-bit) operation; 0 = byte operation.
+   MOD (2 bits): whether the operand is in a register or memory and the displacement size.
+   REG (3 bits): one register operand. R/M (3 bits): the other operand — register or memory addressing
+   combination.
+
+ Length      Contents                                                                                      Example
+
+ 1 byte      Opcode only (implied/register operand)                                                        CLC, INC AX
+
+ 2 bytes     Opcode + MOD-REG-R/M, register-to-register                                                    MOV AX, BX = 8B C3
+
+ 3 bytes     + 8-bit displacement                                                                          MOV AX, [BX+05H]
+
+ 4 bytes     + 16-bit displacement                                                                         MOV AX, [BX+1234H]
+
+ 5 bytes     16-bit displacement + 8-bit immediate data                                                    MOV BYTE PTR [BX+1234H], 56H
+
+ 6 bytes     16-bit displacement + 16-bit immediate data                                                   MOV WORD PTR [BX+1234H], 5678H
+
+Encoding example: MOV AX, BX → opcode 100010, D = 1, W = 1 → 10001011 = 8BH; MOD = 11, REG = AX (000), R/M = BX
+(011) → 11000011 = C3H. Machine code: 8B C3.
+
+D. Instruction cycle       QQt17QQ
+
+
+
+
+The instruction cycle is the sequence of steps the processor performs to execute one instruction. It consists of
+sub-cycles: fetch, indirect/operand fetch, execute and interrupt.
+
+
+
+
+                                                                       COA Theory Study Guide · Page 23 of 55
+                                  Start
+                                                                                                    1. Fetch: MAR ← PC; MBR ← M[MAR]; IR ← MBR; PC ← PC
+                                                                                                       + 1 (8086: IP updated; BIU prefetches into the
+                     Fetch: MAR ← PC, MBR ← M[MAR]
+                         IR ← MBR, PC ← PC + 1                                                         queue).
+                                                                                                    2. Decode: the control unit interprets the opcode and
+                   Decode opcode and addressing mode
+                                                                                                        addressing mode.
+                                                                                                    3. Operand fetch (indirect cycle): calculate the
+                                Memory                 Yes           Operand fetch:
+                               operand ?                           compute EA, read                    effective address and read operands from memory
+                                      No                                                               if required.
+                           Execute instruction                                                      4. Execute: ALU performs the operation.
+                                                                                                    5. Write back / store: result stored in register or
+                        Store / write back result
+                                                                                                        memory.
+                                                                                                    6. Interrupt cycle: if an interrupt is pending and
+             No                                        Yes
+                                Interrupt
+                               pending ?
+                                                                    Interrupt cycle:
+                                                                    save PC, load ISR                  enabled, save PC (on stack) and load the address of
+                                                                                                        the interrupt service routine.
+                                                                                                   In 8086 the BIU performs fetch while the EU performs
+                  Figure 3.4: Instruction cycle flowchart                                          decode and execute, so fetch of the next instruction
+                                                                                                   overlaps execution of the current one.
+
+E. Addressing modes of 8086                                    Dec 25 Q1B · QB 8        QQt18QQ
+
+
+
+
+The different ways in which a source operand is denoted in an instruction are called addressing modes. For
+memory operands, the effective address (EA = offset) is calculated, and physical address = segment × 10H + EA (DS
+by default; SS when BP is used).
+
+ Addressing mode                                             Operand / EA                             Example                      Meaning
+
+ 1. Immediate                                                Data in the instruction                  MOV AX, 10ABH                AH = 10H, AL = ABH
+
+ 2. Register                                                 Data in a register                       MOV AX, CX                   AX ← CX
+
+ 3. Direct                                                   EA given in instruction                  MOV AH, [1000H]              AH ← [DS:1000H]
+
+ 4. Register indirect                                        EA = BX / BP / SI / DI                   MOV AX, [BX]                 AX ← [DS:BX]
+
+ 5. Indexed                                                  EA = SI / DI + disp                      MOV AX, [SI+05]              AX ← [DS:SI+05]
+
+ 6. Based                                                    EA = BX / BP + disp                      MOV AX, [BP+2]               AL ← [BP+2], AH ← [BP+3]
+                                                                                                                                   (SS)
+
+ 7. Based indexed                                            EA = base + index                        MOV AX, [BX+SI]              AL ← [BX+SI], AH ←
+                                                                                                                                   [BX+SI+1]
+
+ 8. Based indexed with                                       EA = base + index + disp                 MOV AX, [BX+SI+06]           AX ← [DS:BX+SI+06]
+ displacement
+
+ 9. String                                                   Source DS:SI, destination                MOVSB                        SI, DI auto inc/dec (DF)
+                                                             ES:DI
+
+ 10. I/O port                                                Port number direct or in DX              IN AL, 80H / IN AL, DX       AL ← port
+
+ 11. Relative                                                IP + signed displacement                 JNZ NEXT                     Branch if ZF = 0
+
+ 12. Implied                                                 Operand implied by opcode                CLC, STC                     CF = 0 / CF = 1
+
+Example: DS = 3000H, BX = 0200H, SI = 0010H: MOV AX, [BX+SI+05H] → EA = 0215H, physical address = 30000H +
+0215H = 30215H.
+
+
+
+
+                                                                              COA Theory Study Guide · Page 24 of 55
+3.2 Control Unit       QQs3-2QQ
+
+
+
+
+A. Instruction interpretation and sequencing                    QQt19QQ
+
+
+
+
+Instruction interpretation is the process by which the control unit examines the instruction in IR (opcode,
+addressing mode, operands) and generates the sequence of micro-operations (register transfers) and control
+signals needed to execute it. Instruction sequencing decides which instruction is executed next: normally the next
+sequential instruction (PC ← PC + 1), or a new address loaded into PC by a branch, jump, call, return or interrupt.
+
+ Step             Micro-operations (fetch)                                                                         Control signals
+
+ T1               MAR ← PC                                                                                         PCout, MARin
+
+ T2               MBR ← M[MAR], PC ← PC + 1                                                                        Read, PC increment
+
+ T3               IR ← MBR                                                                                         MBRout, IRin
+
+The control unit's inputs are the clock, the instruction register, the flags and control signals from the bus; its
+outputs are control signals within the CPU and control signals to the bus. It can be implemented in two ways:
+hardwired or microprogrammed.
+
+B. Hardwired control unit and its design methods                                     QB 13      QQt20QQ
+
+
+
+
+In a hardwired control unit, the control signals are generated by fixed digital logic — gates, flip-flops, decoders and
+counters. The instruction decoder decodes the opcode in IR into one active line; the step counter and step decoder
+generate timing signals T1, T2 …; the encoder combines these with flags and external inputs to produce the control
+signals. Fast, but difficult to modify.
+
+                                             Instruction register                                  CLK → Step counter
+
+
+
+                                         Instruction decoder                                              Step decoder
+
+                                                                             Flags, external inputs
+
+
+                                                             Encoder / fixed logic circuit
+                                                                          (gates, flip-flops)
+
+
+
+
+                                                                          Control signals
+
+
+
+                                                             Hardwired control unit
+
+Design methods
+ 1. State-table method: the control unit is treated as a sequential circuit. A state table lists, for every state and
+    every input (opcode, flags), the next state and the control signals to be activated. The circuit is then designed
+    from the table using classical sequential-circuit design. Systematic, but the table becomes huge for a large
+    instruction set and the circuit is hard to modify.
+ 2. Delay-element method: a chain of delay elements (D flip-flops) is used; a single "1" (token) moves along the
+    chain, and the output of each element enables the control signals of one step. Branches are made with
+    OR/AND gates at the junctions. Simple to visualise, but needs many delay elements.
+ 3. Sequence-counter method: a modulo-n counter driven by the clock, followed by a decoder, produces timing
+      signals T1 … Tn (one per step). Each control signal = OR of (Ti AND instruction-decoder output AND flag). Uses
+      fewer flip-flops; most commonly used.
+ 4. PLA method: the encoder logic is implemented as a Programmable Logic Array (AND–OR arrays), making the
+    design regular and easier to change.
+
+
+
+
+                                                       COA Theory Study Guide · Page 25 of 55
+              Delay elements (token passes along)
+                                                                                                                                                           T1
+      Start      D                D                   D                                                                   Mod-n                            T2
+                                                                                                    CLK                                      Decoder
+                                                                                                                          counter                      ⋮
+                                                                                                                                                           Tn
+
+                      step 1           step 2               step 3                                    Control signal = Σ (Ti · Ij · flags)
+
+              Figure 3.5: Delay-element method
+                                                                                                          Figure 3.6: Sequence-counter method
+
+
+C. Microprogrammed control unit                           Dec 25 Q4A · QB 14    QQt21QQ
+
+
+
+
+In a microprogrammed control unit, the control signals for each step are stored as a control word
+(microinstruction) in a special memory called the control memory / control store. A sequence of microinstructions
+that executes one machine instruction is a microprogram (microroutine). The control unit fetches
+microinstructions one by one; the bits of each microinstruction generate the control signals.
+
+
+                          Instruction register (IR)
+                             Opcode | Address
+
+                                        opcode
+
+                         Microinstruction address               status flags from execution units
+                        generation unit (sequencer)
+
+
+                                                                                                                    Control signals
+
+                       Control address register (CAR)
+                                                                               Control store
+                                                                             (microprograms)                       Decoders DEC1 … DECp
+
+                                  Decoder
+
+
+
+
+                                                                µIR         Operation part                Control field              Address field
+
+                     control & address fields → next address
+
+
+                                            Figure: Organisation of a microprogrammed control unit
+
+   Instruction register: its opcode gives the starting address of the microprogram.
+   Microinstruction address generation unit (sequencer): loads the starting address and generates the next
+   address (CAR + 1, branch, mapping, return).
+   Control address register (CAR / µIAR): holds the address of the current microinstruction.
+   Decoder and control store: the decoder selects the addressed word of the ROM control store.
+   Microinstruction register (µIR / CDR): holds the microinstruction — operation part, control field, address field.
+   Decoders DEC1…DECp: decode encoded fields into the actual control signals.
+Working: (1) opcode → sequencer → starting address in CAR; (2) microinstruction read into µIR; (3) operation part
+decoded → control signals issued; (4) control and address fields + status flags → next address; (5) at the end of the
+microprogram, control returns to the fetch microprogram.
+
+D. Microinstruction sequencing and execution                                  QB 17       QQt22QQ
+
+
+
+
+Microinstruction sequencing is the task of generating the address of the next microinstruction. The address
+sequencer (next-address generator) can select one of: (1) increment CAR (next sequential microinstruction), (2)
+branch to an address given in the microinstruction (unconditional or depending on status bits), (3) mapping from
+the opcode to the start of a routine, (4) subroutine call/return using a subroutine register (SBR).
+
+
+
+
+                                                               COA Theory Study Guide · Page 26 of 55
+                                  Instruction code                                                                              Status bits
+
+                                                        CAR + 1 (call)
+
+
+                                   Mapping logic                  Subroutine reg. (SBR)                                         Branch logic
+
+                                                                                                      branch address
+
+                                                                                                  select
+                                                Multiplexer (next address)
+
+
+
+
+                  Incrementer                               CAR
+
+
+
+
+                                                      Control memory                                                   CD, BR
+
+
+
+                                                                                          Micro-ops             CD | BR                 AD
+
+
+
+                                     Figure 3.7: Microinstruction address sequencing (next-address generation)
+
+Microinstruction format: | Micro-operation fields | CD (condition) | BR (branch type) | AD (address) |.
+Common branch types: JMP (CAR ← AD if condition true, else CAR + 1), CALL (SBR ← CAR + 1, CAR ← AD), RET (CAR ←
+SBR), MAP (CAR ← mapping of opcode).
+
+Sequencing techniques (by format)
+   Two address fields: each microinstruction contains two next addresses; a multiplexer chooses based on a
+   condition. Simple and fast but wide microinstructions.
+   Single address field: one branch address; options are CAR + 1, the branch address or the mapped address.
+   Narrower.
+   Variable format: one bit tells whether the microinstruction contains control signals or a branch address.
+   Shortest words, but a branch costs an extra microinstruction.
+
+Microinstruction execution
+Each microinstruction cycle has two parts: fetch — read the microinstruction from control memory at CAR into µIR;
+and execute — the micro-operation fields are decoded and the control signals act on the datapath (register
+transfers, ALU operation, memory read/write), while the sequencer computes the next CAR. Control fields can be
+unencoded (horizontal) or encoded (vertical).
+
+E. Micro programs   QQt23QQ
+
+
+
+
+A microprogram is the sequence of microinstructions stored in control memory that implements machine
+instructions. The control memory contains a fetch routine (common to all instructions) and one execution routine
+for each machine instruction.
+
+ Routine                      Address                    Microinstruction (symbolic)                                                  Next address
+
+ FETCH                        64                         MAR ← PC                                                                     next (CAR + 1)
+
+                              65                         MBR ← M[MAR], PC ← PC + 1                                                    next
+
+                              66                         IR ← MBR                                                                     MAP (opcode)
+
+ ADD R1, R2                   0                          Y ← R1                                                                       next
+
+                              1                          Z ← Y + R2 (ALU add)                                                         next
+
+                              2                          R1 ← Z                                                                       JMP FETCH
+
+
+
+
+                                                               COA Theory Study Guide · Page 27 of 55
+F. Horizontal and vertical microinstructions                             Dec 25 Q6C        QQt24QQ
+
+
+
+
+                   Horizontal
+
+                        1 0 0 1 1 0 0 0 1 0 1 0 … (one bit per control line)                            Condition                   Next address
+
+
+                   Vertical
+
+                          F1 (3 bits)          F2 (3 bits)          F3 (2 bits)                         Condition                   Next address
+
+
+                                            Figure: Horizontal and vertical microinstruction formats
+
+ Point                                  Horizontal microinstruction                                                           Vertical microinstruction
+
+ Encoding                               One bit per control signal (unencoded)                                                Signals encoded in fields
+
+ Word length                            Long (64–128 bits)                                                                    Short (16–32 bits)
+
+ Decoders                               Not required                                                                          Required
+
+ Speed                                  Faster                                                                                Slower (decoding delay)
+
+ Parallelism                            High                                                                                  Low
+
+ Control memory size                    Wider words                                                                           Narrower words
+
+
+G. Hardwired vs microprogrammed control unit                                        Jun 26 Q4B · QB 23(i)   QQt25QQ
+
+
+
+
+ Parameter                              Hardwired                                                                     Microprogrammed
+
+ Control signal generation              Fixed combinational logic                                                     Microinstructions in control memory
+
+ Speed                                  Faster                                                                        Slower (control-memory fetch)
+
+ Flexibility / modification             Redesign hardware                                                             Change the microprogram
+
+ Design complexity                      Complex for large instruction sets                                            Systematic, easier
+
+ Implementation                         Gates, flip-flops, decoders                                                   ROM/RAM control store
+
+ Instruction set                        RISC (simple)                                                                 CISC (complex)
+
+ Control memory                         Not used                                                                      Required
+
+ Power                                  Less                                                                          More
+
+ Examples                               RISC processors, embedded controllers                                         Intel x86 family
+
+
+ Remember: Hardwired = a music box (tune fixed in metal, fast). Microprogrammed = a piano roll (change the roll to
+ change the tune, slower but flexible).
+
+
+
+3.3 RISC and CISC Architectures                              QB 23(ii)   QQs3-3QQ
+
+
+
+
+CISC (Complex Instruction Set Computer): a large set of complex instructions, many addressing modes and
+variable-length instructions, so a task needs fewer instructions; uses microprogrammed control. Examples: Intel
+x86, VAX, 8086.
+RISC (Reduced Instruction Set Computer): a small set of simple, fixed-length instructions, most executing in one
+clock cycle; only LOAD and STORE access memory; many registers; hardwired control; designed for efficient
+pipelining. Examples: ARM, MIPS, SPARC, RISC-V.
+
+
+
+
+                                                             COA Theory Study Guide · Page 28 of 55
+ Point                              RISC                                    CISC
+
+ Instruction set                    Small, simple                           Large, complex
+
+ Instruction length                 Fixed                                   Variable
+
+ Cycles per instruction             Mostly one                              Multiple
+
+ Addressing modes                   Few                                     Many
+
+ Memory access                      Only LOAD/STORE                         Most instructions can access memory
+
+ Registers                          Many (32 or more)                       Few
+
+ Control unit                       Hardwired                               Microprogrammed
+
+ Pipelining                         Easy, efficient                         Difficult
+
+ Code size                          Larger                                  Smaller
+
+ Emphasis                           Software (compiler)                     Hardware
+
+Design issues
+     Instruction set complexity vs speed: complex instructions reduce program size but lengthen the clock cycle and
+     control logic; simple instructions allow a faster clock and pipelining.
+     Register usage: RISC uses large register files (register windows) to reduce memory accesses; compiler register
+     allocation is critical.
+     Memory access: load/store architecture simplifies pipelining; CISC memory-to-memory operations complicate
+     it.
+     Control unit: hardwired (fast) for RISC vs microprogrammed (flexible) for CISC.
+     Pipelining and hazards: fixed-length, simple instructions make pipelining and hazard handling (delayed branch,
+     forwarding) easier.
+     Compiler support: RISC depends on optimising compilers; CISC narrows the "semantic gap" between high-level
+     languages and machine code.
+     Code density and memory cost: CISC programs are smaller; RISC programs need more memory but modern
+     memory is cheap.
+
+
+Practice Questions — Chapter 3 (numericals)
+ 1. CS = 3000H and IP = 1234H. Find the physical address of the next instruction.
+ 2. CS = 1A2BH and IP = 3C4DH. Find the physical address.
+ 3. DS = 2100H, BX = 0500H, SI = 0020H. Find EA and physical address for MOV AX, [BX+SI+10H].
+ 4. SS = 4000H, BP = 0100H. Find the physical address accessed by MOV AX, [BP+04H] and name the addressing
+    mode.
+ 5. DS = 1000H. Find the physical address for MOV AL, [2345H] and name the addressing mode.
+ 6. If DS = 7000H, what is the range of physical addresses in the data segment?
+ 7. Find the machine code of MOV AX, BX (opcode of MOV reg/mem ↔ reg = 100010).
+
+Answer key
+
+ Q     Answer
+
+ 1     30000H + 1234H = 31234H
+
+ 2     1A2B0H + 3C4DH = 1DEFDH
+
+ 3     EA = 0500H + 0020H + 10H = 0530H; PA = 21000H + 0530H = 21530H (based indexed with displacement)
+
+
+
+
+                                                 COA Theory Study Guide · Page 29 of 55
+4   EA = 0104H; PA = 40000H + 0104H = 40104H (based addressing, SS default for BP)
+
+5   PA = 10000H + 2345H = 12345H (direct addressing)
+
+6   70000H to 7FFFFH (64 KB)
+
+7   D = 1, W = 1 → 8BH; MOD = 11, REG = 000 (AX), R/M = 011 (BX) → C3H; code 8B C3
+
+
+
+
+                                               COA Theory Study Guide · Page 30 of 55
+Chapter 4 · Memory System Organisation                                                                                              QQc4QQ
+
+
+
+
+ Syllabus: 4.1 Memory system: introduction to memory and memory parameters, classification of primary and secondary
+ memories, types of RAM and ROM, memory hierarchy and characteristics · 4.2 Virtual memory: segmentation and paging ·
+ 4.3 Cache memory: concept, hierarchy (L1, L2, L3), mapping techniques, cache coherency and technique to resolve it · 4.4
+ Interleaved and associative memory.
+ Asked in exams: characteristics of memory (Jun 26 Q1C, QB 4) · memory hierarchy (Dec 25 Q2B, QB 24) · cache mapping (Jun
+ 26 Q4A, Dec 25 Q3A numerical, QB 6) · associative memory (Jun 26 Q1D, Dec 25 Q1C, QB 11) · interleaved memory (QB 11) ·
+ virtual memory, paging, segmentation (QB 10) · SRAM vs DRAM (QB 23) · cache coherency (QB 24).
+
+
+
+4.1 Memory System           QQs4-1QQ
+
+
+
+
+A. Memory and memory parameters                       QQt26QQ
+
+
+
+
+Computer memory stores data and instructions for the CPU. It is organised as a hierarchy from fast, small units
+(registers, cache) to large, slow ones (main memory, secondary storage). Memory parameters are the measurable
+values used to judge how well a memory performs:
+   Capacity: amount of data the unit can hold — expressed as word size (bits per word, e.g. 32 or 64) × number of
+   words (e.g. 4K × 16 = 4096 words of 16 bits).
+   Unit of transfer: number of bits moved in one read/write — for internal memory usually one word; for external
+   memory larger blocks or pages.
+   Access time (TA, latency): time from sending the address to the memory until the data is read or written.
+   Memory cycle time (TC): access time + recovery time before the next access can start; TC ≥ TA.
+   Transfer rate (bandwidth): rate at which data moves into or out of the memory (MB/s, GB/s); for RAM = 1 / TC.
+
+B. Classification of primary and secondary memories                                     QQt27QQ
+
+
+
+
+                                                                           Computer memory
+
+
+
+
+                                          Primary (main) memory                                                 Secondary (auxiliary) memory
+
+
+
+
+                           RAM                          ROM                                          Magnetic             Optical            Flash / SSD
+
+
+                    SRAM               DRAM   MROM, PROM, EPROM, EEPROM                           HDD, tape · CD, DVD · pen drive, SSD
+
+
+
+                                                                Figure 4.1: Classification of memory
+
+ Point               Primary memory                                                                Secondary memory
+
+ Access by CPU       Directly accessed                                                             Accessed through I/O controllers
+
+ Speed               Fast                                                                          Slow
+
+ Volatility          RAM volatile (ROM non-volatile)                                               Non-volatile
+
+ Capacity            Small (GB)                                                                    Large (TB)
+
+ Cost per bit        High                                                                          Low
+
+ Holds               Programs and data currently in use                                            Permanent storage of OS, programs and files
+
+ Examples            RAM, ROM, cache                                                               HDD, SSD, CD/DVD, tape
+
+
+
+
+                                                                  COA Theory Study Guide · Page 31 of 55
+C. Types of RAM and ROM              QB 23(iv)   QQt28QQ
+
+
+
+
+RAM (Random Access Memory) allows any location to be read or written directly, in any order, in the same time (e.g.
+location 11111111 is reached without scanning from 00000000). It holds the temporary data of running programs
+and is volatile. Two types:
+   DRAM (Dynamic RAM): stores each bit as charge on a capacitor (1 transistor + 1 capacitor per bit). The capacitor
+   leaks, so a 1 slowly turns into 0; a refresh circuit must periodically rewrite the data (refreshing). Dense and
+   cheap — used for main memory.
+   SRAM (Static RAM): stores each bit in a bistable flip-flop (6 transistors). No refresh needed while powered;
+   faster but costlier and less dense — used for cache.
+
+ Point                                SRAM                                                                     DRAM
+
+ Storage element                      Flip-flop (6 transistors)                                                Capacitor + 1 transistor
+
+ Refresh                              Not needed                                                               Needed periodically
+
+ Speed                                Faster                                                                   Slower
+
+ Density                              Low                                                                      High
+
+ Cost per bit                         High                                                                     Low
+
+ Power                                Less (no refresh)                                                        More (refresh circuit)
+
+ Used as                              Cache memory                                                             Main memory
+
+ROM (Read Only Memory) is non-volatile; contents are retained without power (e.g. BIOS, boot program). Types:
+ 1. MROM (mask ROM): contents programmed by the manufacturer during fabrication; cannot be erased or
+   rewritten by the user.
+ 2. PROM (programmable ROM): bought blank (all 1s) and programmed once by the user with a PROM burner;
+    cannot be changed afterwards — one-time programmable (OTP).
+ 3. EPROM (erasable PROM): programmed like a PROM but can be erased by strong ultraviolet light through a
+    quartz window (whole chip) and reprogrammed many times; useful during development.
+ 4. EEPROM (electrically erasable PROM): erased and rewritten electrically, byte by byte, without removing it from
+   the circuit; higher cost and slower writes than RAM.
+ 5. Flash memory: a type of EEPROM erased in blocks; used in pen drives, SSDs, memory cards.
+
+D. Memory hierarchy         Dec 25 Q2B · QB 24(ii)         QQt29QQ
+
+
+
+
+The memory hierarchy organises memories so that access time is minimised while cost stays low. It is based on
+locality of reference: temporal (recently accessed items are likely to be accessed again) and spatial (items near a
+recently accessed item are likely to be accessed).
+
+
+                                                                                    Registers
+
+
+                                                                              Cache (L1–L3), SRAM
+
+
+                         Speed ↑
+                        Cost/bit ↑                                           Main memory — DRAM                          Capacity ↑
+                                                                                                                         Access time ↑
+
+                                                                     Secondary memory — magnetic disk, SSD
+
+
+
+                                                                      Tertiary — magnetic tape, optical disk
+
+
+
+
+                                                                        Figure: Memory hierarchy
+
+
+
+
+                                                             COA Theory Study Guide · Page 32 of 55
+ Level                 Technology                            Typical access time                         Typical capacity   Cost per bit
+
+ 0 · Registers         Flip-flops in CPU                     ~0.5–1 ns                                   < 1–2 KB           Highest
+
+ 1 · Cache             SRAM                                  ~1–10 ns                                    MBs (L1–L3)        Very high
+
+ 2 · Main memory       DRAM                                  ~50–100 ns                                  8–64 GB+           Moderate
+
+ 3 · Secondary         SSD / HDD                             ~50–100 µs (SSD), 5–10 ms (HDD)             512 GB–16 TB       Low
+
+ 4 · Tertiary          Optical disk, magnetic tape           Seconds to minutes                          TB–PB              Lowest
+
+Moving down the hierarchy: (a) cost per bit decreases, (b) capacity increases, (c) access time increases, (d)
+frequency of access by the CPU decreases.
+
+E. Characteristics of memory               Jun 26 Q1C · Dec 25 Q2B · QB 4   QQt30QQ
+
+
+
+
+ 1. Location: CPU (registers, small cache), internal/main (RAM, ROM — directly accessed by CPU),
+    external/secondary (disks, tapes — accessed through device controllers).
+ 2. Capacity: word size × number of words, e.g. 4K × 16 = 4096 words of 16 bits.
+ 3. Unit of transfer: maximum bits read or written at a time — word size for main memory; larger blocks for
+   external memory.
+ 4. Access method: random access (any location, same time — RAM); serial/sequential access (predetermined
+    sequence — tape); semi-random / direct access (each track reached directly, serial within the track — hard disk);
+    associative access (by content — cache, TLB).
+ 5. Performance: access time, memory cycle time (access time + recovery time) and transfer rate.
+ 6. Physical type: semiconductor (RAM), magnetic surface (hard disk, tape), optical (CD/DVD).
+ 7. Physical characteristics: volatile / non-volatile; erasable (RAM) / non-erasable (ROM).
+ 8. Organisation: physical arrangement of bits to form words (e.g. 2D, 2½D organisation, interleaving).
+
+ Remember the 8 characteristics: "Lazy Cats Usually Avoid Playing Past Plenty O'clock" — Location, Capacity, Unit of
+ transfer, Access method, Performance, Physical type, Physical characteristics, Organisation.
+
+
+
+4.2 Virtual Memory: Paging and Segmentation                                           QB 10   QQs4-2QQ
+
+
+
+
+Virtual memory is a memory-management technique implemented with both hardware (MMU) and software (OS). It
+maps the addresses used by a program — virtual (logical) addresses — into physical addresses in main memory,
+and keeps the parts of a program not currently needed on disk. A program can therefore be larger than the
+physical memory.
+Benefits: large programs can be written (huge virtual space); less I/O and easier swapping; more programs fit in
+physical memory at once. Disadvantages: applications run slower when pages must be brought from disk;
+switching between applications takes longer; uses hard-disk space; can reduce stability (thrashing).
+
+A. Paging    QQt31QQ
+
+
+
+
+   The process (logical) address space is divided into fixed-size blocks called pages (size a power of 2, e.g. 512 B –
+   8 KB); main memory is divided into blocks of the same size called frames.
+   Logical address = page number (p) + page offset (d); physical address = frame number (f) + offset (d).
+   A page table (page map table) stores the frame number for every page, with a valid bit. A TLB (translation look-
+   aside buffer, an associative memory) caches recent translations.
+   If the page is not in memory (valid bit = 0) a page fault occurs: the OS brings the page from disk into a free
+   frame (replacing a page if necessary), updates the table and restarts the instruction.
+
+
+
+
+                                                      COA Theory Study Guide · Page 33 of 55
+                   CPU: logical address                      Page table                               Physical address
+
+
+
+
+                            p         d                             page 0 → f 3                              f              d
+
+                                                                    page 1 → disk
+
+                                                                     page p → f
+
+                                                                     page 3 → f 1
+
+
+                                                                                                                           frame f
+
+                     Physical address = f × page size + d
+                                                                                                                     Main memory
+
+
+
+                                                            Figure 4.2: Address translation in paging
+
+Advantages: no external fragmentation; simple to implement; swapping is easy because pages and frames are
+equal. Disadvantages: internal fragmentation in the last page; page table needs extra memory; two memory
+accesses per reference without a TLB.
+
+B. Segmentation         QQt32QQ
+
+
+
+
+   The program is divided into variable-size segments, one for each logical unit — main program, functions, stack,
+   data structures. Each segment is a separate logical address space.
+   Logical address = segment number (s) + offset (d). The OS keeps a segment table with the base (starting
+   address) and limit (length) of every segment.
+   If d < limit, physical address = base + d; otherwise a segmentation fault (trap) occurs.
+   Segments are loaded into non-contiguous memory, each segment in a contiguous block.
+
+                      Logical address                             Segment table
+
+                                  s       d                 seg | limit | base
+
+                                                                                                                     yes             physical
+                                                                  s | limit | base               d < limit?                      +
+
+
+                                                                                                              base
+
+                                                                                                          no → trap (addressing error)
+
+
+
+                                                       Figure 4.3: Address translation in segmentation
+
+C. Difference between paging and segmentation                                     QQt33QQ
+
+
+
+
+ Point                                        Paging                                               Segmentation
+
+ Division of program                          Fixed-size pages                                     Variable-size logical segments
+
+ Decided by                                   Hardware / OS (page size)                            Programmer / compiler (logical units)
+
+ Logical address                              Page number + offset                                 Segment number + offset
+
+ Table                                        Page table (frame numbers)                           Segment table (base and limit)
+
+ Fragmentation                                Internal                                             External
+
+ Visible to programmer                        No                                                   Yes
+
+ Sharing and protection                       Harder (per page)                                    Easier (per logical segment)
+
+ Speed                                        Faster                                               Slower
+
+
+
+
+                                                                 COA Theory Study Guide · Page 34 of 55
+4.3 Cache Memory                     QQs4-3QQ
+
+
+
+
+A. Concept of cache memory                                          QB 24(iii)      QQt34QQ
+
+
+
+
+Cache is a small, very fast SRAM memory placed between the CPU and main memory. It holds copies of the most
+frequently used blocks of main memory, so that most CPU requests are served at cache speed (locality of
+reference). Main memory is divided into blocks; the cache into lines of the same size, each with a tag that
+identifies which block it holds.
+
+                                Start: CPU sends address
+                                                                                                                          Cache hit: the requested word is found in the cache
+                                                                                                                          → delivered immediately.
+                               Search cache (compare tags)
+                                                                                                                          Cache miss: not in cache → the whole block
+                                                                                                                          containing the word is brought from main memory
+                                                                   Yes      Deliver word
+                                                Hit ?
+                                                                            from cache                                    into a cache line (and the word sent to the CPU).
+                                                    No                                                                    Hit ratio h = number of hits / total references; miss
+                               Access main memory for the                                                                 ratio = 1 − h.
+                                block containing the word
+
+                                                                                                                          Average access time: Tavg = h·Tc + (1 − h)(Tc + Tm)
+                              Allocate a cache line (replace
+                                if needed) and load block
+                                                                                                                          (look-through), or h·Tc + (1 − h)Tm (simultaneous
+                                                                                                                          access).
+                                    Deliver word to CPU                                                                   Replacement algorithms (associative / set-
+                                                                                                                          associative): LRU, FIFO, LFU, random.
+                                                Done
+                                                                                                                          Write policies: write-through — every write updates
+                                                                                                                          cache and main memory; write-back — only the
+                    Figure 4.4: Cache read operation                                                                      cache is updated and the line is marked dirty;
+                                                                                                                          memory is updated when the line is replaced.
+                                                                                                                   Example: h = 0.9, Tc = 10 ns, Tm = 100 ns
+                                                                                                                   Tavg = 0.9 × 10 + 0.1 × 110 = 20 ns
+
+
+B. Cache hierarchy (L1, L2, L3)                          QQt35QQ
+
+
+
+
+                                                                                                                     Level     Location / size                       Speed
+       Processor chip
+
+                    Core 1                                               Core 2                                      L1        Inside each core; split into          Fastest (1–4
+             L1-I            L1-D                              L1-I               L1-D
+                                                                                                                               instruction and data caches; 32–64    cycles)
+                                                                                                                               KB each
+                L2 (private)                                        L2 (private)
+                                                                                                                     L2        Per core (or shared by a pair); 256   ~10 cycles
+                             L3 (shared by all cores)
+                                                                                                                               KB – 2 MB
+
+                                                                                                                     L3        Shared by all cores on the chip;      ~30–50
+                                                                                                                               several MB (e.g. 8–64 MB)             cycles
+                             Main memory (DRAM)
+                                                                                                                   On an L1 miss the request goes to L2, then L3, then main
+                                                                                                                   memory. Multilevel caches reduce the miss penalty and
+                      Figure 4.5: Multilevel cache
+                                                                                                                   give a high overall hit ratio.
+
+
+
+
+                                                                                              COA Theory Study Guide · Page 35 of 55
+C. Cache mapping techniques                    Jun 26 Q4A · Dec 25 Q3A · QB 6      QQt36QQ
+
+
+
+
+             Direct                                    Fully associative                            2-way set-associative
+             Main memory              Cache               Main memory             Cache              Main memory               Cache
+                  B0
+                  B1                      L0                                                 L0                                  Set 0 L0
+                  B2                      L1                                                 L1                                   Set 0 L1
+                                                            B0 … B7                                    B0 … B7
+                  B3                      L2                                                 L2                                   Set 1 L0
+                  B4                                          B4                                          B4
+                                          L3                                                 L3                                   Set 1 L1
+                  B5
+                  B6
+                  B7
+             B0, B4 → only L0 (j mod 4)                   B4 → any line                              B4 → set (4 mod 2) = 0, either line
+
+
+                           Figure: Placement of block B4 (8 memory blocks, 4 cache lines) under the three techniques
+
+1. Direct mapping: each main-memory block maps to exactly one cache line: i = j mod m (i = line number, j = block
+number, m = number of lines). Address: | Tag | Line | Word |. Advantages: simple, inexpensive, one tag
+comparison, fast. Disadvantage: if two frequently used blocks map to the same line they repeatedly replace each
+other (thrashing / conflict misses).
+2. Associative mapping: a block can be loaded into any line. Address: | Tag | Word |; the tag is the block number.
+All tags are compared in parallel. Advantages: flexible, highest hit ratio. Disadvantages: complex, costly circuitry for
+parallel comparison; needs a replacement algorithm.
+3. Set-associative mapping (k-way): lines are grouped into v sets of k lines; block j maps to set j mod v and can
+occupy any line in it. Address: | Tag | Set | Word |. Combines the advantages of both; 2-way and 4-way are most
+common. (k = 1 → direct mapping; v = 1 → fully associative.)
+
+Address-format calculation (Dec 2025 Q3A): 64 MB main memory, 32 KB cache, 8-byte lines
+
+ Quantity                                        Calculation                                                   Bits
+
+ Main memory = 64 MB                             64 MB = 26 × 220 = 226 bytes                                               26-bit address
+
+ Block / line size = 8 B                         8 = 23                                                                3 (word / byte offset)
+
+ Cache = 32 KB                                   32 KB = 25 × 210 = 215 bytes                                                       —
+
+ Number of cache lines                           215 / 23 = 212 = 4096 lines                                                    12 (line)
+
+ Main memory blocks                              226 / 23 = 223 blocks                                                              —
+
+
+(i) Direct mapping
+Tag = 26 − 12 − 3 = 11 bits.
+
+       Tag                     Line               Word
+
+    11 bits                 12 bits              3 bits
+
+
+Each block j goes to line (j mod 4096); the 11-bit tag tells which of the 211 blocks that share the line is present.
+
+(ii) Associative mapping
+No line field — any block can be placed in any line. Tag = 26 − 3 = 23 bits.
+
+       Tag                    Word
+
+    23 bits                  3 bits
+
+
+The 23-bit tag (= block number) is compared with the tags of all 4096 lines simultaneously.
+
+  Direct: Tag 11 | Line 12 | Word 3 (total 26) · Associative: Tag 23 | Word 3 (total 26)
+
+
+
+                                                           COA Theory Study Guide · Page 36 of 55
+If asked for 2-way set-associative as well: sets = 4096/2 = 211 → Tag 12 | Set 11 | Word 3.
+
+ Parameter                                                 Direct                                    Associative               Set-associative
+
+ Block placement                                           One fixed line                            Any line                  Any line in one set
+
+ Tag comparisons                                           1                                         All lines                 k
+
+ Hardware cost                                             Low                                       High                      Moderate
+
+ Hit ratio                                                 Lowest                                    Highest                   High
+
+ Replacement algorithm                                     Not needed                                Needed                    Needed within set
+
+
+D. Cache coherency and techniques to resolve it                                     QB 24(iii)        QQt37QQ
+
+
+
+
+In a multiprocessor each CPU has its own cache, so several caches may hold copies of the same memory block. If
+one processor modifies its copy, the other copies (and main memory) become stale — this is the cache coherence
+problem. A system is coherent if every read returns the most recently written value.
+
+
+                                             CPU 1                               CPU 2                                 CPU 3
+
+
+
+                                         Cache: X = 120                      Cache: X = 100                        Cache: X = 100
+
+
+                                                 CPU 1 wrote X = 120
+
+                                                                                      Shared bus (snooped by every cache)
+
+
+                                                                         Main memory: X = 100
+
+
+
+
+                                         Figure 4.6: Cache coherence problem — copies in CPU 2 and CPU 3 are stale
+
+Techniques to resolve it
+ 1. Write-through policy: every write updates main memory immediately; other caches can then detect the change.
+    Simple, but increases bus traffic.
+ 2. Write-back policy with coherence protocol: writes go only to the cache (dirty bit); a protocol ensures other
+    copies are handled.
+ 3. Snooping (bus-watching) protocols: every cache controller monitors the shared bus.
+        Write-invalidate: when a processor writes, all other copies are marked invalid; they re-fetch on the next
+        access (most common, e.g. MESI).
+        Write-update (write-broadcast): the new value is broadcast and all copies are updated.
+ 4. Directory-based protocols: a directory records which caches hold each block; invalidate/update messages are
+    sent only to those caches — scales to large systems without a common bus.
+ 5. MESI protocol: each line is in one of four states — Modified (dirty, only copy), Exclusive (clean, only copy),
+    Shared (clean, may be in other caches), Invalid.
+ 6. Software / non-cacheable data: the compiler/OS marks shared data as non-cacheable, or flushes caches when
+    needed.
+
+
+4.4 Interleaved and Associative Memory                                            QB 11   QQs4-4QQ
+
+
+
+
+A. Interleaved memory          QQt38QQ
+
+
+
+
+Main memory is divided into several independent modules (banks), each with its own address register (MAR), data
+register (MDR) and control, so that several modules can be accessed at the same time. In low-order interleaving,
+the lower address bits select the module, so consecutive addresses are placed in consecutive modules; a block of
+consecutive words can be fetched in parallel or in an overlapped manner.
+
+
+
+
+                                                                  COA Theory Study Guide · Page 37 of 55
+                  Memory address (low-order bits select module)
+
+                      Address in module        Module                      Decoder
+
+
+
+
+                            Module 0                     Module 1                          Module 2                                Module 3
+                            0, 4, 8, …                    1, 5, 9, …                       2, 6, 10, …                             3, 7, 11, …
+                           MAR | MDR                    MAR | MDR                         MAR | MDR                                MAR | MDR
+
+
+
+
+                                              Figure 4.7: 4-way low-order interleaved memory
+
+High-order interleaving: the higher address bits select the module, so consecutive addresses lie in the same
+module; useful for multiprogramming (each program in its own module) but gives no speed-up for sequential
+access. Advantages: higher memory bandwidth, faster block transfers to cache, overlapped access. Disadvantages:
+more complex control; in low-order interleaving a failed module affects the whole memory.
+
+B. Associative memory (content addressable memory)                                        Jun 26 Q1D · Dec 25 Q1C        QQt39QQ
+
+
+
+
+A memory unit accessed by content instead of by address is called associative memory or Content Addressable
+Memory (CAM). When a word is to be read, its content (or part of it) is given; all words are compared in parallel and
+the matching words are marked. It reduces search time significantly.
+
+                                                                   Argument register (A)
+
+
+                                                                       Key register (K)
+
+
+                                   Input
+
+
+                                   Read                         Associative memory array
+                                                                  m words × n bits per word
+                                   Write
+
+
+
+                                                                                                              Match
+                                                                                Output                      register M
+
+
+
+                                                Figure: Block diagram of associative memory
+
+   Argument register (A): contains the word to be searched — n bits.
+   Key register (K): specifies a mask for the argument word; only bit positions with K = 1 are compared.
+   Associative memory array: m words, n bits each; every cell has match logic.
+   Match register (M): m bits; Mi = 1 if word i matches the unmasked argument.
+A = 101 111100      K = 111 000000
+Word 1 = 100 111100 → no match                   Word 2 = 101 000001 → match
+
+Uses: fully associative cache (tag search), TLB in virtual memory, network routers (address lookup), database
+search, pattern recognition. Advantages: very fast parallel search; no address required. Disadvantages: costly
+(comparison logic in every cell), more power, limited size.
+
+ Point         Interleaved memory                                                                    Associative memory
+
+ Accessed by   Address                                                                               Content
+
+ Purpose       Increase bandwidth by parallel/overlapped module access                               Fast parallel search
+
+ Structure     Several independent modules                                                           Array with comparator per cell, A, K, M registers
+
+ Cost          Moderate                                                                              High
+
+ Used in       Main memory, vector processors                                                        Cache tags, TLB
+
+
+
+
+                                                        COA Theory Study Guide · Page 38 of 55
+Practice Questions — Chapter 4 (numericals)
+ 1. Main memory 16 MB, cache 64 KB, block size 4 bytes. Show the address format for direct, associative and 2-way
+    set-associative mapping.
+ 2. Main memory 4 GB (32-bit address), cache 8 KB, block size 32 bytes, 4-way set-associative. Find the number of
+    lines, sets and the tag/set/word bits.
+ 3. Main memory 1 MB, cache 2 KB, block size 16 bytes. Find the address format for direct and associative mapping.
+ 4. In direct mapping with 128 cache lines, which line will main-memory block 600 occupy? Which other blocks
+    among 0–1023 share this line?
+ 5. A program makes 2000 memory references of which 1900 are cache hits. Tc = 20 ns and Tm = 150 ns. Find the hit
+     ratio and average access time (look-through).
+ 6. Page size = 4 KB. Logical address 3A7FH; page table maps page 3 → frame 9. Find the physical address.
+ 7. In a 4-way low-order interleaved memory, in which module and at which word inside the module is address 23
+     stored?
+ 8. A 4K × 16 memory: find the number of address lines and the capacity in bytes.
+
+Answer key
+
+ Q    Answer
+
+ 1    Address = 24 bits, word = 2, lines = 214. Direct: Tag 8 | Line 14 | Word 2; Associative: Tag 22 | Word 2; 2-way (213 sets): Tag 9 |
+      Set 13 | Word 2
+
+ 2    Lines = 8 KB / 32 B = 256; sets = 256 / 4 = 64; Tag 21 | Set 6 | Word 5
+
+ 3    Address = 20 bits, word = 4, lines = 128 (7 bits). Direct: Tag 9 | Line 7 | Word 4; Associative: Tag 16 | Word 4
+
+ 4    600 mod 128 = line 88; blocks sharing it: 88, 216, 344, 472, 600, 728, 856, 984
+
+ 5    h = 1900/2000 = 0.95; Tavg = 0.95 × 20 + 0.05 × (20 + 150) = 19 + 8.5 = 27.5 ns
+
+ 6    4 KB = 1000H → page 3, offset A7FH → frame 9 → 9A7FH
+
+ 7    23 mod 4 = 3 → module 3; 23 div 4 = word 5 of that module
+
+ 8    4K = 212 → 12 address lines; 4096 × 16 bits = 65536 bits = 8 KB
+
+
+
+
+                                                     COA Theory Study Guide · Page 39 of 55
+Chapter 5 · I/O Organisation                                                QQc5QQ
+
+
+
+
+  Syllabus: 5.1 Buses: types of buses, bus arbitration, bus standards and their comparative study · 5.2 I/O interface, I/O
+  channels, I/O modules and I/O processor · 5.3 Types of data transfer techniques: programmed I/O, interrupt-driven I/O
+  and DMA.
+  Asked in exams: ISA, PCI, USB buses (Dec 25 Q1D, PCI short note Jun 2025, QB 19) · bus arbitration (Dec 25 Q6A, Nov 2023, Jun
+  2024, QB 7) · I/O interface, modules, channels (QB 22) · programmed I/O and interrupt I/O (Jun 26 Q3B) · PIO vs interrupt vs
+  DMA (Dec 25 Q3B, QB 5, QB 23).
+
+
+
+5.1 Buses    QQs5-1QQ
+
+
+
+
+A. Bus and types of buses           QB 19    QQt40QQ
+
+
+
+
+A bus is a collection of wires (lines) through which data, addresses and control information are transmitted
+between the components of a computer. Bus speed is measured in MHz; bus width is the number of bits
+transferred at a time (a 64-bit computer has 64-bit wide data buses). A bus can be unidirectional or bidirectional.
+The system bus connecting CPU, memory and I/O has three groups of lines:
+
+
+                                                                                                    I/O        I/O
+                              CPU                                  Memory
+                                                                                                  device 1   device 2
+
+
+                                      Data bus (bidirectional)
+
+                                      Address bus (unidirectional)
+
+                                      Control bus
+
+
+
+                                      Figure 5.1: System bus — data, address and control buses
+
+ 1. Data bus: carries data between CPU, memory, I/O and secondary storage; bidirectional; a parallel group of lines
+    — the number of lines decides how much data moves at a time.
+ 2. Address bus: carries the address of the memory location or I/O port; unidirectional (from CPU); its width
+   decides the maximum memory (n lines → 2n locations; 8086: 20 lines → 1 MB).
+ 3. Control bus: carries control and timing signals — memory read/write, I/O read/write, clock, reset, interrupt
+    request/acknowledge, bus request/grant.
+Other classifications: dedicated (separate address and data lines) vs multiplexed (same lines carry address then
+data — 8086 AD0–AD15); synchronous (all events timed by a common clock) vs asynchronous (handshaking signals,
+no common clock); internal (within CPU) vs external / expansion buses.
+
+B. Bus arbitration       Dec 25 Q6A · QB 7     QQt41QQ
+
+
+
+
+The device that is allowed to initiate data transfers on the bus at any given time is the bus master. When the
+current master gives up control, another device can take over. Bus arbitration is the process by which the next bus
+master is selected and bus mastership is transferred to it, normally on a priority basis. Two approaches:
+centralised (a single bus arbiter, the processor or a separate unit) and distributed (all devices participate).
+
+
+
+
+                                                         COA Theory Study Guide · Page 40 of 55
+1. Daisy chaining (centralised)
+                                                                      Bus busy (BBSY)
+
+
+
+                     Bus              BG1                           BG2                                BGn
+                                                   Master 1                             Master 2                         Master n
+                    arbiter
+
+
+
+
+                                                                      Bus request (BR) — common line
+
+
+                                                                  Figure: Daisy chaining
+
+All masters use one common bus-request (BR) line. When BR is active and the bus is free (BBSY inactive), the
+arbiter activates bus grant (BG), which is passed serially from master to master. The first requesting master in the
+chain does not pass BG on; it activates BBSY and becomes bus master. Advantages: simple, cheap, few lines, easy
+to add devices. Disadvantages: fixed priority by position (low-priority devices may starve), propagation delay of
+BG, a failure in one device breaks the chain.
+
+2. Polling method (centralised)
+                                            Poll count lines (log₂ n address lines)
+
+
+
+                                                               Master 1                    Master 2                    Master n
+                              Bus
+                           arbiter
+                                                                     Bus request (BR)
+
+
+
+                                                            Bus busy (BBSY)
+
+
+                                                               Figure 5.2: Polling method
+
+The arbiter places device addresses on the poll-count lines one after another (log2n lines, e.g. 3 lines for 8
+devices). When a requesting master recognises its own address, it activates BBSY and takes the bus. Advantages:
+priority can be changed by changing the polling sequence; a faulty device can be skipped. Disadvantage: slower;
+more lines than daisy chaining.
+
+3. Independent request (centralised)
+                                            BR1
+                                                      BG1                 Master 1
+
+                        Bus arbiter         BR2
+                                                      BG2                 Master 2            Separate BR/BG pair for each master
+                     (priority decoder)
+
+
+                                                                          Master n
+
+
+
+                                                              Figure: Independent request
+
+Each master has its own bus-request and bus-grant lines, and a priority. The arbiter's priority decoder selects the
+highest-priority request and activates its grant. Advantages: fastest arbitration, flexible priority. Disadvantage:
+needs 2n control lines — expensive for many devices.
+
+4. Distributed arbitration
+There is no central arbiter; all devices take part. Each device has a unique 4-bit ID. Requesting devices assert start-
+arbitration and place their ID on open-collector lines ARB0–ARB3 (lines are wired-OR). Each device compares the
+code on the lines with its own ID from the MSB; if it finds a 1 on a line where its own bit is 0, it removes its drivers
+for that bit and all lower bits. After settling, the lines show the highest ID, which becomes the master. Example: A
+(0001) and B (0110) request → A withdraws at ARB2 → B (0110) wins. Advantage: high reliability (no single point of
+failure). Disadvantage: more logic in every device.
+
+
+
+
+                                                            COA Theory Study Guide · Page 41 of 55
+C. Bus standards and their comparative study                           Dec 25 Q1D    QQt42QQ
+
+
+
+
+ISA (Industry Standard Architecture): the expansion bus of the IBM PC (1981). 8-bit version: data lines D7–D0, 20
+address lines A19–A0 (1 MB), control signals MEMR, MEMW, IOR, IOW, interrupts IRQ2–IRQ7 (8259), DMA channels 0–3,
+4.77 MHz. 16-bit version (PC/AT, 80286, 8.33 MHz) adds D15–D8, A23–A20 (16 MB), IRQ8–IRQ15 and DMA channels 4–7.
+Manual configuration using jumpers. EISA extended it to 32 bits.
+PCI (Peripheral Component Interconnect): developed by Intel (1992–93), used from the Pentium generation as a
+local bus connecting CPU, memory and peripherals over a wider, faster path. 32/64-bit, 33/66 MHz, 133–533 MB/s;
+Plug and Play (auto-configuration without jumpers); bus mastering and burst transfers; processor-independent via
+a bridge; 5 V and 3.3 V keyed cards. Replaced by PCI Express (serial point-to-point lanes).
+USB (Universal Serial Bus): external serial bus standard for connecting peripherals (keyboard, mouse, printers,
+flash drives) to a host, carrying both data and power (+5 V). Up to 127 devices per host through hubs (tiered-star
+topology); host-controlled polling; hot-pluggable (attach/detach without reboot); 4-wire cable (power, ground,
+twisted data pair). Speeds: USB 1.1 — 12 Mb/s, USB 2.0 — 480 Mb/s, USB 3.x — 5–20 Gb/s.
+
+ Feature                      ISA                                       PCI                                            USB
+
+ Type                         Parallel, internal expansion              Parallel, internal local bus                   Serial, external
+
+ Data width                   8 / 16 bits                               32 / 64 bits                                   1 bit (serial)
+
+ Clock / speed                4.77–8.33 MHz (≈ 8 MB/s)                  33 / 66 MHz, 133–533 MB/s                      12 Mb/s – 20 Gb/s
+
+ Address space                1 MB / 16 MB                              32 / 64-bit                                    127 devices per host
+
+ Configuration                Manual (jumpers, DIP switches)            Plug and Play                                  Plug and Play, hot-swappable
+
+ Bus mastering                No                                        Yes                                            Host-controlled (polled)
+
+ Power to devices             No                                        No                                             Yes (+5 V)
+
+ Status today                 Obsolete                                  Replaced by PCIe                               Universal
+
+
+5.2 I/O Interface, I/O Modules, I/O Channels and I/O Processor                                                           QB 22      QQs5-2QQ
+
+
+
+
+A. I/O interface    QQt43QQ
+
+
+
+
+Peripherals cannot be connected directly to the system bus because: (1) there is a wide variety of peripherals with
+different methods of operation; (2) their data transfer rate is much slower (or sometimes faster) than that of the
+CPU and memory; (3) they use different data formats and word lengths; (4) they use different signal types
+(electromechanical, analog, serial). An I/O interface (I/O module) is placed between the system bus and the
+peripheral to resolve these differences.
+
+B. I/O module — functions and structure                   QQt44QQ
+
+
+
+
+ 1. Control and timing: coordinates the flow of traffic
+                                                                                                                      I/O module
+    between internal resources and external devices.
+                                                                                                         data
+ 2. Processor communication: command decoding, data                                                                  Data registers
+
+    exchange, status reporting (BUSY/READY), address                                                     addr
+                                                                                                                                               Device 1
+                                                                                           System                 Status / control regs
+   recognition.
+                                                                                               bus
+ 3. Device communication: commands, status                                                               ctrl
+                                                                                                                        I/O logic
+    information and data to/from the device.                                                                                                   Device n
+
+ 4. Data buffering: holds data to match the speed                                                                Device interface logic
+
+    difference between CPU/memory and the device.
+ 5. Error detection: mechanical/electrical malfunctions,
+                                                                                                     Figure 5.3: Block diagram of an I/O module
+    transmission errors (parity).
+
+
+
+
+                                                         COA Theory Study Guide · Page 42 of 55
+C. I/O channels     QQt45QQ
+
+
+
+
+An I/O channel is an extension of the DMA concept: an I/O module with its own processor that can execute I/O
+instructions (channel programs) stored in main memory. The CPU only tells the channel to execute a program at a
+given address; the channel controls the whole transfer and interrupts the CPU when finished.
+
+
+                                        CPU                                 Main memory
+
+                                                                                                  System bus
+
+
+
+
+                                                                Selector channel                                           Multiplexer channel
+                                                               one device at a time                                      many devices interleaved
+
+
+
+
+                                 Disk ctrl                                Disk ctrl                            Printer            Terminal          Scanner
+
+
+
+
+                                                                                      Figure 5.4: I/O channel architecture
+
+   Selector channel: controls several high-speed devices but transfers data with only one at a time (burst mode),
+   e.g. disks.
+   Multiplexer channel: handles many low-speed devices simultaneously by interleaving bytes (byte multiplexer),
+   e.g. printers, terminals.
+   Block multiplexer channel: interleaves blocks of data from several high-speed devices.
+
+D. I/O processor (IOP)                    QQt46QQ
+
+
+
+
+An I/O processor is a processor with direct memory access capability and often its own local memory. It fetches
+and executes its own I/O instructions, takes care of data transfers, code conversion, formatting, error checking and
+device control, so that the CPU is relieved of I/O-related tasks. The CPU and IOP communicate through memory:
+the CPU places a command/program in memory and signals the IOP; the IOP executes it and interrupts the CPU on
+completion.
+
+                                                                              command
+                                                                                                     Memory unit                             I/O processor
+                                                        CPU
+                                                                                                   (IOP programs)                            + local memory
+
+                                                                                          Memory bus
+                                                                                                                             I/O bus
+
+
+
+                                                                                                                                Peripheral          Peripheral
+
+
+
+                                                                                       Figure 5.5: CPU–IOP organisation
+
+Evolution of I/O: CPU controls device directly → I/O module with programmed I/O → interrupts → DMA → I/O
+channel → I/O processor with local memory.
+
+
+5.3 Data Transfer Techniques: Programmed I/O, Interrupt-Driven I/O and DMA
+  Jun 26 Q3B · Dec 25 Q3B · QB 5                    QQs5-3QQ
+
+
+
+
+A. Programmed I/O             QQt47QQ
+
+
+
+
+Data are exchanged between the CPU and the I/O module under direct program control. The CPU issues a
+command, then repeatedly reads the status register until the device is ready (polling / busy waiting), then
+transfers each word itself. The I/O module does not interrupt the CPU. Drawback: the CPU wastes most of its time
+waiting because the device is much slower.
+
+
+
+
+                                                                                       COA Theory Study Guide · Page 43 of 55
+                                                            Issue READ command to I/O module
+
+
+
+
+                                                                 Read status of I/O module
+
+
+
+
+                                                                                               Not ready
+                                                                       Status ready?
+
+
+                                                                               Ready
+
+
+                                                                 Read word from I/O module
+
+
+
+
+                                                                  Write word into memory
+
+
+
+
+                                                       No
+                                                                          Done?
+
+
+                                                                               Yes
+
+                                                                      Next instruction
+
+
+
+                                                      Figure: Programmed I/O
+
+B. Interrupt-driven I/O   QQt48QQ
+
+
+
+
+The CPU issues the I/O command and continues with other work. When the device is ready, the I/O module sends
+an interrupt. The CPU finishes the current instruction, saves the PC and status (on the stack), and executes the
+Interrupt Service Routine (ISR), which transfers the data; then it restores the state and resumes. Drawback: every
+word still passes through the CPU, with interrupt overhead per word.
+
+                                                            Issue READ command to I/O module
+
+
+
+
+                                                                    CPU does other work
+
+                                                                               ← interrupt
+
+                                                                 Read status of I/O module
+
+
+
+                                                                                               Error
+                                                                        Status OK?
+
+
+                                                                               Ready
+
+
+                                                                 Read word from I/O module
+
+
+
+                                                                  Write word into memory
+
+
+
+                                                       No
+                                                                          Done?
+
+
+                                                                               Yes
+
+                                                                      Next instruction
+
+
+
+                                                    Figure: Interrupt-driven I/O
+
+
+
+                          Device raises        CPU completes                           CPU sends           Save PC and PSW
+                        interrupt (INTR)        current instr.                       acknowledge              on stack
+
+
+
+
+                                    Resume      Restore PSW                          Execute ISR            Load PC with
+                        interrupted prog.       and PC (IRET)                     (transfer data)            ISR address
+
+
+
+
+                                             Figure 5.6: Interrupt processing sequence
+
+
+
+
+                                                 COA Theory Study Guide · Page 44 of 55
+C. Direct Memory Access (DMA)                      QQt49QQ
+
+
+
+
+For large data transfers, a DMA controller transfers data directly between the I/O device and memory without
+passing through the CPU; it can take over the system bus from the processor.
+
+
+                                                                      DMA module (controller)
+                                                                                                       DMA request (to CPU)
+                                                                        Data count register
+                                                                                                       DMA acknowledge
+                                      Data lines
+                                                                           Data register
+                                                                                                       Interrupt
+                                      Address lines
+                                                                          Address register             Read
+
+
+                                                                           Control logic               Write
+
+
+
+
+                                                             Figure: Typical DMA block diagram
+
+ 1. The CPU initialises the DMA controller: read/write command, device address, starting memory address (address
+    register) and number of words (data count register).
+ 2. The CPU continues with other work.
+ 3. The device requests service (DREQ); the DMA controller requests the bus from the CPU (HOLD / DMA request);
+    the CPU grants it (HLDA / DMA acknowledge).
+ 4. The DMA controller transfers each word directly to/from memory, increments the address register and
+   decrements the count.
+ 5. When the count reaches zero, it releases the bus and sends an interrupt to the CPU.
+DMA transfer modes: burst (block) mode — the whole block in one go, CPU held off; cycle stealing — one word per
+bus cycle stolen from the CPU (not an interrupt; no context saved); transparent mode — transfers only when the
+CPU is not using the bus.
+
+D. Comparison   QQt50QQ
+
+
+
+
+ Feature                  Programmed I/O                          Interrupt-driven I/O                             DMA
+
+ Control                  CPU, by software polling                CPU, triggered by interrupts                     DMA controller after CPU setup
+
+ CPU waiting              High (busy waiting)                     None                                             None
+
+ Data path                Device → CPU → memory                   Device → CPU (ISR) → memory                      Device ↔ memory directly
+
+ CPU overhead             Very high                               Moderate (per word)                              Minimal (start and end)
+
+ Speed                    Slowest                                 Medium                                           Fastest
+
+ Hardware                 Minimal                                 Interrupt logic                                  DMA controller
+
+ Used for                 Simple, slow devices                    Keyboard, mouse                                  Disk, network, graphics
+
+
+ Remember: waiting for a parcel — Programmed: you keep checking the door; Interrupt: the doorbell rings for each
+ parcel; DMA: the courier stocks your store-room and texts you once at the end.
+
+
+
+
+                                                              COA Theory Study Guide · Page 45 of 55
+Chapter 6 · Parallel Processing                                                         QQc6QQ
+
+
+
+
+  Syllabus: 6.1 Advanced processor models (80386DX): real mode, protected mode, virtual mode · 6.2 Pipelined architecture:
+  pipeline stages, superscalar architecture, pipeline hazards, mitigation of hazards with branch prediction and data
+  forwarding techniques, Amdahl's law · 6.3 Introduction to parallel processing concepts, Flynn's classification.
+  Asked in exams: 80386 modes (Jun 26 Q6B, QB 9, QB 23) · instruction pipeline (Jun 26 Q1B, QB 16, QB 21, 2023–2025) ·
+  pipeline hazards and resolution (Jun 26 Q2B, Dec 25 Q4B, QB 3, 2023–2025) · delayed branch vs branch prediction (Nov 2023)
+  · Flynn's classification (Jun 26 Q6A, Dec 25 Q6B, QB 1, every year 2022–2025).
+
+
+
+6.1 Advanced Processor Model: 80386DX                                          Jun 26 Q6B · QB 9        QQs6-1QQ
+
+
+
+
+Features of 80386DX: Intel's first 32-bit x86 processor (1985) · 32-bit ALU, registers (EAX, EBX …, ESP, EIP, EFLAGS) and
+data bus · 32-bit address bus → 232 = 4 GB physical memory, 64 TB virtual memory · on-chip memory management
+unit with segmentation unit and paging unit (4 KB pages) · instruction pipelining with a prefetch queue · 4 privilege
+levels for protection · hardware multitasking support · three operating modes: real, protected and virtual 8086.
+
+           Real / Virtual 8086 mode
+
+                  Segment : Offset                     Segment × 16 + Offset                     20-bit address (1 MB)       (V86: then paging)
+
+
+
+           Protected mode
+
+                                                Descriptor (GDT/LDT)                                                                          Physical
+               Selector : Offset                                                 Linear address                    Paging unit
+                                                   base + offset                                                                            (up to 4 GB)
+
+
+
+                                              Figure: Address translation in the operating modes of 80386
+
+A. Real mode    QQt51QQ
+
+
+
+
+   The processor enters real mode after reset/power-on; it behaves like a very fast 8086.
+   Only the lower 20 address lines are used → 1 MB memory; physical address = segment × 10H + offset; segments
+   are 64 KB.
+   No protection, no paging, no multitasking. Used to initialise the system (set up descriptor tables) before
+   switching to protected mode.
+
+B. Protected mode         QQt52QQ
+
+
+
+
+   Entered by setting the PE (protection enable) bit in CR0. All 32-bit features are available.
+   The segment register holds a selector; it points to a descriptor in the Global or Local Descriptor Table
+   (GDT/LDT) that contains the segment's base address, limit and access rights. Base + offset = 32-bit linear
+   address; if paging is enabled (PG bit in CR0) the paging unit (page directory → page table) converts it into the
+   physical address.
+   Supports 4 GB physical and 64 TB virtual memory, four privilege levels (0–3), multitasking (task state segments)
+   and virtual memory with demand paging.
+
+C. Virtual 8086 mode                QQt53QQ
+
+
+
+
+   A sub-mode of protected mode selected by the VM bit in EFLAGS; lets real-mode (8086) programs run as tasks
+   under a protected-mode operating system.
+   Addresses are formed as segment × 16 + offset (1 MB per task), but the paging unit can place each task's 1 MB
+   anywhere in physical memory.
+   V86 tasks run at privilege level 3, so they are protected from the OS and each other; several 8086 programs can
+   run simultaneously.
+
+
+
+
+                                                              COA Theory Study Guide · Page 46 of 55
+ Feature                            Real mode                                      Protected mode                                Virtual 8086 mode
+
+ Entered                            On reset                                       PE = 1 in CR0                                 VM = 1 in EFLAGS
+
+ Address bus used                   20 bits                                        32 bits                                       20-bit address per task
+
+ Memory                             1 MB                                           4 GB physical, 64 TB virtual                  1 MB per task
+
+ Address calculation                Seg × 16 + offset                              Descriptor base + offset → paging             Seg × 16 + offset → paging
+
+ Protection                         None                                           4 privilege levels                            Level 3
+
+ Paging                             No                                             Optional                                      Yes
+
+ Multitasking                       No                                             Yes                                           Yes
+
+
+6.2 Pipelined Architecture                           QQs6-2QQ
+
+
+
+
+A. Pipeline stages              Jun 26 Q1B · QB 16 · QB 21               QQt54QQ
+
+
+
+
+Pipelining is a technique of decomposing a sequential process into sub-operations, each executed in a dedicated
+segment (stage) that operates concurrently with all other segments. The result of each stage is stored in an
+interstage buffer (latch) and passed to the next stage. In an instruction pipeline, different stages of successive
+instructions overlap — like an assembly line — so while one instruction is executing, the next is being decoded and
+the one after is being fetched.
+
+                  Six-stage instruction pipeline (small boxes = interstage latches)
+
+
+                         FI                          DI                               CO                FO                  EI             WO
+
+
+                  FI fetch · DI decode · CO calculate operand address · FO fetch operands · EI execute · WO write operand
+
+                                                                     Figure 6.1: Six-stage instruction pipeline
+
+ 1. FI — Fetch instruction: read the next instruction into a buffer.
+ 2. DI — Decode instruction: determine the opcode and operand specifiers.
+ 3. CO — Calculate operands: calculate the effective address of each source operand.
+ 4. FO — Fetch operands: fetch operands from memory (not needed for register operands).
+ 5. EI — Execute instruction: perform the operation and store the result in the destination register.
+ 6. WO — Write operand: store the result in memory.
+
+ Instr. \ Clock                            1                    2                    3             4         5         6           7             8            9
+
+ I1                                        FI                   DI                  CO         FO            EI      WO
+
+ I2                                                             FI                  DI         CO            FO        EI         WO
+
+ I3                                                                                 FI          DI           CO        FO          EI            WO
+
+ I4                                                                                             FI           DI        CO          FO            EI        WO
+
+Non-pipelined time = n × k × τ    Pipelined time = (k + n − 1) × τ
+Speed-up S = n·k / (k + n − 1) → k as n → ∞    Efficiency = S / k                                                           Throughput = n / [(k + n − 1)τ]
+
+(k = number of stages, n = number of instructions, τ = clock period = delay of the slowest stage + latch delay.)
+Example: k = 6, n = 4 → 9 cycles instead of 24, S = 2.67.
+
+B. Superscalar architecture                QQt55QQ
+
+
+
+
+A superscalar processor contains multiple independent pipelines (multiple execution units: integer ALUs, floating-
+point unit, load/store unit) and can issue and complete more than one instruction per clock cycle when the
+instructions are independent. It needs multiple fetch/decode units, dependency-checking logic, out-of-order
+issue/completion, register renaming and a reorder buffer. Example: Pentium has two integer pipelines (U and V).
+
+
+
+                                                                            COA Theory Study Guide · Page 47 of 55
+                                                                                      Clock                1         2        3         4           5
+                                                      Integer ALU
+                                                                                      I1                   F         D        E         W
+                                                      Integer ALU
+                                                                                      I2                   F         D        E         W
+             Fetch            Decode &
+          (2 instr.)               issue                                              I3                             F        D         E           W
+                                                     Floating point
+
+                                                                                      I4                             F        D         E           W
+                                                      Load / store
+                                                                                     Degree-2 superscalar: two instructions per cycle (ideal
+                                                                                     CPI = 0.5). Superpipelining, by contrast, divides stages
+                     Figure 6.2: Superscalar organisation                            into more, shorter stages so the clock can be faster.
+
+
+C. Pipeline hazards                  Jun 26 Q2B · Dec 25 Q4B · QB 3   QQt56QQ
+
+
+
+
+A pipeline hazard occurs when the pipeline, or some portion of it, must stall because conditions do not permit
+continued execution; the stall is also called a pipeline bubble.
+
+1. Structural (resource) hazard
+Two instructions need the same hardware resource at the same time — e.g. a single memory port needed for an
+instruction fetch (FI) and an operand fetch (FO) in the same cycle.
+
+ Clock                                     1            2                        3               4              5             6             7
+
+ I1 (load)                                 FI           DI                      CO               FO             EI            WO
+
+ I2                                                     FI                      DI              CO              FO            EI            WO
+
+ I3                                                                             FI               DI             CO            FO            EI
+
+ I4                                                                                             stall           FI            DI            CO
+
+Resolution: duplicate resources — separate instruction and data caches/memories (Harvard), multi-ported register
+files, multiple functional units; or stall.
+
+2. Data hazard
+An instruction needs an operand that a previous instruction has not yet produced.
+I1: ADD R1, R2, R3                  ; R1 ← R2 + R3
+I2: SUB R4, R1, R5                  ; needs the new R1
+
+ Clock                         1               2         3                      4          5             6               7         8            9
+
+ I1 ADD                       FI            DI          CO                      FO         EI           WO
+
+ I2 SUB                                     FI          DI                      CO     stall            stall            FO        EI       WO
+
+Types: RAW (read after write) — true dependency (above); WAR (write after read) — an instruction writes a register
+before an earlier one has read it; WAW (write after write) — two instructions write the same register out of order.
+
+3. Control (branch) hazard
+A branch changes the flow of instructions, but its target is known only when it is executed. The instructions already
+fetched after it are wrong if the branch is taken and must be flushed (branch penalty).
+
+
+
+
+                                                               COA Theory Study Guide · Page 48 of 55
+ Clock                                1                2             3               4                              5                     6                 7    8
+
+ I1 JMP X                             FI               DI           CO               FO                             EI                   WO
+
+ I2                                                    FI            DI              CO                   flush
+
+ I3                                                                  FI              DI                   flush
+
+ I4                                                                                  FI                   flush
+
+ X (target)                                                                                                                               FI                DI   CO
+
+
+D. Mitigation of hazards: data forwarding and branch prediction                                           QQt57QQ
+
+
+
+
+1. Data forwarding (bypassing) — for data hazards
+The result produced by the ALU is fed directly back to the ALU input (through a multiplexer) for the next
+instruction, without waiting for it to be written into the register file. In the example above, the ADD result available
+at the end of cycle 5 (EI) is forwarded to SUB's execute stage in cycle 6, so no stall is needed.
+
+                                                                          Forwarding (bypass) path
+
+
+
+
+                                                                 M
+                                                                 U
+                                      Register                                                                                   to WO
+                                                                 X                                                  Result
+                                                                                     ALU
+                                           file                                                                      latch
+
+
+
+
+                                                                Figure 6.3: Data forwarding
+
+Other techniques for data hazards: hardware interlock (stall) — detect the dependency and insert bubbles;
+compiler instruction scheduling / operand reordering — place independent instructions between dependent ones
+(or NOPs); register renaming for WAR and WAW hazards.
+
+2. Branch prediction — for control hazards
+The processor predicts whether a branch will be taken and fetches instructions from the predicted path; if the
+prediction is wrong, the fetched instructions are flushed and fetching restarts from the correct address.
+      Static prediction: fixed rule decided before execution — predict never taken, predict always taken, predict by
+      opcode, or backward-taken/forward-not-taken (loops).
+      Dynamic prediction: uses the history of each branch stored in hardware. A 1-bit predictor remembers the last
+      outcome; a 2-bit predictor changes its prediction only after two wrong guesses (below). A Branch Target Buffer
+      (BTB) stores branch addresses, predicted targets and history bits.
+
+                           T                                                                                                                   NT
+
+
+                                                  T                              T                                           T
+
+
+                            11                                 10                                    01                                        00
+                       Strong taken                         Weak taken                     Weak not taken                                Strong not taken
+
+
+                                                  NT                            NT                                           NT
+
+                 States 11/10 predict TAKEN, 01/00 predict NOT TAKEN; prediction flips only after two consecutive mispredictions.
+
+
+                                 Figure 6.4: 2-bit branch predictor state diagram (T = taken, NT = not taken)
+
+Other techniques for control hazards: delayed branch — the compiler places a useful instruction (that does not
+depend on the branch) in the delay slot right after the branch, which always executes; prefetch branch target —
+
+
+
+
+                                                              COA Theory Study Guide · Page 49 of 55
+fetch both the sequential and target instructions; multiple streams — two pipelines follow both paths; loop buffer
+— keep the last few instructions of a loop in a small fast buffer.
+
+ Point                                     Delayed branch                                                         Branch prediction
+
+ Handled by                                Compiler (software)                                                    Hardware (static or dynamic)
+
+ Idea                                      Instruction in delay slot always executes                              Guess outcome and fetch from predicted path
+
+ Penalty                                   None if slot filled usefully, else NOP                                 Only on misprediction
+
+ Hardware cost                             Low                                                                    Higher (history bits, BTB)
+
+ Suited to                                 Short pipelines (early RISC)                                           Deep pipelines (modern CPUs)
+
+
+E. Amdahl's law                 QQt58QQ
+
+
+
+
+Amdahl's law predicts the maximum theoretical speed-up obtainable by running a program on N processors. Every
+program has a serial portion (cannot be parallelised) and a parallel portion (can be divided among processors).
+The serial portion is the ultimate bottleneck: no matter how many processors are added, the time can never fall
+below the time of the serial part.
+                                   Speed-up S(N) = 1 / [ (1 − P) + P / N ]                                             Smax (N → ∞) = 1 / (1 − P)
+
+                                                                                                          Example 1: 90% of a program is parallel (P = 0.9), N = 10:
+                20
+                         P = 0.95 (max 20×)                                                               S = 1 / (0.1 + 0.09) = 5.26. Even with infinite processors
+                         P = 0.9 (max 10×)
+                                                                                                          Smax = 1/0.1 = 10×, because the 10% serial part always
+                15       P = 0.75 (max 4×)
+                         P = 0.5 (max 2×)                                                                 takes the same time.
+
+    Speed-up
+                10                                                                                        Example 2: P = 0.8, N = 8: S = 1 / (0.2 + 0.1) = 3.33; Smax =
+                                                                                                          5.
+                 5
+                                                                                                          Conclusion: to get large speed-ups the serial fraction
+                                                                                                          must be made very small; adding processors gives
+                 0
+                     1         2                 4        8                16   32          64            diminishing returns.
+                                          Number of processors N (log scale)
+
+               Figure 6.5: Amdahl's law — speed-up vs processors
+
+
+
+6.3 Introduction to Parallel Processing and Flynn's Classification                                                                      QQs6-3QQ
+
+
+
+
+A. Parallel processing concepts                                  QQt59QQ
+
+
+
+
+Parallel processing is a term for a large class of techniques that provide simultaneous data-processing tasks to
+increase the computational speed of a computer system. Instead of processing each instruction sequentially, a
+parallel processing system performs concurrent data processing to achieve faster execution time — e.g. while one
+instruction is being executed in the ALU, the next can be read from memory. Its purpose is to increase throughput
+(amount of processing in a given time).
+   Levels of parallelism: job/program level, task/procedure level, instruction level (pipelining, superscalar), bit
+   level (wider word).
+   Ways to achieve it: multiple functional units, pipeline processing, vector/array processing, multiprocessors and
+   multicomputers.
+
+
+
+
+                                                                                     COA Theory Study Guide · Page 50 of 55
+                                                                          Adder–subtractor
+
+
+                                                                               Integer multiply
+
+
+                                                                                    Logic unit
+                                  Processor
+                                   registers                                                               results to
+                                                                                    Shift unit
+                                                                                                           registers
+
+                                                                                   Incrementer
+
+                                  To memory
+                                                                         Floating-point unit
+
+
+                            Figure 6.6: Processor with multiple functional units operating in parallel
+
+B. Flynn's classification        Jun 26 Q6A · Dec 25 Q6B · QB 1          QQt60QQ
+
+
+
+
+M. J. Flynn (1966) classified computers by the number of instruction streams and data streams processed
+simultaneously. Instruction stream: sequence of instructions read from memory. Data stream: the operations
+performed on the data in the processor. Parallel processing may occur in the instruction stream, the data stream,
+or both.
+
+                                                                                                                                   DS1
+                                                                                                                          PU1            MM1
+
+
+                    IS                  DS                                                                 IS                      DS2
+            CU              PU                         MU                                            CU                   PU2            MM2
+
+
+
+                            IS                                                                                                     DS3
+                                                                                                                          PU3            MM3
+
+
+                         (a) SISD                                                                                       (b) SIMD
+
+
+
+
+                  IS1                                                                                       IS1                    DS1
+            CU1             PU1                                                                      CU1                  PU1            MM1
+
+
+                  IS2                                                                                       IS2                    DS2
+            CU2             PU2                        MM                                            CU2                  PU2            MM2
+
+
+                  IS3                                                                                       IS3                    DS3
+            CU3             PU3                                                                      CU3                  PU3            MM3
+                                           single DS
+
+
+                         (c) MISD                                                                                       (d) MIMD
+
+ 1. SISD (single instruction, single data): a single computer with one control unit, one processing unit and one
+    memory unit; instructions executed sequentially; parallelism only through pipelining or multiple functional
+    units. Example: conventional uniprocessor.
+ 2. SIMD (single instruction, multiple data): many processing units under one common control unit; all receive the
+    same instruction but operate on different data; shared memory must have multiple modules. Example: array
+    processors, vector processors, GPUs.
+ 3. MISD (multiple instruction, single data): several processing units execute different instructions on the same
+   data stream; of theoretical interest only — no practical system has been built with this organisation.
+ 4. MIMD (multiple instruction, multiple data): a computer capable of processing several programs at the same
+    time; most multiprocessor and multicomputer systems. Example: multicore processors, clusters.
+
+ Class       Instruction streams                               Data streams                          Example
+
+ SISD        1                                                 1                                     Uniprocessor
+
+ SIMD        1                                                 Many                                  Array/vector processor, GPU
+
+ MISD        Many                                              1                                     Theoretical
+
+ MIMD        Many                                              Many                                  Multiprocessors
+
+
+
+                                                            COA Theory Study Guide · Page 51 of 55
+Limitation: the classification is broad — all multiprocessors fall in one class, and it does not reflect pipeline
+concurrency (pipelined vector computers appear as SISD).
+
+  Remember: read the letters as "how many teachers (I) and how many students' notebooks (D)". One teacher dictating
+  to a whole class = SIMD; every student doing their own homework = MIMD.
+
+
+
+Practice Questions — Chapter 6 (numericals)
+ 1. A 5-stage pipeline has a clock period of 10 ns. Find the time to execute 100 instructions with and without
+    pipelining, and the speed-up.
+ 2. For a 4-stage pipeline with τ = 20 ns executing 20 instructions, find the speed-up, efficiency and throughput.
+ 3. A non-pipelined processor takes 50 ns per instruction. It is converted into a 5-stage pipeline with each stage
+     taking 10 ns plus 2 ns latch delay. Find the maximum speed-up.
+ 4. Using the 6-stage pipeline (FI DI CO FO EI WO), find the number of cycles to execute 4 instructions if I2 has a
+    RAW dependency on I1 and no forwarding is used.
+ 5. Amdahl's law: P = 0.9, N = 10 and N → ∞. Find the speed-ups.
+ 6. Amdahl's law: 80% of a program is parallel. Find the speed-up with 8 processors.
+ 7. What fraction of a program must be parallel to get a speed-up of 4 on 8 processors?
+
+Answer key
+
+ Q     Answer
+
+ 1     Without: 5 × 100 × 10 = 5000 ns; with: (5 + 99) × 10 = 1040 ns; S = 5000 / 1040 = 4.81
+
+ 2     S = (20 × 4)/(4 + 19) = 80/23 = 3.48; efficiency = 3.48/4 = 0.87 (87%); throughput = 20 / (23 × 20 ns) = 43.5 MIPS
+
+ 3     τ = 10 + 2 = 12 ns; Smax = 50 / 12 = 4.17
+
+ 4     9 cycles + 2 stall cycles = 11 cycles
+
+ 5     S = 1/(0.1 + 0.09) = 5.26; Smax = 1/0.1 = 10
+
+ 6     S = 1/(0.2 + 0.1) = 3.33
+
+ 7     1/[(1 − P) + P/8] = 4 → 1 − 7P/8 = 0.25 → P = 6/7 = 0.857 (85.7%)
+
+
+
+
+                                                      COA Theory Study Guide · Page 52 of 55
+Appendix · Where each exam question is answered                                                                            QQappQQ
+
+
+
+
+A. Previous year papers
+Paper      Question                                              Section                                                             Page
+
+Jun 2026   Q1A Hex conversion and addition                       2.1 Addition and Subtraction on Binary, Octal and                    12
+                                                                 Hexadecima
+
+Jun 2026   Q1B Instruction pipeline                              6.2 Pipelined Architecture                                           47
+
+Jun 2026   Q1C Characteristics of memory                         4.1 Memory System                                                    31
+
+Jun 2026   Q1D Associative memory                                4.4 Interleaved and Associative Memory                               37
+
+Jun 2026   Q2A IEEE 754 single precision (56.45)                 2.3 IEEE 754 Floating Point Representation and                       18
+                                                                 Conversion
+
+Jun 2026   Q2B Pipeline hazards                                  6.2 Pipelined Architecture                                           47
+
+Jun 2026   Q3A Non-restoring division (15/2)                     2.2 (contd.) Non-Restoring Division Algorithm                        16
+
+Jun 2026   Q3B Programmed and interrupt-driven I/O               5.3 Data Transfer Techniques: Programmed I/O, Interrupt-             43
+                                                                 Driv
+
+Jun 2026   Q4A Cache mapping comparison                          4.3 Cache Memory                                                     35
+
+Jun 2026   Q4B Hardwired vs microprogrammed CU                   3.2 Control Unit                                                     25
+
+Jun 2026   Q5A 8086 architecture                                 3.1 8086 Processor                                                   21
+
+Jun 2026   Q5B Booth (−8 × −3)                                   2.2 Booth's Algorithm                                                13
+
+Jun 2026   Q6A Flynn's classification                            6.3 Introduction to Parallel Processing and Flynn's Classifi         50
+
+Jun 2026   Q6B 80386DX operating modes                           6.1 Advanced Processor Model: 80386DX                                46
+
+Dec        Q1A Decimal → binary, octal, hex                      1.1 Number Systems: Binary, Octal and Hexadecimal                    5
+2025
+
+Dec        Q1B Addressing modes of 8086                          3.1 8086 Processor                                                   21
+2025
+
+Dec        Q1C Associative memory and usages                     4.4 Interleaved and Associative Memory                               37
+2025
+
+Dec        Q1D ISA, PCI, USB buses                               5.1 Buses                                                           40
+2025
+
+Dec        Q2A Non-restoring division (13/3)                     2.2 (contd.) Non-Restoring Division Algorithm                        16
+2025
+
+Dec        Q2B Memory hierarchy and characteristics              4.1 Memory System                                                    31
+2025
+
+Dec        Q3A Cache address format (64 MB / 32 KB / 8           4.3 Cache Memory                                                     35
+2025       B)
+
+Dec        Q3B Programmed I/O, interrupt I/O, DMA                5.3 Data Transfer Techniques: Programmed I/O, Interrupt-             43
+2025                                                             Driv
+
+Dec        Q4A Microprogrammed control unit                      3.2 Control Unit                                                     25
+2025
+
+
+
+
+                                                   COA Theory Study Guide · Page 53 of 55
+Dec       Q4B Pipeline hazards and resolution               6.2 Pipelined Architecture                                      47
+2025
+
+Dec       Q5A 8086 architecture                             3.1 8086 Processor                                              21
+2025
+
+Dec       Q5B Booth (12 × −5)                               2.2 Booth's Algorithm                                           13
+2025
+
+Dec       Q6A Bus arbitration                               5.1 Buses                                                      40
+2025
+
+Dec       Q6B Flynn's classification                        6.3 Introduction to Parallel Processing and Flynn's Classifi    50
+2025
+
+Dec       Q6C Horizontal vs vertical microinstruction       3.2 Control Unit                                                25
+2025
+
+
+B. MUSA question bank
+No.    Question                                                              Section                                       Page
+
+1      Flynn's classification                                                6.3 Introduction to Parallel Processing and    50
+                                                                             Flynn's Classifi
+
+2      Architecture of 8086                                                  3.1 8086 Processor                             21
+
+3      Pipeline hazards and resolution                                       6.2 Pipelined Architecture                     47
+
+4      Characteristics of memory                                             4.1 Memory System                              31
+
+5      Programmed I/O, interrupt I/O, DMA                                    5.3 Data Transfer Techniques: Programmed       43
+                                                                             I/O, Interrupt-Driv
+
+6      Cache mapping techniques                                              4.3 Cache Memory                               35
+
+7      Bus arbitration methods                                               5.1 Buses                                     40
+
+8      Addressing modes of 8086                                              3.1 8086 Processor                             21
+
+9      Operating modes of 80386DX                                            6.1 Advanced Processor Model: 80386DX          46
+
+10     Virtual memory, paging, segmentation                                  4.2 Virtual Memory: Paging and Segmentation    33
+
+11     Interleaved and associative memory                                    4.4 Interleaved and Associative Memory         37
+
+12     Register organisation of 8086                                         3.1 8086 Processor                             21
+
+13     Hardwired CU and design methods                                       3.2 Control Unit                               25
+
+14     Microprogrammed CU design                                             3.2 Control Unit                               25
+
+15     Von Neumann model                                                     1.4 Basic Organisation of Computer and Von     9
+                                                                             Neumann Model
+
+16     Six-stage instruction pipeline                                        6.2 Pipelined Architecture                     47
+
+17     Microinstruction sequencing and execution                             3.2 Control Unit                               25
+
+18     IEEE 754 standard                                                     2.3 IEEE 754 Floating Point Representation     18
+                                                                             and Conversion
+
+19     Buses and types of buses                                              5.1 Buses                                     40
+
+20     Instruction formats of 8086                                           3.1 8086 Processor                             21
+
+21     Instruction pipeline                                                  6.2 Pipelined Architecture                     47
+
+
+
+
+                                              COA Theory Study Guide · Page 54 of 55
+ 22      I/O interface, modules, channels                                       5.2 I/O Interface, I/O Modules, I/O Channels          42
+                                                                                and I/O Process
+
+ 23      Differences: HW/µP CU, RISC/CISC, 80386 modes,                         3.2 Control Unit                                      25
+         SRAM/DRAM, PIO/INT/DMA
+
+ 24      Short notes: logic gates, memory hierarchy, cache &                    1.3 Logic Gates: AND, OR, NOT, NAND, NOR,             8
+         coherency                                                              EX-OR
+
+ Num.    Booth, non-restoring division, conversions, 1's/2's                    2.1 Addition and Subtraction on Binary, Octal         12
+         complement subtraction, IEEE 754                                       and Hexadecima
+
+
+C. Topics asked most often (papers + PYQ lists in the notes, 2022–2026)
+ Topic                                                                                                                          Times
+                                                                                                                                asked
+
+ Flynn's classification                                                                                                           7
+
+ Pipeline hazards                                                                                                                 6
+
+ Instruction pipelining                                                                                                           4
+
+ Bus arbitration                                                                                                                  3
+
+ Control unit (hardwired / microprogrammed / microinstruction)                                                                    3
+
+ Booth's algorithm, non-restoring division, number conversion, 8086 architecture, associative memory, cache                     2 each
+ mapping, memory characteristics, PIO/interrupt/DMA, ISA/PCI/USB
+
+
+
+
+                                                 COA Theory Study Guide · Page 55 of 55
+

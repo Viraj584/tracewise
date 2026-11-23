@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme inline {
+  --color-mask: var(--mask);
+  --color-mask-raised: var(--mask-raised);
+  --color-mask-sunken: var(--mask-sunken);
+  --color-silk: var(--silk);
+  --color-silk-dim: var(--silk-dim);
+  --color-copper: var(--copper);
+  --color-copper-bright: var(--copper-bright);
+  --color-tin: var(--tin);
+  --color-led: var(--led);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-chip: var(--chip);
+  --color-chip-edge: var(--chip-edge);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html { background: var(--mask); color: var(--silk); }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    background: var(--mask);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--copper); color: var(--mask); }
+  :focus-visible { outline: 2px solid var(--copper-bright); outline-offset: 2px; border-radius: 2px; }
+  a { color: inherit; }
+  code, kbd, pre { font-family: var(--font-mono); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

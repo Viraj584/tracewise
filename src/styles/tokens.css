@@ -1,0 +1,41 @@
+/* Tracewise design tokens. Owned by the lead. See BRIEF.md. */
+:root {
+  color-scheme: dark;
+  --mask: #0c2a21;
+  --mask-raised: #11372b;
+  --mask-sunken: #082019;
+  --silk: #e9eee6;
+  --silk-dim: #9db3a8;
+  --copper: #d4893a;
+  --copper-bright: #f2b36b;
+  --tin: #b7c0bc;
+  --led: #ff4a3d;
+  --line: rgba(233, 238, 230, 0.12);
+  --line-strong: rgba(233, 238, 230, 0.24);
+  --chip: #15201c;           /* epoxy IC package body */
+  --chip-edge: #2a3a34;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --mask: #f2f4ef;
+  --mask-raised: #e6ebe3;
+  --mask-sunken: #ffffff;
+  --silk: #123c2f;
+  --silk-dim: #4d6b5f;
+  --copper: #b0661f;
+  --copper-bright: #d4893a;
+  --tin: #8a9792;
+  --led: #d8332a;
+  --line: rgba(18, 60, 47, 0.14);
+  --line-strong: rgba(18, 60, 47, 0.28);
+  --chip: #1d2a25;
+  --chip-edge: #3a4c45;
+}

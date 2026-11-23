@@ -1,0 +1,188 @@
+{
+  "bases": [
+    [
+      "Convert (156.625)10 to octal and hexadecimal.",
+      "234.5₈ and 9C.A₁₆."
+    ],
+    [
+      "Convert (725.25)10 to binary, octal and hexadecimal.",
+      "1011010101.01₂, 1325.2₈ and 2D5.4₁₆."
+    ],
+    [
+      "Convert (3A7.C)16 and (657.4)8 to decimal.",
+      "935.75 and 431.5."
+    ],
+    [
+      "Convert (110101101.10111)2 to octal and hexadecimal.",
+      "655.56₈ and 1AD.B8₁₆."
+    ],
+    [
+      "Convert (0.8125)10 and (0.3)10 to binary (up to 8 places).",
+      "0.1101₂ exactly and 0.01001100₂ truncated to eight places."
+    ]
+  ],
+  "signed": [
+    [
+      "Represent −45 and −100 in 8-bit sign-magnitude, 1's complement and 2's complement.",
+      "−45: 10101101, 11010010, 11010011. −100: 11100100, 10011011, 10011100."
+    ],
+    [
+      "What decimal value is 10110110 if it is (a) unsigned, (b) sign-magnitude, (c) 1's complement, (d) 2's complement?",
+      "182, −54, −73 and −74 respectively."
+    ],
+    [
+      "Find the range of numbers that can be represented in 8-bit and 16-bit 2's complement.",
+      "−128 … 127 and −32768 … 32767."
+    ]
+  ],
+  "arithmetic": [
+    [
+      "Add: (a) (1011.01)2 + (110.11)2 (b) (567)8 + (345)8 (c) (9AF.8)16 + (5C.C)16",
+      "10010.00₂, 1134₈ and A0C.4₁₆."
+    ],
+    [
+      "Subtract: (a) (11010)2 − (1011)2 (b) (652)8 − (377)8 (c) (B3E)16 − (6F9)16",
+      "1111₂, 253₈ and 445₁₆."
+    ],
+    [
+      "Using 8-bit 1's and 2's complement, find (a) 45 − 27 (b) 27 − 45.",
+      "+18 is 00010010 in both. −18 is 11101101 in ones’ and 11101110 in twos’ complement."
+    ],
+    [
+      "Convert (125.75)10 and (63.3)10 to hexadecimal and add the results.",
+      "7D.C + 3F.4CCC… = BD.0CCC… in hex, exactly 189.05 in decimal."
+    ]
+  ],
+  "booth": [
+    [
+      "Multiply using Booth's algorithm: (a) 7 × 3 (b) (−6) × 5 (c) 9 × (−4) (d) (−5) × (−7) (e) (−13) × 6.",
+      "21, −30, −36, 35 and −78. Use at least five signed bits for operands 9 and −13."
+    ]
+  ],
+  "restoring": [
+    [
+      "Divide using restoring division: (a) 7 ÷ 2 (b) 14 ÷ 3.",
+      "Quotient 3 remainder 1, then quotient 4 remainder 2."
+    ]
+  ],
+  "non-restoring": [
+    [
+      "Divide using non-restoring division: (a) 9 ÷ 4 (b) 20 ÷ 6 (c) 25 ÷ 4.",
+      "(Q,R) = (2,1), (3,2), (6,1)."
+    ]
+  ],
+  "floats": [
+    [
+      "Represent in IEEE 754 single precision: (a) 85.125 (b) −0.75 (c) 263.3 (d) 1259.125.",
+      "Hex words: 42AA4000, BF400000, 4383A666 and 449D6400."
+    ],
+    [
+      "Represent in IEEE 754 double precision: (a) −45.5 (b) 0.15625.",
+      "C046C00000000000 and 3FC4000000000000."
+    ],
+    [
+      "Convert the single-precision pattern 0 10000101 10100100000000000000000 to decimal.",
+      "Exponent 133 − 127 = 6. Shift 1.101001₂ six places to get 105."
+    ]
+  ],
+  "8086": [
+    [
+      "CS = 3000H and IP = 1234H. Find the physical address of the next instruction.",
+      "31234H."
+    ],
+    [
+      "CS = 1A2BH and IP = 3C4DH. Find the physical address.",
+      "1A2B0H + 3C4DH = 1DEFDH."
+    ],
+    [
+      "DS = 2100H, BX = 0500H, SI = 0020H. Find EA and physical address for MOV AX, [BX+SI+10H].",
+      "EA 0530H, physical 21530H."
+    ],
+    [
+      "SS = 4000H, BP = 0100H. Find the physical address accessed by MOV AX, [BP+04H] and name the addressing mode.",
+      "EA 0104H, physical 40104H. BP-based with displacement uses SS."
+    ],
+    [
+      "DS = 1000H. Find the physical address for MOV AL, [2345H] and name the addressing mode.",
+      "EA 2345H, physical 12345H. Direct memory addressing."
+    ],
+    [
+      "If DS = 7000H, what is the range of physical addresses in the data segment?",
+      "70000H through 7FFFFH inclusive."
+    ],
+    [
+      "Find the machine code of MOV AX, BX (opcode of MOV reg/mem ↔ reg = 100010).",
+      "8B C3. The register-register encoding 89 D8 also denotes MOV AX,BX."
+    ]
+  ],
+  "cache": [
+    [
+      "Main memory 16 MB, cache 64 KB, block size 4 bytes. Show the address format for direct, associative and 2-way set-associative mapping.",
+      "Tag/index/offset widths: direct 8/14/2, fully associative 22/0/2, two-way 9/13/2."
+    ],
+    [
+      "Main memory 4 GB (32-bit address), cache 8 KB, block size 32 bytes, 4-way set-associative. Find the number of lines, sets and the tag/set/word bits.",
+      "256 lines, 64 sets, 21/6/5 bits."
+    ],
+    [
+      "Main memory 1 MB, cache 2 KB, block size 16 bytes. Find the address format for direct and associative mapping.",
+      "Direct 9/7/4 bits, fully associative 16/0/4."
+    ],
+    [
+      "In direct mapping with 128 cache lines, which line will main-memory block 600 occupy? Which other blocks among 0–1023 share this line?",
+      "Line 88. Blocks 88, 216, 344, 472, 600, 728, 856 and 984."
+    ],
+    [
+      "A program makes 2000 memory references of which 1900 are cache hits. Tc = 20 ns and Tm = 150 ns. Find the hit ratio and average access time (look-through).",
+      "95% hits. 20 + 0.05 × 150 = 27.5 ns."
+    ]
+  ],
+  "virtual": [
+    [
+      "Page size = 4 KB. Logical address 3A7FH; page table maps page 3 → frame 9. Find the physical address.",
+      "9A7FH."
+    ]
+  ],
+  "banks": [
+    [
+      "In a 4-way low-order interleaved memory, in which module and at which word inside the module is address 23 stored?",
+      "Bank 3, word 5."
+    ]
+  ],
+  "hierarchy": [
+    [
+      "A 4K × 16 memory: find the number of address lines and the capacity in bytes.",
+      "12 word-address lines, 8192 bytes."
+    ]
+  ],
+  "pipeline": [
+    [
+      "A 5-stage pipeline has a clock period of 10 ns. Find the time to execute 100 instructions with and without pipelining, and the speed-up.",
+      "5000 ns sequentially and 1040 ns pipelined. Speed-up ≈ 4.81."
+    ],
+    [
+      "For a 4-stage pipeline with τ = 20 ns executing 20 instructions, find the speed-up, efficiency and throughput.",
+      "Speed-up 80/23 ≈ 3.48, efficiency ≈ 87%, throughput ≈ 43.5 million instructions/s."
+    ],
+    [
+      "A non-pipelined processor takes 50 ns per instruction. It is converted into a 5-stage pipeline with each stage taking 10 ns plus 2 ns latch delay. Find the maximum speed-up.",
+      "50 / (10 + 2) ≈ 4.17 in steady state."
+    ],
+    [
+      "Using the 6-stage pipeline (FI DI CO FO EI WO), find the number of cycles to execute 4 instructions if I2 has a RAW dependency on I1 and no forwarding is used.",
+      "11 cycles under the guide’s convention: nine ideal cycles plus two waiting cycles. The consumer reads after the producer’s WO cycle."
+    ],
+    [
+      "Amdahl's law: P = 0.9, N = 10 and N → ∞. Find the speed-ups.",
+      "1/0.19 ≈ 5.26. The limit is 10."
+    ],
+    [
+      "Amdahl's law: 80% of a program is parallel. Find the speed-up with 8 processors.",
+      "1/(0.2 + 0.8/8) ≈ 3.33."
+    ],
+    [
+      "What fraction of a program must be parallel to get a speed-up of 4 on 8 processors?",
+      "P = 6/7, about 85.7%."
+    ]
+  ]
+}

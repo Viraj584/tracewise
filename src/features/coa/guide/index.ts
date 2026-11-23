@@ -1,0 +1,13 @@
+import { fundamentals, alu } from './fundamentals'
+import { memory, processor } from './systems'
+import { io, parallel } from './concurrency'
+import { beyond } from './beyond'
+import questions from './practice.json'
+export const chapters=[fundamentals,alu,processor,memory,io,parallel,beyond]
+export const coaMeta={lessons:chapters.reduce((total,c)=>total+c.sections.length,0)}
+export const numericals:Record<string,string[][]>=questions
+export const references:Record<string,[string,string][]> = {
+  cache:[['AMD Ryzen 9 7950X specifications','https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x.html']],
+  pipeline:[['Intel’s overview of speculative execution side channels','https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/analysis-speculative-execution-side-channels.html']],
+  'risc-v':[['RISC-V vector extension specification','https://docs.riscv.org/reference/isa/unpriv/v-st-ext']],
+}

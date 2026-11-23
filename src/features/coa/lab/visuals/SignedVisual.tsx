@@ -100,7 +100,7 @@ export function SignedVisual({
                 </div>
               ) : (
                 <div className="flex flex-wrap items-end gap-1">
-                  {[...row.word].map((bit, i) => {
+                  {[...(row.word ?? "")].map((bit, i) => {
                     const isMsb = i === 0
                     const isOne = bit === '1'
                     return (

@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router'
 import { languages, lessonCount, distros, roadmaps, tracks } from '@/content'
 import { useProgress } from '@/lib/progress'
 import { prefersReducedMotion } from '@/lib/utils'
-import { BOARD, POWER, chips, computeTraces, fingers, type ChipDef } from './layout'
+import { BOARD, POWER, chips, computeTraces, fingers, nets, type ChipDef } from './layout'
 
 gsap.registerPlugin(useGSAP)
 
@@ -86,7 +86,9 @@ export function Board() {
     { scope: root },
   )
 
-  const isHotTrace = (from: string, to: string) => hot !== null && (from === hot || to === hot)
+  // Current path to the hovered chip: every ancestor back to J1, each with the time current reaches it.
+  const flow = useMemo(() => energisePath(hot), [hot])
+  const isHotTrace = (from: string, to: string) => flow.edges.has(`${from}>${to}`)
 
   return (
     <svg
@@ -110,11 +112,18 @@ export function Board() {
           <stop offset="0.45" stopColor="var(--tin)" />
           <stop offset="1" stopColor="#6f7a76" />
         </radialGradient>
+        <filter id="tw-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
         <style>{`
+          @keyframes tw-energise { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+          @keyframes tw-wake { to { opacity: 1; } }
+          .tw-energise { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tw-energise ${HOP}s cubic-bezier(.65,0,.35,1) forwards; }
+          .tw-wake { opacity: 0; animation: tw-wake .22s ease-out forwards; }
           @keyframes tw-flow { to { stroke-dashoffset: -96; } }
           .tw-pulse { stroke-dasharray: 10 86; animation: tw-flow 1.1s linear infinite; }
           .tw-pulse-slow { stroke-dasharray: 6 140; animation: tw-flow 3.2s linear infinite; }
-          @media (prefers-reduced-motion: reduce) { .tw-pulse, .tw-pulse-slow { animation: none; stroke-dasharray: none; opacity: .5 } }
+          @media (prefers-reduced-motion: reduce) { .tw-pulse, .tw-pulse-slow { animation: none; stroke-dasharray: none; opacity: .5 } .tw-energise { animation: none; stroke-dashoffset: 0; } .tw-wake { animation: none; opacity: 1; } }
         `}</style>
       </defs>
 
@@ -154,17 +163,35 @@ export function Board() {
             d={t.d}
             stroke="var(--copper)"
             strokeWidth={isHotTrace(t.from, t.to) ? 4 : 3}
-            opacity={hot && !isHotTrace(t.from, t.to) ? 0.35 : 0.85}
+            opacity={hot === null || isHotTrace(t.from, t.to) ? 0.85 : t.from === hot ? 0.6 : 0.25}
             style={{ transition: 'opacity .2s, stroke-width .2s' }}
           />
         ))}
-        {traces.map((t) =>
-          isHotTrace(t.from, t.to) ? (
-            <path key={`p-${t.from}-${t.to}`} d={t.d} className="tw-pulse" stroke="var(--copper-bright)" strokeWidth="4" aria-hidden />
-          ) : t.from === 'J1' ? (
-            <path key={`p-${t.from}-${t.to}`} d={t.d} className="tw-pulse-slow" stroke="var(--copper-bright)" strokeWidth="3" aria-hidden />
-          ) : null,
-        )}
+        {hot === null &&
+          traces.map((t) =>
+            t.from === 'J1' ? <path key={`p-${t.from}-${t.to}`} d={t.d} className="tw-pulse-slow" stroke="var(--copper-bright)" strokeWidth="3" aria-hidden /> : null,
+          )}
+        {hot !== null &&
+          traces.map((t) => {
+            const k = `${t.from}>${t.to}`
+            const at = flow.edges.get(k)
+            if (at !== undefined)
+              return (
+                <g key={`e-${hot}-${k}`} aria-hidden>
+                  <path d={t.d} pathLength={1} className="tw-energise" stroke="var(--copper-bright)" strokeWidth="4.5" style={{ animationDelay: `${at}s` }} />
+                  <g className="tw-wake" style={{ animationDelay: `${at + HOP}s` }}>
+                    <path d={t.d} className="tw-pulse" stroke="#fff" strokeOpacity="0.85" strokeWidth="2.5" />
+                  </g>
+                </g>
+              )
+            if (t.from === hot)
+              return (
+                <g key={`n-${hot}-${k}`} className="tw-wake" style={{ animationDelay: `${flow.chips.get(hot)! + 0.15}s` }} aria-hidden>
+                  <path d={t.d} className="tw-pulse-slow" stroke="var(--copper-bright)" strokeWidth="3" />
+                </g>
+              )
+            return null
+          })}
       </g>
 
       {/* J1 power jack + LED */}
@@ -191,7 +218,9 @@ export function Board() {
           chip={c}
           ratio={ratio(c)}
           total={totals[c.id] ?? 0}
-          dimmed={hot !== null && hot !== c.id}
+          dimmed={hot !== null && !flow.chips.has(c.id)}
+          litAt={flow.chips.get(c.id) ?? null}
+          litKey={hot}
           onHover={(on) => setHot(on ? c.id : null)}
           onOpen={() => navigate(c.href)}
         />
@@ -230,6 +259,8 @@ function Chip({
   ratio,
   total,
   dimmed,
+  litAt,
+  litKey,
   onHover,
   onOpen,
 }: {
@@ -237,6 +268,8 @@ function Chip({
   ratio: number
   total: number
   dimmed: boolean
+  litAt: number | null
+  litKey: string | null
   onHover: (on: boolean) => void
   onOpen: () => void
 }) {
@@ -280,6 +313,15 @@ function Chip({
       {pins.map((p, i) => (
         <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx="1" fill={i < soldered ? 'url(#tw-solder)' : 'none'} stroke={i < soldered ? 'none' : 'var(--copper)'} strokeWidth="1.2" />
       ))}
+      {/* energised: pins and package edge light up when current arrives */}
+      {litAt !== null && (
+        <g key={litKey} className="tw-wake" style={{ animationDelay: `${litAt}s` }} aria-hidden>
+          <rect x={c.x - 2} y={c.y - 2} width={c.w + 4} height={c.h + 4} rx="5" fill="none" stroke="var(--copper-bright)" strokeWidth="6" opacity="0.45" filter="url(#tw-glow)" />
+          {pins.map((p, i) => (
+            <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx="1" fill="var(--copper-bright)" />
+          ))}
+        </g>
+      )}
       {/* package body */}
       <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="3" fill="var(--chip)" stroke="var(--chip-edge)" />
       <rect x={c.x + 1.5} y={c.y + 1.5} width={c.w - 3} height={c.h - 3} rx="2" fill="none" stroke="rgba(255,255,255,.06)" />
@@ -297,6 +339,9 @@ function Chip({
         {total ? `${pct}% soldered` : 'not loaded yet'}
       </text>
       {big && <ChipDetail chip={c} />}
+      {litAt !== null && (
+        <rect key={`edge-${litKey}`} className="tw-wake" style={{ animationDelay: `${litAt}s` }} x={c.x + 0.75} y={c.y + 0.75} width={c.w - 1.5} height={c.h - 1.5} rx="3" fill="none" stroke="var(--copper-bright)" strokeWidth="1.5" aria-hidden />
+      )}
       <rect className="ring" x={c.x - 14} y={c.y - 14} width={c.w + 28} height={c.h + 28} rx="6" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
     </g>
   )
@@ -314,4 +359,37 @@ function ChipDetail({ chip: c }: { chip: ChipDef }) {
       {chipBlurb[c.id]}
     </text>
   )
+}
+
+/** Seconds for current to cross one trace. */
+const HOP = 0.36
+
+/**
+ * Every net on a path from J1 to `target`, with the time current enters it, and the time each chip on the path lights.
+ * A chip with several feeding nets lights once its last feed arrives.
+ */
+function energisePath(target: string | null) {
+  const edges = new Map<string, number>()
+  const chipsAt = new Map<string, number>()
+  if (!target) return { edges, chips: chipsAt }
+  const lit = new Set<string>([target])
+  for (let grew = true; grew; ) {
+    grew = false
+    for (const [f, t] of nets)
+      if (lit.has(t) && f !== 'J1' && !lit.has(f)) {
+        lit.add(f)
+        grew = true
+      }
+  }
+  const time = new Map<string, number>([['J1', 0]])
+  const at = (id: string): number => {
+    if (time.has(id)) return time.get(id)!
+    const feeds = nets.filter(([f, t]) => t === id && (f === 'J1' || lit.has(f)))
+    const v = Math.max(...feeds.map(([f]) => at(f) + HOP + 0.06))
+    time.set(id, v)
+    return v
+  }
+  for (const id of lit) chipsAt.set(id, at(id))
+  for (const [f, t] of nets) if (lit.has(t) && (f === 'J1' || lit.has(f))) edges.set(`${f}>${t}`, at(f) + (f === 'J1' ? 0 : 0.06))
+  return { edges, chips: chipsAt }
 }

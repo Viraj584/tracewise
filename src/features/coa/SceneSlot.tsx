@@ -2,7 +2,7 @@ import { Component, lazy, Suspense, type ComponentType, type LazyExoticComponent
 import type { SceneId } from './scenes/ids'
 
 export type SceneProps = { compact?: boolean; className?: string }
-type Registry = { scenes?: Partial<Record<SceneId, LazyExoticComponent<ComponentType<SceneProps>>>>; sceneMeta?: Partial<Record<SceneId, { title: string; caption?: string }>> }
+type Registry = { scenes?: Partial<Record<SceneId, () => Promise<{ default: ComponentType<SceneProps> }>>> }
 
 // Lazy glob so three.js stays out of the main bundle and a missing or broken scene can't take a lesson down.
 const loader = Object.values(import.meta.glob<Registry>('./scenes/registry.ts'))[0]
@@ -15,8 +15,8 @@ function get(id: SceneId) {
   if (!C) {
     C = lazy(async () => {
       const r = await load()
-      const S = r.scenes?.[id]
-      return { default: S ?? (() => <Fallback id={id} />) }
+      const loadScene = r.scenes?.[id]
+      return loadScene ? await loadScene() : { default: () => <Fallback id={id} /> }
     })
     cache.set(id, C)
   }

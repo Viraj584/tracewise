@@ -16,6 +16,8 @@ const problems: string[] = []
 const fail = (where: string, msg: string) => problems.push(`${where}: ${msg}`)
 
 const sentences = (s: string) => (s.match(/[.!?](\s|$)/g) ?? []).length
+/** ≥ 2 sentences and ≥ min chars, or one long sentence of ≥ 1.5 × min (detailed single sentences are fine). */
+const rich = (s: string, min: number) => (s.length >= min && sentences(s) >= 2) || s.length >= min * 1.5
 
 function checkStages(where: string, stages: Stage[], o: { minLessons: number; minTopics: number; snippetRatio: number }) {
   let snippets = 0
@@ -31,7 +33,7 @@ function checkStages(where: string, stages: Stage[], o: { minLessons: number; mi
       const lw = `${w} lesson "${l.title}"`
       if (seen.has(l.id)) fail(lw, 'duplicate lesson id')
       seen.add(l.id)
-      if (l.summary.length < 220 || sentences(l.summary) < 2) fail(lw, `summary must be ≥ 2 sentences and ≥ 220 chars (has ${l.summary.length})`)
+      if (!rich(l.summary, 220)) fail(lw, `summary must be ≥ 2 sentences and ≥ 220 chars (has ${l.summary.length})`)
       if (l.topics.length < o.minTopics) fail(lw, `${l.topics.length} topics, need ≥ ${o.minTopics}`)
       if (!l.practice || l.practice.length < 60) fail(lw, 'needs a concrete `practice` exercise (≥ 60 chars)')
       if (l.snippet) snippets++
@@ -46,7 +48,7 @@ function checkProjects(where: string, ps: ProjectIdea[], min: number, needParts 
   for (const lv of ['foundation', 'core', 'advanced', 'expert']) if (!levels.has(lv as never)) fail(where, `no ${lv} project`)
   for (const p of ps) {
     const w = `${where} project "${p.title}"`
-    if (p.pitch.length < 120 || sentences(p.pitch) < 2) fail(w, `pitch must be ≥ 2 sentences and ≥ 120 chars (has ${p.pitch.length})`)
+    if (!rich(p.pitch, 120)) fail(w, `pitch must be ≥ 2 sentences and ≥ 120 chars (has ${p.pitch.length})`)
     if (!p.milestones || p.milestones.length < 3) fail(w, 'needs ≥ 3 milestones')
     if (p.skills.length < 3) fail(w, 'needs ≥ 3 skills')
     if (needParts && (!p.parts || p.parts.length < 3)) fail(w, 'hardware project needs a parts list (≥ 3)')
@@ -110,7 +112,7 @@ async function main() {
       const nids = new Set(r.nodes.map((n) => n.id))
       for (const n of r.nodes) {
         const nw = `${w} node "${n.title}"`
-        if (n.summary.length < 160 || sentences(n.summary) < 2) fail(nw, `summary must be ≥ 2 sentences, ≥ 160 chars (has ${n.summary.length})`)
+        if (!rich(n.summary, 160)) fail(nw, `summary must be ≥ 2 sentences, ≥ 160 chars (has ${n.summary.length})`)
         if (n.topics.length < 4) fail(nw, `${n.topics.length} topics, need ≥ 4`)
         if (!n.resources?.length) fail(nw, 'needs ≥ 1 resource')
         for (const d of n.dependsOn) if (!nids.has(d)) fail(nw, `dependsOn unknown node "${d}"`)

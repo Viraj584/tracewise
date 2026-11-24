@@ -5,6 +5,7 @@ import type { GuideLink, StageGuide } from '@/content/schema'
 import { useSubject } from './subject-context'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
+import { Rich } from './Rich'
 
 
 const KIND = {
@@ -71,7 +72,7 @@ export function StageFinish({ g, scope, stage }: { g: StageGuide; scope: string;
           {g.steps.map((s, i) => (
             <li key={i} className="flex gap-3 text-[15.5px]">
               <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-copper font-mono text-[11px] text-copper">{i + 1}</span>
-              <span>{s}</span>
+              <span><Rich text={s} /></span>
             </li>
           ))}
         </ol>
@@ -87,7 +88,7 @@ export function StageFinish({ g, scope, stage }: { g: StageGuide; scope: string;
           {g.doneWhen.map((c, i) => (
             <li key={i} className="flex items-start gap-3 text-[15.5px]">
               <SolderPad id={criterionKey(scope, stage, i)} label={c} className="mt-0.5" />
-              <span className={cn(criterionKey(scope, stage, i) in done && 'text-silk-dim line-through decoration-tin/60')}>{c}</span>
+              <span className={cn(criterionKey(scope, stage, i) in done && 'text-silk-dim line-through decoration-tin/60')}><Rich text={c} /></span>
             </li>
           ))}
         </ul>

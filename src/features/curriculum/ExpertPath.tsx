@@ -4,6 +4,7 @@ import { criterionKey } from '@/content/guides'
 import type { SubjectGuide } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
+import { Rich } from './Rich'
 import { LinkRow } from './Guide'
 
 export interface PathStage {
@@ -34,14 +35,14 @@ export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectG
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
           <h2 className="text-3xl font-[720] [font-stretch:84%]">How to work through this</h2>
-          <p className="mt-3 max-w-[68ch] text-[17px]">{guide.approach}</p>
+          <p className="mt-3 max-w-[68ch] text-[17px]"><Rich text={guide.approach} /></p>
         </div>
         <dl className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-[6px] border border-line bg-line">
           <div className="bg-mask-raised p-4">
             <dt className="flex items-center gap-2 text-[13.5px] text-silk-dim">
               <CalendarClock aria-hidden className="size-4 text-copper" /> Each week
             </dt>
-            <dd className="mt-1 text-[15px]">{guide.weekly}</dd>
+            <dd className="mt-1 text-[15px]"><Rich text={guide.weekly} /></dd>
           </div>
           <div className="bg-mask-raised p-4">
             <dt className="flex items-center gap-2 text-[13.5px] text-silk-dim">
@@ -118,7 +119,7 @@ export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectG
       {/* expert */}
       <section id="expert" className="scroll-mt-28">
         <h2 className="text-3xl font-[720] [font-stretch:84%]">What expert means here</h2>
-        <p className="mt-3 max-w-[72ch] text-[17px]">{guide.expert.meaning}</p>
+        <p className="mt-3 max-w-[72ch] text-[17px]"><Rich text={guide.expert.meaning} /></p>
         <div className="mt-6 grid gap-8 lg:grid-cols-2">
           <div>
             <h3 className="font-display text-[20px] font-[700] [font-stretch:86%]">After the curriculum, do this</h3>
@@ -126,7 +127,7 @@ export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectG
               {guide.expert.steps.map((s, i) => (
                 <li key={i} className="flex gap-3 text-[15.5px]">
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-copper font-mono text-[11px] text-mask">{i + 1}</span>
-                  <span>{s}</span>
+                  <span><Rich text={s} /></span>
                 </li>
               ))}
             </ol>
@@ -137,7 +138,7 @@ export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectG
               {guide.expert.signals.map((s, i) => (
                 <li key={i} className="flex gap-3 text-[15.5px]">
                   <span aria-hidden className="mt-2 size-2 shrink-0 rotate-45 border-2 border-tin" />
-                  <span>{s}</span>
+                  <span><Rich text={s} /></span>
                 </li>
               ))}
             </ul>
@@ -162,7 +163,7 @@ export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectG
           {guide.pitfalls.map((p, i) => (
             <li key={i} className="flex gap-3 rounded-[6px] border border-line p-4 text-[15.5px]">
               <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-led" />
-              <span>{p}</span>
+              <span><Rich text={p} /></span>
             </li>
           ))}
         </ul>

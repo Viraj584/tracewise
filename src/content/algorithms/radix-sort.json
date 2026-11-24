@@ -1,0 +1,111 @@
+{
+  "id": "radix-sort",
+  "summary": "Orders fixed-width keys with stable digit passes, starting at the least significant position.",
+  "intuition": "Sort two-digit labels by their units digit and put them back in one pile. When you deal that pile into tens buckets, cards with the same tens digit arrive in units order. Each stable pass preserves everything the earlier passes established inside a tie.",
+  "whenToUse": [
+    "Keys have a common width, such as zero-padded account codes or machine words.",
+    "Each position has a small alphabet, so visiting every bucket per pass is affordable.",
+    "Many keys share leading digits and a predictable number of linear passes suits the input."
+  ],
+  "steps": [
+    "For equal-length decimal strings, create ten empty buckets and start at the rightmost position.",
+    "Scan the current sequence left to right and append each string to the bucket for its current digit.",
+    "Gather buckets from zero through nine, preserving arrival order inside each bucket.",
+    "Move one position left and repeat. After processing position p, the sequence is sorted by the entire suffix starting at p.",
+    "For 21, 12, 11, 02 the units pass gives 21, 11, 12, 02. The tens pass gives 02, 11, 12, 21."
+  ],
+  "complexity": {
+    "worst": "O(d(n + b))",
+    "space": "O(n + b) references",
+    "note": "There are d digits and b buckets. Moving references or fixed-size records makes distribution constant time per key. Copying variable-size string contents adds their copy cost."
+  },
+  "code": {
+    "python": "def radix_sort(keys):\n    if not keys:\n        return []\n    ordered = list(keys)\n    for pos in reversed(range(len(keys[0]))):\n        buckets = [[] for _ in range(10)]\n        for key in ordered:\n            buckets[int(key[pos])].append(key)\n        ordered = [key for bucket in buckets for key in bucket]\n    return ordered\n\nprint(*radix_sort([\"21\", \"12\", \"11\", \"02\"]))",
+    "javascript": "function radixSort(keys) {\n  let ordered = keys.slice();\n  for (let pos = (keys[0]?.length ?? 0) - 1; pos >= 0; pos--) {\n    const buckets = Array.from({length: 10}, () => []);\n    for (const key of ordered) buckets[Number(key[pos])].push(key);\n    ordered = buckets.flat(); // preserve arrival order within each digit\n  }\n  return ordered;\n}\nconsole.log(radixSort(['21', '12', '11', '02']).join(' '));",
+    "cpp": "#include <array>\n#include <iostream>\n#include <string_view>\n#include <vector>\nusing namespace std;\nvector<string_view> radixSort(vector<string_view> keys) {\n    if (keys.empty())\n        return keys;\n    for (size_t pos = keys[0].size(); pos > 0; --pos) {\n        array<vector<string_view>, 10> buckets;\n        for (auto key : keys) buckets[key[pos - 1] - '0'].push_back(key);\n        keys.clear();\n        for (const auto& b : buckets) keys.insert(keys.end(), b.begin(), b.end());\n    }\n    return keys;\n}\nint main() {\n    auto keys = radixSort({\"21\", \"12\", \"11\", \"02\"});\n    for (size_t i = 0; i < keys.size(); ++i) cout << (i ? \" \" : \"\") << keys[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\npublic class Main {\n    static List<String> radixSort(List<String> keys) {\n        List<String> ordered = new ArrayList<>(keys);\n        if (keys.isEmpty())\n            return ordered;\n        for (int p = keys.get(0).length() - 1; p >= 0; p--) {\n            List<List<String>> buckets = new ArrayList<>();\n            for (int d = 0; d < 10; d++) buckets.add(new ArrayList<>());\n            for (String key : ordered) buckets.get(key.charAt(p) - '0').add(key);\n            ordered.clear();\n            for (List<String> bucket : buckets) ordered.addAll(bucket);\n        }\n        return ordered;\n    }\n    public static void main(String[] args) {\n        System.out.println(String.join(\" \", radixSort(Arrays.asList(\"21\", \"12\", \"11\", \"02\"))));\n    }\n}\n",
+    "go": "package main\nimport (\"fmt\"; \"strings\")\nfunc radixSort(keys []string) []string {\n    ordered:=append([]string(nil),keys...)\n    if len(keys)==0 { return ordered }\n    for p:=len(keys[0])-1;p>=0;p-- {\n        var buckets [10][]string\n        for _,key:=range ordered {\n            digit:=key[p]-'0'\n            buckets[digit]=append(buckets[digit],key)\n        }\n        ordered=ordered[:0]\n        for _,bucket:=range buckets { ordered=append(ordered,bucket...) }\n    }\n    return ordered\n}\nfunc main() { fmt.Println(strings.Join(radixSort([]string{\"21\",\"12\",\"11\",\"02\"}),\" \")) }",
+    "rust": "fn radix_sort<'a>(mut keys: Vec<&'a str>) -> Vec<&'a str> {\n    let width = keys.first().map_or(0, |s| s.len());\n    for p in (0..width).rev() {\n        let mut buckets: [Vec<&'a str>; 10] = Default::default();\n        for key in keys.drain(..) {\n            let digit = (key.as_bytes()[p] - b'0') as usize;\n            buckets[digit].push(key);\n        }\n        for bucket in &mut buckets { keys.append(bucket); }\n    }\n    keys\n}\nfn main() {\n    println!(\"{}\", radix_sort(vec![\"21\",\"12\",\"11\",\"02\"]).join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "Use a comprehension to create ten separate lists. [[]] * 10 aliases one list.",
+    "cpp": "string_view avoids copying text. Keep the underlying strings alive through the sort.",
+    "java": "charAt(p) - '0' maps a decimal character to a bucket index.",
+    "javascript": "Array.from with a callback creates a distinct bucket on each call.",
+    "go": "String indexing returns a byte, appropriate for the ASCII digits used here.",
+    "rust": "as_bytes indexes decimal ASCII positions directly. General Unicode needs an explicit encoding policy."
+  },
+  "pitfalls": [
+    "Popping a bucket as a stack reverses ties and destroys earlier passes.",
+    "Starting at the left and repeatedly regrouping the entire sequence makes the last digit dominant.",
+    "Mixing widths silently misaligns place values. Pad nonnegative decimal codes to the same width first."
+  ],
+  "related": [
+    "counting-sort",
+    "suffix-array",
+    "merge-sort"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "String sorts",
+      "by": "Princeton Algorithms",
+      "part": "Trace LSD string sort on equal-width keys and review its key-indexed counting step.",
+      "url": "https://algs4.cs.princeton.edu/51radix/"
+    },
+    {
+      "kind": "read",
+      "title": "LSD.java",
+      "by": "Princeton Algorithms",
+      "part": "Read the fixed-length string overload and locate the right-to-left digit loop.",
+      "url": "https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/LSD.java"
+    },
+    {
+      "kind": "do",
+      "title": "Sorting",
+      "by": "VisuAlgo",
+      "part": "Run Radix Sort on numbers sharing a final digit and track their order across passes.",
+      "url": "https://visualgo.net/en/sorting"
+    },
+    {
+      "kind": "do",
+      "title": "Data structure visualizations",
+      "by": "David Galles, USFCA",
+      "part": "Choose Radix Sort and pause between distribution and collection.",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Lecture 7: Counting Sort, Radix Sort, Lower Bounds for Sorting",
+      "by": "MIT OpenCourseWare",
+      "part": "Focus on why stable sorting of each digit preserves the order of the lower digits.",
+      "url": "https://www.youtube.com/watch?v=Nz1KZXbghj8"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Height Checker",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/height-checker/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Sort an Array",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Query Kth Smallest Trimmed Number",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/query-kth-smallest-trimmed-number/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Maximum Gap",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/maximum-gap/",
+      "site": "LeetCode"
+    }
+  ]
+}

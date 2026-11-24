@@ -1,0 +1,104 @@
+{
+  "id": "dfs",
+  "summary": "Explore one branch to exhaustion before backtracking, marking vertices to measure the region reachable from a source.",
+  "intuition": "Imagine following passages in a cave with a map and a finger marking each unfinished junction. At a dead end, return to the last junction with an unexplored exit. Mark each room on arrival so two passages into the same room cannot make the exploration loop.",
+  "whenToUse": [
+    "A query asks which vertices are reachable and the route length is irrelevant.",
+    "A grid needs flood filling or a graph needs splitting into connected components.",
+    "An algorithm needs to act when each subtree finishes, as in dependency ordering."
+  ],
+  "steps": [
+    "Mark the source and start its count at one.",
+    "Read its neighbours in order. On reaching an unmarked neighbour, suspend the current scan and explore that neighbour.",
+    "Add the returned subtree count before resuming the scan at the next edge.",
+    "Return the total when the scan ends. In the example the second edge into vertex 3 adds nothing and isolated vertex 4 stays unseen."
+  ],
+  "complexity": {
+    "worst": "O(V + E)",
+    "space": "O(V)",
+    "note": "Visited flags cost V entries. A path of V vertices also needs V active calls."
+  },
+  "code": {
+    "python": "def reachable_count(graph, source):\n    seen = set()\n\n    def visit(u):\n        seen.add(u)\n        count = 1\n        for v in graph[u]:\n            if v not in seen:\n                count += visit(v)\n        return count\n\n    return visit(source)\n\nprint(reachable_count([[1, 2], [3], [3], [0], []], 0))\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint visit(const vector<vector<int>>& graph, int u, vector<bool>& seen) {\n    seen[u] = true;\n    int count = 1;\n    for (int v : graph[u])\n        if (!seen[v]) count += visit(graph, v, seen);\n    return count;\n}\n\nint main() {\n    vector<vector<int>> graph{{1, 2}, {3}, {3}, {0}, {}};\n    vector<bool> seen(graph.size());\n    cout << visit(graph, 0, seen) << '\\n';\n}",
+    "java": "public class Main {\n    static int visit(int[][] graph, int u, boolean[] seen) {\n        seen[u] = true;\n        int count = 1;\n        for (int v : graph[u]) {\n            if (!seen[v]) count += visit(graph, v, seen);\n        }\n        return count;\n    }\n    public static void main(String[] args) {\n        int[][] graph = {{1, 2}, {3}, {3}, {0}, {}};\n        System.out.println(visit(graph, 0, new boolean[graph.length]));\n    }\n}",
+    "javascript": "function reachableCount(graph, source) {\n  const seen = new Set();\n  function visit(u) {\n    seen.add(u); // Mark before descending through any outgoing edge.\n    let count = 1;\n    for (const v of graph[u]) {\n      if (!seen.has(v)) count += visit(v);\n    }\n    return count;\n  }\n  return visit(source);\n}\nconsole.log(reachableCount([[1, 2], [3], [3], [0], []], 0));",
+    "go": "package main\nimport \"fmt\"\n\nfunc visit(graph [][]int, u int, seen []bool) int {\n    seen[u] = true\n    count := 1\n    for _, v := range graph[u] {\n        if !seen[v] {\n            count += visit(graph, v, seen)\n        }\n    }\n    return count\n}\nfunc main() {\n    graph := [][]int{{1, 2}, {3}, {3}, {0}, {}}\n    fmt.Println(visit(graph, 0, make([]bool, len(graph))))\n}",
+    "rust": "fn visit(graph: &[Vec<usize>], u: usize, seen: &mut [bool]) -> usize {\n    seen[u] = true;\n    let mut count = 1;\n    for &v in &graph[u] {\n        if !seen[v] {\n            count += visit(graph, v, seen);\n        }\n    }\n    count\n}\nfn main() {\n    let graph = [vec![1, 2], vec![3], vec![3], vec![0], vec![]];\n    println!(\"{}\", visit(&graph, 0, &mut vec![false; graph.len()]));\n}"
+  },
+  "langNotes": {
+    "python": "Use an explicit stack for long paths that exceed Python's recursion limit.",
+    "cpp": "Pass the visited flags by reference so sibling calls share discoveries.",
+    "java": "A boolean array starts with every entry false.",
+    "javascript": "A Set can hold named vertices as well as numeric indices.",
+    "go": "Passing a slice lets recursive calls modify the same backing array.",
+    "rust": "A mutable slice shares visited flags without cloning the vector."
+  },
+  "pitfalls": [
+    "Marking a vertex after its children lets a cycle re-enter an active call.",
+    "Starting just once misses disconnected components. For component counting, restart at each unseen vertex.",
+    "The first DFS route may take a long detour even if a direct edge exists.",
+    "Replacing recursion with a stack of vertices gives reachability, but finishing times require tracking when a neighbour scan ends."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Depth First Search",
+      "by": "CP-Algorithms",
+      "part": "Follow the recursive implementation, then compare the entry and exit timestamps.",
+      "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+    },
+    {
+      "kind": "do",
+      "title": "Graph traversal",
+      "by": "VisuAlgo",
+      "part": "Step through DFS and identify the precise step when a vertex finishes.",
+      "url": "https://visualgo.net/en/dfsbfs"
+    },
+    {
+      "kind": "read",
+      "title": "Undirected graphs",
+      "by": "Princeton Algorithms",
+      "part": "Compare DepthFirstSearch with DepthFirstPaths to see when to record a predecessor.",
+      "url": "https://algs4.cs.princeton.edu/41graph/"
+    },
+    {
+      "kind": "watch",
+      "title": "Depth First Search Algorithm | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Trace the recursive call sequence and the outer scan for connected components.",
+      "url": "https://www.youtube.com/watch?v=7fujbpJ0LB4"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Flood Fill",
+      "url": "https://leetcode.com/problems/flood-fill/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Counting Rooms",
+      "url": "https://cses.fi/problemset/task/1192",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Building Roads",
+      "url": "https://cses.fi/problemset/task/1666",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Round Trip",
+      "url": "https://cses.fi/problemset/task/1669",
+      "site": "CSES",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "bfs",
+    "cycle-detection",
+    "topological-sort"
+  ]
+}

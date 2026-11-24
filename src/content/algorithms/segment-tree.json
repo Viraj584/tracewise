@@ -1,0 +1,112 @@
+{
+  "id": "segment-tree",
+  "summary": "Maintains aggregates over array intervals while point assignments change the underlying values.",
+  "intuition": "Write the minimum of each adjacent pair above it, then repeat until one value describes the whole array. Changing a leaf invalidates just its ancestors. To answer an interval query, take the largest complete blocks that fit inside it and combine their answers.",
+  "whenToUse": [
+    "Assignments and interval minima alternate on an array with up to hundreds of thousands of items.",
+    "The summary combines associatively, such as minimum, maximum, sum or matrix multiplication.",
+    "Prefix subtraction cannot isolate the requested answer, as with a range minimum."
+  ],
+  "steps": [
+    "Round the leaf count up to a power of two and store leaves starting at that offset. Pad spare leaves with the identity for minimum.",
+    "Fill each internal node from the minimum of its two children, working backwards to the root.",
+    "For [l,r), move both endpoints into the leaf layer. If l is a right child, include it and increment l.",
+    "If r is odd, decrement r and include that node. Move both endpoints up one level and repeat until they meet.",
+    "For a point assignment, replace its leaf and recompute every ancestor. On [7,2,5,4,9], the minimum on [1,4) changes from 2 to 4 after assigning 8 at index 1."
+  ],
+  "complexity": {
+    "worst": "O(log n) per query or assignment",
+    "space": "O(n)",
+    "note": "Bottom-up construction costs O(n). Each query includes at most two boundary blocks per level. Ordered, noncommutative aggregates require separate left and right accumulators."
+  },
+  "code": {
+    "python": "class RangeMin:\n    def __init__(self, a):\n        self.base = 1\n        while self.base < len(a):\n            self.base *= 2\n        self.t = [float('inf')] * (2 * self.base)\n        self.t[self.base:self.base + len(a)] = a\n        for i in reversed(range(1, self.base)):\n            self.t[i] = min(self.t[2*i], self.t[2*i+1])\n\n    def assign(self, i, x):\n        i += self.base\n        self.t[i] = x\n        while i > 1:\n            i //= 2\n            self.t[i] = min(self.t[2*i], self.t[2*i+1])\n\n    def query(self, l, r):\n        l, r = l + self.base, r + self.base\n        answer = float('inf')\n        while l < r:\n            if l % 2:\n                answer = min(answer, self.t[l])\n                l += 1\n            if r % 2:\n                r -= 1\n                answer = min(answer, self.t[r])\n            l, r = l // 2, r // 2\n        return answer\n\nt = RangeMin([7, 2, 5, 4, 9])\nbefore = t.query(1, 4)\nt.assign(1, 8)\nprint(before, t.query(1, 4))",
+    "cpp": "#include <algorithm>\n#include <climits>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct RangeMin {\n    size_t base = 1;\n    vector<int> t;\n    RangeMin(const vector<int>& a) {\n        while (base < a.size()) base *= 2;\n        t.assign(2 * base, INT_MAX);\n        copy(a.begin(), a.end(), t.begin() + base);\n        for (size_t i = base - 1; i > 0; --i) pull(i);\n    }\n    void pull(size_t i) { t[i] = min(t[2 * i], t[2 * i + 1]); }\n    void assign(size_t i, int x) {\n        i += base;\n        t[i] = x;\n        while (i > 1) {\n            i /= 2;\n            pull(i);\n        }\n    }\n    int query(size_t l, size_t r) const {\n        int ans = INT_MAX;\n        for (l += base, r += base; l < r; l /= 2, r /= 2) {\n            if (l % 2)\n                ans = min(ans, t[l++]);\n            if (r % 2)\n                ans = min(ans, t[--r]);\n        }\n        return ans;\n    }\n};\nint main() {\n    RangeMin t({7, 2, 5, 4, 9});\n    int before = t.query(1, 4);\n    t.assign(1, 8);\n    cout << before << ' ' << t.query(1, 4) << '\\n';\n}\n",
+    "javascript": "class RangeMin {\n  constructor(a) {\n    this.base = 1;\n    while (this.base < a.length) this.base *= 2;\n    this.t = Array(2 * this.base).fill(Infinity);\n    a.forEach((x,i) => { this.t[this.base+i] = x; });\n    for (let i = this.base-1; i > 0; i--) this.pull(i);\n  }\n  pull(i) { this.t[i] = Math.min(this.t[2*i], this.t[2*i+1]); }\n  assign(i, x) {\n    i += this.base;\n    this.t[i] = x;\n    while (i > 1) { i = Math.floor(i/2); this.pull(i); }\n  }\n  query(l, r) {\n    let ans = Infinity;\n    l += this.base; r += this.base;\n    while (l < r) {\n      if (l % 2) ans = Math.min(ans, this.t[l++]);\n      if (r % 2) ans = Math.min(ans, this.t[--r]);\n      l = Math.floor(l/2); r = Math.floor(r/2);\n    }\n    return ans;\n  }\n}\nconst t = new RangeMin([7,2,5,4,9]);\nconst before = t.query(1,4);\nt.assign(1,8);\nconsole.log(before, t.query(1,4));",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static class RangeMin {\n        int base = 1;\n        int[] t;\n        RangeMin(int[] a) {\n            while (base < a.length) base *= 2;\n            t = new int[2 * base];\n            Arrays.fill(t, Integer.MAX_VALUE);\n            System.arraycopy(a, 0, t, base, a.length);\n            for (int i = base - 1; i > 0; i--) pull(i);\n        }\n        void pull(int i) {\n            t[i] = Math.min(t[2 * i], t[2 * i + 1]);\n        }\n        void assign(int i, int x) {\n            i += base;\n            t[i] = x;\n            while (i > 1) {\n                i /= 2;\n                pull(i);\n            }\n        }\n        int query(int l, int r) {\n            int ans = Integer.MAX_VALUE;\n            for (l += base, r += base; l < r; l /= 2, r /= 2) {\n                if (l % 2 == 1)\n                    ans = Math.min(ans, t[l++]);\n                if (r % 2 == 1)\n                    ans = Math.min(ans, t[--r]);\n            }\n            return ans;\n        }\n    }\n    public static void main(String[] args) {\n        RangeMin t = new RangeMin(new int[] {7, 2, 5, 4, 9});\n        int before = t.query(1, 4);\n        t.assign(1, 8);\n        System.out.println(before + \" \" + t.query(1, 4));\n    }\n}\n",
+    "go": "package main\nimport (\"fmt\"; \"math\")\ntype RangeMin struct { base int; t []int }\nfunc build(a []int) RangeMin {\n    base:=1\n    for base<len(a) { base*=2 }\n    t:=make([]int,2*base)\n    for i:=range t { t[i]=math.MaxInt }\n    copy(t[base:],a)\n    for i:=base-1;i>0;i-- { t[i]=min(t[2*i],t[2*i+1]) }\n    return RangeMin{base,t}\n}\nfunc (s RangeMin) assign(i,x int) {\n    i+=s.base; s.t[i]=x\n    for i>1 { i/=2; s.t[i]=min(s.t[2*i],s.t[2*i+1]) }\n}\nfunc (s RangeMin) query(l,r int) int {\n    ans:=math.MaxInt\n    l+=s.base; r+=s.base\n    for l<r {\n        if l%2==1 { ans=min(ans,s.t[l]); l++ }\n        if r%2==1 { r--; ans=min(ans,s.t[r]) }\n        l/=2; r/=2\n    }\n    return ans\n}\nfunc main() {\n    t:=build([]int{7,2,5,4,9})\n    before:=t.query(1,4)\n    t.assign(1,8)\n    fmt.Println(before,t.query(1,4))\n}",
+    "rust": "struct RangeMin { base: usize, t: Vec<i32> }\nimpl RangeMin {\n    fn new(a: &[i32]) -> Self {\n        let base = a.len().next_power_of_two();\n        let mut t = vec![i32::MAX;2*base];\n        t[base..base+a.len()].copy_from_slice(a);\n        for i in (1..base).rev() { t[i] = t[2*i].min(t[2*i+1]); }\n        Self { base, t }\n    }\n    fn assign(&mut self, pos: usize, x: i32) {\n        let mut i = pos+self.base;\n        self.t[i] = x;\n        while i>1 {\n            i /= 2;\n            self.t[i] = self.t[2*i].min(self.t[2*i+1]);\n        }\n    }\n    fn query(&self, l: usize, r: usize) -> i32 {\n        let (mut l,mut r) = (l+self.base,r+self.base);\n        let mut ans = i32::MAX;\n        while l<r {\n            if l%2==1 { ans=ans.min(self.t[l]); l+=1; }\n            if r%2==1 { r-=1; ans=ans.min(self.t[r]); }\n            l/=2; r/=2;\n        }\n        ans\n    }\n}\nfn main() {\n    let mut t = RangeMin::new(&[7,2,5,4,9]);\n    let before = t.query(1,4);\n    t.assign(1,8);\n    println!(\"{} {}\", before,t.query(1,4));\n}"
+  },
+  "langNotes": {
+    "python": "float('inf') compares above every integer and is the empty minimum.",
+    "cpp": "INT_MAX is a valid identity even when a real leaf also contains INT_MAX.",
+    "java": "Arrays.fill installs the minimum identity before copying leaves.",
+    "javascript": "Math.floor(i/2) avoids signed 32-bit coercion in parent-index arithmetic.",
+    "go": "The built-in min used here requires Go 1.21 or newer.",
+    "rust": "next_power_of_two supplies the leaf capacity and copy_from_slice fills only the real leaves."
+  },
+  "pitfalls": [
+    "Padding a min tree with zero invents a minimum on positive inputs.",
+    "Consuming t[r] before decrementing r includes an item beyond the exclusive boundary.",
+    "Changing a leaf without repairing ancestors leaves stale answers for full blocks.",
+    "Using the same accumulator order for sums and string concatenation can silently reverse right-hand blocks."
+  ],
+  "related": [
+    "fenwick-tree",
+    "sparse-table",
+    "prefix-sums"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Segment Tree",
+      "by": "CP-Algorithms",
+      "part": "Read Structure and Construction, then adapt the sum queries and point updates to minimum.",
+      "url": "https://cp-algorithms.com/data_structures/segment_tree.html"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "by": "Antti Laaksonen",
+      "part": "In chapter 9 trace the iterative segment tree range query from leaves to parents.",
+      "url": "https://cses.fi/book/book.pdf"
+    },
+    {
+      "kind": "do",
+      "title": "Segment tree",
+      "by": "VisuAlgo",
+      "part": "Build a minimum tree, query a nonaligned interval, then update a leaf inside it.",
+      "url": "https://visualgo.net/en/segmenttree"
+    },
+    {
+      "kind": "read",
+      "title": "Segtree",
+      "by": "AtCoder Library",
+      "part": "Read set and prod(l,r), including the identity returned for prod(l,l).",
+      "url": "https://atcoder.github.io/ac-library/production/document_en/segtree.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Segment Tree (Implementation)",
+      "by": "Errichto Hard Algorithms",
+      "part": "Follow the initial tree implementation before moving to the CSES applications.",
+      "url": "https://www.youtube.com/watch?v=2FShdqn-Oz8"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Static Range Minimum Queries",
+      "difficulty": "easy",
+      "url": "https://cses.fi/problemset/task/1647",
+      "site": "CSES"
+    },
+    {
+      "title": "Dynamic Range Minimum Queries",
+      "difficulty": "medium",
+      "url": "https://cses.fi/problemset/task/1649",
+      "site": "CSES"
+    },
+    {
+      "title": "Hotel Queries",
+      "difficulty": "medium",
+      "url": "https://cses.fi/problemset/task/1143",
+      "site": "CSES"
+    },
+    {
+      "title": "Subarray Sum Queries",
+      "difficulty": "hard",
+      "url": "https://cses.fi/problemset/task/1190/",
+      "site": "CSES"
+    }
+  ]
+}

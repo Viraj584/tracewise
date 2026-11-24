@@ -1,0 +1,113 @@
+{
+  "id": "quick-sort",
+  "summary": "Partitions an array around a pivot and recursively sorts the values on either side of the equal keys.",
+  "intuition": "Imagine drawing two lines around the cards equal to a chosen pivot. Each newly inspected card can join the smaller, equal or larger group with one swap. Once all cards have a group, every pivot copy is already in its final block.",
+  "whenToUse": [
+    "You can reorder the input and ties need no stable ordering.",
+    "Many keys repeat, so removing an entire equal block avoids redundant work.",
+    "Balanced splits are plausible and typical comparison cost matters more than a worst-case time guarantee."
+  ],
+  "steps": [
+    "For a range of at least two values, copy the middle value as the pivot.",
+    "Keep a smaller prefix, an equal block, an unknown interval and a larger suffix. Start with the whole range unknown.",
+    "Inspect the first unknown value. If smaller, swap it with the start of the equal block and advance both boundaries.",
+    "If larger, swap it with the last unknown value and shrink the unknown interval from the right. Inspect the replacement next.",
+    "Advance the scan alone on equality. Recursively sort just the smaller and larger ranges."
+  ],
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n log n)",
+    "worst": "O(n²)",
+    "space": "O(n) worst-case stack",
+    "note": "All equal keys need one partition. Random permutations of distinct keys give logarithmic expected depth. Choosing a middle position does not guarantee a median value."
+  },
+  "code": {
+    "python": "def quick_sort(a, lo, hi):\n    if hi - lo < 2:\n        return\n    pivot = a[(lo + hi) // 2]\n    lt, i, gt = lo, lo, hi\n    while i < gt:\n        if a[i] < pivot:\n            a[lt], a[i] = a[i], a[lt]\n            lt += 1\n            i += 1\n        elif a[i] > pivot:\n            gt -= 1\n            a[i], a[gt] = a[gt], a[i]  # inspect the replacement\n        else:\n            i += 1\n    quick_sort(a, lo, lt)\n    quick_sort(a, gt, hi)\n\na = [4, 2, 4, 1, 5]\nquick_sort(a, 0, len(a))\nprint(*a)",
+    "javascript": "function quickSort(a, lo = 0, hi = a.length) {\n  if (hi - lo < 2) return;\n  const pivot = a[Math.floor((lo + hi) / 2)];\n  let lt = lo, i = lo, gt = hi;\n  while (i < gt) {\n    if (a[i] < pivot) {\n      [a[i], a[lt]] = [a[lt], a[i]];\n      i++; lt++;\n    } else if (a[i] > pivot) {\n      gt--;\n      [a[i], a[gt]] = [a[gt], a[i]]; // replacement is unknown\n    } else i++;\n  }\n  quickSort(a, lo, lt);\n  quickSort(a, gt, hi);\n}\nconst a = [4, 2, 4, 1, 5];\nquickSort(a);\nconsole.log(a.join(' '));",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nvoid quickSort(vector<int>& a, int lo, int hi) {\n    if (hi - lo < 2)\n        return;\n    int pivot = a[lo + (hi - lo) / 2], lt = lo, i = lo, gt = hi;\n    while (i < gt) {\n        if (a[i] < pivot)\n            swap(a[i++], a[lt++]);\n        else if (a[i] > pivot)\n            swap(a[i], a[--gt]);  // recheck i\n        else\n            ++i;\n    }\n    quickSort(a, lo, lt);\n    quickSort(a, gt, hi);\n}\nint main() {\n    vector<int> a{4, 2, 4, 1, 5};\n    quickSort(a, 0, a.size());\n    for (int i = 0; i < (int)a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
+    "java": "public class Main {\n    static void swap(int[] a, int i, int j) {\n        int x = a[i];\n        a[i] = a[j];\n        a[j] = x;\n    }\n    static void sort(int[] a, int lo, int hi) {\n        if (hi - lo < 2)\n            return;\n        int pivot = a[lo + (hi - lo) / 2], lt = lo, i = lo, gt = hi;\n        while (i < gt) {\n            if (a[i] < pivot)\n                swap(a, i++, lt++);\n            else if (a[i] > pivot)\n                swap(a, i, --gt); // recheck i\n            else\n                i++;\n        }\n        sort(a, lo, lt);\n        sort(a, gt, hi);\n    }\n    public static void main(String[] args) {\n        int[] a = {4, 2, 4, 1, 5};\n        sort(a, 0, a.length);\n        for (int i = 0; i < a.length; i++) System.out.print((i == 0 ? \"\" : \" \") + a[i]);\n        System.out.println();\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\nfunc quick(a []int) {\n    if len(a)<2 { return }\n    pivot := a[len(a)/2]\n    lt, i, gt := 0, 0, len(a)\n    for i<gt {\n        switch {\n        case a[i]<pivot:\n            a[i],a[lt] = a[lt],a[i]\n            i++; lt++\n        case a[i]>pivot:\n            gt--\n            a[i],a[gt] = a[gt],a[i] // recheck i\n        default:\n            i++\n        }\n    }\n    quick(a[:lt])\n    quick(a[gt:])\n}\nfunc main() {\n    a:=[]int{4,2,4,1,5}\n    quick(a)\n    for i,x:=range a { if i>0 { fmt.Print(\" \") }; fmt.Print(x) }\n    fmt.Println()\n}",
+    "rust": "fn quick(a: &mut [i32]) {\n    if a.len() < 2 { return; }\n    let pivot = a[a.len()/2];\n    let (mut lt, mut i, mut gt) = (0, 0, a.len());\n    while i < gt {\n        if a[i] < pivot {\n            a.swap(i, lt);\n            lt += 1;\n            i += 1;\n        } else if a[i] > pivot {\n            gt -= 1;\n            a.swap(i, gt); // recheck i\n        } else { i += 1; }\n    }\n    quick(&mut a[..lt]);\n    quick(&mut a[gt..]);\n}\nfn main() {\n    let mut a = [4,2,4,1,5];\n    quick(&mut a);\n    println!(\"{}\", a.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "Pass bounds to avoid copying slices during recursion.",
+    "cpp": "Copy the pivot value. A reference would track a slot whose contents can change.",
+    "java": "A small swap helper keeps the index movements visible.",
+    "javascript": "Destructuring reads both right-hand values before overwriting either slot.",
+    "go": "Subslice calls share the same backing array.",
+    "rust": "slice::swap also works when both indices are equal."
+  },
+  "pitfalls": [
+    "Advancing after a swap from the right skips an unclassified value.",
+    "Including the equal block in a recursive call can repeat the whole input.",
+    "A middle-position pivot can still be the smallest value on every level."
+  ],
+  "related": [
+    "merge-sort",
+    "heap-sort",
+    "two-pointers"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Quicksort",
+      "by": "Princeton Algorithms",
+      "part": "Trace the three-way partition under Duplicate keys.",
+      "url": "https://algs4.cs.princeton.edu/23quicksort/"
+    },
+    {
+      "kind": "read",
+      "title": "Quick3way.java",
+      "by": "Princeton Algorithms",
+      "part": "Follow lt, i and gt through the greater-than branch.",
+      "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/Quick3way.java"
+    },
+    {
+      "kind": "do",
+      "title": "Sorting",
+      "by": "VisuAlgo",
+      "part": "Step through Quick Sort on a sorted input and count the sizes of the partitions.",
+      "url": "https://visualgo.net/en/sorting"
+    },
+    {
+      "kind": "read",
+      "title": "Quicksort lecture slides",
+      "by": "Princeton Algorithms",
+      "part": "Work through the Dutch national flag partition diagrams.",
+      "url": "https://algs4.cs.princeton.edu/lectures/keynote/23Quicksort-2x2.pdf"
+    },
+    {
+      "kind": "watch",
+      "title": "2.8.1  QuickSort Algorithm",
+      "by": "Abdul Bari",
+      "part": "Follow the partition demonstration and compare its two-way split with the equal block here.",
+      "url": "https://www.youtube.com/watch?v=7h1s2SojIRw"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Sort Colors",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/sort-colors/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Sort an Array",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Wiggle Sort II",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/wiggle-sort-ii/",
+      "site": "LeetCode"
+    }
+  ]
+}

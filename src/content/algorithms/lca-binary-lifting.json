@@ -1,0 +1,113 @@
+{
+  "id": "lca-binary-lifting",
+  "summary": "Precomputes jumps to power-of-two ancestors so repeated lowest-common-ancestor queries take logarithmic time.",
+  "intuition": "If a node knows its fourth ancestor, asking that ancestor for its own fourth ancestor gives an eight-edge jump. First lift the deeper of two nodes until both stand at the same depth. Then lift them together as far as possible while keeping them distinct, leaving the shared parent exactly one step above.",
+  "whenToUse": [
+    "Many ancestry or distance queries target the same static rooted tree.",
+    "The tree may be a long chain, making repeated parent-by-parent walks too expensive.",
+    "You also need kth-ancestor queries and can afford O(n log n) preprocessing and storage."
+  ],
+  "steps": [
+    "Root the tree, record every node's depth and immediate parent, and make the root its own parent. The examples take a parent array ordered with parents before children.",
+    "Set row zero of the table to those parents. Build row j by taking two consecutive jumps from row j−1.",
+    "For a query, swap endpoints if necessary so a is deeper. Write their depth difference in binary and apply one jump to a for every set bit.",
+    "If the endpoints now coincide, return that vertex. It was already an ancestor of the deeper endpoint.",
+    "Otherwise try jumps from largest to smallest. Whenever the proposed ancestors differ, jump both endpoints. Finally return either endpoint's immediate parent.",
+    "With parents [0,0,0,1,1,2,3], the LCA of 6 and 4 is 1, the LCA of 6 and 5 is 0, and the LCA of 3 and 6 is 3."
+  ],
+  "complexity": {
+    "worst": "O(log n) per query",
+    "space": "O(n log n)",
+    "note": "Preprocessing needs O(n log n) time for a nonempty tree. Given the LCA w, an unweighted path length is depth[a] + depth[b] − 2 × depth[w]."
+  },
+  "code": {
+    "python": "class Ancestors:\n    def __init__(self, parent):\n        self.depth = [0] * len(parent)\n        for v in range(1, len(parent)):  # parent precedes child\n            self.depth[v] = self.depth[parent[v]] + 1\n        self.up = [parent[:]]\n        for _ in range(1, len(parent).bit_length()):\n            prev = self.up[-1]\n            self.up.append([prev[p] for p in prev])\n\n    def lca(self, a, b):\n        if self.depth[a] < self.depth[b]:\n            a, b = b, a\n        gap = self.depth[a] - self.depth[b]\n        for j, row in enumerate(self.up):\n            if (gap >> j) & 1:\n                a = row[a]\n        if a == b:\n            return a\n        for row in reversed(self.up):\n            if row[a] != row[b]:\n                a, b = row[a], row[b]\n        return self.up[0][a]\n\nt = Ancestors([0, 0, 0, 1, 1, 2, 3])\nprint(t.lca(6, 4), t.lca(6, 5), t.lca(3, 6))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct Ancestors {\n    vector<int> depth;\n    vector<vector<int>> up;\n    Ancestors(vector<int> p) : depth(p.size()), up{p} {\n        for (size_t v = 1; v < p.size(); ++v) depth[v] = depth[p[v]] + 1;\n        for (size_t span = p.size(); span > 1; span /= 2) {\n            auto row = up.back();\n            for (int& x : row) x = up.back()[x];\n            up.push_back(row);\n        }\n    }\n    int lca(int a, int b) const {\n        if (depth[a] < depth[b])\n            swap(a, b);\n        int gap = depth[a] - depth[b];\n        for (const auto& row : up) {\n            if (gap % 2)\n                a = row[a];\n            gap /= 2;\n        }\n        if (a == b)\n            return a;\n        for (auto it = up.rbegin(); it != up.rend(); ++it) {\n            const auto& row = *it;\n            if (row[a] != row[b]) {\n                a = row[a];\n                b = row[b];\n            }\n        }\n        return up[0][a];\n    }\n};\nint main() {\n    Ancestors t({0, 0, 0, 1, 1, 2, 3});\n    cout << t.lca(6, 4) << ' ' << t.lca(6, 5) << ' ' << t.lca(3, 6) << '\\n';\n}\n",
+    "javascript": "class Ancestors {\n  constructor(parent) {\n    this.depth = Array(parent.length).fill(0);\n    for (let v = 1; v < parent.length; v++) this.depth[v] = this.depth[parent[v]] + 1;\n    this.up = [parent.slice()];\n    for (let jump = 2; jump <= parent.length; jump *= 2) {\n      const prev = this.up.at(-1);\n      this.up.push(prev.map(p => prev[p]));\n    }\n  }\n  lca(a, b) {\n    if (this.depth[a] < this.depth[b]) [a,b] = [b,a];\n    let gap = this.depth[a] - this.depth[b];\n    for (const row of this.up) {\n      if (gap % 2) a = row[a];\n      gap = Math.floor(gap / 2);\n    }\n    if (a === b) return a;\n    for (let j = this.up.length - 1; j >= 0; j--) {\n      const row = this.up[j];\n      if (row[a] !== row[b]) [a,b] = [row[a],row[b]];\n    }\n    return this.up[0][a];\n  }\n}\nconst t = new Ancestors([0,0,0,1,1,2,3]);\nconsole.log(t.lca(6,4), t.lca(6,5), t.lca(3,6));",
+    "java": "public class Main {\n    static class Ancestors {\n        int[] depth;\n        int[][] up;\n        Ancestors(int[] p) {\n            depth = new int[p.length];\n            for (int v = 1; v < p.length; v++) depth[v] = depth[p[v]] + 1;\n            up = new int[32 - Integer.numberOfLeadingZeros(p.length)][];\n            up[0] = p.clone();\n            for (int j = 1; j < up.length; j++) {\n                int[] prev = up[j - 1];\n                up[j] = new int[p.length];\n                for (int v = 0; v < p.length; v++) up[j][v] = prev[prev[v]];\n            }\n        }\n        int lca(int a, int b) {\n            if (depth[a] < depth[b]) {\n                int tmp = a;\n                a = b;\n                b = tmp;\n            }\n            int gap = depth[a] - depth[b];\n            for (int[] row : up) {\n                if ((gap & 1) != 0)\n                    a = row[a];\n                gap >>= 1;\n            }\n            if (a == b)\n                return a;\n            for (int j = up.length - 1; j >= 0; j--) {\n                int[] row = up[j];\n                if (row[a] != row[b]) {\n                    a = row[a];\n                    b = row[b];\n                }\n            }\n            return up[0][a];\n        }\n    }\n    public static void main(String[] args) {\n        Ancestors t = new Ancestors(new int[] {0, 0, 0, 1, 1, 2, 3});\n        System.out.println(t.lca(6, 4) + \" \" + t.lca(6, 5) + \" \" + t.lca(3, 6));\n    }\n}\n",
+    "go": "package main\nimport (\"fmt\"; \"math/bits\")\ntype Ancestors struct { depth []int; up [][]int }\nfunc build(p []int) Ancestors {\n    depth:=make([]int,len(p))\n    for v:=1;v<len(p);v++ { depth[v]=depth[p[v]]+1 }\n    up:=make([][]int,bits.Len(uint(len(p))))\n    up[0]=append([]int(nil),p...)\n    for j:=1;j<len(up);j++ {\n        prev:=up[j-1]\n        up[j]=make([]int,len(p))\n        for v,x:=range prev { up[j][v]=prev[x] }\n    }\n    return Ancestors{depth,up}\n}\nfunc (t Ancestors) lca(a,b int) int {\n    if t.depth[a]<t.depth[b] { a,b=b,a }\n    gap:=t.depth[a]-t.depth[b]\n    for _,row:=range t.up {\n        if gap&1!=0 { a=row[a] }\n        gap>>=1\n    }\n    if a==b { return a }\n    for j:=len(t.up)-1;j>=0;j-- {\n        row:=t.up[j]\n        if row[a]!=row[b] { a,b=row[a],row[b] }\n    }\n    return t.up[0][a]\n}\nfunc main() {\n    t:=build([]int{0,0,0,1,1,2,3})\n    fmt.Println(t.lca(6,4),t.lca(6,5),t.lca(3,6))\n}",
+    "rust": "struct Ancestors { depth: Vec<usize>, up: Vec<Vec<usize>> }\nimpl Ancestors {\n    fn new(p: Vec<usize>) -> Self {\n        let n = p.len();\n        let mut depth = vec![0;n];\n        for v in 1..n { depth[v] = depth[p[v]]+1; }\n        let mut up = vec![p];\n        let mut span = n;\n        while span>1 {\n            let prev = up.last().unwrap();\n            let row = prev.iter().map(|&x| prev[x]).collect();\n            up.push(row);\n            span /= 2;\n        }\n        Self {depth,up}\n    }\n    fn lca(&self, mut a: usize, mut b: usize) -> usize {\n        if self.depth[a]<self.depth[b] { std::mem::swap(&mut a,&mut b); }\n        let mut gap = self.depth[a]-self.depth[b];\n        for row in &self.up {\n            if gap%2==1 { a=row[a]; }\n            gap /= 2;\n        }\n        if a==b { return a; }\n        for row in self.up.iter().rev() {\n            if row[a]!=row[b] { a=row[a]; b=row[b]; }\n        }\n        self.up[0][a]\n    }\n}\nfn main() {\n    let t = Ancestors::new(vec![0,0,0,1,1,2,3]);\n    println!(\"{} {} {}\", t.lca(6,4),t.lca(6,5),t.lca(3,6));\n}"
+  },
+  "langNotes": {
+    "python": "bit_length gives a sufficient number of rows even for a single root.",
+    "cpp": "Build the next vector from an independent copy. Appending to up can invalidate references into it.",
+    "java": "Integer.numberOfLeadingZeros gives the table height without floating-point logarithms.",
+    "javascript": "Avoid reversing the table in place during queries. Iterate row indices downward.",
+    "go": "bits.Len takes uint. Allocate each jump row independently.",
+    "rust": "The initial parent Vec moves directly into the table and later rows borrow the previous one to build their values."
+  },
+  "pitfalls": [
+    "Using −1 as a root parent without a guard causes invalid reads or Python negative indexing.",
+    "Skipping the equality check after depth alignment returns the parent of the correct ancestor.",
+    "Jumping when candidate ancestors are equal can overshoot the lowest common ancestor.",
+    "Computing depths in vertex-ID order requires parents to precede children. For arbitrary edge lists first traverse from the root."
+  ],
+  "related": [
+    "tree-traversal",
+    "sparse-table",
+    "tree-dp"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Lowest Common Ancestor — Binary Lifting",
+      "by": "CP-Algorithms",
+      "part": "Derive the doubled ancestor recurrence and compare the timestamp-based query with lifting to equal depth.",
+      "url": "https://cp-algorithms.com/graph/lca_binary_lifting.html"
+    },
+    {
+      "kind": "read",
+      "title": "Binary Jumping",
+      "by": "USACO Guide",
+      "part": "Trace a kth-ancestor query by the set bits in its jump distance.",
+      "url": "https://usaco.guide/plat/binary-jump"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "by": "Antti Laaksonen",
+      "part": "Find Lowest common ancestor, Method 1, and follow how nodes 5 and 8 reach their shared ancestor.",
+      "url": "https://cses.fi/book/book.pdf"
+    },
+    {
+      "kind": "read",
+      "title": "Euler Tour Technique",
+      "by": "USACO Guide",
+      "part": "Use the Tour Walkthrough to distinguish subtree entry intervals from ancestor jump pointers.",
+      "url": "https://usaco.guide/gold/tree-euler"
+    },
+    {
+      "kind": "watch",
+      "title": "2. Lowest Common Ancestor (LCA) in O(log N) | Binary Lifting",
+      "part": "Trace the equal-depth step and then the descending simultaneous jumps.",
+      "url": "https://www.youtube.com/watch?v=f6BW-SeSqyM",
+      "by": "Yash Poonia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Company Queries I",
+      "difficulty": "easy",
+      "url": "https://cses.fi/problemset/task/1687",
+      "site": "CSES"
+    },
+    {
+      "title": "Company Queries II",
+      "difficulty": "medium",
+      "url": "https://cses.fi/problemset/task/1688",
+      "site": "CSES"
+    },
+    {
+      "title": "Distance Queries",
+      "difficulty": "medium",
+      "url": "https://cses.fi/problemset/task/1135",
+      "site": "CSES"
+    },
+    {
+      "title": "Kth Ancestor of a Tree Node",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/kth-ancestor-of-a-tree-node/",
+      "site": "LeetCode"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "fibonacci-dp",
+  "summary": "Compute a recurrence once per distinct input, either caching answers on demand or building them in dependency order.",
+  "intuition": "Draw the calls for F(5) and notice that F(3) appears underneath both F(4) and F(5). They ask the same question, so one answer can serve both branches. Memoisation stores that answer when first requested, while tabulation starts at the leaves and works upward.",
+  "whenToUse": [
+    "A recursive solution asks for the same state through different choices.",
+    "The dependencies shrink toward known base cases, so recursive caching terminates.",
+    "A recurrence depends only on a short window of earlier values, making rolling tabulation possible."
+  ],
+  "steps": [
+    "Define F(0) = 0 and F(1) = 1 for nonnegative n.",
+    "For memoisation, check for a saved F(k) before expanding F(k−1) and F(k−2), then save their sum.",
+    "For tabulation, start with the pair (0, 1). Each update replaces the pair with (second, first + second).",
+    "After n updates the first register holds F(n). For n = 7 both methods print 13, so the pair of results is 13 13."
+  ],
+  "complexity": {
+    "worst": "O(n)",
+    "space": "O(n) memoised, O(1) rolling",
+    "note": "Counts arithmetic operations and stored numbers. Examples use 0 ≤ n ≤ 78 so intermediate integers fit signed 64-bit storage and the returned value is exact in JavaScript."
+  },
+  "code": {
+    "python": "from functools import cache\n\n@cache\ndef memo(n):\n    if n < 2:\n        return n\n    return memo(n - 1) + memo(n - 2)\n\ndef rolling(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint(memo(7), rolling(7))",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nlong long memo(int n, vector<long long>& saved) {\n    if (n < 2) return n;\n    if (saved[n] < 0) saved[n] = memo(n-1, saved) + memo(n-2, saved);\n    return saved[n];\n}\nlong long rolling(int n) {\n    long long a = 0, b = 1;\n    while (n-- > 0) {\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    return a;\n}\nint main() {\n    int n = 7;\n    vector<long long> saved(n+1, -1);\n    cout << memo(n, saved) << ' ' << rolling(n) << '\\n';\n}",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static long memo(int n, long[] saved) {\n        if (n < 2) return n;\n        if (saved[n] < 0) saved[n] = memo(n-1, saved) + memo(n-2, saved);\n        return saved[n];\n    }\n    static long rolling(int n) {\n        long a = 0, b = 1;\n        for (int i = 0; i < n; i++) {\n            long next = a + b;\n            a = b;\n            b = next;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        int n = 7;\n        long[] saved = new long[n+1];\n        Arrays.fill(saved, -1);\n        System.out.println(memo(n, saved) + \" \" + rolling(n));\n    }\n}",
+    "javascript": "function memo(n, saved = new Map()) {\n  if (n < 2) return n;\n  if (!saved.has(n)) saved.set(n, memo(n-1, saved) + memo(n-2, saved));\n  return saved.get(n);\n}\nfunction rolling(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\nconsole.log(memo(7), rolling(7));",
+    "go": "package main\nimport \"fmt\"\n\nfunc memo(n int, saved map[int]int64) int64 {\n    if n < 2 { return int64(n) }\n    if v, ok := saved[n]; ok { return v }\n    saved[n] = memo(n-1, saved) + memo(n-2, saved)\n    return saved[n]\n}\nfunc rolling(n int) int64 {\n    var a, b int64 = 0, 1\n    for i := 0; i < n; i++ { a, b = b, a+b }\n    return a\n}\nfunc main() {\n    fmt.Println(memo(7, make(map[int]int64)), rolling(7))\n}",
+    "rust": "fn memo(n: usize, saved: &mut [Option<u64>]) -> u64 {\n    if n < 2 { return n as u64; }\n    if let Some(v) = saved[n] { return v; }\n    let v = memo(n-1, saved) + memo(n-2, saved);\n    saved[n] = Some(v);\n    v\n}\nfn rolling(n: usize) -> u64 {\n    let (mut a, mut b) = (0, 1);\n    for _ in 0..n { (a, b) = (b, a+b); }\n    a\n}\nfn main() {\n    let n = 7;\n    println!(\"{} {}\", memo(n, &mut vec![None; n+1]), rolling(n));\n}"
+  },
+  "langNotes": {
+    "python": "functools.cache keeps entries between calls to the decorated function.",
+    "cpp": "A vector indexed by n avoids hashing dense integer keys.",
+    "java": "long extends the range beyond int, though Fibonacci still overflows at larger indices.",
+    "javascript": "Use BigInt registers for exact larger Fibonacci values.",
+    "go": "The comma-ok map lookup separates a missing entry from a saved zero.",
+    "rust": "Option<u64> represents a missing answer without reserving a numeric value."
+  },
+  "pitfalls": [
+    "Passing a fresh cache into each child restores the exponential recursion tree.",
+    "Changing a before computing a + b uses the new value twice.",
+    "Returning the second register after n iterations gives F(n+1).",
+    "A memo table saves repeated work but still permits a call stack of depth n."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Lecture 19: Dynamic Programming I: Fibonacci, Shortest Paths",
+      "by": "MIT OpenCourseWare",
+      "part": "Follow the repeated Fibonacci calls through memoisation and the bottom-up translation.",
+      "url": "https://www.youtube.com/watch?v=OQ5jsbhAv_M"
+    },
+    {
+      "kind": "read",
+      "title": "Introduction to Dynamic Programming",
+      "by": "CP-Algorithms",
+      "part": "Compare the array-backed memoised Fibonacci example with the constant-space bottom-up version.",
+      "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+    },
+    {
+      "kind": "read",
+      "title": "Fibonacci Numbers",
+      "by": "CP-Algorithms",
+      "part": "Check the two initial conditions and compare linear evaluation with fast doubling.",
+      "url": "https://cp-algorithms.com/algebra/fibonacci-numbers.html"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "In the dynamic programming chapter, translate the recursive coin recurrence into an iterative table using the same dependency rule.",
+      "url": "https://cses.fi/book/book.pdf"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Fibonacci Number",
+      "url": "https://leetcode.com/problems/fibonacci-number/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Climbing Stairs",
+      "url": "https://leetcode.com/problems/climbing-stairs/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "N-th Tribonacci Number",
+      "url": "https://leetcode.com/problems/n-th-tribonacci-number/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Dice Combinations",
+      "url": "https://cses.fi/problemset/task/1633",
+      "site": "CSES",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "coin-change",
+    "kadane",
+    "lcs"
+  ]
+}

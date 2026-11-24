@@ -1,0 +1,104 @@
+{
+  "id": "stack",
+  "summary": "Tracks unfinished work in last-in, first-out order so the most recently opened item is resolved first.",
+  "intuition": "When checking nested brackets, the latest opening bracket owns the next closing bracket. Write its expected closer on top of a pile. Reading a closer either settles exactly that top obligation or proves that the nesting has already gone wrong.",
+  "whenToUse": [
+    "The most recent unfinished operation must complete first, as in nested expressions.",
+    "You need undo, a depth-first traversal frontier or an explicit replacement for recursive calls.",
+    "A scan pairs each closing event with the most recent unmatched opening event."
+  ],
+  "steps": [
+    "Start with an empty stack and read a string drawn from the six bracket characters.",
+    "On an opener, push its expected closer. For ([ the stack now holds ) below ].",
+    "On a closer, reject immediately if the stack is empty or its top differs. Otherwise pop the match.",
+    "At end of input accept only an empty stack. Thus ([]) succeeds, ([)] fails on the first closer and (( fails at the end."
+  ],
+  "complexity": {
+    "best": "O(1) for an immediate mismatch",
+    "worst": "O(n) for the scan",
+    "space": "O(d)",
+    "note": "d is the maximum nesting depth, at most n. Array-backed push is amortized O(1), and reading or removing the last item costs O(1)."
+  },
+  "code": {
+    "python": "def balanced(text):\n    closer = {'(': ')', '[': ']', '{': '}'}\n    pending = []\n    for ch in text:\n        if ch in closer:\n            pending.append(closer[ch])\n        elif not pending or pending.pop() != ch:\n            return False\n    return not pending  # unmatched openers also fail\n\nprint(balanced('([])'), balanced('([)]'), balanced('(('))",
+    "cpp": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\nbool balanced(const string& text) {\n    stack<char> pending;\n    for (char ch : text) {\n        if (ch == '(')\n            pending.push(')');\n        else if (ch == '[')\n            pending.push(']');\n        else if (ch == '{')\n            pending.push('}');\n        else {\n            if (pending.empty() || pending.top() != ch)\n                return false;\n            pending.pop();\n        }\n    }\n    return pending.empty();\n}\nint main() {\n    for (string s : {\"([])\", \"([)]\", \"((\"})\n        cout << (balanced(s) ? \"True\" : \"False\") << (s == \"((\" ? \"\\n\" : \" \");\n}\n",
+    "javascript": "function balanced(text) {\n  const closer = new Map([['(', ')'], ['[', ']'], ['{', '}']]);\n  const pending = [];\n  for (const ch of text) {\n    if (closer.has(ch)) pending.push(closer.get(ch));\n    else if (!pending.length || pending.pop() !== ch) return false;\n  }\n  return pending.length === 0;\n}\nconsole.log(['([])', '([)]', '(('].map(s => balanced(s) ? 'True' : 'False').join(' '));",
+    "java": "import java.util.ArrayDeque;\npublic class Main {\n    static boolean balanced(String text) {\n        ArrayDeque<Character> pending = new ArrayDeque<>();\n        for (char ch : text.toCharArray()) {\n            if (ch == '(')\n                pending.push(')');\n            else if (ch == '[')\n                pending.push(']');\n            else if (ch == '{')\n                pending.push('}');\n            else if (pending.isEmpty() || pending.pop() != ch)\n                return false;\n        }\n        return pending.isEmpty();\n    }\n    public static void main(String[] args) {\n        String[] tests = {\"([])\", \"([)]\", \"((\"};\n        for (int i = 0; i < tests.length; i++)\n            System.out.print((i == 0 ? \"\" : \" \") + (balanced(tests[i]) ? \"True\" : \"False\"));\n        System.out.println();\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\nfunc balanced(text string) bool {\n    closer:=map[rune]rune{'(':')','[':']','{':'}'}\n    var pending []rune\n    for _,ch:=range text {\n        if want,ok:=closer[ch];ok {\n            pending=append(pending,want)\n        } else {\n            n:=len(pending)\n            if n==0 || pending[n-1]!=ch { return false }\n            pending=pending[:n-1]\n        }\n    }\n    return len(pending)==0\n}\nfunc main() {\n    for i,s:=range []string{\"([])\",\"([)]\",\"((\"} {\n        if i>0 { fmt.Print(\" \") }\n        if balanced(s) { fmt.Print(\"True\") } else { fmt.Print(\"False\") }\n    }\n    fmt.Println()\n}",
+    "rust": "fn balanced(text: &str) -> bool {\n    let mut pending = Vec::new();\n    for ch in text.chars() {\n        match ch {\n            '(' => pending.push(')'),\n            '[' => pending.push(']'),\n            '{' => pending.push('}'),\n            _ => if pending.pop() != Some(ch) { return false; },\n        }\n    }\n    pending.is_empty()\n}\nfn main() {\n    let tests = [\"([])\", \"([)]\", \"((\"];\n    let out: Vec<_> = tests.iter().map(|s| if balanced(s) {\"True\"} else {\"False\"}).collect();\n    println!(\"{}\", out.join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "Use list.append and list.pop at the same end.",
+    "cpp": "std::stack::pop returns void. Read top before removing it.",
+    "java": "ArrayDeque.push and pop both act at the front.",
+    "javascript": "Array.pop returns undefined on an empty array. Check length when emptiness has meaning.",
+    "go": "Read the last element before shortening the slice with [:n-1].",
+    "rust": "Vec::pop returns Option, so comparing with Some(ch) handles empty and mismatched tops together."
+  },
+  "pitfalls": [
+    "Counting opening and closing characters accepts ([)] even though the types cross.",
+    "Checking only for early mismatches accepts leftover openers at the end.",
+    "Pushing at the back and removing at the front processes the oldest unmatched opener first."
+  ],
+  "related": [
+    "queue-deque",
+    "monotonic-stack",
+    "dfs"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Stacks and queues",
+      "by": "Princeton Algorithms",
+      "part": "Trace the LIFO client and the resizing-array stack implementation.",
+      "url": "https://algs4.cs.princeton.edu/13stacks/"
+    },
+    {
+      "kind": "do",
+      "title": "Linked list, stack, queue and deque",
+      "by": "VisuAlgo",
+      "part": "Select Stack, push three distinct values and predict each pop.",
+      "url": "https://visualgo.net/en/list"
+    },
+    {
+      "kind": "watch",
+      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
+      "by": "freeCodeCamp.org",
+      "part": "Start at 58:26 for Stack Introduction and the bracket matching application.",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+    },
+    {
+      "kind": "read",
+      "title": "Data structures",
+      "by": "Python documentation",
+      "part": "Read Using Lists as Stacks and run the append/pop sequence.",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Baseball Game",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/baseball-game/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Valid Parentheses",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Min Stack",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/min-stack/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Evaluate Reverse Polish Notation",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+      "site": "LeetCode"
+    }
+  ]
+}

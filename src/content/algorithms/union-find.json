@@ -1,0 +1,112 @@
+{
+  "id": "union-find",
+  "summary": "Maintains disjoint groups as they merge and answers whether two items currently belong to the same group.",
+  "intuition": "Give each group a representative that points to itself. Everyone else can reach that representative by following parent pointers, so merging groups takes just one new parent link between roots. Finding a representative is also a chance to shorten the route for future queries.",
+  "whenToUse": [
+    "Undirected edges arrive one at a time and connectivity queries are interleaved with additions.",
+    "Kruskal's algorithm must decide whether an edge joins two different components.",
+    "Equivalence relations accumulate and you need component sizes or the number of remaining groups."
+  ],
+  "steps": [
+    "Give each vertex its own parent pointer and set each root's size to one.",
+    "To find a root, follow parent links. During the walk, point each visited vertex to its grandparent to shorten its path.",
+    "To unite two vertices, find both roots. If they match, report that the merge changed nothing.",
+    "Attach the smaller root to the larger and add their sizes at the surviving root.",
+    "Unite (0,1), (2,3) and (1,2). A further union of (0,3) leaves their shared component size at four."
+  ],
+  "complexity": {
+    "average": "O(α(n)) amortized per operation",
+    "worst": "O(log n) for one operation",
+    "space": "O(n)",
+    "note": "Union by size alone bounds tree height because an attached component at least doubles in size. Combining it with path halving gives the inverse-Ackermann amortized bound after O(n) initialization."
+  },
+  "code": {
+    "python": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.size = [1] * n\n\n    def find(self, x):\n        while x != self.parent[x]:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n\n    def unite(self, a, b):\n        a, b = self.find(a), self.find(b)\n        if a == b:\n            return\n        if self.size[a] < self.size[b]:\n            a, b = b, a\n        self.parent[b] = a\n        self.size[a] += self.size[b]\n\nd = DSU(5)\nfor a, b in [(0, 1), (2, 3), (1, 2), (0, 3)]:\n    d.unite(a, b)\nprint(d.size[d.find(3)], d.size[d.find(4)])",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <vector>\nusing namespace std;\nstruct DSU {\n    vector<int> parent, size;\n    explicit DSU(int n) : parent(n), size(n, 1) { iota(parent.begin(), parent.end(), 0); }\n    int find(int x) {\n        while (x != parent[x]) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n    void unite(int a, int b) {\n        a = find(a);\n        b = find(b);\n        if (a == b)\n            return;\n        if (size[a] < size[b])\n            swap(a, b);\n        parent[b] = a;\n        size[a] += size[b];\n    }\n};\nint main() {\n    DSU d(5);\n    d.unite(0, 1);\n    d.unite(2, 3);\n    d.unite(1, 2);\n    d.unite(0, 3);\n    cout << d.size[d.find(3)] << ' ' << d.size[d.find(4)] << '\\n';\n}\n",
+    "javascript": "class DSU {\n  constructor(n) {\n    this.parent = Array.from({length: n}, (_, i) => i);\n    this.size = Array(n).fill(1);\n  }\n  find(x) {\n    while (x !== this.parent[x]) {\n      this.parent[x] = this.parent[this.parent[x]];\n      x = this.parent[x];\n    }\n    return x;\n  }\n  unite(a, b) {\n    a = this.find(a);\n    b = this.find(b);\n    if (a === b) return;\n    if (this.size[a] < this.size[b]) [a, b] = [b, a];\n    this.parent[b] = a;\n    this.size[a] += this.size[b];\n  }\n}\nconst d = new DSU(5);\nfor (const [a,b] of [[0,1],[2,3],[1,2],[0,3]]) d.unite(a,b);\nconsole.log(d.size[d.find(3)], d.size[d.find(4)]);",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static class DSU {\n        int[] parent, size;\n        DSU(int n) {\n            parent = new int[n];\n            size = new int[n];\n            Arrays.fill(size, 1);\n            for (int i = 0; i < n; i++) parent[i] = i;\n        }\n        int find(int x) {\n            while (x != parent[x]) {\n                parent[x] = parent[parent[x]];\n                x = parent[x];\n            }\n            return x;\n        }\n        void unite(int a, int b) {\n            a = find(a);\n            b = find(b);\n            if (a == b)\n                return;\n            if (size[a] < size[b]) {\n                int tmp = a;\n                a = b;\n                b = tmp;\n            }\n            parent[b] = a;\n            size[a] += size[b];\n        }\n    }\n    public static void main(String[] args) {\n        DSU d = new DSU(5);\n        for (int[] e : new int[][] {{0, 1}, {2, 3}, {1, 2}, {0, 3}}) d.unite(e[0], e[1]);\n        System.out.println(d.size[d.find(3)] + \" \" + d.size[d.find(4)]);\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\ntype DSU struct { parent,size []int }\nfunc newDSU(n int) *DSU {\n    d:=&DSU{make([]int,n),make([]int,n)}\n    for i:=range d.parent { d.parent[i]=i; d.size[i]=1 }\n    return d\n}\nfunc (d *DSU) find(x int) int {\n    for x!=d.parent[x] {\n        d.parent[x]=d.parent[d.parent[x]]\n        x=d.parent[x]\n    }\n    return x\n}\nfunc (d *DSU) unite(a,b int) {\n    a,b=d.find(a),d.find(b)\n    if a==b { return }\n    if d.size[a]<d.size[b] { a,b=b,a }\n    d.parent[b]=a\n    d.size[a]+=d.size[b]\n}\nfunc main() {\n    d:=newDSU(5)\n    for _,e:=range [][2]int{{0,1},{2,3},{1,2},{0,3}} { d.unite(e[0],e[1]) }\n    fmt.Println(d.size[d.find(3)],d.size[d.find(4)])\n}",
+    "rust": "struct Dsu { parent: Vec<usize>, size: Vec<usize> }\nimpl Dsu {\n    fn find(&mut self, mut x: usize) -> usize {\n        while x != self.parent[x] {\n            self.parent[x] = self.parent[self.parent[x]];\n            x = self.parent[x];\n        }\n        x\n    }\n    fn unite(&mut self, a: usize, b: usize) {\n        let (mut a, mut b) = (self.find(a), self.find(b));\n        if a == b { return; }\n        if self.size[a] < self.size[b] { std::mem::swap(&mut a, &mut b); }\n        self.parent[b] = a;\n        let added = self.size[b];\n        self.size[a] += added;\n    }\n}\nfn main() {\n    let mut d = Dsu { parent: (0..5).collect(), size: vec![1;5] };\n    for &(a,b) in &[(0,1),(2,3),(1,2),(0,3)] { d.unite(a,b); }\n    let (a,b) = (d.find(3),d.find(4));\n    println!(\"{} {}\", d.size[a],d.size[b]);\n}"
+  },
+  "langNotes": {
+    "python": "Iterative path halving avoids recursive calls during find.",
+    "cpp": "std::iota fills the parent vector with consecutive root IDs.",
+    "java": "New int arrays contain zeros. Initialize each singleton's size to one.",
+    "javascript": "Array.from with an index callback initializes distinct representative IDs.",
+    "go": "Keep parent and size slices together so a root change updates the corresponding metadata.",
+    "rust": "find takes &mut self because it shortens parent paths."
+  },
+  "pitfalls": [
+    "Linking the supplied vertices instead of their roots can detach a subtree from its component.",
+    "Adding sizes when the two roots match double-counts vertices.",
+    "Reading size[x] after x stopped being a root returns stale metadata. Read size[find(x)].",
+    "Removing an edge cannot simply undo a parent pointer. Ordinary DSU supports additions."
+  ],
+  "related": [
+    "kruskal",
+    "dfs",
+    "bfs"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Disjoint Set Union",
+      "by": "CP-Algorithms",
+      "part": "Read path compression, union by size and the amortized complexity discussion.",
+      "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+    },
+    {
+      "kind": "do",
+      "title": "Union-Find Disjoint Sets",
+      "by": "VisuAlgo",
+      "part": "Unite pairs, then call FindSet on a deep leaf and inspect the shortened path.",
+      "url": "https://visualgo.net/en/ufds"
+    },
+    {
+      "kind": "read",
+      "title": "Union-find",
+      "by": "Princeton Algorithms",
+      "part": "Compare quick-union and weighted quick-union on the same input sequence.",
+      "url": "https://algs4.cs.princeton.edu/15uf/"
+    },
+    {
+      "kind": "watch",
+      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
+      "by": "freeCodeCamp.org",
+      "part": "Use the Union Find and Path Compression chapters and trace a root change by hand.",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Find if Path Exists in Graph",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Number of Provinces",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/number-of-provinces/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Redundant Connection",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/redundant-connection/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Road Construction",
+      "difficulty": "medium",
+      "url": "https://cses.fi/problemset/task/1676",
+      "site": "CSES"
+    },
+    {
+      "title": "Accounts Merge",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/accounts-merge/",
+      "site": "LeetCode"
+    }
+  ]
+}

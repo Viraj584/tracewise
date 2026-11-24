@@ -1,0 +1,104 @@
+{
+  "id": "digit-dp",
+  "summary": "Counts integers up to a decimal bound by grouping prefixes with identical legal continuations.",
+  "intuition": "For a bound of 25, a prefix of 1 leaves all ten final digits available, while a prefix of 2 allows only 0 through 5. If the question asks for even digit sum, two prefixes with the same parity and the same freedom have exactly the same future choices. Count them together and extend the group once.",
+  "whenToUse": [
+    "An interval is too wide to enumerate but each endpoint has few digits.",
+    "A property depends on a small running state such as the last digit, digit mask or sum modulo k.",
+    "You can turn an inclusive range into F(R) minus F(L−1), defining F on negative bounds as zero."
+  ],
+  "steps": [
+    "Write the nonnegative upper bound as decimal digits and allow shorter numbers to start with zeros.",
+    "Start with one empty prefix whose sum is even and which still matches the bound.",
+    "For each group, try every digit up to the bound digit if tight, or up to nine if already smaller.",
+    "Accumulate its count into a fresh table indexed by the new parity and whether the prefix still matches.",
+    "Add both even-parity groups after the last digit. From 0 through 25 the answer is 13, including zero."
+  ],
+  "complexity": {
+    "worst": "O(10D)",
+    "space": "O(1) auxiliary",
+    "note": "D is the number of digits. Four counters per layer suffice for parity. Use at most 18 decimal digits for the fixed-width examples."
+  },
+  "code": {
+    "python": "def count_even(bound):\n    dp = [[0, 0], [1, 0]]  # dp[tight][parity]\n    for ch in bound:\n        cap = int(ch)\n        nxt = [[0, 0], [0, 0]]\n        for tight in (0, 1):\n            for parity in (0, 1):\n                for d in range((cap if tight else 9) + 1):\n                    nxt[tight and d == cap][(parity+d)%2] += dp[tight][parity]\n        dp = nxt\n    return dp[0][0] + dp[1][0]\n\nprint(count_even(\"25\"))",
+    "cpp": "#include <array>\n#include <iostream>\n#include <string>\nusing namespace std;\nlong long countEven(const string& bound) {\n    using Layer = array<array<long long,2>,2>;\n    Layer dp{};\n    dp[1][0] = 1; // empty prefix matches\n    for (char ch : bound) {\n        int cap = ch-'0';\n        Layer next{};\n        for (int t=0; t<2; ++t)\n            for (int p=0; p<2; ++p)\n                for (int d=0; d<=(t ? cap : 9); ++d)\n                    next[t && d==cap][(p+d)%2] += dp[t][p];\n        dp = next;\n    }\n    return dp[0][0]+dp[1][0];\n}\nint main() { cout << countEven(\"25\") << '\\n'; }",
+    "java": "public class Main {\n    static long countEven(String bound) {\n        long[][] dp = {{0,0},{1,0}}; // tight, parity\n        for (int i=0; i<bound.length(); i++) {\n            int cap = bound.charAt(i)-'0';\n            long[][] next = new long[2][2];\n            for (int t=0; t<2; t++)\n                for (int p=0; p<2; p++)\n                    for (int d=0; d<=(t==1 ? cap : 9); d++)\n                        next[t==1 && d==cap ? 1 : 0][(p+d)%2] += dp[t][p];\n            dp = next;\n        }\n        return dp[0][0]+dp[1][0];\n    }\n    public static void main(String[] args) { System.out.println(countEven(\"25\")); }\n}",
+    "javascript": "function countEven(bound) {\n  let dp = [[0n,0n],[1n,0n]]; // tight, parity\n  for (const ch of bound) {\n    const cap = Number(ch);\n    const next = [[0n,0n],[0n,0n]];\n    for (let t=0; t<2; t++)\n      for (let p=0; p<2; p++)\n        for (let d=0; d<=(t ? cap : 9); d++)\n          next[Number(t===1 && d===cap)][(p+d)%2] += dp[t][p];\n    dp = next;\n  }\n  return dp[0][0]+dp[1][0];\n}\nconsole.log(countEven(\"25\").toString());",
+    "go": "package main\nimport \"fmt\"\nfunc countEven(bound string) int64 {\n    var dp [2][2]int64\n    dp[1][0] = 1 // tight and even\n    for _, ch := range bound {\n        capDigit := int(ch-'0')\n        var next [2][2]int64\n        for t,row := range dp {\n            limit := 9\n            if t==1 { limit = capDigit }\n            for p,count := range row {\n                for d:=0; d<=limit; d++ {\n                    tight := 0\n                    if t==1 && d==capDigit { tight=1 }\n                    next[tight][(p+d)%2] += count\n                }\n            }\n        }\n        dp=next\n    }\n    return dp[0][0]+dp[1][0]\n}\nfunc main() { fmt.Println(countEven(\"25\")) }",
+    "rust": "fn count_even(bound: &str) -> u64 {\n    let mut dp = [[0u64,0],[1,0]]; // tight, parity\n    for ch in bound.bytes() {\n        let cap = (ch-b'0') as usize;\n        let mut next = [[0;2];2];\n        for (t,row) in dp.iter().enumerate() {\n            let limit = if t==1 { cap } else { 9 };\n            for (p,&count) in row.iter().enumerate() {\n                for d in 0..=limit {\n                    next[(t==1 && d==cap) as usize][(p+d)%2] += count;\n                }\n            }\n        }\n        dp = next;\n    }\n    dp[0][0]+dp[1][0]\n}\nfn main() { println!(\"{}\",count_even(\"25\")); }"
+  },
+  "langNotes": {
+    "python": "Allocate distinct inner lists so changing one tight group leaves the other alone.",
+    "cpp": "Value-initializing Layer with braces clears all four counters.",
+    "java": "Use long for counts even when every index fits in int.",
+    "javascript": "BigInt stores exact counts beyond Number.MAX_SAFE_INTEGER.",
+    "go": "Array assignment copies the completed layer by value.",
+    "rust": "bytes() is appropriate for a string of ASCII decimal digits."
+  },
+  "pitfalls": [
+    "A smaller prefix stays smaller even if its next digit equals the current bound digit.",
+    "Updating the current layer in place can extend a prefix multiple times at the same position.",
+    "Padding changes adjacency and digit-frequency properties. Track whether a significant digit has appeared for those variants.",
+    "Subtract the all-zero path when the problem asks only for positive integers."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Digit DP",
+      "url": "https://usaco.guide/gold/digit-dp",
+      "part": "Study the bound flag and leading zeros in the Odometer example.",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "watch",
+      "title": "S - Digit Sum | Atcoder Educational DP Contest",
+      "url": "https://www.youtube.com/watch?v=gxDvyfo-pN8",
+      "part": "Follow the transition from parity to digit sum modulo D.",
+      "by": "Nachiket Kanore"
+    },
+    {
+      "kind": "read",
+      "title": "Introduction to Dynamic Programming",
+      "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",
+      "part": "Read bottom-up dynamic programming and compare storing all prefixes with retaining two layers.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Introduction to DP",
+      "url": "https://usaco.guide/gold/intro-dp",
+      "part": "Use the state and transition discussion to justify why tightness belongs in the state.",
+      "by": "USACO Guide"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Digit Sum",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_s",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Counting Numbers",
+      "url": "https://cses.fi/problemset/task/2220/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Numbers At Most N Given Digit Set",
+      "url": "https://leetcode.com/problems/numbers-at-most-n-given-digit-set/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Count Special Integers",
+      "url": "https://leetcode.com/problems/count-special-integers/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "bitmask-dp",
+    "fibonacci-dp"
+  ]
+}

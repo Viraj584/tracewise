@@ -1,0 +1,105 @@
+{
+  "id": "bfs",
+  "summary": "Find the fewest edges from a source to each reachable vertex by visiting the graph one layer at a time.",
+  "intuition": "Picture a notice spreading to every neighbour in one minute. Everyone reached in minute two hears it before anyone they inform in minute three. A first-in, first-out queue preserves that order, so the first arrival gives the shortest distance.",
+  "whenToUse": [
+    "Every move costs one turn and you need the minimum number of turns.",
+    "A maze or puzzle has states whose neighbours can be generated on demand.",
+    "Several sources start simultaneously and you need the distance to the nearest one."
+  ],
+  "steps": [
+    "Write −1 next to every vertex, then label the source 0 and enqueue it.",
+    "Remove the front vertex u and inspect its outgoing neighbours.",
+    "For each unlabelled neighbour v, record distance[u] + 1 before putting v at the back.",
+    "Continue until the queue is empty. In the example both 1 and 2 lead to 3, which receives distance 2 only once.",
+    "Read off the labels. Vertex 4 keeps −1 because no edge leads to it."
+  ],
+  "complexity": {
+    "worst": "O(V + E)",
+    "space": "O(V)",
+    "note": "With adjacency lists, each reached vertex enters the queue once. Initialising the result touches all V vertices."
+  },
+  "code": {
+    "python": "from collections import deque\n\ndef distances(graph, source):\n    dist = [-1] * len(graph)\n    dist[source] = 0\n    queue = deque([source])\n    while queue:\n        u = queue.popleft()\n        for v in graph[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1  # Claim the vertex before enqueueing.\n                queue.append(v)\n    return dist\n\nprint(*distances([[1, 2], [3], [3], [], []], 0))\n",
+    "cpp": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nvector<int> distances(const vector<vector<int>>& graph, int source) {\n    vector<int> dist(graph.size(), -1);\n    queue<int> pending;\n    dist[source] = 0;\n    pending.push(source);\n    while (!pending.empty()) {\n        int u = pending.front();\n        pending.pop();\n        for (int v : graph[u]) {\n            if (dist[v] != -1) continue;\n            dist[v] = dist[u] + 1;\n            pending.push(v);\n        }\n    }\n    return dist;\n}\n\nint main() {\n    auto d = distances({{1, 2}, {3}, {3}, {}, {}}, 0);\n    for (int x : d) cout << x << ' ';\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int[] distances(int[][] graph, int source) {\n        int[] dist = new int[graph.length];\n        Arrays.fill(dist, -1);\n        ArrayDeque<Integer> queue = new ArrayDeque<>();\n        dist[source] = 0;\n        queue.addLast(source);\n        while (!queue.isEmpty()) {\n            int u = queue.removeFirst();\n            for (int v : graph[u]) {\n                if (dist[v] != -1) continue;\n                dist[v] = dist[u] + 1;\n                queue.addLast(v);\n            }\n        }\n        return dist;\n    }\n    public static void main(String[] args) {\n        int[][] graph = {{1, 2}, {3}, {3}, {}, {}};\n        for (int x : distances(graph, 0)) System.out.print(x + \" \");\n        System.out.println();\n    }\n}\n",
+    "javascript": "function distances(graph, source) {\n  const dist = Array(graph.length).fill(-1);\n  const queue = [source];\n  dist[source] = 0;\n  for (let head = 0; head < queue.length; head++) {\n    const u = queue[head];\n    for (const v of graph[u]) {\n      if (dist[v] !== -1) continue;\n      dist[v] = dist[u] + 1;\n      queue.push(v);\n    }\n  }\n  return dist;\n}\n\nconsole.log(distances([[1, 2], [3], [3], [], []], 0).join(' '));\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc distances(graph [][]int, source int) []int {\n    dist := make([]int, len(graph))\n    for i := range dist { dist[i] = -1 }\n    queue := []int{source}\n    dist[source] = 0\n    for head := 0; head < len(queue); head++ {\n        u := queue[head]\n        for _, v := range graph[u] {\n            if dist[v] != -1 { continue }\n            dist[v] = dist[u] + 1\n            queue = append(queue, v)\n        }\n    }\n    return dist\n}\n\nfunc main() {\n    for _, x := range distances([][]int{{1, 2}, {3}, {3}, {}, {}}, 0) {\n        fmt.Print(x, \" \")\n    }\n    fmt.Println()\n}\n",
+    "rust": "use std::collections::VecDeque;\n\nfn distances(graph: &[Vec<usize>], source: usize) -> Vec<i32> {\n    let mut dist = vec![-1; graph.len()];\n    let mut queue = VecDeque::from([source]);\n    dist[source] = 0;\n    while let Some(u) = queue.pop_front() {\n        for &v in &graph[u] {\n            if dist[v] == -1 {\n                dist[v] = dist[u] + 1;\n                queue.push_back(v);\n            }\n        }\n    }\n    dist\n}\n\nfn main() {\n    let graph = [vec![1, 2], vec![3], vec![3], vec![], vec![]];\n    for x in distances(&graph, 0) { print!(\"{} \", x); }\n    println!();\n}\n"
+  },
+  "langNotes": {
+    "python": "deque.popleft() removes the oldest vertex in constant time.",
+    "cpp": "Read queue.front() before pop(), which returns void.",
+    "java": "ArrayDeque.addLast and removeFirst make the FIFO order explicit.",
+    "javascript": "Advance a head index to avoid shifting the remaining entries.",
+    "go": "Check len(queue) each iteration because append can extend the queue.",
+    "rust": "VecDeque::pop_front returns None when the queue is exhausted."
+  },
+  "pitfalls": [
+    "Marking on dequeue allows both parents of vertex 3 to enqueue it.",
+    "Using 0 as the unseen marker lets a back edge rediscover the source.",
+    "Counting hops on a weighted graph can favour one expensive edge over two cheap ones.",
+    "For a shortest route, save the predecessor on first discovery. A later neighbour might be farther away."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Breadth-first search",
+      "by": "CP-Algorithms",
+      "part": "Trace the queue in the implementation, then use the parent array to recover a path.",
+      "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Breadth First Search Algorithm | Shortest Path | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Follow the layer expansion and pause before the path is reconstructed.",
+      "url": "https://www.youtube.com/watch?v=oDqjPvD54Ss"
+    },
+    {
+      "kind": "read",
+      "title": "Undirected graphs",
+      "by": "Princeton Algorithms",
+      "part": "Read the breadth-first search proposition and trace BreadthFirstPaths from a single source.",
+      "url": "https://algs4.cs.princeton.edu/41graph/"
+    },
+    {
+      "kind": "do",
+      "title": "Graph traversal",
+      "by": "VisuAlgo",
+      "part": "Run BFS from two different sources on the same graph and compare the discovery edges.",
+      "url": "https://visualgo.net/en/dfsbfs"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Counting Rooms",
+      "url": "https://cses.fi/problemset/task/1192",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Message Route",
+      "url": "https://cses.fi/problemset/task/1667",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Labyrinth",
+      "url": "https://cses.fi/problemset/task/1193",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Monsters",
+      "url": "https://cses.fi/problemset/task/1194",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dfs",
+    "bipartite-check",
+    "dijkstra"
+  ]
+}

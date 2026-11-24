@@ -1,0 +1,104 @@
+{
+  "id": "convex-hull",
+  "summary": "Builds the outer polygon of a planar point set by scanning sorted points along its lower and upper boundaries.",
+  "intuition": "Stretch a rubber band around pins on a board. As you trace its lower edge from left to right, a middle pin that makes the path turn clockwise lies above the straight shortcut to the next pin. Pop that pin and test again, since the shortcut can expose an earlier inward turn. Walking back from right to left constructs the other edge by the same rule.",
+  "whenToUse": [
+    "You need the extreme vertices enclosing every input point in the plane.",
+    "An objective such as maximum pairwise distance can restrict its candidates to the boundary.",
+    "Integer coordinates allow exact orientation tests and a sort fits the time budget."
+  ],
+  "steps": [
+    "Sort distinct points by x and then y. Return immediately for zero or one point.",
+    "Scan in increasing order. With the last two retained points a,b and candidate c, compute (b−a)×(c−a).",
+    "While that signed area is zero or negative, pop b and test the new last pair. Then append c to the lower chain.",
+    "Repeat in descending order to obtain the upper chain. Drop the last vertex of each chain before joining them because those endpoints occur on both chains.",
+    "For the square with corners (0,0), (2,0), (2,2), (0,2), the scan discards the interior point (1,1) and the redundant edge point (1,0). The output starts at (0,0) and visits corners counterclockwise."
+  ],
+  "complexity": {
+    "worst": "O(n log n)",
+    "space": "O(n)",
+    "note": "Sorting dominates. Each point enters and leaves each chain at most once. On collinear input this strict-corner convention returns just the two extremes."
+  },
+  "code": {
+    "python": "def hull(points):\n    pts = sorted(set(points))\n    if len(pts) <= 1:\n        return pts\n    def cross(a, b, c):\n        return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])\n    def chain(order):\n        path = []\n        for p in order:\n            while len(path)>=2 and cross(path[-2],path[-1],p)<=0:\n                path.pop()\n            path.append(p)\n        return path[:-1]  # other chain supplies the endpoint\n    return chain(pts) + chain(reversed(pts))\n\nfor x,y in hull([(2,2),(1,0),(0,2),(0,0),(1,1),(2,0)]):\n    print(x,y)",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nusing Point=pair<long long,long long>;\nlong long cross(Point a,Point b,Point c) {\n    return (b.first-a.first)*(c.second-a.second)-(b.second-a.second)*(c.first-a.first);\n}\nvector<Point> chain(const vector<Point>& order) {\n    vector<Point> path;\n    for (auto p:order) {\n        while (path.size()>=2 && cross(path[path.size()-2],path.back(),p)<=0) path.pop_back();\n        path.push_back(p);\n    }\n    path.pop_back(); // shared endpoint\n    return path;\n}\nvector<Point> hull(vector<Point> pts) {\n    sort(pts.begin(),pts.end());\n    pts.erase(unique(pts.begin(),pts.end()),pts.end());\n    if (pts.size()<2) return pts;\n    auto lower=chain(pts);\n    reverse(pts.begin(),pts.end());\n    auto upper=chain(pts);\n    lower.insert(lower.end(),upper.begin(),upper.end());\n    return lower;\n}\nint main() {\n    for (auto [x,y]:hull({{2,2},{1,0},{0,2},{0,0},{1,1},{2,0}}))\n        cout << x << ' ' << y << '\\n';\n}",
+    "java": "import java.util.*;\npublic class Main {\n    record Point(long x,long y) {}\n    static long cross(Point a,Point b,Point c) {\n        return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);\n    }\n    static List<Point> chain(List<Point> order) {\n        var path=new ArrayList<Point>();\n        for (Point p:order) {\n            int n=path.size();\n            while (n>=2 && cross(path.get(n-2),path.get(n-1),p)<=0) path.remove(--n);\n            path.add(p);\n        }\n        path.remove(path.size()-1); // shared endpoint\n        return path;\n    }\n    static List<Point> hull(List<Point> points) {\n        var unique=new TreeSet<>(Comparator.comparingLong(Point::x).thenComparingLong(Point::y));\n        unique.addAll(points);\n        var pts=new ArrayList<>(unique);\n        if (pts.size()<2) return pts;\n        var lower=chain(pts);\n        Collections.reverse(pts);\n        lower.addAll(chain(pts));\n        return lower;\n    }\n    public static void main(String[] args) {\n        var pts=List.of(new Point(2,2),new Point(1,0),new Point(0,2),\n                        new Point(0,0),new Point(1,1),new Point(2,0));\n        for (Point p:hull(pts)) System.out.println(p.x+\" \"+p.y);\n    }\n}",
+    "javascript": "function hull(points) {\n  const sorted=points.slice().sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n  const pts=sorted.filter((p,i)=>!i || p[0]!==sorted[i-1][0] || p[1]!==sorted[i-1][1]);\n  if (pts.length<2) return pts;\n  function cross(a,b,c) {\n    return (BigInt(b[0])-BigInt(a[0]))*(BigInt(c[1])-BigInt(a[1]))\n         - (BigInt(b[1])-BigInt(a[1]))*(BigInt(c[0])-BigInt(a[0]));\n  }\n  function chain(order) {\n    const path=[];\n    for (const p of order) {\n      while (path.length>=2 && cross(path.at(-2),path.at(-1),p)<=0n) path.pop();\n      path.push(p);\n    }\n    path.pop(); // shared endpoint\n    return path;\n  }\n  const lower=chain(pts);\n  return lower.concat(chain(pts.reverse()));\n}\nfor (const p of hull([[2,2],[1,0],[0,2],[0,0],[1,1],[2,0]])) console.log(...p);",
+    "go": "package main\nimport (\"fmt\"; \"sort\")\ntype point struct { x,y int64 }\nfunc cross(a,b,c point) int64 {\n    return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)\n}\nfunc hull(points []point) []point {\n    pts:=append([]point(nil),points...)\n    sort.Slice(pts,func(i,j int) bool {\n        if pts[i].x==pts[j].x { return pts[i].y<pts[j].y }\n        return pts[i].x<pts[j].x\n    })\n    unique:=pts[:0]\n    for _,p:=range pts {\n        if len(unique)==0 || unique[len(unique)-1]!=p { unique=append(unique,p) }\n    }\n    if len(unique)<2 { return unique }\n    chain:=func(start,end,step int) []point {\n        var path []point\n        for i:=start;i!=end;i+=step {\n            p:=unique[i]\n            for len(path)>=2 && cross(path[len(path)-2],path[len(path)-1],p)<=0 {\n                path=path[:len(path)-1]\n            }\n            path=append(path,p)\n        }\n        return path[:len(path)-1] // shared endpoint\n    }\n    return append(chain(0,len(unique),1),chain(len(unique)-1,-1,-1)...)\n}\nfunc main() {\n    for _,p:=range hull([]point{{2,2},{1,0},{0,2},{0,0},{1,1},{2,0}}) {\n        fmt.Println(p.x,p.y)\n    }\n}",
+    "rust": "type Point=(i64,i64);\nfn cross(a:Point,b:Point,c:Point) -> i64 {\n    (b.0-a.0)*(c.1-a.1)-(b.1-a.1)*(c.0-a.0)\n}\nfn chain(order:impl Iterator<Item=Point>) -> Vec<Point> {\n    let mut path=Vec::new();\n    for p in order {\n        while path.len()>=2 && cross(path[path.len()-2],path[path.len()-1],p)<=0 {\n            path.pop();\n        }\n        path.push(p);\n    }\n    path.pop(); // shared endpoint\n    path\n}\nfn hull(mut pts:Vec<Point>) -> Vec<Point> {\n    pts.sort_unstable();\n    pts.dedup();\n    if pts.len()<2 { return pts; }\n    let mut lower=chain(pts.iter().copied());\n    lower.extend(chain(pts.iter().rev().copied()));\n    lower\n}\nfn main() {\n    for (x,y) in hull(vec![(2,2),(1,0),(0,2),(0,0),(1,1),(2,0)]) {\n        println!(\"{} {}\",x,y);\n    }\n}"
+  },
+  "langNotes": {
+    "python": "Tuples supply both hashing for deduplication and lexicographic sorting.",
+    "cpp": "pair sorts by x then y. Coordinates bounded by ±10⁹ keep the shown long long arithmetic safe.",
+    "java": "Records provide value equality and coordinate accessors on Java 16 and later.",
+    "javascript": "Use safe integer inputs and convert before multiplying so the orientation sign is exact.",
+    "go": "A struct containing two int64 fields is comparable and can be deduplicated directly.",
+    "rust": "Tuple ordering is lexicographic. For larger coordinates widen to i128 before subtracting."
+  },
+  "pitfalls": [
+    "Popping on zero removes intermediate edge points. Tasks asking for every boundary point need a different collinearity policy and a separate all-collinear case.",
+    "Joining both complete chains repeats the two extreme points, producing zero-length edges.",
+    "Sorting by x alone leaves equal-x points in arbitrary order and can lose a vertical extreme.",
+    "An overflowed cross product can flip a turn. The fixed-width examples assume integer coordinates within ±10⁹."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Convex Hull construction",
+      "url": "https://cp-algorithms.com/geometry/convex-hull.html",
+      "part": "Read the monotone chain section, especially the turn condition and collinear handling.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Convex Hull",
+      "url": "https://usaco.guide/plat/convex-hull",
+      "part": "Trace the lower and upper hull construction and check which endpoints are duplicated.",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "watch",
+      "title": "Andrew's Monotone Chain Algorithm Explained (Convex Hull Example)",
+      "url": "https://www.youtube.com/watch?v=-JyEDBKW2yE",
+      "part": "Pause before each pop and predict the sign of the next turn.",
+      "by": "visuALLY"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "Trace the upper chain in section 30.3, Convex hull problem. Reverse the turn sign to construct the lower chain.",
+      "by": "Antti Laaksonen"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Point Location Test",
+      "url": "https://cses.fi/problemset/task/2189/",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Convex Hull",
+      "url": "https://cses.fi/problemset/task/2195/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Erect the Fence",
+      "url": "https://leetcode.com/problems/erect-the-fence/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Build the Fence",
+      "url": "https://www.spoj.com/problems/BSHEEP/",
+      "site": "SPOJ",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "merge-sort",
+    "monotonic-stack"
+  ]
+}

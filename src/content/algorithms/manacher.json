@@ -1,0 +1,103 @@
+{
+  "id": "manacher",
+  "summary": "Finds the palindrome radius at every center in linear time by reusing comparisons from a larger palindrome.",
+  "intuition": "Fold a palindrome about its center and every smaller palindrome on the left has a mirror on the right. You can borrow the mirror's radius only as far as the fold is known to match. Beyond that boundary, each successful comparison discovers a new rightmost character.",
+  "whenToUse": [
+    "Repeated letters make expanding independently from every center quadratic.",
+    "You need the longest palindromic substring or counts of palindromic occurrences in static text.",
+    "Many palindrome queries can share a table indexed by the midpoint of each interval."
+  ],
+  "steps": [
+    "Insert a separator before, between and after the characters so gaps and letters can both serve as centers.",
+    "Store a radius per transformed position and track the center and inclusive right endpoint of the furthest-reaching palindrome.",
+    "Inside that palindrome, start with the smaller of the reflected radius and the distance to the right endpoint.",
+    "Extend one position in both directions while the symbols match and both indices are valid.",
+    "If the expansion reaches further, record its center and endpoint. In #a#b#b#a#, the middle separator has radius four, the original palindrome length."
+  ],
+  "complexity": {
+    "worst": "O(n)",
+    "space": "O(n)",
+    "note": "Each center has at most one failed comparison. Successful extensions beyond the known boundary move that boundary forward at most 2n times."
+  },
+  "code": {
+    "python": "def longest(s):\n    t = ['#']\n    for ch in s:\n        t.extend((ch, '#'))\n    radius = [0] * len(t)\n    center = right = 0\n    for i in range(len(t)):\n        k = min(radius[2*center-i], right-i) if i < right else 0\n        while i-k > 0 and i+k+1 < len(t) and t[i-k-1] == t[i+k+1]:\n            k += 1\n        radius[i] = k\n        if i+k > right:  # extend the known boundary\n            center, right = i, i+k\n    return max(radius)\n\nprint(longest(\"abba\"))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nint longest(const string& s) {\n    string t = \"#\";\n    for (char ch : s) { t += ch; t += '#'; }\n    vector<int> radius(t.size());\n    int center=0, right=0;\n    for (int i=0; i<int(t.size()); ++i) {\n        int k = i<right ? min(radius[2*center-i],right-i) : 0;\n        while (i>k && i+k+1<int(t.size()) && t[i-k-1]==t[i+k+1]) ++k;\n        radius[i]=k;\n        if (i+k>right) { center=i; right=i+k; }\n    }\n    return *max_element(radius.begin(),radius.end()); // original length\n}\nint main() { cout << longest(\"abba\") << '\\n'; }",
+    "java": "public class Main {\n    static int longest(String s) {\n        StringBuilder t = new StringBuilder(\"#\");\n        for (char ch : s.toCharArray()) t.append(ch).append('#');\n        int[] radius = new int[t.length()];\n        int center=0, right=0, best=0;\n        for (int i=0; i<t.length(); i++) {\n            int k = i<right ? Math.min(radius[2*center-i], right-i) : 0;\n            while (i>k && i+k+1<t.length() && t.charAt(i-k-1)==t.charAt(i+k+1)) k++;\n            radius[i]=k;\n            best=Math.max(best,k); // radius equals original length\n            if (i+k>right) { center=i; right=i+k; }\n        }\n        return best;\n    }\n    public static void main(String[] args) { System.out.println(longest(\"abba\")); }\n}",
+    "javascript": "function longest(s) {\n  const t = ['#'];\n  for (const ch of s) t.push(ch,'#');\n  const radius = Array(t.length).fill(0);\n  let center=0, right=0, best=0;\n  for (let i=0; i<t.length; i++) {\n    let k = i<right ? Math.min(radius[2*center-i], right-i) : 0;\n    while (i>k && i+k+1<t.length && t[i-k-1]===t[i+k+1]) k++;\n    radius[i]=k;\n    best=Math.max(best,k); // transformed radius is original length\n    if (i+k>right) { center=i; right=i+k; }\n  }\n  return best;\n}\nconsole.log(longest(\"abba\"));",
+    "go": "package main\nimport \"fmt\"\nfunc longest(s string) int {\n    t := []rune{'#'}\n    for _, ch := range s { t=append(t,ch,'#') }\n    radius := make([]int,len(t))\n    center,right,best := 0,0,0\n    for i := range t {\n        k := 0\n        if i<right { k=min(radius[2*center-i],right-i) }\n        for i>k && i+k+1<len(t) && t[i-k-1]==t[i+k+1] { k++ }\n        radius[i]=k\n        best=max(best,k) // length in runes\n        if i+k>right { center,right=i,i+k }\n    }\n    return best\n}\nfunc main() { fmt.Println(longest(\"abba\")) }",
+    "rust": "fn longest(s: &str) -> usize {\n    let mut t = vec!['#'];\n    for ch in s.chars() { t.extend([ch,'#']); }\n    let mut radius = vec![0usize;t.len()];\n    let (mut center,mut right) = (0,0);\n    for i in 0..t.len() {\n        let mut k = if i<right { radius[2*center-i].min(right-i) } else { 0 };\n        while i>k && i+k+1<t.len() && t[i-k-1]==t[i+k+1] { k+=1; }\n        radius[i]=k;\n        if i+k>right { center=i; right=i+k; }\n    }\n    *radius.iter().max().unwrap() // separator exists even for empty input\n}\nfn main() { println!(\"{}\",longest(\"abba\")); }"
+  },
+  "langNotes": {
+    "python": "Guard the left edge explicitly because negative list indices wrap.",
+    "cpp": "std::string indexes bytes. Use the example directly on ASCII.",
+    "java": "StringBuilder avoids copying the transformed prefix at each append. charAt counts UTF-16 units.",
+    "javascript": "for...of visits Unicode code points. Keep the transformed array in those units.",
+    "go": "A rune slice gives integer indexing by code point.",
+    "rust": "Collect chars before using integer indices. Check i > k before subtracting."
+  },
+  "pitfalls": [
+    "Copying the entire mirror radius can assert matches outside the known palindrome.",
+    "Skipping separator centers misses even-length answers such as abba.",
+    "For substring recovery, convert the winning center and radius to original start (i−k)/2 before slicing."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Manacher's Algorithm",
+      "url": "https://cp-algorithms.com/string/manacher.html",
+      "part": "Trace the two mirror cases, then read the reduction for even-length palindromes.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Manacher in Java",
+      "url": "https://algs4.cs.princeton.edu/53substring/Manacher.java.html",
+      "part": "Compare preprocessing, the mirror index and the bounds used to extract the original substring.",
+      "by": "Princeton Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "String Algorithms Part 1",
+      "url": "https://blog.knightfu.com/2020/04/05/string-algo-manachers.html",
+      "part": "Follow the diagrams explaining when a mirrored palindrome is truncated.",
+      "by": "Knight Fu"
+    },
+    {
+      "kind": "watch",
+      "title": "Manacher's Algorithm FULLY Explained [With Animation]",
+      "url": "https://www.youtube.com/watch?v=gSCH1Ofd9Pg",
+      "part": "Pause at a center inside the rightmost palindrome and predict how much of its reflected radius can be reused.",
+      "by": "LYB Laid Off"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Longest Palindromic Substring",
+      "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Palindromic Substrings",
+      "url": "https://leetcode.com/problems/palindromic-substrings/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Longest Palindrome",
+      "url": "https://cses.fi/problemset/task/1111/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Maximum Product of the Length of Two Palindromic Substrings",
+      "url": "https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "z-function",
+    "kmp"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "gcd",
+  "summary": "Computes the greatest common divisor of two nonnegative integers by repeatedly taking remainders.",
+  "intuition": "Cut a 48-unit strip into pieces of length 18. Two pieces fit, leaving 12 units. Any length that tiles both original strips must tile the leftover piece, and any length that tiles 18 and 12 can rebuild 48. The pair shrinks while its common divisors stay the same.",
+  "whenToUse": [
+    "Reduce a fraction or express a ratio in lowest terms.",
+    "Test whether a step size or period divides several measurements by folding gcd across them.",
+    "Check coprimality before computing a modular inverse or combining number-theoretic constraints."
+  ],
+  "steps": [
+    "Start with the pair (48,18). The second number is the current divisor.",
+    "Replace (a,b) by (b,a modulo b) using both old values.",
+    "The successive pairs are (18,12), (12,6) and (6,0). Each positive remainder is smaller than the previous divisor.",
+    "Stop before dividing by zero and return the first number. The same rule gives gcd(a,0)=a, including the convention gcd(0,0)=0."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "worst": "O(log(min(a,b)+2))",
+    "space": "O(1)",
+    "note": "Counts word-size remainder operations. Consecutive Fibonacci numbers require the most steps for their size."
+  },
+  "code": {
+    "python": "def gcd(a, b):\n    while b:\n        a, b = b, a % b  # evaluate with the old pair\n    return a\n\nprint(gcd(48, 18), gcd(18, 0))",
+    "cpp": "#include <iostream>\nunsigned gcd(unsigned a, unsigned b) {\n    while (b) {\n        unsigned remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a; // last nonzero divisor\n}\nint main() { std::cout << gcd(48,18) << ' ' << gcd(18,0) << '\\n'; }",
+    "java": "public class Main {\n    static long gcd(long a, long b) {\n        while (b != 0) {\n            long remainder = a % b; // save before overwriting a\n            a = b;\n            b = remainder;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(gcd(48,18) + \" \" + gcd(18,0));\n    }\n}",
+    "javascript": "function gcd(a, b) {\n  while (b !== 0n) {\n    [a, b] = [b, a % b]; // both expressions use the old pair\n  }\n  return a;\n}\nconsole.log(gcd(48n,18n).toString(), gcd(18n,0n).toString());",
+    "go": "package main\nimport \"fmt\"\nfunc gcd(a,b uint64) uint64 {\n    for b!=0 {\n        a,b=b,a%b // simultaneous assignment\n    }\n    return a\n}\nfunc main() { fmt.Println(gcd(48,18),gcd(18,0)) }",
+    "rust": "fn gcd(mut a: u64, mut b: u64) -> u64 {\n    while b != 0 {\n        (a,b) = (b,a%b); // preserve both old values\n    }\n    a\n}\nfn main() { println!(\"{} {}\",gcd(48,18),gcd(18,0)); }"
+  },
+  "langNotes": {
+    "python": "math.gcd also normalizes signed arguments.",
+    "cpp": "C++17 provides std::gcd in <numeric>.",
+    "java": "BigInteger.gcd handles integers wider than long.",
+    "javascript": "Keep both operands BigInt. Mixing Number and BigInt in a remainder throws.",
+    "go": "Multiple assignment expresses a Euclidean step without a temporary.",
+    "rust": "u64 states the nonnegative input contract in the signature."
+  },
+  "pitfalls": [
+    "Taking a % b before testing b fails on the terminating step.",
+    "Sequentially assigning a=b then b=a%b discards the original dividend.",
+    "For signed inputs normalize signs carefully. The absolute value of the most negative signed word may require unsigned storage.",
+    "To form an LCM, handle zero first and divide by gcd before multiplying to reduce intermediate overflow."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "GCD - Euclidean Algorithm (Method 1)",
+      "url": "https://www.youtube.com/watch?v=yHwneN6zJmU",
+      "part": "Track the divisor and remainder down to the final nonzero row.",
+      "by": "Neso Academy"
+    },
+    {
+      "kind": "read",
+      "title": "Euclidean algorithm",
+      "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html",
+      "part": "Follow the proof that common divisors survive a remainder step, then read the Fibonacci worst case.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "In Number theory, trace Euclid's algorithm under Greatest common divisor and derive the LCM formula.",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Extended Euclidean algorithm",
+      "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
+      "part": "Follow how each remainder step also updates coefficients of the original pair.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Integer math functions",
+      "url": "https://docs.python.org/3/library/math.html#math.gcd",
+      "part": "Check the zero and multiple-argument conventions of math.gcd.",
+      "by": "Python documentation"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Find Greatest Common Divisor of Array",
+      "url": "https://leetcode.com/problems/find-greatest-common-divisor-of-array/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "X of a Kind in a Deck of Cards",
+      "url": "https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Greatest Common Divisor of Strings",
+      "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Water and Jug Problem",
+      "url": "https://leetcode.com/problems/water-and-jug-problem/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "modular-inverse",
+    "sieve"
+  ]
+}

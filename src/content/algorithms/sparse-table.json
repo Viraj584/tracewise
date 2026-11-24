@@ -1,0 +1,105 @@
+{
+  "id": "sparse-table",
+  "summary": "Precomputes answers for power-of-two intervals so any static range minimum takes two lookups.",
+  "intuition": "Suppose you know the minimum in every window of four elements. A six-element query can be covered by the four at its left end and the four at its right end. The middle two elements appear twice, but taking a minimum twice leaves it unchanged. Keeping windows of every power-of-two width makes the same trick work for any length.",
+  "whenToUse": [
+    "The array is fixed and many queries ask for a minimum, maximum, gcd or bitwise AND.",
+    "An associative operation also satisfies f(x,x)=x, allowing overlapping answers to be combined.",
+    "You can spend O(n log n) memory and preprocessing to reduce each query to constant time."
+  ],
+  "steps": [
+    "Store the input as level zero. Level k will hold answers for windows of length 2ᵏ at each valid start.",
+    "To double the width, combine two adjacent windows of the previous level. Stop when the width exceeds n.",
+    "For a nonempty half-open query [l,r), choose the largest power w=2ᵏ no greater than r−l.",
+    "Take the minimum of level k at l and at r−w. These windows touch or overlap and cover the entire query.",
+    "On [8,6,7,2,9,4], query [1,6) combines [1,5) and [2,6). Both cover the 2 and the returned minimum is 2."
+  ],
+  "complexity": {
+    "worst": "O(n log n) build, O(1) query",
+    "space": "O(n log n)",
+    "note": "Use an integer bit-length operation or precomputed floor-log table for the query level. Point updates can invalidate windows throughout the table."
+  },
+  "code": {
+    "python": "def build(a):\n    levels = [list(a)]\n    half = 1\n    while 2*half <= len(a):\n        prev = levels[-1]\n        levels.append([min(prev[i], prev[i+half])\n                       for i in range(len(a)-2*half+1)])\n        half *= 2\n    return levels\n\ndef minimum(levels, left, right):\n    k = (right-left).bit_length()-1\n    return min(levels[k][left], levels[k][right-(1<<k)])\n\ntable = build([8, 6, 7, 2, 9, 4])\nprint(minimum(table, 1, 6), minimum(table, 0, 1))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct Table {\n    vector<vector<int>> levels;\n    vector<int> logs;\n    Table(vector<int> a) : levels{a}, logs(a.size()+1) {\n        int n=a.size();\n        for (int i=2;i<=n;++i) logs[i]=1+logs[i/2];\n        for (int h=1;h<=n/2;h*=2) {\n            vector<int> row(n-2*h+1);\n            auto& prev=levels.back();\n            for (int i=0;i<int(row.size());++i) row[i]=min(prev[i],prev[i+h]);\n            levels.push_back(row);\n        }\n    }\n    int minimum(int l,int r) const {\n        int k=logs[r-l]; // intervals may overlap\n        return min(levels[k][l],levels[k][r-(1<<k)]);\n    }\n};\nint main() {\n    Table t({8,6,7,2,9,4});\n    cout << t.minimum(1,6) << ' ' << t.minimum(0,1) << '\\n';\n}",
+    "java": "import java.util.*;\npublic class Main {\n    static class Table {\n        List<int[]> levels=new ArrayList<>();\n        Table(int[] a) {\n            levels.add(a.clone());\n            for (int h=1;h<=a.length/2;h*=2) {\n                int[] prev=levels.get(levels.size()-1), row=new int[a.length-2*h+1];\n                for (int i=0;i<row.length;i++) row[i]=Math.min(prev[i],prev[i+h]);\n                levels.add(row);\n            }\n        }\n        int minimum(int l,int r) {\n            int k=31-Integer.numberOfLeadingZeros(r-l);\n            int[] row=levels.get(k);\n            return Math.min(row[l],row[r-(1<<k)]); // right endpoint is exclusive\n        }\n    }\n    public static void main(String[] args) {\n        var t=new Table(new int[]{8,6,7,2,9,4});\n        System.out.println(t.minimum(1,6)+\" \"+t.minimum(0,1));\n    }\n}",
+    "javascript": "function build(a) {\n  const levels=[a.slice()];\n  for (let h=1;2*h<=a.length;h*=2) {\n    const prev=levels.at(-1), row=[];\n    for (let i=0;i+2*h<=a.length;i++) row.push(Math.min(prev[i],prev[i+h]));\n    levels.push(row);\n  }\n  return levels;\n}\nfunction minimum(levels,l,r) {\n  const k=31-Math.clz32(r-l); // nonempty range\n  return Math.min(levels[k][l],levels[k][r-2**k]);\n}\nconst t=build([8,6,7,2,9,4]);\nconsole.log(minimum(t,1,6),minimum(t,0,1));",
+    "go": "package main\nimport (\"fmt\"; \"math/bits\")\ntype table [][]int\nfunc build(a []int) table {\n    levels:=table{append([]int(nil),a...)}\n    for h:=1;h<=len(a)/2;h*=2 {\n        prev:=levels[len(levels)-1]\n        row:=make([]int,len(a)-2*h+1)\n        for i:=range row { row[i]=min(prev[i],prev[i+h]) }\n        levels=append(levels,row)\n    }\n    return levels\n}\nfunc (t table) minimum(l,r int) int {\n    k:=bits.Len(uint(r-l))-1\n    return min(t[k][l],t[k][r-(1<<k)]) // exclusive r\n}\nfunc main() {\n    t:=build([]int{8,6,7,2,9,4})\n    fmt.Println(t.minimum(1,6),t.minimum(0,1))\n}",
+    "rust": "fn build(a: &[i32]) -> Vec<Vec<i32>> {\n    let mut levels=vec![a.to_vec()];\n    let mut h=1;\n    while h<=a.len()/2 {\n        let prev=levels.last().unwrap();\n        let row=(0..=a.len()-2*h).map(|i| prev[i].min(prev[i+h])).collect();\n        levels.push(row);\n        h*=2;\n    }\n    levels\n}\nfn minimum(t: &[Vec<i32>],l: usize,r: usize) -> i32 {\n    let k=(r-l).ilog2() as usize; // nonempty range\n    t[k][l].min(t[k][r-(1<<k)])\n}\nfn main() {\n    let t=build(&[8,6,7,2,9,4]);\n    println!(\"{} {}\",minimum(&t,1,6),minimum(&t,0,1));\n}"
+  },
+  "langNotes": {
+    "python": "int.bit_length gives the level exactly for every positive length.",
+    "cpp": "A precomputed logs vector gives portable constant-time floor logs in C++17.",
+    "java": "numberOfLeadingZeros acts on the positive range length.",
+    "javascript": "Math.clz32 counts leading zeros of a 32-bit unsigned length. Use exponentiation to form the width without signed shifts.",
+    "go": "bits.Len accepts uint and returns one more than floor(log₂) for a positive value.",
+    "rust": "usize::ilog2 requires a positive length, so enforce l < r at the caller."
+  },
+  "pitfalls": [
+    "Overlapping sums count shared elements twice. Use disjoint intervals or a prefix difference for sums.",
+    "For an inclusive [l,r] input, convert the endpoint once before computing length and second start.",
+    "Using i+width<n during preprocessing drops the last legal window.",
+    "Changing the original values after construction can leave higher levels stale."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Sparse Table",
+      "url": "https://cp-algorithms.com/data_structures/sparse-table.html",
+      "part": "Draw the two half-width windows in preprocessing, then trace the overlapping RMQ query.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "watch",
+      "title": "Sparse Table Data Structure",
+      "url": "https://www.youtube.com/watch?v=uUatD9AudXo",
+      "part": "Watch the range minimum example and the explanation of idempotence.",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "In Range queries, trace the power-of-two minimum table and compare it with prefix sums.",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "watch",
+      "title": "Sparse Table Data Structure | Source Code",
+      "url": "https://www.youtube.com/watch?v=ESRJgwbwzf4",
+      "part": "Follow the table dimensions, the floor-log calculation and the two query lookups.",
+      "by": "WilliamFiset"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Static Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1647/",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Range Minimum Query",
+      "url": "https://www.spoj.com/problems/RMQSQ/",
+      "site": "SPOJ",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Catapult that ball",
+      "url": "https://www.spoj.com/SPOJ/problems/THRBL/",
+      "site": "SPOJ",
+      "difficulty": "medium"
+    },
+    {
+      "title": "CGCDSSQ",
+      "url": "https://codeforces.com/problemset/problem/475/D",
+      "site": "Codeforces",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "segment-tree",
+    "prefix-sums",
+    "suffix-array"
+  ]
+}

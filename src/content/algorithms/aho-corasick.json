@@ -1,0 +1,112 @@
+{
+  "id": "aho-corasick",
+  "summary": "Scans text once for a dictionary of patterns by linking trie states to shorter matching suffixes.",
+  "intuition": "After reading 101, you may have finished both 101 and 01. A trie remembers the longest dictionary prefix ending here, and a failure link points to the next shorter prefix that still fits. Precompute those fallback moves and the number of patterns ending at each state, then one table lookup consumes each text symbol.",
+  "whenToUse": [
+    "Many fixed patterns must be searched in the same stream.",
+    "Nested or overlapping matches count and restarting a search for each pattern is expensive.",
+    "The alphabet is small enough to store one transition per symbol at every node."
+  ],
+  "steps": [
+    "Insert each nonempty pattern into a trie and increment the count at its terminal node. The example uses binary strings.",
+    "Queue the root's actual children with failure link zero. A missing root transition loops to the root.",
+    "Visit states breadth first so each failure state's transitions and match count are already complete.",
+    "Add the failure state's count to the current count. For a real child on symbol c, set its failure link to the failure state's transition on c. Copy that transition directly for a missing child.",
+    "Starting at the root, follow each text symbol and add the state's count. With 1, 01 and 101 in 10101, the five positions contribute 1, 0, 3, 0 and 3."
+  ],
+  "complexity": {
+    "worst": "O(P + Vσ + T)",
+    "space": "O(Vσ)",
+    "note": "P is total dictionary length, V trie nodes, σ alphabet size and T text length. Reporting positions adds time proportional to the number of matches."
+  },
+  "code": {
+    "python": "from collections import deque\n\ndef matches(patterns, text):\n    edge, fail, hits = [[0, 0]], [0], [0]\n    for pattern in patterns:\n        v = 0\n        for ch in pattern:\n            c = int(ch)\n            if not edge[v][c]:\n                edge[v][c] = len(edge)\n                edge.append([0, 0])\n                fail.append(0)\n                hits.append(0)\n            v = edge[v][c]\n        hits[v] += 1\n    queue = deque(w for w in edge[0] if w)\n    while queue:\n        v = queue.popleft()\n        hits[v] += hits[fail[v]]  # suffix patterns also end here\n        for c, w in enumerate(edge[v]):\n            back = edge[fail[v]][c]\n            if w:\n                fail[w] = back\n                queue.append(w)\n            else:\n                edge[v][c] = back\n    v = total = 0\n    for ch in text:\n        v = edge[v][int(ch)]\n        total += hits[v]\n    return total\n\nprint(matches([\"1\", \"01\", \"101\"], \"10101\"))",
+    "cpp": "#include <iostream>\n#include <queue>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Node { int edge[2]{}, fail=0, hits=0; };\nlong long matches(const vector<string>& patterns, const string& text) {\n    vector<Node> trie(1);\n    for (const auto& pattern : patterns) {\n        int v=0;\n        for (char ch : pattern) {\n            int c=ch-'0';\n            if (!trie[v].edge[c]) {\n                trie[v].edge[c]=trie.size();\n                trie.emplace_back();\n            }\n            v=trie[v].edge[c];\n        }\n        ++trie[v].hits;\n    }\n    queue<int> q;\n    for (int w : trie[0].edge) if (w) q.push(w);\n    while (!q.empty()) {\n        int v=q.front(); q.pop();\n        trie[v].hits+=trie[trie[v].fail].hits; // include suffix matches\n        for (int c=0;c<2;++c) {\n            int w=trie[v].edge[c], back=trie[trie[v].fail].edge[c];\n            if (w) { trie[w].fail=back; q.push(w); }\n            else trie[v].edge[c]=back;\n        }\n    }\n    long long total=0;\n    int v=0;\n    for (char ch : text) { v=trie[v].edge[ch-'0']; total+=trie[v].hits; }\n    return total;\n}\nint main() { cout << matches({\"1\",\"01\",\"101\"},\"10101\") << '\\n'; }",
+    "java": "import java.util.*;\npublic class Main {\n    static class Node { int[] edge=new int[2]; int fail, hits; }\n    static long matches(String[] patterns, String text) {\n        var trie=new ArrayList<Node>();\n        trie.add(new Node());\n        for (String pattern : patterns) {\n            Node v=trie.get(0);\n            for (char ch : pattern.toCharArray()) {\n                int c=ch-'0';\n                if (v.edge[c]==0) { v.edge[c]=trie.size(); trie.add(new Node()); }\n                v=trie.get(v.edge[c]);\n            }\n            v.hits++;\n        }\n        var q=new ArrayDeque<Integer>();\n        for (int w : trie.get(0).edge) if (w!=0) q.add(w);\n        while (!q.isEmpty()) {\n            Node v=trie.get(q.remove()), suffix=trie.get(v.fail);\n            v.hits+=suffix.hits; // inherit suffix outputs\n            for (int c=0;c<2;c++) {\n                int w=v.edge[c];\n                if (w!=0) { trie.get(w).fail=suffix.edge[c]; q.add(w); }\n                else v.edge[c]=suffix.edge[c];\n            }\n        }\n        Node v=trie.get(0);\n        long total=0;\n        for (char ch : text.toCharArray()) { v=trie.get(v.edge[ch-'0']); total+=v.hits; }\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(matches(new String[]{\"1\",\"01\",\"101\"},\"10101\"));\n    }\n}",
+    "javascript": "function matches(patterns, text) {\n  const node = () => ({edge:[0,0], fail:0, hits:0});\n  const trie = [node()];\n  for (const pattern of patterns) {\n    let v = 0;\n    for (const c of pattern) {\n      if (!trie[v].edge[c]) {\n        trie[v].edge[c] = trie.length;\n        trie.push(node());\n      }\n      v = trie[v].edge[c];\n    }\n    trie[v].hits++;\n  }\n  const queue = trie[0].edge.filter(Boolean);\n  for (let head=0; head<queue.length; head++) {\n    const v = trie[queue[head]], suffix = trie[v.fail];\n    v.hits += suffix.hits; // shorter patterns ending here\n    for (let c=0; c<2; c++) {\n      const w = v.edge[c];\n      if (w) { trie[w].fail = suffix.edge[c]; queue.push(w); }\n      else v.edge[c] = suffix.edge[c];\n    }\n  }\n  let v=0, total=0;\n  for (const c of text) { v=trie[v].edge[c]; total+=trie[v].hits; }\n  return total;\n}\nconsole.log(matches(['1','01','101'],'10101'));",
+    "go": "package main\nimport \"fmt\"\ntype node struct { edge [2]int; fail,hits int }\nfunc matches(patterns []string,text string) int64 {\n    trie:=make([]node,1)\n    for _,pattern:=range patterns {\n        v:=0\n        for _,ch:=range pattern {\n            c:=ch-'0'\n            if trie[v].edge[c]==0 {\n                trie[v].edge[c]=len(trie)\n                trie=append(trie,node{})\n            }\n            v=trie[v].edge[c]\n        }\n        trie[v].hits++\n    }\n    var q []int\n    for _,w:=range trie[0].edge { if w!=0 { q=append(q,w) } }\n    for len(q)>0 {\n        v:=q[0]\n        q=q[1:]\n        suffix:=trie[trie[v].fail]\n        trie[v].hits+=suffix.hits // inherit matching suffixes\n        for c,w:=range trie[v].edge {\n            if w!=0 { trie[w].fail=suffix.edge[c]; q=append(q,w) } else { trie[v].edge[c]=suffix.edge[c] }\n        }\n    }\n    v:=0\n    var total int64\n    for _,ch:=range text { v=trie[v].edge[ch-'0']; total+=int64(trie[v].hits) }\n    return total\n}\nfunc main() { fmt.Println(matches([]string{\"1\",\"01\",\"101\"},\"10101\")) }",
+    "rust": "use std::collections::VecDeque;\n#[derive(Default)]\nstruct Node { edge: [usize;2], fail: usize, hits: u64 }\nfn matches(patterns: &[&str], text: &str) -> u64 {\n    let mut trie=vec![Node::default()];\n    for pattern in patterns {\n        let mut v=0;\n        for ch in pattern.bytes() {\n            let c=(ch-b'0') as usize;\n            if trie[v].edge[c]==0 {\n                trie[v].edge[c]=trie.len();\n                trie.push(Node::default());\n            }\n            v=trie[v].edge[c];\n        }\n        trie[v].hits+=1;\n    }\n    let mut q: VecDeque<_>=trie[0].edge.into_iter().filter(|&w| w!=0).collect();\n    while let Some(v)=q.pop_front() {\n        let f=trie[v].fail;\n        let inherited=trie[f].hits; // suffix patterns\n        trie[v].hits+=inherited;\n        for c in 0..2 {\n            let w=trie[v].edge[c];\n            let back=trie[f].edge[c];\n            if w!=0 { trie[w].fail=back; q.push_back(w); }\n            else { trie[v].edge[c]=back; }\n        }\n    }\n    let (mut v,mut total)=(0,0);\n    for ch in text.bytes() { v=trie[v].edge[(ch-b'0') as usize]; total+=trie[v].hits; }\n    total\n}\nfn main() { println!(\"{}\",matches(&[\"1\",\"01\",\"101\"],\"10101\")); }"
+  },
+  "langNotes": {
+    "python": "deque.popleft consumes BFS states in constant time.",
+    "cpp": "Store indices because vector growth can invalidate references during insertion.",
+    "java": "ArrayDeque.remove reads and removes the oldest queued index.",
+    "javascript": "Advance a queue cursor to avoid the cost of repeated shift calls.",
+    "go": "Use indices across append because the trie slice can move.",
+    "rust": "The array into_iter loop uses Rust 2021 value iteration."
+  },
+  "pitfalls": [
+    "Queueing fallback edges treats them as trie children and can loop back to the root.",
+    "Counting only the current terminal misses 01 and 1 when reaching 101.",
+    "Assigning a root child's failure link with the ordinary child rule makes it point to itself.",
+    "Empty dictionary strings match between characters and need a separate counting convention."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Algorithms of Bioinformatics (Winter 2025-26) 5-4 The Aho-Corasick algorithm",
+      "url": "https://www.youtube.com/watch?v=3REX_6TElIQ",
+      "part": "Trace how dictionary suffixes survive a failed trie transition during a text scan.",
+      "by": "Sebastian Wild (Lectures)"
+    },
+    {
+      "kind": "read",
+      "title": "Aho-Corasick algorithm",
+      "url": "https://cp-algorithms.com/string/aho_corasick.html",
+      "part": "Read BFS-based construction, then the counting variant of finding all strings in a text.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Aho-Corasick Automata",
+      "url": "https://web.stanford.edu/class/archive/cs/cs166/cs166.1186/lectures/02/Slides02.pdf",
+      "part": "Trace the suffix links on the worked dictionary and distinguish suffix links from output links.",
+      "by": "Stanford CS166"
+    },
+    {
+      "kind": "read",
+      "title": "String Searching",
+      "url": "https://usaco.guide/adv/string-search",
+      "part": "Use the Aho-Corasick section to connect trie nodes to automaton states.",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Aho-Corasick",
+      "url": "https://activities.tjhsst.edu/sct/lectures/1516/SCT_Aho_Corasick.pdf",
+      "part": "Follow the construction diagrams and trace a fallback after a mismatching letter.",
+      "by": "TJHSST Senior Computer Team"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Finding Patterns",
+      "url": "https://cses.fi/problemset/task/2102/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Counting Patterns",
+      "url": "https://cses.fi/problemset/task/2103/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Pattern Positions",
+      "url": "https://cses.fi/problemset/task/2104/",
+      "site": "CSES",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Word Combinations",
+      "url": "https://cses.fi/problemset/task/1731/",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "trie",
+    "kmp",
+    "bfs"
+  ]
+}

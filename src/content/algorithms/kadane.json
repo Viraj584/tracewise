@@ -1,0 +1,105 @@
+{
+  "id": "kadane",
+  "summary": "Find the largest sum of any nonempty contiguous stretch in one pass, retaining only an ending sum and a global best.",
+  "intuition": "When the right end moves to x, a segment ending there either starts at x or extends one that ended immediately before it. Among those older segments, only the largest sum can help. A negative ending sum makes every extension worse than starting over.",
+  "whenToUse": [
+    "The answer is a contiguous interval of unrestricted positive length.",
+    "Values can be negative, so extending the interval may decrease its score.",
+    "A stream must be processed in one pass and only the best sum is required."
+  ],
+  "steps": [
+    "For a nonempty input, initialise both ending and best to the first value.",
+    "For each later x, choose the larger of x alone and ending + x.",
+    "Update best with the new ending sum, even when the next value might erase that gain.",
+    "On [−5, 4, −1, 3, −8] the ending sums are −5, 4, 3, 6, −2. Return 6 for the middle stretch [4, −1, 3]."
+  ],
+  "complexity": {
+    "best": "O(n)",
+    "worst": "O(n)",
+    "space": "O(1)",
+    "note": "Each element affects the answer and is inspected once. The input is required to contain at least one value."
+  },
+  "code": {
+    "python": "def max_subarray(values):\n    items = iter(values)\n    ending = best = next(items)\n    for x in items:\n        ending = max(x, ending + x)\n        best = max(best, ending)\n    return best\n\nprint(max_subarray([-5, 4, -1, 3, -8]))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nlong long maxSubarray(const vector<long long>& values) {\n    long long ending = values.front(), best = ending;\n    for (size_t i = 1; i < values.size(); ++i) {\n        ending = max(values[i], ending + values[i]);\n        best = max(best, ending);\n    }\n    return best;\n}\nint main() {\n    cout << maxSubarray({-5, 4, -1, 3, -8}) << '\\n';\n}",
+    "java": "public class Main {\n    static long maxSubarray(int[] values) {\n        long ending = values[0], best = ending;\n        for (int i = 1; i < values.length; i++) {\n            ending = Math.max(values[i], ending + values[i]);\n            best = Math.max(best, ending);\n        }\n        return best;\n    }\n    public static void main(String[] args) {\n        System.out.println(maxSubarray(new int[]{-5, 4, -1, 3, -8}));\n    }\n}",
+    "javascript": "function maxSubarray(values) {\n  let ending = values[0], best = ending;\n  for (let i = 1; i < values.length; i++) {\n    const x = values[i];\n    ending = Math.max(x, ending + x);\n    best = Math.max(best, ending);\n  }\n  return best;\n}\nconsole.log(maxSubarray([-5, 4, -1, 3, -8]));",
+    "go": "package main\nimport \"fmt\"\n\nfunc maxSubarray(values []int64) int64 {\n    ending, best := values[0], values[0]\n    for _, x := range values[1:] {\n        // Drop the old prefix only if it would reduce the new sum.\n        if ending < 0 { ending = 0 }\n        ending += x\n        if ending > best { best = ending }\n    }\n    return best\n}\nfunc main() {\n    fmt.Println(maxSubarray([]int64{-5, 4, -1, 3, -8}))\n}",
+    "rust": "fn max_subarray(values: &[i64]) -> i64 {\n    let mut ending = values[0];\n    let mut best = ending;\n    for &x in &values[1..] {\n        ending = x.max(ending + x);\n        best = best.max(ending);\n    }\n    best\n}\nfn main() {\n    println!(\"{}\", max_subarray(&[-5, 4, -1, 3, -8]));\n}"
+  },
+  "langNotes": {
+    "python": "An iterator avoids making a copy of values[1:].",
+    "cpp": "Choose a sum type wide enough for an entire positive run.",
+    "java": "A long accumulator promotes the addition before Math.max compares it.",
+    "javascript": "Use an index loop to avoid copying the remainder with slice.",
+    "go": "Slicing values[1:] shares the backing array.",
+    "rust": "Borrowing the tail slice avoids moving or cloning elements."
+  },
+  "pitfalls": [
+    "Initialising best to zero returns an illegal empty segment on [−4, −2].",
+    "Returning ending loses earlier winners whenever the best interval stops before the last element.",
+    "Resetting after every negative element discards the 4 before −1 in the example.",
+    "For a maximum length constraint, a formerly best prefix can expire. Two scalar states no longer suffice."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Search the subarray with the maximum/minimum sum",
+      "by": "CP-Algorithms",
+      "part": "Compare Algorithm 1's smallest prefix sum with Algorithm 2's decision to discard a negative prefix.",
+      "url": "https://cp-algorithms.com/others/maximum_average_segment.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Maximum Subarray - Amazon Coding Interview Question - Leetcode 53 - Python",
+      "by": "NeetCode",
+      "part": "Trace the running sum and identify the moment a new candidate left endpoint is chosen.",
+      "url": "https://www.youtube.com/watch?v=5WZl3MMT0Eg"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "In Maximum subarray sum, compare the three running times and adapt the linear version for a required nonempty interval.",
+      "url": "https://cses.fi/book/book.pdf"
+    },
+    {
+      "kind": "read",
+      "title": "More on prefix sums",
+      "by": "USACO Guide",
+      "part": "Work through Maximum Subarray Sum using the smallest earlier prefix and relate it to the ending sum.",
+      "url": "https://usaco.guide/silver/more-prefix-sums"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Maximum Subarray",
+      "url": "https://leetcode.com/problems/maximum-subarray/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Maximum Subarray Sum",
+      "url": "https://cses.fi/problemset/task/1643",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Maximum Absolute Sum of Any Subarray",
+      "url": "https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Maximum Sum Circular Subarray",
+      "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "prefix-sums",
+    "fibonacci-dp",
+    "sliding-window"
+  ]
+}

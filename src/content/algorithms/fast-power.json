@@ -1,0 +1,104 @@
+{
+  "id": "fast-power",
+  "summary": "Raises a base to a nonnegative integer power using one squaring per binary digit of the exponent.",
+  "intuition": "Thirteen copies of a factor can be grouped into batches of eight, four and one. Squaring builds batches of size 1, 2, 4 and 8, and the bits of 13 tell you which ones to keep. Reducing every product modulo m preserves the final residue while keeping the batches small.",
+  "whenToUse": [
+    "An exponent can be as large as 10¹⁸, ruling out one multiply per unit.",
+    "The requested output is a power modulo a positive integer.",
+    "A repeated associative operation has an identity, as with matrix products or permutation composition."
+  ],
+  "steps": [
+    "Start the accumulator at 1 modulo m and reduce the base. The accumulator times base raised to the remaining exponent represents the desired residue.",
+    "When the exponent is odd, multiply the accumulator by the current base modulo m to consume one factor.",
+    "Square the base modulo m and halve the exponent with integer division. This preserves the invariant.",
+    "When the exponent reaches zero, return the accumulator. For 3¹³ modulo 17 the selected powers are 3, 13 and 16, giving 12."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "worst": "O(log(e+1))",
+    "space": "O(1) words",
+    "note": "Counts modular multiplications. The fixed-width demos accept nonnegative bases, nonnegative exponents and moduli from 1 through 2³¹−1 so products fit in 64 bits."
+  },
+  "code": {
+    "python": "def power(base, exponent, modulus):\n    result = 1 % modulus\n    base %= modulus\n    while exponent:\n        if exponent % 2:\n            result = result * base % modulus\n        base = base * base % modulus\n        exponent //= 2  # consume the low bit\n    return result\n\nprint(power(3, 13, 17), power(3, 0, 17))",
+    "cpp": "#include <iostream>\nlong long power(long long base, long long exponent, long long modulus) {\n    long long result=1%modulus;\n    base%=modulus;\n    while (exponent) {\n        if (exponent%2) result=result*base%modulus;\n        base=base*base%modulus;\n        exponent/=2; // consume the low bit\n    }\n    return result;\n}\nint main() { std::cout << power(3,13,17) << ' ' << power(3,0,17) << '\\n'; }",
+    "java": "public class Main {\n    static long power(long base, long exponent, long modulus) {\n        long result=1%modulus;\n        base%=modulus;\n        while (exponent>0) {\n            if (exponent%2==1) result=result*base%modulus;\n            base=base*base%modulus;\n            exponent/=2; // next binary digit\n        }\n        return result;\n    }\n    public static void main(String[] args) {\n        System.out.println(power(3,13,17)+\" \"+power(3,0,17));\n    }\n}",
+    "javascript": "function power(base, exponent, modulus) {\n  let result=1n%modulus;\n  base%=modulus;\n  while (exponent>0n) {\n    if (exponent%2n) result=result*base%modulus;\n    base=base*base%modulus;\n    exponent/=2n; // BigInt division discards the low bit\n  }\n  return result;\n}\nconsole.log(String(power(3n,13n,17n)),String(power(3n,0n,17n)));",
+    "go": "package main\nimport \"fmt\"\nfunc power(base,exponent,modulus int64) int64 {\n    result:=int64(1)%modulus\n    base%=modulus\n    for exponent>0 {\n        if exponent%2==1 { result=result*base%modulus }\n        base=base*base%modulus\n        exponent/=2 // next bit\n    }\n    return result\n}\nfunc main() { fmt.Println(power(3,13,17),power(3,0,17)) }",
+    "rust": "fn power(mut base: u64, mut exponent: u64, modulus: u64) -> u64 {\n    let mut result=1%modulus;\n    base%=modulus;\n    while exponent>0 {\n        if exponent%2==1 { result=result*base%modulus; }\n        base=base*base%modulus;\n        exponent/=2; // next bit\n    }\n    result\n}\nfn main() { println!(\"{} {}\",power(3,13,17),power(3,0,17)); }"
+  },
+  "langNotes": {
+    "python": "pow(base, exponent, modulus) is the built-in modular form.",
+    "cpp": "std::pow uses floating point. Integer modular multiplication preserves exact residues.",
+    "java": "BigInteger.modPow supports moduli larger than the teaching implementation.",
+    "javascript": "BigInt avoids the 32-bit coercion of Number bitwise operators.",
+    "go": "math/big.Int.Exp supports modular powers with arbitrary precision.",
+    "rust": "For a full-width u64 modulus widen each product to u128 before reducing."
+  },
+  "pitfalls": [
+    "Squaring before consuming an odd bit uses the wrong batch.",
+    "Initializing to literal one returns the wrong residue for exponent zero and modulus one.",
+    "Taking a remainder after a fixed-width product has overflowed cannot recover the true residue.",
+    "Negative exponents require an inverse and a coprimality check."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Binary Exponentiation",
+      "url": "https://cp-algorithms.com/algebra/binary-exp.html",
+      "part": "Trace the binary expansion of 13 and the iterative implementation for modular products.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "In Number theory, work through modular exponentiation and the odd/even recurrence.",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "watch",
+      "title": "Binary Exponentiation",
+      "url": "https://www.youtube.com/watch?v=L-Wzglnm4dM",
+      "part": "Trace the squaring loop and check which iterations update the answer.",
+      "by": "Errichto Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Built-in pow",
+      "url": "https://docs.python.org/3/library/functions.html#pow",
+      "part": "Read the three-argument form and its conditions for a negative exponent.",
+      "by": "Python documentation"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Bit Strings",
+      "url": "https://cses.fi/problemset/task/1617/",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Exponentiation",
+      "url": "https://cses.fi/problemset/task/1095/",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Pow(x, n)",
+      "url": "https://leetcode.com/problems/powx-n/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Exponentiation II",
+      "url": "https://cses.fi/problemset/task/1712/",
+      "site": "CSES",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "modular-inverse",
+    "matrix-exponentiation"
+  ]
+}

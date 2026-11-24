@@ -1,0 +1,118 @@
+{
+  "id": "trie",
+  "summary": "Shares one path among strings with the same prefix and marks exactly where each stored word ends.",
+  "intuition": "Write car and cart one letter per edge. Both searches arrive at the same r node, but stopping there answers two different questions: a path proves a prefix exists, while a terminal mark proves a complete word exists. Adding cart after car needs just one new edge.",
+  "whenToUse": [
+    "Many strings share prefixes and you repeatedly ask whether a prefix or word occurs.",
+    "An autocomplete traversal should start at the prefix node and enumerate only its descendants.",
+    "A dictionary scan must recognize complete words as successive characters arrive."
+  ],
+  "steps": [
+    "Create a root representing the empty prefix. Each node owns a child map and a terminal flag.",
+    "To insert a word, walk its characters from the root. Create a child whenever the next edge is absent.",
+    "Mark the final node terminal, even if its path already existed. Reinserting the same word leaves membership unchanged.",
+    "To query, follow the same edges without creating any. A missing edge immediately fails.",
+    "Insert car and cart, then query ca. The path exists but its node is unmarked. Querying car reaches a marked node even though it has a child."
+  ],
+  "complexity": {
+    "worst": "O(L) per insert or lookup for a fixed alphabet",
+    "space": "O(S) nodes and edges",
+    "note": "L is key length and S is the sum of inserted lengths. Sparse child maps store existing edges. Dense arrays trade alphabet-sized storage at every node for direct indexing. Examples use ASCII keys."
+  },
+  "code": {
+    "python": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.terminal = False\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            if ch not in node.children:\n                node.children[ch] = Trie()\n            node = node.children[ch]\n        node.terminal = True\n\n    def has(self, word, prefix=False):\n        node = self\n        for ch in word:\n            node = node.children.get(ch)\n            if node is None:\n                return False\n        return prefix or node.terminal\n\nt = Trie()\nfor word in ['car', 'cart']:\n    t.insert(word)\nprint(t.has('ca', prefix=True), t.has('ca'), t.has('car'))",
+    "javascript": "class Trie {\n  children = new Map();\n  terminal = false;\n  insert(word) {\n    let node = this;\n    for (const ch of word) {\n      if (!node.children.has(ch)) node.children.set(ch, new Trie());\n      node = node.children.get(ch);\n    }\n    node.terminal = true;\n  }\n  has(word, prefix = false) {\n    let node = this;\n    for (const ch of word) {\n      node = node.children.get(ch);\n      if (!node) return false;\n    }\n    return prefix || node.terminal;\n  }\n}\nconst t = new Trie();\nt.insert('car');\nt.insert('cart');\nconsole.log([t.has('ca', true), t.has('ca'), t.has('car')].map(b => b ? 'True' : 'False').join(' '));",
+    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nstruct Trie {\n    map<char, Trie> children;\n    bool terminal = false;\n    void insert(const string& word) {\n        Trie* node = this;\n        for (char c : word) node = &node->children[c];\n        node->terminal = true;\n    }\n    bool has(const string& word, bool prefix = false) const {\n        auto node = this;\n        for (char c : word) {\n            auto it = node->children.find(c);  // lookup must not insert\n            if (it == node->children.end())\n                return false;\n            node = &it->second;\n        }\n        return prefix || node->terminal;\n    }\n};\nint main() {\n    Trie t;\n    t.insert(\"car\");\n    t.insert(\"cart\");\n    auto show = [](bool b) { return b ? \"True\" : \"False\"; };\n    cout << show(t.has(\"ca\", true)) << ' ' << show(t.has(\"ca\")) << ' ' << show(t.has(\"car\"))\n         << '\\n';\n}\n",
+    "java": "import java.util.HashMap;\npublic class Main {\n    static class Trie {\n        HashMap<Character, Trie> children = new HashMap<>();\n        boolean terminal;\n        void insert(String word) {\n            Trie node = this;\n            for (char c : word.toCharArray())\n                node = node.children.computeIfAbsent(c, k -> new Trie());\n            node.terminal = true;\n        }\n        boolean has(String word, boolean prefix) {\n            Trie node = this;\n            for (char c : word.toCharArray()) {\n                node = node.children.get(c);\n                if (node == null)\n                    return false;\n            }\n            return prefix || node.terminal;\n        }\n    }\n    static String show(boolean b) {\n        return b ? \"True\" : \"False\";\n    }\n    public static void main(String[] args) {\n        Trie t = new Trie();\n        t.insert(\"car\");\n        t.insert(\"cart\");\n        System.out.println(show(t.has(\"ca\", true)) + \" \" + show(t.has(\"ca\", false)) + \" \"\n            + show(t.has(\"car\", false)));\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\ntype Trie struct { children map[rune]*Trie; terminal bool }\nfunc (t *Trie) Insert(word string) {\n    for _,c:=range word {\n        if t.children==nil { t.children=make(map[rune]*Trie) }\n        if t.children[c]==nil { t.children[c]=new(Trie) }\n        t=t.children[c]\n    }\n    t.terminal=true\n}\nfunc (t *Trie) Has(word string,prefix bool) bool {\n    for _,c:=range word {\n        t=t.children[c]\n        if t==nil { return false }\n    }\n    return prefix || t.terminal\n}\nfunc show(b bool) string { if b { return \"True\" }; return \"False\" }\nfunc main() {\n    var t Trie\n    t.Insert(\"car\"); t.Insert(\"cart\")\n    fmt.Println(show(t.Has(\"ca\",true)),show(t.Has(\"ca\",false)),show(t.Has(\"car\",false)))\n}",
+    "rust": "use std::collections::HashMap;\n#[derive(Default)]\nstruct Trie { children: HashMap<char, Trie>, terminal: bool }\nimpl Trie {\n    fn insert(&mut self, word: &str) {\n        let mut node = self;\n        for c in word.chars() { node = node.children.entry(c).or_default(); }\n        node.terminal = true;\n    }\n    fn has(&self, word: &str, prefix: bool) -> bool {\n        let mut node = self;\n        for c in word.chars() {\n            match node.children.get(&c) {\n                Some(next) => node = next,\n                None => return false,\n            }\n        }\n        prefix || node.terminal\n    }\n}\nfn main() {\n    let mut t = Trie::default();\n    t.insert(\"car\"); t.insert(\"cart\");\n    let show = |b| if b {\"True\"} else {\"False\"};\n    println!(\"{} {} {}\", show(t.has(\"ca\",true)), show(t.has(\"ca\",false)), show(t.has(\"car\",false)));\n}"
+  },
+  "langNotes": {
+    "python": "dict.get lets a failed search leave the trie untouched.",
+    "cpp": "map::operator[] creates a child during insertion. Use find for a read-only query.",
+    "java": "computeIfAbsent creates one child only when its edge is missing.",
+    "javascript": "Map lets each character serve directly as an edge label.",
+    "go": "Reads from a nil map work, but writes require make first.",
+    "rust": "entry(c).or_default() yields a mutable reference to the existing or newly inserted child."
+  },
+  "pitfalls": [
+    "Testing whether the last node is a leaf rejects car after cart has been inserted.",
+    "Marking every visited node terminal makes ca appear as a complete word.",
+    "Deleting a word by dropping its whole terminal node also deletes longer words beneath it.",
+    "Mixing byte-based insertions with character-based lookups breaks multibyte keys."
+  ],
+  "related": [
+    "aho-corasick",
+    "tree-traversal",
+    "hash-table"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Tries",
+      "by": "Princeton Algorithms",
+      "part": "Study the trie diagrams for she and shells, then inspect prefix matches.",
+      "url": "https://algs4.cs.princeton.edu/52trie/"
+    },
+    {
+      "kind": "do",
+      "title": "Trie visualization",
+      "by": "David Galles, USFCA",
+      "part": "Insert car and cart, then delete car and inspect the surviving path.",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Trie.html"
+    },
+    {
+      "kind": "read",
+      "title": "TrieSET.java",
+      "by": "Princeton Algorithms",
+      "part": "Compare the final-node tests in contains and keysWithPrefix.",
+      "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/TrieSET.java"
+    },
+    {
+      "kind": "read",
+      "title": "Aho-Corasick algorithm",
+      "by": "CP-Algorithms",
+      "part": "Stop after Construction of the trie. Trace shared edges before adding suffix links.",
+      "url": "https://cp-algorithms.com/string/aho_corasick.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Implement Trie (Prefix Tree) - Leetcode 208",
+      "by": "NeetCode",
+      "part": "Compare the search and startsWith return conditions after the final character.",
+      "url": "https://www.youtube.com/watch?v=oobqoCJlHA0"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Longest Common Prefix",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/longest-common-prefix/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Implement Trie (Prefix Tree)",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Replace Words",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/replace-words/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Design Add and Search Words Data Structure",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Word Search II",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/word-search-ii/",
+      "site": "LeetCode"
+    }
+  ]
+}

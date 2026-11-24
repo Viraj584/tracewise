@@ -1,0 +1,104 @@
+{
+  "id": "matrix-exponentiation",
+  "summary": "Applies a fixed linear transition many times by repeatedly squaring its matrix representation.",
+  "intuition": "Keep two counters holding consecutive Fibonacci numbers. One tick writes their sum into the first counter and moves the old first counter into the second. A matrix records this tick, and multiplying two copies makes a two-tick instruction. Squaring again gives four ticks, so you can jump ahead by any binary combination.",
+  "whenToUse": [
+    "A fixed-size linear recurrence has constant coefficients and a very large target index.",
+    "You need counts of walks of exactly k edges in a small graph.",
+    "The state dimension is small enough for cubic multiplication, while iterating through every time step is too costly."
+  ],
+  "steps": [
+    "Choose the column state [F(i+1),F(i)]. Its initial value is [1,0] and the matrix rows [1,1] and [1,0] implement one step.",
+    "Initialize the answer matrix to the identity, which represents zero steps.",
+    "For each binary digit of n from low to high, multiply the answer by the current matrix if that digit is one.",
+    "Square the current matrix using row-by-column products and discard the used digit. Store each product in a fresh matrix.",
+    "Apply the result to [1,0]. Its lower-left entry is F(n), so at n=10 the example prints 55."
+  ],
+  "complexity": {
+    "worst": "O(d³ log(n+1))",
+    "space": "O(d²)",
+    "note": "d is the number of state components, fixed at two in the programs. All entries are reduced modulo 1,000,000,007."
+  },
+  "code": {
+    "python": "MOD = 1_000_000_007\n\ndef multiply(a, b):\n    return [[sum(a[i][k]*b[k][j] for k in range(2)) % MOD\n             for j in range(2)] for i in range(2)]\n\ndef fibonacci(n):\n    result = [[1, 0], [0, 1]]\n    step = [[1, 1], [1, 0]]\n    while n:\n        if n % 2:\n            result = multiply(result, step)\n        step = multiply(step, step)\n        n //= 2\n    return result[1][0]  # second component after applying to [1,0]\n\nprint(fibonacci(10))",
+    "cpp": "#include <array>\n#include <iostream>\nusing Matrix=std::array<std::array<long long,2>,2>;\nMatrix multiply(const Matrix& a,const Matrix& b) {\n    Matrix c{};\n    for (int i=0;i<2;++i)\n        for (int j=0;j<2;++j)\n            for (int k=0;k<2;++k)\n                c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007;\n    return c;\n}\nlong long fibonacci(unsigned long long n) {\n    Matrix result{{{1,0},{0,1}}}, step{{{1,1},{1,0}}};\n    while (n) {\n        if (n%2) result=multiply(result,step);\n        step=multiply(step,step);\n        n/=2;\n    }\n    return result[1][0]; // apply to [1,0]\n}\nint main() { std::cout << fibonacci(10) << '\\n'; }",
+    "java": "public class Main {\n    static long[][] multiply(long[][] a,long[][] b) {\n        long[][] c=new long[2][2];\n        for (int i=0;i<2;i++)\n            for (int j=0;j<2;j++)\n                for (int k=0;k<2;k++)\n                    c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007;\n        return c;\n    }\n    static long fibonacci(long n) {\n        long[][] result={{1,0},{0,1}}, step={{1,1},{1,0}};\n        while (n>0) {\n            if (n%2==1) result=multiply(result,step);\n            step=multiply(step,step);\n            n/=2;\n        }\n        return result[1][0]; // apply to initial column\n    }\n    public static void main(String[] args) { System.out.println(fibonacci(10)); }\n}",
+    "javascript": "function multiply(a,b) {\n  const c=[[0n,0n],[0n,0n]];\n  for (let i=0;i<2;i++)\n    for (let j=0;j<2;j++)\n      for (let k=0;k<2;k++)\n        c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007n;\n  return c;\n}\nfunction fibonacci(n) {\n  let result=[[1n,0n],[0n,1n]], step=[[1n,1n],[1n,0n]];\n  while (n>0n) {\n    if (n%2n) result=multiply(result,step);\n    step=multiply(step,step);\n    n/=2n;\n  }\n  return result[1][0]; // apply to [1,0]\n}\nconsole.log(String(fibonacci(10n)));",
+    "go": "package main\nimport \"fmt\"\ntype matrix [2][2]int64\nfunc multiply(a,b matrix) (c matrix) {\n    for i:=range c {\n        for j:=range c[i] {\n            for k:=range b { c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007 }\n        }\n    }\n    return c\n}\nfunc fibonacci(n uint64) int64 {\n    result,step:=matrix{{1,0},{0,1}},matrix{{1,1},{1,0}}\n    for n>0 {\n        if n%2==1 { result=multiply(result,step) }\n        step=multiply(step,step)\n        n/=2\n    }\n    return result[1][0] // apply to initial column\n}\nfunc main() { fmt.Println(fibonacci(10)) }",
+    "rust": "type Matrix = [[u64;2];2];\nfn multiply(a: Matrix,b: Matrix) -> Matrix {\n    let mut c=[[0;2];2];\n    for i in 0..2 {\n        for j in 0..2 {\n            for k in 0..2 { c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1_000_000_007; }\n        }\n    }\n    c\n}\nfn fibonacci(mut n: u64) -> u64 {\n    let mut result=[[1,0],[0,1]];\n    let mut step=[[1,1],[1,0]];\n    while n>0 {\n        if n%2==1 { result=multiply(result,step); }\n        step=multiply(step,step);\n        n/=2;\n    }\n    result[1][0] // second component of transformed [1,0]\n}\nfn main() { println!(\"{}\",fibonacci(10)); }"
+  },
+  "langNotes": {
+    "python": "Construct each row independently to avoid aliased nested lists.",
+    "cpp": "Value-initialize the output array so every dot product starts at zero.",
+    "java": "Use long entries so multiplication occurs in 64 bits before the remainder.",
+    "javascript": "BigInt preserves products of two residues near one billion.",
+    "go": "Fixed arrays pass by value, so multiply can safely square a matrix.",
+    "rust": "Small fixed arrays of u64 implement Copy, making multiply(step,step) straightforward."
+  },
+  "pitfalls": [
+    "Elementwise squaring never composes two state transitions. Each entry needs an entire row-column dot product.",
+    "Writing into an operand while squaring corrupts later dot products.",
+    "Switching the initial state to [F(1),F(2)] without changing the matrix and output index shifts the sequence.",
+    "An adjacency-matrix power counts walks with repeated vertices allowed. Its exponent is the exact number of edges."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Matrix Exponentiation + Fibonacci in log(N)",
+      "url": "https://www.youtube.com/watch?v=eMXNWcbw75E",
+      "part": "Build the Fibonacci state vector and follow the jump from one transition to its power.",
+      "by": "Errichto Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Binary Exponentiation",
+      "url": "https://cp-algorithms.com/algebra/binary-exp.html",
+      "part": "Study the Fibonacci and fixed-length graph path applications of powering.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "In Matrices, work through linear recurrences and then count paths in a graph with an adjacency matrix.",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Number of paths of fixed length",
+      "url": "https://cp-algorithms.com/graph/fixed_length_paths.html",
+      "part": "Compare ordinary matrix multiplication for counting walks with the min-plus product for shortest walks.",
+      "by": "CP-Algorithms"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Fibonacci Numbers",
+      "url": "https://cses.fi/problemset/task/1722/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Walk",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_r",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Graph Paths I",
+      "url": "https://cses.fi/problemset/task/1723/",
+      "site": "CSES",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Graph Paths II",
+      "url": "https://cses.fi/problemset/task/1724/",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "fast-power",
+    "fibonacci-dp"
+  ]
+}

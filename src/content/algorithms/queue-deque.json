@@ -1,0 +1,110 @@
+{
+  "id": "queue-deque",
+  "summary": "Keeps items in arrival order for FIFO processing and supports either endpoint when priorities change.",
+  "intuition": "At a service counter, ordinary arrivals join the back and the person at the front leaves first. A deque adds one more choice at each end: an urgent arrival can join the front, or a cancellation can remove the last arrival. Nobody in the middle needs to move when the representation supports endpoint operations.",
+  "whenToUse": [
+    "A breadth-first traversal must process vertices in discovery order.",
+    "A work queue needs regular jobs at the back and immediate jobs at the front.",
+    "A moving window expires old indices at the front while dropping dominated candidates from the back."
+  ],
+  "steps": [
+    "Represent the front as the next job to serve and the back as the newest ordinary job.",
+    "Append ordinary jobs 10 and 20 at the back. Push urgent job 5 onto the front, yielding [5, 10, 20].",
+    "Cancel the last queued job by removing 20 at the back, then append job 30.",
+    "Remove jobs from the front until empty. The service order is 5, 10, 30.",
+    "For a circular array, track the front index and live count. The next back slot is (front + count) modulo capacity."
+  ],
+  "complexity": {
+    "worst": "O(n) to drain n jobs",
+    "space": "O(n)",
+    "note": "Linked and fixed-capacity ring deques take O(1) per endpoint operation. A growing array deque can occasionally spend O(n) moving elements, giving O(1) amortized per insertion."
+  },
+  "code": {
+    "python": "from collections import deque\n\ndef service_order():\n    jobs = deque([10, 20])\n    jobs.appendleft(5)\n    jobs.pop()  # cancel newest ordinary arrival\n    jobs.append(30)\n    served = []\n    while jobs:\n        served.append(jobs.popleft())\n    return served\n\nprint(*service_order())",
+    "cpp": "#include <deque>\n#include <iostream>\n#include <vector>\nusing namespace std;\nvector<int> serviceOrder() {\n    deque<int> jobs{10, 20};\n    jobs.push_front(5);\n    jobs.pop_back();  // cancel 20\n    jobs.push_back(30);\n    vector<int> served;\n    while (!jobs.empty()) {\n        served.push_back(jobs.front());\n        jobs.pop_front();\n    }\n    return served;\n}\nint main() {\n    auto a = serviceOrder();\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\npublic class Main {\n    static List<String> serviceOrder() {\n        Deque<Integer> jobs = new ArrayDeque<>(Arrays.asList(10, 20));\n        jobs.addFirst(5);\n        jobs.removeLast();\n        jobs.addLast(30);\n        List<String> served = new ArrayList<>();\n        while (!jobs.isEmpty()) served.add(jobs.removeFirst().toString());\n        return served;\n    }\n    public static void main(String[] args) {\n        System.out.println(String.join(\" \", serviceOrder()));\n    }\n}\n",
+    "javascript": "class RingDeque {\n  constructor(capacity) {\n    if (!Number.isInteger(capacity) || capacity < 1) throw new RangeError('capacity');\n    this.slots = Array(capacity);\n    this.front = 0;\n    this.size = 0;\n  }\n  pushBack(x) {\n    if (this.size === this.slots.length) throw new RangeError('full');\n    this.slots[(this.front + this.size++) % this.slots.length] = x;\n  }\n  pushFront(x) {\n    if (this.size === this.slots.length) throw new RangeError('full');\n    this.front = (this.front + this.slots.length - 1) % this.slots.length;\n    this.slots[this.front] = x;\n    this.size++;\n  }\n  popFront() {\n    if (!this.size) throw new RangeError('empty');\n    const x = this.slots[this.front];\n    this.front = (this.front + 1) % this.slots.length;\n    this.size--;\n    return x;\n  }\n  popBack() {\n    if (!this.size) throw new RangeError('empty');\n    return this.slots[(this.front + --this.size) % this.slots.length];\n  }\n}\nconst jobs = new RingDeque(3);\njobs.pushBack(10);\njobs.pushBack(20);\njobs.pushFront(5);\njobs.popBack();\njobs.pushBack(30);\nconst served = [];\nwhile (jobs.size) served.push(jobs.popFront());\nconsole.log(served.join(' '));",
+    "go": "package main\nimport (\"container/list\"; \"fmt\")\nfunc serviceOrder() []int {\n    jobs:=list.New()\n    jobs.PushBack(10)\n    jobs.PushBack(20)\n    jobs.PushFront(5)\n    jobs.Remove(jobs.Back()) // cancel newest\n    jobs.PushBack(30)\n    var served []int\n    for jobs.Len()>0 {\n        served=append(served,jobs.Remove(jobs.Front()).(int))\n    }\n    return served\n}\nfunc main() {\n    for i,x:=range serviceOrder() { if i>0 { fmt.Print(\" \") }; fmt.Print(x) }\n    fmt.Println()\n}",
+    "rust": "use std::collections::VecDeque;\nfn service_order() -> Vec<i32> {\n    let mut jobs = VecDeque::from([10,20]);\n    jobs.push_front(5);\n    jobs.pop_back();\n    jobs.push_back(30);\n    let mut served = Vec::new();\n    while let Some(job) = jobs.pop_front() { served.push(job); }\n    served\n}\nfn main() {\n    println!(\"{}\", service_order().iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "collections.deque.popleft avoids shifting a list on every removal.",
+    "cpp": "std::deque exposes both ends. Read front before calling pop_front.",
+    "java": "Deque.removeFirst throws on empty. pollFirst returns null instead.",
+    "javascript": "A ring keeps a separate live count so equal head and tail positions are unambiguous.",
+    "go": "container/list provides both ends. Remove accepts an element returned by Front or Back.",
+    "rust": "VecDeque::pop_front returns None when empty, making it convenient to drain in a while let."
+  },
+  "pitfalls": [
+    "Using a stack's pop at the insertion end serves normal jobs in reverse order.",
+    "Computing (front - 1) % capacity can yield a negative index in languages with signed remainder.",
+    "A ring with only wrapped endpoints cannot distinguish full from empty unless it reserves a slot or records a count."
+  ],
+  "related": [
+    "stack",
+    "bfs",
+    "sliding-window"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "ArrayDeque",
+      "by": "Pat Morin",
+      "part": "In section 2.4 trace the modular subscripts when the live sequence wraps.",
+      "url": "https://opendatastructures.org/ods-java/2_4_ArrayDeque_Fast_Deque_O.html"
+    },
+    {
+      "kind": "do",
+      "title": "Linked list, stack, queue and deque",
+      "by": "VisuAlgo",
+      "part": "Choose Queue and then Deque. Compare removing from the front and back.",
+      "url": "https://visualgo.net/en/list"
+    },
+    {
+      "kind": "watch",
+      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
+      "by": "freeCodeCamp.org",
+      "part": "Use the Queue Introduction and Queue Implementation chapters to trace FIFO removal.",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+    },
+    {
+      "kind": "read",
+      "title": "collections",
+      "by": "Python documentation",
+      "part": "Under deque objects compare appendleft, popleft and bounded maxlen behavior.",
+      "url": "https://docs.python.org/3/library/collections.html#deque-objects"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Number of Recent Calls",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/number-of-recent-calls/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Implement Stack using Queues",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Design Circular Queue",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/design-circular-queue/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Design Circular Deque",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/design-circular-deque/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Sliding Window Maximum",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/sliding-window-maximum/",
+      "site": "LeetCode"
+    }
+  ]
+}

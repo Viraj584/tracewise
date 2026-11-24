@@ -1,0 +1,105 @@
+{
+  "id": "topological-sort",
+  "summary": "Order the vertices of a directed acyclic graph so that each prerequisite comes before every task that depends on it.",
+  "intuition": "Count the promises each task is waiting on. A task with zero promises outstanding can run immediately, and completing it settles one promise for each successor. If work remains when the ready queue empties, following unmet dependencies backward eventually revisits a task.",
+  "whenToUse": [
+    "Prerequisites must precede dependents in a build or course schedule.",
+    "A recurrence on a directed acyclic graph needs all incoming contributions before processing a vertex.",
+    "You need either a valid order or a clear signal that a dependency cycle makes it impossible."
+  ],
+  "steps": [
+    "Draw each edge from prerequisite to dependent and count incoming edges at every vertex.",
+    "Queue every zero-indegree vertex, including isolated ones.",
+    "Remove the front vertex and append it to the answer. Subtract one from each successor's remaining count.",
+    "Enqueue each successor exactly when its count falls to zero. In the example 2 waits for both 0 and 1.",
+    "If the output contains fewer vertices than the input, report a cycle. Otherwise return the order."
+  ],
+  "complexity": {
+    "worst": "O(V + E)",
+    "space": "O(V)",
+    "note": "A FIFO queue allows any valid order. Choosing the smallest ready vertex with a heap adds a logarithmic cost per vertex."
+  },
+  "code": {
+    "python": "from collections import deque\n\ndef order(graph):\n    degree = [0] * len(graph)\n    for edges in graph:\n        for v in edges:\n            degree[v] += 1\n    ready = deque(u for u, d in enumerate(degree) if d == 0)\n    result = []\n    while ready:\n        u = ready.popleft()\n        result.append(u)\n        for v in graph[u]:\n            degree[v] -= 1\n            if degree[v] == 0:\n                ready.append(v)\n    if len(result) != len(graph):\n        raise ValueError(\"cycle\")\n    return result\n\nprint(*order([[2], [2], [3], []]))",
+    "cpp": "#include <iostream>\n#include <queue>\n#include <stdexcept>\n#include <vector>\nusing namespace std;\n\nvector<int> order(const vector<vector<int>>& g) {\n    vector<int> degree(g.size()), result;\n    for (const auto& edges : g)\n        for (int v : edges) ++degree[v];\n    queue<int> ready;\n    for (int u = 0; u < (int)g.size(); ++u)\n        if (!degree[u]) ready.push(u);\n    while (!ready.empty()) {\n        int u = ready.front();\n        ready.pop();\n        result.push_back(u);\n        for (int v : g[u])\n            if (--degree[v] == 0) ready.push(v);\n    }\n    if (result.size() != g.size()) throw invalid_argument(\"cycle\");\n    return result;\n}\nint main() {\n    for (int u : order({{2},{2},{3},{}})) cout << u << ' ';\n    cout << '\\n';\n}",
+    "java": "import java.util.*;\npublic class Main {\n    static List<Integer> order(int[][] g) {\n        int[] degree = new int[g.length];\n        for (int[] edges : g)\n            for (int v : edges) degree[v]++;\n        ArrayDeque<Integer> ready = new ArrayDeque<>();\n        for (int u = 0; u < g.length; u++)\n            if (degree[u] == 0) ready.add(u);\n        List<Integer> result = new ArrayList<>();\n        while (!ready.isEmpty()) {\n            int u = ready.remove();\n            result.add(u);\n            for (int v : g[u])\n                if (--degree[v] == 0) ready.add(v);\n        }\n        if (result.size() != g.length) throw new IllegalArgumentException(\"cycle\");\n        return result;\n    }\n    public static void main(String[] args) {\n        int[][] g = {{2},{2},{3},{}};\n        for (int u : order(g)) System.out.print(u + \" \");\n        System.out.println();\n    }\n}",
+    "javascript": "function order(g) {\n  const degree = Array(g.length).fill(0);\n  for (const edges of g)\n    for (const v of edges) degree[v]++;\n  const ready = [];\n  degree.forEach((d, u) => { if (d === 0) ready.push(u); });\n  // Consumed entries form the answer, so keep them in the array.\n  for (let i = 0; i < ready.length; i++) {\n    for (const v of g[ready[i]])\n      if (--degree[v] === 0) ready.push(v);\n  }\n  if (ready.length !== g.length) throw new Error('cycle');\n  return ready;\n}\nconsole.log(order([[2],[2],[3],[]]).join(' '));",
+    "go": "package main\nimport \"fmt\"\n\nfunc order(g [][]int) ([]int, bool) {\n    degree := make([]int, len(g))\n    for _, edges := range g {\n        for _, v := range edges { degree[v]++ }\n    }\n    ready := []int{}\n    for u, d := range degree {\n        if d == 0 { ready = append(ready, u) }\n    }\n    for i := 0; i < len(ready); i++ {\n        for _, v := range g[ready[i]] {\n            degree[v]--\n            if degree[v] == 0 { ready = append(ready, v) }\n        }\n    }\n    if len(ready) != len(g) { return nil, false }\n    return ready, true\n}\nfunc main() {\n    result, ok := order([][]int{{2},{2},{3},{}})\n    if ok {\n        for _, u := range result { fmt.Print(u, \" \") }\n        fmt.Println()\n    }\n}",
+    "rust": "fn order(g: &[Vec<usize>]) -> Option<Vec<usize>> {\n    let mut degree = vec![0usize; g.len()];\n    for edges in g {\n        for &v in edges { degree[v] += 1; }\n    }\n    let mut ready: Vec<_> = (0..g.len()).filter(|&u| degree[u] == 0).collect();\n    let mut i = 0;\n    while i < ready.len() {\n        for &v in &g[ready[i]] {\n            degree[v] -= 1;\n            if degree[v] == 0 { ready.push(v); }\n        }\n        i += 1;\n    }\n    (ready.len() == g.len()).then_some(ready)\n}\nfn main() {\n    let g = [vec![2],vec![2],vec![3],vec![]];\n    for u in order(&g).expect(\"cycle\") { print!(\"{} \", u); }\n    println!();\n}"
+  },
+  "langNotes": {
+    "python": "Use enumerate on the indegrees so isolated zero-degree vertices are included.",
+    "cpp": "Predecrement tests the remaining indegree after removing the current edge.",
+    "java": "ArrayDeque returns ready vertices in insertion order with add and remove.",
+    "javascript": "The head-index queue doubles as the finished order.",
+    "go": "Return a separate success flag so an empty DAG has a valid empty order.",
+    "rust": "Option<Vec<usize>> distinguishes a valid empty order from a cycle."
+  },
+  "pitfalls": [
+    "Reversing every prerequisite pair yields an order for the opposite relation.",
+    "Enqueueing a successor on the first removed edge can schedule it while another parent remains.",
+    "Returning a partial order silently drops a cycle and tasks blocked downstream of it.",
+    "Two simultaneous zero-indegree vertices can be emitted in either order. Test each edge's relative positions."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Topological Sort | Kahn's Algorithm | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Pause after each removal and update the indegrees before resuming.",
+      "url": "https://www.youtube.com/watch?v=cIBFEhD77b4"
+    },
+    {
+      "kind": "read",
+      "title": "Topological Sorting",
+      "by": "CP-Algorithms",
+      "part": "Compare Kahn's order with the reversed DFS exit order and check why each edge points forward.",
+      "url": "https://cp-algorithms.com/graph/topological-sort.html"
+    },
+    {
+      "kind": "read",
+      "title": "Directed graphs",
+      "by": "Princeton Algorithms",
+      "part": "Read precedence-constrained scheduling and the DAG characterisation of topological order.",
+      "url": "https://algs4.cs.princeton.edu/42digraph/"
+    },
+    {
+      "kind": "do",
+      "title": "Graph traversal",
+      "by": "VisuAlgo",
+      "part": "Run topological sort on a DAG with two sources and track when their common successor becomes available.",
+      "url": "https://visualgo.net/en/dfsbfs"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Course Schedule",
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Course Schedule II",
+      "url": "https://leetcode.com/problems/course-schedule-ii/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Course Schedule",
+      "url": "https://cses.fi/problemset/task/1679",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Longest Flight Route",
+      "url": "https://cses.fi/problemset/task/1680",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dfs",
+    "cycle-detection",
+    "scc"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "linked-list",
+  "summary": "Stores a sequence as individual nodes and changes its order by redirecting links between them.",
+  "intuition": "A node tells you its value and where to go next. To reverse a chain, carry its unvisited remainder in one hand and its reversed prefix in the other. The only moment you can lose the remainder is when you overwrite the current node's next link.",
+  "whenToUse": [
+    "An operation already has the predecessor and needs to splice or remove a nearby node.",
+    "Elements must keep their identity while being reordered, as in a cache's recency list.",
+    "A sequence arrives as a head pointer and the task asks for reversal, cycle detection or merging."
+  ],
+  "steps": [
+    "Draw 2 → 5 → 8 and mark the first node current. Set previous to an empty link.",
+    "Before changing current, save its next link as the head of the remaining suffix.",
+    "Redirect current.next to previous. Move previous to current, then advance current to the saved suffix.",
+    "When current becomes empty, return previous as the new head. Following its links now visits 8, 5 and 2."
+  ],
+  "complexity": {
+    "worst": "O(n) reversal or indexed lookup",
+    "space": "O(1) auxiliary for reversal",
+    "note": "A singly linked sequence occupies O(n) nodes. Prepending and unlinking after a known predecessor take O(1). Finding that predecessor can take O(n)."
+  },
+  "code": {
+    "python": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\ndef reverse(head):\n    previous = None\n    while head:\n        rest = head.next  # save before redirecting\n        head.next = previous\n        previous, head = head, rest\n    return previous\n\nhead = reverse(Node(2, Node(5, Node(8))))\nvalues = []\nwhile head:\n    values.append(head.value)\n    head = head.next\nprint(*values)",
+    "javascript": "class Node {\n  constructor(value, next = null) {\n    this.value = value;\n    this.next = next;\n  }\n}\nfunction reverse(head) {\n  let previous = null;\n  while (head) {\n    const rest = head.next;\n    head.next = previous;\n    previous = head;\n    head = rest;\n  }\n  return previous;\n}\nconst values = [];\nfor (let n = reverse(new Node(2, new Node(5, new Node(8)))); n; n = n.next) {\n  values.push(n.value);\n}\nconsole.log(values.join(' '));",
+    "cpp": "#include <iostream>\nstruct Node {\n    int value;\n    Node* next;\n};\nNode* reverse(Node* head) {\n    Node* previous = nullptr;\n    while (head) {\n        Node* rest = head->next;\n        head->next = previous;\n        previous = head;\n        head = rest;\n    }\n    return previous;\n}\nint main() {\n    Node c{8, nullptr}, b{5, &c}, a{2, &b};\n    for (Node* p = reverse(&a); p; p = p->next) std::cout << p->value << (p->next ? \" \" : \"\\n\");\n}\n",
+    "java": "public class Main {\n    static class Node {\n        int value;\n        Node next;\n        Node(int value, Node next) {\n            this.value = value;\n            this.next = next;\n        }\n    }\n    static Node reverse(Node head) {\n        Node previous = null;\n        while (head != null) {\n            Node rest = head.next;\n            head.next = previous;\n            previous = head;\n            head = rest;\n        }\n        return previous;\n    }\n    public static void main(String[] args) {\n        Node p = reverse(new Node(2, new Node(5, new Node(8, null))));\n        while (p != null) {\n            System.out.print(p.value + (p.next == null ? \"\\n\" : \" \"));\n            p = p.next;\n        }\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\ntype Node struct { value int; next *Node }\nfunc reverse(head *Node) *Node {\n    var previous *Node\n    for head!=nil {\n        rest:=head.next\n        head.next=previous\n        previous,head=head,rest\n    }\n    return previous\n}\nfunc main() {\n    head:=reverse(&Node{2,&Node{5,&Node{8,nil}}})\n    for p:=head;p!=nil;p=p.next {\n        fmt.Print(p.value)\n        if p.next!=nil { fmt.Print(\" \") }\n    }\n    fmt.Println()\n}",
+    "rust": "type Link = Option<Box<Node>>;\nstruct Node { value: i32, next: Link }\nfn node(value: i32, next: Link) -> Link { Some(Box::new(Node {value, next})) }\nfn reverse(mut head: Link) -> Link {\n    let mut previous = None;\n    while let Some(mut current) = head {\n        head = current.next.take(); // move ownership of the suffix\n        current.next = previous;\n        previous = Some(current);\n    }\n    previous\n}\nfn main() {\n    let head = reverse(node(2, node(5, node(8, None))));\n    let mut cursor = head.as_deref();\n    let mut values = Vec::new();\n    while let Some(n) = cursor {\n        values.push(n.value.to_string());\n        cursor = n.next.as_deref();\n    }\n    println!(\"{}\", values.join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "Assigning a node reference creates another way to reach the same node.",
+    "cpp": "The sample nodes live until main exits. Keep ownership separate from traversal pointers.",
+    "java": "Use null as the empty link and return the head because the caller's reference is passed by value.",
+    "javascript": "Use object identity when checking whether two references reach the same node.",
+    "go": "A *Node link can be nil. Mutating its target updates the original chain.",
+    "rust": "Option::take moves the next link out and replaces it with None."
+  },
+  "pitfalls": [
+    "Reading current.next after redirecting it takes you back into the already reversed prefix.",
+    "Returning the old head after reversal exposes only the tail.",
+    "An existing cycle prevents a normal traversal from reaching an empty link. Establish the acyclic-input contract first."
+  ],
+  "related": [
+    "dynamic-array",
+    "two-pointers",
+    "lru-cache"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "SLList",
+      "by": "Pat Morin",
+      "part": "In section 3.1 trace head and tail when adding to or removing from a one-node list.",
+      "url": "https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html"
+    },
+    {
+      "kind": "do",
+      "title": "Linked list",
+      "by": "VisuAlgo",
+      "part": "Select a singly linked list and step through deletion just after the head.",
+      "url": "https://visualgo.net/en/list"
+    },
+    {
+      "kind": "watch",
+      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
+      "by": "freeCodeCamp.org",
+      "part": "Watch the linked-list introduction before the doubly linked list code at 49:16.",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+    },
+    {
+      "kind": "read",
+      "title": "Stacks and queues",
+      "by": "Princeton Algorithms",
+      "part": "Read Linked lists and diagram the insert-at-beginning statements.",
+      "url": "https://algs4.cs.princeton.edu/13stacks/"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Reverse Linked List",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/reverse-linked-list/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Middle of the Linked List",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Linked List Cycle",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/linked-list-cycle/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Remove Nth Node From End of List",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Reverse Nodes in k-Group",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+      "site": "LeetCode"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "suffix-array",
+  "summary": "Orders suffix starting positions and measures the common prefix of each neighboring pair.",
+  "intuition": "Put every ending of banana in dictionary order and the endings that begin with ana land next to each other. To sort long prefixes cheaply, give short prefixes ranks and compare the ranks of two consecutive halves. Once the order is known, neighboring suffixes reveal repeated text without storing a copy of every ending.",
+  "whenToUse": [
+    "Many pattern searches share a fixed text and can binary-search a sorted suffix index.",
+    "The longest repeated substring or number of distinct substrings is needed.",
+    "You need common-prefix lengths for arbitrary suffix pairs and can build a range minimum index over adjacent LCP values."
+  ],
+  "steps": [
+    "Give each suffix its first symbol's rank. Start the known prefix width at one.",
+    "Sort starting indices by the pair of ranks at i and i+width. Use −1 for a missing second half so a shorter equal-prefix suffix sorts first.",
+    "Assign equal pairs the same new rank, then double the width. Stop once every suffix has a distinct rank or the width covers the string.",
+    "Invert the suffix order. Visit starting positions in text order and compare each suffix with its predecessor in sorted order.",
+    "Carry the previous common-prefix length minus one into the next comparison. Removing the first symbol leaves that many common symbols with a candidate predecessor, so the immediate predecessor shares at least as many.",
+    "For banana the sorted starts are 5 3 1 0 4 2. Their predecessor LCP lengths are 0 1 3 0 0 2, so the longest repeat has length three."
+  ],
+  "complexity": {
+    "worst": "O(n log² n)",
+    "space": "O(n)",
+    "note": "Each doubling round comparison-sorts constant-size keys. Counting-sort rounds reduce construction to O(n log n). Kasai's LCP pass is O(n)."
+  },
+  "code": {
+    "python": "def suffix_index(s):\n    n = len(s)\n    sa = list(range(n))\n    rank = list(map(ord, s))\n    width = 1\n    while width < n:\n        keys = [(r, rank[i+width] if i+width<n else -1) for i,r in enumerate(rank)]\n        sa.sort(key=keys.__getitem__)\n        rank = [0]*n\n        for a,b in zip(sa,sa[1:]):\n            rank[b] = rank[a] + (keys[a] != keys[b])\n        width *= 2\n    pos = [0]*n\n    for j,i in enumerate(sa):\n        pos[i] = j\n    lcp = [0]*n\n    h = 0\n    for i,j in enumerate(pos):\n        if j == 0:\n            h = 0\n            continue\n        p = sa[j-1]\n        while max(i,p)+h<n and s[i+h]==s[p+h]:\n            h += 1\n        lcp[j] = h\n        h = max(0,h-1)  # drop one leading character\n    return sa,lcp\n\nfor row in suffix_index(\"banana\"):\n    print(*row)",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <string>\n#include <vector>\nusing namespace std;\npair<vector<int>,vector<int>> suffixIndex(const string& s) {\n    int n=s.size();\n    vector<int> sa(n),rank(n),pos(n),lcp(n);\n    iota(sa.begin(),sa.end(),0);\n    for (int i=0;i<n;++i) rank[i]=(unsigned char)s[i];\n    for (int w=1;w<n;w*=2) {\n        auto key=[&](int i){ return pair{rank[i],i+w<n ? rank[i+w] : -1}; };\n        sort(sa.begin(),sa.end(),[&](int a,int b){return key(a)<key(b);});\n        vector<int> next(n);\n        for (int j=1;j<n;++j)\n            next[sa[j]]=next[sa[j-1]]+(key(sa[j])!=key(sa[j-1]));\n        rank.swap(next);\n    }\n    for (int j=0;j<n;++j) pos[sa[j]]=j;\n    for (int i=0,h=0;i<n;++i) {\n        int j=pos[i];\n        if (!j) { h=0; continue; }\n        int p=sa[j-1];\n        while (max(i,p)+h<n && s[i+h]==s[p+h]) ++h;\n        lcp[j]=h;\n        h=max(0,h-1); // reuse the remaining prefix\n    }\n    return {sa,lcp};\n}\nint main() {\n    auto [sa,lcp]=suffixIndex(\"banana\");\n    for (const auto& row : {sa,lcp}) {\n        for (size_t i=0;i<row.size();++i) cout << (i?\" \":\"\") << row[i];\n        cout << '\\n';\n    }\n}",
+    "java": "import java.util.*;\npublic class Main {\n    static int[][] suffixIndex(String s) {\n        int n=s.length();\n        Integer[] order=new Integer[n];\n        int[] rank=new int[n], sa=new int[n], pos=new int[n], lcp=new int[n];\n        for (int i=0;i<n;i++) { order[i]=i; rank[i]=s.charAt(i); }\n        for (int w=1;w<n;w*=2) {\n            final int width=w;\n            final int[] old=rank;\n            Comparator<Integer> cmp=Comparator.<Integer>comparingInt(i->old[i])\n                .thenComparingInt(i->i+width<n ? old[i+width] : -1);\n            Arrays.sort(order,cmp);\n            rank=new int[n];\n            for (int j=1;j<n;j++) {\n                int a=order[j-1], b=order[j];\n                rank[b]=rank[a]+(cmp.compare(a,b)==0 ? 0 : 1);\n            }\n        }\n        for (int j=0;j<n;j++) { sa[j]=order[j]; pos[sa[j]]=j; }\n        for (int i=0,h=0;i<n;i++) {\n            int j=pos[i];\n            if (j==0) { h=0; continue; }\n            int p=sa[j-1];\n            while (Math.max(i,p)+h<n && s.charAt(i+h)==s.charAt(p+h)) h++;\n            lcp[j]=h;\n            h=Math.max(0,h-1); // remove the leading unit\n        }\n        return new int[][]{sa,lcp};\n    }\n    public static void main(String[] args) {\n        for (int[] row : suffixIndex(\"banana\")) {\n            var line=new StringJoiner(\" \");\n            for (int x : row) line.add(Integer.toString(x));\n            System.out.println(line);\n        }\n    }\n}",
+    "javascript": "function suffixIndex(s) {\n  const n=s.length;\n  const sa=Array.from({length:n},(_,i)=>i);\n  let rank=sa.map(i=>s.charCodeAt(i));\n  for (let w=1; w<n; w*=2) {\n    const cmp=(a,b)=>rank[a]-rank[b] || (rank[a+w]??-1)-(rank[b+w]??-1);\n    sa.sort(cmp);\n    const next=Array(n).fill(0);\n    for (let j=1;j<n;j++)\n      next[sa[j]]=next[sa[j-1]]+Number(cmp(sa[j-1],sa[j])!==0);\n    rank=next;\n  }\n  const pos=[], lcp=Array(n).fill(0);\n  sa.forEach((i,j)=>{pos[i]=j;});\n  for (let i=0,h=0;i<n;i++) {\n    const j=pos[i];\n    if (j===0) { h=0; continue; }\n    const p=sa[j-1];\n    while (Math.max(i,p)+h<n && s[i+h]===s[p+h]) h++;\n    lcp[j]=h;\n    h=Math.max(0,h-1); // reusable prefix\n  }\n  return [sa,lcp];\n}\nfor (const row of suffixIndex('banana')) console.log(row.join(' '));",
+    "go": "package main\nimport (\"fmt\"; \"sort\")\nfunc suffixIndex(s string) ([]int,[]int) {\n    n:=len(s)\n    sa,rank:=make([]int,n),make([]int,n)\n    for i:=range sa { sa[i]=i; rank[i]=int(s[i]) }\n    for w:=1;w<n;w*=2 {\n        second:=func(i int) int { if i+w<n { return rank[i+w] }; return -1 }\n        sort.Slice(sa,func(i,j int) bool {\n            a,b:=sa[i],sa[j]\n            if rank[a]!=rank[b] { return rank[a]<rank[b] }\n            return second(a)<second(b)\n        })\n        next:=make([]int,n)\n        for j:=1;j<n;j++ {\n            a,b:=sa[j-1],sa[j]\n            next[b]=next[a]\n            if rank[a]!=rank[b] || second(a)!=second(b) { next[b]++ }\n        }\n        rank=next\n    }\n    pos,lcp:=make([]int,n),make([]int,n)\n    for j,i:=range sa { pos[i]=j }\n    h:=0\n    for i,j:=range pos {\n        if j==0 { h=0; continue }\n        p:=sa[j-1]\n        for max(i,p)+h<n && s[i+h]==s[p+h] { h++ }\n        lcp[j]=h\n        if h>0 { h-- } // reuse after dropping one byte\n    }\n    return sa,lcp\n}\nfunc main() {\n    sa,lcp:=suffixIndex(\"banana\")\n    for _,row:=range [][]int{sa,lcp} {\n        for j,x:=range row { if j>0 { fmt.Print(\" \") }; fmt.Print(x) }\n        fmt.Println()\n    }\n}",
+    "rust": "fn suffix_index(s: &[u8]) -> (Vec<usize>,Vec<usize>) {\n    let n=s.len();\n    let mut sa: Vec<_>=(0..n).collect();\n    let mut rank: Vec<_>=s.iter().map(|&c| c as isize).collect();\n    let mut w=1;\n    while w<n {\n        let key=|i:usize| (rank[i],rank.get(i+w).copied().unwrap_or(-1));\n        sa.sort_unstable_by_key(|&i| key(i));\n        let mut next=vec![0;n];\n        for pair in sa.windows(2) {\n            let (a,b)=(pair[0],pair[1]);\n            next[b]=next[a]+(key(a)!=key(b)) as isize;\n        }\n        rank=next;\n        w*=2;\n    }\n    let (mut pos,mut lcp)=(vec![0;n],vec![0;n]);\n    for (j,&i) in sa.iter().enumerate() { pos[i]=j; }\n    let mut h=0;\n    for (i,&j) in pos.iter().enumerate() {\n        if j==0 { h=0; continue; }\n        let p=sa[j-1];\n        while i.max(p)+h<n && s[i+h]==s[p+h] { h+=1; }\n        lcp[j]=h;\n        h=h.saturating_sub(1); // drop one byte\n    }\n    (sa,lcp)\n}\nfn main() {\n    let (sa,lcp)=suffix_index(b\"banana\");\n    for row in [sa,lcp] {\n        println!(\"{}\",row.iter().map(usize::to_string).collect::<Vec<_>>().join(\" \"));\n    }\n}"
+  },
+  "langNotes": {
+    "python": "Precompute rank pairs instead of allocating suffix slices as sort keys.",
+    "cpp": "A pair of integers compares lexicographically with operator<.",
+    "java": "Sort boxed starting indices when using Arrays.sort with a Comparator.",
+    "javascript": "Use ?? for a missing rank because zero is a valid rank.",
+    "go": "sort.Slice passes offsets into sa, so look up both suffix starts before comparing.",
+    "rust": "saturating_sub keeps the reused prefix length from underflowing."
+  },
+  "pitfalls": [
+    "Changing ranks while still comparing old pairs produces inconsistent classes.",
+    "Wrapping the second rank modulo n sorts cyclic shifts unless a unique smallest terminator is supplied.",
+    "The first suffix has no predecessor. Mixing predecessor and successor LCP conventions shifts range queries by one."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Suffix Array",
+      "url": "https://cp-algorithms.com/string/suffix-array.html",
+      "part": "Work through sorting pairs of equivalence classes, then Kasai's adjacent LCP construction.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "watch",
+      "title": "Suffix array introduction",
+      "url": "https://www.youtube.com/watch?v=zqKlL3ZpTqs",
+      "part": "Build the sorted suffix list and replace every suffix with its starting index.",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "watch",
+      "title": "Longest Common Prefix (LCP) array",
+      "url": "https://www.youtube.com/watch?v=53VIWj8ksyI",
+      "part": "Trace the adjacent suffix comparisons and locate the longest repeated substring.",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "read",
+      "title": "Suffix Arrays",
+      "url": "https://algs4.cs.princeton.edu/63suffix/",
+      "part": "Read the longest repeated substring application and compare the cost of materializing suffix strings.",
+      "by": "Princeton Algorithms"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Suffix Array",
+      "url": "https://www.spoj.com/problems/SARRAY/",
+      "site": "SPOJ",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Repeating Substring",
+      "url": "https://cses.fi/problemset/task/2106/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Distinct Substrings",
+      "url": "https://cses.fi/problemset/task/2105/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Substring Order I",
+      "url": "https://cses.fi/problemset/task/2108/",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "radix-sort",
+    "binary-search",
+    "sparse-table"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "coin-change",
+  "summary": "Find the fewest coins needed for an exact target when every positive integer denomination can be reused without limit.",
+  "intuition": "Imagine removing the last coin from an optimal handful. What remains must already be a cheapest way to make the smaller amount, or swapping in a better handful would improve the original. Try each denomination as that last coin and keep the cheapest reachable predecessor.",
+  "whenToUse": [
+    "The goal is an exact amount, each use costs one, and supplies are unlimited.",
+    "A greedy choice fails, as with coins 1, 3, 4 and target 6.",
+    "The target is small enough for one table entry per amount and one scan of the denominations per entry."
+  ],
+  "steps": [
+    "For target T ≥ 0, fill T + 1 entries with the sentinel T + 1 and set best[0] to zero.",
+    "Visit amounts from 1 up to T so each smaller amount already has a final answer.",
+    "For each positive coin c no larger than the amount, consider best[amount − c] + 1 and keep the minimum.",
+    "For coins [1, 3, 4], amount 6 reaches 2 via amount 3, beating 4 + 1 + 1.",
+    "Return −1 if the target still holds the sentinel. Otherwise return its count."
+  ],
+  "complexity": {
+    "worst": "O(T × C)",
+    "space": "O(T)",
+    "note": "C is the number of denominations. Pseudopolynomial time depends on the numeric target, which may be much larger than its bit length."
+  },
+  "code": {
+    "python": "def fewest(coins, target):\n    unknown = target + 1\n    best = [0] + [unknown] * target\n    for amount in range(1, target + 1):\n        for coin in coins:\n            if coin <= amount:\n                best[amount] = min(best[amount], best[amount - coin] + 1)\n    return -1 if best[target] == unknown else best[target]\n\nprint(fewest([1, 3, 4], 6), fewest([4], 6))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint fewest(const vector<int>& coins, int target) {\n    vector<int> best(target + 1, target + 1);\n    best[0] = 0;\n    for (int amount = 1; amount <= target; ++amount)\n        for (int c : coins)\n            if (c <= amount) best[amount] = min(best[amount], best[amount-c] + 1);\n    return best[target] > target ? -1 : best[target];\n}\nint main() {\n    cout << fewest({1,3,4}, 6) << ' ' << fewest({4}, 6) << '\\n';\n}",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static int fewest(int[] coins, int target) {\n        int[] best = new int[target+1];\n        Arrays.fill(best, target+1);\n        best[0] = 0;\n        for (int a = 1; a <= target; a++)\n            for (int c : coins)\n                if (c <= a) best[a] = Math.min(best[a], best[a-c]+1);\n        return best[target] > target ? -1 : best[target];\n    }\n    public static void main(String[] args) {\n        System.out.println(fewest(new int[]{1,3,4}, 6) + \" \" + fewest(new int[]{4}, 6));\n    }\n}",
+    "javascript": "function fewest(coins, target) {\n  const best = Array(target + 1).fill(target + 1);\n  best[0] = 0;\n  for (let amount = 1; amount <= target; amount++) {\n    for (const coin of coins) {\n      if (coin <= amount) best[amount] = Math.min(best[amount], best[amount-coin] + 1);\n    }\n  }\n  return best[target] > target ? -1 : best[target];\n}\nconsole.log(fewest([1,3,4], 6), fewest([4], 6));",
+    "go": "package main\nimport \"fmt\"\n\nfunc fewest(coins []int, target int) int {\n    best := make([]int, target+1)\n    for a := 1; a <= target; a++ {\n        best[a] = target+1\n        for _, c := range coins {\n            if c <= a && best[a-c]+1 < best[a] {\n                best[a] = best[a-c]+1\n            }\n        }\n    }\n    if best[target] > target { return -1 }\n    return best[target]\n}\nfunc main() {\n    fmt.Println(fewest([]int{1,3,4}, 6), fewest([]int{4}, 6))\n}",
+    "rust": "fn fewest(coins: &[usize], target: usize) -> Option<usize> {\n    let mut best = vec![target+1; target+1];\n    best[0] = 0;\n    for a in 1..=target {\n        for &c in coins {\n            if c <= a { best[a] = best[a].min(best[a-c]+1); }\n        }\n    }\n    (best[target] <= target).then_some(best[target])\n}\nfn main() {\n    let show = |v: Option<usize>| v.map_or(-1, |n| n as i64);\n    println!(\"{} {}\", show(fewest(&[1,3,4], 6)), show(fewest(&[4], 6)));\n}"
+  },
+  "langNotes": {
+    "python": "Check coin <= amount before indexing because negative indices wrap.",
+    "cpp": "A bounded sentinel avoids adding one to INT_MAX.",
+    "java": "Arrays.fill initialises every amount as unreachable before the base case.",
+    "javascript": "A dense numeric array is sufficient because every integer amount is visited.",
+    "go": "Initialise the current cell inside the amount loop to keep the default zero for amount zero.",
+    "rust": "Option<usize> distinguishes impossible targets while keeping counts unsigned."
+  },
+  "pitfalls": [
+    "Picking the largest fitting coin gives three coins instead of two for target 6.",
+    "Leaving unreachable amounts at zero creates fake one-coin transitions.",
+    "Iterating amounts downward once per coin restricts each denomination to a single use.",
+    "Counting combinations uses addition of ways, a different objective from minimising the number used."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "In the dynamic programming chapter, work through the coin minimum and then store first choices to recover a solution.",
+      "url": "https://cses.fi/book/book.pdf"
+    },
+    {
+      "kind": "watch",
+      "title": "Coin Change - Dynamic Programming Bottom Up - Leetcode 322",
+      "by": "NeetCode",
+      "part": "Rebuild the amount table from zero and inspect the impossible-target return condition.",
+      "url": "https://www.youtube.com/watch?v=H9bfqozjoqs"
+    },
+    {
+      "kind": "read",
+      "title": "Knapsack Problem",
+      "by": "CP-Algorithms",
+      "part": "Read Complete Knapsack to connect ascending capacities with unlimited reuse, then change the objective to minimum coin count.",
+      "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+    },
+    {
+      "kind": "read",
+      "title": "Introduction to Dynamic Programming",
+      "by": "CP-Algorithms",
+      "part": "Apply work per subproblem times number of subproblems to the loop over coins at each amount.",
+      "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Coin Change",
+      "url": "https://leetcode.com/problems/coin-change/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimizing Coins",
+      "url": "https://cses.fi/problemset/task/1634",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Perfect Squares",
+      "url": "https://leetcode.com/problems/perfect-squares/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Coin Change II",
+      "url": "https://leetcode.com/problems/coin-change-ii/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "fibonacci-dp",
+    "knapsack-01",
+    "bfs"
+  ]
+}

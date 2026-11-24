@@ -1,0 +1,105 @@
+{
+  "id": "edit-distance",
+  "summary": "Compute the minimum number of single-symbol insertions, deletions and substitutions needed to turn one sequence into another.",
+  "intuition": "Think of two fingers marking how much of each word has been consumed. A deletion advances the source finger, an insertion advances the target finger, and a match or substitution advances both. The cheapest route across this grid is an edit script of minimum length.",
+  "whenToUse": [
+    "Two spellings or token sequences need a distance that permits gaps and substitutions.",
+    "All three edit operations cost one and swapping adjacent symbols is not an operation.",
+    "Only the distance is needed, so two adjacent rows can replace a full traceback table."
+  ],
+  "steps": [
+    "Let row[j] be the distance from the processed source prefix to the first j target symbols. Initialise it with 0, 1, …, n insertions.",
+    "For source prefix length i, start the new row with i deletions to reach an empty target.",
+    "For each target position j, compare deletion from above plus one, insertion from the left plus one, and the old diagonal plus zero for a match or one for a substitution.",
+    "Make the new row the previous row for the next source symbol. Return its last cell.",
+    "For kitten → sitting, substitute k with s, substitute e with i, and append g. The table confirms three edits are minimal."
+  ],
+  "complexity": {
+    "worst": "O((m + 1)(n + 1))",
+    "space": "O(n + 1)",
+    "note": "n is the target length. Since costs are symmetric, the shorter input can be used as the target to save space. Programs compare ASCII symbols."
+  },
+  "code": {
+    "python": "def distance(source, target):\n    prev = list(range(len(target) + 1))\n    for i, x in enumerate(source, 1):\n        row = [i]\n        for j, y in enumerate(target, 1):\n            row.append(min(prev[j] + 1, row[j-1] + 1, prev[j-1] + (x != y)))\n        prev = row\n    return prev[-1]\n\nprint(distance('kitten', 'sitting'))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint distanceTo(const string& a, const string& b) {\n    vector<int> prev(b.size()+1), row(prev.size());\n    iota(prev.begin(), prev.end(), 0);\n    for (size_t i = 1; i <= a.size(); ++i) {\n        row[0] = i;\n        for (size_t j = 1; j <= b.size(); ++j)\n            row[j] = min({prev[j]+1, row[j-1]+1, prev[j-1]+(a[i-1] != b[j-1])});\n        prev.swap(row);\n    }\n    return prev.back();\n}\nint main() { cout << distanceTo(\"kitten\", \"sitting\") << '\\n'; }",
+    "java": "public class Main {\n    static int distance(String a, String b) {\n        int[] prev = new int[b.length()+1], row = new int[prev.length];\n        for (int j = 0; j < prev.length; j++) prev[j] = j;\n        for (int i = 1; i <= a.length(); i++) {\n            row[0] = i;\n            for (int j = 1; j <= b.length(); j++) {\n                int sub = prev[j-1] + (a.charAt(i-1) == b.charAt(j-1) ? 0 : 1);\n                row[j] = Math.min(sub, Math.min(prev[j]+1, row[j-1]+1));\n            }\n            int[] old = prev;\n            prev = row;\n            row = old;\n        }\n        return prev[b.length()];\n    }\n    public static void main(String[] args) {\n        System.out.println(distance(\"kitten\", \"sitting\"));\n    }\n}",
+    "javascript": "function distance(a, b) {\n  let prev = Array.from({length: b.length+1}, (_, j) => j);\n  for (let i = 1; i <= a.length; i++) {\n    const row = [i];\n    for (let j = 1; j <= b.length; j++) {\n      const sub = prev[j-1] + Number(a[i-1] !== b[j-1]);\n      row.push(Math.min(prev[j]+1, row[j-1]+1, sub));\n    }\n    prev = row;\n  }\n  return prev[b.length];\n}\nconsole.log(distance('kitten', 'sitting'));",
+    "go": "package main\nimport \"fmt\"\n\nfunc distance(a, b string) int {\n    prev, row := make([]int, len(b)+1), make([]int, len(b)+1)\n    for j := range prev { prev[j] = j }\n    for i := 1; i <= len(a); i++ {\n        row[0] = i\n        for j := 1; j <= len(b); j++ {\n            sub := prev[j-1]\n            if a[i-1] != b[j-1] { sub++ }\n            row[j] = min(sub, prev[j]+1, row[j-1]+1)\n        }\n        prev, row = row, prev\n    }\n    return prev[len(b)]\n}\nfunc main() { fmt.Println(distance(\"kitten\", \"sitting\")) }",
+    "rust": "fn distance(a: &[u8], b: &[u8]) -> usize {\n    let mut prev: Vec<_> = (0..=b.len()).collect();\n    let mut row = vec![0; prev.len()];\n    for (i, &x) in a.iter().enumerate() {\n        row[0] = i+1;\n        for (j, &y) in b.iter().enumerate() {\n            let sub = prev[j] + usize::from(x != y);\n            row[j+1] = sub.min(prev[j+1]+1).min(row[j]+1);\n        }\n        std::mem::swap(&mut prev, &mut row);\n    }\n    prev[b.len()]\n}\nfn main() { println!(\"{}\", distance(b\"kitten\", b\"sitting\")); }"
+  },
+  "langNotes": {
+    "python": "A Boolean mismatch adds exactly zero or one to the diagonal.",
+    "cpp": "std::iota initialises the empty-source distances and vector::swap reuses row storage.",
+    "java": "charAt indexes UTF-16 code units. Define the intended unit before extending to Unicode.",
+    "javascript": "Number converts the inequality result to a substitution cost.",
+    "go": "The variadic built-in min requires Go 1.21 or later.",
+    "rust": "enumerate supplies zero-based symbol positions, so write their prefix result at j+1."
+  },
+  "pitfalls": [
+    "A zero-filled border turns arbitrary leading insertions or deletions into free moves.",
+    "Adding one on an equal diagonal charges for an unchanged symbol.",
+    "Reading insertion cost from the previous row loses the effect of earlier insertions in this row.",
+    "Treating a transposition as one edit changes the metric. Under these rules ab → ba costs two."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Edit Distance - Dynamic Programming - Leetcode 72 - Python",
+      "by": "NeetCode",
+      "part": "Trace the three branches and locate the boundary values for an exhausted string.",
+      "url": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
+    },
+    {
+      "kind": "watch",
+      "title": "DP III: Parenthesization, Edit Distance, Knapsack",
+      "by": "MIT OpenCourseWare",
+      "part": "Follow the edit-distance grid and translate each predecessor edge into its edit operation.",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "Trace the worked Edit distance grid, including the row and column for empty prefixes.",
+      "url": "https://cses.fi/book/book.pdf"
+    },
+    {
+      "kind": "read",
+      "title": "Edit Distance",
+      "by": "NeetCode",
+      "part": "Compare the full bottom-up table with the space-optimised implementation and identify the old diagonal.",
+      "url": "https://neetcode.io/solutions/edit-distance"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Edit Distance",
+      "url": "https://leetcode.com/problems/edit-distance/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Edit Distance",
+      "url": "https://cses.fi/problemset/task/1639",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Delete Operation for Two Strings",
+      "url": "https://leetcode.com/problems/delete-operation-for-two-strings/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum ASCII Delete Sum for Two Strings",
+      "url": "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "lcs",
+    "fibonacci-dp",
+    "matrix-chain"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "heap-sort",
+  "summary": "Sorts an array in place by repeatedly moving the root of a shrinking max-heap to its final position.",
+  "intuition": "A heap gives each parent a simple promise: neither child is larger. Following parent links carries that promise to the root, which must hold the overall maximum. Park that maximum at the far end and repair just the path disturbed by its replacement.",
+  "whenToUse": [
+    "The input supports indexed swaps and auxiliary storage is tight.",
+    "You need a worst-case O(n log n) sort even on adversarial input.",
+    "Keys may change relative order on ties without affecting the result."
+  ],
+  "steps": [
+    "Treat the array as a complete tree with children at 2i+1 and 2i+2.",
+    "Starting at the last internal node and walking backwards, sift each parent down. Swap with its larger child until the parent dominates both.",
+    "Swap the root with the last item in the heap and exclude that last position from further repairs.",
+    "Sift the new root down within the reduced heap. Repeat until the heap has only one item."
+  ],
+  "complexity": {
+    "best": "O(n) on equal keys",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(1)",
+    "note": "Bottom-up heap construction costs O(n) because most nodes are near the leaves. Each subsequent root repair travels at most the height of the remaining heap."
+  },
+  "code": {
+    "python": "def heap_sort(a):\n    def sift(root, end):\n        while 2 * root + 1 < end:\n            child = 2 * root + 1\n            if child + 1 < end and a[child] < a[child + 1]:\n                child += 1\n            if a[root] >= a[child]:\n                break\n            a[root], a[child] = a[child], a[root]\n            root = child\n    for root in reversed(range(len(a) // 2)):\n        sift(root, len(a))\n    for end in range(len(a) - 1, 0, -1):\n        a[0], a[end] = a[end], a[0]\n        sift(0, end)  # sorted suffix starts at end\n\na = [3, 8, 2, 5, 1]\nheap_sort(a)\nprint(*a)",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nvoid heapSort(vector<int>& a) {\n    make_heap(a.begin(), a.end());\n    // pop_heap moves the largest into the last slot and repairs the prefix.\n    for (auto end = a.end(); end != a.begin(); --end) pop_heap(a.begin(), end);\n}\nint main() {\n    vector<int> a{3, 8, 2, 5, 1};\n    heapSort(a);\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
+    "javascript": "function heapSort(a) {\n  function sift(root, end) {\n    while (2 * root + 1 < end) {\n      let child = 2 * root + 1;\n      if (child + 1 < end && a[child + 1] > a[child]) child++;\n      if (a[root] >= a[child]) break;\n      [a[root], a[child]] = [a[child], a[root]];\n      root = child;\n    }\n  }\n  for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) sift(i, a.length);\n  for (let end = a.length - 1; end > 0; end--) {\n    [a[0], a[end]] = [a[end], a[0]];\n    sift(0, end); // exclude the sorted suffix\n  }\n}\nconst a = [3, 8, 2, 5, 1];\nheapSort(a);\nconsole.log(a.join(' '));",
+    "java": "public class Main {\n    static void sift(int[] a, int root, int end) {\n        while (root < end / 2) {\n            int child = 2 * root + 1;\n            if (child + 1 < end && a[child + 1] > a[child])\n                child++;\n            if (a[root] >= a[child])\n                break;\n            int x = a[root];\n            a[root] = a[child];\n            a[child] = x;\n            root = child;\n        }\n    }\n    static void sort(int[] a) {\n        for (int i = a.length / 2 - 1; i >= 0; i--) sift(a, i, a.length);\n        for (int end = a.length - 1; end > 0; end--) {\n            int x = a[0];\n            a[0] = a[end];\n            a[end] = x;\n            sift(a, 0, end); // end now belongs to the sorted suffix\n        }\n    }\n    public static void main(String[] args) {\n        int[] a = {3, 8, 2, 5, 1};\n        sort(a);\n        for (int i = 0; i < a.length; i++) System.out.print((i == 0 ? \"\" : \" \") + a[i]);\n        System.out.println();\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\nfunc sift(a []int, root int) {\n    for root<len(a)/2 {\n        child:=2*root+1\n        if child+1<len(a) && a[child+1]>a[child] { child++ }\n        if a[root]>=a[child] { break }\n        a[root],a[child]=a[child],a[root]\n        root=child\n    }\n}\nfunc heapSort(a []int) {\n    for i:=len(a)/2-1;i>=0;i-- { sift(a,i) }\n    for end:=len(a)-1;end>0;end-- {\n        a[0],a[end]=a[end],a[0]\n        sift(a[:end],0) // exclude the maximum just placed\n    }\n}\nfunc main() {\n    a:=[]int{3,8,2,5,1}\n    heapSort(a)\n    for i,x:=range a { if i>0 { fmt.Print(\" \") }; fmt.Print(x) }\n    fmt.Println()\n}",
+    "rust": "fn sift(a: &mut [i32], mut root: usize) {\n    while root < a.len()/2 {\n        let mut child = 2*root+1;\n        if child+1 < a.len() && a[child+1] > a[child] { child += 1; }\n        if a[root] >= a[child] { break; }\n        a.swap(root, child);\n        root = child;\n    }\n}\nfn heap_sort(a: &mut [i32]) {\n    for i in (0..a.len()/2).rev() { sift(a, i); }\n    for end in (1..a.len()).rev() {\n        a.swap(0, end);\n        sift(&mut a[..end], 0); // sorted suffix is out of reach\n    }\n}\nfn main() {\n    let mut a = [3,8,2,5,1];\n    heap_sort(&mut a);\n    println!(\"{}\", a.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "heapq uses a min-heap by default. This in-place ascending sort needs a max-heap.",
+    "cpp": "pop_heap leaves the extracted item in the vector, exactly where heapsort wants it.",
+    "java": "Test root < end/2 before computing the child index to avoid overflow.",
+    "javascript": "Ordinary arithmetic preserves indices beyond the signed 32-bit shift range.",
+    "go": "Passing a[:end] to sift makes the active heap boundary explicit.",
+    "rust": "Reversing the range avoids subtracting one from an empty slice length."
+  },
+  "pitfalls": [
+    "Swapping with the smaller child leaves a larger child above the repaired path.",
+    "Repairing the full array after extraction pulls the sorted maximum back into the heap.",
+    "Building from the root downward assumes child subtrees are heaps before repairing them."
+  ],
+  "related": [
+    "binary-heap",
+    "quick-sort",
+    "selection-sort"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Priority queues",
+      "by": "Princeton Algorithms",
+      "part": "Study sink-based heap construction and the sortdown trace under Heapsort.",
+      "url": "https://algs4.cs.princeton.edu/24pq/"
+    },
+    {
+      "kind": "do",
+      "title": "Binary heap",
+      "by": "VisuAlgo",
+      "part": "Use Build Heap followed by Extract Max and track the replacement root.",
+      "url": "https://visualgo.net/en/heap"
+    },
+    {
+      "kind": "read",
+      "title": "Heap.java",
+      "by": "Princeton Algorithms",
+      "part": "Match the decreasing heap size in sort to the bound passed to sink.",
+      "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/Heap.java"
+    },
+    {
+      "kind": "do",
+      "title": "Data structure visualizations",
+      "by": "David Galles, USFCA",
+      "part": "Select Heap Sort and watch the active tree lose one leaf per extraction.",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Lecture 4: Heaps and Heap Sort",
+      "by": "MIT OpenCourseWare",
+      "part": "Follow the bottom-up build and the repair after moving the maximum to the end.",
+      "url": "https://www.youtube.com/watch?v=B7hVxCmfPtM"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Last Stone Weight",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/last-stone-weight/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Relative Ranks",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/relative-ranks/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Kth Largest Element in an Array",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Sort an Array",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode"
+    }
+  ]
+}

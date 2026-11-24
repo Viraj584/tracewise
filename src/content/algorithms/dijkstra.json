@@ -1,0 +1,112 @@
+{
+  "id": "dijkstra",
+  "summary": "Compute shortest distances from one source in a nonnegatively weighted graph by settling the cheapest tentative vertex first.",
+  "intuition": "Each tentative distance is the price of a route you already know. To beat the cheapest unsettled price, another route would first have to leave the settled region at an equal or greater price, then somehow get cheaper. Nonnegative edges rule that out, so the cheapest vertex can be finalised.",
+  "whenToUse": [
+    "Roads or delays have different nonnegative costs and many destinations share one source.",
+    "The graph is dense or already stored as a matrix, making a linear scan for the next vertex practical.",
+    "For sparse adjacency lists, the same settling rule with a min-heap avoids scanning all vertices on each round."
+  ],
+  "steps": [
+    "Set the source price to zero and mark other distances unknown. In the matrix, −1 denotes a missing edge and 0 is a valid weight.",
+    "Among unsettled vertices with known distances, choose the vertex u with the smallest price. Stop if none remains.",
+    "Settle u and inspect its row. For each edge of weight w, replace dist[v] when dist[u] + w is cheaper or v has no price yet.",
+    "Repeat the selection. The direct price 7 for vertex 1 falls to 3 after settling vertex 2 at price 1.",
+    "Return the distances in vertex order, leaving unreachable entries at −1."
+  ],
+  "complexity": {
+    "worst": "O(V²)",
+    "space": "O(V)",
+    "note": "Auxiliary space excludes the V × V input matrix. With adjacency lists and a binary heap, lazy insertion takes O((V + E) log(V + E)) time."
+  },
+  "code": {
+    "python": "def distances(weight, source):\n    n = len(weight)\n    dist, settled = [-1] * n, [False] * n\n    dist[source] = 0\n    for _ in range(n):\n        u = min((i for i in range(n) if not settled[i] and dist[i] >= 0),\n                key=dist.__getitem__, default=None)\n        if u is None:\n            break\n        settled[u] = True\n        for v, w in enumerate(weight[u]):\n            if w >= 0 and (dist[v] < 0 or dist[u] + w < dist[v]):\n                dist[v] = dist[u] + w\n    return dist\n\nprint(*distances([[-1,7,1],[-1,-1,-1],[-1,2,-1]], 0))",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<long long> distances(const vector<vector<int>>& w, int source) {\n    int n = w.size();\n    vector<long long> d(n, -1);\n    vector<bool> settled(n);\n    d[source] = 0;\n    for (int step = 0; step < n; ++step) {\n        int u = -1;\n        for (int i = 0; i < n; ++i)\n            if (!settled[i] && d[i] >= 0 && (u < 0 || d[i] < d[u])) u = i;\n        if (u < 0) break;\n        settled[u] = true;\n        for (int v = 0; v < n; ++v) {\n            if (w[u][v] < 0) continue;\n            auto price = d[u] + w[u][v];\n            if (d[v] < 0 || price < d[v]) d[v] = price;\n        }\n    }\n    return d;\n}\nint main() {\n    for (auto x : distances({{-1,7,1},{-1,-1,-1},{-1,2,-1}}, 0)) cout << x << ' ';\n    cout << '\\n';\n}",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static long[] distances(int[][] w, int source) {\n        int n = w.length;\n        long[] d = new long[n];\n        Arrays.fill(d, -1);\n        d[source] = 0;\n        boolean[] settled = new boolean[n];\n        for (int step = 0; step < n; step++) {\n            int u = -1;\n            for (int i = 0; i < n; i++)\n                if (!settled[i] && d[i] >= 0 && (u < 0 || d[i] < d[u])) u = i;\n            if (u < 0) break;\n            settled[u] = true;\n            for (int v = 0; v < n; v++) {\n                if (w[u][v] < 0) continue;\n                long price = d[u] + w[u][v];\n                if (d[v] < 0 || price < d[v]) d[v] = price;\n            }\n        }\n        return d;\n    }\n    public static void main(String[] args) {\n        int[][] w = {{-1,7,1},{-1,-1,-1},{-1,2,-1}};\n        for (long x : distances(w, 0)) System.out.print(x + \" \");\n        System.out.println();\n    }\n}",
+    "javascript": "function distances(weight, source) {\n  const n = weight.length;\n  const d = Array(n).fill(-1);\n  const settled = Array(n).fill(false);\n  d[source] = 0;\n  for (let step = 0; step < n; step++) {\n    let u = -1;\n    for (let i = 0; i < n; i++) {\n      if (!settled[i] && d[i] >= 0 && (u < 0 || d[i] < d[u])) u = i;\n    }\n    if (u < 0) break;\n    settled[u] = true;\n    weight[u].forEach((w, v) => {\n      if (w >= 0 && (d[v] < 0 || d[u] + w < d[v])) d[v] = d[u] + w;\n    });\n  }\n  return d;\n}\nconsole.log(distances([[-1,7,1],[-1,-1,-1],[-1,2,-1]], 0).join(' '));",
+    "go": "package main\nimport \"fmt\"\n\nfunc distances(w [][]int64, source int) []int64 {\n    d := make([]int64, len(w))\n    for i := range d { d[i] = -1 }\n    settled := make([]bool, len(w))\n    d[source] = 0\n    for range w {\n        u := -1\n        for i, price := range d {\n            if !settled[i] && price >= 0 && (u < 0 || price < d[u]) { u = i }\n        }\n        if u < 0 { break }\n        settled[u] = true\n        for v, cost := range w[u] {\n            if cost >= 0 && (d[v] < 0 || d[u]+cost < d[v]) {\n                d[v] = d[u]+cost\n            }\n        }\n    }\n    return d\n}\nfunc main() {\n    w := [][]int64{{-1,7,1},{-1,-1,-1},{-1,2,-1}}\n    for _, x := range distances(w, 0) { fmt.Print(x, \" \") }\n    fmt.Println()\n}",
+    "rust": "fn distances(w: &[Vec<i64>], source: usize) -> Vec<i64> {\n    let mut d = vec![-1; w.len()];\n    let mut settled = vec![false; w.len()];\n    d[source] = 0;\n    for _ in 0..w.len() {\n        let next = (0..w.len()).filter(|&i| !settled[i] && d[i] >= 0)\n                              .min_by_key(|&i| d[i]);\n        let Some(u) = next else { break };\n        settled[u] = true;\n        for (v, &cost) in w[u].iter().enumerate() {\n            if cost >= 0 && (d[v] < 0 || d[u] + cost < d[v]) {\n                d[v] = d[u] + cost;\n            }\n        }\n    }\n    d\n}\nfn main() {\n    let w = [vec![-1,7,1],vec![-1,-1,-1],vec![-1,2,-1]];\n    for x in distances(&w, 0) { print!(\"{} \", x); }\n    println!();\n}"
+  },
+  "langNotes": {
+    "python": "min with default=None handles the moment only unreachable vertices remain.",
+    "cpp": "Use long long for route costs even when each individual edge fits in int.",
+    "java": "Adding an int weight to a long distance promotes the addition to long.",
+    "javascript": "Number represents integer sums exactly through Number.MAX_SAFE_INTEGER.",
+    "go": "Use int64 distances and check input bounds before adding costs.",
+    "rust": "min_by_key returns Option, naturally representing an empty frontier."
+  },
+  "pitfalls": [
+    "Finalising a vertex when first discovered freezes the direct price 7 in the example.",
+    "Using zero for a missing edge loses legitimate zero-cost roads.",
+    "A negative edge invalidates the settling proof even in a graph with no negative cycle.",
+    "With a lazy heap, discard entries whose stored price exceeds the current distance before scanning their edges."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Dijkstra's Shortest Path Algorithm | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Track how relaxation changes a tentative distance and compare the heap selection with a full vertex scan.",
+      "url": "https://www.youtube.com/watch?v=pSqmAO-m7Lk"
+    },
+    {
+      "kind": "read",
+      "title": "Dijkstra Algorithm",
+      "by": "CP-Algorithms",
+      "part": "Follow the proof for the first unmarked vertex and the dense-graph implementation.",
+      "url": "https://cp-algorithms.com/graph/dijkstra.html"
+    },
+    {
+      "kind": "read",
+      "title": "Dijkstra on sparse graphs",
+      "by": "CP-Algorithms",
+      "part": "Compare set and priority_queue implementations and locate the stale-entry check.",
+      "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html"
+    },
+    {
+      "kind": "do",
+      "title": "Single-source shortest paths",
+      "by": "VisuAlgo",
+      "part": "Choose Dijkstra and trace a vertex whose tentative distance decreases after discovery.",
+      "url": "https://visualgo.net/en/sssp"
+    },
+    {
+      "kind": "read",
+      "title": "Shortest paths",
+      "by": "Princeton Algorithms",
+      "part": "Read edge relaxation and DijkstraSP's use of an indexed priority queue.",
+      "url": "https://algs4.cs.princeton.edu/44sp/"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Network Delay Time",
+      "url": "https://leetcode.com/problems/network-delay-time/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Shortest Routes I",
+      "url": "https://cses.fi/problemset/task/1671",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Path With Minimum Effort",
+      "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Flight Discount",
+      "url": "https://cses.fi/problemset/task/1195",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "bfs",
+    "binary-heap",
+    "bellman-ford"
+  ]
+}

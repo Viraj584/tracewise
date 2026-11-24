@@ -1,0 +1,105 @@
+{
+  "id": "knapsack-01",
+  "summary": "Choose a subset of items of maximum total value under a weight limit, with each item available at most once.",
+  "intuition": "Place the current item beside a table built from earlier items. At capacity c, you can keep the old answer or reserve the item's weight and use the old answer for the remaining space. Reading capacities from large to small keeps that smaller cell on the previous item's row even when both rows share one array.",
+  "whenToUse": [
+    "Each object has one integer weight and a value, and splitting an object is forbidden.",
+    "The total weight may be below capacity and selecting nothing is allowed.",
+    "Capacity W is small enough for O(nW) updates even though enumerating 2ⁿ subsets is impractical."
+  ],
+  "steps": [
+    "Set best[c] to zero for every capacity from 0 through W, representing the empty selection.",
+    "Take the next item of weight w and value v. Scan capacity c from W down to w inclusive.",
+    "At each c, compare best[c] with v + best[c − w]. Keep the larger value.",
+    "For items (2, 3), (3, 4), (4, 5) and limit 5, the second item combines with the first for value 7.",
+    "Read best[W] after processing all items. To recover the chosen objects, retain decisions by item as well as capacity."
+  ],
+  "complexity": {
+    "worst": "O(nW)",
+    "space": "O(W)",
+    "note": "Weights and capacity are nonnegative integers. Time is pseudopolynomial in capacity. Values and their sums must fit the chosen numeric type."
+  },
+  "code": {
+    "python": "def knapsack(items, limit):\n    best = [0] * (limit + 1)\n    for weight, value in items:\n        # Smaller capacities still describe earlier items.\n        for c in range(limit, weight - 1, -1):\n            best[c] = max(best[c], best[c - weight] + value)\n    return best[limit]\n\nprint(knapsack([(2, 3), (3, 4), (4, 5)], 5))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nlong long knapsack(const vector<pair<int,int>>& items, int limit) {\n    vector<long long> best(limit+1);\n    for (auto [weight, value] : items)\n        for (int c = limit; c >= weight; --c)\n            best[c] = max(best[c], best[c-weight] + value);\n    return best[limit];\n}\nint main() {\n    cout << knapsack({{2,3},{3,4},{4,5}}, 5) << '\\n';\n}",
+    "java": "public class Main {\n    static long knapsack(int[][] items, int limit) {\n        long[] best = new long[limit+1];\n        for (int[] item : items) {\n            int weight = item[0], value = item[1];\n            for (int c = limit; c >= weight; c--)\n                best[c] = Math.max(best[c], best[c-weight] + value);\n        }\n        return best[limit];\n    }\n    public static void main(String[] args) {\n        int[][] items = {{2,3},{3,4},{4,5}};\n        System.out.println(knapsack(items, 5));\n    }\n}",
+    "javascript": "function knapsack(items, limit) {\n  const best = Array(limit + 1).fill(0);\n  for (const [weight, value] of items) {\n    for (let c = limit; c >= weight; c--) {\n      best[c] = Math.max(best[c], best[c-weight] + value);\n    }\n  }\n  return best[limit];\n}\nconsole.log(knapsack([[2,3],[3,4],[4,5]], 5));",
+    "go": "package main\nimport \"fmt\"\n\ntype Item struct { weight, value int }\n\nfunc knapsack(items []Item, limit int) int {\n    best := make([]int, limit+1)\n    for _, item := range items {\n        for c := limit; c >= item.weight; c-- {\n            take := best[c-item.weight] + item.value\n            if take > best[c] { best[c] = take }\n        }\n    }\n    return best[limit]\n}\nfunc main() {\n    fmt.Println(knapsack([]Item{{2,3},{3,4},{4,5}}, 5))\n}",
+    "rust": "fn knapsack(items: &[(usize, i64)], limit: usize) -> i64 {\n    let mut best = vec![0; limit+1];\n    for &(weight, value) in items {\n        for c in (weight..=limit).rev() {\n            best[c] = best[c].max(best[c-weight] + value);\n        }\n    }\n    best[limit]\n}\nfn main() {\n    println!(\"{}\", knapsack(&[(2,3),(3,4),(4,5)], 5));\n}"
+  },
+  "langNotes": {
+    "python": "range(limit, weight - 1, -1) includes the exact-fit capacity.",
+    "cpp": "A signed capacity counter terminates safely even for weight zero.",
+    "java": "Use long[] when total value can exceed Integer.MAX_VALUE.",
+    "javascript": "Destructure item pairs to keep weights separate from values.",
+    "go": "A struct with named fields makes the meaning of both integers explicit.",
+    "rust": "An inclusive reversed range avoids decrementing a usize below zero."
+  },
+  "pitfalls": [
+    "Scanning upward allows one (2, 3) item to fill capacity 4 twice.",
+    "Starting the update only when c > w skips the exact-fit case.",
+    "Zero-initialising every capacity is correct for an at-most limit. Exact fill needs unreachable markers.",
+    "Ranking items by value per unit weight can discard the best indivisible combination."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Knapsack Problem",
+      "by": "CP-Algorithms",
+      "part": "Read the 0-1 transition and the invariant immediately before the update of f[j].",
+      "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+    },
+    {
+      "kind": "watch",
+      "title": "4.5 0/1 Knapsack - Two Methods - Dynamic Programming",
+      "by": "Abdul Bari",
+      "part": "Follow the inclusion and exclusion choices, then trace the same choices in the table.",
+      "url": "https://www.youtube.com/watch?v=nLmhmB6NzcM"
+    },
+    {
+      "kind": "watch",
+      "title": "DP III: Parenthesization, Edit Distance, Knapsack",
+      "by": "MIT OpenCourseWare",
+      "part": "Use the knapsack segment at the end to distinguish polynomial input length from numeric capacity.",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "Read the knapsack section on possible subset sums and trace the descending one-row optimisation.",
+      "url": "https://cses.fi/book/book.pdf"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Knapsack 1",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_d",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Book Shop",
+      "url": "https://cses.fi/problemset/task/1158",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Partition Equal Subset Sum",
+      "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Knapsack 2",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_e",
+      "site": "AtCoder",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "coin-change",
+    "bitmask-dp",
+    "fibonacci-dp"
+  ]
+}

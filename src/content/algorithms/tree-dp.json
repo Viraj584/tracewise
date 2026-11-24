@@ -1,0 +1,110 @@
+{
+  "id": "tree-dp",
+  "summary": "Combines answers from disjoint child subtrees after fixing the decision at their parent.",
+  "intuition": "Imagine planning a party where a manager and their direct report cannot both attend. Once you decide whether the manager comes, each reporting branch can plan independently. Each branch sends back two numbers, its best attendance with its root present and its best with the root absent.",
+  "whenToUse": [
+    "A local restriction along each tree edge affects a global optimum.",
+    "Each branch can summarize what its parent needs in a small number of states.",
+    "You need answers for every root and can transfer a subtree contribution across an edge in a second pass."
+  ],
+  "steps": [
+    "Root the tree. The example stores parents in an array with each parent numbered before its children.",
+    "Initialize taking a vertex to one guest and skipping it to zero.",
+    "Process vertices in reverse order. Taking a parent forces each child to contribute its skip score.",
+    "Skipping a parent lets each child contribute the larger of its two scores.",
+    "Return the better root score. For parents [-1,0,0,1,1], guests 2, 3 and 4 can all attend."
+  ],
+  "complexity": {
+    "worst": "O(n)",
+    "space": "O(n)",
+    "note": "Every child contributes exactly once."
+  },
+  "code": {
+    "python": "def guests(parent):\n    take = [1] * len(parent)\n    skip = [0] * len(parent)\n    for v in range(len(parent) - 1, 0, -1):\n        p = parent[v]  # child scores are final\n        take[p] += skip[v]\n        skip[p] += max(take[v], skip[v])\n    return max(take[0], skip[0])\n\nprint(guests([-1, 0, 0, 1, 1]))\n",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nint guests(const vector<int>& parent) {\n    vector<int> take(parent.size(), 1), skip(parent.size());\n    for (int v = int(parent.size()) - 1; v > 0; --v) {\n        int p = parent[v]; // child scores are final\n        take[p] += skip[v];\n        skip[p] += max(take[v], skip[v]);\n    }\n    return max(take[0], skip[0]);\n}\nint main() { cout << guests({-1,0,0,1,1}) << '\\n'; }\n",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static int guests(int[] parent) {\n        int[] take = new int[parent.length], skip = new int[parent.length];\n        Arrays.fill(take, 1);\n        for (int v = parent.length - 1; v > 0; v--) {\n            int p = parent[v];\n            take[p] += skip[v]; // adjacent guests conflict\n            skip[p] += Math.max(take[v], skip[v]);\n        }\n        return Math.max(take[0], skip[0]);\n    }\n    public static void main(String[] args) {\n        System.out.println(guests(new int[]{-1,0,0,1,1}));\n    }\n}",
+    "javascript": "function guests(parent) {\n  const take = Array(parent.length).fill(1);\n  const skip = Array(parent.length).fill(0);\n  for (let v = parent.length - 1; v > 0; v--) {\n    const p = parent[v];\n    take[p] += skip[v]; // taking both endpoints is forbidden\n    skip[p] += Math.max(take[v], skip[v]);\n  }\n  return Math.max(take[0], skip[0]);\n}\nconsole.log(guests([-1,0,0,1,1]));",
+    "go": "package main\nimport \"fmt\"\nfunc guests(parent []int) int {\n    take, skip := make([]int,len(parent)), make([]int,len(parent))\n    for i := range take { take[i] = 1 }\n    for v := len(parent)-1; v > 0; v-- {\n        p := parent[v]\n        take[p] += skip[v] // child must stay home\n        skip[p] += max(take[v], skip[v])\n    }\n    return max(take[0], skip[0])\n}\nfunc main() { fmt.Println(guests([]int{-1,0,0,1,1})) }",
+    "rust": "fn guests(parent: &[isize]) -> usize {\n    let mut take = vec![1; parent.len()];\n    let mut skip = vec![0; parent.len()];\n    for v in (1..parent.len()).rev() {\n        let p = parent[v] as usize; // root sentinel is never visited\n        take[p] += skip[v];\n        let best = take[v].max(skip[v]);\n        skip[p] += best;\n    }\n    take[0].max(skip[0])\n}\nfn main() { println!(\"{}\", guests(&[-1,0,0,1,1])); }"
+  },
+  "langNotes": {
+    "python": "Reverse range iteration avoids recursion limits on tall trees.",
+    "cpp": "Convert the size to a signed index before iterating backward.",
+    "java": "Arrays.fill sets the take base case for every vertex.",
+    "javascript": "Two numeric arrays keep the states independent.",
+    "go": "The built-in max requires Go 1.21 or newer.",
+    "rust": "Convert only actual parents to usize when using a signed root sentinel."
+  },
+  "pitfalls": [
+    "Reverse vertex ID order requires parents to come first. Build a traversal order for arbitrary labels.",
+    "Adding the better child score when the parent attends can select both endpoints of an edge.",
+    "Counting independent sets uses products across branches. Maximizing attendance uses sums of scores."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Tree Matching (CSES) | DP on Trees | Dynamic Programming on Graphs | C++ DSA",
+      "url": "https://www.youtube.com/watch?v=7DpnnCufBAU",
+      "part": "Trace the change in the matching score when one parent-child edge is selected.",
+      "by": "Yash Poonia"
+    },
+    {
+      "kind": "read",
+      "title": "DP on Trees – Introduction",
+      "url": "https://usaco.guide/gold/dp-trees",
+      "part": "Trace the two Tree Matching states and identify which child may use the parent edge.",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Independent Set solution",
+      "url": "https://usaco.guide/problems/ac-independent-set/solution",
+      "part": "Compare the painted-white and painted-black transitions to the guest scores.",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "In Tree algorithms, follow the bottom-up computation of subtree sizes before reading about diameter.",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "DP on Trees – Solving for All Roots",
+      "url": "https://usaco.guide/gold/all-roots",
+      "part": "Trace how the best route outside a subtree reaches a child through its parent.",
+      "by": "USACO Guide"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Subordinates",
+      "url": "https://cses.fi/problemset/task/1674/",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Independent Set",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_p",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Tree Matching",
+      "url": "https://cses.fi/problemset/task/1130/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Tree Distances II",
+      "url": "https://cses.fi/problemset/task/1133/",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dfs",
+    "tree-traversal"
+  ]
+}

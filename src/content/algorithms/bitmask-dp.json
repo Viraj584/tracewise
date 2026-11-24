@@ -1,0 +1,105 @@
+{
+  "id": "bitmask-dp",
+  "summary": "Find a cheapest travelling-salesman tour by storing the best cost for each visited subset and final city.",
+  "intuition": "Two partial tours may reach the same city by different routes. If they also visited exactly the same cities, they have identical legal continuations, so you can discard the more expensive prefix. The mask remembers which cities are used, and the endpoint tells you the price of the next hop.",
+  "whenToUse": [
+    "A route must visit each city exactly once and return to its starting city.",
+    "The set is small enough to store n × 2ⁿ costs, while enumerating every permutation is too slow.",
+    "A future cost depends on the endpoint and remaining choices, independently of the earlier visit order."
+  ],
+  "steps": [
+    "Fix the starting city at 0. Bit v in mask represents city v, so initialise best[1][0] to zero and all other entries to infinity.",
+    "Visit masks in increasing numeric order. Adding a previously clear bit always produces a larger mask.",
+    "From each reachable endpoint u, try each unvisited v. Add the u-to-v fare and minimise best[mask | (1 << v)][v].",
+    "When all bits are set, add the return fare from each possible endpoint to 0 before taking the minimum.",
+    "With the example fares, 0 → 2 → 1 → 0 costs 2 + 1 + 2 = 5, beating the opposite tour at 9 + 3 + 7 = 19."
+  ],
+  "complexity": {
+    "worst": "O(n² × 2ⁿ)",
+    "space": "O(n × 2ⁿ)",
+    "note": "The example assumes a complete directed cost matrix, a zero diagonal and finite nonnegative integer costs. At n = 20 the table alone already has 20,971,520 entries."
+  },
+  "code": {
+    "python": "from math import inf\n\ndef tour(fare):\n    n = len(fare)\n    size = 1 << n\n    best = [[inf] * n for _ in range(size)]\n    best[1][0] = 0\n    for mask in range(1, size, 2):  # Only masks containing the start.\n        for u, cost in enumerate(best[mask]):\n            if cost == inf:\n                continue\n            for v in range(1, n):\n                bit = 1 << v\n                if mask & bit == 0:\n                    row = best[mask | bit]\n                    row[v] = min(row[v], cost + fare[u][v])\n    return min(best[-1][u] + fare[u][0] for u in range(n))\n\nprint(tour([[0,9,2],[2,0,3],[7,1,0]]))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <limits>\n#include <vector>\nusing namespace std;\n\nlong long tour(const vector<vector<int>>& fare) {\n    int n = fare.size(), size = 1 << n;\n    const auto inf = numeric_limits<long long>::max();\n    vector<vector<long long>> best(size, vector<long long>(n, inf));\n    best[1][0] = 0;\n    for (int mask = 1; mask < size; mask += 2) {\n        for (int u = 0; u < n; ++u) {\n            if (best[mask][u] == inf) continue;\n            for (int v = 1; v < n; ++v) {\n                int bit = 1 << v;\n                if (mask & bit) continue;\n                auto& next = best[mask | bit][v];\n                next = min(next, best[mask][u] + fare[u][v]);\n            }\n        }\n    }\n    auto answer = inf;\n    for (int u = 0; u < n; ++u)\n        if (best.back()[u] != inf) answer = min(answer, best.back()[u] + fare[u][0]);\n    return answer;\n}\nint main() { cout << tour({{0,9,2},{2,0,3},{7,1,0}}) << '\\n'; }",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static long tour(int[][] fare) {\n        int n = fare.length, size = 1 << n;\n        long[][] best = new long[size][n];\n        for (long[] row : best) Arrays.fill(row, Long.MAX_VALUE);\n        best[1][0] = 0;\n        for (int mask = 1; mask < size; mask += 2) {\n            for (int u = 0; u < n; u++) {\n                if (best[mask][u] == Long.MAX_VALUE) continue;\n                for (int v = 1; v < n; v++) {\n                    int bit = 1 << v;\n                    if ((mask & bit) != 0) continue;\n                    int next = mask | bit;\n                    best[next][v] = Math.min(best[next][v], best[mask][u] + fare[u][v]);\n                }\n            }\n        }\n        long answer = Long.MAX_VALUE;\n        for (int u = 0; u < n; u++)\n            if (best[size-1][u] != Long.MAX_VALUE)\n                answer = Math.min(answer, best[size-1][u] + fare[u][0]);\n        return answer;\n    }\n    public static void main(String[] args) {\n        int[][] fare = {{0,9,2},{2,0,3},{7,1,0}};\n        System.out.println(tour(fare));\n    }\n}",
+    "javascript": "function tour(fare) {\n  const n = fare.length, size = 1 << n;\n  const best = Array.from({length: size}, () => Array(n).fill(Infinity));\n  best[1][0] = 0;\n  for (let mask = 1; mask < size; mask += 2) {\n    for (let u = 0; u < n; u++) {\n      const cost = best[mask][u];\n      if (cost === Infinity) continue;\n      for (let v = 1; v < n; v++) {\n        const bit = 1 << v;\n        if (mask & bit) continue;\n        const next = best[mask | bit];\n        next[v] = Math.min(next[v], cost + fare[u][v]);\n      }\n    }\n  }\n  return Math.min(...best[size-1].map((cost, u) => cost + fare[u][0]));\n}\nconsole.log(tour([[0,9,2],[2,0,3],[7,1,0]]));",
+    "go": "package main\nimport \"fmt\"\n\nfunc tour(fare [][]int) int {\n    n := len(fare)\n    size := 1 << n\n    best := make([][]int, size)\n    for mask := range best {\n        best[mask] = make([]int, n)\n        for u := range best[mask] { best[mask][u] = -1 }\n    }\n    best[1][0] = 0\n    for mask := 1; mask < size; mask += 2 {\n        for u, cost := range best[mask] {\n            if cost < 0 { continue }\n            for v := 1; v < n; v++ {\n                bit := 1 << v\n                if mask & bit != 0 { continue }\n                row := best[mask | bit]\n                candidate := cost + fare[u][v]\n                if row[v] < 0 || candidate < row[v] { row[v] = candidate }\n            }\n        }\n    }\n    answer := -1\n    for u, cost := range best[size-1] {\n        if cost < 0 { continue }\n        total := cost + fare[u][0]\n        if answer < 0 || total < answer { answer = total }\n    }\n    return answer\n}\nfunc main() { fmt.Println(tour([][]int{{0,9,2},{2,0,3},{7,1,0}})) }",
+    "rust": "fn tour(fare: &[Vec<u64>]) -> u64 {\n    let n = fare.len();\n    let size = 1usize << n;\n    let mut best = vec![vec![u64::MAX; n]; size];\n    best[1][0] = 0;\n    for mask in (1..size).step_by(2) {\n        for u in 0..n {\n            let cost = best[mask][u];\n            if cost == u64::MAX { continue; }\n            for v in 1..n {\n                let bit = 1 << v;\n                if mask & bit != 0 { continue; }\n                let next = &mut best[mask | bit][v];\n                *next = (*next).min(cost + fare[u][v]);\n            }\n        }\n    }\n    (0..n).filter(|&u| best[size-1][u] != u64::MAX)\n          .map(|u| best[size-1][u] + fare[u][0]).min().unwrap()\n}\nfn main() {\n    let fare = [vec![0,9,2],vec![2,0,3],vec![7,1,0]];\n    println!(\"{}\", tour(&fare));\n}"
+  },
+  "langNotes": {
+    "python": "Allocate an independent list for each mask so updating one subset never changes another.",
+    "cpp": "Skip the infinity sentinel before adding edge costs to avoid signed overflow.",
+    "java": "An int mask requires n below 31, and table memory becomes limiting much earlier.",
+    "javascript": "Bitwise shifts use 32-bit signed integers. Keep n small and ensure tour costs fit Number's exact range.",
+    "go": "A −1 sentinel works because all fares in this version are nonnegative.",
+    "rust": "Copy the source cost before taking a mutable reference to the destination cell."
+  },
+  "pitfalls": [
+    "Keeping only one best cost per subset merges endpoints with different onward fares.",
+    "Finishing at the cheapest full-mask entry omits the return journey.",
+    "Initialising best[0][0] permits a state that ends at an unvisited city.",
+    "With absent edges, skip the missing transition and check that a final return edge exists before adding it."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Traveling Salesman Problem | Dynamic Programming | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Follow the endpoint-and-subset recurrence and the final edge that closes the tour.",
+      "url": "https://www.youtube.com/watch?v=cY4HiiFHO1o"
+    },
+    {
+      "kind": "read",
+      "title": "Bitmask DP",
+      "by": "USACO Guide",
+      "part": "Trace Hamiltonian Flights and compare its sum over endpoints with the minimum-cost tour transition.",
+      "url": "https://usaco.guide/gold/dp-bitmasks"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "In Bit manipulation, trace the subset representation and use membership and union to express the next city.",
+      "url": "https://cses.fi/book/book.pdf"
+    },
+    {
+      "kind": "watch",
+      "title": "Travelling Salesman Problem source code | Dynamic Programming | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Inspect subset enumeration and the separate final scan that accounts for the return to the start.",
+      "url": "https://www.youtube.com/watch?v=udEe7Cv3DqU"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Matching",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_o",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Booster",
+      "url": "https://atcoder.jp/contests/abc274/tasks/abc274_e",
+      "site": "AtCoder",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Hamiltonian Flights",
+      "url": "https://cses.fi/problemset/task/1690",
+      "site": "CSES",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Shortest Path Visiting All Nodes",
+      "url": "https://leetcode.com/problems/shortest-path-visiting-all-nodes/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "knapsack-01",
+    "bfs",
+    "subsets-permutations"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "lis",
+  "summary": "Find the length of a longest strictly increasing subsequence by keeping the smallest achievable tail for each length.",
+  "intuition": "Between two increasing subsequences of equal length, the one ending lower can accept every future value the higher one can. Keep only that smallest tail for each length. These tails increase with length, so one binary search locates the only entry a new value can improve.",
+  "whenToUse": [
+    "Elements can be skipped but the original order must be preserved.",
+    "You need the longest chain with strictly increasing values, and quadratic comparisons are too costly.",
+    "Pairs can be ordered by one coordinate and reduced to a chain in the other, with careful tie handling."
+  ],
+  "steps": [
+    "Start with an empty tails array, where tails[k] represents a subsequence of length k + 1.",
+    "For each x, find the first tail greater than or equal to x. Every earlier tail is small enough to precede x.",
+    "Replace that tail with x, or append x if all tails are smaller.",
+    "On [3, 5, 2, 2, 4], the two 2s both occupy slot zero, and 4 replaces 5. The answer is the number of slots, 2.",
+    "To return an actual subsequence, also record the predecessor index for each element and the ending index for each length."
+  ],
+  "complexity": {
+    "best": "O(n) when the tails array stays bounded",
+    "worst": "O(n log n)",
+    "space": "O(L)",
+    "note": "L is the LIS length. Each element takes O(log(L + 1)) comparisons."
+  },
+  "code": {
+    "python": "from bisect import bisect_left\n\ndef lis_length(values):\n    tails = []\n    for x in values:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n\nprint(lis_length([3, 5, 2, 2, 4]))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nsize_t lisLength(const vector<int>& values) {\n    vector<int> tails;\n    for (int x : values) {\n        auto it = lower_bound(tails.begin(), tails.end(), x);\n        if (it == tails.end()) tails.push_back(x);\n        else *it = x;\n    }\n    return tails.size();\n}\nint main() {\n    cout << lisLength({3, 5, 2, 2, 4}) << '\\n';\n}",
+    "java": "import java.util.ArrayList;\npublic class Main {\n    static int lisLength(int[] values) {\n        ArrayList<Integer> tails = new ArrayList<>();\n        for (int x : values) {\n            int lo = 0, hi = tails.size();\n            while (lo < hi) {\n                int mid = lo + (hi-lo)/2;\n                if (tails.get(mid) < x) lo = mid + 1;\n                else hi = mid;\n            }\n            if (lo == tails.size()) tails.add(x);\n            else tails.set(lo, x);\n        }\n        return tails.size();\n    }\n    public static void main(String[] args) {\n        System.out.println(lisLength(new int[]{3,5,2,2,4}));\n    }\n}",
+    "javascript": "function lisLength(values) {\n  const tails = [];\n  for (const x of values) {\n    let lo = 0, hi = tails.length;\n    while (lo < hi) {\n      const mid = lo + Math.floor((hi - lo) / 2);\n      if (tails[mid] < x) lo = mid + 1;\n      else hi = mid;\n    }\n    tails[lo] = x; // Writing at length appends one new tail.\n  }\n  return tails.length;\n}\nconsole.log(lisLength([3,5,2,2,4]));",
+    "go": "package main\nimport (\n    \"fmt\"\n    \"sort\"\n)\n\nfunc lisLength(values []int) int {\n    tails := []int{}\n    for _, x := range values {\n        i := sort.SearchInts(tails, x)\n        if i == len(tails) {\n            tails = append(tails, x)\n        } else {\n            tails[i] = x\n        }\n    }\n    return len(tails)\n}\nfunc main() {\n    fmt.Println(lisLength([]int{3,5,2,2,4}))\n}",
+    "rust": "fn lis_length(values: &[i32]) -> usize {\n    let mut tails = Vec::new();\n    for &x in values {\n        let i = tails.partition_point(|&tail| tail < x);\n        if i == tails.len() {\n            tails.push(x);\n        } else {\n            tails[i] = x;\n        }\n    }\n    tails.len()\n}\nfn main() {\n    println!(\"{}\", lis_length(&[3,5,2,2,4]));\n}"
+  },
+  "langNotes": {
+    "python": "bisect_left finds the replacement index. insort would shift and retain dominated tails.",
+    "cpp": "lower_bound on a vector locates the first tail >= x in logarithmic time.",
+    "java": "ArrayList.set overwrites a tail, while add(index, x) shifts later entries.",
+    "javascript": "Assigning at tails.length appends without introducing a gap.",
+    "go": "sort.SearchInts returns len(tails) when every entry is smaller.",
+    "rust": "partition_point counts the leading entries strictly below x."
+  },
+  "pitfalls": [
+    "Using the first tail strictly greater than x lets equal values extend the length.",
+    "The final tails need not occur in input order. For [3, 5, 1], tails is [1, 5] although 1 comes last.",
+    "Sorting the original sequence destroys the order constraint.",
+    "For nested pairs that must strictly increase in both coordinates, equal first coordinates need descending second-coordinate order before LIS."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Longest increasing subsequence",
+      "by": "CP-Algorithms",
+      "part": "Start with the quadratic ending-at-i recurrence and compare the minimum-last-value formulation and reconstruction.",
+      "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html"
+    },
+    {
+      "kind": "read",
+      "title": "Longest Increasing Subsequence",
+      "by": "USACO Guide",
+      "part": "Trace the binary-search solution and its definition of the minimum ending element for each length.",
+      "url": "https://usaco.guide/gold/lis"
+    },
+    {
+      "kind": "watch",
+      "title": "Longest Increasing Subsequence - Dynamic Programming - Leetcode 300",
+      "by": "NeetCode",
+      "part": "Trace the quadratic DP to see what information the faster tails representation compresses.",
+      "url": "https://www.youtube.com/watch?v=cjWnW0hdF1Y"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer’s Handbook",
+      "by": "Antti Laaksonen",
+      "part": "In Longest increasing subsequence, work through the ending-at-index example before implementing binary search.",
+      "url": "https://cses.fi/book/book.pdf"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Longest Increasing Subsequence",
+      "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Increasing Subsequence",
+      "url": "https://cses.fi/problemset/task/1145",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Number of Longest Increasing Subsequence",
+      "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Russian Doll Envelopes",
+      "url": "https://leetcode.com/problems/russian-doll-envelopes/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "binary-search",
+    "lcs",
+    "fibonacci-dp"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "modular-inverse",
+  "summary": "Finds the residue that multiplies a number to one modulo m whenever the number and m are coprime.",
+  "intuition": "On a clock with eleven positions, four steps of size three land at one. Finding that step count means solving 3x + 11y = 1. Euclid's algorithm can keep the coefficients as it finds the gcd, so it either produces x or explains why reaching one is impossible.",
+  "whenToUse": [
+    "A congruence ax ≡ b needs division by a with gcd(a,m)=1.",
+    "Binomial coefficients modulo a prime need inverse factorials for denominators below that prime.",
+    "The modulus may be composite, so a prime-only exponent formula cannot be assumed."
+  ],
+  "steps": [
+    "For m>1, reduce a into [0,m). Begin with remainders m and a, whose coefficients of a are zero and one.",
+    "Compute the Euclidean quotient q. Replace the remainders by the second remainder and the first minus q times the second.",
+    "Apply the same update to the coefficient pair. Each remainder remains congruent to its coefficient times a modulo m.",
+    "When the second remainder reaches zero, the first is the gcd. If it exceeds one, return the absence marker −1.",
+    "Otherwise normalize the first coefficient into [0,m). For 3 modulo 11 this gives 4. For 6 modulo 9 the gcd is 3 so no inverse exists."
+  ],
+  "complexity": {
+    "worst": "O(log m)",
+    "space": "O(1) words",
+    "note": "The examples use m from 2 through 2³¹−1 and signed 64-bit intermediates or arbitrary precision."
+  },
+  "code": {
+    "python": "def inverse(a, m):\n    r, s = m, a % m\n    x, y = 0, 1  # coefficients of a\n    while s:\n        q = r // s\n        r, s = s, r - q*s\n        x, y = y, x - q*y\n    return x % m if r == 1 else -1\n\nprint(inverse(3, 11), inverse(6, 9))",
+    "cpp": "#include <iostream>\nlong long inverse(long long a, long long m) {\n    long long r=m, s=(a%m+m)%m, x=0, y=1;\n    while (s) {\n        long long q=r/s, nextR=r-q*s, nextX=x-q*y;\n        r=s; s=nextR;\n        x=y; y=nextX; // keep coefficient updates in sync\n    }\n    return r==1 ? (x%m+m)%m : -1;\n}\nint main() { std::cout << inverse(3,11) << ' ' << inverse(6,9) << '\\n'; }",
+    "java": "public class Main {\n    static long inverse(long a, long m) {\n        long r=m, s=Math.floorMod(a,m), x=0, y=1;\n        while (s!=0) {\n            long q=r/s, nextR=r-q*s, nextX=x-q*y;\n            r=s; s=nextR;\n            x=y; y=nextX; // coefficients of a\n        }\n        return r==1 ? Math.floorMod(x,m) : -1;\n    }\n    public static void main(String[] args) {\n        System.out.println(inverse(3,11)+\" \"+inverse(6,9));\n    }\n}",
+    "javascript": "function inverse(a,m) {\n  let r=m, s=(a%m+m)%m, x=0n, y=1n;\n  while (s) {\n    const q=r/s;\n    [r,s]=[s,r-q*s];\n    [x,y]=[y,x-q*y]; // same row operation on coefficients\n  }\n  return r===1n ? (x%m+m)%m : -1n;\n}\nconsole.log(String(inverse(3n,11n)),String(inverse(6n,9n)));",
+    "go": "package main\nimport \"fmt\"\nfunc inverse(a,m int64) int64 {\n    r,s:=m,(a%m+m)%m\n    x,y:=int64(0),int64(1)\n    for s!=0 {\n        q:=r/s\n        r,s=s,r-q*s\n        x,y=y,x-q*y // preserve each remainder's coefficient\n    }\n    if r!=1 { return -1 }\n    return (x%m+m)%m\n}\nfunc main() { fmt.Println(inverse(3,11),inverse(6,9)) }",
+    "rust": "fn inverse(a: i64, m: i64) -> Option<i64> {\n    let (mut r,mut s)=(m,a.rem_euclid(m));\n    let (mut x,mut y)=(0,1);\n    while s!=0 {\n        let q=r/s;\n        (r,s)=(s,r-q*s);\n        (x,y)=(y,x-q*y); // update matching coefficients\n    }\n    (r==1).then(|| x.rem_euclid(m))\n}\nfn main() {\n    println!(\"{} {}\",inverse(3,11).unwrap_or(-1),inverse(6,9).unwrap_or(-1));\n}"
+  },
+  "langNotes": {
+    "python": "pow(a,-1,m) returns the inverse or raises ValueError for noncoprime inputs.",
+    "cpp": "Signed remainder may be negative. Normalize before returning the coefficient.",
+    "java": "Math.floorMod normalizes a negative coefficient with a positive modulus.",
+    "javascript": "BigInt division gives the Euclidean quotient for the normalized nonnegative remainders.",
+    "go": "math/big.Int.ModInverse returns nil when the inverse is absent.",
+    "rust": "Option separates failure from a valid residue and rem_euclid normalizes the result."
+  },
+  "pitfalls": [
+    "Using a^(m−2) for composite m can fail even when a has an inverse.",
+    "Returning the coefficient associated with the zero remainder discards the Bézout coefficient you need.",
+    "Ordinary integer division of two residues truncates before modular reduction.",
+    "If factorial n! contains the modulus as a factor, its inverse does not exist. Inverse-factorial lookup needs a valid input range."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Lecture 10: Modular Arithmetic",
+      "url": "https://www.youtube.com/watch?v=wkmDtvO222A",
+      "part": "Follow the use of Bézout coefficients to explain division by a residue coprime to the modulus.",
+      "by": "MIT OpenCourseWare"
+    },
+    {
+      "kind": "read",
+      "title": "Modular Multiplicative Inverse",
+      "url": "https://cp-algorithms.com/algebra/module-inverse.html",
+      "part": "Compare extended Euclid with the prime-modulus exponent formula and check their preconditions.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Extended Euclidean Algorithm",
+      "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
+      "part": "Trace the iterative coefficient invariants through one division.",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "In Number theory, read Modular inverse and use it to replace division in modular arithmetic.",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Binomial Coefficients",
+      "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html",
+      "part": "Read the prime modulus case and derive the inverse-factorial lookup for k and n−k.",
+      "by": "CP-Algorithms"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Throne",
+      "url": "https://atcoder.jp/contests/abc186/tasks/abc186_e",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Binomial Coefficients",
+      "url": "https://cses.fi/problemset/task/1079/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Creating Strings II",
+      "url": "https://cses.fi/problemset/task/1715/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Distributing Apples",
+      "url": "https://cses.fi/problemset/task/1716/",
+      "site": "CSES",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "gcd",
+    "fast-power"
+  ]
+}

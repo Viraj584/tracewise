@@ -1,0 +1,112 @@
+{
+  "id": "shell-sort",
+  "summary": "Sorts in place by insertion-sorting interleaved subsequences at progressively shorter gaps.",
+  "intuition": "In ordinary insertion sort, a small item near the end can travel only one slot per shift. With gap four it can cross four positions at once, moving among indices with the same remainder modulo four. Shorter gaps then refine that rough ordering until a final ordinary insertion pass settles the whole array.",
+  "whenToUse": [
+    "You want an in-place comparison sort with only a few lines of bookkeeping.",
+    "An input has distant out-of-order items that make straight insertion sort expensive.",
+    "You are studying how the gap schedule affects comparisons and moves on moderately sized arrays."
+  ],
+  "steps": [
+    "Start with gap equal to half the length, rounded down.",
+    "For each index i from gap to the end, save the value at i and leave a hole there.",
+    "While a predecessor one gap behind exists and is larger, shift it into the hole and move the hole back by gap.",
+    "Drop the saved value into the hole. After the pass, each chain of indices separated by gap is sorted.",
+    "Halve the gap with integer division. Finish after the gap-one pass, when all positions form one chain."
+  ],
+  "complexity": {
+    "best": "O(n log n)",
+    "worst": "O(n²)",
+    "space": "O(1)",
+    "note": "These bounds apply to the halving gaps used here. Even sorted input is visited for each gap. Other sequences have different bounds."
+  },
+  "code": {
+    "python": "def shell_sort(a):\n    gap = len(a) // 2\n    while gap:\n        for i in range(gap, len(a)):\n            x, j = a[i], i\n            while j >= gap and a[j - gap] > x:\n                a[j] = a[j - gap]\n                j -= gap\n            a[j] = x  # close the hole in this chain\n        gap //= 2\n\na = [9, 1, 7, 3, 2]\nshell_sort(a)\nprint(*a)",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nvoid shellSort(vector<int>& a) {\n    for (size_t gap = a.size() / 2; gap > 0; gap /= 2) {\n        for (size_t i = gap; i < a.size(); ++i) {\n            int x = a[i];\n            size_t j = i;\n            while (j >= gap && a[j - gap] > x) {\n                a[j] = a[j - gap];\n                j -= gap;\n            }\n            a[j] = x;  // close the hole\n        }\n    }\n}\nint main() {\n    vector<int> a{9, 1, 7, 3, 2};\n    shellSort(a);\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
+    "javascript": "function shellSort(a) {\n  for (let gap = Math.floor(a.length / 2); gap > 0; gap = Math.floor(gap / 2)) {\n    for (let i = gap; i < a.length; i++) {\n      const x = a[i];\n      let j = i;\n      while (j >= gap && a[j - gap] > x) {\n        a[j] = a[j - gap];\n        j -= gap;\n      }\n      a[j] = x; // finish this gapped insertion\n    }\n  }\n}\nconst a = [9, 1, 7, 3, 2];\nshellSort(a);\nconsole.log(a.join(' '));",
+    "java": "public class Main {\n    static void shellSort(int[] a) {\n        for (int gap = a.length / 2; gap > 0; gap /= 2) {\n            for (int i = gap; i < a.length; i++) {\n                int x = a[i], j = i;\n                while (j >= gap && a[j - gap] > x) {\n                    a[j] = a[j - gap];\n                    j -= gap;\n                }\n                a[j] = x;\n            }\n        }\n    }\n    public static void main(String[] args) {\n        int[] a = {9, 1, 7, 3, 2};\n        shellSort(a);\n        for (int i = 0; i < a.length; i++) System.out.print((i == 0 ? \"\" : \" \") + a[i]);\n        System.out.println();\n    }\n}\n",
+    "go": "package main\nimport \"fmt\"\nfunc shellSort(a []int) {\n    for gap:=len(a)/2;gap>0;gap/=2 {\n        for i:=gap;i<len(a);i++ {\n            x,j:=a[i],i\n            for j>=gap && a[j-gap]>x {\n                a[j]=a[j-gap]\n                j-=gap\n            }\n            a[j]=x\n        }\n    }\n}\nfunc main() {\n    a:=[]int{9,1,7,3,2}\n    shellSort(a)\n    for i,x:=range a { if i>0 { fmt.Print(\" \") }; fmt.Print(x) }\n    fmt.Println()\n}",
+    "rust": "fn shell_sort(a: &mut [i32]) {\n    let mut gap = a.len()/2;\n    while gap > 0 {\n        for i in gap..a.len() {\n            let x = a[i];\n            let mut j = i;\n            while j >= gap && a[j-gap] > x {\n                a[j] = a[j-gap];\n                j -= gap;\n            }\n            a[j] = x;\n        }\n        gap /= 2;\n    }\n}\nfn main() {\n    let mut a = [9,1,7,3,2];\n    shell_sort(&mut a);\n    println!(\"{}\", a.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+  },
+  "langNotes": {
+    "python": "Check j >= gap first. Negative list indices otherwise wrap to the end.",
+    "cpp": "size_t subtraction wraps when j < gap, so guard before indexing.",
+    "java": "Integer division of the gap reaches zero naturally.",
+    "javascript": "Math.floor is necessary because / produces fractional values.",
+    "go": "The slice argument shares storage with its caller.",
+    "rust": "Use a mutable slice so the same function sorts a Vec or an array."
+  },
+  "pitfalls": [
+    "Decrementing j by one compares across chains and breaks the gapped insertion.",
+    "Looping over only multiples of gap sorts just the chain starting at index zero.",
+    "Stopping before gap one leaves separately sorted chains. Long-distance shifts can also reverse equal records."
+  ],
+  "related": [
+    "insertion-sort",
+    "heap-sort",
+    "selection-sort"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Elementary sorts",
+      "by": "Princeton Algorithms",
+      "part": "Under Shellsort, trace h-sorting and compare the 3h+1 increments with halving.",
+      "url": "https://algs4.cs.princeton.edu/21elementary/"
+    },
+    {
+      "kind": "read",
+      "title": "Shell.java",
+      "by": "Princeton Algorithms",
+      "part": "Inspect the inner loop's j -= h and the construction of the largest initial increment.",
+      "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/Shell.java"
+    },
+    {
+      "kind": "do",
+      "title": "Comparison sorting",
+      "by": "David Galles, USFCA",
+      "part": "Choose Shell Sort and step until the first gap reduction.",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html"
+    },
+    {
+      "kind": "read",
+      "title": "Elementary sorts lecture slides",
+      "by": "Princeton Algorithms",
+      "part": "Follow the h-sorted array snapshots in the Shellsort portion.",
+      "url": "https://algs4.cs.princeton.edu/lectures/keynote/21ElementarySorts-2x2.pdf"
+    },
+    {
+      "kind": "watch",
+      "title": "Sorting Algorithms: Shell Sort",
+      "by": "CompilerStuck",
+      "part": "Follow the disparity-circle visualization from the first long jumps to the final short movements.",
+      "url": "https://www.youtube.com/watch?v=5vZdclUAaAg"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Height Checker",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/height-checker/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Minimum Absolute Difference",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/minimum-absolute-difference/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Can Make Arithmetic Progression From Sequence",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Sort the People",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/sort-the-people/",
+      "site": "LeetCode"
+    }
+  ]
+}

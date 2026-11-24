@@ -1,0 +1,107 @@
+{
+  "id": "dynamic-array",
+  "summary": "Maintains an indexable sequence whose backing array grows geometrically as new items arrive.",
+  "intuition": "Keep two numbers on the board: how many seats are occupied and how many seats exist. Appending uses the first empty seat until the row fills, then everyone moves to a row twice as large. The long run of cheap appends before each move pays for copying the old row.",
+  "whenToUse": [
+    "You need constant-time access by numeric index and do not know the final length.",
+    "Most insertions and removals happen at the back of the sequence.",
+    "A rare linear-time growth operation is acceptable, and contiguous storage helps scans."
+  ],
+  "steps": [
+    "Start with length zero and one slot of capacity. Live elements occupy indices below length.",
+    "Before appending, compare length with capacity. If they match, allocate twice the capacity and copy the live prefix.",
+    "Write the new element at index length and increase length by one.",
+    "Append 7, 4 and 9. The capacities after the three writes are 1, 2 and 4, while the final live prefix contains just three elements.",
+    "For indexed reads, check against logical length. An allocated but unused slot represents no element."
+  ],
+  "complexity": {
+    "best": "O(1) append",
+    "average": "O(1) amortized append",
+    "worst": "O(n) resizing append",
+    "space": "O(n)",
+    "note": "Across n appends, the numbers of elements copied form 1 + 2 + 4 + … < 2n. This bound covers every append sequence. Indexed reads take O(1), and middle insertion shifts a suffix."
+  },
+  "code": {
+    "python": "class DynamicArray:\n    def __init__(self):\n        self.buffer = [None]\n        self.size = 0\n\n    def append(self, value):\n        if self.size == len(self.buffer):\n            larger = [None] * (2 * self.size)\n            larger[:self.size] = self.buffer\n            self.buffer = larger\n        self.buffer[self.size] = value\n        self.size += 1\n\na = DynamicArray()\nfor value in [7, 4, 9]:\n    a.append(value)\nprint(a.size, len(a.buffer), a.buffer[2])",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct DynamicArray {\n    vector<int> buffer = vector<int>(1);\n    size_t size = 0;\n    void append(int value) {\n        if (size == buffer.size()) {\n            vector<int> larger(2 * size);\n            copy(buffer.begin(), buffer.end(), larger.begin());\n            buffer.swap(larger);\n        }\n        buffer[size++] = value;\n    }\n};\nint main() {\n    DynamicArray a;\n    for (int x : {7, 4, 9}) a.append(x);\n    cout << a.size << ' ' << a.buffer.size() << ' ' << a.buffer[2] << '\\n';\n}\n",
+    "java": "import java.util.Arrays;\npublic class Main {\n    static class DynamicArray {\n        int[] buffer = new int[1];\n        int size;\n        void append(int value) {\n            if (size == buffer.length)\n                buffer = Arrays.copyOf(buffer, 2 * size);\n            buffer[size++] = value;\n        }\n    }\n    public static void main(String[] args) {\n        DynamicArray a = new DynamicArray();\n        for (int x : new int[] {7, 4, 9}) a.append(x);\n        System.out.println(a.size + \" \" + a.buffer.length + \" \" + a.buffer[2]);\n    }\n}\n",
+    "javascript": "class DynamicArray {\n  buffer = Array(1);\n  size = 0;\n  append(value) {\n    if (this.size === this.buffer.length) {\n      const larger = Array(2 * this.size);\n      for (let i = 0; i < this.size; i++) larger[i] = this.buffer[i];\n      this.buffer = larger;\n    }\n    this.buffer[this.size++] = value;\n  }\n}\nconst a = new DynamicArray();\nfor (const x of [7, 4, 9]) a.append(x);\nconsole.log(a.size, a.buffer.length, a.buffer[2]);",
+    "go": "package main\nimport \"fmt\"\ntype DynamicArray struct {\n    buffer []int\n    size int\n}\nfunc (a *DynamicArray) Append(x int) {\n    if a.size==len(a.buffer) {\n        capacity:=2*a.size\n        if capacity==0 { capacity=1 }\n        larger:=make([]int,capacity)\n        copy(larger,a.buffer)\n        a.buffer=larger\n    }\n    a.buffer[a.size]=x\n    a.size++\n}\nfunc main() {\n    var a DynamicArray\n    for _,x:=range []int{7,4,9} { a.Append(x) }\n    fmt.Println(a.size,len(a.buffer),a.buffer[2])\n}",
+    "rust": "struct DynamicArray {\n    buffer: Vec<i32>,\n    size: usize,\n}\nimpl DynamicArray {\n    fn append(&mut self, x: i32) {\n        if self.size == self.buffer.len() {\n            let mut larger = vec![0; 2*self.size];\n            larger[..self.size].copy_from_slice(&self.buffer);\n            self.buffer = larger;\n        }\n        self.buffer[self.size] = x;\n        self.size += 1;\n    }\n}\nfn main() {\n    let mut a = DynamicArray { buffer: vec![0], size: 0 };\n    for &x in &[7,4,9] { a.append(x); }\n    println!(\"{} {} {}\", a.size, a.buffer.len(), a.buffer[2]);\n}"
+  },
+  "langNotes": {
+    "python": "A list already grows on append. Explicit slots here make spare capacity visible.",
+    "cpp": "vector::reserve creates capacity but leaves size unchanged. Indexing reserved-only slots is invalid.",
+    "java": "ArrayList handles growth for objects. Arrays.copyOf illustrates the backing-array move for primitive ints.",
+    "javascript": "Array.length can include empty slots. Keep a separate live count for this exercise.",
+    "go": "Built-in append can replace the backing array. Assign its returned slice.",
+    "rust": "Vec::with_capacity leaves len at zero. Use push to initialize elements."
+  },
+  "pitfalls": [
+    "Doubling a zero-slot buffer leaves it empty. Bootstrap with at least one slot.",
+    "Growing by one slot each time copies a quadratic total of elements.",
+    "Returning a pointer into the backing store across an append can leave it referring to obsolete storage.",
+    "Shrinking whenever there is one free slot makes alternating append and pop repeatedly copy the buffer."
+  ],
+  "related": [
+    "linked-list",
+    "stack",
+    "binary-heap"
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "ArrayStack",
+      "by": "Pat Morin",
+      "part": "In section 2.1, follow resize and sum the costs of successive doublings.",
+      "url": "https://opendatastructures.org/ods-java/2_1_ArrayStack_Fast_Stack_O.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
+      "by": "freeCodeCamp.org",
+      "part": "Start at 27:40 for the dynamic array code and compare size with capacity.",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+    },
+    {
+      "kind": "read",
+      "title": "Go slices: usage and internals",
+      "by": "Go project",
+      "part": "Read the slice internals and growth examples, tracing len and cap separately.",
+      "url": "https://go.dev/blog/slices-intro"
+    },
+    {
+      "kind": "read",
+      "title": "Vec",
+      "by": "Rust standard library",
+      "part": "Read Capacity and reallocation, then compare with_capacity, len and push.",
+      "url": "https://doc.rust-lang.org/std/vec/struct.Vec.html"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Concatenation of Array",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/concatenation-of-array/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Remove Element",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/remove-element/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Create Target Array in the Given Order",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/create-target-array-in-the-given-order/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Insert Delete GetRandom O(1)",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+      "site": "LeetCode"
+    }
+  ]
+}

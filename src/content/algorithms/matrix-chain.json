@@ -1,0 +1,105 @@
+{
+  "id": "matrix-chain",
+  "summary": "Choose where to parenthesise a fixed chain of compatible matrices to minimise the number of scalar multiplications.",
+  "intuition": "However you group a consecutive run of matrices, its output shape is fixed by the two outer dimensions. Imagine choosing the very last multiplication first. Once you pick that split, the two shorter chains can be optimised independently because their internal grouping cannot change the cost of joining them.",
+  "whenToUse": [
+    "A chain must keep its order but adjacent groups can be combined in different orders.",
+    "The objective is scalar multiplication count under ordinary dense multiplication.",
+    "An interval's final merge cost depends on its endpoints and split, and the two resulting subintervals have independent optimal solutions."
+  ],
+  "steps": [
+    "Write the dimensions as p[0..n], so matrix i has p[i] rows and p[i+1] columns. Set the cost of each single matrix to zero.",
+    "Consider inclusive intervals [i,j] in increasing number of matrices, starting at two.",
+    "For each final split after k with i ≤ k < j, add the two stored costs and p[i] × p[k+1] × p[j+1]. Keep the minimum.",
+    "For dimensions [10, 30, 5, 60], (AB)C costs 1,500 + 3,000, while A(BC) costs 9,000 + 18,000.",
+    "Return the cost for the full interval. Recording the winning k per interval also lets you reconstruct its parentheses."
+  ],
+  "complexity": {
+    "worst": "O(n³)",
+    "space": "O(n²)",
+    "note": "n counts matrices, one fewer than the number of dimensions. The programs accept one or more matrices of positive dimensions and assume all candidate costs fit their numeric type."
+  },
+  "code": {
+    "python": "def chain_cost(p):\n    n = len(p) - 1\n    cost = [[0] * n for _ in range(n)]\n    for length in range(2, n+1):\n        for i in range(n-length+1):\n            j = i + length - 1\n            cost[i][j] = min(cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1]\n                             for k in range(i, j))\n    return cost[0][n-1]\n\nprint(chain_cost([10, 30, 5, 60]))",
+    "cpp": "#include <algorithm>\n#include <iostream>\n#include <limits>\n#include <vector>\nusing namespace std;\n\nlong long chainCost(const vector<long long>& p) {\n    int n = p.size()-1;\n    vector<vector<long long>> cost(n, vector<long long>(n));\n    for (int len = 2; len <= n; ++len) {\n        for (int i = 0; i+len <= n; ++i) {\n            int j = i+len-1;\n            cost[i][j] = numeric_limits<long long>::max();\n            for (int k = i; k < j; ++k) {\n                auto total = cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1];\n                cost[i][j] = min(cost[i][j], total);\n            }\n        }\n    }\n    return cost[0][n-1];\n}\nint main() { cout << chainCost({10,30,5,60}) << '\\n'; }",
+    "java": "public class Main {\n    static long chainCost(long[] p) {\n        int n = p.length-1;\n        long[][] cost = new long[n][n];\n        for (int len = 2; len <= n; len++) {\n            for (int i = 0; i+len <= n; i++) {\n                int j = i+len-1;\n                cost[i][j] = Long.MAX_VALUE;\n                for (int k = i; k < j; k++) {\n                    long total = cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1];\n                    cost[i][j] = Math.min(cost[i][j], total);\n                }\n            }\n        }\n        return cost[0][n-1];\n    }\n    public static void main(String[] args) {\n        System.out.println(chainCost(new long[]{10,30,5,60}));\n    }\n}",
+    "javascript": "function chainCost(p) {\n  const n = p.length - 1;\n  const cost = Array.from({length: n}, () => Array(n).fill(0));\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i + len <= n; i++) {\n      const j = i + len - 1;\n      cost[i][j] = Infinity;\n      for (let k = i; k < j; k++) {\n        const merge = p[i] * p[k+1] * p[j+1];\n        cost[i][j] = Math.min(cost[i][j], cost[i][k] + cost[k+1][j] + merge);\n      }\n    }\n  }\n  return cost[0][n-1];\n}\nconsole.log(chainCost([10,30,5,60]));",
+    "go": "package main\nimport \"fmt\"\n\nfunc chainCost(p []int64) int64 {\n    n := len(p)-1\n    cost := make([][]int64, n)\n    for i := range cost { cost[i] = make([]int64, n) }\n    for length := 2; length <= n; length++ {\n        for i := 0; i+length <= n; i++ {\n            j := i+length-1\n            for k := i; k < j; k++ {\n                total := cost[i][k]+cost[k+1][j]+p[i]*p[k+1]*p[j+1]\n                if k == i || total < cost[i][j] { cost[i][j] = total }\n            }\n        }\n    }\n    return cost[0][n-1]\n}\nfunc main() { fmt.Println(chainCost([]int64{10,30,5,60})) }",
+    "rust": "fn chain_cost(p: &[u64]) -> u64 {\n    let n = p.len()-1;\n    let mut cost = vec![vec![0; n]; n];\n    for len in 2..=n {\n        for i in 0..=n-len {\n            let j = i+len-1;\n            let best = (i..j).map(|k| {\n                cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1]\n            }).min().expect(\"at least two matrices\");\n            cost[i][j] = best;\n        }\n    }\n    cost[0][n-1]\n}\nfn main() { println!(\"{}\", chain_cost(&[10,30,5,60])); }"
+  },
+  "langNotes": {
+    "python": "min over a generator inspects all splits without allocating a list.",
+    "cpp": "Store the dimensions themselves as long long to widen the first multiplication.",
+    "java": "Multiplying three int dimensions would overflow before assignment to a long.",
+    "javascript": "Number needs every candidate cost to fit the exact integer range.",
+    "go": "Initialise the minimum on the first split so a zero-filled cell cannot beat every positive cost.",
+    "rust": "An exclusive i..j range enumerates exactly the legal last splits."
+  },
+  "pitfalls": [
+    "Counting p.length as the number of matrices reads past the last dimension.",
+    "Using p[k] for the shared dimension confuses the split matrix with its column dimension.",
+    "Filling by left endpoint alone can read a longer right subproblem before computing it.",
+    "Choosing the cheapest immediate product ignores the dimensions and cost of later products."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "4.3 Matrix Chain Multiplication - Dynamic Programming",
+      "by": "Abdul Bari",
+      "part": "Work the competing parenthesisations before following the diagonal-by-diagonal table fill.",
+      "url": "https://www.youtube.com/watch?v=prx1psByp7U"
+    },
+    {
+      "kind": "watch",
+      "title": "DP III: Parenthesization, Edit Distance, Knapsack",
+      "by": "MIT OpenCourseWare",
+      "part": "Use the parenthesization segment to derive the guess for the last multiplication and count subproblems.",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
+    },
+    {
+      "kind": "read",
+      "title": "Range DP",
+      "by": "USACO Guide",
+      "part": "Trace the split in Slimes and replace its interval-sum merge cost with the three-dimension product.",
+      "url": "https://usaco.guide/gold/dp-ranges"
+    },
+    {
+      "kind": "read",
+      "title": "Educational DP Contest: Slimes",
+      "by": "AtCoder",
+      "part": "Use the first sample to draw each possible last merge and identify its two untouched subintervals.",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_n"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Minimum Score Triangulation of Polygon",
+      "url": "https://leetcode.com/problems/minimum-score-triangulation-of-polygon/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Slimes",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_n",
+      "site": "AtCoder",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Mixtures",
+      "url": "https://www.spoj.com/SPOJ/problems/MIXTURES/",
+      "site": "SPOJ",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Burst Balloons",
+      "url": "https://leetcode.com/problems/burst-balloons/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "lcs",
+    "knapsack-01",
+    "bitmask-dp"
+  ]
+}

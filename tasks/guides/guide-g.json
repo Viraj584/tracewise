@@ -1,0 +1,2447 @@
+{
+ "lang:apl": {
+  "approach": "APL only clicks when you stop translating loops in your head and start tracking array shapes and axes on every expression. Keep TryAPL or Dyalog RIDE open beside the reading: before pressing Enter, write down your prediction for both the values and the result of `⍴`, then compare against the interpreter. Work each stage in three passes—study the linked sections and re-type every expression yourself, complete every lesson's practice item on tiny non-square arrays so axis swaps cannot hide, and build the checkpoint without explicit `:For` loops.",
+  "weekly": "5–7 h a week: three 1 h study sessions reading Mastering Dyalog APL or the APL Course with a live session open, two 1 h practice sessions on TryAPL problems and lesson exercises, and one 1 h review where you expand last week's tacit trains and operators back into step-by-step arrays from memory.",
+  "totalHours": 185,
+  "stages": [
+   {
+    "hours": 30,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "TryAPL",
+      "part": "Interactive Learn tab: Primer, Monadic/Dyadic glyphs, Shapes, and Boolean masks",
+      "url": "https://tryapl.org/",
+      "by": "Dyalog"
+     },
+     {
+      "kind": "read",
+      "title": "Mastering Dyalog APL",
+      "part": "Working on Data Shape (⍴, ≢, ⍳, ravel, take, drop, catenate, compress)",
+      "url": "https://mastering.dyalog.com/Working-on-Data-Shape.html",
+      "by": "Bernard Legrand"
+     },
+     {
+      "kind": "course",
+      "title": "APL Course",
+      "part": "Units 1–4 (right-to-left evaluation, high minus, Boolean masks, structural primitives)",
+      "url": "https://course.dyalog.com/",
+      "by": "Dyalog"
+     },
+     {
+      "kind": "watch",
+      "title": "Getting Started and Learning APL // Adám Brudzewsky and panel // APL Seeds '24",
+      "part": "Full session on setting up the keyboard/RIDE input method and reading expressions right to left",
+      "url": "https://www.youtube.com/watch?v=ktN6IRoBQ5o",
+      "by": "Dyalog User Meetings"
+     }
+    ],
+    "steps": [
+     "Watch Getting Started and Learning APL to configure your APL keyboard prefix or RIDE keymap, then open TryAPL and complete the Primer and Shape lessons by typing every glyph rather than clicking copies.",
+     "Read Mastering Dyalog APL's Working on Data Shape chapter alongside a 2×4 test matrix and predict the shape (`⍴`) and rank (`≢⍴x`) of every `↑`, `↓`, `,`, `⌽`, `⍉`, and `/` expression before evaluating it.",
+     "Work through APL Course units 1–4, writing down the right-to-left evaluation tree of at least six unparenthesized expressions mixing arithmetic, `¯` negative literals, and `←` assignments.",
+     "Complete each lesson's practice item on this page under explicit `⎕IO←0`, checking every Boolean mask formula (`+ /`, `⌊`, `⌈`, `⍸`) against both a rectangular matrix and an all-false mask.",
+     "Build the stage checkpoint: a loop-free suite of sensor-grid expressions in TryAPL or RIDE that reshapes raw readings, applies branchless clamping and row filtering with `⌿`, and verifies every output shape against a hand-calculated fixture including an empty selection.",
+     "A week later, close your notes and predict the exact `⍴` and `≢` of a scalar (`5`), a singleton vector (`,5`), a 1×1 matrix (`1 1⍴5`), and an empty 0×3 matrix (`0 3⍴0`), then re-write the branchless clamp from scratch."
+    ],
+    "doneWhen": [
+     "You can evaluate an unparenthesized 5-glyph APL expression right to left on paper and match TryAPL on both value and `⍴` shape.",
+     "Your sensor-grid checkpoint filters, clamps, and reshapes rectangular matrices with zero loops and preserves the expected empty shape when a mask is all zeros.",
+     "You completed Units 1–4 of the APL Course and every stage 1 lesson practice item using explicit `⎕IO←0`.",
+     "You can explain, without notes, the difference between `5`, `,5`, and `1 1⍴5`, and why `¯5` is different from `-5`."
+    ]
+   },
+   {
+    "hours": 40,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Mastering Dyalog APL",
+      "part": "Operators chapter: Reduction (/ and ⌿), n-wise windows, Scan (\\), and Each (¨)",
+      "url": "https://mastering.dyalog.com/Operators.html",
+      "by": "Bernard Legrand"
+     },
+     {
+      "kind": "course",
+      "title": "Mastering Dyalog APL",
+      "part": "Direct functions (dfns), Grade up/down (⍋ ⍒), Set functions (⍳ ∊ ∪ ~), and Nested Arrays",
+      "url": "https://mastering.dyalog.com/",
+      "by": "Bernard Legrand"
+     },
+     {
+      "kind": "do",
+      "title": "APL Problem Solving Competition Practice",
+      "part": "Phase 1 problems: solve 15 problems using reductions, scans, dfns, and Key (⌸)",
+      "url": "https://problems.tryapl.org/",
+      "by": "Dyalog"
+     },
+     {
+      "kind": "read",
+      "title": "APL Wiki",
+      "part": "Articles on Key (⌸), Interval Index (⍸), and Partitioned Enclose (⊆)",
+      "url": "https://aplwiki.com/",
+      "by": "APL community"
+     }
+    ],
+    "steps": [
+     "Read Mastering Dyalog APL's Operators chapter on `/`, `⌿`, n-wise windows, and `\\`, typing examples along both axes on a 3×4 matrix and checking right-to-left reduction on `-/` and `÷/`.",
+     "Study dfns (`⍺`, `⍵`, guards, `∇`), grading (`⍋`, `⍒`), set primitives (`⍳`, `∊`, `∪`, `~`), and nested arrays (`⊂`, `⊃`, `↑`, `↓`, `¨`) in Mastering Dyalog APL, then read the APL Wiki pages for `⌸`, `⍸`, and `⊆`.",
+     "Solve 15 Phase 1 exercises on the APL Problem Solving Competition Practice site without opening hints for the first 15 minutes; after solving each, compare your dfn against idiomatic reductions and scans.",
+     "Complete every stage 2 lesson practice item using fixtures that contain tied sort keys, repeated categories, and boundary score values for `⍸`.",
+     "Build the stage checkpoint CSV analytics script with dfns, `⊆`, `⌸`, `⍸`, and `⍋`/`⍒` that parses, groups, bins, and ranks a multi-column CSV fixture with zero loops; assert that group counts sum to the input row count and match a hand-sorted reference.",
+     "A week later, write from memory a dyadic `⌸` aggregation that returns unique keys, counts, and sums, and explain aloud what `⍺` and `⍵` hold inside the operand dfn."
+    ],
+    "doneWhen": [
+     "Your CSV analytics checkpoint groups, bins, and ranks a multi-column fixture with tied keys and repeated values using zero explicit loops.",
+     "You solved at least 15 Phase 1 problems on problems.tryapl.org using dfns, scans, grading, and Key (`⌸`).",
+     "You can explain why `⍋⍋v` produces element ranks and predict the result of `+/⍬`, `×/⍬`, and `⌈/⍬` without notes.",
+     "Your partitioned-enclose (`⊆`) parser and deep match (`≡`) checks pass on lines with consecutive delimiters and leading/trailing spaces."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Mastering Dyalog APL",
+      "part": "Operators chapter: Outer product (∘.f), Inner product (f.g), Rank (⍤), and Power (⍣)",
+      "url": "https://mastering.dyalog.com/Operators.html",
+      "by": "Bernard Legrand"
+     },
+     {
+      "kind": "watch",
+      "title": "Train Spotting in Dyalog APL – Dyalog Webinar with Richard Park",
+      "part": "Full webinar: reading 2-trains (atops) and 3-trains (forks) monadically and dyadically",
+      "url": "https://www.youtube.com/watch?v=Enlh5qwwDuY",
+      "by": "Dyalog"
+     },
+     {
+      "kind": "read",
+      "title": "Dyalog APL Official Documentation",
+      "part": "Language Reference entries for Rank (⍤), Stencil (⌺), Power (⍣), ⎕JSON, ⎕CSV, and ⎕NGET",
+      "url": "https://docs.dyalog.com/",
+      "by": "Dyalog"
+     },
+     {
+      "kind": "do",
+      "title": "APL Problem Solving Competition Practice",
+      "part": "10 intermediate problems solved with Rank (⍤), inner/outer products, or tacit trains",
+      "url": "https://problems.tryapl.org/",
+      "by": "Dyalog"
+     }
+    ],
+    "steps": [
+     "Read Mastering Dyalog APL on outer/inner products, Rank (`⍤`), and Power (`⍣`), then test `+.×`, `∨.∧`, and `⌊.+` on a 4-node directed graph matrix you verify by hand.",
+     "Watch Train Spotting in Dyalog APL from start to finish, pausing at every fork and atop to write out its equivalent explicit dfn before Richard Park reveals the expansion.",
+     "Study the Dyalog Language Reference pages for `⍤`, `⌺`, `⍣`, `⎕JSON`, `⎕CSV`, and `⎕NGET`, paying close attention to cell shapes, leading frames, and `⌺` zero-padded boundary behavior.",
+     "Complete every stage 3 lesson practice item and 10 intermediate problems on problems.tryapl.org, writing the cell shape and frame beside every Rank and Stencil expression.",
+     "Build the stage checkpoint toolkit that loads grids via `⎕CSV`/`⎕JSON`, runs Conway's Game of Life via Stencil (`⌺3 3`) and Power (`⍣`), verifies a still life stays fixed, a blinker returns after 2 steps, and a glider translates after 4 steps, and guards malformed inputs with `0::`.",
+     "A week later, take three of your tacit forks (including mean and variance) and rewrite them from memory both as tacit trains and as explicit dfns, then derive why `⌊.+` with `⍣≡` computes all-pairs shortest paths."
+    ],
+    "doneWhen": [
+     "Your Game of Life and Stencil checkpoint verifies still-life invariance (`⍣≡`), blinker period-2 oscillation, glider translation, and lossless `⎕JSON` shape round-tripping.",
+     "You can expand any 3-train fork `(f g h)` and 2-train atop `(f g)` into an explicit dfn for both monadic and dyadic calls without notes.",
+     "You can predict the cell shape and leading frame of `f⍤1`, `f⍤0 1`, and `f⍤¯1` on a 3D array before running Dyalog.",
+     "You solved 10 intermediate problems on problems.tryapl.org using Rank, products, or Power."
+    ]
+   },
+   {
+    "hours": 55,
+    "learn": [
+     {
+      "kind": "watch",
+      "title": "The Heart of the Algorithm // Rich Park // APL Seeds '23",
+      "part": "Full talk: flat array data representations vs nested pointer trees",
+      "url": "https://www.youtube.com/watch?v=O73HYH0p8eo",
+      "by": "Dyalog User Meetings"
+     },
+     {
+      "kind": "read",
+      "title": "Dyalog APL Official Documentation",
+      "part": "Link User Guide, ⎕DR data representations, ]runtime, ⎕PROFILE, and ⎕NA FFI reference",
+      "url": "https://docs.dyalog.com/",
+      "by": "Dyalog"
+     },
+     {
+      "kind": "watch",
+      "title": "An Implementation of APL Array Notation // Kamila Szewczyk // Dyalog '23",
+      "part": "How array representations, empty prototypes, and modern APL source formats fit together",
+      "url": "https://www.youtube.com/watch?v=ToQoJ1Bbpus",
+      "by": "Dyalog User Meetings"
+     },
+     {
+      "kind": "read",
+      "title": "APL Wiki",
+      "part": "Articles on Flat array programming, Idiom recognition, Co-dfns, and Link/Tatin",
+      "url": "https://aplwiki.com/",
+      "by": "APL community"
+     }
+    ],
+    "steps": [
+     "Watch The Heart of the Algorithm and read the APL Wiki flat-array programming articles; rewrite one nested-each (`¨`) algorithm using flat parent/depth vectors or bit-packed Boolean masks (`⎕DR` = 11).",
+     "Read the Dyalog documentation on `⎕DR`, `]runtime -compare`, `⎕PROFILE`, Link (`.apln`/`.aplf`), and `⎕NA`; inspect `⎕DR` on every intermediate array of two competing implementations to spot unintended float or nested promotions.",
+     "Watch An Implementation of APL Array Notation and review the Dyalog idiom recognition table so you know which expressions compile to fast specialized loops inside the interpreter.",
+     "Complete all stage 4 lesson practice items, including binding a C math function via `⎕NA` (or a Jarvis-ready JSON namespace handler) and porting one algorithm between Dyalog APL and NumPy.",
+     "Build the stage checkpoint: a Git-versioned Link scripted-namespace (`.apln`) library with explicit `⎕IO←0` and `⎕ML←1`, an automated `≡` edge-case runner covering `⍬`, `0 3⍴0`, scalars, and singleton vectors, a `⎕DR` representation audit, and reproducible `]runtime -compare` benchmarks.",
+     "A week later, reload your Link directory into a completely clean Dyalog workspace, re-run the edge-case suite, and explain from memory why a flat bit-packed array beats a nested `¨` tree on cache and workspace bytes."
+    ],
+    "doneWhen": [
+     "A fresh Dyalog session loads your Git-tracked `.apln` namespace via Link and passes every `≡` test on empty, scalar, singleton, rectangular, and 3D inputs.",
+     "Your `]runtime -compare` and `⎕DR` report shows a measured speedup and memory reduction from replacing a nested `¨` version with a flat representation.",
+     "Every namespace boundary explicitly declares `⎕IO` and `⎕ML`, and `⎕PROFILE` identifies the exact hotspot before and after tuning.",
+     "You can explain what `⎕DR` codes 11, 83, 323, and 645 represent and how hidden float promotion affects memory and vectorization."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert APL engineer designs flat, cache-friendly array data structures rather than nested pointer graphs, reads and authors complex trains and Rank compositions cleanly, profiles `⎕DR` representations and interpreter idioms from first principles, and ships reproducible Link/Tatin libraries.",
+   "steps": [
+    "Publish and maintain a Git-tracked Dyalog library packaged for Tatin with automated CI tests using headless Dyalog.",
+    "Read and annotate at least five functions in Dyalog's public `dfns` workspace, documenting the exact shape, rank, and `⎕DR` type at each line.",
+    "Complete an entire Advent of Code or Dyalog Problem Solving Competition Phase 2 set using flat array representations and publish write-ups comparing nested vs flat runtimes.",
+    "Contribute a clear documentation example, benchmark, or bug report to the APL Wiki, Dyalog Link, or an open Tatin package.",
+    "Study Aaron Hsu's Co-dfns compiler architecture and compare how flat tree/AST algorithms compile for CPU and GPU targets.",
+    "Build and benchmark one production bridge (via `⎕NA`, Jarvis HTTP/JSON, or the .NET/Python bridge) under realistic payload sizes.",
+    "Teach array thinking to an imperative programmer by taking a loop-heavy algorithm and deriving the branchless Rank/Key/Stencil form step by step."
+   ],
+   "signals": [
+    "You naturally represent trees, graphs, and variable-length records as flat index/depth/mask arrays instead of nested `¨` structures.",
+    "Colleagues can reconstruct your algorithm from your shape invariants and tests catch axis swaps or singleton edge cases immediately.",
+    "You inspect `⎕DR` and `]runtime -compare` routinely and predict when an expression triggers a Dyalog idiom or an expensive float/nested promotion.",
+    "You maintain a Link-synced, CI-tested APL codebase with zero workspace-state drift.",
+    "Upstream maintainers or APL community peers accept your documentation fixes, examples, or Tatin packages."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Dyalog APL Official Documentation",
+     "part": "Performance Guide, Dyalog Idiom List, and System Functions Reference",
+     "url": "https://docs.dyalog.com/",
+     "by": "Dyalog"
+    },
+    {
+     "kind": "watch",
+     "title": "The Heart of the Algorithm // Rich Park // APL Seeds '23",
+     "part": "Re-watch while tracing your own flat-array data structures",
+     "url": "https://www.youtube.com/watch?v=O73HYH0p8eo",
+     "by": "Dyalog User Meetings"
+    },
+    {
+     "kind": "read",
+     "title": "APL Wiki",
+     "part": "Co-dfns, Array-oriented tree representations, and Performance optimization",
+     "url": "https://aplwiki.com/",
+     "by": "APL community"
+    },
+    {
+     "kind": "do",
+     "title": "APL Problem Solving Competition Practice",
+     "part": "Phase 2 multi-part engineering problems",
+     "url": "https://problems.tryapl.org/",
+     "by": "Dyalog"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Testing only on square matrices (e.g. 3×3). Square shapes silently hide transposed axes; always test on rectangular fixtures like 2×5 so axis bugs fail immediately.",
+   "Treating scalars (`5`), 1-element vectors (`,5`), and 1×1 matrices (`1 1⍴5`) as interchangeable because they print similarly. Always inspect `⍴` and assert results with strict match (`≡`).",
+   "Reaching for nested arrays and Each (`¨`) like a JavaScript `.map()`. Nested loops defeat SIMD bit-packing and inflate workspace memory; check `⎕DR` and look for flat masks, `⍤`, or `⌸` first.",
+   "Forgetting to pin `⎕IO` inside a namespace or script. Code written under `⎕IO←0` breaks subtly in a `⎕IO←1` session; declare `⎕IO` explicitly at the top of every scripted namespace.",
+   "Using `⍣≡` without proving convergence. Oscillating states like a Game of Life blinker loop forever under fixed-point convergence; test cyclic inputs and bound iterations when convergence is not guaranteed."
+  ]
+ },
+ "lang:bash": {
+  "approach": "Treat Bash as a process-wiring and argument-boundary language, not a sloppy Python substitute. Keep a hostile fixture directory—files containing spaces, leading dashes (`-weird.log`), globs (`*`), backslashes, and literal newlines—and test every script against it while running `shellcheck -S style` on every save. Before trusting any command expansion or redirection, predict the exact `argv` array and exit status, then verify with a `printf '<%s>\n' \"$@\"` microscope.",
+  "weekly": "5–6 h a week: two 1 h study sessions reading the Bash Guide and Bash Reference Manual with a scratch terminal open, two 1.5 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you run last week's scripts under `env -i` and rebuild one trick from memory.",
+  "totalHours": 150,
+  "stages": [
+   {
+    "hours": 25,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "The Bash Guide",
+      "part": "Commands and Arguments, Redirections, Variables and Expansions, Tests and Conditionals",
+      "url": "https://guide.bash.academy/",
+      "by": "Bash Academy"
+     },
+     {
+      "kind": "read",
+      "title": "Greg's Wiki — BashGuide & BashPitfalls",
+      "part": "BashGuide Quoting/Tests/Parameters and BashPitfalls items 1–20",
+      "url": "https://mywiki.wooledge.org/BashGuide",
+      "by": "Greg Wooledge and contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Bash Reference Manual",
+      "part": "Chapter 3 (Shell Expansions, Redirections, and Conditional Constructs)",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "by": "GNU"
+     },
+     {
+      "kind": "do",
+      "title": "Bash",
+      "part": "First 15 exercises on Exercism, running shellcheck on every submission",
+      "url": "https://exercism.org/tracks/bash",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read The Bash Guide sections on Commands and Arguments, Redirections, and Expansions while keeping a `printf '<%s>\n' \"$@\"` test script open to observe quoted vs unquoted variables, empty strings, and globbing.",
+     "Read Greg's BashGuide on quoting and parameter expansion plus the first 20 items of BashPitfalls; run at least five pitfalls deliberately in a temp directory so you see how they fail.",
+     "Read Bash Reference Manual chapter 3 on redirection order (`>out 2>&1` vs `2>&1 >out`), `[[ ... ]]`, parameter expansions (`${p##*/}`, `${f%.*}`), and arithmetic `(( ... ))`.",
+     "Complete the first 15 exercises on the Exercism Bash track and every stage 1 lesson practice item on this page, verifying each script passes `bash -n` and `shellcheck` with zero warnings.",
+     "Build the stage checkpoint: an argument-microscope and log-severity counter script that uses `while IFS= read -r line`, handles files with spaces and leading dashes (`--`, `shopt -s nullglob`), preserves leading spaces, literal backslashes, and a final line without a trailing newline, and passes `shellcheck` cleanly.",
+     "A week later, from a blank file, write a loop that reads a file containing leading whitespace, backslashes, and no final newline byte-for-byte, and explain aloud why `cmd1 && cmd2 || cmd3` is not equivalent to `if/else`."
+    ],
+    "doneWhen": [
+     "Your argument microscope preserves empty arguments `\"\"`, spaces, `-e`, and `*` intact, and your log counter matches a hand tally on backslashes and missing final newlines.",
+     "Both checkpoint scripts pass `shellcheck` with zero warnings and handle files named `-weird.log` and `two words.log`.",
+     "You completed at least 15 Exercism Bash exercises with clean ShellCheck runs.",
+     "You can explain, without notes, the difference between `>out 2>&1` and `2>&1 >out`, and why `(( x++ ))` can abort a `set -e` script when `x` starts at 0."
+    ]
+   },
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Bash Reference Manual",
+      "part": "Chapters 3.3, 4, and 6.7 (Shell Functions, Arrays, getopts, trap, set -euo pipefail)",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "by": "GNU"
+     },
+     {
+      "kind": "course",
+      "title": "The Bash Guide",
+      "part": "Arrays, Loops, Functions, and Parameter Handling",
+      "url": "https://guide.bash.academy/",
+      "by": "Bash Academy"
+     },
+     {
+      "kind": "watch",
+      "title": "Bash Scripting Tutorial for Beginners",
+      "part": "Sections on functions, arrays, getopts flags, and error handling",
+      "url": "https://www.youtube.com/watch?v=tK9Oc6AEnR4",
+      "by": "freeCodeCamp.org"
+     },
+     {
+      "kind": "do",
+      "title": "Bash",
+      "part": "10 medium Exercism exercises using arrays, associative maps, and functions",
+      "url": "https://exercism.org/tracks/bash",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read Bash Reference Manual sections on indexed/associative arrays (`declare -A`), functions (`local`, `\"$@\"`), `getopts`, and `trap`, typing an example that passes an array containing an empty element through two functions without losing it.",
+     "Read The Bash Guide's sections on arrays and functions, then deliberately reproduce SC2155 (`local x=$(false)`) and the `if my_func` errexit-suppression rule under `set -euo pipefail`.",
+     "Watch the functions, arrays, and flag-parsing segments of freeCodeCamp's Bash Scripting Tutorial, translating any unquoted examples into strict array-safe style.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Bash exercises, including creating a temp filename with both a space and a literal newline to test `find -print0 | while IFS= read -r -d ''`.",
+     "Build the stage checkpoint: a ShellCheck-clean build-phase wrapper and NUL-safe filename catalog using indexed and associative arrays, `getopts` with `--` support, split `local` assignments, `mktemp -d` + `trap cleanup EXIT`, and `find -print0`; force a mid-run failure and `SIGINT` to confirm the temp directory is removed and the non-zero status propagates.",
+     "A week later, recreate a `getopts` loop plus `mktemp -d` `EXIT` cleanup handler from scratch without looking at your earlier script, and test it on a missing option argument."
+    ],
+    "doneWhen": [
+     "Filenames containing spaces, leading dashes, and embedded newlines survive your NUL-delimited catalog round trip intact.",
+     "Forcing a phase failure or pressing Ctrl-C removes the `mktemp -d` staging directory and exits with the expected non-zero status.",
+     "You can explain SC2155 and why `set -e` turns off inside functions called in an `if` condition without checking notes.",
+     "You completed 10 medium Exercism Bash exercises with zero ShellCheck warnings."
+    ]
+   },
+   {
+    "hours": 40,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Job Control Basics",
+      "part": "Whole page: foreground/background process groups, signals, and job lifecycle",
+      "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+      "by": "GNU"
+     },
+     {
+      "kind": "read",
+      "title": "Bash Reference Manual",
+      "part": "Process Substitution, Redirections with {fd}, wait -n, namerefs (declare -n), and [[ =~ ]] BASH_REMATCH",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "by": "GNU"
+     },
+     {
+      "kind": "read",
+      "title": "Greg's Wiki — BashGuide & BashPitfalls",
+      "part": "BashFAQ entries on subshell variable loss, file descriptors, flock locking, and eval hazards",
+      "url": "https://mywiki.wooledge.org/BashGuide",
+      "by": "Greg Wooledge and contributors"
+     },
+     {
+      "kind": "watch",
+      "title": "Bash Scripting Tutorial for Beginners",
+      "part": "Process management, signals, and multi-script automation sections",
+      "url": "https://www.youtube.com/watch?v=PNhq_4d-5ek",
+      "by": "TechWorld with Nana"
+     }
+    ],
+    "steps": [
+     "Read GNU's Job Control Basics and the Bash Reference Manual sections on process substitution, custom file descriptors (`exec {fd}<file`), and `wait -n`; draw a diagram showing which PID owns each side of a pipeline.",
+     "Reproduce pipeline variable loss (`printf ... | while read`), print `$BASH_SUBSHELL` inside the loop to see the subshell boundary, and fix it cleanly with `< <(...)`.",
+     "Read Greg's Wiki entries on `flock`, namerefs (`local -n`), and `eval` injection hazards, then build the reusable `array_contains` / `array_push_unique` nameref helpers and test them on inputs containing `$(whoami)` and spaces.",
+     "Complete every stage 3 lesson practice item, including opening a custom `{fd}` so child commands (`ssh`/readers) cannot steal loop stdin, and parsing semver/log lines with `[[ $s =~ $re ]]` and `BASH_REMATCH`.",
+     "Build the stage checkpoint: a `flock`-locked, `wait -n` bounded parallel batch runner and fixture snapshot tool using custom FDs, process substitution, and nameref helpers; launch two concurrent instances to prove locking, force one worker to fail, and send `SIGINT` mid-batch to confirm no orphan workers remain.",
+     "A week later, reproduce a subshell variable loss and a bounded 4-worker `wait -n` loop from memory, explaining why bare `wait` hides failed child statuses."
+    ],
+    "doneWhen": [
+     "Launching two simultaneous runners proves `flock` prevents concurrent writes and the second exits cleanly with the documented status.",
+     "Timestamped logs prove active workers never exceed the configured concurrency limit and any failed worker makes the driver exit non-zero.",
+     "Sending `SIGINT` mid-run terminates owned workers and releases the lock without leaving stale PID files or orphan processes.",
+     "You can explain why `[[ $s =~ $re ]]` must leave `$re` unquoted and why `local -n` namerefs need a naming convention to avoid circular collisions."
+    ]
+   },
+   {
+    "hours": 45,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "ShellCheck",
+      "part": "Wiki pages for severity levels (-S style), sourcing (-x), POSIX sh (-s sh), and SC2155/SC2086/SC2046",
+      "url": "https://www.shellcheck.net/",
+      "by": "Vidar Holen and contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Bats-core (Bash Automated Testing System)",
+      "part": "README and documentation: @test, run, $status/$output, $BATS_TEST_TMPDIR, setup/teardown",
+      "url": "https://github.com/bats-core/bats-core",
+      "by": "Bats-core contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Bash Reference Manual",
+      "part": "BASH_XTRACEFD, PS4, EPOCHREALTIME, BASH_SOURCE, Programmable Completion, and POSIX Mode",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "by": "GNU"
+     },
+     {
+      "kind": "read",
+      "title": "Greg's Wiki — BashGuide & BashPitfalls",
+      "part": "Practices for secure scripts, portability vs Bashisms, and fork optimization",
+      "url": "https://mywiki.wooledge.org/BashGuide",
+      "by": "Greg Wooledge and contributors"
+     }
+    ],
+    "steps": [
+     "Read the ShellCheck wiki on `-S style`, `-x`, and `-s sh`, and the Bash Reference Manual on `PS4` and `BASH_XTRACEFD`; add a `--trace` flag to an existing script that writes rich `BASH_SOURCE:LINENO:FUNCNAME` trace lines to a dedicated file without polluting stdout.",
+     "Read the Bats-core documentation and write a 6-test suite using `$BATS_TEST_TMPDIR`, temporary `PATH` mock binaries, and `env -i PATH=...` to verify clean-environment execution, bad filenames, and mocked command failures.",
+     "Benchmark processing 5,000 lines with a forked `$(sed ...)` inside a `while` loop against pure Bash parameter expansion and a single `awk` invocation using `$EPOCHREALTIME`, recording the exact speedup.",
+     "Complete the remaining stage 4 lesson practice items: port one 40-line script to strict POSIX `#!/bin/sh` passing `shellcheck -s sh` and `dash -n`, audit a deployment script for command-line secret exposure and unsafe `/tmp` paths, and add a `complete -F` tab-completion file.",
+     "Build the stage checkpoint: a Bats-tested, `shellcheck -S style -x`-clean multi-target release verifier (split into `bin/` + `lib/` resolved via `BASH_SOURCE[0]`) with `flock` locking, `wait -n` parallelism, `BASH_XTRACEFD` tracing, `env -i` contract tests, and `$EPOCHREALTIME` phase timings.",
+     "A week later, run the full Bats suite under a minimal `env -i PATH=/usr/bin:/bin` environment and write a 300-word note listing the concrete signals that tell you to migrate a Bash tool to Python or Go."
+    ],
+    "doneWhen": [
+     "Your Bats suite passes under `env -i` with a minimal `PATH`, verifying contention, child failure propagation, `SIGINT` cleanup, and hostile filenames.",
+     "`shellcheck -S style -x` reports zero warnings across `bin/` and `lib/`, and `--trace` routes `xtrace` through `BASH_XTRACEFD` without altering machine-readable stdout.",
+     "Your `$EPOCHREALTIME` benchmark documents the fork reduction and wall-time speedup between per-line subprocesses and builtin/single-`awk` processing.",
+     "Your POSIX-ported entrypoint passes both `shellcheck -s sh` and `dash -n`."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Bash engineer writes automation that survives hostile filenames, empty environments, mid-flight interrupts, and concurrent invocations—knows when to drop to `awk`/`jq`, POSIX `sh`, or a real programming language, and can debug any shell failure down to process groups, file descriptors, and `fork`/`exec` budgets.",
+   "steps": [
+    "Ship and maintain a multi-file CLI or CI build driver used by another team, pinned to a documented minimum Bash version and guarded by ShellCheck + Bats in CI.",
+    "Read the Bash C source or GNU manual internals for job control, `wait`, and `errexit`, comparing documented edge cases against live experiments in Bash 4.4 and 5.2.",
+    "Contribute a minimal reproduction, test case, or documentation fix to ShellCheck, Bats-core, or a widely used open-source build script.",
+    "Audit a real production CI/CD or deployment pipeline for unquoted expansions, lost `PIPESTATUS` / `local x=$(...)` exit codes, command-line secret leaks (`ps aux`), and per-line fork storms, then measure the before/after runtime.",
+    "Author a clean POSIX `/bin/sh` container entrypoint tested on both Debian `dash` and Alpine BusyBox `ash`.",
+    "Mentor learners on the Exercism Bash track or run an internal engineering workshop using live `printf '<%s>\n'` argv dumps and `pstree` process trees."
+   ],
+   "signals": [
+    "Another team runs your scripts cleanly under `env -i` on Linux and macOS without undocumented environment hacks.",
+    "Your Bats regression suites catch lost child exit codes, lock races, and whitespace/newline filename bugs automatically.",
+    "You diagnose a stuck CI pipeline by checking open file descriptors (`/proc/$pid/fd`), process groups, and `BASH_XTRACEFD` logs rather than guessing.",
+    "You routinely replace 50 lines of brittle Bash string-mangling with a clean `jq`/`awk` filter or recognize early when a tool belongs in Python or Go.",
+    "Maintainers of ShellCheck, Bats, or open-source infra repos have merged your fixes or regression tests."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Bash Reference Manual",
+     "part": "Shell Execution Environment, Signals, Job Control, and Bash POSIX Mode",
+     "url": "https://www.gnu.org/software/bash/manual/bash.html",
+     "by": "GNU"
+    },
+    {
+     "kind": "read",
+     "title": "ShellCheck",
+     "part": "Full SC rule catalog for subtle quoting, subshell, and POSIX diagnostics",
+     "url": "https://www.shellcheck.net/",
+     "by": "Vidar Holen and contributors"
+    },
+    {
+     "kind": "read",
+     "title": "Bats-core (Bash Automated Testing System)",
+     "part": "Advanced testing patterns, file descriptor handling in Bats, and parallel test runs",
+     "url": "https://github.com/bats-core/bats-core",
+     "by": "Bats-core contributors"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Treating `set -e` as a universal try/catch. `errexit` silently disables inside `if`, `||`, `&&`, and functions called from them; always check critical exit codes explicitly and split `local x; x=$(cmd)`.",
+   "Storing command-line flags in a plain string (`opts=\"--exclude 'a b'\"`). Word splitting ignores embedded quotes; always build dynamic flags in an indexed array and expand `\"${opts[@]}\"`.",
+   "Parsing `ls` or running `for f in $(find ...)`. Both break on spaces, globs, and newlines; use shell globs with `nullglob` or `find -print0` piped to `while IFS= read -r -d ''`.",
+   "Leaving `set -x` enabled around tokens or piping xtrace into stdout. Use `BASH_XTRACEFD` to isolate traces from stdout and never print secrets on command lines visible in `ps aux`.",
+   "Spawning `sed`, `awk`, or `date` inside a `while read` loop over thousands of lines. Fork/exec overhead dominates runtime; use Bash parameter expansion, `printf '%(%F %T)T'`, or a single streaming `awk` call."
+  ]
+ },
+ "lang:c-sharp": {
+  "approach": "Treat the .NET compiler and analyzer pipeline as a design partner from day one: enable `<Nullable>enable</Nullable>` and `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` on every project so type, nullability, and async mistakes fail at build time. Work each stage in three passes—read the Microsoft documentation and type examples into a real `dotnet` solution, complete every lesson's practice item with xUnit tests, and inspect lowered IL or assembly in SharpLab whenever an abstraction (LINQ, `async/await`, `Span<T>`, or generics) feels magical.",
+  "weekly": "7–9 h a week: three 1.5 h study sessions reading Microsoft Learn/docs and building small `dotnet` experiments, two 1.5 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you inspect generated IL/allocations in SharpLab or BenchmarkDotNet and re-do the week's hardest exercise from memory.",
+  "totalHours": 290,
+  "stages": [
+   {
+    "hours": 45,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Write your first code using C#",
+      "part": "All modules: console projects, types, branching, formatting, and collections",
+      "url": "https://learn.microsoft.com/en-us/training/paths/csharp-first-steps/",
+      "by": "Microsoft Learn"
+     },
+     {
+      "kind": "course",
+      "title": "A tour of C#",
+      "part": "Program structure, Types and variables, Pattern matching, and Nullable reference types",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/",
+      "by": "Microsoft"
+     },
+     {
+      "kind": "watch",
+      "title": "C# Tutorial - Full Course for Beginners",
+      "part": "Value vs reference types, methods, collections, and switch expressions",
+      "url": "https://www.youtube.com/watch?v=GhQdlIFylQ8",
+      "by": "freeCodeCamp.org"
+     },
+     {
+      "kind": "do",
+      "title": "C#",
+      "part": "First 15 exercises on Exercism with <Nullable>enable</Nullable> turned on",
+      "url": "https://exercism.org/tracks/csharp",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install the .NET SDK and work through Microsoft Learn's Write your first code using C# plus A tour of C#, typing every snippet into a `dotnet new console` project with `<Nullable>enable</Nullable>` and `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`.",
+     "Watch the types, collections, and switch-expression sections of freeCodeCamp's C# Tutorial to reinforce syntax, then run a quick experiment comparing summing `0.1` ten thousand times in `double` vs `decimal` and triggering `OverflowException` inside `checked`.",
+     "Complete the first 15 exercises on the Exercism C# track without suppressing any nullable warning with `!`.",
+     "Do every stage 1 lesson practice item on this page, verifying `CultureInfo.InvariantCulture` parsing on European-style decimal inputs and testing `TryGetValue` + `PriorityQueue<string, int>`.",
+     "Build the stage checkpoint: a warning-free `.NET` CLI invoice reconciler that parses CSV lines with `CultureInfo.InvariantCulture` and `decimal`, classifies anomalies with switch expressions and relational/tuple patterns, flags fractional-cent discrepancies, and contains zero `!` null-forgiving overrides.",
+     "A week later, rewrite the `ReadOnlySpan<double>` named-`ValueTuple` statistics helper and the nullable CSV parser from a blank file and explain aloud why NRTs are compile-time static analysis rather than runtime guards."
+    ],
+    "doneWhen": [
+     "Your invoice reconciler builds with `<Nullable>enable</Nullable>` and `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`, zero `!` overrides, and detects fractional-cent mismatches.",
+     "You completed at least 15 Exercism C# exercises using modern pattern matching and `TryParse` with `CultureInfo.InvariantCulture`.",
+     "You can explain, without notes, why `decimal` is used for money, how `checked` behaves on integer overflow, and when `ArgumentNullException.ThrowIfNull` is still required under NRTs.",
+     "Your top-K word counter uses `Dictionary<string, int>` with `TryGetValue` and `PriorityQueue` cleanly without double lookups."
+    ]
+   },
+   {
+    "hours": 60,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Records",
+      "part": "record class, readonly record struct, value equality, with-expressions, and init setters",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+      "by": "Microsoft"
+     },
+     {
+      "kind": "watch",
+      "title": "Advanced C# – LINQ Tutorial",
+      "part": "Deferred execution, GroupBy, SelectMany, Aggregate, and materialization pitfalls",
+      "url": "https://www.youtube.com/watch?v=5l2qA3Pc83M",
+      "by": "freeCodeCamp.org"
+     },
+     {
+      "kind": "read",
+      "title": "Microsoft C# & .NET Documentation",
+      "part": "Generics & Generic Math (INumber<T>), IDisposable/using, Dependency Injection, and xUnit testing",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "by": "Microsoft"
+     },
+     {
+      "kind": "do",
+      "title": "C#",
+      "part": "10 medium Exercism exercises using LINQ, records, generics, and custom collections",
+      "url": "https://exercism.org/tracks/csharp",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read Microsoft's Records guide and build a small console test proving value equality and shallow-copy `with` caveats on a `record class` containing a mutable `List<T>` versus a `readonly record struct`.",
+     "Watch freeCodeCamp's Advanced C# LINQ Tutorial, then instrument a `Where` predicate with a counter to observe deferred execution and double-enumeration firsthand before fixing it with single materialization.",
+     "Read Microsoft's documentation on generic math (`INumber<T>`), `IDisposable`/`using`, `TimeProvider`, and DI lifetimes; verify the difference in `Exception.StackTrace` between bare `throw;` and `throw ex;`.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism C# exercises, including a `TimeProvider`-injected rate limiter tested deterministically with `FakeTimeProvider` and xUnit `[Theory]`.",
+     "Build the stage checkpoint: a multi-project `.sln` (class library + CLI + xUnit project) implementing an immutable ledger and LINQ analytics engine with `readonly record struct` keys, `INumber<T>` math helpers, `IDisposable` file/stream cleanup verified on exceptions, and deterministic `TimeProvider` xUnit tests.",
+     "A week later, explain without notes what a captive dependency is in .NET DI (Scoped inside Singleton), why finalizers cannot replace `Dispose`, and how `IQueryable<T>` differs from `IEnumerable<T>`."
+    ],
+    "doneWhen": [
+     "Your multi-project `.sln` passes `dotnet test` with `[Fact]` and `[Theory]` suites using `FakeTimeProvider` and zero `Task.Delay` calls.",
+     "Your `INumber<T>` helper passes identical tests across `int`, `double`, and `decimal`, and your `IDisposable` test confirms cleanup when an exception is thrown inside a `using` block.",
+     "You completed at least 10 medium Exercism C# exercises and can explain deferred execution vs multiple enumeration without notes.",
+     "You can demonstrate why `throw;` preserves stack frames while `throw ex;` truncates them."
+    ]
+   },
+   {
+    "hours": 80,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Asynchronous programming",
+      "part": "Task/ValueTask model, async/await state machines, CancellationToken, and IAsyncEnumerable",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+      "by": "Microsoft"
+     },
+     {
+      "kind": "read",
+      "title": "Microsoft C# & .NET Documentation",
+      "part": "System.Threading.Channels, Span<T>/Memory<T>/ArrayPool, System.IO.Pipelines, System.Text.Json source gen, and ASP.NET Core Minimal APIs",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "by": "Microsoft"
+     },
+     {
+      "kind": "watch",
+      "title": "When LINQ Makes You Write Worse .NET Code",
+      "part": "Spotting hidden LINQ allocations vs Span<T> and loop alternatives",
+      "url": "https://www.youtube.com/watch?v=bc3a27M7iLA",
+      "by": "Nick Chapsas"
+     },
+     {
+      "kind": "do",
+      "title": "SharpLab",
+      "part": "Inspect the compiler-generated IAsyncStateMachine and Span<T> lowering of your own methods",
+      "url": "https://sharplab.io/",
+      "by": "Andrey Shchekin"
+     }
+    ],
+    "steps": [
+     "Read Microsoft's Asynchronous programming guide and paste a 10-line `async Task` method into SharpLab to read the lowered `IAsyncStateMachine` struct; write a test proving an `async void` exception escapes `try/catch` while `async Task` propagates.",
+     "Read the .NET docs for `CancellationToken`, `Parallel.ForEachAsync`, `IAsyncEnumerable<T>`, and `System.Threading.Channels`; build the 2-producer, 1-consumer bounded channel pipeline and verify graceful draining via `writer.Complete()`.",
+     "Watch Nick Chapsas's LINQ allocation critique, then study `Span<T>`, `Memory<T>`, `ArrayPool<T>.Shared`, and `System.IO.Pipelines`; rewrite a line-splitting parser with `ReadOnlySpan<char>` and verify zero allocations using `GC.GetAllocatedBytesForCurrentThread()`.",
+     "Complete all stage 3 lesson practice items, including a `PipeReader` NDJSON reader backed by a `[JsonSerializable]` `JsonSerializerContext` and an ASP.NET Core Minimal API tested with `WebApplicationFactory`.",
+     "Build the stage checkpoint: a streaming ASP.NET Core or console service combining `Channel.CreateBounded<T>` backpressure, `IAsyncEnumerable<T>`, zero-alloc `ReadOnlySpan<T>` parsing, source-generated `System.Text.Json`, linked `CancellationToken` shutdown, and `WebApplicationFactory` integration tests.",
+     "A week later, write a 400-word explanation of why `Span<T>` is a `ref struct` that cannot cross an `await` boundary, when to use `Memory<T>` instead, and why `.Result`/`.Wait()` causes deadlocks."
+    ],
+    "doneWhen": [
+     "Your streaming service checkpoint passes `WebApplicationFactory` integration tests covering 200/404 responses, bounded backpressure, and graceful cancellation shutdown.",
+     "Your `ReadOnlySpan<char>` parser test asserts `GC.GetAllocatedBytesForCurrentThread()` equals 0 on the steady-state parse path.",
+     "Your JSON serialization runs through a source-generated `JsonSerializerContext` with zero reflection fallback.",
+     "You can explain `IAsyncStateMachine`, `ValueTask<T>` single-await rules, and why `Span<T>` cannot live on the heap without notes."
+    ]
+   },
+   {
+    "hours": 90,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Native AOT deployment",
+      "part": "PublishAot, IL trimming, IsAotCompatible libraries, and eliminating IL2026/IL3050 warnings",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/",
+      "by": "Microsoft"
+     },
+     {
+      "kind": "read",
+      "title": "BenchmarkDotNet Documentation",
+      "part": "Getting Started, [MemoryDiagnoser], baselines, and avoiding dead-code elimination",
+      "url": "https://benchmarkdotnet.org/",
+      "by": "BenchmarkDotNet contributors"
+     },
+     {
+      "kind": "read",
+      "title": ".NET Blog (Performance Improvements series)",
+      "part": "Latest Performance Improvements in .NET post: Dynamic PGO, SearchValues, FrozenDictionary, SIMD, and GC",
+      "url": "https://devblogs.microsoft.com/dotnet/",
+      "by": "Stephen Toub / Microsoft"
+     },
+     {
+      "kind": "do",
+      "title": "SharpLab",
+      "part": "Compare CIL and x64/ARM64 RyuJIT disassembly for struct boxing, generics, and Vector256<T>",
+      "url": "https://sharplab.io/",
+      "by": "Andrey Shchekin"
+     }
+    ],
+    "steps": [
+     "Read Stephen Toub's latest Performance Improvements in .NET post sections on Dynamic PGO, `SearchValues<T>`, `FrozenDictionary`, and SIMD; inspect struct boxing vs constrained `<T> where T : IComparable<T>` in SharpLab and with `DOTNET_JitDisasm`.",
+     "Build a deliberate event-handler leak and a 100 KB LOH allocation loop, observe Gen 0/1/2 and LOH counters live with `dotnet-counters`, capture a heap dump with `dotnet-gcdump`, and trace the retaining GC root.",
+     "Read the BenchmarkDotNet docs and build a `[MemoryDiagnoser]` benchmark comparing `Dictionary` vs `FrozenDictionary`, `Regex` vs `SearchValues<char>`, and scalar dot-product vs `Vector256<float>` / `TensorPrimitives.Dot`.",
+     "Implement a minimal Roslyn `IIncrementalGenerator` using `ForAttributeWithMetadataName` with value-equatable pipeline models (never caching `ISymbol` or `SyntaxNode`), plus a `[LibraryImport]` P/Invoke test.",
+     "Read Microsoft's Native AOT deployment guide, then build the stage checkpoint: a NuGet-packaged, `<IsAotCompatible>true</IsAotCompatible>` .NET library published with `-p:PublishAot=true` featuring `ReadOnlySpan<T>` + `Vector256<T>` SIMD kernels, source-generated code, BenchmarkDotNet allocation proofs, and a `dotnet-counters`/`dotnet-gcdump` report.",
+     "A week later, audit your Native AOT binary size, cold-start time, and RSS against JIT deployment and explain from memory how tiered compilation and Dynamic PGO devirtualize interface calls."
+    ],
+    "doneWhen": [
+     "Your checkpoint publishes with `dotnet publish -c Release -p:PublishAot=true` with zero IL2026/IL3050 trimming warnings and passes all tests.",
+     "Your BenchmarkDotNet `[MemoryDiagnoser]` output documents before/after allocations and throughput for your `FrozenDictionary`, `SearchValues`, and SIMD benchmarks.",
+     "Your `dotnet-gcdump` report identifies the exact retaining root of your test leak and confirms zero Gen 2/LOH growth after the fix.",
+     "Your Roslyn `IIncrementalGenerator` caches value-equatable models cleanly and passes unit tests."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert C# / .NET engineer reads CIL and RyuJIT assembly fluently, designs allocation-conscious and Native AOT-safe APIs, diagnoses live production GC, thread-pool, and async starvation issues with `dotnet-*` diagnostics, and contributes comfortably to the .NET runtime or ecosystem libraries.",
+   "steps": [
+    "Publish and maintain a multi-targeted NuGet library with `<IsAotCompatible>true</IsAotCompatible>`, SourceLink, and `EnablePackageValidation` enforced in CI.",
+    "Read and annotate the source of two core `dotnet/runtime` types (such as `System.Threading.Channels` and `System.Buffers.SearchValues` or `Dictionary<TKey, TValue>`).",
+    "Get a bug fix, benchmark, or analyzer improvement merged into an established .NET open-source project (`dotnet/runtime`, `dotnet/aspnetcore`, `xunit`, `BenchmarkDotNet`, or `Humanizer`).",
+    "Read *CLR via C#* (Jeffrey Richter) or *Pro .NET Memory Management* (Konrad Kokosa) alongside live `dotnet-trace` and `dotnet-gcdump` captures from a real service under load.",
+    "Build and maintain a Roslyn `IIncrementalGenerator` or Roslyn analyzer with full incremental-caching tests verifying zero re-generation on unrelated edits.",
+    "Review pull requests or mentor on the Exercism C# track, specifically auditing `CancellationToken` propagation, `IDisposable` ownership, and hidden heap allocations.",
+    "Write a technical deep dive or give a talk walking through a real `dotnet-gcdump` leak hunt or RyuJIT disassembly optimization."
+   ],
+   "signals": [
+    "You diagnose production latency spikes by looking directly at `dotnet-counters` (GC pause %, ThreadPool queue length, allocation rate) and `dotnet-trace` flamegraphs.",
+    "Your public libraries compile cleanly under `<PublishAot>true</PublishAot>` with zero trimming warnings and pass `EnablePackageValidation`.",
+    "You read SharpLab IL and `DOTNET_JitDisasm` output to verify devirtualization, inlining, bounds-check elimination, and SIMD lowering.",
+    "Maintainers of a recognized .NET open-source repository have merged your pull requests.",
+    "Teammates ask you to review concurrency, `Span<T>` lifetime boundaries, and Roslyn source-generator caching."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": ".NET Blog (Performance Improvements series)",
+     "part": "Full annual Performance Improvements in .NET essays by Stephen Toub",
+     "url": "https://devblogs.microsoft.com/dotnet/",
+     "by": "Stephen Toub / Microsoft"
+    },
+    {
+     "kind": "read",
+     "title": "Native AOT deployment",
+     "part": "Trimming data flow annotations (DynamicallyAccessedMembers) and AOT library authoring",
+     "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/",
+     "by": "Microsoft"
+    },
+    {
+     "kind": "read",
+     "title": "BenchmarkDotNet Documentation",
+     "part": "Hardware counters, DisassemblyDiagnoser, and NativeAotToolchain benchmarks",
+     "url": "https://benchmarkdotnet.org/",
+     "by": "BenchmarkDotNet contributors"
+    },
+    {
+     "kind": "do",
+     "title": "SharpLab",
+     "part": "Regularly audit JIT x64/ARM64 assembly and C# compiler lowerings",
+     "url": "https://sharplab.io/",
+     "by": "Andrey Shchekin"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Calling `.Result` or `.Wait()` on a `Task` inside synchronous code. This risks deadlocks and thread-pool starvation; go `async` all the way down and pass `CancellationToken` through every async signature.",
+   "Silencing nullable warnings with `!` instead of validating at boundaries. Null-forgiving operators hide real `NullReferenceException` crashes; narrow with pattern matching or `ArgumentNullException.ThrowIfNull`.",
+   "Enumerating an `IEnumerable<T>` multiple times (e.g. `.Any()` followed by `foreach` or `.Count()`). Each enumeration re-executes the pipeline or query; materialize once with `ToList()` or `ToArray()` when needed.",
+   "Injecting a `Scoped` service into a `Singleton` (captive dependency) or forgetting to dispose `HttpClient`/`IDisposable` resources. Enable DI scope validation in development and use `IHttpClientFactory`.",
+   "Benchmarking with `Stopwatch` inside a debug build. Unwarmed JIT timings and debug codegen mislead completely; always measure in Release with `BenchmarkDotNet` and `[MemoryDiagnoser]`."
+  ]
+ },
+ "lang:clojure": {
+  "approach": "Clojure is designed to be grown inside a live, editor-connected REPL rather than edited blindly and restarted from scratch. Keep a `comment` block at the bottom of every namespace so you can evaluate small expressions against real immutable data, watch values transform step by step, and only promote forms into `defn` once their shapes are clear. Work each stage by reading the linked guides, practicing data transformations on Exercism and the lesson items, building the checkpoint with `clj-kondo` clean, and reviewing lazy/concurrency invariants a week later.",
+  "weekly": "6–8 h a week: three 1.5 h REPL-driven study sessions reading Learn Clojure or Brave and True and evaluating every form live, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review refactoring last week's code into cleaner threading pipelines or transducers from memory.",
+  "totalHours": 255,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Learn Clojure",
+      "part": "Syntax, Functions, Sequential/Hashed Collections, and Flow Control",
+      "url": "https://clojure.org/guides/learn/clojure",
+      "by": "Clojure"
+     },
+     {
+      "kind": "course",
+      "title": "Clojure for the Brave and True",
+      "part": "Chapters 3–5 (Do Things, Core Functions in Depth, Functional Programming)",
+      "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+      "by": "Daniel Higginbotham"
+     },
+     {
+      "kind": "watch",
+      "title": "Clojure Crash Course",
+      "part": "REPL workflow, persistent collections, destructuring, and threading macros",
+      "url": "https://www.youtube.com/watch?v=ZkJcVCW9GqY",
+      "by": "Kelvin Mai"
+     },
+     {
+      "kind": "do",
+      "title": "Clojure",
+      "part": "First 15 exercises on Exercism using destructuring, -> / ->>, and reduce",
+      "url": "https://exercism.org/tracks/clojure",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install the Clojure CLI (`clj`) and wire an editor-connected REPL (Calva, CIDER, or Conjure); work through Learn Clojure's Syntax, Functions, and Collections sections by evaluating every form live rather than reading passively.",
+     "Read Clojure for the Brave and True chapters 3–5, testing truthiness (`nil` and `false` only), polymorphic `conj` on vectors vs lists, and the `(contains? [10 20 30] 20)` index-vs-value trap right in the REPL.",
+     "Watch Kelvin Mai's Clojure Crash Course to see live REPL-driven editing in action, then look up `keep`, `fnil`, `some->`, and `reduce-kv` on ClojureDocs (`https://clojuredocs.org/`) and run their examples.",
+     "Complete the first 15 Exercism Clojure exercises and every stage 1 lesson practice item on this page, making sure you always read untrusted EDN with `clojure.edn/read-string` instead of `clojure.core/read-string`.",
+     "Build the stage checkpoint: a Clojure script that reads an EDN invoice-and-shipment dataset via `clojure.edn/read-string`, reconciles missing/mismatched items using associative/sequential destructuring, `->`/`->>`/`some->`, `group-by`, and `reduce`, and emits canonical EDN.",
+     "A week later, close your notes and rewrite the stop-to-routes map inversion using `reduce` and `fnil`, and explain aloud why `->` threads into the second position while `->>` threads into the last."
+    ],
+    "doneWhen": [
+     "Your EDN invoice reconciler handles missing nested keys without throwing, uses `clojure.edn/read-string`, and outputs deterministic canonical EDN.",
+     "You completed at least 15 Exercism Clojure exercises using destructuring (`:keys`, `:or`, `:as`) and threading macros.",
+     "You can explain, without notes, why `(contains? [10 20 30] 20)` returns `false`, why `0` and `\"\"` are truthy, and why `(when (seq xs) ...)` is idiomatic.",
+     "You evaluate expressions directly from your editor into a running REPL instead of restarting `clj` after every edit."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Clojure Official Reference & Guides",
+      "part": "Deps and CLI Guide, Spec Guide (s/def, s/keys, s/explain-data), and Java Interop",
+      "url": "https://clojure.org/guides/getting_started",
+      "by": "Clojure"
+     },
+     {
+      "kind": "course",
+      "title": "Clojure for the Brave and True",
+      "part": "Chapters 6, 12, and 13 (Organizing Your Project, Working with the JVM, Lazy Sequences)",
+      "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+      "by": "Daniel Higginbotham"
+     },
+     {
+      "kind": "read",
+      "title": "clj-kondo",
+      "part": "Installation, editor integration, and lint rules for namespaces and arities",
+      "url": "https://github.com/clj-kondo/clj-kondo",
+      "by": "Michiel Borkent (borkdude)"
+     },
+     {
+      "kind": "do",
+      "title": "Clojure",
+      "part": "10 medium Exercism exercises using loop/recur, higher-order composition, and Java interop",
+      "url": "https://exercism.org/tracks/clojure",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read the Clojure Deps and CLI Guide and Brave and True chapters 6 and 12; scaffold a `deps.edn` project with `src/` and `test/` trees, mapping namespace hyphens to file underscores, and wire up `clj-kondo` so every edit is linted automatically.",
+     "Reproduce the classic `with-open` + unrealized `line-seq` `Stream closed` bug in your REPL, then fix it by reducing inside `with-open` and verify constant heap usage on a 500,000-line generated file.",
+     "Read the Clojure Spec Guide and define `clojure.spec.alpha` schemas (`s/def`, `s/keys`) for an order payload with nested line items; inspect `s/explain-data` on three malformed payloads and sample valid data with `s/exercise`.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Clojure exercises, including a 500,000-step `trampoline` parser, `juxt` multi-key sorting, and `java.time`/`MessageDigest` interop throwing `ex-info`.",
+     "Build the stage checkpoint: a `deps.edn` library with `clojure.spec.alpha` boundary validation, `with-open` constant-memory streaming, `java.time`/crypto interop, structured `ex-info` errors, a passing `clojure.test` suite (`deftest`/`testing`/`are`), and zero `clj-kondo` warnings.",
+     "A week later, explain from memory why lazy sequences chunk in batches of 32, how head retention causes `OutOfMemoryError`, and when to choose `reduce` over `loop`/`recur`."
+    ],
+    "doneWhen": [
+     "Your `deps.edn` checkpoint passes its `clojure.test` suite and `clj-kondo --lint src test` reports zero errors or warnings.",
+     "Your file-streaming code processes a 500,000-line file inside `with-open` with constant memory and never leaks an unrealized `line-seq`.",
+     "Your `clojure.spec.alpha` validator rejects malformed payloads with structured `s/explain-data` and generates valid fixtures via `s/exercise`.",
+     "You completed at least 10 medium Exercism Clojure exercises and can explain `loop`/`recur`, `trampoline`, and `ex-info` without notes."
+    ]
+   },
+   {
+    "hours": 70,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Transducers",
+      "part": "Whole reference page: 1-arity xforms, comp order, into/transduce/eduction, and stateful transducers",
+      "url": "https://clojure.org/reference/transducers",
+      "by": "Clojure"
+     },
+     {
+      "kind": "watch",
+      "title": "The Value of Values with Rich Hickey",
+      "part": "Full talk: epochal time model, identity vs value, atoms, STM refs, and agents",
+      "url": "https://www.youtube.com/watch?v=-6BsiVyC1kM",
+      "by": "InfoQ"
+     },
+     {
+      "kind": "course",
+      "title": "Clojure for the Brave and True",
+      "part": "Chapters 7–11 (Macros, Concurrency: atoms/refs/agents, and core.async)",
+      "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+      "by": "Daniel Higginbotham"
+     },
+     {
+      "kind": "watch",
+      "title": "Clojure in a nutshell by James Trunk",
+      "part": "Data-driven architecture, Ring, reloadable systems, and REPL workflows at scale",
+      "url": "https://www.youtube.com/watch?v=C-kF25fWTO8",
+      "by": "Func Prog Sweden"
+     }
+    ],
+    "steps": [
+     "Watch Rich Hickey's The Value of Values and read Brave and True chapters 9–10 on atoms, STM `ref`/`dosync`, and agents; run the 16-future, 10,000-transfer `dosync` stress test and assert total balance conservation at every snapshot.",
+     "Read the official Transducers reference carefully, then build one log-parsing `comp` transducer pipeline and run the exact same `xf` with `into []`, `transduce + 0`, and `eduction` over a file stream.",
+     "Read Brave and True chapters 7, 8, and 11 on macros and `core.async`; write a hygienic timing/error-catching `defmacro` with auto-gensyms (`val#`), inspect it with `macroexpand-1`, and build a `pipeline-blocking` worker with a sliding-buffer metrics channel.",
+     "Watch James Trunk's Clojure in a nutshell and complete every stage 3 lesson practice item, including comparing `defprotocol`/`defrecord` against `defmulti`/`defmethod` and wiring a reloadable Integrant + Ring handler with zero global `def` state.",
+     "Build the stage checkpoint: a concurrent STM + `core.async` telemetry aggregator with composable transducers, protocol/multimethod formatters, a hygienic macro verified with `macroexpand-1`, and a reloadable start/halt/reset system boundary tested in `clojure.test`.",
+     "A week later, write a 400-word note explaining why `swap!` and `dosync` bodies must be pure, why blocking calls inside `core.async` `go` blocks starve the dispatch pool, and why transducers compose left-to-right under `comp`."
+    ],
+    "doneWhen": [
+     "Your 16-future STM transfer test conserves total balance across 10,000 concurrent `dosync` operations, and your `core.async` pipeline terminates cleanly on `close!`.",
+     "One transducer `xf` drives `into`, `transduce`, and `eduction` without creating intermediate lazy sequences.",
+     "Your `defmacro` expansion under `macroexpand-1` uses auto-gensyms and evaluates side-effecting arguments exactly once.",
+     "Your reloadable Ring/Integrant system starts, halts, and resets cleanly in the REPL with zero global mutable state."
+    ]
+   },
+   {
+    "hours": 85,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Transient data structures",
+      "part": "Whole reference: HAMT structural sharing, transient/conj!/assoc!/persistent!, and threading return values",
+      "url": "https://clojure.org/reference/transients",
+      "by": "Clojure"
+     },
+     {
+      "kind": "read",
+      "title": "Clojure Official Reference & Guides",
+      "part": "Java Interop type hints (*warn-on-reflection*, *unchecked-math*), tools.build, and Reader Conditionals (.cljc)",
+      "url": "https://clojure.org/guides/getting_started",
+      "by": "Clojure"
+     },
+     {
+      "kind": "read",
+      "title": "ClojureDocs",
+      "part": "Reference examples for transient, persistent!, deftype, and clojure.test.check generators",
+      "url": "https://clojuredocs.org/",
+      "by": "Clojure community"
+     },
+     {
+      "kind": "read",
+      "title": "clj-kondo",
+      "part": "Static analysis configuration for reflection hints, custom macros, and CI hooks",
+      "url": "https://github.com/clj-kondo/clj-kondo",
+      "by": "Michiel Borkent (borkdude)"
+     }
+    ],
+    "steps": [
+     "Read the Transient data structures reference and benchmark inserting 500,000 entries into a map with persistent `assoc` versus `transient`/`assoc!`/`persistent!` using Criterium `quick-bench`, making sure you always thread the returned transient reference.",
+     "Enable `(set! *warn-on-reflection* true)` and `(set! *unchecked-math* :warn-on-boxed)` across a hot string-and-array kernel, add minimal type hints (`^String`, `^longs`, `^long`) until every warning disappears, and re-measure with Criterium.",
+     "Profile a lazy-seq pipeline, a transducer pipeline, and a primitive loop with `clj-async-profiler` (`:cpu` and `:alloc` flamegraphs) to see exactly where intermediate consing and boxing disappear.",
+     "Complete all remaining stage 4 lesson practice items: write three `clojure.test.check` `defspec` properties (EDN round-trip, sort idempotence, transducer-vs-seq equivalence) confirming counterexample shrinking, write a `tools.build` `build.clj` uberjar script, and extract a `.cljc` namespace using `#?(:clj ... :cljs ...)`.",
+     "Build the stage checkpoint: a reflection-free, Criterium-benchmarked Clojure service packaged via `tools.build` uberjar featuring HAMT/transient bulk ingest, transducers, `test.check` generative properties, and a `clj-async-profiler` allocation report.",
+     "A week later, run `java -jar` on your standalone uberjar from a clean directory, trigger a deliberate failing `test.check` property to inspect the minimal shrunk counterexample, and explain from memory how 32-way HAMT structural sharing works."
+    ],
+    "doneWhen": [
+     "Compiling your checkpoint with `*warn-on-reflection*` and `*unchecked-math* :warn-on-boxed` emits zero warnings.",
+     "Your Criterium and `clj-async-profiler` report records before/after timing and allocation drops from lazy sequences to transducers and transients.",
+     "Your `test.check` suite passes 1,000+ generated cases and demonstrates automatic shrinking on a seeded failure.",
+     "Your `tools.build` script builds a standalone uberjar that starts and passes smoke checks via `java -jar`."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Clojure engineer builds simple, data-oriented systems that stay live-reloadable in the REPL, understands JVM bytecode, HAMT/transient memory behavior, and reflection elimination deeply, uses generative testing (`test.check`) to prove invariants, and navigates Clojure's core source comfortably.",
+   "steps": [
+    "Ship and maintain a Clojars library (source-only, never AOT-compiled) or a production Clojure service with `tools.build`, `clj-kondo` CI checks, and `test.check` properties.",
+    "Read and annotate `clojure.core` source for `transduce`, `PersistentHashMap.java`, and `PersistentVector.java` so 32-way HAMT structural sharing and chunked sequences are concrete.",
+    "Get a pull request or bug fix merged into an established Clojure ecosystem project such as `clj-kondo`, `Babashka`, `Ring`, `Reitit`, `Malli`, or `next.jdbc`.",
+    "Read *Elements of Clojure* (Zachary Tellman) and *The Joy of Clojure* (Fogus & Houser) to sharpen naming, abstraction boundaries, and JVM performance intuition.",
+    "Build a real stateful model-based `test.check` test against a concurrent component (atom/STM/database) to hunt race conditions.",
+    "Mentor on the Exercism Clojure track or review teammates' namespaces for hidden head retention, unnecessary macros, and global state.",
+    "Write a post or give a meetup talk walking through a real `clj-async-profiler` allocation flamegraph and how transducers/type hints fixed it."
+   ],
+   "signals": [
+    "You solve most problems with plain maps, vectors, sets, and transducers rather than reaching for macros or heavyweight abstractions.",
+    "Your production services run with zero reflection warnings and predictable HotSpot GC profiles verified by Criterium and `clj-async-profiler`.",
+    "You develop interactively in a reloadable Integrant/Component REPL without ever needing to restart the JVM during feature work.",
+    "Maintainers of a recognized Clojure/Babashka library have merged your PRs or documentation improvements.",
+    "Other engineers ask you to review concurrency models, schema boundaries, and JVM performance bottlenecks."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Transducers",
+     "part": "Implementing stateful and completing-arity custom transducers",
+     "url": "https://clojure.org/reference/transducers",
+     "by": "Clojure"
+    },
+    {
+     "kind": "read",
+     "title": "Transient data structures",
+     "part": "Thread-isolation rules and transient lifecycle invariants",
+     "url": "https://clojure.org/reference/transients",
+     "by": "Clojure"
+    },
+    {
+     "kind": "watch",
+     "title": "The Value of Values with Rich Hickey",
+     "part": "Revisit after building concurrent systems to evaluate state architecture trade-offs",
+     "url": "https://www.youtube.com/watch?v=-6BsiVyC1kM",
+     "by": "InfoQ"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Returning a lazy `line-seq` out of `with-open`. The stream closes before the sequence is realized, throwing `IOException: Stream closed`; reduce or realize eagerly inside `with-open`.",
+   "Blocking with `<!!` or synchronous I/O inside a `core.async` `go` block. `go` runs on a fixed small thread pool; use `thread` or `pipeline-blocking` for blocking work.",
+   "Forgetting to thread the return value of `conj!` and `assoc!` on transients. Unlike mutable Java collections, transients may reallocate and return a new root; always capture the returned reference.",
+   "Ignoring `*warn-on-reflection*` on Java interop calls. Reflection inside a tight loop can slow Clojure down by 50–100x; enable `*warn-on-reflection*` globally and add targeted type hints.",
+   "Writing a `defmacro` when a higher-order function would do. Macros cannot be passed to `map`, `apply`, or `comp`; exhaust functions and data structures before introducing a macro."
+  ]
+ },
+ "lang:common-lisp": {
+  "approach": "Common Lisp is learned inside a living, compiled SBCL image connected to SLIME or Sly—not by editing a file and restarting the process on every change. Compile individual `defun` and `defmethod` forms incrementally with `C-c C-c`, inspect live objects and restarts directly in the debugger, and check the Common Lisp HyperSpec whenever a subtle equality, sequence, or package rule surprises you. Work each stage by reading Practical Common Lisp and the Cookbook, doing Exercism and lesson exercises in SBCL, building the ASDF checkpoint with FiveAM tests, and revisiting key idioms from memory a week later.",
+  "weekly": "6–8 h a week: three 1.5 h image-driven study sessions reading Practical Common Lisp and typing every form into SLIME/Sly, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you inspect expansions (`macroexpand-1`, `disassemble`) and rebuild last week's hardest exercise from a clean image.",
+  "totalHours": 270,
+  "stages": [
+   {
+    "hours": 40,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Practical Common Lisp",
+      "part": "Chapters 1–6 (REPL, Practical: A Simple Database, Syntax & Semantics, Functions, Variables)",
+      "url": "https://gigamonkeys.com/book/",
+      "by": "Peter Seibel"
+     },
+     {
+      "kind": "read",
+      "title": "Practical Common Lisp",
+      "part": "Chapter 3 (Practical: A Simple Database — plist records, &key, FORMAT, and file save/load)",
+      "url": "https://gigamonkeys.com/book/practical-a-simple-database",
+      "by": "Peter Seibel"
+     },
+     {
+      "kind": "watch",
+      "title": "Lisp Programming Language – Full Course for Beginners",
+      "part": "S-expressions, cons cells, Lisp-2 #'fn, let/let*, and conditionals",
+      "url": "https://www.youtube.com/watch?v=cKK-Y1-jAHM",
+      "by": "freeCodeCamp.org"
+     },
+     {
+      "kind": "do",
+      "title": "Common Lisp",
+      "part": "First 15 exercises on Exercism running in SBCL",
+      "url": "https://exercism.org/tracks/common-lisp",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install SBCL and configure SLIME or Sly (or `rlwrap sbcl` while starting out), then read Practical Common Lisp chapters 1–6 and type every example—including chapter 3's simple database—directly into your live image.",
+     "Watch the opening S-expression, cons-cell, and function sections of freeCodeCamp's Lisp Programming Language course, then verify `eq`, `eql`, `equal`, and `equalp` on symbols, fixnums, bignums, strings, and nested lists in SBCL.",
+     "Read the Common Lisp HyperSpec (`https://www.lispworks.com/documentation/HyperSpec/Front/`) entries for `format`, `multiple-value-bind`, and `ecase`, and experiment with exact ratios (`1/2 + 1/3`), `100!`, and `format` column directives.",
+     "Complete the first 15 Exercism Common Lisp exercises and every stage 1 lesson practice item on this page, verifying dynamic `*earmuffs*` rebinding restores cleanly on exit and `multiple-value-bind` over `gethash` distinguishes stored `NIL` from absent keys.",
+     "Build the stage checkpoint: an SBCL inventory and exact-rational expression calculator using cons cells, `&key` lambda lists with `supplied-p` flags, `multiple-value-bind`, dynamic formatting parameters, `ecase` command dispatch, and aligned `FORMAT` tables.",
+     "A week later, close your notes and write a recursive printer distinguishing proper lists from dotted pairs `(a . b)` plus a `setf`/`multiple-value-bind` `gethash` helper from a blank buffer."
+    ],
+    "doneWhen": [
+     "Your inventory and exact-rational calculator runs in SBCL, preserves exact ratios without premature float conversion, rejects unknown commands via `ecase`, and prints aligned `FORMAT` tables.",
+     "You completed at least 15 Exercism Common Lisp exercises in SBCL.",
+     "You can explain, without notes, why Common Lisp is a Lisp-2 (`#'fn` and `funcall`), how `let` differs from `let*`, and how dynamic `*special*` bindings differ from lexical variables.",
+     "You can predict whether `eq`, `eql`, `equal`, and `equalp` return `T` or `NIL` on two equal strings, two large bignums, and two identical symbols."
+    ]
+   },
+   {
+    "hours": 55,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Practical Common Lisp",
+      "part": "Chapters 10–15, 21, and 22 (Collections, Files/I/O, Packages, and LOOP for Black Belts)",
+      "url": "https://gigamonkeys.com/book/",
+      "by": "Peter Seibel"
+     },
+     {
+      "kind": "course",
+      "title": "The Common Lisp Cookbook",
+      "part": "Data Structures (hash tables, arrays), Files/Directories, Packages, Systems/ASDF, and Testing (FiveAM)",
+      "url": "https://lispcookbook.github.io/cl-cookbook/",
+      "by": "Common Lisp Cookbook contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Common Lisp HyperSpec (CLHS)",
+      "part": "Dictionary entries for make-hash-table, sort, delete, with-open-file, *read-eval*, and defpackage",
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Front/",
+      "by": "LispWorks / ANSI X3.226"
+     },
+     {
+      "kind": "do",
+      "title": "Common Lisp",
+      "part": "10 medium Exercism exercises using hash tables, generic sequences, and LOOP",
+      "url": "https://exercism.org/tracks/common-lisp",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read Practical Common Lisp chapters 11, 14, 21, and 22; deliberately trigger the string-key bug with default `(make-hash-table)` (`eql` test) and fix it with `:test #'equal`, and test why you must always capture the return value of destructive `sort` and `delete`.",
+     "Read The Common Lisp Cookbook chapters on Packages, ASDF systems, and FiveAM testing, then split a utility into two `defpackage` modules (`#:calc.core` and `#:calc.cli`) using uninterned `#:` names and `:local-nicknames`.",
+     "Look up `with-open-file`, `unwind-protect`, and `*read-eval*` in the CLHS, and write a safe S-expression config loader that binds `*read-eval*` to `nil` so untrusted files cannot execute `#.` reader macros.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Common Lisp exercises, including single-pass `LOOP` hash-table inversions and adjustable vectors with `:fill-pointer 0`.",
+     "Build the stage checkpoint: an ASDF-packaged library (`.asd` with `:in-order-to ((test-op ...))`) featuring clean `defpackage` exports, `equal` hash tables, single-pass `LOOP` analytics, `*read-eval*`-disabled file loading, and a FiveAM suite passing `(asdf:test-system :your-sys)`.",
+     "A week later, reload your `.asd` system into a completely fresh SBCL process, run `(asdf:test-system ...)`, and write three single-pass `LOOP` expressions from memory without consulting the Cookbook."
+    ],
+    "doneWhen": [
+     "`(asdf:test-system :your-sys)` loads cleanly in a fresh SBCL image and passes every FiveAM test including signaled-condition assertions.",
+     "Your config loader rejects `#.` read-time evaluation via `(let ((*read-eval* nil)) ...)` and closes files deterministically via `with-open-file`.",
+     "Internal package symbols are not accidentally exported and external symbols resolve with single-colon `pkg:sym`.",
+     "You completed at least 10 medium Exercism Common Lisp exercises and can explain why `sort` and `delete` must have their return values captured."
+    ]
+   },
+   {
+    "hours": 75,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Practical Common Lisp",
+      "part": "Chapters 7–8 (Macros), 16–17 (CLOS Generic Functions & Classes), and 19 (Beyond Exception Handling: Conditions and Restarts)",
+      "url": "https://gigamonkeys.com/book/",
+      "by": "Peter Seibel"
+     },
+     {
+      "kind": "watch",
+      "title": "Intro to lisp macros",
+      "part": "Backquote, unquote/splice, gensym hygiene, and macroexpand-1",
+      "url": "https://www.youtube.com/watch?v=UQZusJynjiM",
+      "by": "DavidWesselsVIU"
+     },
+     {
+      "kind": "course",
+      "title": "The Common Lisp Cookbook",
+      "part": "Macros, CLOS (method combinations, live class redefinition), Conditions & Restarts, and Threads (Bordeaux Threads / lparallel)",
+      "url": "https://lispcookbook.github.io/cl-cookbook/",
+      "by": "Common Lisp Cookbook contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Common Lisp HyperSpec (CLHS)",
+      "part": "Condition System (define-condition, restart-case, handler-bind, invoke-restart) and define-compiler-macro",
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Front/",
+      "by": "LispWorks / ANSI X3.226"
+     }
+    ],
+    "steps": [
+     "Watch Intro to lisp macros and read Practical Common Lisp chapters 7–8; implement `once-only` and a `with-retry` macro using `gensym` and `multiple-value-prog1`, verifying with `macroexpand-1` that side-effecting arguments evaluate exactly once.",
+     "Read Practical Common Lisp chapters 16–17 and the Cookbook CLOS guide; build multi-dispatched `defmethod` handlers over shapes and output backends, then redefine a live `defclass` in SBCL with existing instances and migrate them via `update-instance-for-redefined-class`.",
+     "Read Practical Common Lisp chapter 19 (Conditions and Restarts) twice; build the multi-file CSV importer offering `skip-row`, `use-value`, and `retry-file` restarts, and prove in SBCL that `handler-bind` + `invoke-restart` recovers WITHOUT unwinding the stack.",
+     "Complete the remaining stage 3 lesson practice items: write a constant-folding `define-compiler-macro` verified with `(disassemble ...)`, and parallelize a CPU-bound batch task with `lparallel:pmap` or `bordeaux-threads`.",
+     "Build the stage checkpoint: an ASDF application combining CLOS multiple dispatch plus `:around` instrumentation, a hygienic `once-only` macro DSL, and a multi-restart Condition-System importer tested under two separate `handler-bind` policies (strict abort vs log-and-skip) in FiveAM.",
+     "A week later, write a 400-word explanation of how `handler-bind` differs from `handler-case` (and Java/Python `try/catch`), and trigger a live restart interactively in the SLIME/Sly debugger."
+    ],
+    "doneWhen": [
+     "Your CSV importer recovers from corrupt rows via `handler-bind` + `invoke-restart` without unwinding the parser stack, and FiveAM verifies both strict-abort and skip-and-log policies.",
+     "Your `once-only` and `with-retry` macros pass `macroexpand-1` hygiene checks with zero variable capture and single evaluation of side-effecting arguments.",
+     "Your CLOS design adds a new output backend or `:around` logger without editing existing shape classes, and live class redefinition migrates existing instances cleanly.",
+     "Your `define-compiler-macro` folds constant calls visibly in `(disassemble ...)` while preserving first-class `funcall` behavior."
+    ]
+   },
+   {
+    "hours": 85,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "SBCL User Manual",
+      "part": "Efficiency (type declarations, compiler notes, disassemble), Statistical Profiler (sb-sprof), and Saving a Core Image (save-lisp-and-die)",
+      "url": "https://www.sbcl.org/manual/",
+      "by": "SBCL developers"
+     },
+     {
+      "kind": "course",
+      "title": "The Common Lisp Cookbook",
+      "part": "Performance & Type Declarations, Interfacing with C (CFFI), CLOS Metaobject Protocol (closer-mop), and Scripting/Delivery",
+      "url": "https://lispcookbook.github.io/cl-cookbook/",
+      "by": "Common Lisp Cookbook contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Common Lisp HyperSpec (CLHS)",
+      "part": "Declarations (declare, optimize, the, ftype) and Specialized Arrays (upgraded-array-element-type)",
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Front/",
+      "by": "LispWorks / ANSI X3.226"
+     }
+    ],
+    "steps": [
+     "Read the SBCL User Manual's Efficiency chapter carefully; write naive and `double-float`-declared dot-product functions, read every SBCL compiler efficiency note, and inspect `(disassemble #'dot-f64)` until all `GENERIC-*` calls vanish.",
+     "Profile a 10 MB byte-processing loop comparing a general vector against `(simple-array (unsigned-byte 8) (*))` using `(time ...)` (watching consed bytes), `(room)`, and `sb-sprof:with-profiling`.",
+     "Read the Cookbook sections on CFFI and `closer-mop`: bind a C function from `libm` or `zlib` using `defcfun` and `cffi:with-pointer-to-vector-data` across forced GC cycles, and use `closer-mop` to build a generic slot-introspecting `to-alist`/`from-alist` serializer.",
+     "Read SBCL's `save-lisp-and-die` documentation and ASDF `program-op` rules; configure `:build-operation \"program-op\"` and `:entry-point` in your `.asd`, ensuring background threads and open streams close before dumping.",
+     "Build the stage checkpoint: a compressed standalone SBCL executable produced by `asdf:make` containing a disassembled zero-consing specialized-array kernel, an `sb-sprof` profile report, a CFFI or MOP module, and a headless CI command (`sbcl --non-interactive`) that treats compiler warnings as failures and runs FiveAM.",
+     "A week later, run your standalone executable in a fresh shell with no Lisp environment variables, re-read its `(disassemble ...)` output, and explain why `(safety 0)` must never be placed on untrusted-input boundaries."
+    ],
+    "doneWhen": [
+     "Your standalone SBCL binary built via `program-op` executes outside any Lisp REPL and exits cleanly with status 0/1 on valid and invalid inputs.",
+     "`(disassemble ...)` confirms your hot numerical/byte kernel has zero `GENERIC-*` calls and `(time ...)` reports zero inner-loop consing.",
+     "Your CFFI or `closer-mop` component passes repeated GC stress tests and FiveAM suites.",
+     "Your headless `sbcl --non-interactive` CI invocation compiles with strict warning checks and runs all FiveAM tests cleanly."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Common Lisp programmer treats the compiler, condition system, CLOS/MOP, and image delivery as one coherent toolset—reading SBCL disassembly and compiler notes fluently, writing rock-solid hygienic macros only where abstraction demands them, and shipping fast, reproducible native binaries.",
+   "steps": [
+    "Ship and maintain a Quicklisp/ocicl-installable Common Lisp library or standalone SBCL CLI with CI across SBCL and at least one other implementation (such as CCL or ECL).",
+    "Read *Paradigms of Artificial Intelligence Programming (PAIP)* (Peter Norvig) or *On Lisp* (Paul Graham) and re-implement two classic chapters (such as a compiler or Prolog interpreter) in modern ASDF/FiveAM style.",
+    "Read and annotate part of SBCL's `src/compiler` (IR1/VOPs) or `Alexandria`/`Closer-MOP` source to understand how portable CL libraries bridge implementations.",
+    "Contribute a bug fix, regression test, or Cookbook chapter to The Common Lisp Cookbook, Alexandria, FiveAM, CFFI, or an active CL library.",
+    "Profile a real memory- or CPU-bound Lisp workload with `sb-sprof`, eliminate boxing/consing via specialized arrays and `declare` notes, and document the disassembly delta.",
+    "Mentor on the Exercism Common Lisp track or review CL pull requests for macro hygiene, `*read-eval*` safety, and restart design.",
+    "Write an article or give a talk showing a live SLIME/Sly debugging session using Conditions & Restarts and `update-instance-for-redefined-class`."
+   ],
+   "signals": [
+    "You read SBCL efficiency notes and `(disassemble ...)` output comfortably and know whether a slowdown is boxing, generic dispatch, or consing.",
+    "Your Condition-System APIs separate low-level recovery mechanisms (`restart-case`) from high-level policy (`handler-bind`).",
+    "Your macros never suffer from variable capture or double evaluation, and you write functions or compiler macros whenever a macro is unnecessary.",
+    "You ship pinned, warning-free ASDF systems via `ocicl`/`qlot` and standalone `program-op` binaries.",
+    "Maintainers of Common Lisp libraries or The Common Lisp Cookbook have merged your contributions."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Common Lisp HyperSpec (CLHS)",
+     "part": "ANSI specification sections on Compilation, Evaluation, CLOS, and Conditions",
+     "url": "https://www.lispworks.com/documentation/HyperSpec/Front/",
+     "by": "LispWorks / ANSI X3.226"
+    },
+    {
+     "kind": "read",
+     "title": "SBCL User Manual",
+     "part": "Compiler notes, VOPs, FFI/sb-alien, and gencgc tuning",
+     "url": "https://www.sbcl.org/manual/",
+     "by": "SBCL developers"
+    },
+    {
+     "kind": "course",
+     "title": "The Common Lisp Cookbook",
+     "part": "CLOS MOP, CFFI, Performance, and Production Deployment chapters",
+     "url": "https://lispcookbook.github.io/cl-cookbook/",
+     "by": "Common Lisp Cookbook contributors"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Mutating quoted list literals (`'(1 2 3)`) with `nreverse`, `nconc`, or `sort`. Mutating literals is undefined behavior and corrupts future calls in the same image; build fresh lists with `(list 1 2 3)` or `copy-list`.",
+   "Forgetting `:test #'equal` when using strings as hash-table keys. Default `make-hash-table` uses `eql`, which compares string object identity rather than contents.",
+   "Ignoring the return value of destructive sequence functions like `sort` and `delete`. They may modify the head or return a different cons cell; always write `(setf xs (sort xs ...))`.",
+   "Calling `read` or `read-from-string` on untrusted input without binding `*read-eval*` to `nil`. The `#.` reader macro executes arbitrary code at read time; always bind `(let ((*read-eval* nil)) ...)`.",
+   "Slapping `(optimize (speed 3) (safety 0))` globally without auditing types. Under `safety 0`, a type mismatch can corrupt memory in SBCL; keep `(safety 1)` at boundaries and tighten only inside verified inner loops."
+  ]
+ },
+ "lang:cpp": {
+  "approach": "Modern C++20 rewards strict compiler discipline and sanitizer feedback from your very first line: compile everything with `-std=c++20 -Wall -Wextra -Wpedantic -Werror` and run tests under `-fsanitize=address,undefined` so lifetime, narrowing, and out-of-bounds bugs scream immediately. Work each stage in three passes—read LearnCpp and cppreference while typing examples yourself, complete every lesson's practice item with zero raw `new`/`delete`, and verify your abstractions in Compiler Explorer (`godbolt.org`) before locking in the checkpoint.",
+  "weekly": "7–9 h a week: three 1.5 h study sessions reading LearnCpp / C++ Core Guidelines and compiling small C++20 experiments, two 1.5 h practice sessions on Exercism and the lesson exercises under ASan/UBSan, and one 1 h review where you audit assembly in Godbolt and re-implement last week's hardest lifetime or template exercise from memory.",
+  "totalHours": 330,
+  "stages": [
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Learn C++",
+      "part": "Chapters 1–10 and 12–16 (types, brace init, const/references, std::string_view, std::vector, enum class, std::optional)",
+      "url": "https://www.learncpp.com/",
+      "by": "LearnCpp"
+     },
+     {
+      "kind": "read",
+      "title": "cppreference C++ reference",
+      "part": "Pages for std::string_view, std::span, std::optional, std::variant, std::visit, and std::filesystem",
+      "url": "https://en.cppreference.com/w/cpp",
+      "by": "cppreference contributors"
+     },
+     {
+      "kind": "watch",
+      "title": "C++ Programming Course - Beginner to Advanced",
+      "part": "C++20 compilation, references, const correctness, and standard containers",
+      "url": "https://www.youtube.com/watch?v=8jLOx1hD3_o",
+      "by": "freeCodeCamp.org"
+     },
+     {
+      "kind": "do",
+      "title": "C++",
+      "part": "First 15 exercises on Exercism compiled with -std=c++20 -Wall -Wextra -Werror",
+      "url": "https://exercism.org/tracks/cpp",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Configure `g++` or `clang++` with `-std=c++20 -Wall -Wextra -Wpedantic -Werror`, then work through Learn C++ chapters 1–10 and 12–16, typing every example and intentionally brace-initializing an `int` from a `double` to observe narrowing errors.",
+     "Study `std::string_view`, `std::span`, `std::optional`, `std::variant`, and `std::filesystem` on cppreference; deliberately return a `std::string_view` to a local `std::string` under `-fsanitize=address` so you see a dangling-view failure firsthand.",
+     "Complete the first 15 Exercism C++ exercises without using raw `new`, `delete`, or C-style `char*` string manipulation.",
+     "Complete every stage 1 lesson practice item on this page, including benchmarking 1,000,000 `std::vector::push_back` calls with and without `reserve()` and evaluating an AST via `std::variant` + `std::visit`.",
+     "Build the stage checkpoint: a C++20 word concordance and PPM gradient generator using `std::vector`, `std::string_view`, `std::optional`, `std::filesystem`, and RAII `std::ifstream`/`std::ofstream` loops (`while (std::getline(in, line))`), compiled warning-free with `-Wall -Wextra -Werror` and passing `-fsanitize=address,undefined`.",
+     "A week later, close your notes and write a zero-allocation `std::string_view` key=value trimmer and a `std::variant` `std::visit` evaluator from a blank file, then explain aloud why `while (!in.eof())` is broken."
+    ],
+    "doneWhen": [
+     "Your word concordance and PPM generator compiles cleanly with `-std=c++20 -Wall -Wextra -Werror`, uses zero raw `new`/`delete`, and passes ASan/UBSan on empty and missing paths.",
+     "You completed at least 15 Exercism C++ exercises using modern C++20 value semantics and standard containers.",
+     "You can explain, without notes, why `std::string_view` is non-owning and not guaranteed NUL-terminated, and why `std::span` beats `(const T*, size_t)` pairs.",
+     "Your `std::vector` benchmark documents the allocation/time difference with and without `reserve()`."
+    ]
+   },
+   {
+    "hours": 70,
+    "learn": [
+     {
+      "kind": "watch",
+      "title": "Back to Basics: RAII and the Rule of Zero - Arthur O'Dwyer - CppCon 2019",
+      "part": "Full talk: RAII scope-bound cleanup, Rule of Zero vs Rule of Five, and move semantics",
+      "url": "https://www.youtube.com/watch?v=7Qgd9B1KuMQ",
+      "by": "CppCon"
+     },
+     {
+      "kind": "watch",
+      "title": "Back to Basics: Smart Pointers and RAII - Inbal Levi - CppCon 2021",
+      "part": "unique_ptr, shared_ptr control blocks, weak_ptr cycles, and non-owning raw pointers/references",
+      "url": "https://www.youtube.com/watch?v=07rJOzFRs6M",
+      "by": "CppCon"
+     },
+     {
+      "kind": "read",
+      "title": "CMake Tutorial",
+      "part": "Steps 1–6 (target-based CMake, PRIVATE/PUBLIC/INTERFACE, CTest, and CMakePresets)",
+      "url": "https://cmake.org/cmake/help/latest/guide/tutorial/",
+      "by": "Kitware"
+     },
+     {
+      "kind": "read",
+      "title": "C++ Core Guidelines",
+      "part": "Resource Management (R.1–R.37) and Functions/Classes (C.20–C.22, Rule of Zero/Five)",
+      "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+      "by": "Bjarne Stroustrup and Herb Sutter"
+     }
+    ],
+    "steps": [
+     "Watch both CppCon Back to Basics talks (Arthur O'Dwyer on RAII/Rule of Zero and Inbal Levi on Smart Pointers), pausing to build a move-only RAII wrapper around a POSIX file descriptor or `FILE*` and testing cleanup on early return and thrown exceptions.",
+     "Read C++ Core Guidelines sections R.1–R.37 and C.20–C.22, then instrument a tiny class with print logs in copy and move constructors and push 10 elements into a `std::vector` with and without `noexcept` on the move constructor to see why `noexcept` matters.",
+     "Work through Kitware's CMake Tutorial steps 1–6 and set up a `CMakePresets.json` defining `debug-asan` (`-fsanitize=address,undefined`) and `release` presets plus `compile_commands.json` for `clangd`/`clang-tidy`.",
+     "Complete every stage 2 lesson practice item, including rewriting a filter/transform/sort loop with C++20 `std::views::filter`, `std::views::transform`, and `std::ranges::sort` projections, and comparing virtual `Shape` inheritance against `std::variant<Circle, Rect>`.",
+     "Build the stage checkpoint: a multi-file CMake C++20 FEN chess board parser or Ramer-Douglas-Peucker trail simplifier structured as a library target, CLI target, and Catch2/GoogleTest `ctest` target using Rule-of-Zero types, `std::span`, and C++20 ranges, passing cleanly under ASan and UBSan.",
+     "A week later, redraw the `std::shared_ptr` control block and explain from memory when to use `std::unique_ptr`, `std::weak_ptr`, or a non-owning `T&`/`T*`, plus which operations invalidate `std::vector` vs `std::unordered_map` iterators."
+    ],
+    "doneWhen": [
+     "`ctest --preset debug-asan` builds and passes every Catch2/GTest unit test with zero ASan/UBSan findings.",
+     "Your instrumented move-constructor test proves `std::vector` falls back to copying when move is not `noexcept`.",
+     "Your CMake build uses exclusively target-scoped properties (`target_include_directories`, `target_link_libraries`) and exports `compile_commands.json`.",
+     "You can explain Rule of Zero vs Rule of Five, `std::make_shared` single-allocation layout, and dangling `[&]` lambda captures without notes."
+    ]
+   },
+   {
+    "hours": 90,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "cppreference C++ reference",
+      "part": "Constraints and concepts (<concepts>), std::forward, constexpr/consteval, std::jthread/std::stop_token, std::pmr, and Coroutines",
+      "url": "https://en.cppreference.com/w/cpp",
+      "by": "cppreference contributors"
+     },
+     {
+      "kind": "read",
+      "title": "C++ Core Guidelines",
+      "part": "Templates & Generic Programming (T.1–T.69) and Concurrency & Parallelism (CP.1–CP.51)",
+      "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+      "by": "Bjarne Stroustrup and Herb Sutter"
+     },
+     {
+      "kind": "course",
+      "title": "Learn C++",
+      "part": "Templates, function/class specialization, constexpr/consteval, and exception safety chapters",
+      "url": "https://www.learncpp.com/",
+      "by": "LearnCpp"
+     },
+     {
+      "kind": "do",
+      "title": "Compiler Explorer (Godbolt)",
+      "part": "Verify consteval FNV-1a folding, concept diagnostics, and std::forward zero-overhead instantiation",
+      "url": "https://godbolt.org/",
+      "by": "Matt Godbolt"
+     }
+    ],
+    "steps": [
+     "Read C++ Core Guidelines T.1–T.69 and cppreference on C++20 `concept` and `requires`; implement a `HashableStreamable` concept and a variadic fold-expression `log_all(Ts&&...)`, then inspect the compiler error on a non-conforming struct.",
+     "Study forwarding references (`T&&`), reference collapsing, `std::forward<T>`, and `constexpr`/`consteval`; build a `timed_call(Fn&&, Args&&...)` wrapper handling `void` and move-only arguments, plus a `consteval` FNV-1a 64-bit string hash verified in Compiler Explorer to emit a single immediate constant.",
+     "Read Core Guidelines CP.1–CP.51 and cppreference on `std::jthread`, `std::stop_token`, `std::scoped_lock`, `std::condition_variable_any`, and `std::atomic`; build a bounded worker pool and stress-test it under `-fsanitize=thread` (TSan).",
+     "Complete the remaining stage 3 lesson practice items: benchmark parsing 50,000 JSON tokens with default `std::vector`/`std::string` vs `std::pmr::monotonic_buffer_resource`, implement strong exception-safe copy-and-swap, and write a minimal C++20 `Generator<int>` coroutine.",
+     "Build the stage checkpoint: a parallel tile ray tracer or PMR arena-backed JSON parser using C++20 Concepts, `std::jthread` + `std::stop_token` cooperative shutdown, and `std::pmr::monotonic_buffer_resource`, passing separate ASan/UBSan and TSan CMake preset runs.",
+     "A week later, write a 400-word note explaining reference collapsing for `std::forward<T>`, why destructors are implicitly `noexcept`, and when `std::bit_cast` replaces undefined-behavior `reinterpret_cast`."
+    ],
+    "doneWhen": [
+     "Your checkpoint passes both `-fsanitize=address,undefined` and `-fsanitize=thread` CMake preset test runs with clean `stop_token` cancellation.",
+     "Compiler Explorer confirms your `consteval` FNV-1a hash folds to a compile-time constant with zero runtime loop instructions.",
+     "Your `std::pmr::monotonic_buffer_resource` benchmark records a measurable allocation/wall-time win over heap-allocating STL containers on 50,000 tokens.",
+     "You can explain basic, strong, and `noexcept` exception guarantees and write a constrained C++20 `concept` from memory."
+    ]
+   },
+   {
+    "hours": 100,
+    "learn": [
+     {
+      "kind": "watch",
+      "title": "CppCon 2014: Mike Acton \"Data-Oriented Design and C++\"",
+      "part": "Full keynote: cache lines, Structure-of-Arrays (SoA), and memory-bound engineering",
+      "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+      "by": "CppCon"
+     },
+     {
+      "kind": "watch",
+      "title": "CppCon 2015: Chandler Carruth \"Tuning C++: Benchmarks, and CPUs, and Compilers! Oh My!\"",
+      "part": "Microbenchmarking traps, DoNotOptimize, assembly inspection, and compiler optimizations",
+      "url": "https://www.youtube.com/watch?v=nXaxk27zwlk",
+      "by": "CppCon"
+     },
+     {
+      "kind": "course",
+      "title": "Algorithms for Modern Hardware",
+      "part": "CPU architecture, Memory/Cache hierarchy, SIMD vectorization, and Profiling chapters",
+      "url": "https://en.algorithmica.org/hpc/",
+      "by": "Sergey Slotin (Algorithmica)"
+     },
+     {
+      "kind": "read",
+      "title": "CMake Tutorial",
+      "part": "Installing and Exporting (install(EXPORT), Config.cmake, namespaced alias targets, find_package)",
+      "url": "https://cmake.org/cmake/help/latest/guide/tutorial/",
+      "by": "Kitware"
+     }
+    ],
+    "steps": [
+     "Watch Mike Acton's Data-Oriented Design keynote and Chandler Carruth's Tuning C++ talk, then read Algorithms for Modern Hardware on cache lines and SIMD; open Compiler Explorer (`-O3`) and compare emitted assembly for a raw pointer loop, a `std::span` loop, and a virtual-interface loop over 10,000 floats.",
+     "Refactor a class into a Pimpl header/source pair (`std::unique_ptr<Impl>` with `~Widget() = default` in the `.cpp`), add private fields inside `Impl`, and confirm downstream translation units do not recompile.",
+     "Build a compact open-addressing linear-probing hash table (or SoA container) and benchmark 1 million random lookups against `std::unordered_map` with Google Benchmark (`DoNotOptimize`) and `perf stat` LLC-load-misses, also measuring `-flto`.",
+     "Complete the lock-free `SpscRing` practice item using `std::memory_order_relaxed`/`acquire`/`release` and `alignas(64)` cache-line padding to prevent false sharing; stress-test 20 million handoffs across two `std::jthread`s under `-fsanitize=thread`.",
+     "Follow Kitware's CMake Installing and Exporting tutorial, then build the stage checkpoint: an installable C++20 CMake library with a Pimpl ABI firewall, a lock-free or SoA hot path, a Google Benchmark + `perf stat` report, clean `clang-tidy`/ASan/UBSan/TSan runs, and a standalone consumer project in another folder building via `find_package`.",
+     "A week later, explain from memory why `return std::move(local);` pessimizes guaranteed copy elision, how release-acquire establishes happens-before in your SPSC ring, and what breaks Itanium C++ ABI compatibility."
+    ],
+    "doneWhen": [
+     "A brand-new standalone consumer directory links your installed library via `find_package(MyLib CONFIG REQUIRED)` and passes its smoke test.",
+     "Your `SpscRing` passes 20 million concurrent handoffs under `-fsanitize=thread` with `alignas(64)` preventing false sharing.",
+     "Your Google Benchmark + `perf stat` report records before/after LLC cache misses and throughput for your flat/SoA kernel and `-flto`.",
+     "`clang-tidy` (Core Guidelines checks) and ASan/UBSan/TSan presets all exit clean on the checkpoint."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert C++ engineer writes clean Rule-of-Zero modern C++ that compiles down to predictable machine code, navigates undefined behavior, ABI stability, and the C++11/20 memory model with precision, and ships cross-platform sanitizer- and fuzzer-hardened libraries.",
+   "steps": [
+    "Ship and maintain an open-source C++20 CMake library installable via `vcpkg` or `Conan` with CI running GCC, Clang, MSVC, ASan, UBSan, TSan, `clang-tidy`, and `libFuzzer`.",
+    "Read *Effective Modern C++* (Scott Meyers) and *C++ Concurrency in Action* (Anthony Williams) end to end, annotating real production code against their rules.",
+    "Read the standard-library implementation of two core components in `libstdc++` or `libc++` (such as `std::vector`, `std::variant`, or `std::shared_ptr`).",
+    "Get pull requests merged into a well-known C++ codebase such as `fmt`, `Catch2`, `nlohmann/json`, `Abseil`, `LLVM`, or `SQLite`/`DuckDB`.",
+    "Set up a continuous `libFuzzer` + ASan/UBSan fuzz target on a real parser or binary decoder and fix every discovered edge case.",
+    "Mentor on Exercism's C++ track or review PRs focusing on ownership graphs, `noexcept` moves, iterator invalidation, and ABI-breaking header edits.",
+    "Give a lightning talk or write a technical post comparing Compiler Explorer `-O3` assembly and `perf stat` hardware counters for a real optimization."
+   ],
+   "signals": [
+    "You spot lifetime hazards, UB, false sharing, and unnecessary allocations during code review before running a profiler.",
+    "You read x86_64/ARM64 assembly in Godbolt and `perf` flamegraphs routinely to verify inlining, devirtualization, and auto-vectorization.",
+    "Your libraries enforce ABI boundaries intentionally (Pimpl or `extern \"C\"`) and install cleanly via `find_package`.",
+    "Maintainers of a major C++ open-source project have merged your bug fixes or performance patches.",
+    "Teammates rely on you to debug TSan races, CMake target graphs, and obscure template/concept diagnostics."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "C++ Core Guidelines",
+     "part": "Full reference across Resource Management, Concurrency, Templates, and Performance",
+     "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+     "by": "Bjarne Stroustrup and Herb Sutter"
+    },
+    {
+     "kind": "watch",
+     "title": "CppCon 2014: Chandler Carruth \"Efficiency with Algorithms, Performance with Data Structures\"",
+     "part": "Full talk on cache-friendly containers and measuring memory bottlenecks",
+     "url": "https://www.youtube.com/watch?v=fHNmRkzxHWs",
+     "by": "CppCon"
+    },
+    {
+     "kind": "course",
+     "title": "Algorithms for Modern Hardware",
+     "part": "SIMD, branchless programming, and memory-layout optimization chapters",
+     "url": "https://en.algorithmica.org/hpc/",
+     "by": "Sergey Slotin (Algorithmica)"
+    },
+    {
+     "kind": "do",
+     "title": "Compiler Explorer (Godbolt)",
+     "part": "Compare GCC, Clang, and MSVC codegen across C++20/23 features",
+     "url": "https://godbolt.org/",
+     "by": "Matt Godbolt"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Writing `return std::move(local_var);` thinking it speeds up returns. That blocks Named Return Value Optimization (NRVO); simply `return local_var;` and let the compiler elide or implicitly move.",
+   "Treating `std::string_view` or `std::span` as an owning container and storing it in structs or returning it from functions referencing temporaries. Use owning `std::string`/`std::vector` for storage and views strictly for non-owning parameters.",
+   "Compiling without sanitizers during development and assuming \"it didn't crash\" means it is valid. Undefined behavior silently passes until `-O3` or another compiler breaks it; run ASan/UBSan on every test run and TSan on every threaded test.",
+   "Forgetting `noexcept` on custom move constructors and move assignment operators. Without `noexcept`, `std::vector` falls back to copying during reallocation to preserve strong exception safety.",
+   "Capturing everything by reference (`[&]`) in lambdas stored in callbacks, threads, or coroutines. By the time the lambda executes, the stack frame may be gone; capture explicitly by value or init-capture moves."
+  ]
+ },
+ "lang:crystal": {
+  "approach": "Crystal looks like Ruby on the surface, but it behaves like a statically typed, LLVM-compiled systems language underneath—every expression has a concrete union or nominal type resolved at compile time. Keep `crystal tool format`, `crystal spec`, and `typeof(expr)` at your fingertips: whenever a union type or nil-narrowing error appears, print `typeof(x)` and inspect the exact compiler trace rather than scattering `.not_nil!`. Work each stage by reading the official Reference, practicing idiomatic types and fibers on Exercism and the lesson items, building the checkpoint with `--release`, and inspecting macro expansions or LLVM IR as you advance.",
+  "weekly": "6–7 h a week: three 1.5 h study sessions reading the Crystal Language Reference and Tutorials while typing examples into a real shard project, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you run `crystal tool expand` / `Benchmark.ips` and rebuild last week's hardest type-narrowing or concurrency exercise from memory.",
+  "totalHours": 235,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Crystal tutorials",
+      "part": "Basics tutorial end to end (types, unions, nil safety, blocks, control flow)",
+      "url": "https://crystal-lang.org/reference/latest/tutorials/",
+      "by": "Crystal language contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Crystal Language Reference",
+      "part": "Syntax and Semantics: Literals, Type grammar, Union types, If var, Blocks, and Case",
+      "url": "https://crystal-lang.org/reference/latest/",
+      "by": "Crystal project"
+     },
+     {
+      "kind": "course",
+      "title": "Crystal for Rubyists",
+      "part": "Full guide contrasting Ruby dynamic idioms with Crystal static unions, Chars, and checked integers",
+      "url": "https://crystal-lang.org/reference/latest/crystal_for_rubyists/",
+      "by": "Crystal language contributors"
+     },
+     {
+      "kind": "do",
+      "title": "Crystal",
+      "part": "First 15 exercises on Exercism with zero .not_nil! calls",
+      "url": "https://exercism.org/tracks/crystal",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install Crystal, scaffold a project with `crystal init app trace_cli`, and work through the Crystal tutorials Basics track, typing every example and inspecting `typeof(...)` on at least five expressions.",
+     "Read Crystal for Rubyists and the Language Reference sections on integer widths (`_i64`, `_u8`), checked overflow (`OverflowError` vs `&+`), union types (`T?`), and why `@ivar` does not narrow directly without local binding (`if x = @x`).",
+     "Complete the first 15 Exercism Crystal exercises, running `crystal tool format` and `crystal spec` on every solution and refusing to silence nil errors with `.not_nil!`.",
+     "Complete every stage 1 lesson practice item on this page, including comparing lazy `(1..1_000_000).each.select(&.odd?).map { |n| n * n }.first(10).to_a` memory against eager Array chaining and verifying exhaustive `case ... in ...` on a 4-member `enum`.",
+     "Build the stage checkpoint: a `--release`-compiled Crystal CLI that reads a text fixture, parses optional integers safely with `compact_map(&.to_i?)`, classifies entries via exhaustive `case ... in ...` over an enum, and prints a `NamedTuple` summary with specs covering empty and malformed lines.",
+     "A week later, from a blank file, write a config parser reading `ENV[\"PORT\"]?` into a class instance variable narrowed safely via `if port = @port`, and explain aloud why `yield` blocks inline with zero heap allocation while captured `&block : T -> U` creates a `Proc`."
+    ],
+    "doneWhen": [
+     "Your checkpoint CLI compiles cleanly with `crystal build --release`, uses zero `.not_nil!` calls, and handles missing or invalid numbers safely via `?` methods.",
+     "Adding a new enum member causes a compile-time error in your `case ... in ...` dispatch until handled.",
+     "You completed at least 15 Exercism Crystal exercises formatted with `crystal tool format`.",
+     "You can explain, without notes, why `@ivar` cannot be narrowed across method calls and how `Tuple`/`NamedTuple` differ in allocation from `Array`/`Hash`."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Crystal Language Reference",
+      "part": "Structs vs Classes, Modules, Generics (forall T), IO, JSON::Serializable, and Spec",
+      "url": "https://crystal-lang.org/reference/latest/",
+      "by": "Crystal project"
+     },
+     {
+      "kind": "read",
+      "title": "Crystal Standard Library API Documentation",
+      "part": "API docs for IO, IO::Memory, Bytes (Slice(UInt8)), JSON::Serializable, OptionParser, and Spec",
+      "url": "https://crystal-lang.org/api/",
+      "by": "Crystal project"
+     },
+     {
+      "kind": "watch",
+      "title": "Crystal Programming",
+      "part": "Classes, structs, modules, generics, file IO, and specs walkthrough",
+      "url": "https://www.youtube.com/watch?v=DxFP-Wjqtsc",
+      "by": "Derek Banas"
+     },
+     {
+      "kind": "do",
+      "title": "Crystal",
+      "part": "10 medium Exercism exercises using structs, modules, generics, and Enumerable",
+      "url": "https://exercism.org/tracks/crystal",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read the Crystal Language Reference sections on `struct` vs `class`, `record`, modules (`Enumerable(T)`, `Comparable(T)`), and generic `forall T` free variables; write a spec proving mutating a copied `struct` leaves the original untouched while mutating a `class` aliases it.",
+     "Read the Standard Library API docs for `IO`, `IO::Memory`, `Bytes` (`Slice(UInt8)`), `String.build`, `JSON::Serializable`, and `OptionParser`; override `to_s(io : IO)` on a domain struct and test it through `IO::Memory` without intermediate string allocations.",
+     "Watch the structs/generics/IO sections of Derek Banas's Crystal Programming video as a quick recap, then scaffold a real library with `crystal init lib` and configure `shard.yml` targets and `shard.lock`.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Crystal exercises, including a generic `Result(T, E)` struct using `forall U` and a `JSON::Serializable` codec rescuing `JSON::SerializableError`.",
+     "Build the stage checkpoint: a Shards-packaged Crystal library and CLI with immutable `record` structs, generic types, fixed 8 KB `Bytes` streaming `IO`, `JSON::Serializable` codecs, `OptionParser` flags, and a `crystal spec --order=random` test suite covering happy paths, `nil` returns, and `expect_raises`.",
+     "A week later, write a `BoundedQueue(T)` including `Enumerable(T)` and a streaming `File.open` 8 KB `Bytes` chunk reader from memory without opening the API docs."
+    ],
+    "doneWhen": [
+     "`crystal spec --order=random` passes all unit and CLI tests in your Shards package, including `JSON::SerializableError` malformed-input specs.",
+     "Your formatter overrides `to_s(io : IO)` and streams via `IO::Memory`/`File.open` block form without building huge intermediate Strings.",
+     "You completed at least 10 medium Exercism Crystal exercises and can explain `struct` vs `class` and `forall T` monomorphization without notes.",
+     "Your `shard.yml` cleanly separates library source (`src/`) from the `OptionParser` CLI target."
+    ]
+   },
+   {
+    "hours": 65,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Crystal Language Reference",
+      "part": "Concurrency guide: Fibers, spawn, buffered/unbuffered Channels, select, and timeouts",
+      "url": "https://crystal-lang.org/reference/1.21/guides/concurrency.html",
+      "by": "Crystal project"
+     },
+     {
+      "kind": "watch",
+      "title": "Concurrency in Crystal: a primer",
+      "part": "Full talk: cooperative fiber scheduling, channels, and avoiding shared-state races",
+      "url": "https://www.youtube.com/watch?v=hntKpUKNtLw",
+      "by": "Lorenzo Barasti"
+     },
+     {
+      "kind": "watch",
+      "title": "5 Two-way communication between Fibers - Live coding a URL checker in Crystal",
+      "part": "Live coding fan-out/fan-in channels, shutdown, and HTTP::Client concurrency",
+      "url": "https://www.youtube.com/watch?v=-cXmAZTEjy4",
+      "by": "Lorenzo Barasti"
+     },
+     {
+      "kind": "read",
+      "title": "Crystal Language Reference",
+      "part": "Macros, Annotations, crystal tool expand, C bindings (lib/fun/@[Link]), and JSON::PullParser",
+      "url": "https://crystal-lang.org/reference/latest/",
+      "by": "Crystal project"
+     }
+    ],
+    "steps": [
+     "Read Crystal's Concurrency guide and watch both of Lorenzo Barasti's concurrency videos; build a bounded fan-out/fan-in worker pool using `spawn`, buffered `Channel(T)`, `select` with `timeout`, and `channel.close` + `receive?` clean shutdown.",
+     "Read the API docs (`https://crystal-lang.org/api/`) for `HTTP::Server`, `HTTP::Handler`, `JSON::PullParser`, and `crystal-db`; build a multi-endpoint JSON `HTTP::Server` with request-logging middleware and an automated spec hitting `server.bind_unused_port`.",
+     "Read the Language Reference chapters on Macros, Annotations, and C bindings (`lib`, `fun`, `@[Link]`); author a `@[Validate(min: 0)]` compile-time macro inspecting `@type.instance_vars` and inspect its exact generated code using `crystal tool expand`.",
+     "Complete all remaining stage 3 lesson practice items: wrap a real C function (`libc` or `zlib`) converting `Pointer(UInt8)` into bounds-checked `Slice(UInt8)`, and stream-parse a 100,000-row JSON array with `JSON::PullParser` comparing peak memory against `JSON.parse`.",
+     "Build the stage checkpoint: a concurrent Crystal HTTP/TCP service combining bounded Fiber/Channel worker pools, `HTTP::Handler` middleware, `JSON::Serializable` + `JSON::PullParser` streaming, a compile-time validation macro verified by `crystal tool expand`, a C FFI binding, and graceful `Signal::INT`/`TERM` shutdown.",
+     "A week later, trace a deadlocked unbuffered channel scenario on paper, fix it with buffering or `select`, and explain from memory how `JSON::PullParser` achieves O(1) memory."
+    ],
+    "doneWhen": [
+     "Your HTTP/TCP service checkpoint passes `crystal spec` against `bind_unused_port` with zero hung fibers after `channel.close` and `Signal::INT` shutdown.",
+     "`crystal tool expand` shows clean, zero-reflection validation code generated from your custom annotation macro.",
+     "Your C FFI wrapper converts raw C pointers into bounds-checked `Slice(UInt8)` and handles C error codes safely.",
+     "Your `JSON::PullParser` benchmark documents the peak-memory reduction on 100,000 rows compared to `JSON.parse`."
+    ]
+   },
+   {
+    "hours": 75,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Crystal Language Reference",
+      "part": "Performance guide, Compiler CLI flags (--release, --emit llvm-ir, --stats, --static), crystal tool hierarchy, and Multithreading",
+      "url": "https://crystal-lang.org/reference/latest/",
+      "by": "Crystal project"
+     },
+     {
+      "kind": "read",
+      "title": "Crystal Standard Library API Documentation",
+      "part": "GC.stats, Benchmark.ips, Atomic(T), Mutex, and Fiber::ExecutionContext",
+      "url": "https://crystal-lang.org/api/",
+      "by": "Crystal project"
+     },
+     {
+      "kind": "read",
+      "title": "Shardbox (Crystal Shards Directory)",
+      "part": "Inspect production shards (Ameba, Kemal, Athena, crystal-db) for shard.yml, docs, and CI patterns",
+      "url": "https://shardbox.org/",
+      "by": "Crystal community"
+     }
+    ],
+    "steps": [
+     "Read Crystal's Performance guide and API docs for `GC.stats` and `Benchmark.ips`; benchmark an allocating serializer against a streaming `IO` + stack-`struct` + `IO::Memory#clear` version and record exact bytes allocated per iteration.",
+     "Compile a tight numeric kernel with `crystal build --release --emit llvm-ir --stats`, inspect the emitted `.ll` file for inlining and vectorization, and audit struct/class field padding across your project using `crystal tool hierarchy` to shrink at least one oversized struct.",
+     "Study Crystal multithreading (`-Dpreview_mt` / `Fiber::ExecutionContext`, `Atomic(T)`, `Mutex`); parallelize a CPU-bound hashing workload across worker fibers communicating over Channels and measure multicore scaling.",
+     "Build a `--release` binary keeping DWARF symbols (without `--no-debug`), profile it under realistic load with Linux `perf record -g` / `perf stat`, optimize the hottest function, and verify the cycle reduction.",
+     "Build the stage checkpoint: a Shards-packaged, `crystal tool format --check` and Ameba-clean native service or CLI featuring bounded Fiber/Channel backpressure, streaming `IO`/`PullParser` hot paths, a `Benchmark.ips` + `GC.stats` audit, `crystal tool hierarchy` + LLVM IR notes, `crystal docs`, and reproducible `--release` (and Alpine musl `--static`) builds.",
+     "A week later, explain without notes how overly wide union types slow down Crystal's whole-program semantic pass, why Boehm GC can retain memory via C FFI pointer rooting mistakes, and when to prefer an `abstract class`/`struct` base over a huge union."
+    ],
+    "doneWhen": [
+     "Your `Benchmark.ips` and `GC.stats` report proves a concrete reduction in allocations per second and wall time after switching hot paths to `struct` and buffer reuse.",
+     "`crystal tool hierarchy` and `--emit llvm-ir --stats` notes document at least one struct layout shrinkage and verified LLVM inlining.",
+     "`crystal tool format --check`, `crystal spec`, `crystal docs`, and `ameba` (if installed) all pass cleanly, and `ldd` confirms minimal or static musl linking.",
+     "Your `perf` profile identifies the hottest Crystal symbol before optimization and records reduced CPU cycles afterward."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Crystal engineer writes Ruby-clear APIs that compile to zero-allocation LLVM code, uses compile-time macros and annotations cleanly without hurting compile times, understands Boehm GC, multithreaded ExecutionContexts, and C ABI safety, and reads Crystal's self-hosted standard library and compiler source comfortably.",
+   "steps": [
+    "Publish and maintain a shard listed on Shardbox with `crystal docs`, Ameba linting, `crystal tool format --check`, and semver tags tested across Crystal minor releases.",
+    "Read and annotate two stdlib implementations in `crystal-lang/crystal` (`src/channel.cr`, `src/json/serializable.cr`, or `src/hash.cr`) to see idiomatic macros, `Pointer(T)`, and `Slice` usage.",
+    "Get pull requests merged into `crystal-lang/crystal`, `ameba`, `crystal-db`, `kemal`, or another active shard on Shardbox.",
+    "Audit a real service's compile times with `crystal build --stats`, narrowing overly wide union types into abstract types or generics and measuring build-time speedup.",
+    "Build and maintain a production static musl binary shipped in a `FROM scratch` or distroless container (~5 MB) with graceful shutdown and `perf` flamegraph baselines.",
+    "Mentor on the Exercism Crystal track or review community shards for `.not_nil!` abuse, C FFI GC-rooting bugs, and unnecessary heap allocations.",
+    "Write a technical post or give a talk walking through a `crystal tool expand` macro design or a `GC.stats` + `perf` allocation optimization."
+   ],
+   "signals": [
+    "You solve nil and union compiler errors by tightening types and narrowing locally rather than reaching for `.not_nil!` or `.as(...)`.",
+    "You routinely inspect `crystal tool expand`, `crystal tool hierarchy`, and `GC.stats` to verify zero-cost abstractions.",
+    "Your Crystal services compile quickly, pass Ameba and `crystal spec --order=random`, and run with flat GC memory profiles.",
+    "Maintainers of `crystal-lang/crystal` or prominent Shardbox libraries have merged your PRs.",
+    "Other Crystal developers ask you to review macros, C FFI wrappers, and multithreaded fiber designs."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Crystal Language Reference",
+     "part": "Compiler internals, ExecutionContext multithreading, and Low-level primitives",
+     "url": "https://crystal-lang.org/reference/latest/",
+     "by": "Crystal project"
+    },
+    {
+     "kind": "read",
+     "title": "Crystal Standard Library API Documentation",
+     "part": "Source links for Channel, Fiber, Slice, Pointer, and JSON::PullParser",
+     "url": "https://crystal-lang.org/api/",
+     "by": "Crystal project"
+    },
+    {
+     "kind": "read",
+     "title": "Shardbox (Crystal Shards Directory)",
+     "part": "Study architecture of top shards (Athena, Lucky, Amber, Ameba, crystal-db)",
+     "url": "https://shardbox.org/",
+     "by": "Crystal community"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Sprinkling `.not_nil!` to silence the compiler. That turns compile-time nil safety into runtime crashes; narrow with `if x = @ivar`, `try`, or `compact_map`.",
+   "Treating Crystal `struct` like a mutable `class`. Structs are passed by value, so mutating a copied struct does not update the original; keep structs immutable (`record`) or use a `class` when shared identity is required.",
+   "Returning unbounded union types (e.g., 15 unrelated classes in one Array) across public APIs. Wide unions explode virtual dispatch and slow down whole-program compilation; introduce an `abstract class` or module.",
+   "Assuming `crystal run` reflects production speed. Default builds omit LLVM optimizations; always measure with `crystal build --release` and `Benchmark.ips`.",
+   "Sharing mutable `Hash` or `Array` instances across multithreaded fibers (`-Dpreview_mt`). Crystal collections are not thread-safe; pass ownership through `Channel(T)` or guard mutations with a `Mutex`."
+  ]
+ },
+ "lang:dart": {
+  "approach": "Dart 3's value comes from sound null safety, exhaustive `sealed` pattern matching, and strict analyzer rules (`strict-casts`, `strict-inference`, `strict-raw-types`) working together across JIT, Native AOT, and Wasm targets. Keep `dart analyze` and `dart format --output=none --set-exit-if-changed .` running on every save, and never paper over nullability with `!` or `late` when a flow guard or pattern match expresses the invariant cleanly. Work each stage by reading the official Dart Language Tour and Effective Dart, doing Exercism and lesson exercises with `dart test`, and inspecting async queues, binary frames, and DevTools heap diffs as you build each checkpoint.",
+  "weekly": "6–8 h a week: three 1.5 h study sessions reading dart.dev Language docs and Effective Dart while typing examples into a real CLI package, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you run DevTools/FakeAsync checks and rebuild last week's hardest pattern or stream exercise from memory.",
+  "totalHours": 250,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Dart tutorial",
+      "part": "All introductory modules: CLI setup, types, null safety, collections, and testing",
+      "url": "https://dart.dev/learn/tutorial",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "Dart Official Documentation & Language Tour",
+      "part": "Variables (final/const), Sound null safety, Functions, Collections (if/for/spread), Records, and Switch expressions",
+      "url": "https://dart.dev/language",
+      "by": "Dart team"
+     },
+     {
+      "kind": "watch",
+      "title": "Learn The Dart Programming Language - Complete Free Course!",
+      "part": "Null safety, collections, functions, and CLI walkthroughs",
+      "url": "https://www.youtube.com/watch?v=JZukfxvc7Mc",
+      "by": "John Elder"
+     },
+     {
+      "kind": "do",
+      "title": "Dart",
+      "part": "First 15 exercises on Exercism passing dart analyze with zero ! operators",
+      "url": "https://exercism.org/tracks/dart",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install the Dart SDK, scaffold a console package with `dart create`, and work through the official Dart tutorial, typing every snippet yourself and verifying `identical(const [1], const [1])` vs `identical([1], [1])`.",
+     "Read the Dart Language Tour sections on sound null safety, collection `if`/`for`/spreads, Dart 3 Records, and switch expressions; also keep DartPad (`https://dartpad.dev/`) handy for quick isolated experiments.",
+     "Complete the first 15 exercises on the Exercism Dart track, enforcing zero `!` null assertions and zero `late` shortcuts, and running `dart analyze` and `dart format` after each solution.",
+     "Complete every stage 1 lesson practice item on this page, including a 2D sparse grid keyed by `(int x, int y)` Records and a `package:test` suite verifying `throwsA(isA<FormatException>())` and `rethrow` stack-trace preservation.",
+     "Build the stage checkpoint: a `dart analyze`-clean CLI package with `package:test` coverage that parses nullable sensor or lap CSV inputs into Dart 3 Records, distinguishes missing vs zero vs malformed values without `!` or `late`, classifies anomalies with switch expressions, and prints formatted summary tables.",
+     "A week later, from a blank file, write a lazy `Iterable` frequency pipeline and explain aloud why mutating the underlying list before calling `.toList()` changes the result, and when private `final` fields promote under null safety."
+    ],
+    "doneWhen": [
+     "Your lap/sensor CSV checkpoint passes `dart analyze`, `dart format --output=none --set-exit-if-changed .`, and `dart test` with zero `!` or `late` declarations.",
+     "You completed at least 15 Exercism Dart exercises with clean `dart analyze` output.",
+     "You can explain, without notes, `final` vs `const` canonicalization, structural equality on Records, and `rethrow` vs `throw e` stack traces.",
+     "Your `package:test` suite asserts both valid Record summaries and `FormatException` cases via `throwsA`."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Patterns",
+      "part": "Whole page: object destructuring, JSON map/list patterns, if-case, and exhaustive sealed switches",
+      "url": "https://dart.dev/language/patterns",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "Dart Official Documentation & Language Tour",
+      "part": "Constructors, Class modifiers (sealed/final/base/interface), Mixins, Extension types, and Generics",
+      "url": "https://dart.dev/language",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "Effective Dart Style & Design Guide",
+      "part": "Design and Usage chapters plus package layout (lib/ vs lib/src/) and analysis_options.yaml",
+      "url": "https://dart.dev/effective-dart",
+      "by": "Dart team"
+     },
+     {
+      "kind": "do",
+      "title": "Dart",
+      "part": "10 medium Exercism exercises using sealed classes, generics, extension types, and patterns",
+      "url": "https://exercism.org/tracks/dart",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read the Dart Language Tour on constructors, class modifiers (`sealed`, `final`, `base`, `interface`), mixins, and zero-cost `extension type` wrappers; verify at runtime that `identical(UserId(5), 5)` is true while `UserId` and `Cents` refuse to mix at compile time.",
+     "Read Dart's Patterns guide end to end and build an asset-manifest JSON validator using Dart 3 map/list patterns (`case {'version': int v, 'files': List<Object?> files}`) that isolates `dynamic` strictly at the JSON boundary.",
+     "Read Effective Dart (Design and Usage) and turn on `strict-casts: true`, `strict-inference: true`, and `strict-raw-types: true` in `analysis_options.yaml` alongside `package:lints`, organizing code cleanly into public `lib/` barrels and private `lib/src/`.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Dart exercises, including a unit test demonstrating Dart's covariant `List` runtime `TypeError` and a `sealed class` state-machine reducer.",
+     "Build the stage checkpoint: a strict-mode Dart package (`lib/` + `lib/src/`, all three strict flags enabled) implementing a JSON manifest and message validator using `sealed` classes, Dart 3 patterns, zero-cost extension types, and full `package:test` coverage.",
+     "A week later, add a new subtype to your `sealed` hierarchy without touching the switch expression to confirm exhaustive compile errors, and explain aloud why `dart:mirrors` is unavailable in AOT builds."
+    ],
+    "doneWhen": [
+     "`dart analyze` reports zero warnings or infos with `strict-casts`, `strict-inference`, and `strict-raw-types` enabled in `analysis_options.yaml`.",
+     "Your JSON manifest validator catches missing keys, wrong types, and duplicate paths via Dart 3 patterns without leaking `dynamic` into domain types.",
+     "Your `extension type` wrappers prevent unit mixing at compile time while proving `identical(wrapper, raw)` in tests.",
+     "You completed at least 10 medium Exercism Dart exercises and can explain Dart's covariant `List` pitfall without notes."
+    ]
+   },
+   {
+    "hours": 70,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Asynchronous programming with futures and async-await",
+      "part": "Full codelab: Future lifecycle, error handling, and async/await execution",
+      "url": "https://dart.dev/libraries/async/async-await",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "Concurrency in Dart",
+      "part": "Event loop vs microtask queue, Isolate.run, worker Isolates (SendPort/ReceivePort), and TransferableTypedData",
+      "url": "https://dart.dev/language/concurrency",
+      "by": "Dart team"
+     },
+     {
+      "kind": "watch",
+      "title": "Dart Streams - Flutter in Focus",
+      "part": "Single-subscription vs broadcast streams, async*, StreamController, and StreamTransformer",
+      "url": "https://www.youtube.com/watch?v=nQBpOIHE4eE",
+      "by": "Flutter"
+     },
+     {
+      "kind": "watch",
+      "title": "Isolates and Event Loops - Flutter in Focus",
+      "part": "Microtask priority, isolated heaps, and offloading CPU work without jank",
+      "url": "https://www.youtube.com/watch?v=vl_AaCgudcY",
+      "by": "Flutter"
+     }
+    ],
+    "steps": [
+     "Complete the official Futures & async-await codelab and watch Isolates and Event Loops; write a 20-line experiment proving exact execution order across synchronous code, `scheduleMicrotask`, `Future.value().then`, and `Timer.run`, then run three heterogeneous futures via Dart 3 Record `.wait`.",
+     "Watch Dart Streams and read Concurrency in Dart; build a custom `StreamTransformer` batching lines with a timeout flush, and a pauseable `StreamController` telemetry feed implementing `onListen`/`onPause`/`onResume`/`onCancel` without `sync: true`.",
+     "Build a parallel CPU worker pool with `Isolate.run` and `TransferableTypedData`, measuring transfer overhead versus work size against single-isolate execution.",
+     "Complete the remaining stage 3 lesson practice items: implement a zero-copy `ByteData.sublistView` + `BytesBuilder(copy: false)` binary telemetry codec with explicit `Endian.big` fuzz-tested on truncated frames, and a `ServerSocket` line server shutting down cleanly on `ProcessSignal.sigint`.",
+     "Build the stage checkpoint: a concurrent Dart CLI combining a pauseable `StreamController` telemetry feed, a zero-copy `ByteData` binary codec, parallel `Isolate.run` batch processing, and automated tests verifying cancellation stops timers immediately with zero leaked subscriptions.",
+     "A week later, explain without notes how recursive microtasks starve the event queue, why `StreamController(sync: true)` causes reentrancy bugs, and how `TransferableTypedData` avoids copying buffers across isolates."
+    ],
+    "doneWhen": [
+     "Your cancellation test proves that pausing or cancelling your `StreamSubscription` halts underlying timer/source callbacks immediately.",
+     "Your `ByteData` binary codec round-trips valid frames and throws clean `FormatException`s on truncated or corrupted length headers.",
+     "Your `Isolate.run` worker benchmark records wall-time scaling and transfer overhead across `Platform.numberOfProcessors` chunks.",
+     "Your `ServerSocket` tool drains and exits cleanly on `ProcessSignal.sigint` with zero leaked sockets or `unawaited_futures` warnings."
+    ]
+   },
+   {
+    "hours": 80,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "C interop using dart:ffi",
+      "part": "DynamicLibrary, lookupFunction, Struct/Pointer, package:ffi Arena, ffigen, and NativeFinalizer",
+      "url": "https://dart.dev/interop/c-interop",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "Dart Official Documentation & Language Tour",
+      "part": "dart compile (exe, aot-snapshot, js, wasm), DevTools CPU/Memory profiling, and Publishing packages (pub.dev)",
+      "url": "https://dart.dev/language",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "Effective Dart Style & Design Guide",
+      "part": "Documentation (dartdoc ///), API evolution, and conditional IO/web exports",
+      "url": "https://dart.dev/effective-dart",
+      "by": "Dart team"
+     },
+     {
+      "kind": "read",
+      "title": "pub.dev Package Repository",
+      "part": "Inspect pana scoring, example/, CHANGELOG.md, and conditional imports on top Dart team packages",
+      "url": "https://pub.dev/",
+      "by": "Dart team"
+     }
+    ],
+    "steps": [
+     "Compile your binary-codec benchmark via `dart compile exe` (Native AOT), `dart run` (VM JIT), and `dart compile js` (or `wasm`), recording startup latency, binary size, and steady-state throughput.",
+     "Read C interop using `dart:ffi`, compile a tiny C shared library (e.g. CRC32), bind it via `dart:ffi` using `package:ffi` `Arena` for scoped buffers and `NativeFinalizer` + explicit `dispose()` for handles, and assert exact parity against a pure-Dart reference.",
+     "Run a streaming benchmark under `dart run --observe`, open Dart DevTools to capture a CPU flame chart and before/after heap snapshot diff, and eliminate the top retained or churn allocation.",
+     "Complete the remaining stage 4 lesson practice items: compare AOT throughput and size for `List<Object>` vs monomorphic `Float64List`/`Uint8List`, and write a retry-with-backoff test completing 1s/2s/4s schedules in under 5 ms using `package:fake_async` and stream matchers (`emitsInOrder`, `emitsDone`).",
+     "Build the stage checkpoint: a `pub.dev`-ready Dart package with conditional IO/web exports, `///` dartdoc comments, runnable `example/`, zero-copy `ByteData` codecs, `dart:ffi` or multi-target AOT/Wasm build, `FakeAsync` deterministic tests, a DevTools allocation diff, and zero warnings from `dart pub publish --dry-run`.",
+     "A week later, explain from memory how Dart's Global Type Flow Analysis (TFA) enables tree shaking and monomorphic calls in AOT builds, and why Flutter performance must only be profiled in `--profile` mode."
+    ],
+    "doneWhen": [
+     "`dart pub publish --dry-run` finishes with zero warnings, complete `///` dartdoc coverage, and a runnable `example/`.",
+     "Your `FakeAsync` retry suite verifies exact backoff intervals and exhaustion in under 5 ms with zero real `Future.delayed` waits.",
+     "Your `dart:ffi` C binding passes parity tests against pure Dart with scoped `Arena` cleanup and zero memory leaks.",
+     "Your AOT vs JIT benchmark and DevTools heap diff document concrete startup, binary-size, and allocation improvements."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Dart engineer designs sound, strict-mode APIs that tree-shake cleanly across Native AOT, Flutter, and WasmGC, masters Isolates, Streams, and `dart:ffi` native bridges without leaking subscriptions or C memory, and diagnoses GC/TFA bottlenecks with DevTools.",
+   "steps": [
+    "Publish and maintain a package on `pub.dev` achieving full `pana` score (160/160), multi-platform IO/web/Wasm support, and CI running `dart analyze --fatal-infos`, `dart test`, and `dart pub publish --dry-run`.",
+    "Read and annotate source code in `dart-lang/sdk` (`sdk/lib/async/` streams/futures or `sdk/lib/typed_data/`) or core packages like `package:http`, `package:async`, and `package:ffigen`.",
+    "Get pull requests merged into an official Dart or Flutter ecosystem repository (`dart-lang/sdk`, `dart-lang/core`, `dart-lang/native`, `flutter/packages`, or `riverpod`/`drift`).",
+    "Build a real `package:ffigen`-generated C or Rust FFI package using `NativeCallable` / `NativeFinalizer` and test it across Linux, macOS, and Windows CI.",
+    "Profile a high-throughput Dart or Flutter workload with Dart DevTools heap diffs and AOT snapshot size treemaps, eliminating megamorphic call sites and closure churn.",
+    "Mentor on the Exercism Dart track or review PRs specifically for uncancelled `StreamSubscription`s, missing `unawaited_futures`, and leaked `dynamic` types.",
+    "Write an article or give a talk walking through Dart 3 pattern-based JSON validation, `FakeAsync` testing, or `dart:ffi` memory safety."
+   ],
+   "signals": [
+    "Your packages pass `strict-casts`, `strict-inference`, `strict-raw-types`, and `dart pub publish --dry-run` without a single suppression comment.",
+    "You routinely catch microtask starvation, uncancelled `StreamSubscription` leaks, and `List` covariance bugs in code review.",
+    "You read DevTools heap snapshot diffs and AOT size treemaps to pinpoint retained objects and monomorphic optimization wins.",
+    "Maintainers of a recognized `dart-lang` or `pub.dev` package have merged your pull requests.",
+    "Teammates rely on you to architect Isolate workers, `dart:ffi` wrappers, and WasmGC-compatible web packages."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Effective Dart Style & Design Guide",
+     "part": "Full guide revisited as an API-review checklist for public pub.dev packages",
+     "url": "https://dart.dev/effective-dart",
+     "by": "Dart team"
+    },
+    {
+     "kind": "read",
+     "title": "Concurrency in Dart",
+     "part": "Isolate groups, message-passing cost model, and background workers",
+     "url": "https://dart.dev/language/concurrency",
+     "by": "Dart team"
+    },
+    {
+     "kind": "read",
+     "title": "C interop using dart:ffi",
+     "part": "NativeCallable async callbacks, NativeAssets, and ffigen automation",
+     "url": "https://dart.dev/interop/c-interop",
+     "by": "Dart team"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Using `!` and `late` to get past null-safety errors quickly. Both convert compile-time safety into runtime crashes; use flow-promoted locals, `?.`/`??`, or Dart 3 `if-case` patterns instead.",
+   "Forgetting to cancel a `StreamSubscription` or close a `StreamController`. Active timers and broadcast listeners keep objects alive indefinitely; store subscriptions and cancel them in `dispose()` or `onCancel`.",
+   "Leaving `dynamic` unchecked after `jsonDecode()`. Untyped maps blow up deep inside business logic; validate JSON immediately at the boundary with Dart 3 map/list patterns or `json_serializable`.",
+   "Running CPU-heavy loops or JSON parsing of megabyte payloads on the main isolate. Heavy synchronous work blocks I/O and UI frames; offload compute cleanly with `Isolate.run` and `TransferableTypedData`.",
+   "Ignoring `analysis_options.yaml` strict flags. Without `strict-casts`, `strict-inference`, and `strict-raw-types`, implicit `dynamic` sneaks back into generic collections and function signatures."
+  ]
+ },
+ "lang:elixir": {
+  "approach": "Elixir clicks when you stop thinking in mutable objects and start thinking in immutable data transformations piped between lightweight BEAM processes. Keep `iex -S mix` open beside your editor so you can inspect any term with `i/1`, look up docs with `h`, recompile with `r`, and test pattern matches interactively before writing a single test. Work each stage by reading the official HexDocs guides, practicing pattern matching and OTP on Exercism and the lesson items, verifying code with `mix format --check-formatted`, `mix credo --strict`, and `mix dialyzer`, and deliberately crashing processes in tests to prove your supervision trees recover.",
+  "weekly": "6–8 h a week: three 1.5 h study sessions reading the official Elixir Guides / Elixir School with `iex` open, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you trace supervision restarts or `:recon` memory metrics and rebuild last week's hardest pattern or GenServer exercise from memory.",
+  "totalHours": 270,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Introduction to Elixir",
+      "part": "Getting Started guides: Basic types, Pattern matching, Case/cond/if/with, Binaries/strings/charlists, Modules & functions",
+      "url": "https://hexdocs.pm/elixir/introduction.html",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "watch",
+      "title": "Pattern Matching in Elixir",
+      "part": "Match operator (=), pin operator (^), destructuring tuples/maps/lists, and multi-clause heads",
+      "url": "https://www.youtube.com/watch?v=kjRNvTVhc9g",
+      "by": "Elixir Mentor"
+     },
+     {
+      "kind": "watch",
+      "title": "Functional Programming with Elixir – Full Course",
+      "part": "IEx workflow, immutable data, pipe operator (|>), guards, and tagged tuples",
+      "url": "https://www.youtube.com/watch?v=IiIgm_yaoOA",
+      "by": "freeCodeCamp.org"
+     },
+     {
+      "kind": "do",
+      "title": "Elixir",
+      "part": "First 15 exercises on Exercism using multi-clause functions, guards, and |>, with zero String.to_atom calls",
+      "url": "https://exercism.org/tracks/elixir",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install Elixir and Erlang/OTP, launch `iex`, and work through Introduction to Elixir's first 10 chapters, inspecting an integer, atom, tuple, and emoji UTF-8 binary with `i/1` and comparing `byte_size/1` against `String.length/1`.",
+     "Watch Pattern Matching in Elixir and deliberately trigger a `MatchError` in `iex` using the pin operator (`^x`), nested maps, and list `[head | tail]` matches so you read Elixir's match diagnostics fluently.",
+     "Complete the first 15 exercises on the Exercism Elixir track, rewriting nested `if`/`case` logic into multi-clause function heads, `defguard` guards, `|>` pipelines, and `with ... else ... end`.",
+     "Complete every stage 1 lesson practice item on this page, including matching a 4-byte big-endian binary header + UTF-8 payload (`<<version::8, type::8, len::16-big, payload::binary-size(len)>>`) and testing `String.to_existing_atom/1`.",
+     "Build the stage checkpoint: an Elixir module/script that parses a binary-framed sensor log using bitstring pattern matching, multi-clause guarded functions, `with` error-tagging pipelines, and zero-copy `iodata` output with zero `String.to_atom` calls.",
+     "A week later, from a blank file, write a `with` pipeline that returns distinct `{:error, step}` tuples for three failure modes, and explain aloud why atoms are never garbage-collected on the BEAM."
+    ],
+    "doneWhen": [
+     "Your binary-framed sensor log checkpoint decodes big-endian headers and UTF-8 payloads, formats output via `iodata`, and contains zero `String.to_atom/1` calls.",
+     "You completed at least 15 Exercism Elixir exercises using multi-clause pattern matching, guards, and `|>`.",
+     "You can explain, without notes, `=` vs `^`, `byte_size/1` vs `String.length/1`, why prepending + `Enum.reverse/1` beats repeated `++`, and why `iodata` avoids string copying.",
+     "Your `with` pipeline disambiguates errors cleanly without nested `case` pyramids."
+    ]
+   },
+   {
+    "hours": 55,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Elixir School",
+      "part": "Basics & Intermediate lessons: Enum/Stream, Mix, ExUnit, Protocols, Behaviours, and Typespecs",
+      "url": "https://elixirschool.com/en/lessons/basics",
+      "by": "Elixir School contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Elixir Official Documentation (HexDocs)",
+      "part": "Guides for Enum, Stream, Protocol, Behaviour, ExUnit (doctests & async), and Typespecs",
+      "url": "https://hexdocs.pm/elixir/",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "read",
+      "title": "Elixir Official Guides",
+      "part": "Enumerables and Streams, Structs, Protocols, Recursion, and Typespecs/Behaviours",
+      "url": "https://elixir-lang.org/getting-started/introduction.html",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "do",
+      "title": "Elixir",
+      "part": "10 medium Exercism exercises using Streams, tail recursion, structs, and protocols",
+      "url": "https://exercism.org/tracks/elixir",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read Elixir School and the Official Guides on `Enum`/`Stream`, recursion, structs (`@enforce_keys`), protocols (`defprotocol`/`defimpl`), and behaviours (`@behaviour`/`@callback`); compare memory usage of `File.stream!/1` vs `File.read!/1` on a large log file.",
+     "Generate a Mix project (`mix new`), write a tail-recursive run-length encoder tested on a 1,000,000-element list, and add runnable `@doc` `iex>` doctests plus `use ExUnit.Case, async: true` suites.",
+     "Read HexDocs on Typespecs (`@type`, `@opaque`, `@spec`), add `credo` and `dialyxir` to `mix.exs`, introduce an intentional return-shape mismatch to learn how to read Dialyzer's \"no local return\" diagnostic, then fix it.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Elixir exercises, separating pure functional core validation from an injected `@behaviour` storage adapter swapped cleanly in ExUnit (via Mox or a fake module).",
+     "Build the stage checkpoint: a Mix library with `@type`/`@spec` annotations, a `Protocol` and a `@behaviour`, lazy `File.stream!` log aggregation, runnable `iex>` doctests, and an `async: true` ExUnit suite passing `mix test`, `mix format --check-formatted`, `mix credo --strict`, and `mix dialyzer`.",
+     "A week later, explain from memory how Protocols (dispatch on data type) differ from Behaviours (module contract), and rewrite a `Stream.resource/3` or tail-recursive accumulator function from a blank buffer."
+    ],
+    "doneWhen": [
+     "`mix test`, `mix format --check-formatted`, `mix credo --strict`, and `mix dialyzer` all exit 0 on your checkpoint library.",
+     "Your `File.stream!` aggregator processes a multi-megabyte file in constant memory, and your tail-recursive encoder handles 1,000,000 elements cleanly.",
+     "Your `iex>` doctests run as part of `mix test`, and your domain core tests execute with zero real file/network I/O via an injected `@behaviour`.",
+     "You completed at least 10 medium Exercism Elixir exercises and can explain Protocols vs Behaviours and Dialyzer success typing without notes."
+    ]
+   },
+   {
+    "hours": 75,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Supervisor",
+      "part": "Whole HexDocs module guide: child_spec, :one_for_one/:rest_for_one/:one_for_all, DynamicSupervisor, and restart intensity",
+      "url": "https://hexdocs.pm/elixir/Supervisor.html",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "watch",
+      "title": "Introduction to Elixir -  Generic Server, OTP, Register Processes - Part Nine",
+      "part": "GenServer callbacks, Registry process naming, and supervised worker restarts",
+      "url": "https://www.youtube.com/watch?v=aL09utHk2bM",
+      "by": "Tensor Programming"
+     },
+     {
+      "kind": "read",
+      "title": "Elixir Official Documentation (HexDocs)",
+      "part": "Module docs for GenServer, Registry, DynamicSupervisor, Task.async_stream, :ets, and Macro (quote/unquote/bind_quoted)",
+      "url": "https://hexdocs.pm/elixir/",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "course",
+      "title": "Elixir School",
+      "part": "OTP Concurrency, OTP Supervisors, ETS, and Metaprogramming lessons",
+      "url": "https://elixirschool.com/en/lessons/basics",
+      "by": "Elixir School contributors"
+     }
+    ],
+    "steps": [
+     "Read HexDocs for processes (`spawn_link`, `spawn_monitor`, `receive ... after`) and watch Tensor Programming's GenServer/OTP/Registry walkthrough; spawn a raw monitored loop, crash it intentionally, and assert the caller receives `{:DOWN, ...}` without dying.",
+     "Read the `Supervisor` and `GenServer` docs closely; build a token-bucket rate-limiter `GenServer` using `handle_continue/2` for non-blocking init and `Process.send_after/3` in `handle_info/2`, noting why `call` provides backpressure while unbounded `cast` floods mailboxes.",
+     "Wire a supervision tree combining `Registry` (`{:via, Registry, ...}`) and `DynamicSupervisor`, kill a worker with `Process.exit(pid, :kill)` inside an ExUnit test, and verify a fresh PID restarts automatically under the same logical name.",
+     "Complete the remaining stage 3 lesson practice items: benchmark 100 concurrent Tasks incrementing counters across one `GenServer` vs a `write_concurrency: true` `:ets` table with `:ets.update_counter/4` (with an `:heir` process), build a `Task.async_stream` bounded processor with `:kill_task`, and write a hygienic `timed/2` macro using `bind_quoted` verified with `Macro.expand_once/2`.",
+     "Build the stage checkpoint: a supervised OTP worker pool and presence registry combining `Registry`, `DynamicSupervisor`, `:ets` read/write-concurrent state with an heir, `Task.async_stream` bounded fan-out, and ExUnit crash-recovery tests proving state survives worker crashes.",
+     "A week later, draw your supervision tree from memory, label each child's `:restart` strategy (`:permanent`, `:transient`, `:temporary`), and explain when to use `:ets` or `PartitionSupervisor` instead of a single `GenServer`."
+    ],
+    "doneWhen": [
+     "Your ExUnit crash-recovery test kills a live worker with `Process.exit(pid, :kill)` and verifies the supervisor restarts it cleanly while `:ets` state survives via its `:heir`.",
+     "Your benchmark documents the concurrency throughput difference between a single `GenServer` and `:ets.update_counter/4` under 100 concurrent Tasks.",
+     "Your `Task.async_stream` pipeline enforces `max_concurrency` and handles per-item timeouts cleanly with `:kill_task`.",
+     "Your `bind_quoted` macro expands cleanly via `Macro.to_string/1` and evaluates side-effecting arguments only once."
+    ]
+   },
+   {
+    "hours": 90,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Mix.Tasks.Release",
+      "part": "Whole reference: mix release, config/runtime.exs, bin/app remote, and graceful shutdown",
+      "url": "https://mix.hexdocs.pm/Mix.Tasks.Release.html",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "read",
+      "title": "Recon (Production BEAM Diagnostics)",
+      "part": "recon.proc_count, recon.bin_leak, recon_trace rate-limited live tracing, and memory diagnostics",
+      "url": "https://ferd.github.io/recon/",
+      "by": "Fred Hebert"
+     },
+     {
+      "kind": "read",
+      "title": "Elixir Official Documentation (HexDocs)",
+      "part": "Port, Node/distributed Erlang (:pg), Application.prep_stop/1, and :telemetry guides",
+      "url": "https://hexdocs.pm/elixir/",
+      "by": "Elixir team"
+     },
+     {
+      "kind": "course",
+      "title": "Elixir School",
+      "part": "OTP Distribution, Releases, and Debugging/Observer lessons",
+      "url": "https://elixirschool.com/en/lessons/basics",
+      "by": "Elixir School contributors"
+     }
+    ],
+    "steps": [
+     "Read the Recon documentation and launch an `iex` session containing one intentionally flooded mailbox and one CPU-heavy loop; locate both culprits using `:recon.proc_count(:message_queue_len, 10)`, `:recon.proc_count(:reductions, 10)`, and `:observer.start()`.",
+     "Reproduce an off-heap Refc binary leak by storing 10-byte slices of 2 MB binaries in a long-lived `GenServer`, inspect `:erlang.memory(:binary)` and `:recon.bin_leak/1`, and prove `:binary.copy/1` eliminates the leak.",
+     "Connect two local named nodes (`iex --sname a` and `iex --sname b`) via `Node.connect/1`, join an OTP `:pg` group, disconnect one node to observe automatic membership cleanup, and prototype a backpressured 3-stage GenStage/Broadway or bounded producer-consumer pipeline.",
+     "Build a crash-safe OS `Port.open/2` wrapper with `{:packet, 4}` framing under a Supervisor and verify automatic restart when the external OS child is killed (noting why Ports isolate crashes whereas NIFs share the BEAM address space and must respect the 1 ms reduction budget or dirty schedulers).",
+     "Read `Mix.Tasks.Release` and build the stage checkpoint: a `mix release` OTP service reading `PORT` from `config/runtime.exs`, instrumented with `:telemetry`, sharded via `:ets` or `PartitionSupervisor`, draining gracefully in `Application.prep_stop/1`, audited with Benchee + `:recon` binary-leak checks, and verified via `bin/app remote` running a bounded `:recon_trace` call.",
+     "A week later, write a 400-word incident runbook detailing the exact `:recon` commands you would run first on a production BEAM node suffering high memory or high latency, and why unbounded `:dbg` tracing can take down a live node."
+    ],
+    "doneWhen": [
+     "Your `mix release` starts cleanly using runtime environment variables in `config/runtime.exs`, accepts `bin/app remote`, and drains in-flight work on `SIGTERM`.",
+     "Your `:recon.bin_leak/1` and `:erlang.memory(:binary)` audit reproduces a Refc sub-binary leak and proves `:binary.copy/1` fixes it.",
+     "Your supervised `Port` wrapper survives an external `kill -9` on its child OS process without crashing the BEAM VM.",
+     "Your `:telemetry` handlers emit structured timings and your bounded `:recon_trace` session captures calls safely with an explicit rate limit."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Elixir engineer designs fault-tolerant OTP architectures that avoid single-process bottlenecks, diagnoses live BEAM schedulers, mailbox backpressure, and Refc binary leaks safely with `:recon`, knows when to reach for ETS, Broadway, Ports, or Rustler NIFs, and ships observable `mix release` systems.",
+   "steps": [
+    "Ship and maintain a Hex.pm package or production OTP release with `@spec` + Dialyzer, Credo, `:telemetry`, `config/runtime.exs`, and graceful shutdown verified in CI.",
+    "Read *Elixir in Action* (Saša Jurić) and *Designing Elixir Systems with OTP* (Gray & Tate), then audit an existing app's supervision tree and process boundaries against their rules.",
+    "Read the source of two core OTP or Elixir modules (`GenServer`, `Registry`, `PartitionSupervisor`, `Phoenix.PubSub`, or `Ecto.Repo`) to understand how BEAM primitives are wrapped cleanly.",
+    "Get pull requests merged into `elixir-lang/elixir`, `phoenixframework/phoenix`, `elixir-ecto/ecto`, `dashbitco/broadway`, or an active Hex.pm library.",
+    "Build and benchmark a real Rustler NIF (with dirty CPU scheduling for >1 ms work) or a Broadway backpressured pipeline and publish the Benchee + `:recon` findings.",
+    "Mentor on the Exercism Elixir track or review teammates' OTP code for GenServer bottlenecks, unbounded `cast` calls, and missing `String.to_existing_atom/1` guards.",
+    "Write a post-mortem-style article or give a meetup talk walking through hunting a Refc binary leak or mailbox flood on a live BEAM node with `:recon`."
+   ],
+   "signals": [
+    "You default to plain modules and functions for code organization and introduce `GenServer` only for true concurrency, state, or fault-isolation boundaries.",
+    "You diagnose production BEAM incidents using `:recon.proc_count`, `:recon.bin_leak`, and rate-limited `:recon_trace` without destabilizing the node.",
+    "Your OTP supervision trees recover deterministically from injected crashes and shut down cleanly on `SIGTERM`.",
+    "Maintainers of a well-known Elixir/Hex.pm project have merged your pull requests.",
+    "Other engineers ask you to review supervision hierarchies, Ecto/Broadway backpressure, and binary memory profiles."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Recon (Production BEAM Diagnostics)",
+     "part": "Full documentation and Erlang in Anger diagnostic recipes",
+     "url": "https://ferd.github.io/recon/",
+     "by": "Fred Hebert"
+    },
+    {
+     "kind": "read",
+     "title": "Supervisor",
+     "part": "PartitionSupervisor, DynamicSupervisor, and shutdown ordering semantics",
+     "url": "https://hexdocs.pm/elixir/Supervisor.html",
+     "by": "Elixir team"
+    },
+    {
+     "kind": "read",
+     "title": "Mix.Tasks.Release",
+     "part": "Custom release steps, ERTS inclusion, and production runtime configuration",
+     "url": "https://mix.hexdocs.pm/Mix.Tasks.Release.html",
+     "by": "Elixir team"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Calling `String.to_atom/1` on user input, JSON keys, or external headers. Atoms are never garbage-collected and hitting the ~1M atom-table limit crashes the entire VM; use strings or `String.to_existing_atom/1`.",
+   "Wrapping every domain entity in a `GenServer` (\"GenServer-as-an-object\"). A single GenServer processes one message at a time and becomes a bottleneck; keep domain logic in pure modules and use ETS or `PartitionSupervisor` when concurrent access is needed.",
+   "Using `GenServer.cast/2` for high-volume ingestion. Because `cast` provides no backpressure, a slow consumer's mailbox grows until the node runs out of RAM; prefer `call`, `Task.async_stream`, or GenStage/Broadway.",
+   "Holding tiny slices of huge binaries inside long-lived GenServer state. Sub-binaries keep the entire parent Refc binary (>64 bytes) alive; copy kept slices with `:binary.copy/1`.",
+   "Reaching for macros (`defmacro`) when a function, struct, or `@behaviour` is clearer. Macros obscure stack traces and compile-time dependencies; keep metaprogramming small and always verify with `Macro.expand_once/2`."
+  ]
+ },
+ "lang:elm": {
+  "approach": "Elm is built around letting the compiler do the heavy lifting during refactors: instead of guessing whether a state transition or JSON field is valid, encode the legal states as custom types, run `elm make`, and follow every compiler message down to zero errors. Work each stage in three passes—read An Introduction to Elm and Beginning Elm while testing expressions in `elm repl`, complete Exercism and lesson items with `elm-format` and zero wildcard `_` branches on domain unions, and verify your checkpoints with `elm-test` fuzzers and `elm-review`.",
+  "weekly": "5–7 h a week: three 1.5 h study sessions reading An Introduction to Elm / Beginning Elm and building interactive `elm reactor` apps, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you refactor a boolean-heavy model into a custom type and rebuild a JSON decoder or parser from memory.",
+  "totalHours": 215,
+  "stages": [
+   {
+    "hours": 30,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "An Introduction to Elm",
+      "part": "Core Language, Types, Custom Types, Pattern Matching, and Error Handling (Maybe & Result)",
+      "url": "https://guide.elm-lang.org/",
+      "by": "Evan Czaplicki"
+     },
+     {
+      "kind": "read",
+      "title": "An Introduction to Elm",
+      "part": "Types & Custom Types chapter (type aliases, extensible records, ADTs, Maybe, Result)",
+      "url": "https://guide.elm-lang.org/types/index.html",
+      "by": "Evan Czaplicki"
+     },
+     {
+      "kind": "watch",
+      "title": "An Introduction to Functional Programming using Elm",
+      "part": "Currying, pipelines (|>), immutable records, and custom types",
+      "url": "https://www.youtube.com/watch?v=zoETnfgrZTY",
+      "by": "YYCJS"
+     },
+     {
+      "kind": "do",
+      "title": "Elm",
+      "part": "First 15 exercises on Exercism using pipelines, custom types, Maybe, and Result",
+      "url": "https://exercism.org/tracks/elm",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install `elm` and `elm-format`, run `elm init`, and work through An Introduction to Elm's Core Language and Types chapters by typing every expression into `elm repl` and checking inferred type signatures.",
+     "Watch An Introduction to Functional Programming using Elm to internalize automatic currying, data-last pipelines (`|>`), and `>>` composition, then test `Int` (`//`) vs `Float` (`/`) and record update syntax `{ r | field = val }` in `elm repl`.",
+     "Complete the first 15 Exercism Elm exercises without using `_` catch-all branches on custom domain types so every variant is handled explicitly.",
+     "Complete every stage 1 lesson practice item on this page, including the traffic-light custom type state machine—deliberately add a `FlashingAmber` variant afterward and follow the compiler errors to every missing `case` branch.",
+     "Build the stage checkpoint: a pure `elm-format`-clean Elm module exercised in `elm repl` that parses, normalizes, and aggregates raw station records into typed custom types and `Dict` summaries using `Maybe` and `Result` with zero fallback magic strings.",
+     "A week later, close your notes and write a pure `Result (List String) Config` 3-field form validator and a `List.foldl` word-line `Dict`/`Set` index from a blank file."
+    ],
+    "doneWhen": [
+     "Your pure station-aggregator checkpoint compiles with zero warnings, handles invalid/missing inputs solely through `Maybe` and `Result`, and contains zero `_` wildcards on custom types.",
+     "Adding a new variant to your state machine triggers compiler exhaustiveness errors pointing to every function that must be updated.",
+     "You completed at least 15 Exercism Elm exercises formatted with `elm-format`.",
+     "You can explain, without notes, `Maybe.map` vs `Maybe.andThen`, why `::` is O(1) while `++` is O(n), and how single-variant wrapper types (`type UserId = UserId Int`) prevent ID mix-ups."
+    ]
+   },
+   {
+    "hours": 45,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Beginning Elm",
+      "part": "The Elm Architecture (TEA), Html/Events, JSON Decoders/Encoders, and Commands/Subscriptions",
+      "url": "https://elmprogramming.com/",
+      "by": "Pawan Poudel"
+     },
+     {
+      "kind": "read",
+      "title": "An Introduction to Elm",
+      "part": "The Elm Architecture and Commands & Subscriptions (Browser.sandbox, Browser.element, Json.Decode, Time/Events)",
+      "url": "https://guide.elm-lang.org/effects/",
+      "by": "Evan Czaplicki"
+     },
+     {
+      "kind": "watch",
+      "title": "Introduction to Elm (with Lindsay Wardell) | Some Antics",
+      "part": "Live build of a TEA app: Model, Msg, update, view, and compiler-guided edits",
+      "url": "https://www.youtube.com/watch?v=flUASpYouEw",
+      "by": "Ben Myers"
+     },
+     {
+      "kind": "read",
+      "title": "Keyed Nodes",
+      "part": "Whole page: why Html.Keyed prevents DOM input/focus identity bugs on reordered lists",
+      "url": "https://guide.elm-lang.org/optimization/keyed",
+      "by": "Evan Czaplicki"
+     }
+    ],
+    "steps": [
+     "Read An Introduction to Elm (The Elm Architecture and Effects) alongside Beginning Elm's TEA and JSON chapters; build a `Browser.sandbox` Pomodoro timer in `elm reactor` and inspect every `Msg` transition.",
+     "Watch Introduction to Elm (with Lindsay Wardell) and read the Keyed Nodes guide; build a filterable, reorderable task list using `Html.Keyed.ul` and test that an input keeps focus while list items reorder.",
+     "Refactor a four-boolean model (`isEditing`, `isSaving`, `hasError`, `itemsLoaded`) into a single exhaustive `RemoteData`-style custom type so impossible states cannot be represented.",
+     "Complete the remaining stage 2 lesson practice items: write a `Json.Decode`/`Json.Encode` pair for a nested record with an optional timestamp and tagged union (using `Decode.andThen` and `Decode.oneOf`), upgrade a stopwatch to `Browser.element` returning `Sub.none` when paused, and isolate an opaque `Email` module under `src/`.",
+     "Build the stage checkpoint: a `Browser.element` flashcards or catalog app featuring opaque domain types, `RemoteData` state modeling, `Json.Decode`/`Encode` validation, `Browser.Events.onKeyDown` keyboard subscriptions, and `Html.Keyed` lists.",
+     "A week later, write a tagged-union `Json.Decode.Decoder` using `Decode.field \"type\" Decode.string |> Decode.andThen ...` from memory and explain aloud how opaque types enforce module invariants without runtime checks."
+    ],
+    "doneWhen": [
+     "Your `Browser.element` checkpoint app builds cleanly, preserves DOM focus in reordered `Html.Keyed` lists, and returns `Sub.none` when inactive.",
+     "A caller importing your opaque `Email` module fails to compile if it attempts to construct an unvalidated `Email` directly.",
+     "Your `Json.Decode` suite decodes valid nested/tagged JSON and returns descriptive `Decode.Error` values on missing or wrong-typed fields.",
+     "You can explain, without notes, how `Cmd Msg` and `Sub Msg` keep `update` pure and why replacing boolean flags with a custom type shrinks view logic."
+    ]
+   },
+   {
+    "hours": 60,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "An Introduction to Elm",
+      "part": "Web Apps (Browser.application, Url.Parser, Navigation.Key), JavaScript Interop (Ports & Flags)",
+      "url": "https://guide.elm-lang.org/",
+      "by": "Evan Czaplicki"
+     },
+     {
+      "kind": "course",
+      "title": "Beginning Elm",
+      "part": "HTTP, Tasks, Routing/SPA, Ports, and Automated Testing with elm-test & Fuzz",
+      "url": "https://elmprogramming.com/",
+      "by": "Pawan Poudel"
+     },
+     {
+      "kind": "watch",
+      "title": "The Elm architecture from the functional programmer's point of view",
+      "part": "Formal view of TEA, effect sequencing (Task vs Cmd), and scaling architecture cleanly",
+      "url": "https://www.youtube.com/watch?v=D2Yz8wKAqwQ",
+      "by": "Sergei Winitzki"
+     },
+     {
+      "kind": "read",
+      "title": "Elm Package Catalog",
+      "part": "Docs for elm/http, elm/url (Url.Parser & Url.Builder), elm-explorations/test (Fuzz), and jfmengels/elm-review",
+      "url": "https://package.elm-lang.org/",
+      "by": "Elm community"
+     }
+    ],
+    "steps": [
+     "Read An Introduction to Elm's Web Apps and JS Interop chapters plus Beginning Elm's HTTP, Routing, and Testing chapters; check `elm/http`, `elm/url`, and `elm-explorations/test` on package.elm-lang.org.",
+     "Implement a search view tracking `activeRequestId` in `Model` so stale out-of-order `Http.get` responses are dropped, and chain `Time.now` + `Time.here` with `Task.map2` and `Browser.Dom.focus`.",
+     "Watch Sergei Winitzki's talk on TEA from a functional perspective, then build a 3-route `Browser.application` SPA with bijective `Url.Parser`/`Url.Builder` helpers (including `?tag=` query params and a 404 route) plus a `port module` persisting versioned JSON snapshots to `localStorage` with decoder fallback on corrupt data.",
+     "Write an `elm-test` suite with at least five unit tests (testing pure `update` transitions directly) and two `Fuzz` property round-trip tests covering your JSON codec and URL route parser, and run `elm-review` with unused-code rules enabled.",
+     "Build the stage checkpoint: a multi-page `Browser.application` SPA with typed `Url.Parser` routing, stale-safe `Http.get` loading, versioned `localStorage` port persistence, zero `elm-review` errors, and a passing `elm-test` + `Fuzz` suite.",
+     "A week later, explain without notes why Elm discourages premature nested TEA \"components\" (preferring pure helper views and narrower function arguments), and trace how a stale HTTP response race happens without `activeRequestId`."
+    ],
+    "doneWhen": [
+     "Your `Browser.application` SPA round-trips all routes and query parameters cleanly and renders a 404 view on unknown paths.",
+     "Corrupting `localStorage` manually on startup triggers your decoder fallback gracefully with zero runtime JavaScript exceptions.",
+     "`elm-test` passes all unit and `Fuzz` round-trip properties for JSON codecs and URL routing, and `elm-review` exits with zero issues.",
+     "Your search view drops out-of-order `GotResults` messages whose `requestId` does not match `model.activeRequestId`."
+    ]
+   },
+   {
+    "hours": 70,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Asset Size",
+      "part": "Whole guide: elm make --optimize, dead-code elimination, and Terser pure_funcs (F2..F9, A2..A9) minification",
+      "url": "https://guide.elm-lang.org/optimization/asset_size",
+      "by": "Evan Czaplicki"
+     },
+     {
+      "kind": "read",
+      "title": "Elm Package Catalog",
+      "part": "Docs for elm/parser (Parser.loop, chompWhile, backtrackable), elm/html (Html.Lazy), elm/bytes, and elm/file",
+      "url": "https://package.elm-lang.org/",
+      "by": "Elm community"
+     },
+     {
+      "kind": "watch",
+      "title": "Model-View-Update-Communicate: Session Types Meet the Elm Architecture",
+      "part": "Formalizing TEA communication boundaries, effect protocols, and runtime guarantees",
+      "url": "https://www.youtube.com/watch?v=BLea0IfYvkc",
+      "by": "ACM SIGPLAN"
+     },
+     {
+      "kind": "read",
+      "title": "Keyed Nodes",
+      "part": "Combining Html.Keyed with Html.Lazy reference-equality caching on large lists",
+      "url": "https://guide.elm-lang.org/optimization/keyed",
+      "by": "Evan Czaplicki"
+     }
+    ],
+    "steps": [
+     "Build a 5,000-row filterable table with an independent header counter, profile frame times in Chrome DevTools with and without `Html.Lazy`, and deliberately pass an inline lambda or whole `Model` to confirm how breaking `===` reference equality defeats `Html.Lazy`.",
+     "Read the Asset Size guide and compile your SPA with and without `elm make --optimize` plus Terser `pure_funcs` (`F2..F9`, `A2..A9`), recording raw and gzipped KB deltas and inspecting how tail-recursive functions compile to JS `while` loops.",
+     "Read the `elm/parser`, `elm/bytes`, and `elm/file` docs on package.elm-lang.org; build an `elm/parser` grammar for arithmetic expressions or `key=value` frontmatter using `Parser.loop` and `chompWhile` with row/col `DeadEnd` formatting, and test `List.foldl` vs `List.foldr` on a 100,000-item list.",
+     "Implement an inspectable custom `Effect` type returned by `update` (translated to `Cmd` at the top level) so `elm-test` can assert emitted HTTP/focus/port effects directly without browser harnesses, and consolidate JS interop into a single tagged-union port protocol with versioned decoders.",
+     "Build the stage checkpoint: an `--optimize` + Terser-minified Elm SPA featuring either an `elm/parser` grammar or an `Html.Lazy` + `Html.Keyed` high-density view, inspectable `Effect` tests with `Fuzz` suites, semantic ARIA/keyboard focus management, and a clean CI gate (`elm-format --validate`, `elm-test`, `elm-review`, `elm make --optimize`).",
+     "A week later, inspect the compiled JavaScript for one tail-recursive function and one non-tail function from memory, and explain why storing functions inside `Model` or `Msg` breaks structural `==` equality."
+    ],
+    "doneWhen": [
+     "Your full CI pipeline (`elm-format --validate`, `elm-test`, `elm-review`, `elm make --optimize` + Terser) passes with zero errors and documents raw and gzipped bundle sizes.",
+     "Chrome DevTools measurements prove your `Html.Lazy` + `Html.Keyed` view skips diffing unchanged rows during header ticks.",
+     "Your `elm/parser` grammar parses valid inputs via stack-safe `Parser.loop` and reports line/column errors cleanly on malformed inputs.",
+     "Your `elm-test` suite verifies emitted `Effect` values on multi-step user flows and includes `Fuzz` round-trip tests."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Elm developer designs domain models where illegal states cannot compile, structures large multi-page SPAs cleanly around opaque types and inspectable `Effect` modules, writes fast `elm/parser` grammars and `Html.Lazy` views, and enforces code quality with custom `elm-review` rules.",
+   "steps": [
+    "Publish and maintain a package on `package.elm-lang.org`, keeping Elm's compiler-enforced semantic versioning (`elm diff`) discipline across releases.",
+    "Write a custom `elm-review` rule enforcing a real team invariant (such as forbidding raw `String` IDs or enforcing accessibility attributes) and test it with `elm-review`'s test runner.",
+    "Read and annotate the source of two foundational Elm packages (`elm/parser`, `elm/json`, `rtfeldman/elm-spa-example`, or `elm-review`).",
+    "Get pull requests merged into an active Elm ecosystem project such as `elm-review` rules, `elm-test`, `elm-spa-example`, or `elm-land`.",
+    "Read *Elm in Action* (Richard Feldman) alongside refactoring a real multi-page app to eliminate nested-TEA boilerplate and add end-to-end `Effect` replay tests.",
+    "Mentor on the Exercism Elm track, teaching beginners how to model away boolean soup and decode tricky JSON unions cleanly.",
+    "Give a talk or write a deep-dive post showing a real Chrome DevTools `Html.Lazy` flamegraph win or an `elm/parser` error-reporting grammar."
+   ],
+   "signals": [
+    "Your refactors across dozens of modules succeed on the first browser reload once `elm make` compiles.",
+    "You structure multi-page apps with opaque types, flat page modules, and an inspectable `Effect` module instead of fighting nested `Cmd.map`/`Html.map` trees.",
+    "You diagnose rendering jank directly from `Html.Lazy` reference-equality rules and ship tiny `--optimize` + Terser bundles.",
+    "Maintainers of an Elm package or `elm-review` rule set have merged your PRs.",
+    "Other frontend engineers ask you to design state machines, JSON decoders, and resilient Web Component / port bridges."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Elm Package Catalog",
+     "part": "Read source and API designs of elm/parser, elm/bytes, elm-test, and jfmengels/elm-review",
+     "url": "https://package.elm-lang.org/",
+     "by": "Elm community"
+    },
+    {
+     "kind": "read",
+     "title": "Asset Size",
+     "part": "Dead-code elimination mechanics and Terser optimization flags",
+     "url": "https://guide.elm-lang.org/optimization/asset_size",
+     "by": "Evan Czaplicki"
+    },
+    {
+     "kind": "watch",
+     "title": "Model-View-Update-Communicate: Session Types Meet the Elm Architecture",
+     "part": "Formal guarantees of TEA protocols and effect boundaries",
+     "url": "https://www.youtube.com/watch?v=BLea0IfYvkc",
+     "by": "ACM SIGPLAN"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Modeling app state with parallel booleans (`isLoading`, `hasError`, `items`). This permits impossible combinations like loading and error simultaneously; use a single custom type (`RemoteData`) so every view branch is exhaustive.",
+   "Splitting UI prematurely into React-style nested TEA components with their own `Model`/`Msg`/`update`. That creates heavy `Cmd.map`/`Html.map` wiring; extract pure view functions first and only split at real page boundaries.",
+   "Passing inline anonymous lambdas (`Html.Lazy.lazy (\\m -> viewRow m)`) or the entire `Model` into `Html.Lazy`. Inline closures allocate a new function reference every render, breaking `===` equality and silently disabling lazy caching.",
+   "Putting functions or `Json.Decode.Value` inside `Model` or `Msg` and comparing them with `==`. Comparing functions crashes the Elm runtime; keep `Model` and `Msg` strictly pure serializable data.",
+   "Leaving `Debug.log` or `Debug.todo` in source files. `elm make --optimize` refuses to compile while any `Debug` call remains; gate CI on `elm make --optimize` and `elm-review`."
+  ]
+ },

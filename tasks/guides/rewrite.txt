@@ -1,0 +1,1 @@
+crystal,elm,perl,cpp,pascal,common-lisp,apl,bash,matlab,clojure,elixir,dart,c-sharp,nim,arm-assembly,racket,brainfuck,python,php,prolog,cuda,cobol,ocaml,powershell,c,objective-c,ada,mojo

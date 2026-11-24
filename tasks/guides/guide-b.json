@@ -1,0 +1,1974 @@
+{
+  "lang:matlab": {
+    "approach": "Keep a small matrix beside every derivation. Work its answer by hand, mark the sample and channel dimensions, then grow the example until numerical error or memory use becomes visible.",
+    "weekly": "Six hours weekly across two 90-minute numerical labs, two hours on the checkpoint and one hour recreating a figure from a fresh workspace.",
+    "totalHours": 230,
+    "stages": [
+      {
+        "hours": 32,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Array indexing",
+            "part": "Linear and logical indexing examples",
+            "url": "https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html",
+            "by": "MathWorks"
+          },
+          {
+            "kind": "read",
+            "title": "tiledlayout",
+            "part": "Create axes and tile plots",
+            "url": "https://www.mathworks.com/help/matlab/ref/tiledlayout.html",
+            "by": "MathWorks"
+          }
+        ],
+        "steps": [
+          "Trace Array indexing on a rectangular matrix and sketch where its linear indices land.",
+          "Use tiledlayout to give raw and cleaned signals separate axes with matching units.",
+          "Do the lesson practices using a fixed random seed and record the shape after each mask or reduction.",
+          "Build the noisy multichannel waveform script with injected NaNs, channel-wise normalization and a saved figure.",
+          "Next week recreate the mask on a different sampling grid before opening the script."
+        ],
+        "doneWhen": [
+          "Your time axis has exactly the requested sample count.",
+          "Each nonconstant cleaned channel has mean near zero and standard deviation near one.",
+          "A clean session exports the labelled raw and normalized traces without manual clicks."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "fft",
+            "part": "One-sided amplitude spectrum of a signal",
+            "url": "https://www.mathworks.com/help/matlab/ref/fft.html",
+            "by": "MathWorks"
+          },
+          {
+            "kind": "read",
+            "title": "ode45",
+            "part": "Compare computed and exact solutions",
+            "url": "https://www.mathworks.com/help/matlab/ref/ode45.html",
+            "by": "MathWorks"
+          }
+        ],
+        "steps": [
+          "Recreate the fft amplitude example with a tone exactly on a bin, then shift its frequency half a bin.",
+          "Solve a scalar decay with ode45 and compare sample values with the analytic exponential.",
+          "Finish each practice item and pass a malformed timetable or array to each validated entry point.",
+          "Build the resampling and peak-detection toolkit, then compare ode45 and ode15s at matched tolerances on a stiff system.",
+          "A week later derive the frequency axis and explain the endpoint scaling from memory."
+        ],
+        "doneWhen": [
+          "The peak detector recovers the bin-centred frequency and amplitude within a stated tolerance.",
+          "An invalid sampling rate fails at the function boundary.",
+          "Your solver comparison shows error against a reference as well as elapsed time."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "sparse",
+            "part": "Construct a matrix from index triplets",
+            "url": "https://www.mathworks.com/help/matlab/ref/sparse.html",
+            "by": "MathWorks"
+          },
+          {
+            "kind": "read",
+            "title": "pcg",
+            "part": "Residual history and preconditioning examples",
+            "url": "https://www.mathworks.com/help/matlab/ref/pcg.html",
+            "by": "MathWorks"
+          }
+        ],
+        "steps": [
+          "Assemble the same small temperature grid densely and with the sparse triplet example.",
+          "Follow pcg on a symmetric positive definite system and plot the returned residual history.",
+          "Complete the practices and force an export failure to check onCleanup releases the file.",
+          "Scale up the thermal solver, measure fill after ordering with amd, and update the existing plot handle as the solution converges.",
+          "After seven days explain from a hand-drawn grid which coefficients belong to one interior row."
+        ],
+        "doneWhen": [
+          "Sparse and dense solutions agree on the small grid within the recorded tolerance.",
+          "The boundary temperatures match the prescribed values.",
+          "The report records matrix size, nonzeros, solver flag and final relative residual."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Function-based unit tests",
+            "part": "Write local test functions and fixtures",
+            "url": "https://www.mathworks.com/help/matlab/matlab_prog/function-based-unit-tests.html",
+            "by": "MathWorks"
+          },
+          {
+            "kind": "read",
+            "title": "timeit",
+            "part": "Time a function with multiple inputs",
+            "url": "https://www.mathworks.com/help/matlab/ref/timeit.html",
+            "by": "MathWorks"
+          }
+        ],
+        "steps": [
+          "Convert the small-grid oracle into function-based unit tests, choosing absolute tolerances near zero.",
+          "Use timeit on a function handle with data preparation outside the timed region.",
+          "Do each lesson practice and measure transfer overhead separately if using a GPU.",
+          "Ship the namespaced toolbox with a MEX or Coder kernel, reference implementation and reproducible timing script.",
+          "One week later unpack it in a clean project and rerun both tests and timings."
+        ],
+        "doneWhen": [
+          "Tests compare kernel and reference on singleton, rectangular and ordinary inputs.",
+          "A second session resolves the public function by its package-qualified name.",
+          "The report names the hardware, input sizes and timing procedure."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An experienced MATLAB engineer can defend an algorithm's accuracy, memory budget and runtime against a simpler numerical reference, then deliver it to another lab.",
+      "steps": [
+        "Publish the solver with a synthetic dataset and a reproducible figure.",
+        "Inspect a readable MATLAB implementation with edit and trace its dimension handling on a small input.",
+        "Contribute an example or regression test to an open numerical project such as MATPOWER.",
+        "Profile an actual lab workload and show where sparse storage stops helping.",
+        "Teach a colleague to distinguish a small residual from a small forward error using an ill-conditioned system."
+      ],
+      "signals": [
+        "Another researcher reproduces a plotted result from the package instructions.",
+        "Your regression test catches a change in tolerance or FFT scaling.",
+        "A maintainer accepts a documented numerical correction.",
+        "You can identify the dominant allocation from measured array shapes."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "timeit",
+          "part": "Time a function with multiple inputs",
+          "url": "https://www.mathworks.com/help/matlab/ref/timeit.html",
+          "by": "MathWorks"
+        },
+        {
+          "kind": "read",
+          "title": "Getting started with the C++ MEX API",
+          "part": "Create and build a C++ MEX function",
+          "url": "https://www.mathworks.com/help/matlab/matlab_external/getting-started.html",
+          "by": "MathWorks"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A square test matrix hides a transposed dimension. Include rectangular and singleton cases.",
+      "Timing the first invocation mixes setup with execution. Warm the function and use timeit.",
+      "Doubling every FFT bin doubles DC too. Sketch which bins have a negative-frequency partner first."
+    ]
+  },
+  "lang:mojo": {
+    "approach": "Keep a scalar implementation as the oracle for every kernel. Record the Mojo version, data type and target with each experiment so a toolchain change can be distinguished from a numerical regression.",
+    "weekly": "Seven hours weekly with two hours reading and compiling examples, three on kernels, one on parity tests and one reviewing benchmark traces.",
+    "totalHours": 260,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Mojo manual",
+            "part": "Struct fields, methods and initialization",
+            "url": "https://mojolang.org/docs/manual/structs/",
+            "by": "Mojo project"
+          },
+          {
+            "kind": "read",
+            "title": "Mojo types",
+            "part": "Scalar types and SIMD",
+            "url": "https://mojolang.org/docs/manual/types/",
+            "by": "Mojo project"
+          }
+        ],
+        "steps": [
+          "Read Structs and Types, then give one numeric record a constructor and a reduction method.",
+          "Complete the lesson exercises in the installed compiler, recording any spelling changes from the curriculum.",
+          "Build the CLI benchmark and its CPython twin with identical inputs, accumulator types where practical and printed checksums.",
+          "A week later rebuild the typed loop and account for parsing separately in the timing."
+        ],
+        "doneWhen": [
+          "A bad numeric token produces a diagnostic.",
+          "Both implementations agree on a small integer fixture.",
+          "A saved run distinguishes compilation, startup and loop time."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Using pointers",
+            "part": "Allocation, initialization and freeing storage",
+            "url": "https://mojolang.org/docs/manual/pointers/using-pointers/",
+            "by": "Mojo project"
+          },
+          {
+            "kind": "read",
+            "title": "Value lifecycle",
+            "part": "Copying, moving and destruction",
+            "url": "https://mojolang.org/docs/manual/lifecycle/",
+            "by": "Mojo project"
+          }
+        ],
+        "steps": [
+          "Work the pointer example and draw the single owner from allocation through destruction.",
+          "Trace a move using Value lifecycle, then complete each practice with a borrowed view into an owned matrix.",
+          "Implement the contiguous matrix and SIMD dot product with a scalar cleanup path for a partial vector.",
+          "Next week test the kernel at widths one below and one above the SIMD lane count before looking at your code."
+        ],
+        "doneWhen": [
+          "A nonsquare matrix-vector multiply agrees with the scalar oracle.",
+          "Moving the matrix leaves exactly one owner responsible for its buffer.",
+          "The benchmark covers aligned and nonmultiple lengths."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Parameters",
+            "part": "Compile-time arguments and specialization",
+            "url": "https://mojolang.org/docs/manual/parameters/",
+            "by": "Mojo project"
+          },
+          {
+            "kind": "read",
+            "title": "Lifetimes",
+            "part": "Origins of borrowed references",
+            "url": "https://mojolang.org/docs/manual/values/lifetimes/",
+            "by": "Mojo project"
+          }
+        ],
+        "steps": [
+          "Read Parameters and compile two tile sizes from one kernel, then locate the inner loop in the generated code.",
+          "Use Lifetimes to annotate the origins of tile views and complete the FFI, precision and profiling practices.",
+          "Build threaded SGEMM with disjoint output tiles and compare rectangular results against NumPy at a declared tolerance.",
+          "After a week explain a timing change by varying one tile dimension with all other inputs fixed."
+        ],
+        "doneWhen": [
+          "Partial tiles pass the reference comparison.",
+          "Your FLOP/s calculation states matrix dimensions and timing interval.",
+          "Results agree within tolerance at one and several thread counts."
+        ]
+      },
+      {
+        "hours": 85,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Toy compiler tutorial",
+            "part": "Chapter 5, partial lowering to lower-level dialects",
+            "url": "https://mlir.llvm.org/docs/Tutorials/Toy/Ch-5/",
+            "by": "MLIR project"
+          },
+          {
+            "kind": "read",
+            "title": "Toy compiler tutorial",
+            "part": "Chapter 6, lowering to LLVM and code generation",
+            "url": "https://mlir.llvm.org/docs/Tutorials/Toy/Ch-6/",
+            "by": "MLIR project"
+          }
+        ],
+        "steps": [
+          "Trace the same Toy operation across chapters 5 and 6, marking where indexing becomes loads.",
+          "Complete the fusion, packaging and allocator exercises with one tiny tensor whose intermediate values you can print.",
+          "Build a fused inference kernel and a separate unfused reference, comparing exact discrete outputs and declared floating tolerances.",
+          "Repeat a week later on another batch shape and inspect the lowered loop for materialized intermediates."
+        ],
+        "doneWhen": [
+          "A Python caller can reproduce the reference comparison.",
+          "Reported timings separate transfers from computation on any GPU used.",
+          "An annotated lowering excerpt identifies the operation eliminated by fusion."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "Expert Mojo work couples ownership-safe APIs to kernels whose speed and accuracy survive changes of shape, hardware and compiler.",
+      "steps": [
+        "Release a Python-callable kernel with a versioned test matrix.",
+        "Read a CPU algorithm implementation and trace its remainder path.",
+        "Submit a minimized shape regression and a fix or test to Modular's open repository.",
+        "Maintain benchmark history across two toolchain upgrades.",
+        "Teach tiled multiplication from an actual cache and timing experiment."
+      ],
+      "signals": [
+        "Another user runs the kernel on their own shapes.",
+        "An accepted regression test covers a previously failing remainder.",
+        "You explain a slowdown with generated code and measurements.",
+        "A caller can identify which argument owns each allocation."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Mojo algorithms",
+          "part": "CPU backend operations and tiling",
+          "url": "https://mojolang.org/docs/std/algorithm/backend/cpu/",
+          "by": "Mojo project"
+        },
+        {
+          "kind": "read",
+          "title": "Toy compiler tutorial",
+          "part": "Chapter 6, lowering to LLVM and code generation",
+          "url": "https://mlir.llvm.org/docs/Tutorials/Toy/Ch-6/",
+          "by": "MLIR project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Timing Python conversion inside only one implementation distorts comparisons. Measure both boundaries explicitly.",
+      "SIMD demos often use divisible lengths. Keep an odd-width fixture.",
+      "A saved pointer can outlive a matrix move. Keep views tied to the owner's lifetime."
+    ]
+  },
+  "lang:nim": {
+    "approach": "Compile a small client alongside each module. Nim's generated C and macro expansions let you check whether a convenient abstraction really performs the moves, allocations or calls you expect.",
+    "weekly": "Six hours per week with two 90-minute compiler labs, two hours building the CLI and one hour reading expansions or revisiting failures.",
+    "totalHours": 205,
+    "stages": [
+      {
+        "hours": 28,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Nim tutorial I",
+            "part": "Types, procedures and modules",
+            "url": "https://nim-lang.org/docs/tut1.html",
+            "by": "Nim project"
+          },
+          {
+            "kind": "read",
+            "title": "Language manual",
+            "part": "Ordinal types, ranges and sets",
+            "url": "https://nim-lang.org/docs/manual.html",
+            "by": "Nim project"
+          }
+        ],
+        "steps": [
+          "Follow Tutorial I through modules and try the manual's range examples with checks enabled.",
+          "Finish the practices by moving one pure transformation behind an exported proc and calling it with UFCS.",
+          "Build the parseopt report CLI with a checked numeric flag and aligned output from strformat.",
+          "After a week recreate the flag parser from its help text and try both bounds."
+        ],
+        "doneWhen": [
+          "A client imports only exported names.",
+          "Out-of-range input yields a readable diagnostic.",
+          "Two accepted flags produce the expected report columns."
+        ]
+      },
+      {
+        "hours": 42,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Nim tutorial II",
+            "part": "Object variants, exceptions and generics",
+            "url": "https://nim-lang.org/docs/tut2.html",
+            "by": "Nim project"
+          },
+          {
+            "kind": "read",
+            "title": "Language manual",
+            "part": "Ordinal types, ranges and sets",
+            "url": "https://nim-lang.org/docs/manual.html",
+            "by": "Nim project"
+          }
+        ],
+        "steps": [
+          "Work Tutorial II's variant and generic examples, drawing which fields exist for each tag.",
+          "Complete the lesson exercises using openArray callers backed by both arrays and seqs.",
+          "Package the CountTable and JSON CLI with Nimble, testing malformed JSON and cleanup after a failed read.",
+          "Next week write an iterator over the tagged records from memory and compare its output with your earlier suite."
+        ],
+        "doneWhen": [
+          "One traversal accepts both input containers.",
+          "Malformed records are reported without accessing an inactive field.",
+          "The Nimble test task passes from a fresh checkout."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Nim tutorial III",
+            "part": "Templates and macros",
+            "url": "https://nim-lang.org/docs/tut3.html",
+            "by": "Nim project"
+          },
+          {
+            "kind": "read",
+            "title": "Standard macros",
+            "part": "treeRepr, quote and AST inspection",
+            "url": "https://nim-lang.org/docs/macros.html",
+            "by": "Nim project"
+          }
+        ],
+        "steps": [
+          "Read Tutorial III, then print treeRepr for a literal, a call and a nested call before matching their nodes.",
+          "Complete the practices and use --expandMacro to inspect a generated expression with a local binding.",
+          "Build the compile-time CRC table and raises-free core, then feed known byte sequences through a concurrent worker.",
+          "After a week corrupt one table entry and identify which independent reference case detects it."
+        ],
+        "doneWhen": [
+          "The expanded macro evaluates a side-effecting argument the documented number of times.",
+          "The compiler rejects a raising call in the restricted core.",
+          "Sequential and worker results match for empty and repeated messages."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Destructors and move semantics",
+            "part": "Lifetime-tracking hooks and sink parameters",
+            "url": "https://nim-lang.org/docs/destructors.html",
+            "by": "Nim project"
+          },
+          {
+            "kind": "read",
+            "title": "Language manual",
+            "part": "Foreign function interface and importc",
+            "url": "https://nim-lang.org/docs/manual.html#foreign-function-interface",
+            "by": "Nim project"
+          }
+        ],
+        "steps": [
+          "Trace the destructor guide's sink example and inspect --expandArc for a returned handle.",
+          "Read the FFI section and complete every practice, checking the generated C declaration against the header.",
+          "Ship the parser or CLI with a move-only resource, a negative compiles test and a reproducible release benchmark.",
+          "Repeat the ownership trace after a week on an early-return path."
+        ],
+        "doneWhen": [
+          "The unsupported copy fails a compile-time check.",
+          "The external handle is released once on success and early exit.",
+          "Your package builds in a clean environment and its benchmark names flags and inputs."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert Nim maintainer can review both the source-level contract and the code Nim emits across compiler or memory-manager upgrades.",
+      "steps": [
+        "Maintain a Nimble package with a documented supported compiler range.",
+        "Read a standard-library macro alongside its expanded client code.",
+        "Submit a reduced compiler or library regression to nim-lang/Nim with a test.",
+        "Compare C backend output before and after an allocation optimization.",
+        "Teach a review session on destructor order using a real handle wrapper."
+      ],
+      "signals": [
+        "A downstream project builds against your package.",
+        "An upstream maintainer accepts your regression test.",
+        "You can locate an unwanted copy in expanded code.",
+        "A negative compilation test guards the wrapper's ownership contract."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Destructors and move semantics",
+          "part": "Lifetime-tracking hooks and sink parameters",
+          "url": "https://nim-lang.org/docs/destructors.html",
+          "by": "Nim project"
+        },
+        {
+          "kind": "read",
+          "title": "Compiler user guide",
+          "part": "Generated C, nimcache and compiler switches",
+          "url": "https://nim-lang.org/docs/nimc.html",
+          "by": "Nim project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Building only with danger can hide invalid indices. Run the checked suite first.",
+      "A macro matching one printed AST can reject equivalent syntax. Save several treeRepr fixtures.",
+      "Confusing ref objects with values changes aliasing. Mutate one copy in a small test."
+    ]
+  },
+  "lang:objective-c": {
+    "approach": "Use a Foundation command-line target and a separate XCTest target on macOS. Draw ownership arrows before guessing why an object survives, and check the graph in the debugger after the last expected use.",
+    "weekly": "Six hours weekly across two hours with Apple's examples, two implementing a client, one running diagnostics and one revisiting a failed test.",
+    "totalHours": 215,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Working with Objects",
+            "part": "Messages, nil and object pointers",
+            "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithObjects/WorkingwithObjects.html",
+            "by": "Apple"
+          },
+          {
+            "kind": "read",
+            "title": "Foundation Types and Collections",
+            "part": "Boxing, collection literals and enumeration",
+            "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/FoundationTypesandCollections/FoundationTypesandCollections.html",
+            "by": "Apple"
+          }
+        ],
+        "steps": [
+          "Type the messages in Working with Objects and compare a nil receiver with an NSNull element in parsed JSON.",
+          "Follow Foundation Types and Collections and finish the practices with empty and mixed-type collections.",
+          "Build the station schedule CLI, validating JSON types before sorting and formatting UTF-8 names.",
+          "Next week predict which missing fields give nil and which JSON values need an explicit class check."
+        ],
+        "doneWhen": [
+          "The report sorts a shuffled fixture correctly.",
+          "A non-ASCII station survives parsing and output.",
+          "Null, absent and wrong-type fields have tested outcomes."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Defining Classes",
+            "part": "Properties and public interfaces",
+            "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/DefiningClasses/DefiningClasses.html",
+            "by": "Apple"
+          },
+          {
+            "kind": "read",
+            "title": "Working with Protocols",
+            "part": "Conformance and optional methods",
+            "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithProtocols/WorkingwithProtocols.html",
+            "by": "Apple"
+          }
+        ],
+        "steps": [
+          "Use Defining Classes to sketch the public headers before implementing initializers.",
+          "Read Working with Protocols and finish the lessons with a minimal fake delegate.",
+          "Build Station, Route and Catalog with copy properties, a weak delegate and NSError validation. Mutate a caller-owned string after initialization.",
+          "A week later write a second client using only the public headers."
+        ],
+        "doneWhen": [
+          "External mutation leaves the stored name intact.",
+          "Invalid data yields a documented error domain and code.",
+          "The delegate can disappear without leaving a dangling reference."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Working with Blocks",
+            "part": "Capturing variables and avoiding retain cycles",
+            "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html",
+            "by": "Apple"
+          },
+          {
+            "kind": "read",
+            "title": "Automatic Reference Counting",
+            "part": "Ownership qualifiers, blocks and bridging",
+            "url": "https://clang.llvm.org/docs/AutomaticReferenceCounting.html",
+            "by": "Clang project"
+          }
+        ],
+        "steps": [
+          "Draw block captures from Working with Blocks, then check the strong and weak edges against Clang's ARC specification.",
+          "Do every practice and record which queue owns updates to shared batch state.",
+          "Build the GCD batch processor with barriers, group completion and KVO progress. Add a weak probe for the processor after completion.",
+          "Next week explain the destruction order while stepping through the final callback."
+        ],
+        "doneWhen": [
+          "Each submitted input contributes one result.",
+          "A completion expectation fires after all writes and the weak probe clears.",
+          "An observer sees final progress on the documented queue."
+        ]
+      },
+      {
+        "hours": 70,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Migrating your Objective-C code to Swift",
+            "part": "Prepare interfaces and migrate one class",
+            "url": "https://developer.apple.com/documentation/swift/migrating-your-objective-c-code-to-swift",
+            "by": "Apple"
+          },
+          {
+            "kind": "read",
+            "title": "Automatic Reference Counting",
+            "part": "Ownership qualifiers, blocks and bridging",
+            "url": "https://clang.llvm.org/docs/AutomaticReferenceCounting.html",
+            "by": "Clang project"
+          }
+        ],
+        "steps": [
+          "Read Apple's migration guide and inspect the imported Swift signatures before annotating your headers.",
+          "Use Clang's ownership rules during the runtime and Instruments practices, measuring peak memory during a long import.",
+          "Package the framework, run its XCTest client under Thread Sanitizer and compare allocations with and without an inner autorelease pool.",
+          "A week later reconstruct a Swift call site from the framework header and verify it compiles."
+        ],
+        "doneWhen": [
+          "Swift handles a nullable lookup without a forced unwrap.",
+          "The analyzer and threaded test produce no outstanding diagnostics on the exercised paths.",
+          "An allocation trace records peak live objects at two batch sizes."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An experienced Objective-C engineer can change an ARC-managed framework while preserving its runtime behavior and the contract seen by Swift clients.",
+      "steps": [
+        "Release a framework update with an Objective-C and a Swift sample client.",
+        "Trace class realization or method lookup in the published objc4 runtime.",
+        "Contribute a tested Foundation interoperability correction to GNUstep or an open Cocoa library.",
+        "Investigate a real lifetime regression using allocation traces and a minimal reproduction.",
+        "Teach a teammate to audit block captures in an asynchronous API."
+      ],
+      "signals": [
+        "Both language clients pass against the distributed framework.",
+        "Your before-and-after traces identify a specific retained owner.",
+        "A maintainer accepts a regression case or correction.",
+        "You can infer an imported optional type from its annotated declaration."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Objective-C runtime source",
+          "part": "Method lookup and class realization in objc-runtime-new.mm",
+          "url": "https://github.com/opensource-apple/objc4/blob/master/runtime/objc-runtime-new.mm",
+          "by": "Apple open source"
+        },
+        {
+          "kind": "read",
+          "title": "Automatic Reference Counting",
+          "part": "Ownership qualifiers, blocks and bridging",
+          "url": "https://clang.llvm.org/docs/AutomaticReferenceCounting.html",
+          "by": "Clang project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Messaging nil can disguise missing input. Validate required fields at the JSON boundary.",
+      "A copied block can own its creator. Draw the reverse edge from the stored block.",
+      "Queued work can outlive the test. Wait for group completion before checking deallocation."
+    ]
+  },
+  "lang:ocaml": {
+    "approach": "Predict the type in utop before asking it to evaluate an expression. Keep examples that should fail to type-check alongside valid clients so the compiler shows exactly what a variant or module interface rules out.",
+    "weekly": "Six hours a week with two 90-minute reading and utop sessions, two hours building with Dune and one hour reviewing types and failing cases.",
+    "totalHours": 240,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "A Guided Tour, inference and functions",
+            "url": "https://dev.realworldocaml.org/guided-tour.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          },
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "Variants and exhaustive pattern matching",
+            "url": "https://dev.realworldocaml.org/variants.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          }
+        ],
+        "steps": [
+          "Work the Guided Tour in utop and write the inferred types next to your predictions.",
+          "Read Variants and do the lesson practices with exhaustive patterns, including missing and erroneous inputs.",
+          "Build the expression parser and evaluator with explicit result propagation and tail-safe list transformations.",
+          "After a week add an expression constructor and follow every exhaustiveness warning to its source."
+        ],
+        "doneWhen": [
+          "Malformed expressions return a useful error.",
+          "All constructors have an explicit evaluation rule.",
+          "A long list transformation finishes without exhausting the stack."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "Files, Modules, and Programs, interface boundaries",
+            "url": "https://dev.realworldocaml.org/files-modules-and-programs.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          },
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "Functors, parameterizing an implementation",
+            "url": "https://dev.realworldocaml.org/functors.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          }
+        ],
+        "steps": [
+          "Read Files, Modules, and Programs and hide the representation of an index behind an mli.",
+          "Work Functors with two key orderings, then complete the parsing, cleanup and testing practices.",
+          "Build the Dune project with an ocamllex lexer and Menhir grammar, and check generated expressions with QCheck and Alcotest.",
+          "Next week reconstruct the smallest signature both index clients need."
+        ],
+        "doneWhen": [
+          "A client cannot construct an invalid abstract value directly.",
+          "dune runtest checks precedence and invalid tokens.",
+          "Two functor instances respect their supplied orderings."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "GADTs, a typed expression evaluator",
+            "url": "https://dev.realworldocaml.org/gadts.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          },
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "First-Class Modules, packaging implementations",
+            "url": "https://dev.realworldocaml.org/first-class-modules.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          }
+        ],
+        "steps": [
+          "Work the GADT evaluator and try constructing a term with the wrong operand type.",
+          "Read First-Class Modules and finish the practices by packing two query plugins behind one interface.",
+          "Run the typed engine on OCaml 5 domains, using an effect handler for suspension and a sequential oracle for results.",
+          "Repeat the test next week with a different scheduling order and explain who resumes each continuation."
+        ],
+        "doneWhen": [
+          "An ill-typed term fails compilation.",
+          "Both plugin implementations run through the same dispatch function.",
+          "Parallel evaluation matches sequential output on a fixed corpus."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "Memory Representation of Values",
+            "url": "https://dev.realworldocaml.org/runtime-memory-layout.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          },
+          {
+            "kind": "read",
+            "title": "Real World OCaml",
+            "part": "Foreign Function Interface, registering roots",
+            "url": "https://dev.realworldocaml.org/foreign-function-interface.html",
+            "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+          }
+        ],
+        "steps": [
+          "Sketch immediate integers and heap blocks from Memory Representation, then trace roots in an FFI example.",
+          "Do the native compiler and GC practices and measure allocated words per parsed expression.",
+          "Ship the native Dune project with documented interfaces, an FFI or JavaScript target and property tests for its parser or index.",
+          "After a week reproduce a timing and allocation comparison from a clean switch."
+        ],
+        "doneWhen": [
+          "The package builds with its declared OCaml version.",
+          "The allocation comparison records identical input and compiler flags.",
+          "The alternative target passes shared behavioral fixtures."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An OCaml expert uses types to encode invariants, understands where runtime checking remains necessary, and can track performance into the native backend.",
+      "steps": [
+        "Release an opam package with a small stable signature.",
+        "Read a compiler backend pass alongside generated assembly for one function.",
+        "Submit a minimized typing, documentation or runtime improvement to an OCaml ecosystem project.",
+        "Measure a real allocation hotspot and publish the input corpus and improvement.",
+        "Teach a typed interpreter exercise and explain each rejected constructor."
+      ],
+      "signals": [
+        "Another package consumes your public interface.",
+        "An upstream change of yours has a regression test.",
+        "A profile leads you to the allocation site seen in the source.",
+        "You can explain which C values must remain registered across an allocation."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Real World OCaml",
+          "part": "The Compiler Backend, inspecting native output",
+          "url": "https://dev.realworldocaml.org/compiler-backend.html",
+          "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+        },
+        {
+          "kind": "read",
+          "title": "Real World OCaml",
+          "part": "Foreign Function Interface, registering roots",
+          "url": "https://dev.realworldocaml.org/foreign-function-interface.html",
+          "by": "Yaron Minsky, Anil Madhavapeddy and Jason Hickey"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Using a wildcard hides future constructors. Match domain variants explicitly.",
+      "Polymorphic equality can obscure domain semantics. Pass a comparison function to the index.",
+      "Treating an effect handler as parallel execution confuses scheduling with domains. Trace them separately."
+    ]
+  },
+  "lang:pascal": {
+    "approach": "Use Free Pascal in ObjFPC mode and compile small units with runtime checks while developing. Keep a fixture for the value rules and a second one that exercises ownership when a read fails halfway through.",
+    "weekly": "Five hours weekly with two hours at the compiler, two on the fixture-driven utility and one tracing allocations or reviewing diagnostics.",
+    "totalHours": 200,
+    "stages": [
+      {
+        "hours": 28,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Reference guide",
+            "part": "Ordinal types, set types and case statements",
+            "url": "https://downloads.freepascal.org/fpc/docs-pdf/ref.pdf",
+            "by": "Free Pascal project"
+          },
+          {
+            "kind": "read",
+            "title": "TryStrToInt",
+            "part": "Boolean result and output parameter",
+            "url": "https://www.freepascal.org/docs-html/rtl/sysutils/trystrtoint.html",
+            "by": "Free Pascal project"
+          }
+        ],
+        "steps": [
+          "Read the ordinal and set sections and classify three operation codes on paper.",
+          "Work TryStrToInt and the lesson practices with valid, missing and overflowing numbers.",
+          "Build the summary CLI with enumerated categories, case ranges and -gl -Cr -Co enabled.",
+          "Next week reconstruct the classifier and test the values immediately outside each range."
+        ],
+        "doneWhen": [
+          "Every valid fixture contributes to exactly one total.",
+          "Invalid text produces an explicit diagnostic.",
+          "The checked executable prints a reproducible aligned summary."
+        ]
+      },
+      {
+        "hours": 42,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "TStream",
+            "part": "ReadBuffer, WriteBuffer and position",
+            "url": "https://www.freepascal.org/docs-html/rtl/classes/tstream.html",
+            "by": "Free Pascal project"
+          },
+          {
+            "kind": "read",
+            "title": "Reference guide",
+            "part": "Units, advanced records and generic types",
+            "url": "https://downloads.freepascal.org/fpc/docs-pdf/ref.pdf",
+            "by": "Free Pascal project"
+          }
+        ],
+        "steps": [
+          "Follow a TStream read across file and memory implementations and draw who owns each stream.",
+          "Read the units section and finish each practice with a separate client for the record API.",
+          "Build the dictionary CLI using advanced records and open arrays. Raise an exception during loading and inspect the -gh report.",
+          "A week later rewrite the nested cleanup paths without looking at the original."
+        ],
+        "doneWhen": [
+          "The same input yields identical results from memory and file streams.",
+          "Truncation is handled and releases every owned object.",
+          "An independent unit imports the interface without a circular dependency."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "TThread",
+            "part": "Execute, termination and synchronization",
+            "url": "https://www.freepascal.org/docs-html/rtl/classes/tthread.html",
+            "by": "Free Pascal project"
+          },
+          {
+            "kind": "read",
+            "title": "Reference guide",
+            "part": "COM interfaces, method pointers and virtual methods",
+            "url": "https://downloads.freepascal.org/fpc/docs-pdf/ref.pdf",
+            "by": "Free Pascal project"
+          }
+        ],
+        "steps": [
+          "Trace TThread.Execute through a synchronized UI update and mark the main-thread boundary.",
+          "Use the interface chapter during each practice and diagram reference counts for the injected service.",
+          "Build the Lazarus application with fpjson configuration, a worker and an event receiver. Close the window during work.",
+          "Next week recreate the shutdown sequence and test it with a deliberately slow worker."
+        ],
+        "doneWhen": [
+          "The worker's progress reaches the UI on the main thread.",
+          "Invalid configuration is reported before execution starts.",
+          "Repeated start and close cycles end with a clean heaptrc report."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Using heaptrc",
+            "part": "Enable heap tracing and interpret line information",
+            "url": "https://www.freepascal.org/docs-html/rtl/heaptrc/usage.html",
+            "by": "Free Pascal project"
+          },
+          {
+            "kind": "read",
+            "title": "User's guide",
+            "part": "Compiler switches for assembly, checks and cross compilation",
+            "url": "https://downloads.freepascal.org/fpc/docs-pdf/user.pdf",
+            "by": "Free Pascal project"
+          }
+        ],
+        "steps": [
+          "Use the heaptrc guide on a tiny leaked stream and recover its allocation line.",
+          "Work the binary layout and FFI practices with golden bytes and explicit integer widths.",
+          "Ship the utility with FPCUnit tests, C interop or SQLDB, a recorded -al excerpt and a reproducible release command.",
+          "One week later decode a fixture by hand and run the release build on the same bytes."
+        ],
+        "doneWhen": [
+          "Truncated and byte-swapped inputs have explicit test outcomes.",
+          "The release result matches the checked build on golden fixtures.",
+          "A fresh build reproduces the executable's behavior and reports no leaked blocks in the checked suite."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "Expert Object Pascal work makes ownership, ABI and GUI-thread assumptions visible across units and targets.",
+      "steps": [
+        "Maintain a released Lazarus component or Free Pascal utility.",
+        "Read the RTL stream implementation alongside one descendant's overrides.",
+        "Send an FPC or Lazarus maintainer a tested fix for a platform-specific behavior.",
+        "Port a binary fixture suite across word sizes or endianness.",
+        "Teach exception-safe cleanup by tracing a failed component initialization."
+      ],
+      "signals": [
+        "A downstream application uses your public unit.",
+        "A maintainer accepts your cross-platform regression test.",
+        "You can map a binary field to exact fixture bytes.",
+        "A closing window cannot leave callbacks pointing to a destroyed component in your test."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Using heaptrc",
+          "part": "Enable heap tracing and interpret line information",
+          "url": "https://www.freepascal.org/docs-html/rtl/heaptrc/usage.html",
+          "by": "Free Pascal project"
+        },
+        {
+          "kind": "read",
+          "title": "User's guide",
+          "part": "Compiler switches for assembly, checks and cross compilation",
+          "url": "https://downloads.freepascal.org/fpc/docs-pdf/user.pdf",
+          "by": "Free Pascal project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Dynamic-array assignment shares backing storage. Test a mutation and copy explicitly where isolation matters.",
+      "Mixing manual Free with interface reference counting risks premature destruction. Give ownership one clear policy.",
+      "Packed layout still follows byte order. Decode external integers explicitly."
+    ]
+  },
+  "lang:perl": {
+    "approach": "Read each expression in its caller's context and predict the value it returns. Use tiny log fixtures and prove to separate parsing, transformation and output before combining them in a script.",
+    "weekly": "Six hours weekly with two 90-minute perldoc and coding sessions, two hours on fixtures and one hour rereading failures.",
+    "totalHours": 200,
+    "stages": [
+      {
+        "hours": 27,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "perldata",
+            "part": "Scalar and list context, arrays and hashes",
+            "url": "https://perldoc.perl.org/perldata",
+            "by": "Perl documentation contributors"
+          },
+          {
+            "kind": "read",
+            "title": "perlopentut",
+            "part": "Opening text files for reading and writing",
+            "url": "https://perldoc.perl.org/perlopentut",
+            "by": "Perl documentation contributors"
+          }
+        ],
+        "steps": [
+          "Try perldata's array examples in scalar and list assignments and predict both outputs.",
+          "Follow perlopentut with lexical handles and complete each lesson practice under use v5.36.",
+          "Build the access-log CLI with status-class counts, ranked URLs and an explicit malformed-line policy.",
+          "Next week reconstruct the counting loop and compare the report against a hand tally."
+        ],
+        "doneWhen": [
+          "perl -c succeeds.",
+          "Ties in a top-ten fixture have a documented ordering.",
+          "A broken record between two valid lines leaves both valid counts intact."
+        ]
+      },
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "perlreftut",
+            "part": "Making and using references",
+            "url": "https://perldoc.perl.org/perlreftut",
+            "by": "Perl documentation contributors"
+          },
+          {
+            "kind": "read",
+            "title": "perlretut",
+            "part": "Extracting matches and named captures",
+            "url": "https://perldoc.perl.org/perlretut",
+            "by": "Perl documentation contributors"
+          }
+        ],
+        "steps": [
+          "Sketch the nested structures in perlreftut, then extract named fields with perlretut.",
+          "Do the practices and inspect whether a read of a missing nested key changes your data.",
+          "Build the lib/ and t/ converter using a CSV parser for quoting and named captures for field validation.",
+          "After a week add a quoted comma and rerun prove -lr t before inspecting the parser."
+        ],
+        "doneWhen": [
+          "Each output line decodes independently as JSON.",
+          "A quoted field containing a comma survives conversion.",
+          "Test2 exercises an empty input and a rejected record."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Mojolicious testing guide",
+            "part": "Build a Test::Mojo application test",
+            "url": "https://docs.mojolicious.org/Mojolicious/Guides/Testing",
+            "by": "Mojolicious project"
+          },
+          {
+            "kind": "read",
+            "title": "perlunitut",
+            "part": "Decode incoming bytes and encode outgoing text",
+            "url": "https://perldoc.perl.org/perlunitut",
+            "by": "Perl documentation contributors"
+          }
+        ],
+        "steps": [
+          "Trace the byte-to-character boundary in perlunitut and write a non-ASCII round trip.",
+          "Follow the Mojolicious testing guide and do the lessons on roles, I/O and database access.",
+          "Build the validated SQLite service, keeping blocking database work away from latency-sensitive loop callbacks.",
+          "Next week repeat a request while slow work is pending and inspect both recorded responses."
+        ],
+        "doneWhen": [
+          "Test::Mojo retrieves the exact Unicode value originally submitted.",
+          "An invalid record leaves the database unchanged.",
+          "A delayed operation does not stall an independent health request in the concurrency test."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "perlxstut",
+            "part": "First extension and typemap examples",
+            "url": "https://perldoc.perl.org/perlxstut",
+            "by": "Perl documentation contributors"
+          },
+          {
+            "kind": "read",
+            "title": "Devel::NYTProf",
+            "part": "Profiling and generating an HTML report",
+            "url": "https://metacpan.org/pod/Devel::NYTProf",
+            "by": "Devel::NYTProf authors"
+          }
+        ],
+        "steps": [
+          "Profile a fixed corpus with NYTProf and choose one measured hotspot.",
+          "Read perlxstut, then complete the SV, FFI and distribution practices with a pure-Perl reference.",
+          "Package the XS or FFI component with POD, Perl::Critic checks and comparative timings including boundary costs.",
+          "A week later build the distribution tarball in a clean environment and run its installed entry point."
+        ],
+        "doneWhen": [
+          "Pure and native paths agree on empty, short and long inputs.",
+          "The HTML profile identifies the optimized call site.",
+          "The distribution tests pass outside the source tree."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "Experienced Perl maintainers can preserve context, encoding and ownership contracts across a CPAN release and a native boundary.",
+      "steps": [
+        "Release a documented CPAN distribution with compatibility tests.",
+        "Read an SV manipulation routine alongside perlguts and follow its reference counts.",
+        "Submit a failing fixture and fix to a CPAN dependency.",
+        "Profile a real workload before choosing between Perl, regex restructuring and native code.",
+        "Teach scalar versus list context with real client calls to your API."
+      ],
+      "signals": [
+        "A downstream module exercises your release.",
+        "An upstream maintainer accepts a regression test.",
+        "You can locate both decoding and encoding boundaries in a request.",
+        "Your benchmark identifies the input size at which a native call pays for itself."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "perlguts",
+          "part": "Scalar values and reference counts",
+          "url": "https://perldoc.perl.org/perlguts",
+          "by": "Perl documentation contributors"
+        },
+        {
+          "kind": "read",
+          "title": "Devel::NYTProf",
+          "part": "Profiling and generating an HTML report",
+          "url": "https://metacpan.org/pod/Devel::NYTProf",
+          "by": "Devel::NYTProf authors"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A hash read can autovivify intermediate references. Inspect the structure before and after lookup.",
+      "Applying an encoding layer twice corrupts text. Label each boundary bytes or characters.",
+      "Splitting CSV on commas loses quoted fields. Feed embedded separators through a CSV parser."
+    ]
+  },
+  "lang:php": {
+    "approach": "Run transformations first as CLI functions with fixtures, then invoke the same logic through HTTP. Keep input validation, storage and HTML rendering separate so a bad record can be traced to one boundary.",
+    "weekly": "Six hours weekly across two hours reading and typing, two on the service, one on integration tests and one on runtime measurements.",
+    "totalHours": 210,
+    "stages": [
+      {
+        "hours": 28,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "PHP arrays",
+            "part": "Keys, casts and modifying array elements",
+            "url": "https://www.php.net/manual/en/language.types.array.php",
+            "by": "PHP documentation team"
+          },
+          {
+            "kind": "read",
+            "title": "json_decode",
+            "part": "Associative output and JSON_THROW_ON_ERROR",
+            "url": "https://www.php.net/manual/en/function.json-decode.php",
+            "by": "PHP documentation team"
+          }
+        ],
+        "steps": [
+          "Trace numeric-looking keys through the Arrays chapter and decode both object and list JSON examples.",
+          "Do the lesson practices with UTF-8 text, a zero value and a missing field.",
+          "Build the strict CLI and HTML report with explicit validation, exception-based JSON parsing and escaping at HTML output.",
+          "Next week recompute a small fixture by hand and compare both renderings."
+        ],
+        "doneWhen": [
+          "Zero is accepted when it is in range.",
+          "Malformed JSON yields a diagnostic and failure status.",
+          "An angle bracket in a name appears as text in the rendered report."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "PDO transactions",
+            "part": "Begin, commit and roll back a transaction",
+            "url": "https://www.php.net/manual/en/pdo.transactions.php",
+            "by": "PHP documentation team"
+          },
+          {
+            "kind": "read",
+            "title": "Composer schema",
+            "part": "autoload and PSR-4 namespace mapping",
+            "url": "https://getcomposer.org/doc/04-schema.md#psr-4",
+            "by": "Composer project"
+          }
+        ],
+        "steps": [
+          "Run PDO's transaction example with a deliberate application exception before commit.",
+          "Follow Composer's PSR-4 section and complete the enum, value object and testing practices through a separate client.",
+          "Build the SQLite reservation ledger and test rollback by making the second write fail.",
+          "After a week recreate a reservation from a fresh database and run PHPUnit and PHPStan level 8."
+        ],
+        "doneWhen": [
+          "A failed reservation leaves neither debit nor booking.",
+          "A clean Composer autoload resolves the public classes.",
+          "The static check and database integration suite pass."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Generators",
+            "part": "Yielding values and delegating with yield from",
+            "url": "https://www.php.net/manual/en/language.generators.syntax.php",
+            "by": "PHP documentation team"
+          },
+          {
+            "kind": "read",
+            "title": "PSR-15",
+            "part": "Middleware and request-handler interfaces",
+            "url": "https://www.php-fig.org/psr/psr-15/",
+            "by": "PHP-FIG"
+          }
+        ],
+        "steps": [
+          "Follow generator syntax with a lazy CSV reader and record peak memory on two file sizes.",
+          "Trace PSR-15 request and response order, then finish each practice with a test at the relevant boundary.",
+          "Build the attribute-routed service, stream its export and submit a signed background job twice with the same idempotency key.",
+          "Next week trace a rejected request from the outer middleware to the response and verify the worker's stored state."
+        ],
+        "doneWhen": [
+          "Only one durable job effect exists after a retry.",
+          "A changed message fails signature verification.",
+          "Peak export memory stays within the recorded budget as row count grows."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "FPM configuration",
+            "part": "Process manager, child limits and slow log",
+            "url": "https://www.php.net/manual/en/install.fpm.configuration.php",
+            "by": "PHP documentation team"
+          },
+          {
+            "kind": "read",
+            "title": "OPcache configuration",
+            "part": "Memory, timestamp validation and cache settings",
+            "url": "https://www.php.net/manual/en/opcache.configuration.php",
+            "by": "PHP documentation team"
+          }
+        ],
+        "steps": [
+          "Read the FPM and OPcache directives and record which settings apply to the serving process.",
+          "Complete the profiling practices while counting queries per request at several collection sizes.",
+          "Ship the configured service and remove an observed N+1 query, preserving API responses and integration tests.",
+          "Repeat the load run next week with the same workers, dataset and cache warm-up."
+        ],
+        "doneWhen": [
+          "The query-count test stays bounded as the page fills.",
+          "PHPStan at maximum level and PHPUnit pass.",
+          "Two sequential requests in one worker retain no user-specific state in the isolation fixture."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert PHP engineer can maintain a stable Composer API and diagnose where a production request spends its time across PHP, SQL and workers.",
+      "steps": [
+        "Release a PSR-compatible package consumed by another application.",
+        "Read a Zend array operation in php-src and relate it to a copy-on-write example.",
+        "Submit a reproducible test and patch to a Composer dependency.",
+        "Use slow logs and query counts to fix a measured bottleneck.",
+        "Teach a migration from request-local execution to long-lived workers with a state-isolation test."
+      ],
+      "signals": [
+        "A downstream client upgrades using your migration notes.",
+        "An upstream maintainer accepts your regression test.",
+        "Your profile distinguishes database time from PHP execution.",
+        "You can size a worker pool from measured process memory and workload limits."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "FPM configuration",
+          "part": "Process manager, child limits and slow log",
+          "url": "https://www.php.net/manual/en/install.fpm.configuration.php",
+          "by": "PHP documentation team"
+        },
+        {
+          "kind": "read",
+          "title": "OPcache configuration",
+          "part": "Memory, timestamp validation and cache settings",
+          "url": "https://www.php.net/manual/en/opcache.configuration.php",
+          "by": "PHP documentation team"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A loose false check rejects valid zero. Compare filter results explicitly.",
+      "Escaping before storage couples data to HTML. Escape once at each output context.",
+      "Returning a generator still wastes memory if its caller materializes it. Inspect the entire consumer chain."
+    ]
+  },
+  "lang:powershell": {
+    "approach": "Use Get-Member on the object that actually crosses each pipeline boundary. Save test fixtures as objects until the last formatting or export command and inspect the streams separately when an unexpected row appears.",
+    "weekly": "Five hours weekly with two hours exploring cmdlets, two running scripts against temporary directories and one reviewing Pester failures.",
+    "totalHours": 185,
+    "stages": [
+      {
+        "hours": 25,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "about_Pipelines",
+            "part": "Object binding and one-at-a-time processing",
+            "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines",
+            "by": "Microsoft"
+          },
+          {
+            "kind": "read",
+            "title": "about_Splatting",
+            "part": "Splat a hashtable of named arguments",
+            "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting",
+            "by": "Microsoft"
+          }
+        ],
+        "steps": [
+          "Read about_Pipelines and inspect one FileInfo before and after Select-Object.",
+          "Use about_Splatting during each practice to build export parameters separately from the data.",
+          "Build the strict-mode inventory script with extension groups and numeric megabyte totals. Import its CSV to check the headers.",
+          "After a week reproduce the totals for an empty directory and one containing extensionless files."
+        ],
+        "doneWhen": [
+          "Group counts sum to the fixture file count.",
+          "Your CSV contains data columns and no formatting metadata.",
+          "A path containing spaces works in a clean pwsh session."
+        ]
+      },
+      {
+        "hours": 38,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "about_Functions_Advanced_Methods",
+            "part": "Pipeline processing blocks and common methods",
+            "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods",
+            "by": "Microsoft"
+          },
+          {
+            "kind": "read",
+            "title": "about_Output_Streams",
+            "part": "Success, error and information streams",
+            "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_output_streams",
+            "by": "Microsoft"
+          }
+        ],
+        "steps": [
+          "Trace begin, process, end and clean in Advanced Methods with a two-item pipeline in PowerShell 7.3 or later.",
+          "Use Output Streams to finish the lessons with diagnostic messages redirected separately.",
+          "Build the streaming log cmdlet with terminating error handling and explicit JSON depth. Stop a consumer early and observe cleanup.",
+          "A week later feed nested records one at a time and inspect the first output before input finishes."
+        ],
+        "doneWhen": [
+          "Nested fields survive a JSON round trip.",
+          "Verbose output never appears as a report row.",
+          "An interrupted input stream releases its resource."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Everything you wanted to know about ShouldProcess",
+            "part": "Placement of ShouldProcess and WhatIf support",
+            "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-shouldprocess",
+            "by": "Microsoft"
+          },
+          {
+            "kind": "read",
+            "title": "ForEach-Object",
+            "part": "Parallel parameter set and using scope",
+            "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/foreach-object",
+            "by": "Microsoft"
+          }
+        ],
+        "steps": [
+          "Work the ShouldProcess examples in a disposable directory and identify the precise mutation boundary.",
+          "Read the parallel parameter set and complete the native command, class and remoting practices.",
+          "Build the parallel integrity auditor and compare sorted findings with a serial run. Exercise -WhatIf and a failing git invocation.",
+          "Next week repeat with a repository path containing whitespace and inspect the native exit code."
+        ],
+        "doneWhen": [
+          "WhatIf preserves a before-and-after snapshot.",
+          "Parallel and serial runs identify the same changed files.",
+          "A native failure is reported with its repository and exit status."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "about_Module_Manifests",
+            "part": "Export lists and module versions",
+            "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_module_manifests",
+            "by": "Microsoft"
+          },
+          {
+            "kind": "read",
+            "title": "Pester mocking",
+            "part": "Mock and Should -Invoke in module tests",
+            "url": "https://pester.dev/docs/usage/mocking",
+            "by": "Pester project"
+          }
+        ],
+        "steps": [
+          "Write a manifest from about_Module_Manifests and verify its explicit exports.",
+          "Use Pester mocking during the AST, formatting and module practices, leaving one real integration path.",
+          "Ship the cross-platform module with a format view, AST lint rule and timed fixture run in a fresh pwsh process.",
+          "A week later import the packaged module and test its commands without loading your profile."
+        ],
+        "doneWhen": [
+          "Only intended public commands are exported.",
+          "The AST rule identifies a fixture violation with a source position.",
+          "Pester passes and formatted output leaves the underlying properties queryable."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "Expert PowerShell work produces predictable objects, safe changes and modules that behave consistently in other administrators' sessions.",
+      "steps": [
+        "Release a versioned module with help and examples using pipeline input.",
+        "Read a built-in cmdlet's ProcessRecord implementation in PowerShell's source.",
+        "Contribute a tested rule or fixture to PSScriptAnalyzer or Pester.",
+        "Measure a real inventory run and explain where parallel overhead exceeds the work saved.",
+        "Teach a module author to verify WhatIf propagation across nested commands."
+      ],
+      "signals": [
+        "A second administrator can preview and apply the same operation.",
+        "A maintainer accepts your regression case.",
+        "An automation client consumes output without parsing formatted text.",
+        "A benchmark shows when serial execution wins for the measured fixture."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "about_Module_Manifests",
+          "part": "Export lists and module versions",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_module_manifests",
+          "by": "Microsoft"
+        },
+        {
+          "kind": "read",
+          "title": "Pester mocking",
+          "part": "Mock and Should -Invoke in module tests",
+          "url": "https://pester.dev/docs/usage/mocking",
+          "by": "Pester project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Format-Table emits formatting records. Keep it at the display boundary.",
+      "A nonterminating error can bypass catch. Use ErrorAction Stop where recovery depends on catch.",
+      "Parallel output order can vary. Compare by stable identity before declaring a mismatch."
+    ]
+  },
+  "lang:prolog": {
+    "approach": "Write down the relation and two useful query modes before ordering its goals. Ask for another answer at the prompt even after the first succeeds, and keep a cyclic or empty fixture to expose accidental nontermination.",
+    "weekly": "Six hours each week with two hours tracing queries, two building relations, one writing plunit cases and one replaying a difficult search.",
+    "totalHours": 205,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "dif/2",
+            "part": "Delayed disequality with unbound variables",
+            "url": "https://www.swi-prolog.org/pldoc/man?predicate=dif/2",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "append/3",
+            "part": "Joining lists and enumerating splits",
+            "url": "https://www.swi-prolog.org/pldoc/man?predicate=append/3",
+            "by": "SWI-Prolog project"
+          }
+        ],
+        "steps": [
+          "Work append/3 in three directions and sketch the resulting search trees.",
+          "Try dif/2 before binding either variable, then complete the unification and recursion practices.",
+          "Build the prerequisite and transit relations with cycle tracking, and enumerate legal colorings for a small map.",
+          "Next week ask for every path on a cyclic fixture and account for the point where each branch stops."
+        ],
+        "doneWhen": [
+          "A direct, multi-hop and unreachable destination have the expected answers.",
+          "A path query terminates on the cyclic test graph.",
+          "No adjacent regions share a color in any reported solution."
+        ]
+      },
+      {
+        "hours": 42,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Finding all solutions",
+            "part": "findall, bagof and setof",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=allsolutions",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "Unit tests",
+            "part": "Writing and running plunit tests",
+            "url": "https://www.swi-prolog.org/pldoc/package/plunit.html",
+            "by": "SWI-Prolog project"
+          }
+        ],
+        "steps": [
+          "Compare findall, bagof and setof on duplicate facts and a goal with no answers.",
+          "Use plunit during the practices to check answer sets before and after introducing a cut.",
+          "Build the modular difference-list BFS and aggregation library, testing the first path length against a hand-drawn graph.",
+          "After a week trace the queue tail while expanding two neighboring nodes."
+        ],
+        "doneWhen": [
+          "The BFS returns a shortest path on the branching fixture.",
+          "An empty result uses the documented representation.",
+          "Tests enumerate all answers for predicates advertised as nondeterministic."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "CLP(FD)",
+            "part": "Domains, arithmetic constraints and labeling",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=clpfd",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "Tabling",
+            "part": "Left recursion and memoized answers",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=tabling",
+            "by": "SWI-Prolog project"
+          }
+        ],
+        "steps": [
+          "Model three conflicting appointments with CLP(FD), inspect domains and label only after posting constraints.",
+          "Read Tabling on left recursion, then complete the DCG, interpreter and constraint practices.",
+          "Build the scheduling solver with file-based DCG input, tabled dependencies and feasible and infeasible fixtures.",
+          "Next week change a dependency into a cycle and explain the behavior separately from scheduling constraints."
+        ],
+        "doneWhen": [
+          "Parsed records match expected terms.",
+          "The infeasible timetable has no solution.",
+          "Every reported schedule respects each dependency and resource limit in an independent check."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Execution profiling",
+            "part": "Profile goals and examine call counts",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=profile",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "Saved states",
+            "part": "Building a saved program with qsave_program",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=saved-states",
+            "by": "SWI-Prolog project"
+          }
+        ],
+        "steps": [
+          "Use the profiler on a ground lookup and a partially bound query and compare inference counts.",
+          "Finish the indexing and expansion practices, examining expanded terms before timing them.",
+          "Package the bounded CLI or HTTP solver with qsave_program and plunit. Exercise timeout separately from ordinary failure.",
+          "A week later start the saved program outside the source directory and repeat a known slow query."
+        ],
+        "doneWhen": [
+          "A timeout is distinguishable from unsatisfiable input.",
+          "The saved program reproduces a development-session answer set.",
+          "The profile records query mode, inference counts and the changed predicate."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert Prolog developer can explain a relation's solution set, termination modes and operational cost, then preserve all three while changing search strategy.",
+      "steps": [
+        "Release a SWI pack with documented modes and determinism.",
+        "Read the implementation of a library DCG beside its expanded clauses.",
+        "Contribute a minimized tabling or constraint regression to an SWI library.",
+        "Benchmark labeling strategies on several problem shapes and publish the fixtures.",
+        "Teach the four-port tracer by explaining where one extra answer comes from."
+      ],
+      "signals": [
+        "Another project calls the relation in a documented mode.",
+        "Your test checks the entire answer set after an optimization.",
+        "An upstream change includes your minimized example.",
+        "You distinguish a residual constraint from a fully labeled solution at the prompt."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Tabling",
+          "part": "Left recursion and memoized answers",
+          "url": "https://www.swi-prolog.org/pldoc/man?section=tabling",
+          "by": "SWI-Prolog project"
+        },
+        {
+          "kind": "read",
+          "title": "Execution profiling",
+          "part": "Profile goals and examine call counts",
+          "url": "https://www.swi-prolog.org/pldoc/man?section=profile",
+          "by": "SWI-Prolog project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A first successful answer can hide a later loop. Exhaust the query on a finite fixture.",
+      "Early cuts can discard legitimate solutions. Compare answer sets before adding a cut.",
+      "Using is with a free operand raises an error. Choose a CLP(FD) relation when queries must run backwards."
+    ]
+  },
+  "lang:python": {
+    "approach": "Use the REPL to predict names, objects and protocol calls, then turn each surprise into a small test. Keep a real CLI invocation alongside unit tests so encoding, paths and packaging get exercised as a user sees them.",
+    "weekly": "Six hours a week in two 90-minute reading and REPL sessions, two hours on the checkpoint and one hour rerunning a prior fixture.",
+    "totalHours": 220,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Python tutorial",
+            "part": "Chapter 5, data structures and looping techniques",
+            "url": "https://docs.python.org/3/tutorial/datastructures.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Python tutorial",
+            "part": "Chapter 7, formatted output and file objects",
+            "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+            "by": "Python Software Foundation"
+          }
+        ],
+        "steps": [
+          "Work through tutorial chapters 5 and 7 with a small list of repeated Unicode log messages.",
+          "Complete the practice items, drawing shared references before mutating a container.",
+          "Build the pathlib log analyzer with severity counts, unique errors and a useful failure status for unreadable paths.",
+          "A week later regenerate the expected output by hand for an empty file and a repeated message."
+        ],
+        "doneWhen": [
+          "The CLI's counts match a hand tally.",
+          "UTF-8 messages survive the report unchanged.",
+          "A missing file produces a readable error without a partial success report."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "contextlib",
+            "part": "ExitStack examples for a variable number of resources",
+            "url": "https://docs.python.org/3/library/contextlib.html#contextlib.ExitStack",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "typing",
+            "part": "Protocol and structural subtyping",
+            "url": "https://docs.python.org/3/library/typing.html#typing.Protocol",
+            "by": "Python Software Foundation"
+          }
+        ],
+        "steps": [
+          "Follow ExitStack's multiple-resource example and close the first file when acquiring the second fails.",
+          "Read Protocol and finish the lessons using a fake input source that satisfies the interface.",
+          "Build the dataclass ledger reconciler in src layout with lazy CSV input, pytest, ruff and strict mypy checks.",
+          "After a week feed it a single-pass iterator and explain which operations consume it."
+        ],
+        "doneWhen": [
+          "Two matching records reconcile and mismatched totals appear explicitly.",
+          "All opened inputs close on a parse error.",
+          "The installed CLI, pytest, ruff and mypy --strict pass on the same checkout."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Descriptor guide",
+            "part": "Managed attributes and lookup order",
+            "url": "https://docs.python.org/3/howto/descriptor.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Coroutines and tasks",
+            "part": "Task groups and task cancellation",
+            "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups",
+            "by": "Python Software Foundation"
+          }
+        ],
+        "steps": [
+          "Trace a descriptor read and write using the guide's lookup order.",
+          "Work the TaskGroup example and do the practice items with a bounded queue and a deliberately slow consumer.",
+          "Build the feed recorder against a local fixture server. Cancel a worker mid-request and check task and resource cleanup.",
+          "Next week predict which sibling tasks finish when a worker raises and verify with an event log."
+        ],
+        "doneWhen": [
+          "Invalid model values fail at assignment.",
+          "The observed queue size respects its bound.",
+          "Failure or cancellation leaves no running worker or open fixture connection."
+        ]
+      },
+      {
+        "hours": 70,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "tracemalloc",
+            "part": "Compare two snapshots",
+            "url": "https://docs.python.org/3/library/tracemalloc.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Python profilers",
+            "part": "Profile a workload and interpret cumulative time",
+            "url": "https://docs.python.org/3/library/profile.html",
+            "by": "Python Software Foundation"
+          }
+        ],
+        "steps": [
+          "Profile a representative corpus and compare tracemalloc snapshots around repeated runs.",
+          "Finish the bytecode and native boundary practices, checking any native path against a Python oracle.",
+          "Build a wheel and test it outside the repository in a clean environment, including Hypothesis-generated inputs.",
+          "A week later reproduce the timing and memory comparison from the wheel's documented entry point."
+        ],
+        "doneWhen": [
+          "A wheel-only install passes the public API fixtures.",
+          "A property test covers empty and variable-length inputs.",
+          "The profile distinguishes cumulative caller cost from the measured hotspot."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "Expert Python developers design small protocols, trace behavior into CPython when needed and maintain packages across interpreter changes.",
+      "steps": [
+        "Release a wheel with a supported-version matrix and deprecation tests.",
+        "Trace one special method from the data model to CPython's implementation.",
+        "Contribute a minimized bug and regression test to CPython or a dependency.",
+        "Investigate an allocation regression with snapshots and a retained-object explanation.",
+        "Teach structured cancellation using a real worker failure and observable cleanup."
+      ],
+      "signals": [
+        "A downstream project tests your package independently.",
+        "A maintainer accepts your regression case.",
+        "You can locate a surprising attribute value using descriptor precedence.",
+        "A profiler-guided change improves the measured workload while preserving its property tests."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Python data model",
+          "part": "Special method lookup and object customization",
+          "url": "https://docs.python.org/3/reference/datamodel.html",
+          "by": "Python Software Foundation"
+        },
+        {
+          "kind": "read",
+          "title": "tracemalloc",
+          "part": "Compare two snapshots",
+          "url": "https://docs.python.org/3/library/tracemalloc.html",
+          "by": "Python Software Foundation"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Mutable defaults survive calls. Allocate a fresh container per invocation when isolation is required.",
+      "Tests run inside the repository can mask a missing wheel file. Test the installed wheel elsewhere.",
+      "Swallowing CancelledError can break task-group shutdown. Clean up in finally and propagate cancellation."
+    ]
+  },
+  "lang:racket": {
+    "approach": "Keep DrRacket's interactions window beside a module, but run the module tests in a new process. When a macro surprises you, inspect the syntax object and its expansion before editing its pattern.",
+    "weekly": "Six hours weekly with two hours designing data examples, two implementing the language, one testing expansions and one replaying older exercises.",
+    "totalHours": 215,
+    "stages": [
+      {
+        "hours": 32,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "The Racket Guide",
+            "part": "Lists, Iteration, and Recursion",
+            "url": "https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide",
+            "part": "Pairs, Lists, and Racket Syntax",
+            "url": "https://docs.racket-lang.org/guide/Pairs__Lists__and_Racket_Syntax.html",
+            "by": "Racket project"
+          }
+        ],
+        "steps": [
+          "Read the Guide's list chapters and write a data definition with one evaluator example per AST shape.",
+          "Complete each practice using an exact fraction and an empty list as boundary cases.",
+          "Build the racket/base evaluator with an immutable environment and explicit responses for unbound names and zero divisors.",
+          "Next week evaluate a nested expression on paper before running the CLI."
+        ],
+        "doneWhen": [
+          "One third plus one sixth prints an exact half.",
+          "A shadowed binding leaves the outer environment intact.",
+          "Division by zero yields the specified diagnostic."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Pattern Matching",
+            "part": "match patterns for lists and structures",
+            "url": "https://docs.racket-lang.org/reference/match.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "Contracts",
+            "part": "Function contracts and module boundaries",
+            "url": "https://docs.racket-lang.org/reference/contracts.html",
+            "by": "Racket project"
+          }
+        ],
+        "steps": [
+          "Rebuild one recursive evaluator with match and try malformed syntax at each pattern boundary.",
+          "Use Contracts to complete the lesson practices, provoking separate caller and provider mistakes.",
+          "Build the query engine with immutable indexing, RackUnit and a typed module consumed through its declared interface.",
+          "After a week explain the blame report from one failing client without reopening the implementation."
+        ],
+        "doneWhen": [
+          "Tests cover a missing key and an empty result.",
+          "A bad argument and a bad result identify the responsible party.",
+          "raco test runs both typed and untyped clients."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "The Racket Guide",
+            "part": "Pattern-based macros and lexical scope",
+            "url": "https://docs.racket-lang.org/guide/pattern-macros.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "Parsing Syntax",
+            "part": "syntax-parse patterns and syntax classes",
+            "url": "https://docs.racket-lang.org/syntax/Parsing_Syntax.html",
+            "by": "Racket project"
+          }
+        ],
+        "steps": [
+          "Read Pattern-Based Macros and expand a form whose caller already uses your temporary's name.",
+          "Follow Parsing Syntax and do the practices with one valid and one malformed pipeline form.",
+          "Build the task DSL with generator stages, channels and an alarm event. Test a stalled producer and consumer shutdown.",
+          "Next week reconstruct the expansion and mark phase-one helpers separately from runtime bindings."
+        ],
+        "doneWhen": [
+          "A malformed stage points at the offending syntax.",
+          "A caller's local binding survives macro expansion.",
+          "A stalled pipeline times out and leaves no active worker in the test."
+        ]
+      },
+      {
+        "hours": 68,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "The Racket Guide",
+            "part": "Creating Languages, reader and expander layers",
+            "url": "https://docs.racket-lang.org/guide/languages.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide",
+            "part": "Phases and Modules in the macro chapter",
+            "url": "https://docs.racket-lang.org/guide/macros.html",
+            "by": "Racket project"
+          }
+        ],
+        "steps": [
+          "Trace the reader and module-begin layers in Creating Languages using a one-expression module.",
+          "Read the macro phase discussion and finish the expander, profiling and FFI exercises.",
+          "Ship the DSL as a package with a #lang entry point, source-located errors, Scribble examples and a profiled workload.",
+          "One week later install it into a clean scope and run a client's sample file."
+        ],
+        "doneWhen": [
+          "The installed reader accepts the documented sample.",
+          "An invalid form reports its original source location.",
+          "The RackUnit suite and documented examples execute in the clean installation."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert Racket developer gives a small language precise expansion, diagnostics and contracts that another author can use without reading the expander.",
+      "steps": [
+        "Publish a language package with executable examples.",
+        "Trace a syntax class from its source pattern to a reported syntax error.",
+        "Submit a reduced expansion or documentation improvement to a Racket package.",
+        "Profile the same input at expansion and execution time separately.",
+        "Teach hygiene using a caller binding that would collide in a datum-only transformation."
+      ],
+      "signals": [
+        "A client uses your #lang in a separate package.",
+        "A maintainer accepts a scoped regression example.",
+        "You can identify which phase supplies a missing identifier.",
+        "Users see their source location when a nested form is invalid."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "The Racket Guide",
+          "part": "Creating Languages, reader and expander layers",
+          "url": "https://docs.racket-lang.org/guide/languages.html",
+          "by": "Racket project"
+        },
+        {
+          "kind": "read",
+          "title": "Parsing Syntax",
+          "part": "syntax-parse patterns and syntax classes",
+          "url": "https://docs.racket-lang.org/syntax/Parsing_Syntax.html",
+          "by": "Racket project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A quoted list is data. Decide which stage converts it to syntax or evaluates it.",
+      "Converting syntax to plain datums loses scope and location. Preserve syntax objects through expansion.",
+      "A REPL binding can mask a missing require. Run a fresh module test."
+    ]
+  }
+}

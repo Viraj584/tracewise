@@ -1,8 +1,78 @@
-DROPPED 0
+DROPPED 11
+roadmap:compilers  https://rustc-dev-guide.rust-lang.org/type-checking.html  (http 404)  "rustc-dev-guide: Type Checking"
+roadmap:compilers  https://github.com/bytecodealliance/regalloc2/blob/main/doc/DESIGN.md  (http 404)  "Cranelift / regalloc2 Design Documentation"
+roadmap:cybersecurity-offensive  https://center-for-threat-informed-defense.github.io/adversary_emulation_library/  (http 404)  "MITRE Engenuity: Adversary Emulation Library"
+roadmap:devops  https://trivy.dev/latest/  (http 404)  "Trivy Documentation"
+roadmap:embedded-iot  https://www.nxp.com/docs/en/user-guide/UM10204.pdf  (http 404)  "NXP I2C-Bus Specification & User Manual (UM10204)"
+roadmap:frontend  https://react-spectrum.adobe.com/react-aria/architecture.html  (http 404)  "React Aria Architecture"
+roadmap:game-dev  https://wiki.libsdl.org/SDL3/CategoryInput  (http 404)  "SDL3 Documentation: Input & Gamepad API"
+roadmap:mobile  https://square.github.io/okhttp/  (http 404)  "OkHttp Official Documentation"
+roadmap:networking  https://www.wireguard.com/protocol/  (TimeoutError)  "WireGuard Official Conceptual Overview"
+roadmap:robotics  https://www.ipb.uni-bonn.de/msr2-2020/  (http 404)  "Cyrill Stachniss: SLAM Course Lectures"
+roadmap:vlsi-digital-design  https://www.chipverify.com/digital-fundamentals/flip-flops  (http 404)  "ChipVerify: Digital Electronics & Timing Fundamentals"
 
-
-SOFT 0
-
+SOFT 61
+lang:arm-assembly  https://aarch64-playground.com/learn  (http 429)
+lang:arm-assembly  https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference  (http 403)
+lang:arm-assembly  https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference  (http 403)
+lang:arm-assembly  https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference  (http 403)
+lang:cobol  https://gnucobol.sourceforge.io/doc/gnucobol.html  (http 403)
+lang:cobol  https://gnucobol.sourceforge.io/doc/gnucobol.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/tiledlayout.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/fft.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/ode45.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/sparse.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/pcg.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/matlab_prog/function-based-unit-tests.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/timeit.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/timeit.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/matlab_external/getting-started.html  (http 403)
+roadmap:blockchain  https://updraft.cyfrin.io/  (http 429)
+roadmap:blockchain  https://solana.com/docs/core/accounts  (http 429)
+roadmap:cybersecurity-defensive  https://tryhackme.com/path/outline/soclevel1  (http 429)
+roadmap:data-science  https://projects.iq.harvard.edu/stat110/home  (http 403)
+roadmap:devops  https://github.com/opencontainers/image-spec/blob/main/spec.md  (http 429)
+roadmap:embedded-iot  https://www.allaboutcircuits.com/textbook/  (http 403)
+roadmap:embedded-iot  https://developer.arm.com/documentation  (http 403)
+roadmap:os-internals  https://wiki.osdev.org/Expanded_Main_Page  (http 403)
+roadmap:vlsi-digital-design  https://developer.arm.com/Architectures/AMBA  (http 403)
+track:hardware  https://www.allaboutcircuits.com/textbook/  (http 403)
+distro:fedora  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:enterprise-linux  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:enterprise-linux  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:enterprise-linux  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:enterprise-linux  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:centos-stream  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:centos-stream  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:centos-stream  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:centos-stream  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:centos-stream  https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/  (http 403)
+distro:opensuse-tumbleweed  https://en.opensuse.org/Portal:Tumbleweed  (http 403)
+distro:opensuse-tumbleweed  https://en.opensuse.org/Portal:Tumbleweed  (http 403)
+distro:opensuse-tumbleweed  https://en.opensuse.org/Portal:Snapper  (http 403)
+distro:opensuse-tumbleweed  https://en.opensuse.org/Portal:Snapper  (http 403)
+distro:opensuse-tumbleweed  https://en.opensuse.org/Portal:Snapper  (http 403)
+distro:opensuse-leap  https://en.opensuse.org/Portal:Leap  (http 403)
+distro:opensuse-leap  https://en.opensuse.org/Portal:Leap  (http 403)
+distro:opensuse-leap  https://en.opensuse.org/Portal:Snapper  (http 403)
+distro:opensuse-leap  https://en.opensuse.org/Portal:Leap  (http 403)
+distro:opensuse-leap  https://en.opensuse.org/Portal:Leap  (http 403)
+distro:alpine  https://wiki.alpinelinux.org/wiki/Installation  (http 403)
+distro:alpine  https://wiki.alpinelinux.org/wiki/Tutorials_and_Howtos  (http 403)
+distro:alpine  https://wiki.alpinelinux.org/wiki/Tutorials_and_Howtos  (http 403)
+distro:alpine  https://wiki.alpinelinux.org/wiki/Tutorials_and_Howtos  (http 403)
+distro:alpine  https://wiki.alpinelinux.org/wiki/Tutorials_and_Howtos  (http 403)
+distro:slackware  https://docs.slackware.com/  (http 403)
+distro:slackware  https://www.slackware.com/  (http 403)
+distro:slackware  https://docs.slackware.com/  (http 403)
+distro:slackware  https://www.slackware.com/  (http 403)
+distro:slackware  https://docs.slackware.com/  (http 403)
+distro:slackware  https://www.slackware.com/  (http 403)
+distro:slackware  https://docs.slackware.com/  (http 403)
+distro:slackware  https://docs.slackware.com/  (http 403)
+coa  https://www.allaboutcircuits.com/textbook/digital/  (http 403)
+coa  https://www.allaboutcircuits.com/textbook/  (http 403)
 
 NO LINKS LEFT 0
 

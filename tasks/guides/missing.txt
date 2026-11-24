@@ -1,0 +1,1 @@
+erlang,f-sharp,fortran,gleam,go,groovy,haskell,java,javascript,julia,kotlin,lua,r,ruby,scala,smalltalk,solidity,sql,swift,systemverilog,typescript,verilog,vhdl,visual-basic,webassembly,x86-assembly,zig

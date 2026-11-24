@@ -1,0 +1,2626 @@
+{
+  "lang:ada": {
+    "approach": "Model the legal values on paper before declaring an Ada type. Compile one deliberately invalid client beside each working example and distinguish the errors GNAT catches from the obligations left for tests or proof.",
+    "weekly": "Six hours weekly: two 90-minute reading and compilation labs, two hours on the checkpoint and one hour replaying boundary cases.",
+    "totalHours": 230,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Introduction to Ada",
+            "url": "https://learn.adacore.com/courses/intro-to-ada/chapters/strongly_typed_language.html",
+            "by": "AdaCore",
+            "part": "Derived types and subtypes"
+          },
+          {
+            "kind": "watch",
+            "title": "Ada 002 - Lesson 1 - Basic Types",
+            "url": "https://www.youtube.com/watch?v=OoRPPWcqho4",
+            "by": "AdaCore",
+            "part": "Work through the integer and enumeration declarations"
+          }
+        ],
+        "steps": [
+          "Compile the Basic Types examples with GNAT and predict which assignments require conversion.",
+          "Work each practice item in an Alire project. Feed a constrained subtype its first, last and first illegal dynamic value.",
+          "Build the rail signal CLI with distinct distance and speed types and a case for every aspect. Run with -gnatwa -gnatwe.",
+          "Next week add a signal aspect from memory and use compiler diagnostics to locate every missing transition."
+        ],
+        "doneWhen": [
+          "Mixing distance and speed fails compilation.",
+          "Tests cover the boundaries and each permitted signal transition.",
+          "The CLI builds warning-free without unchecked conversions."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "Ada 002 - Lesson 6 - Packages",
+            "url": "https://www.youtube.com/watch?v=oRkFgnWykb0",
+            "by": "AdaCore",
+            "part": "Spec and body example"
+          },
+          {
+            "kind": "course",
+            "title": "Introduction to Ada",
+            "url": "https://learn.adacore.com/courses/intro-to-ada/",
+            "by": "AdaCore",
+            "part": "Packages, generics, arrays and records"
+          }
+        ],
+        "steps": [
+          "Follow the Packages lesson twice, first as the author and then as a client importing only the spec.",
+          "Complete the practices with a discriminated packet and instantiate the same buffer generic for two element types.",
+          "Assemble the library and CLI. Wrap the ring twice, drain it and round-trip packets through text and stream files.",
+          "After a week redraw the ring indices and reconstruct the full-buffer test."
+        ],
+        "doneWhen": [
+          "A client compiles using only published operations.",
+          "Empty and full buffers return the documented outcome.",
+          "Decoded packets compare equal to their originals for both discriminants."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Introduction to Ada",
+            "url": "https://learn.adacore.com/courses/intro-to-ada/chapters/tasking.html",
+            "by": "AdaCore",
+            "part": "Protected objects and task entries"
+          },
+          {
+            "kind": "course",
+            "title": "Introduction to SPARK",
+            "url": "https://learn.adacore.com/courses/intro-to-spark/",
+            "by": "AdaCore",
+            "part": "Preconditions and postconditions"
+          }
+        ],
+        "steps": [
+          "Read Tasking and trace a blocked consumer through a protected entry barrier.",
+          "Apply the SPARK contract examples to each lesson practice and mark which preconditions a caller must establish.",
+          "Wire a dispatching sensor, queue and C math call into the telemetry hub. Log scheduled and actual releases for the 50 Hz task.",
+          "A week later explain one late sample and replay the queue-full case with a slow consumer."
+        ],
+        "doneWhen": [
+          "Dispatch reaches two distinct sensor implementations.",
+          "A failed precondition is observable with assertion checks enabled.",
+          "Queue traces account for every accepted sample through shutdown."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Introduction to SPARK",
+            "url": "https://learn.adacore.com/courses/intro-to-spark/",
+            "by": "AdaCore",
+            "part": "Flow analysis and proof of absence of run-time errors"
+          },
+          {
+            "kind": "course",
+            "title": "Advanced Ada",
+            "url": "https://learn.adacore.com/courses/advanced-ada/",
+            "by": "AdaCore",
+            "part": "Representation clauses and real-time programming"
+          }
+        ],
+        "steps": [
+          "Study the proof examples and list the bounds a packet decoder needs before indexing its buffer.",
+          "Finish the practices under the target Ravenscar profile and compare the record layout with a hand-labelled wire fixture.",
+          "Package the module, run AUnit and archive GNATprove results with the stack-usage audit and target configuration.",
+          "Next week narrow one subtype and trace the resulting proof obligation back to its caller."
+        ],
+        "doneWhen": [
+          "All AoRTE obligations for the declared proof scope discharge.",
+          "Known byte fixtures match the specified bit positions.",
+          "The build log records profile restrictions and stack estimates."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An Ada maintainer connects a type or contract to a requirement, a proof result and the bytes or timing seen on the target.",
+      "steps": [
+        "Ship a versioned Alire protocol crate with a small client.",
+        "Trace a range check through GNAT-generated code.",
+        "Submit a reduced proof or diagnostic example to the SPARK or GNAT maintainers and follow review.",
+        "Maintain a table linking protocol requirements to AUnit tests and proof obligations.",
+        "Teach an embedded developer to distinguish a deadline measurement from a timing guarantee."
+      ],
+      "signals": [
+        "A second project consumes your crate.",
+        "A reviewer can rerun the proofs for the shipped revision.",
+        "You can justify each representation clause against a fixture.",
+        "A maintainer accepts a correction or regression test you supplied."
+      ],
+      "learn": [
+        {
+          "kind": "course",
+          "title": "Introduction to SPARK",
+          "url": "https://learn.adacore.com/courses/intro-to-spark/",
+          "by": "AdaCore",
+          "part": "Loop invariants and proof reports"
+        },
+        {
+          "kind": "read",
+          "title": "Introduction to Ada",
+          "url": "https://learn.adacore.com/courses/intro-to-ada/chapters/tasking.html",
+          "by": "AdaCore",
+          "part": "Protected entries and synchronization"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Subtypes still share a base type. Use distinct derived types for incompatible units.",
+      "A passing test exercises one path. Inspect undischarged obligations separately.",
+      "Relative delays accumulate drift. Schedule against absolute release times."
+    ]
+  },
+  "lang:apl": {
+    "approach": "Keep a sample array and its shape beside every expression in the session. Predict both the values and the axes that survive an operation, then compare your prediction with the interpreter.",
+    "weekly": "Five hours weekly split between two one-hour glyph labs, two hours developing a workspace and one hour explaining old expressions aloud.",
+    "totalHours": 175,
+    "stages": [
+      {
+        "hours": 25,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Mastering Dyalog APL",
+            "url": "https://mastering.dyalog.com/Working-on-Data-Shape.html",
+            "by": "Bernard Legrand",
+            "part": "Shape, reshape and ravel"
+          },
+          {
+            "kind": "course",
+            "title": "TryAPL",
+            "url": "https://tryapl.org/",
+            "by": "Dyalog",
+            "part": "Evaluate matrix and mask examples interactively"
+          }
+        ],
+        "steps": [
+          "Type a two-row grid into TryAPL and read the shape chapter with that grid in view.",
+          "Solve each practice right to left, marking scalar extensions and the axis selected by compression.",
+          "Build the sensor suite and compare clamp and filter results with a hand-labelled grid including an empty selection.",
+          "Next week predict the ranks for a scalar, a singleton vector and a one-row matrix before running the suite."
+        ],
+        "doneWhen": [
+          "Every predicted shape matches ⍴.",
+          "All-false masks preserve the expected empty shape.",
+          "You can explain each glyph of the loop-free clamp."
+        ]
+      },
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Mastering Dyalog APL",
+            "url": "https://mastering.dyalog.com/Operators.html",
+            "by": "Bernard Legrand",
+            "part": "Reduction, scan and each"
+          },
+          {
+            "kind": "course",
+            "title": "Mastering Dyalog APL",
+            "url": "https://mastering.dyalog.com/",
+            "by": "Bernard Legrand",
+            "part": "User-defined functions and sorting"
+          }
+        ],
+        "steps": [
+          "Work the reduction examples along both axes and observe how scan retains intermediate totals.",
+          "Complete the dfns practices with a CSV containing tied values and repeated keys.",
+          "Build the grouping script and check counts, interval boundaries and descending rank against a hand-sorted copy.",
+          "A week later reconstruct one Key operand and explain its two arguments."
+        ],
+        "doneWhen": [
+          "Group counts sum to the input row count.",
+          "Boundary values enter the documented bins.",
+          "The ranking and partition outputs match your fixture without explicit loops."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Mastering Dyalog APL",
+            "url": "https://mastering.dyalog.com/Operators.html",
+            "by": "Bernard Legrand",
+            "part": "Rank, Power and inner/outer products"
+          },
+          {
+            "kind": "watch",
+            "title": "Train Spotting in Dyalog APL – Dyalog Webinar with Richard Park",
+            "url": "https://www.youtube.com/watch?v=Enlh5qwwDuY",
+            "by": "Dyalog",
+            "part": "Trace a fork and identify its arguments"
+          }
+        ],
+        "steps": [
+          "Pause Train Spotting at a fork and expand it into a dfn.",
+          "Do each practice on tiny arrays, writing the cell shape for Rank and the neighborhood for Stencil.",
+          "Assemble a toolkit that reads a grid, steps Life and tests convergence on a known fixed point. Check an oscillator with a bounded iteration count.",
+          "Next week rebuild one product using a scalar reference calculation."
+        ],
+        "doneWhen": [
+          "A still life remains unchanged.",
+          "A blinker returns after two steps.",
+          "Your JSON round trip preserves the intended shape and values."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Mastering Dyalog APL",
+            "url": "https://mastering.dyalog.com/",
+            "by": "Bernard Legrand",
+            "part": "Nested arrays versus simple arrays"
+          },
+          {
+            "kind": "watch",
+            "title": "The Heart of the Algorithm // Rich Park // APL Seeds '23",
+            "url": "https://www.youtube.com/watch?v=O73HYH0p8eo",
+            "by": "Dyalog User Meetings",
+            "part": "Follow the choice of array representation in the worked algorithm"
+          }
+        ],
+        "steps": [
+          "Study the algorithm talk and record where a flat representation avoids enclosing cells.",
+          "Complete the practices inspecting ⎕DR alongside shape and depth.",
+          "Export the library using Link, reload it into an empty workspace and compare two implementations with ]runtime -compare on identical data.",
+          "Next week rerun empty, scalar and singleton fixtures before repeating the timing."
+        ],
+        "doneWhen": [
+          "A fresh workspace loads from Git.",
+          "Match tests distinguish all three edge shapes.",
+          "Timing notes include representation, input size and interpreter version."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An APL expert can recover the intended cell operation from a train and explain how representation changes both storage and execution.",
+      "steps": [
+        "Maintain a scripted namespace with reproducible Link imports.",
+        "Read a Dyalog dfns workspace function and annotate its intermediate shapes.",
+        "Submit a tested example or documentation correction to Dyalog's public tooling.",
+        "Compare a flat and nested implementation on a real dataset.",
+        "Teach Rank by predicting the result on rectangular and empty arrays."
+      ],
+      "signals": [
+        "A colleague reconstructs your algorithm from its shape notes.",
+        "Your tests catch an axis swap.",
+        "You can reproduce the representation benchmark in a clean session.",
+        "An upstream maintainer accepts one of your examples."
+      ],
+      "learn": [
+        {
+          "kind": "watch",
+          "title": "Train Spotting in Dyalog APL – Dyalog Webinar with Richard Park",
+          "url": "https://www.youtube.com/watch?v=Enlh5qwwDuY",
+          "by": "Dyalog",
+          "part": "Forks and train evaluation"
+        },
+        {
+          "kind": "read",
+          "title": "Mastering Dyalog APL",
+          "url": "https://mastering.dyalog.com/Operators.html",
+          "by": "Bernard Legrand",
+          "part": "Rank and operator composition"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Square matrices hide axis swaps. Test rectangular inputs.",
+      "Scalars and one-element vectors print alike. Inspect shape explicitly.",
+      "A fixed-point loop can oscillate. Test a cycle and specify a stopping rule."
+    ]
+  },
+  "lang:arm-assembly": {
+    "approach": "Use a C reference function as an oracle for each assembly routine. Step through a small input under a debugger, recording live registers and addresses before comparing the full output on an emulator and on hardware.",
+    "weekly": "Seven hours weekly: two hours of instruction tracing, three on assembly and C fixtures, one on disassembly and one on delayed review.",
+    "totalHours": 255,
+    "stages": [
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "AArch64 assembly lessons",
+            "url": "https://aarch64-playground.com/learn",
+            "by": "AArch64 Playground",
+            "part": "Register moves, loads, branches and Linux system calls"
+          },
+          {
+            "kind": "course",
+            "title": "Writing assembly functions",
+            "url": "https://learn.arm.com/learning-paths/embedded-and-microcontrollers/asm/coding/",
+            "by": "Arm",
+            "part": "Examine register arguments and returned values"
+          }
+        ],
+        "steps": [
+          "Assemble the first AArch64 lessons and single-step a byte load, noting the effect of writing a W register.",
+          "Work each practice with a register table distinguishing syscall numbers, pointers and lengths.",
+          "Build the stdin hex/binary reporter. Compare all 256 possible input bytes with a reference under qemu-aarch64.",
+          "Next week reconstruct the nibble lookup and handle an empty read."
+        ],
+        "doneWhen": [
+          "The byte 0x80 prints eight correct bits.",
+          "Empty input exits cleanly.",
+          "Output for the full byte range matches the reference file."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Procedure Call Standard for the Arm 64-bit Architecture",
+            "url": "https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst",
+            "by": "Arm",
+            "part": "General-purpose registers, stack alignment and parameter passing"
+          },
+          {
+            "kind": "course",
+            "title": "Writing assembly functions",
+            "url": "https://learn.arm.com/learning-paths/embedded-and-microcontrollers/asm/coding/",
+            "by": "Arm",
+            "part": "Calling assembly from C"
+          }
+        ],
+        "steps": [
+          "Read AAPCS64 with a C caller's disassembly beside it and mark caller- and callee-saved registers.",
+          "Do the lesson practices with canary values in preserved registers and inspect SP at a nested call.",
+          "Link byte-sum, packet extraction, callback quicksort and floating dot product into a static library and exercise them from C.",
+          "A week later draw the recursive stack frame and recover the return address without notes."
+        ],
+        "doneWhen": [
+          "The callback sorter handles duplicate keys.",
+          "Preserved registers survive each call.",
+          "Floating results meet a stated tolerance against the C oracle."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Arm NEON programming quick reference",
+            "url": "https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference",
+            "by": "Arm",
+            "part": "Vector loads, shuffles and arithmetic"
+          },
+          {
+            "kind": "read",
+            "title": "Procedure Call Standard for the Arm 64-bit Architecture",
+            "url": "https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst",
+            "by": "Arm",
+            "part": "SIMD registers and position-independent interfaces"
+          }
+        ],
+        "steps": [
+          "Trace an interleaved pixel load lane by lane using the NEON reference.",
+          "Complete the practices on aligned and odd-length buffers and describe the acquire/release pair for the queue.",
+          "Export grayscale, hex and atomic helpers from a PIC library. Inspect readelf -r and compare vector bodies and scalar tails with C.",
+          "Next week trace a failed exclusive store and explain the retry path."
+        ],
+        "doneWhen": [
+          "Buffers shorter than one vector pass.",
+          "C tests match every output byte on odd image widths.",
+          "You can identify the relocation used for an external symbol."
+        ]
+      },
+      {
+        "hours": 80,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Procedure Call Standard for the Arm 64-bit Architecture",
+            "url": "https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst",
+            "by": "Arm",
+            "part": "Scalable vector registers and preservation rules"
+          },
+          {
+            "kind": "read",
+            "title": "Arm NEON programming quick reference",
+            "url": "https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference",
+            "by": "Arm",
+            "part": "Compare fixed-width vector operations with your baseline"
+          }
+        ],
+        "steps": [
+          "Review the ABI before adding a scalable kernel and record which vector registers cross the interface.",
+          "Finish each practice with feature detection and a forced baseline test.",
+          "Package the dispatched library, inspect its PAC/BTI-enabled entries and compare llvm-mca predictions with timed runs on a named physical CPU.",
+          "Next week change vector length under emulation and repeat tail tests."
+        ],
+        "doneWhen": [
+          "The baseline runs with optional extensions disabled.",
+          "Every available dispatch path agrees with the oracle.",
+          "The report distinguishes model estimates from hardware measurements."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An AArch64 library engineer preserves the ABI, selects kernels for the actual processor and can explain a performance change in the emitted instructions.",
+      "steps": [
+        "Ship a portable kernel with a baseline fallback.",
+        "Read one optimized routine in Arm Optimized Routines beside its C reference.",
+        "Submit a tail-length regression test to that project.",
+        "Compare two cores with counters and identical input.",
+        "Teach stack unwinding using a nested assembly call."
+      ],
+      "signals": [
+        "An independent C application links your library.",
+        "Your test detects a clobbered callee-saved register.",
+        "You can account for the final partial vector at two vector lengths.",
+        "A maintainer accepts your test or kernel change."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Procedure Call Standard for the Arm 64-bit Architecture",
+          "url": "https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst",
+          "by": "Arm",
+          "part": "Parameter passing and scalable vector types"
+        },
+        {
+          "kind": "read",
+          "title": "Arm NEON programming quick reference",
+          "url": "https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference",
+          "by": "Arm",
+          "part": "Structure loads and vector permutations"
+        }
+      ]
+    },
+    "pitfalls": [
+      "AArch32 examples use different calling conventions. Check the instruction mode first.",
+      "QEMU timings reflect emulation. Benchmark on the target CPU.",
+      "Whole-vector tests hide tail bugs. Include lengths one below and above a vector."
+    ]
+  },
+  "lang:bash": {
+    "approach": "Use a temporary directory containing hostile-looking filenames, blank lines and empty files as your lab. Predict the argument vector and status of a command, then print both before incorporating it into a script.",
+    "weekly": "Five hours weekly: two one-hour shell experiments, two hours building and one hour running last week's fixtures in a clean shell.",
+    "totalHours": 145,
+    "stages": [
+      {
+        "hours": 20,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "The Bash Guide",
+            "url": "https://guide.bash.academy/",
+            "by": "Bash Academy",
+            "part": "Arguments, quoting and expansion"
+          },
+          {
+            "kind": "read",
+            "title": "Bash Reference Manual",
+            "url": "https://www.gnu.org/software/bash/manual/bash.html",
+            "by": "GNU",
+            "part": "Shell expansions and redirections"
+          }
+        ],
+        "steps": [
+          "Read the Bash Guide with an argument printer open and compare quoted and unquoted empty variables.",
+          "Do each practice using files with spaces, leading dashes and backslashes.",
+          "Build the argument microscope and severity counter. Check counts against a hand tally and run ShellCheck.",
+          "Next week recover a line containing leading whitespace byte for byte."
+        ],
+        "doneWhen": [
+          "An empty argument survives intact.",
+          "The counter reads literal backslashes.",
+          "ShellCheck reports no warnings on the checkpoint scripts."
+        ]
+      },
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Bash Reference Manual",
+            "url": "https://www.gnu.org/software/bash/manual/bash.html",
+            "by": "GNU",
+            "part": "Arrays, shell functions, getopts and trap"
+          },
+          {
+            "kind": "course",
+            "title": "The Bash Guide",
+            "url": "https://guide.bash.academy/",
+            "by": "Bash Academy",
+            "part": "Parameters and conditional commands"
+          }
+        ],
+        "steps": [
+          "Read the arrays section and pass an array containing an empty element through two functions.",
+          "Work the practices with a failing command substitution and inspect its status before assigning a local.",
+          "Build the phase wrapper and NUL-delimited catalog. Force a phase failure and check the temporary directory disappears.",
+          "A week later recreate the getopts loop and a missing-argument fixture."
+        ],
+        "doneWhen": [
+          "Newlines inside filenames survive the catalog round trip.",
+          "Failed phases propagate their status.",
+          "EXIT cleanup runs after success and failure."
+        ]
+      },
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Job Control Basics",
+            "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+            "by": "GNU",
+            "part": "Process groups and signals"
+          },
+          {
+            "kind": "read",
+            "title": "Bash Reference Manual",
+            "url": "https://www.gnu.org/software/bash/manual/bash.html",
+            "by": "GNU",
+            "part": "Process substitution, wait and shell file descriptors"
+          }
+        ],
+        "steps": [
+          "Read Job Control Basics and trace which process owns each end of a pipe.",
+          "Complete the exercises using a file descriptor for snapshots and record child PIDs as jobs start.",
+          "Add flock and a bounded wait -n loop to the batch runner. Interrupt a run and inspect remaining children and locks.",
+          "Next week reproduce a subshell variable disappearing and explain the process boundary."
+        ],
+        "doneWhen": [
+          "Two simultaneous runners respect the lock.",
+          "Logs show concurrency never exceeds the limit.",
+          "SIGINT leaves no owned worker running."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Bash Reference Manual",
+            "url": "https://www.gnu.org/software/bash/manual/bash.html",
+            "by": "GNU",
+            "part": "BASH_XTRACEFD, shell compatibility and execution environments"
+          },
+          {
+            "kind": "course",
+            "title": "The Bash Guide",
+            "url": "https://guide.bash.academy/",
+            "by": "Bash Academy",
+            "part": "Debugging and conditional execution"
+          }
+        ],
+        "steps": [
+          "Read the manual entries for trace output and route xtrace away from machine-readable stdout.",
+          "Finish the practices under env -i, recording which variables and utilities the script needs.",
+          "Package the release verifier with Bats cases for contention, child failure and interrupt. Time the slow phase with EPOCHREALTIME.",
+          "A week later rerun the suite with a minimal PATH and explain one portability limitation."
+        ],
+        "doneWhen": [
+          "Bats verifies cleanup and failure statuses.",
+          "Trace output cannot corrupt the manifest.",
+          "ShellCheck and the documented clean-environment invocation pass."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A shell maintainer can trace argument boundaries, status propagation and process lifetime through an interrupted build.",
+      "steps": [
+        "Ship a build driver with a documented minimum Bash version.",
+        "Read the Bash implementation of wait and compare it with the manual.",
+        "Send a minimal documentation or test correction to ShellCheck or Bats.",
+        "Review a build pipeline for lost statuses and unquoted expansions.",
+        "Teach a session using actual argv dumps and process trees."
+      ],
+      "signals": [
+        "A second team runs the script from a clean environment.",
+        "A regression test catches a lost child status.",
+        "You can locate who holds a lock after interruption.",
+        "An upstream reviewer accepts your reduced example."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Bash Reference Manual",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "by": "GNU",
+          "part": "Shell execution environment and signals"
+        },
+        {
+          "kind": "read",
+          "title": "Job Control Basics",
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+          "by": "GNU",
+          "part": "Foreground and background process groups"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Unquoted expansions split filenames. Keep paths as quoted array elements.",
+      "set -e has context-sensitive exceptions. Assert important statuses explicitly.",
+      "Parsing ls loses filename boundaries. Consume a NUL-delimited stream."
+    ]
+  },
+  "lang:brainfuck": {
+    "approach": "Draw the tape under the program and mark the pointer after each loop. Keep a slow interpreter as a reference so every optimization has an observable correctness test.",
+    "weekly": "Five hours weekly: one tracing tape diagrams, two implementing a backend, one comparing outputs and one replaying an old loop.",
+    "totalHours": 155,
+    "stages": [
+      {
+        "hours": 18,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Brainfuck Textbook",
+            "url": "https://brainfuck-textbook.github.io/",
+            "by": "Brainfuck Textbook contributors",
+            "part": "Tape movement and loops"
+          },
+          {
+            "kind": "course",
+            "title": "Learn Brainfuck",
+            "url": "https://brainfuck.net/learn",
+            "by": "Brainfuck.net",
+            "part": "The eight commands and input/output"
+          }
+        ],
+        "steps": [
+          "Trace the textbook transfer loop until its source cell reaches zero.",
+          "Work each lesson practice with an entry and exit pointer marked on paper.",
+          "Write the two-digit-input adder by hand, specifying that the sum fits a single digit. Inspect the neighboring cells after output.",
+          "A week later rebuild the ASCII conversion without looking up a constant-building loop."
+        ],
+        "doneWhen": [
+          "All input pairs with sum below ten print the right character.",
+          "Sentinel cells outside the workspace survive.",
+          "You can trace the skipped loop when the first digit is zero."
+        ]
+      },
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Adventures in JIT compilation, part 1",
+            "url": "https://eli.thegreenplace.net/2017/adventures-in-jit-compilation-part-1-an-interpreter",
+            "by": "Eli Bendersky",
+            "part": "Jump table interpreter"
+          },
+          {
+            "kind": "read",
+            "title": "The Epistle to the Implementors",
+            "url": "https://www.brainfuck.org/epistle.html",
+            "by": "Daniel B. Cristofani",
+            "part": "Cell size and EOF conventions"
+          }
+        ],
+        "steps": [
+          "Follow the interpreter article and pair brackets in a single parsing pass.",
+          "Finish the practices with nested and unmatched brackets and specify how EOF affects the current cell.",
+          "Implement the CLI flags and tape debugger. Run cat, ROT13 and multi-digit fixtures under each supported convention.",
+          "Next week derive the backward jump target from a three-level loop."
+        ],
+        "doneWhen": [
+          "Unbalanced programs give a source position.",
+          "Debug output leaves program stdout clean.",
+          "Changing EOF mode produces the documented cell value."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Adventures in JIT compilation, part 1",
+            "url": "https://eli.thegreenplace.net/2017/adventures-in-jit-compilation-part-1-an-interpreter",
+            "by": "Eli Bendersky",
+            "part": "Measuring dispatch overhead"
+          },
+          {
+            "kind": "watch",
+            "title": "Creating a Brainfuck compiler, transpiler and an interpreter",
+            "url": "https://www.youtube.com/watch?v=qGe5m-xkB-M",
+            "by": "Xoggas",
+            "part": "Compare interpreter and transpiler representations"
+          }
+        ],
+        "steps": [
+          "Study the interpreter timings and count dispatches independently of elapsed time.",
+          "Complete the practices by giving each IR rewrite a source loop and a counterexample outside its preconditions.",
+          "Add folding, clear, multiply-add and scan operations to the bytecode and C backends. Compare Mandelbrot output and measure the curriculum's tenfold target.",
+          "Next week retest the clear-loop rule under a different cell width."
+        ],
+        "doneWhen": [
+          "Optimized output matches the reference byte for byte.",
+          "Tests cover zero-trip and wrapping loops.",
+          "The report gives the measured speedup, baseline flags and hardware."
+        ]
+      },
+      {
+        "hours": 52,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "Creating a Brainfuck compiler, transpiler and an interpreter",
+            "url": "https://www.youtube.com/watch?v=qGe5m-xkB-M",
+            "by": "Xoggas",
+            "part": "Follow the compiler backend and compare its output"
+          },
+          {
+            "kind": "read",
+            "title": "The Epistle to the Implementors",
+            "url": "https://www.brainfuck.org/epistle.html",
+            "by": "Daniel B. Cristofani",
+            "part": "Tape bounds and implementation choices"
+          }
+        ],
+        "steps": [
+          "Revisit the compiler walkthrough and sketch the calling convention for input and output helpers.",
+          "Complete the practices using bounded tapes and compare machine-code results with the bytecode oracle.",
+          "Build the native JIT with separate writable and executable phases. Time Mandelbrot against the 100 ms target and record compilation and execution separately.",
+          "A week later trace an offset-coalesced loop back to its tape operations."
+        ],
+        "doneWhen": [
+          "The host mapping changes permissions before execution.",
+          "Scan tails and tape boundaries obey the documented policy.",
+          "A reproducible benchmark includes the image checksum and processor."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "Expert work here means specifying a tiny machine precisely enough that independently implemented backends agree, including on boundaries.",
+      "steps": [
+        "Publish the interpreter and a conformance corpus.",
+        "Read an existing optimizing interpreter and annotate its loop-recognition pass.",
+        "Send its maintainer a regression for a documented cell model.",
+        "Benchmark compilation and execution on short and long programs.",
+        "Teach one optimizer rewrite with a proof and a failing precondition."
+      ],
+      "signals": [
+        "Another interpreter can run your corpus.",
+        "A differential test detects an incorrect fold.",
+        "You explain why a speedup changes with program size.",
+        "A maintainer accepts your regression fixture."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "The Epistle to the Implementors",
+          "url": "https://www.brainfuck.org/epistle.html",
+          "by": "Daniel B. Cristofani",
+          "part": "Portability recommendations"
+        },
+        {
+          "kind": "read",
+          "title": "Adventures in JIT compilation, part 1",
+          "url": "https://eli.thegreenplace.net/2017/adventures-in-jit-compilation-part-1-an-interpreter",
+          "by": "Eli Bendersky",
+          "part": "Interpreter design and benchmarking"
+        }
+      ]
+    },
+    "pitfalls": [
+      "EOF differs among interpreters. Declare and test a policy.",
+      "An apparently empty cell may hold scratch data. Annotate loop invariants.",
+      "A fast run can produce the wrong image. Compare output before timing."
+    ]
+  },
+  "lang:clojure": {
+    "approach": "Evaluate one data transformation at a time at the REPL and save the smallest input that disproves your prediction. Promote those examples to tests before moving a function behind I/O or a concurrency boundary.",
+    "weekly": "Six hours weekly: two hours exploring data, two building the project, one on JVM tools and one rebuilding a function from memory.",
+    "totalHours": 210,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Learn Clojure",
+            "url": "https://clojure.org/guides/learn/clojure",
+            "by": "Clojure",
+            "part": "Collections, destructuring and flow control"
+          },
+          {
+            "kind": "course",
+            "title": "Clojure for the Brave and True",
+            "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+            "by": "Daniel Higginbotham",
+            "part": "Chapter 3, Do Things"
+          }
+        ],
+        "steps": [
+          "Read Learn Clojure with an invoice map open in the REPL. Destructure one missing key and inspect the result.",
+          "Solve each practice with tiny EDN fixtures and expand one threading macro.",
+          "Reconcile invoices and shipments using clojure.edn and emit deterministic EDN for missing, duplicate and matched rows.",
+          "Next week write the reconciliation reducer without the threading macro."
+        ],
+        "doneWhen": [
+          "The output parses back as EDN.",
+          "A duplicate invoice cannot silently increase the matched count.",
+          "You can state the accumulator shape at each step."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Learn Clojure",
+            "url": "https://clojure.org/guides/learn/clojure",
+            "by": "Clojure",
+            "part": "Functions and sequential collections"
+          },
+          {
+            "kind": "course",
+            "title": "Clojure for the Brave and True",
+            "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+            "by": "Daniel Higginbotham",
+            "part": "Chapter 4, Core Functions in Depth"
+          }
+        ],
+        "steps": [
+          "Work through Core Functions and count when a lazy mapping function actually runs.",
+          "Do each practice with a reader opened by with-open, consuming the sequence inside its lifetime.",
+          "Package a deps.edn library with spec validation, Java time or crypto calls and structured ex-info failures. Exercise the failure data with clojure.test.",
+          "A week later revisit a large file and inspect memory while it streams."
+        ],
+        "doneWhen": [
+          "A malformed record reports its field and source position.",
+          "The reader closes after an exception.",
+          "The library tests and clj-kondo pass."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Transducers",
+            "url": "https://clojure.org/reference/transducers",
+            "by": "Clojure",
+            "part": "Creating and using transducers"
+          },
+          {
+            "kind": "course",
+            "title": "Clojure for the Brave and True",
+            "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+            "by": "Daniel Higginbotham",
+            "part": "Chapter 10, Clojure Metaphysics: Atoms, Refs, Vars, and Cuddle Zombies"
+          }
+        ],
+        "steps": [
+          "Compare transduce with a sequence pipeline on the same readings.",
+          "Finish the practices and identify effects that must sit outside a retriable STM transaction.",
+          "Build the telemetry aggregator with core.async, coordinated refs, extensible formatters and a reloadable stop function. Check a timing macro evaluates its argument once.",
+          "Next week drive the consumer slowly and trace where producers wait."
+        ],
+        "doneWhen": [
+          "Totals agree after concurrent updates.",
+          "Reloading does not leave old workers running.",
+          "A new formatter plugs in without changing the aggregator."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Transient data structures",
+            "url": "https://clojure.org/reference/transients",
+            "by": "Clojure",
+            "part": "Creating, using and returning transients"
+          },
+          {
+            "kind": "read",
+            "title": "Transducers",
+            "url": "https://clojure.org/reference/transducers",
+            "by": "Clojure",
+            "part": "Stateful transducers and reduction termination"
+          }
+        ],
+        "steps": [
+          "Read Transients and compare bulk construction with a persistent reduction.",
+          "Complete the practices with reflection warnings enabled and inspect boxed arithmetic in the hot loop.",
+          "Produce an uberjar, a test.check property and a Criterium comparison backed by an allocation profile.",
+          "Next week rerun both variants in fresh JVMs and explain the dominant allocation."
+        ],
+        "doneWhen": [
+          "The jar starts outside the source tree.",
+          "Persistent and transient implementations pass the same property.",
+          "The measured hot namespace compiles without reflection warnings."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An experienced Clojure engineer can trace a value from EDN through a persistent structure, a transducer and the JVM code that executes it.",
+      "steps": [
+        "Maintain a released library with a small stable data API.",
+        "Read PersistentHashMap lookup and annotate a collision path.",
+        "Submit a reproducible issue and regression to a Clojure library you use.",
+        "Profile a real ingestion job before introducing transients.",
+        "Teach REPL debugging with a failing input preserved as EDN."
+      ],
+      "signals": [
+        "Users can reproduce your failure from one form.",
+        "A benchmark distinguishes boxing from collection allocation.",
+        "You can explain a transaction retry without duplicating an effect.",
+        "An upstream maintainer accepts a test or fix."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Transient data structures",
+          "url": "https://clojure.org/reference/transients",
+          "by": "Clojure",
+          "part": "Thread isolation and lifecycle"
+        },
+        {
+          "kind": "read",
+          "title": "Transducers",
+          "url": "https://clojure.org/reference/transducers",
+          "by": "Clojure",
+          "part": "Completing functions and early termination"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Lazy input can outlive a closed reader. Reduce within with-open.",
+      "An STM body may run again. Move I/O outside it.",
+      "Transients become invalid after persistent!. Retain only the returned persistent value."
+    ]
+  },
+  "lang:cobol": {
+    "approach": "Work from a record layout and a small ledger whose totals you have computed by hand. Inspect both the displayed fields and the bytes on disk whenever a copybook changes.",
+    "weekly": "Six hours weekly: two hours reading listings, two running batch jobs, one reconciling totals and one restoring last week's input.",
+    "totalHours": 205,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "GnuCOBOL Programmer’s Guide",
+            "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
+            "by": "Gary L. Cutler and contributors",
+            "part": "PICTURE, level 88, EVALUATE and COMPUTE"
+          },
+          {
+            "kind": "course",
+            "title": "COBOL Programming Course",
+            "url": "https://openmainframeproject.org/projects/cobol-programming-course/",
+            "by": "Open Mainframe Project",
+            "part": "Introductory labs on data division and arithmetic"
+          }
+        ],
+        "steps": [
+          "Compile the course examples in fixed format and mark the columns that carry source text.",
+          "Do each practice with a signed amount and an amount too large for the receiving field.",
+          "Produce the edited ledger using EVALUATE ALSO and explicit size-error handling. Compare its fees with hand-rounded decimals.",
+          "Next week reconstruct the unedited numeric field from its PIC."
+        ],
+        "doneWhen": [
+          "The listing is clean under -Wall.",
+          "The overflow row is counted separately.",
+          "Edited totals agree down to the cent."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "GnuCOBOL Programmer’s Guide",
+            "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
+            "by": "Gary L. Cutler and contributors",
+            "part": "FILE STATUS, SEARCH ALL and CALL"
+          },
+          {
+            "kind": "watch",
+            "title": "APPRENDRE LE COBOL - LES FICHIERS #1 Fichiers Séquentiels",
+            "url": "https://www.youtube.com/watch?v=xP9bIaa1_dM",
+            "by": "FromZeroToCobol",
+            "part": "Sequential file example, trace the final read"
+          }
+        ],
+        "steps": [
+          "Trace the sequential-file lesson through end of file and reproduce it with an empty file.",
+          "Finish the practices with a common copybook and document the sort key required for SEARCH ALL.",
+          "Build the balanced-line update and dynamic rate subprogram. Include unmatched transactions and master records with no activity.",
+          "Next week replay one matched-key group and reconcile opening plus movement to closing."
+        ],
+        "doneWhen": [
+          "Empty input leaves the master unchanged.",
+          "Missing keys enter the exception file.",
+          "Record counts and monetary controls reconcile."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "GnuCOBOL Programmer’s Guide",
+            "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
+            "by": "Gary L. Cutler and contributors",
+            "part": "USAGE COMP-3, indexed files and SORT"
+          },
+          {
+            "kind": "course",
+            "title": "COBOL Programming Course",
+            "url": "https://openmainframeproject.org/projects/cobol-programming-course/",
+            "by": "Open Mainframe Project",
+            "part": "Labs covering enterprise batch execution and JCL"
+          }
+        ],
+        "steps": [
+          "Read the storage descriptions and decode positive and negative packed fields by hand.",
+          "Work each practice with a file-status log and distinguish local indexed files from host VSAM datasets.",
+          "Chain the sort, update and inquiry steps using environment-selected files. Preserve request state across separate inquiry invocations.",
+          "After a week trace one failed step from status code to skipped downstream output."
+        ],
+        "doneWhen": [
+          "Packed bytes decode to the fixture amounts.",
+          "An indexed lookup finds the expected account.",
+          "A failed sort prevents publication of a partial update."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "GnuCOBOL Manual",
+            "url": "https://gnucobol.sourceforge.io/doc/gnucobol.html",
+            "by": "GnuCOBOL",
+            "part": "Runtime configuration and compiler switches"
+          },
+          {
+            "kind": "course",
+            "title": "GnuCOBOL Programmer’s Guide",
+            "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
+            "by": "Gary L. Cutler and contributors",
+            "part": "REDEFINES, binary storage and file handling"
+          }
+        ],
+        "steps": [
+          "Study the runtime settings and freeze encoding and decimal assumptions in the test fixture.",
+          "Complete the practices by locating a bad packed digit from its record offset.",
+          "Add durable restart points to settlement and export JSON at the boundary. Interrupt between batches and byte-compare the replay with a clean run.",
+          "Next week repeat the storage benchmark for DISPLAY, COMP-3 and COMP-5 with identical inputs."
+        ],
+        "doneWhen": [
+          "Restart applies every transaction once.",
+          "Exported decimal values match reconciled totals.",
+          "The benchmark records layout sizes and compiler options."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A COBOL maintainer can change a copybook while accounting for its file, program and restart contracts.",
+      "steps": [
+        "Ship a migration with old and new fixture layouts.",
+        "Read the GnuCOBOL runtime's packed-decimal conversion path.",
+        "Send a minimal regression to the compiler or course maintainers.",
+        "Rehearse recovery from a truncated input with an operator.",
+        "Teach a colleague to reconcile rejects, accepted rows and control totals."
+      ],
+      "signals": [
+        "A second operator can restart the batch.",
+        "You locate a damaged field from a hex dump.",
+        "A downstream reader consumes both supported versions.",
+        "An upstream reviewer accepts your fixture."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "GnuCOBOL Manual",
+          "url": "https://gnucobol.sourceforge.io/doc/gnucobol.html",
+          "by": "GnuCOBOL",
+          "part": "Runtime environment and diagnostics"
+        },
+        {
+          "kind": "course",
+          "title": "GnuCOBOL Programmer’s Guide",
+          "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
+          "by": "Gary L. Cutler and contributors",
+          "part": "File status codes and numeric storage formats"
+        }
+      ]
+    },
+    "pitfalls": [
+      "DISPLAY output hides storage. Compare hex dumps.",
+      "SEARCH ALL assumes order. Validate the key sequence.",
+      "A checkpoint preceding durable output can duplicate work. Test crashes on either side of publication."
+    ]
+  },
+  "lang:common-lisp": {
+    "approach": "Use SBCL interactively to change one definition at a time, then load the saved system into a fresh image. Inspect the value, expansion or restart actually available before relying on what the printed form suggests.",
+    "weekly": "Six hours weekly: two REPL labs of 90 minutes, two hours on an ASDF system and one hour repeating a debugger session.",
+    "totalHours": 205,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Practical Common Lisp",
+            "url": "https://gigamonkeys.com/book/practical-a-simple-database",
+            "by": "Peter Seibel",
+            "part": "Build and query a record list"
+          },
+          {
+            "kind": "course",
+            "title": "Practical Common Lisp",
+            "url": "https://gigamonkeys.com/book/",
+            "by": "Peter Seibel",
+            "part": "Chapters 4–6, syntax, functions and variables"
+          }
+        ],
+        "steps": [
+          "Build the small database in the REPL and inspect a cons cell and a list of records.",
+          "Complete the practices using multiple values and dynamically bind a formatting parameter for one report.",
+          "Implement the inventory and rational calculator, retaining exact fractions until FORMAT displays them.",
+          "Next week trace a dotted pair and reconstruct a keyword argument list."
+        ],
+        "doneWhen": [
+          "One third plus two thirds yields integer one.",
+          "A temporary formatting binding is restored.",
+          "The printed inventory totals match the underlying values."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Practical Common Lisp",
+            "url": "https://gigamonkeys.com/book/",
+            "by": "Peter Seibel",
+            "part": "Chapters 10–14, collections, LOOP and files"
+          },
+          {
+            "kind": "course",
+            "title": "The Common Lisp Cookbook",
+            "url": "https://lispcookbook.github.io/cl-cookbook/",
+            "by": "Common Lisp Cookbook contributors",
+            "part": "Packages and systems recipes"
+          }
+        ],
+        "steps": [
+          "Read the collections chapters and compare equal and eql on freshly read string keys.",
+          "Do the practice items with lexical streams and bind *read-eval* to nil when reading data.",
+          "Export the analytics interface from an ASDF library and run FiveAM via test-op in a fresh image.",
+          "Next week recreate the single-pass summary from an empty package."
+        ],
+        "doneWhen": [
+          "Equivalent string keys group together.",
+          "Empty data yields a documented summary.",
+          "ASDF loads and tests the system from scratch."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Practical Common Lisp",
+            "url": "https://gigamonkeys.com/book/",
+            "by": "Peter Seibel",
+            "part": "Chapters 8–9, 16–17 and 19, macros, CLOS and conditions"
+          },
+          {
+            "kind": "watch",
+            "title": "Intro to lisp macros",
+            "url": "https://www.youtube.com/watch?v=UQZusJynjiM",
+            "by": "DavidWesselsVIU",
+            "part": "Compare macro source and expansion"
+          }
+        ],
+        "steps": [
+          "Macroexpand a control construct from the macro lesson and count evaluations of a side-effecting argument.",
+          "Work each practice with two CLOS specializers and log :around method order.",
+          "Build an importer with skip and supply-value restarts. Test both under handler-bind while keeping policy outside the parser.",
+          "Next week sketch which stack frames remain available when a handler chooses a restart."
+        ],
+        "doneWhen": [
+          "The DSL evaluates its argument once.",
+          "Two handler policies process the same malformed record differently.",
+          "A test verifies method combination order."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "SBCL User Manual",
+            "url": "https://www.sbcl.org/manual/",
+            "by": "SBCL developers",
+            "part": "Efficiency, statistical profiler and saving a core image"
+          },
+          {
+            "kind": "course",
+            "title": "Practical Common Lisp",
+            "url": "https://gigamonkeys.com/book/",
+            "by": "Peter Seibel",
+            "part": "Chapter 24, Practical: Parsing Binary Files"
+          }
+        ],
+        "steps": [
+          "Read the profiler section and measure an untyped array kernel first.",
+          "Finish the practices checking type declarations at the boundary and inspecting disassembly inside the loop.",
+          "Deliver the compressed ASDF program with a specialized array kernel and CFFI or MOP integration. Record consing and run FiveAM before saving the image.",
+          "A week later start the executable outside SLIME and repeat the benchmark."
+        ],
+        "doneWhen": [
+          "The hot loop allocates zero bytes on the measured fixture.",
+          "The executable runs without a REPL.",
+          "The profile identifies the operation affected by specialization."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A Lisp maintainer can move between a live debugger, portable source and a reproducible native image without losing the failing case.",
+      "steps": [
+        "Maintain an ASDF release and clean-image test.",
+        "Read SBCL's implementation of a sequence primitive.",
+        "Contribute a portable regression to a Quicklisp-distributed project.",
+        "Compare compiler notes before and after a declaration.",
+        "Teach restart selection by letting two callers recover differently."
+      ],
+      "signals": [
+        "A user loads your release into a clean image.",
+        "An expansion demonstrates once-only evaluation.",
+        "You can locate a boxed operation in disassembly.",
+        "An upstream maintainer adopts your regression."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "SBCL User Manual",
+          "url": "https://www.sbcl.org/manual/",
+          "by": "SBCL developers",
+          "part": "Compiler diagnostics and efficiency"
+        },
+        {
+          "kind": "course",
+          "title": "Practical Common Lisp",
+          "url": "https://gigamonkeys.com/book/",
+          "by": "Peter Seibel",
+          "part": "Chapter 19, Beyond Exception Handling"
+        }
+      ]
+    },
+    "pitfalls": [
+      "REPL state can conceal missing dependencies. Rebuild in a fresh image.",
+      "Interned symbols depend on the package. Inspect symbol-package.",
+      "Type declarations are promises. Validate external values before optimized code."
+    ]
+  },
+  "lang:cpp": {
+    "approach": "Give each object an owner and mark every view with the owner's lifetime. Compile small clients with warnings enabled, then use sanitizer runs and optimized disassembly to check different claims about the same code.",
+    "weekly": "Seven hours weekly: two for readings and compiler experiments, three for the library, one for instrumentation and one for review.",
+    "totalHours": 255,
+    "stages": [
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Learn C++",
+            "url": "https://www.learncpp.com/",
+            "by": "LearnCpp",
+            "part": "std::vector, std::string_view and file I/O lessons"
+          },
+          {
+            "kind": "read",
+            "title": "C++ Core Guidelines",
+            "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+            "by": "Bjarne Stroustrup and Herb Sutter",
+            "part": "ES initialization and bounds rules"
+          }
+        ],
+        "steps": [
+          "Read Learn C++ with an owning string beside a view into it and identify when the view expires.",
+          "Do every practice with warnings promoted to errors and check missing files and empty tokens.",
+          "Produce the concordance and PPM gradient using value containers. Compare counts and parse the PPM dimensions independently.",
+          "Next week diagram which views survive a vector reallocation."
+        ],
+        "doneWhen": [
+          "The C++20 build passes -Wall -Wextra -Werror.",
+          "Repeated words count correctly.",
+          "Gradient dimensions agree with the pixel count and no raw allocation is needed."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "Back to Basics: RAII and the Rule of Zero - Arthur O'Dwyer - CppCon 2019",
+            "url": "https://www.youtube.com/watch?v=7Qgd9B1KuMQ",
+            "by": "CppCon",
+            "part": "RAII and the Rule of Zero talk"
+          },
+          {
+            "kind": "read",
+            "title": "CMake Tutorial",
+            "url": "https://cmake.org/cmake/help/latest/guide/tutorial/",
+            "by": "Kitware",
+            "part": "Adding a library and testing"
+          }
+        ],
+        "steps": [
+          "Follow the RAII talk by removing custom cleanup from a small owning type.",
+          "Complete the practices using span for borrowed input and ranges for traversal.",
+          "Build the FEN parser as a CMake library. Reject invalid rank widths and run the suite under ASan and UBSan.",
+          "A week later rebuild the parser interface and explain ownership after a move."
+        ],
+        "doneWhen": [
+          "Eight legal ranks decode correctly.",
+          "A malformed final rank is rejected.",
+          "Sanitized tests pass across the library boundary."
+        ]
+      },
+      {
+        "hours": 70,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "C++ Core Guidelines",
+            "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+            "by": "Bjarne Stroustrup and Herb Sutter",
+            "part": "CP concurrency and T template rules"
+          },
+          {
+            "kind": "course",
+            "title": "Learn C++",
+            "url": "https://www.learncpp.com/",
+            "by": "LearnCpp",
+            "part": "Function templates, constraints and concepts"
+          }
+        ],
+        "steps": [
+          "Read the concurrency rules and write down which thread owns each tile.",
+          "Work the practices by constraining a template and bounding an arena to one frame.",
+          "Build the parallel tile renderer with jthread cancellation. Compare pixels with a serial oracle and run TSan separately from ASan/UBSan.",
+          "Next week request shutdown midway through a frame and trace object destruction."
+        ],
+        "doneWhen": [
+          "One-thread and multi-thread renders agree.",
+          "Workers join before backing storage disappears.",
+          "Separate sanitizer runs pass normal and cancelled jobs."
+        ]
+      },
+      {
+        "hours": 80,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "CMake Tutorial",
+            "url": "https://cmake.org/cmake/help/latest/guide/tutorial/",
+            "by": "Kitware",
+            "part": "Installing, exporting and consuming targets"
+          },
+          {
+            "kind": "read",
+            "title": "C++ Core Guidelines",
+            "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+            "by": "Bjarne Stroustrup and Herb Sutter",
+            "part": "I.27 stable library ABI and Per performance rules"
+          }
+        ],
+        "steps": [
+          "Read I.27 and move implementation members behind a Pimpl boundary.",
+          "Finish each practice comparing AoS and SoA on the same data before studying the emitted loop.",
+          "Install the library to a fresh prefix and build a separate find_package consumer. Archive Google Benchmark, perf, clang-tidy and sanitizer results.",
+          "A week later change a private member and rerun the old consumer against the compatible library."
+        ],
+        "doneWhen": [
+          "The consumer builds using installed headers alone.",
+          "The benchmark documents compiler flags and dataset.",
+          "The ABI experiment and diagnostics are reproducible."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A C++ library maintainer can defend an ownership contract, an ABI promise and a performance claim with different kinds of evidence.",
+      "steps": [
+        "Ship an installed library with versioned targets.",
+        "Read a libc++ vector growth path and track iterator invalidation.",
+        "Submit an isolated test to LLVM or a library you use.",
+        "Review a cancellation path with another engineer.",
+        "Teach an ownership bug using a minimal client and a corrected interface."
+      ],
+      "signals": [
+        "An independent consumer upgrades successfully.",
+        "You predict invalidation before running a test.",
+        "A hardware counter supports your layout choice.",
+        "An upstream maintainer accepts a test or patch."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "C++ Core Guidelines",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+          "by": "Bjarne Stroustrup and Herb Sutter",
+          "part": "Resource and concurrency rules"
+        },
+        {
+          "kind": "read",
+          "title": "CMake Tutorial",
+          "url": "https://cmake.org/cmake/help/latest/guide/tutorial/",
+          "by": "Kitware",
+          "part": "Exporting installable targets"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Views do not extend lifetimes. Keep the owner visible.",
+      "Debug timings hide optimization effects. Benchmark release builds.",
+      "TSan and ASan require separate configurations. Record which suite ran."
+    ]
+  },
+  "lang:crystal": {
+    "approach": "Ask the compiler what a value can be before narrowing its type. Keep a serial, fully materialized example beside the streaming version so you can compare semantics, memory use and fiber behavior separately.",
+    "weekly": "Five hours weekly: two one-hour compiler labs, two hours implementing a shard and one hour replaying a failing spec.",
+    "totalHours": 180,
+    "stages": [
+      {
+        "hours": 25,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Crystal tutorials",
+            "url": "https://crystal-lang.org/reference/latest/tutorials/",
+            "by": "Crystal language contributors",
+            "part": "Compile and run the first CLI tutorial"
+          },
+          {
+            "kind": "read",
+            "title": "Crystal Language Reference",
+            "url": "https://crystal-lang.org/reference/latest/",
+            "by": "Crystal project",
+            "part": "Union types, nil and blocks"
+          }
+        ],
+        "steps": [
+          "Read the union type examples and predict the type of to_i? on malformed input.",
+          "Solve each practice using narrowing and compact_map, then account for discarded values.",
+          "Build the release CLI with an exhaustive enum case and a NamedTuple summary. Check negative, invalid and empty records.",
+          "Next week add an enum member and repair the missing branch."
+        ],
+        "doneWhen": [
+          "The release binary starts on a text fixture.",
+          "Invalid numbers cannot affect the sum.",
+          "Extending the enum exposes the missing case at compile time."
+        ]
+      },
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Crystal Language Reference",
+            "url": "https://crystal-lang.org/reference/latest/",
+            "by": "Crystal project",
+            "part": "Structs, generics and JSON mapping"
+          },
+          {
+            "kind": "course",
+            "title": "Crystal for Rubyists",
+            "url": "https://crystal-lang.org/reference/latest/crystal_for_rubyists/",
+            "by": "Crystal language contributors",
+            "part": "Classes, methods and blocks"
+          }
+        ],
+        "steps": [
+          "Compare struct assignment with copying a class reference using the Crystal for Rubyists examples.",
+          "Do the practices with an IO::Memory fixture before opening real files.",
+          "Package the record codec and streaming CLI with Shards and OptionParser. Run crystal spec on round trips and short reads.",
+          "A week later rebuild the generic decoder from its public signature."
+        ],
+        "doneWhen": [
+          "The library accepts memory and file IO.",
+          "An invalid flag returns an error.",
+          "Serialized records round-trip through the public API."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Crystal Language Reference",
+            "url": "https://crystal-lang.org/reference/1.21/guides/concurrency.html",
+            "by": "Crystal project",
+            "part": "Channels, buffering and select"
+          },
+          {
+            "kind": "watch",
+            "title": "5 Two-way communication between Fibers - Live coding a URL checker in Crystal",
+            "url": "https://www.youtube.com/watch?v=-cXmAZTEjy4",
+            "by": "Lorenzo Barasti",
+            "part": "Two-way communication between fibers"
+          }
+        ],
+        "steps": [
+          "Trace the two-way fiber lesson and mark the receive that releases each blocked sender.",
+          "Complete the practices with a bounded channel, a macro expansion and an explicitly typed C call.",
+          "Build the service with handler middleware and PullParser input. Delay the sink and test shutdown while a producer waits.",
+          "Next week explain how a closed channel reaches every worker."
+        ],
+        "doneWhen": [
+          "Slow consumers keep the queue bounded.",
+          "A malformed payload has a tested response.",
+          "Workers terminate when input closes."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Crystal Language Reference",
+            "url": "https://crystal-lang.org/reference/latest/",
+            "by": "Crystal project",
+            "part": "Performance, compiler commands and release builds"
+          },
+          {
+            "kind": "read",
+            "title": "Crystal Language Reference",
+            "url": "https://crystal-lang.org/reference/1.21/guides/concurrency.html",
+            "by": "Crystal project",
+            "part": "Cooperative scheduling and blocking operations"
+          }
+        ],
+        "steps": [
+          "Read the performance guidance and warm up an IO fixture before recording GC.stats.",
+          "Finish the practices inspecting type hierarchy and LLVM output for a hot parser method.",
+          "Package the service, compare pull parsing to tree parsing with Benchmark.ips and record GC deltas, exact build flags and formatter/Ameba results.",
+          "A week later repeat the benchmark on a larger document."
+        ],
+        "doneWhen": [
+          "A fresh shard build passes specs and format checks.",
+          "Results include bytes processed and allocations.",
+          "The slower-consumer test passes on the release binary."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A Crystal maintainer follows inferred types through a shard, inspects the native code when needed and keeps fiber pipelines bounded under slow I/O.",
+      "steps": [
+        "Release a shard with a small consumer example.",
+        "Read Channel in Crystal's standard library and trace a blocked receive.",
+        "Submit a failing spec and fix upstream.",
+        "Compare two parser representations with GC statistics.",
+        "Teach a nil-narrowing failure using the compiler's inferred union."
+      ],
+      "signals": [
+        "A second project builds against your shard.",
+        "You identify which operation blocks the pipeline.",
+        "A recorded LLVM excerpt explains a specialization.",
+        "An upstream project adopts your spec."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Crystal Language Reference",
+          "url": "https://crystal-lang.org/reference/1.21/guides/concurrency.html",
+          "by": "Crystal project",
+          "part": "Channel close and fiber scheduling"
+        },
+        {
+          "kind": "read",
+          "title": "Crystal Language Reference",
+          "url": "https://crystal-lang.org/reference/latest/",
+          "by": "Crystal project",
+          "part": "Macros and performance"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A nil assertion can defer a data error. Pattern-match at input.",
+      "Struct fields can reference mutable objects. Test copying with a nested array.",
+      "Unbounded spawning hides backpressure. Limit the work admitted."
+    ]
+  },
+  "lang:c-sharp": {
+    "approach": "Compile with nullable analysis from the first exercise and keep the smallest fixture behind each warning. Follow data from its input representation through allocation, disposal and cancellation before optimizing the hot path.",
+    "weekly": "Six hours weekly: two hours reading and compiling, two on the checkpoint, one on tests and one examining diagnostics from the previous week.",
+    "totalHours": 225,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Write your first code using C#",
+            "url": "https://learn.microsoft.com/en-us/training/paths/csharp-first-steps/",
+            "by": "Microsoft Learn",
+            "part": "Literals, variables and decimal arithmetic modules"
+          },
+          {
+            "kind": "course",
+            "title": "A tour of C#",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/",
+            "by": "Microsoft",
+            "part": "Types and pattern matching"
+          }
+        ],
+        "steps": [
+          "Type the decimal examples from Microsoft Learn and compare rounding a fee before and after summing.",
+          "Work every practice with nullable analysis enabled and classify invalid rows using switch expressions.",
+          "Build the invoice reconciler and read invariant-culture CSV under two process cultures. Include a missing field and a fractional cent.",
+          "Next week reconstruct the parser without null-forgiving operators."
+        ],
+        "doneWhen": [
+          "Both culture runs agree.",
+          "The fractional cent discrepancy is reported.",
+          "Nullable warnings are treated as errors and the build passes."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Records",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+            "by": "Microsoft",
+            "part": "Value equality and record structs"
+          },
+          {
+            "kind": "watch",
+            "title": "Advanced C# – LINQ Tutorial",
+            "url": "https://www.youtube.com/watch?v=5l2qA3Pc83M",
+            "by": "freeCodeCamp.org",
+            "part": "Filtering, grouping and deferred LINQ queries"
+          }
+        ],
+        "steps": [
+          "Read Records and compare equality for two separately constructed ledger entries.",
+          "Do the practices with a deterministic TimeProvider and enumerate a deferred query twice.",
+          "Split the ledger into library, CLI and xUnit projects. Use readonly record structs, a generic numeric helper and deterministic disposal.",
+          "Next week reproduce the boundary-date case with a fake clock."
+        ],
+        "doneWhen": [
+          "Time-dependent tests pass on another date.",
+          "The stream closes on exceptional exit.",
+          "The generic helper works for two supported numeric types."
+        ]
+      },
+      {
+        "hours": 60,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Asynchronous programming",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+            "by": "Microsoft",
+            "part": "Task composition and cancellation"
+          },
+          {
+            "kind": "read",
+            "title": "Records",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+            "by": "Microsoft",
+            "part": "Immutable request and response data"
+          }
+        ],
+        "steps": [
+          "Follow the async examples and trace a cancellation token from request to consumer.",
+          "Complete the lessons with a bounded channel, span-based synchronous parsing and a source-generated JSON context.",
+          "Connect the parts into a streaming service. Cancel with work buffered and assert the documented drain or discard behavior.",
+          "A week later draw where spans cease to be live across awaits."
+        ],
+        "doneWhen": [
+          "A stalled consumer bounds outstanding items.",
+          "Cancellation terminates the producer and reader.",
+          "Integration tests verify serialized output from the generated context."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Native AOT deployment",
+            "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/",
+            "by": "Microsoft",
+            "part": "Native compilation and compatibility limitations"
+          },
+          {
+            "kind": "read",
+            "title": "Asynchronous programming",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+            "by": "Microsoft",
+            "part": "Allocation and scheduling boundaries in asynchronous code"
+          }
+        ],
+        "steps": [
+          "Read the AOT constraints and publish a small generated serializer before adding intrinsics.",
+          "Work each practice with scalar and vector implementations sharing the same fixtures.",
+          "Pack the library, publish a native consumer and record BenchmarkDotNet allocations plus counters and a GC dump from a supported diagnostic run.",
+          "Next week exercise the scalar fallback and a vector-length-plus-one input."
+        ],
+        "doneWhen": [
+          "A clean consumer restores the package and publishes native code.",
+          "Scalar and Vector256 outputs agree on partial tails.",
+          "The report identifies allocated bytes per operation."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A .NET library maintainer connects a public API contract to CLR behavior, observable allocations and a consumer's deployment mode.",
+      "steps": [
+        "Ship a NuGet package with a tested native consumer.",
+        "Trace a span primitive in dotnet/runtime.",
+        "Submit a reduced regression or documentation fix there.",
+        "Diagnose retained objects using a repeatable workload.",
+        "Teach cancellation by tracing one request through a channel and its shutdown."
+      ],
+      "signals": [
+        "A consumer publishes without unresolved AOT warnings.",
+        "You distinguish allocation rate from retained heap size.",
+        "A benchmark detects a boxing regression.",
+        "A runtime or library maintainer accepts your contribution."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Native AOT deployment",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/",
+          "by": "Microsoft",
+          "part": "Compatibility analysis and deployment"
+        },
+        {
+          "kind": "read",
+          "title": "Records",
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+          "by": "Microsoft",
+          "part": "Record equality and mutability"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Nullable suppression can mask invalid input. Validate before narrowing.",
+      "Deferred LINQ may repeat I/O. Control enumeration lifetime.",
+      "SIMD support depends on hardware. Keep and test a scalar path."
+    ]
+  },
+  "lang:c": {
+    "approach": "Keep a byte-level fixture and an ownership sketch beside each C program. First make the output correct with compiler warnings enabled, then test storage lifetime and resource cleanup on every early return.",
+    "weekly": "Seven hours weekly: two hours of reading and debugger work, three implementing the checkpoint, one checking diagnostics and one revisiting a boundary case.",
+    "totalHours": 240,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "CS50x Week 1 — C",
+            "url": "https://cs50.harvard.edu/x/weeks/1/",
+            "by": "Harvard University",
+            "part": "Week 1 lecture and section on C"
+          },
+          {
+            "kind": "course",
+            "title": "Beej’s Guide to C Programming",
+            "url": "https://beej.us/guide/bgc/",
+            "by": "Brian Hall",
+            "part": "Types, operators and file input/output"
+          }
+        ],
+        "steps": [
+          "Follow CS50's compilation examples and compare an int returned by fgetc with EOF before converting it to a byte.",
+          "Do each lesson practice with embedded NUL, 0xff and an empty file.",
+          "Write the C17 hex dumper with 16-byte rows and check its frequency report on a 17-byte fixture.",
+          "Next week reconstruct the partial-row logic without reading the implementation."
+        ],
+        "doneWhen": [
+          "The final byte 0xff survives.",
+          "NUL and non-ASCII counts agree with a hand tally.",
+          "The warning-as-error build passes."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "Pointers in C / C++ [Full Course]",
+            "url": "https://www.youtube.com/watch?v=zuegQmMdy8M",
+            "by": "freeCodeCamp.org",
+            "part": "Pointer arithmetic and dynamic allocation segments"
+          },
+          {
+            "kind": "course",
+            "title": "Beej’s Guide to C Programming",
+            "url": "https://beej.us/guide/bgc/",
+            "by": "Brian Hall",
+            "part": "Pointers, structs and manual memory allocation"
+          }
+        ],
+        "steps": [
+          "Draw the allocations in the pointers lesson and mark which pointer owns each block after growth.",
+          "Work each practice with lengths decoupled from NUL termination and check realloc through a temporary pointer.",
+          "Build the multi-file WAV inspector and growable buffer with one cleanup path. Test truncated chunks and odd-byte padding under ASan/UBSan.",
+          "Next week explain how an allocation failure leaves the old buffer usable."
+        ],
+        "doneWhen": [
+          "The Makefile rebuilds changed dependencies.",
+          "Short reads produce a diagnostic and release the file.",
+          "Sanitized fixture tests pass."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Beej’s Guide to Network Programming",
+            "url": "https://beej.us/guide/bgnet/html/split/slightly-advanced-techniques.html",
+            "by": "Brian Hall",
+            "part": "poll and nonblocking I/O sections"
+          },
+          {
+            "kind": "read",
+            "title": "Beej’s Guide to C Programming",
+            "url": "https://www.beej.us/guide/bgc/html/split/multithreading.html",
+            "by": "Brian Hall",
+            "part": "Shared state and synchronization"
+          }
+        ],
+        "steps": [
+          "Trace the poll example with two clients and identify which buffers survive a partial read.",
+          "Do the practices enforcing arena bounds and checking arithmetic before allocating from decoded sizes.",
+          "Build the parser and local nonblocking service. Run the curriculum's minute of parser fuzz testing and compare replies for simultaneous clients under sanitizers.",
+          "Next week replay fragmented frames and account for each connection's pending bytes."
+        ],
+        "doneWhen": [
+          "One partial client cannot stall another.",
+          "Parser failures leave the arena reusable.",
+          "The test log records sanitizer flags and corpus duration."
+        ]
+      },
+      {
+        "hours": 80,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Beej’s Guide to C Programming",
+            "url": "https://beej.us/guide/bgc/",
+            "by": "Brian Hall",
+            "part": "Translation units, linkage and atomics"
+          },
+          {
+            "kind": "read",
+            "title": "Beej’s Guide to C Programming",
+            "url": "https://www.beej.us/guide/bgc/html/split/multithreading.html",
+            "by": "Brian Hall",
+            "part": "Atomic operations and memory ordering"
+          }
+        ],
+        "steps": [
+          "Read the linkage examples and list which names a library consumer actually needs.",
+          "Complete the practices examining symbol visibility and cache traversal with the same logical input.",
+          "Ship static and shared libraries with an arena hot path. Audit exported symbols and linker map and record perf stat for AoS and SoA alongside sanitized regression results.",
+          "Next week relink an external client and explain one counter difference."
+        ],
+        "doneWhen": [
+          "An external C17 client links both variants.",
+          "The dynamic symbol list matches the public interface.",
+          "The layout benchmark reports data size, compiler and counters."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A C maintainer can account for each allocation, byte representation and ABI promise across translation units.",
+      "steps": [
+        "Release a library with an explicit ownership contract.",
+        "Read a libc buffered-I/O path from API to system call.",
+        "Submit a regression fixture to an upstream C library.",
+        "Review a binary format change with a big-endian fixture.",
+        "Teach failure-path cleanup by tracing acquired resources."
+      ],
+      "signals": [
+        "A client frees every returned resource using the documented API.",
+        "You distinguish padding from wire fields in a dump.",
+        "A benchmark isolates a cache effect.",
+        "A maintainer adopts your regression test."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Beej’s Guide to C Programming",
+          "url": "https://www.beej.us/guide/bgc/html/split/multithreading.html",
+          "by": "Brian Hall",
+          "part": "Atomic objects and thread lifetime"
+        },
+        {
+          "kind": "read",
+          "title": "Beej’s Guide to Network Programming",
+          "url": "https://beej.us/guide/bgnet/html/split/slightly-advanced-techniques.html",
+          "by": "Brian Hall",
+          "part": "Partial sends and multiplexing"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Casting a file buffer to a struct assumes layout. Decode fields explicitly.",
+      "sizeof(pointer) loses array length. Pass sizes with buffers.",
+      "A short read can be valid progress. Preserve the offset and inspect stream status."
+    ]
+  },
+  "lang:cuda": {
+    "approach": "Start each kernel with a CPU oracle and a drawing of which thread owns each output. Separate host transfers, launch overhead and device execution in your measurements so a faster kernel has a clear end-to-end interpretation.",
+    "weekly": "Seven hours weekly: two studying kernels, three implementing and validating, one collecting GPU traces and one explaining a prior trace.",
+    "totalHours": 235,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Writing CUDA Kernels",
+            "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html",
+            "by": "NVIDIA",
+            "part": "Thread hierarchy and kernel launches"
+          },
+          {
+            "kind": "course",
+            "title": "An Even Easier Introduction to CUDA",
+            "url": "https://developer.nvidia.com/blog/even-easier-introduction-cuda/",
+            "by": "NVIDIA",
+            "part": "Vector addition and CUDA timing"
+          }
+        ],
+        "steps": [
+          "Run the vector addition example and trace the last block for a length one past a block boundary.",
+          "Do each practice checking API calls and synchronizing where asynchronous failures must surface.",
+          "Write Sobel for a non-square image. Compare border behavior with optimized OpenMP, run compute-sanitizer and collect CUDA events and an nsys timeline.",
+          "Next week explain the difference between event time and wall time."
+        ],
+        "doneWhen": [
+          "Every output pixel matches the chosen border convention.",
+          "A nonmultiple image size passes the sanitizer.",
+          "The trace identifies copies and launches separately."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "CUDA Programming Day 4: Shared Memory + Memory Coalescing | Blockwise Prefix Sum Algorithm",
+            "url": "https://www.youtube.com/watch?v=A1RawS1v1j4",
+            "by": "MLWorks",
+            "part": "Shared-memory and coalescing demonstrations"
+          },
+          {
+            "kind": "read",
+            "title": "CUDA C++ Best Practices Guide",
+            "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+            "by": "NVIDIA",
+            "part": "Coalesced access, shared memory and effective bandwidth"
+          }
+        ],
+        "steps": [
+          "Follow the shared-memory lesson and map one warp's addresses to banks.",
+          "Complete each practice using a rectangular transpose and a reduction with a partial final warp.",
+          "Benchmark padded tiled transpose and shuffle reduction against CPU results. Compare effective bandwidth with the curriculum's 75% target and state the denominator.",
+          "Next week remove the padding and predict the changed counter."
+        ],
+        "doneWhen": [
+          "Rectangular output matches the CPU transpose.",
+          "Reduction respects the active lanes.",
+          "The report includes read and write bytes, elapsed time and measured bandwidth."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "CUDA C++ Programming Guide",
+            "url": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html",
+            "by": "NVIDIA",
+            "part": "Streams, graphs and warp matrix functions"
+          },
+          {
+            "kind": "read",
+            "title": "CUDA C++ Best Practices Guide",
+            "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+            "by": "NVIDIA",
+            "part": "Overlap of transfer and computation"
+          }
+        ],
+        "steps": [
+          "Read the overlap chapter and sketch dependencies before assigning streams.",
+          "Work the practices with pinned buffers and an event marking when each can be reused.",
+          "Capture a tiled image or GEMM pipeline in a graph, add CUB or WMMA and verify output with a documented tolerance. Inspect nsys overlap and ncu roofline.",
+          "Next week disable one stream and explain the changed timeline."
+        ],
+        "doneWhen": [
+          "Overlapping work appears on the timeline where hardware permits.",
+          "The graph replays with fresh input.",
+          "CPU comparison includes transfers in end-to-end time."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "CUDA C++ Best Practices Guide",
+            "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+            "by": "NVIDIA",
+            "part": "Performance metrics and instruction optimization"
+          },
+          {
+            "kind": "course",
+            "title": "CUDA C++ Programming Guide",
+            "url": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html",
+            "by": "NVIDIA",
+            "part": "Asynchronous copies and warp shuffle functions"
+          }
+        ],
+        "steps": [
+          "Study the bandwidth model and estimate arithmetic intensity before profiling.",
+          "Complete the practices with aligned and tail sizes and inspect SASS for the expected load instructions.",
+          "Fuse two measured stages of the standalone or PyTorch kernel and archive roofline, cuobjdump and eager/CPU comparisons.",
+          "Next week rerun a small batch where fusion may change launch overhead more than throughput."
+        ],
+        "doneWhen": [
+          "Fused output meets the oracle tolerance.",
+          "The report identifies the measured bottleneck.",
+          "Kernel-only and end-to-end timings are reproducible."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A GPU engineer can explain a kernel's limiting resource and decide whether changing memory traffic improves the whole workload.",
+      "steps": [
+        "Ship a tested kernel with device requirements.",
+        "Read a CUB reduction policy and map its stages to a warp trace.",
+        "Submit an edge-size regression to a GPU library.",
+        "Compare a fused pipeline across two shapes or devices.",
+        "Teach roofline analysis using measured bytes and operations."
+      ],
+      "signals": [
+        "Another developer reproduces your trace.",
+        "Your tests cover nonmultiple dimensions.",
+        "A profiler counter supports the optimization.",
+        "An upstream reviewer accepts a kernel test."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "CUDA C++ Best Practices Guide",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+          "by": "NVIDIA",
+          "part": "Bandwidth and occupancy"
+        },
+        {
+          "kind": "course",
+          "title": "CUDA C++ Programming Guide",
+          "url": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html",
+          "by": "NVIDIA",
+          "part": "Cooperative groups and asynchronous data movement"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Occupancy alone does not measure throughput. Inspect stall reasons.",
+      "Unsynchronized wall timing misses work. Use events and explicit boundaries.",
+      "Peak marketing bandwidth can use different units. Document clock, bus and units."
+    ]
+  },
+  "lang:dart": {
+    "approach": "Start in a small analyzed package and let the type checker show where external data still needs validation. Trace Futures, stream subscriptions and isolate messages on separate timelines before joining them in a CLI.",
+    "weekly": "Five hours weekly: two one-hour reading labs, two hours developing the package and one repeating an analyzer or cancellation case.",
+    "totalHours": 180,
+    "stages": [
+      {
+        "hours": 28,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Dart tutorial",
+            "url": "https://dart.dev/learn/tutorial",
+            "by": "Dart team",
+            "part": "CLI, variables and collections exercises"
+          },
+          {
+            "kind": "read",
+            "title": "Patterns",
+            "url": "https://dart.dev/language/patterns",
+            "by": "Dart team",
+            "part": "Destructuring records and matching values"
+          }
+        ],
+        "steps": [
+          "Type the tutorial's CLI examples and inspect a nullable parse result before destructuring it.",
+          "Do each practice with a missing reading, a malformed number and a legitimate zero.",
+          "Build the lap or sensor reporter with records and switch classifications. Run dart analyze and compare a formatted table with expected rows.",
+          "Next week rebuild the parser without a null assertion."
+        ],
+        "doneWhen": [
+          "Tests distinguish zero from missing.",
+          "The analyzer reports no issues.",
+          "Input order and output units are documented in a fixture."
+        ]
+      },
+      {
+        "hours": 38,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Patterns",
+            "url": "https://dart.dev/language/patterns",
+            "by": "Dart team",
+            "part": "Map patterns and exhaustive switches"
+          },
+          {
+            "kind": "course",
+            "title": "Dart tutorial",
+            "url": "https://dart.dev/learn/tutorial",
+            "by": "Dart team",
+            "part": "Classes and package structure"
+          }
+        ],
+        "steps": [
+          "Read Patterns and match an untrusted JSON map before constructing an internal value.",
+          "Work the practices using a sealed message family and an extension type for a validated identifier.",
+          "Publish the intended interfaces through lib/ while keeping helpers in lib/src/. Test each message variant under strict inference and casts.",
+          "Next week add a variant and use exhaustiveness diagnostics to update consumers."
+        ],
+        "doneWhen": [
+          "Unknown input tags return a validation error.",
+          "Invalid IDs cannot enter through the public constructor path.",
+          "A separate importing test exercises every public message."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Concurrency in Dart",
+            "url": "https://dart.dev/language/concurrency",
+            "by": "Dart team",
+            "part": "Event loop and isolates"
+          },
+          {
+            "kind": "watch",
+            "title": "Dart Streams - Flutter in Focus",
+            "url": "https://www.youtube.com/watch?v=nQBpOIHE4eE",
+            "by": "Flutter",
+            "part": "Stream subscriptions, pause and resume"
+          }
+        ],
+        "steps": [
+          "Trace one event-loop example and contrast sending a batch to Isolate.run with awaiting I/O.",
+          "Complete the practices inspecting offsets on a ByteData view of an existing buffer.",
+          "Join a pausable feed, binary codec and isolate batch worker. Pause, resume and cancel while records are queued and verify the shutdown contract.",
+          "Next week replay a truncated frame with an explicit endian setting."
+        ],
+        "doneWhen": [
+          "The decoded fields match a known byte vector.",
+          "Paused subscriptions resume in order.",
+          "Cancellation leaves no live producer."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "C interop using dart:ffi",
+            "url": "https://dart.dev/interop/c-interop",
+            "by": "Dart team",
+            "part": "Native data types and signatures"
+          },
+          {
+            "kind": "read",
+            "title": "Concurrency in Dart",
+            "url": "https://dart.dev/language/concurrency",
+            "by": "Dart team",
+            "part": "Isolate communication and platform differences"
+          }
+        ],
+        "steps": [
+          "Study the FFI mappings and decide which codec layer can also run on the web.",
+          "Finish the practices comparing DevTools allocation snapshots and using FakeAsync for timer-driven cases.",
+          "Build the native executable and a Wasm-compatible consumer or native FFI fixture. Run publish --dry-run on the package and save the platform matrix.",
+          "A week later retest a subview with a nonzero offset."
+        ],
+        "doneWhen": [
+          "The documented targets build from clean sources.",
+          "Timer tests run without real sleeps.",
+          "The allocation comparison isolates codec work."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "A Dart package maintainer can document platform differences and demonstrate reliable behavior through async cancellation, binary boundaries and release builds.",
+      "steps": [
+        "Maintain a versioned pub package.",
+        "Trace a stream controller in the Dart SDK.",
+        "Contribute a reduced analyzer or library regression.",
+        "Compare allocation profiles before and after a buffer change.",
+        "Teach the event loop with a reproducible microtask trace."
+      ],
+      "signals": [
+        "A client builds on every advertised target.",
+        "You can explain a stalled subscription.",
+        "A fixture catches endian or offset regressions.",
+        "An upstream maintainer accepts your test."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Concurrency in Dart",
+          "url": "https://dart.dev/language/concurrency",
+          "by": "Dart team",
+          "part": "Isolate groups and message passing"
+        },
+        {
+          "kind": "read",
+          "title": "C interop using dart:ffi",
+          "url": "https://dart.dev/interop/c-interop",
+          "by": "Dart team",
+          "part": "Native allocation and ABI types"
+        }
+      ]
+    },
+    "pitfalls": [
+      "A cast is not validation. Check the JSON shape.",
+      "A view may start mid-buffer. Carry offset and length.",
+      "Forgetting cancellation retains listeners. Make shutdown part of the test."
+    ]
+  },
+  "lang:elixir": {
+    "approach": "Develop transformations on a few binary fixtures in IEx before giving them a process. For every process you add, write down who starts it, owns its data and observes its termination.",
+    "weekly": "Six hours weekly: two IEx sessions of one hour, two hours on Mix projects, one hour testing failures and one reviewing supervision traces.",
+    "totalHours": 210,
+    "stages": [
+      {
+        "hours": 30,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "Pattern Matching in Elixir",
+            "url": "https://www.youtube.com/watch?v=kjRNvTVhc9g",
+            "by": "Elixir Mentor",
+            "part": "Pattern matching demonstrations"
+          },
+          {
+            "kind": "course",
+            "title": "Introduction to Elixir",
+            "url": "https://hexdocs.pm/elixir/introduction.html",
+            "by": "Elixir team",
+            "part": "Binaries, guards and with"
+          }
+        ],
+        "steps": [
+          "Pause Pattern Matching in Elixir and predict which clause accepts an empty binary.",
+          "Finish the practices by splitting a length-prefixed frame into header, payload and rest.",
+          "Build the sensor-log parser using guarded clauses and iodata. Keep external labels as binaries and test trailing incomplete frames.",
+          "Next week reconstruct the header match for two successive frames."
+        ],
+        "doneWhen": [
+          "A truncated payload returns a tagged error.",
+          "The parser consumes exactly one frame per step.",
+          "No input string becomes a new atom."
+        ]
+      },
+      {
+        "hours": 45,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Elixir School",
+            "url": "https://elixirschool.com/en/lessons/basics",
+            "by": "Elixir School contributors",
+            "part": "Enum, Stream, Mix and testing lessons"
+          },
+          {
+            "kind": "course",
+            "title": "Introduction to Elixir",
+            "url": "https://hexdocs.pm/elixir/introduction.html",
+            "by": "Elixir team",
+            "part": "Structs, protocols and behaviours"
+          }
+        ],
+        "steps": [
+          "Compare the Enum and Stream examples with a function that logs each visited item.",
+          "Work each practice using File.stream! and define a protocol implementation for a second record type.",
+          "Deliver the Mix aggregator with typespecs, a behaviour, runnable doctests and isolated async ExUnit cases. Run formatter and Credo checks.",
+          "A week later explain when opening, enumeration and closure occur."
+        ],
+        "doneWhen": [
+          "A short-circuit query reads only its prefix.",
+          "Doctests pass through mix test.",
+          "Concurrent tests share no named mutable fixture."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Supervisor",
+            "url": "https://hexdocs.pm/elixir/Supervisor.html",
+            "by": "Elixir team",
+            "part": "Child specifications and restart strategies"
+          },
+          {
+            "kind": "watch",
+            "title": "Introduction to Elixir -  Generic Server, OTP, Register Processes - Part Nine",
+            "url": "https://www.youtube.com/watch?v=aL09utHk2bM",
+            "by": "Tensor Programming",
+            "part": "OTP and registered servers lesson"
+          }
+        ],
+        "steps": [
+          "Trace the registered-server lesson from client call to reply and identify what survives a crash.",
+          "Complete the practices with Registry, a DynamicSupervisor and ETS ownership transfer to a live heir.",
+          "Build the worker pool using bounded Task.async_stream. Stop a worker during a request and assert the chosen recovery behavior.",
+          "Next week redraw the startup order from the child specs."
+        ],
+        "doneWhen": [
+          "The supervisor replaces a failed worker.",
+          "The table survives the specified owner failure.",
+          "Instrumentation shows no more than the configured concurrent tasks."
+        ]
+      },
+      {
+        "hours": 70,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Mix.Tasks.Release",
+            "url": "https://mix.hexdocs.pm/Mix.Tasks.Release.html",
+            "by": "Elixir team",
+            "part": "Building, configuring and running a release"
+          },
+          {
+            "kind": "read",
+            "title": "Supervisor",
+            "url": "https://hexdocs.pm/elixir/Supervisor.html",
+            "by": "Elixir team",
+            "part": "Shutdown values and termination order"
+          }
+        ],
+        "steps": [
+          "Read the release guide and move runtime configuration out of compile-time attributes.",
+          "Do the practices measuring retained binaries and queue lengths under a repeatable workload.",
+          "Ship the instrumented release with ETS shards, graceful draining and a Benchee/recon report. Compare completed work before and after shutdown.",
+          "Next week start the release outside Mix and use its own diagnostic entry point."
+        ],
+        "doneWhen": [
+          "The release boots in the documented environment.",
+          "Accepted work is completed or explicitly reported.",
+          "A memory snapshot names the process retaining a large binary."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An OTP maintainer can read a supervision tree as a recovery policy and diagnose whether memory lives in a process, ETS or a referenced binary.",
+      "steps": [
+        "Ship and upgrade a release with persisted fixtures.",
+        "Read GenServer startup in Elixir and follow it into OTP.",
+        "Submit a focused ExUnit regression to a Hex dependency.",
+        "Practice draining one node under load.",
+        "Teach ETS ownership by killing the owner under observation."
+      ],
+      "signals": [
+        "A second operator can restart the release.",
+        "Your trace distinguishes mailbox growth from ETS growth.",
+        "The documented recovery policy matches crash tests.",
+        "A maintainer adopts your regression."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Mix.Tasks.Release",
+          "url": "https://mix.hexdocs.pm/Mix.Tasks.Release.html",
+          "by": "Elixir team",
+          "part": "Runtime configuration and deployment"
+        },
+        {
+          "kind": "read",
+          "title": "Supervisor",
+          "url": "https://hexdocs.pm/elixir/Supervisor.html",
+          "by": "Elixir team",
+          "part": "Termination and restart intensity"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Unbounded atom creation retains VM resources. Match known labels explicitly.",
+      "A restart discards process state. Define a recovery source.",
+      "A small sub-binary can retain a large parent. Inspect references before copying."
+    ]
+  },
+  "lang:elm": {
+    "approach": "Start with pure functions in elm repl and model the states that a user can actually reach. Replay a list of messages on paper before wiring subscriptions, HTTP or ports into an update loop.",
+    "weekly": "Five hours weekly: two hours modeling and reading, two building the application and one replaying message sequences from last week.",
+    "totalHours": 170,
+    "stages": [
+      {
+        "hours": 25,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "An Introduction to Elm",
+            "url": "https://guide.elm-lang.org/types/index.html",
+            "by": "Evan Czaplicki",
+            "part": "Custom types and type annotations"
+          },
+          {
+            "kind": "course",
+            "title": "Beginning Elm",
+            "url": "https://elmprogramming.com/",
+            "by": "Pawan Poudel",
+            "part": "Lists, Maybe and Result examples"
+          }
+        ],
+        "steps": [
+          "Read the Types chapter and model station status as a custom type.",
+          "Work each practice in elm repl with a missing field and an unknown status.",
+          "Build the station normalizer and collect valid stations in a Dict while retaining errors that explain rejected records.",
+          "Next week add a status and follow the compiler through every case."
+        ],
+        "doneWhen": [
+          "The empty list has an explicit summary.",
+          "Two readings of one station aggregate correctly.",
+          "An unknown status yields an inspectable error."
+        ]
+      },
+      {
+        "hours": 38,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "The Elm architecture from the functional programmer's point of view",
+            "url": "https://www.youtube.com/watch?v=D2Yz8wKAqwQ",
+            "by": "Sergei Winitzki",
+            "part": "Model, update and view walkthrough"
+          },
+          {
+            "kind": "read",
+            "title": "An Introduction to Elm",
+            "url": "https://guide.elm-lang.org/effects/",
+            "by": "Evan Czaplicki",
+            "part": "Commands, subscriptions and JSON"
+          }
+        ],
+        "steps": [
+          "Trace the architecture talk's message cycle before implementing a keyboard action.",
+          "Do each practice with distinct loading, loaded and failed states and a decoder returning opaque domain values.",
+          "Build the Browser.element flashcards with keyed rows and JSON round trips. Compare keyboard and button transitions.",
+          "Next week replay a failed load followed by a successful retry."
+        ],
+        "doneWhen": [
+          "Invalid JSON reaches a visible error state.",
+          "Each key press advances at most once.",
+          "Reordering cards preserves stable keys."
+        ]
+      },
+      {
+        "hours": 48,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "An Introduction to Elm",
+            "url": "https://guide.elm-lang.org/effects/",
+            "by": "Evan Czaplicki",
+            "part": "HTTP requests and decoding"
+          },
+          {
+            "kind": "course",
+            "title": "An Introduction to Elm",
+            "url": "https://guide.elm-lang.org/",
+            "by": "Evan Czaplicki",
+            "part": "Navigation and JavaScript interop chapters"
+          }
+        ],
+        "steps": [
+          "Read the navigation chapter and trace direct entry to a nested route.",
+          "Complete the practices with Url.Parser, a decoded storage port and request identifiers carried into response messages.",
+          "Build the SPA and fuzz route and data decoders. Deliver two HTTP responses in reverse order and keep the newest route's model.",
+          "Next week rebuild the stale-response test without network access."
+        ],
+        "doneWhen": [
+          "Back and forward restore the correct page.",
+          "Corrupt stored data has a recovery path.",
+          "A delayed old response cannot overwrite the current page."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Asset Size",
+            "url": "https://guide.elm-lang.org/optimization/asset_size",
+            "by": "Evan Czaplicki",
+            "part": "Optimized compilation and minification"
+          },
+          {
+            "kind": "read",
+            "title": "Keyed Nodes",
+            "url": "https://guide.elm-lang.org/optimization/keyed",
+            "by": "Evan Czaplicki",
+            "part": "Stable keys and list updates"
+          }
+        ],
+        "steps": [
+          "Read Asset Size and record output bytes before changing any view code.",
+          "Finish the practices comparing a lazy row against a strict row when one model field changes.",
+          "Ship the optimized minified app, extract inspectable effects and test update sequences with Fuzz. Run elm-review on the release revision.",
+          "Next week replay the trace with row keys deliberately reordered and explain the result."
+        ],
+        "doneWhen": [
+          "The optimized app starts without Debug calls.",
+          "Effect tests distinguish navigation from data fetch.",
+          "The report records bundle size and the measured rendering change."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An Elm maintainer can show which invalid states a type excludes and which external inputs still need decoding at runtime.",
+      "steps": [
+        "Maintain a released app with versioned port messages.",
+        "Trace keyed diffing in elm/virtual-dom.",
+        "Submit a minimized decoder or rendering regression upstream.",
+        "Review an update function for stale commands.",
+        "Teach opaque types using a module that prevents an invalid station."
+      ],
+      "signals": [
+        "A port version change fails a fixture clearly.",
+        "You can replay a production message sequence in a test.",
+        "Rendering measurements justify lazy boundaries.",
+        "A package maintainer accepts your contribution."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Keyed Nodes",
+          "url": "https://guide.elm-lang.org/optimization/keyed",
+          "by": "Evan Czaplicki",
+          "part": "Reordering children"
+        },
+        {
+          "kind": "read",
+          "title": "Asset Size",
+          "url": "https://guide.elm-lang.org/optimization/asset_size",
+          "by": "Evan Czaplicki",
+          "part": "Minifier assumptions for optimized output"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Maybe can erase the reason for failure. Use Result at validation boundaries.",
+      "Random row keys invalidate identity. Use stable domain IDs.",
+      "Commands complete asynchronously. Carry request identity into update."
+    ]
+  }
+}

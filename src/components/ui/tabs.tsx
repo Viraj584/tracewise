@@ -17,4 +17,7 @@ export function TabsTrigger({ className, ...p }: ComponentProps<typeof T.Trigger
     />
   )
 }
-export const TabsContent = T.Content
+/** Inactive panels that stay mounted (forceMount) are hidden with CSS; Radix leaves them visible. */
+export function TabsContent({ className, ...p }: ComponentProps<typeof T.Content>) {
+  return <T.Content className={cn('data-[state=inactive]:hidden', className)} {...p} />
+}

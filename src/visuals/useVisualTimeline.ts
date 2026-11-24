@@ -71,6 +71,9 @@ export function useInViewport(ref: RefObject<HTMLElement | SVGSVGElement | null>
   return visible
 }
 
+/** How many times an explainer plays before it pauses itself. */
+const LOOPS = 3
+
 export function useVisualTimeline({
   scopeRef,
   steps,
@@ -88,6 +91,10 @@ export function useVisualTimeline({
   )
 
   const tlRef = useRef<gsap.core.Timeline | null>(null)
+  const onDoneRef = useRef<() => void>(() => {})
+  useEffect(() => {
+    onDoneRef.current = () => frame?.setFramePlaying(false)
+  })
   const buildRef = useRef(build)
   useEffect(() => {
     buildRef.current = build
@@ -102,8 +109,10 @@ export function useVisualTimeline({
     () => {
       const tl = gsap.timeline({
         paused: true,
-        repeat: -1,
+        // Play the explainer a few times, then rest: an endless loop keeps the page repainting at 60 fps.
+        repeat: LOOPS - 1,
         repeatDelay: 0.75,
+        onComplete: () => onDoneRef.current(),
         defaults: { duration: 0.45, ease: 'power2.out' },
       })
 
@@ -157,7 +166,9 @@ export function useVisualTimeline({
     const tl = tlRef.current
     if (!tl) return
     if (shouldRun) {
-      tl.resume()
+      // finished its loops earlier: pressing play starts it over
+      if (tl.progress() >= 1) tl.restart()
+      else tl.resume()
     } else {
       tl.pause()
     }

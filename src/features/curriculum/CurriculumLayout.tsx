@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ProjectIdea, Resource, Stage, VisualId } from '@/content/schema'
 import { Instrument } from './Instrument'
@@ -38,18 +38,49 @@ export function CurriculumLayout({
 }) {
   const media = mediaFor(scope).length
   const guide = useGuide(scope)
-  const done = useProgress((st) => st.done)
   const docsUrl = resources.find((r) => r.kind === 'docs' && r.url)?.url
-  const pathStages = stages.map((st, i) => ({
-    title: st.title,
-    href: `#stage-${i}`,
-    progress: st.lessons.length ? st.lessons.filter((l) => lessonKey(scope, i, l.id) in done).length / st.lessons.length : 0,
-  }))
+  // Panels mount the first time their tab is opened and then stay mounted (hidden), so switching back is free.
+  const [tab, setTab] = useState('curriculum')
+  const [opened, setOpened] = useState(() => new Set(['curriculum']))
+  const onTab = (v: string) => {
+    setTab(v)
+    setOpened((o) => (o.has(v) ? o : new Set(o).add(v)))
+  }
+  const keep = (v: string) => (opened.has(v) ? ({ forceMount: true } as const) : {})
+  const ctx = useMemo(() => ({ name, docsUrl, guide }), [name, docsUrl, guide])
+  // Stable panel elements: switching tabs re-renders only the tab bar, not every mounted panel.
+  const panels = useMemo(
+    () => ({
+      curriculum: (
+        <div className="grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_380px]">
+          <div className="hidden lg:block">
+            <div className="sticky top-32">
+              <StageRail scope={scope} stages={stages} />
+            </div>
+          </div>
+          <div className="order-2 min-w-0 xl:order-none">
+            <StageList scope={scope} stages={stages} />
+          </div>
+          <div className="order-1 xl:order-none">
+            <div className="space-y-6 xl:sticky xl:top-32">
+              <Instrument visual={visual} title={visualTitle} />
+              {aside}
+            </div>
+          </div>
+        </div>
+      ),
+      path: guide ? <PathTab guide={guide} scope={scope} stages={stages} /> : null,
+      projects: <ProjectList scope={scope} projects={projects} />,
+      media: <MediaShelf mediaKey={scope} />,
+      resources: <ResourceList items={resources} />,
+    }),
+    [scope, stages, visual, visualTitle, aside, guide, projects, resources],
+  )
   return (
-    <SubjectCtx.Provider value={{ name, docsUrl, guide }}>
+    <SubjectCtx.Provider value={ctx}>
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       {header}
-      <Tabs defaultValue="curriculum">
+      <Tabs value={tab} onValueChange={onTab}>
         <TabsList className="sticky top-14 z-30 -mx-4 overflow-x-auto bg-mask px-4 md:-mx-8 md:px-8">
           <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
           {guide && <TabsTrigger value="path">Path to expert</TabsTrigger>}
@@ -63,49 +94,45 @@ export function CurriculumLayout({
           <TabsTrigger value="resources">Books and docs</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="curriculum" className="pt-8">
-          <div className="grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_380px]">
-            <div className="hidden lg:block">
-              <div className="sticky top-32">
-                <StageRail scope={scope} stages={stages} />
-              </div>
-            </div>
-            <div className="order-2 min-w-0 xl:order-none">
-              <StageList scope={scope} stages={stages} />
-            </div>
-            <div className="order-1 xl:order-none">
-              <div className="space-y-6 xl:sticky xl:top-32">
-                <Instrument visual={visual} title={visualTitle} />
-                {aside}
-              </div>
-            </div>
-          </div>
+        <TabsContent value="curriculum" {...keep('curriculum')} className="pt-8">
+          {panels.curriculum}
         </TabsContent>
         {guide && (
-          <TabsContent value="path" className="pt-8">
-            <ExpertPath guide={guide} scope={scope} stages={pathStages} />
+          <TabsContent value="path" {...keep('path')} className="pt-8">
+            {panels.path}
           </TabsContent>
         )}
-        <TabsContent value="projects" className="pt-6">
-          <ProjectList scope={scope} projects={projects} />
+        <TabsContent value="projects" {...keep('projects')} className="pt-6">
+          {panels.projects}
         </TabsContent>
         {extraTabs.map((t) => (
-          <TabsContent key={t.id} value={t.id} className="pt-6">
+          <TabsContent key={t.id} value={t.id} {...keep(t.id)} className="pt-6">
             {t.content}
           </TabsContent>
         ))}
         {media > 0 && (
-          <TabsContent value="media" className="pt-8">
-            <MediaShelf mediaKey={scope} />
+          <TabsContent value="media" {...keep('media')} className="pt-8">
+            {panels.media}
           </TabsContent>
         )}
-        <TabsContent value="resources" className="pt-6">
-          <ResourceList items={resources} />
+        <TabsContent value="resources" {...keep('resources')} className="pt-6">
+          {panels.resources}
         </TabsContent>
       </Tabs>
     </div>
     </SubjectCtx.Provider>
   )
+}
+
+/** Only this panel needs every stage's progress, so only it subscribes to the progress store. */
+function PathTab({ guide, scope, stages }: { guide: NonNullable<ReturnType<typeof useGuide>>; scope: string; stages: Stage[] }) {
+  const done = useProgress((st) => st.done)
+  const pathStages = stages.map((st, i) => ({
+    title: st.title,
+    href: `#stage-${i}`,
+    progress: st.lessons.length ? st.lessons.filter((l) => lessonKey(scope, i, l.id) in done).length / st.lessons.length : 0,
+  }))
+  return <ExpertPath guide={guide} scope={scope} stages={pathStages} />
 }
 
 export function Cheatsheet({ rows }: { rows: { task: string; command: string }[] }) {

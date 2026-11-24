@@ -2,18 +2,19 @@ import type { Roadmap, RoadmapNode } from '@/content/schema'
 
 /**
  * Layered DAG layout with PCB-style orthogonal routing.
- * - columns = longest-path depth
- * - rows ordered by barycentre sweeps to reduce crossings, snapped to a shared row grid
- * - every edge gets its own vertical lane in the gap after its source column
- * - edges that skip columns travel along the gutter between rows, never under a node
+ * - layers = longest-path depth; flows left→right, or top→bottom when there are many layers
+ * - nodes within a layer ordered by barycentre sweeps, snapped to a shared grid so gutters line up
+ * - every edge gets its own lane in the channel after its source layer
+ * - edges that skip layers travel along the gutter between nodes, never under one
+ * - transitive edges are dropped from the drawing (the node panel still lists every prerequisite)
+ *
+ * Internally everything is computed in (flow, cross) coordinates and mapped to (x, y) at the end.
  */
 export const NW = 214
 export const NH = 56
-export const GAP = 150 // horizontal gap between columns (routing channel)
-export const ROWGAP = 30 // vertical gutter between rows
-const COL = NW + GAP
-const ROW = NH + ROWGAP
 const PAD = 24
+
+export type Direction = 'horizontal' | 'vertical'
 
 export interface Edge {
   from: string
@@ -22,7 +23,7 @@ export interface Edge {
   optional?: boolean
 }
 
-export function layoutRoadmap(r: Roadmap) {
+export function layoutRoadmap(r: Roadmap, prefer: Direction | 'auto' = 'auto') {
   const byId = new Map(r.nodes.map((n) => [n.id, n]))
   const depth = new Map<string, number>()
   const visit = (n: RoadmapNode, stack = new Set<string>()): number => {
@@ -36,48 +37,54 @@ export function layoutRoadmap(r: Roadmap) {
   }
   r.nodes.forEach((n) => visit(n))
 
-  const cols: string[][] = []
-  for (const n of r.nodes) (cols[depth.get(n.id)!] ??= []).push(n.id)
-  for (let i = 0; i < cols.length; i++) cols[i] ??= []
+  const layers: string[][] = []
+  for (const n of r.nodes) (layers[depth.get(n.id)!] ??= []).push(n.id)
+  for (let i = 0; i < layers.length; i++) layers[i] ??= []
 
-  // children map for downward sweeps
+  const dir: Direction = prefer !== 'auto' ? prefer : layers.length > 5 ? 'vertical' : 'horizontal'
+  const H = dir === 'horizontal'
+  // node extent along the flow axis and across it; channel between layers; gutter between siblings
+  const F = H ? NW : NH
+  const C = H ? NH : NW
+  const CHANNEL = H ? 150 : 96
+  const GUTTER = H ? 30 : 44
+  const STEP_F = F + CHANNEL
+  const STEP_C = C + GUTTER
+
   const children = new Map<string, string[]>()
   for (const n of r.nodes) for (const d of n.dependsOn) if (byId.has(d)) (children.get(d) ?? children.set(d, []).get(d)!).push(n.id)
 
   // barycentre ordering: alternate forward/backward sweeps
-  const rowOf = new Map<string, number>()
-  const index = () => cols.forEach((c) => c.forEach((id, i) => rowOf.set(id, i)))
+  const slotOf = new Map<string, number>()
+  const index = () => layers.forEach((c) => c.forEach((id, i) => slotOf.set(id, i)))
   index()
-  const bary = (ids: string[]) => (ids.length ? ids.reduce((s, id) => s + (rowOf.get(id) ?? 0), 0) / ids.length : null)
+  const bary = (ids: string[]) => (ids.length ? ids.reduce((s, id) => s + (slotOf.get(id) ?? 0), 0) / ids.length : null)
   for (let sweep = 0; sweep < 6; sweep++) {
     const forward = sweep % 2 === 0
-    const order = forward ? cols.map((_, i) => i).slice(1) : cols.map((_, i) => i).slice(0, -1).reverse()
-    for (const ci of order) {
-      const scored = cols[ci].map((id, i) => {
+    const order = forward ? layers.map((_, i) => i).slice(1) : layers.map((_, i) => i).slice(0, -1).reverse()
+    for (const li of order) {
+      const scored = layers[li].map((id, i) => {
         const nb = forward ? byId.get(id)!.dependsOn.filter((d) => byId.has(d)) : children.get(id) ?? []
         return { id, k: bary(nb) ?? i }
       })
       scored.sort((a, b) => a.k - b.k)
-      cols[ci] = scored.map((s) => s.id)
+      layers[li] = scored.map((s) => s.id)
       index()
     }
   }
 
-  // snap to a shared row grid, centring each column by whole rows so gutters line up across columns
-  const maxRows = Math.max(1, ...cols.map((c) => c.length))
-  const pos = new Map<string, { x: number; y: number; col: number; row: number }>()
-  cols.forEach((c, ci) => {
-    const offset = Math.floor((maxRows - c.length) / 2)
-    c.forEach((id, i) => pos.set(id, { x: PAD + ci * COL, y: PAD + (offset + i) * ROW, col: ci, row: offset + i }))
+  // abstract positions: f = flow coordinate of the node's leading edge, c = cross coordinate
+  const maxSlots = Math.max(1, ...layers.map((c) => c.length))
+  const ap = new Map<string, { f: number; c: number; layer: number; slot: number }>()
+  layers.forEach((l, li) => {
+    const offset = Math.floor((maxSlots - l.length) / 2)
+    l.forEach((id, i) => ap.set(id, { f: PAD + li * STEP_F, c: PAD + (offset + i) * STEP_C, layer: li, slot: offset + i }))
   })
-  const width = PAD * 2 + cols.length * COL - GAP
-  const height = PAD * 2 + maxRows * ROW - ROWGAP
+  const flowLen = PAD * 2 + layers.length * STEP_F - CHANNEL
+  const crossLen = PAD * 2 + maxSlots * STEP_C - GUTTER
 
-  // collect edges, group by the gap they first enter (gap index = source column)
-  type Raw = { from: string; to: string; sy: number; ty: number; optional?: boolean }
-  // transitive reduction: drop d→n when n is already reachable from d through another dependency
-  const reach = (from: string, target: string, skipDirect: boolean): boolean => {
-    const stack = [...(children.get(from) ?? [])].filter((c) => !(skipDirect && c === target))
+  const reach = (from: string, target: string): boolean => {
+    const stack = [...(children.get(from) ?? [])].filter((c) => c !== target)
     const seen = new Set<string>()
     while (stack.length) {
       const x = stack.pop()!
@@ -88,55 +95,52 @@ export function layoutRoadmap(r: Roadmap) {
     }
     return false
   }
+  type Raw = { from: string; to: string; sc: number; tc: number; optional?: boolean }
   const raw: Raw[] = []
   for (const n of r.nodes)
     for (const d of n.dependsOn)
-      if (pos.has(d) && !reach(d, n.id, true)) raw.push({ from: d, to: n.id, sy: pos.get(d)!.y + NH / 2, ty: pos.get(n.id)!.y + NH / 2, optional: n.optional })
+      if (ap.has(d) && !reach(d, n.id))
+        raw.push({ from: d, to: n.id, sc: ap.get(d)!.c + C / 2, tc: ap.get(n.id)!.c + C / 2, optional: n.optional })
 
-  // lanes: in each gap, edges get distinct x. Sort by source y then target y to minimise lane crossings.
-  const laneX = new Map<string, number>() // key `${gap}|${from}|${to}`
-  const gapsUsed = new Map<number, Raw[]>()
-  for (const e of raw) {
-    const sc = pos.get(e.from)!.col
-    const tc = pos.get(e.to)!.col
-    for (let g = sc; g < tc; g++) (gapsUsed.get(g) ?? gapsUsed.set(g, []).get(g)!).push(e)
-  }
-  for (const [g, es] of gapsUsed) {
-    const sorted = [...es].sort((a, b) => a.sy - b.sy || a.ty - b.ty)
-    const x0 = PAD + g * COL + NW + 16
-    const span = GAP - 32
-    sorted.forEach((e, i) => laneX.set(`${g}|${e.from}|${e.to}`, x0 + (sorted.length === 1 ? span / 2 : (span * i) / (sorted.length - 1))))
+  // lanes in each channel, ordered by source then target cross position to minimise lane crossings
+  const lane = new Map<string, number>()
+  const used = new Map<number, Raw[]>()
+  for (const e of raw) for (let g = ap.get(e.from)!.layer; g < ap.get(e.to)!.layer; g++) (used.get(g) ?? used.set(g, []).get(g)!).push(e)
+  for (const [g, es] of used) {
+    const sorted = [...es].sort((a, b) => a.sc - b.sc || a.tc - b.tc)
+    const f0 = PAD + g * STEP_F + F + 14
+    const span = CHANNEL - 28
+    sorted.forEach((e, i) => lane.set(`${g}|${e.from}|${e.to}`, f0 + (sorted.length === 1 ? span / 2 : (span * i) / (sorted.length - 1))))
   }
 
-  // vertical offset within a gutter so parallel long edges don't overlap
-  const gutterLane = new Map<string, number>()
   const gutterCount = new Map<number, number>()
+  const map = (f: number, c: number): [number, number] => (H ? [f, c] : [c, f])
 
   const edges: Edge[] = raw.map((e) => {
-    const s = pos.get(e.from)!
-    const t = pos.get(e.to)!
-    const pts: [number, number][] = [[s.x + NW, e.sy]]
-    const lx = laneX.get(`${s.col}|${e.from}|${e.to}`)!
-    pts.push([lx, e.sy])
-    if (t.col - s.col === 1) {
-      pts.push([lx, e.ty])
+    const s = ap.get(e.from)!
+    const t = ap.get(e.to)!
+    const lf = lane.get(`${s.layer}|${e.from}|${e.to}`)!
+    const pts: [number, number][] = [[s.f + F, e.sc], [lf, e.sc]]
+    if (t.layer - s.layer === 1) {
+      pts.push([lf, e.tc])
     } else {
-      // travel along the gutter just above the target row
-      const gutterRow = t.row
-      const k = gutterCount.get(gutterRow) ?? 0
-      gutterCount.set(gutterRow, k + 1)
-      const gy = PAD + gutterRow * ROW - ROWGAP / 2 + ((k % 5) - 2) * 4
-      gutterLane.set(`${e.from}|${e.to}`, gy)
-      pts.push([lx, gy])
-      const lastGap = t.col - 1
-      const lx2 = laneX.get(`${lastGap}|${e.from}|${e.to}`)!
-      pts.push([lx2, gy], [lx2, e.ty])
+      const k = gutterCount.get(t.slot) ?? 0
+      gutterCount.set(t.slot, k + 1)
+      const gc = PAD + t.slot * STEP_C - GUTTER / 2 + ((k % 5) - 2) * 4
+      const lf2 = lane.get(`${t.layer - 1}|${e.from}|${e.to}`)!
+      pts.push([lf, gc], [lf2, gc], [lf2, e.tc])
     }
-    pts.push([t.x, e.ty])
-    return { from: e.from, to: e.to, d: chamfer(pts, 7), optional: e.optional }
+    pts.push([t.f, e.tc])
+    return { from: e.from, to: e.to, d: chamfer(pts.map(([f, c]) => map(f, c)), 7), optional: e.optional }
   })
 
-  return { pos, width, height, cols, edges }
+  const pos = new Map<string, { x: number; y: number }>()
+  for (const [id, p] of ap) {
+    const [x, y] = map(p.f, p.c)
+    pos.set(id, { x, y })
+  }
+  const [width, height] = H ? [flowLen, crossLen] : [crossLen, flowLen]
+  return { pos, width, height, layers, edges, dir }
 }
 
 /** Polyline with 45° chamfered corners, like a routed PCB trace. */
@@ -151,14 +155,8 @@ function chamfer(pts: [number, number][], c: number) {
       break
     }
     const [px, py] = clean[i - 1]
-    const inLen = Math.hypot(x - px, y - py)
-    const outLen = Math.hypot(next[0] - x, next[1] - y)
-    const r = Math.min(c, inLen / 2, outLen / 2)
-    const ax = x - (Math.sign(x - px) * r)
-    const ay = y - (Math.sign(y - py) * r)
-    const bx = x + Math.sign(next[0] - x) * r
-    const by = y + Math.sign(next[1] - y) * r
-    d += ` L${ax} ${ay} L${bx} ${by}`
+    const r = Math.min(c, Math.hypot(x - px, y - py) / 2, Math.hypot(next[0] - x, next[1] - y) / 2)
+    d += ` L${x - Math.sign(x - px) * r} ${y - Math.sign(y - py) * r} L${x + Math.sign(next[0] - x) * r} ${y + Math.sign(next[1] - y) * r}`
   }
   return d
 }

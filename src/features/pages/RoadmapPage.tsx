@@ -24,7 +24,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
   const [params, setParams] = useSearchParams()
   const selected = r.nodes.find((n) => n.id === params.get('node'))
   const done = useProgress((s) => s.done)
-  const { pos, width, height, cols, edges } = useMemo(() => layoutRoadmap(r), [r])
+  const { pos, width, height, layers: cols, edges } = useMemo(() => layoutRoadmap(r), [r])
   const [hover, setHover] = useState<string | null>(null)
   const focus = hover ?? selected?.id ?? null
   const select = (nid: string | null) => setParams(nid ? { node: nid } : {}, { replace: true })
@@ -51,7 +51,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
 
       {/* desktop: routed graph */}
       <div className="relative hidden overflow-x-auto rounded-[6px] border border-line bg-mask-sunken md:block">
-        <div className="relative" style={{ width, height }}>
+        <div className="relative mx-auto" style={{ width, height }}>
           <svg width={width} height={height} className="absolute inset-0" aria-hidden>
             {edges.map((e) => {
               const hot = focus !== null && (e.from === focus || e.to === focus)

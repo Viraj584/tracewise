@@ -2734,3 +2734,745 @@
       "Letting uncaptured .NET method return values (like `[ArrayList]::Add()`) pollute the Success output stream. Assign unwanted return values to `$null = ...` and send diagnostics via `Write-Verbose`."
     ]
   },
+  "lang:prolog": {
+    "approach": "Prolog flips imperative habits upside down: you describe logical relations and let unification plus SLD backtracking search for proofs. Work every stage in the `swipl` top-level by testing every predicate in multiple instantiation modes (inputs bound, outputs bound, and both unbound), using `dif/2` and `library(clpfd)` instead of impure cuts or premature `\\=` whenever possible, and inspecting search trees with the 4-port tracer whenever a query loops or returns duplicate answers.",
+    "weekly": "6–7 h a week: three 1.5 h study and `swipl` tracing sessions (Learn Prolog Now! / The Power of Prolog chapters, predicting every binding before pressing `;`), one 1.5 h practice session (Exercism Prolog track and `plunit` suites), and one 1 h review session re-deriving a difference-list queue, DCG rule, or CLP(FD) model from memory.",
+    "totalHours": 235,
+    "stages": [
+      {
+        "hours": 35,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Learn Prolog Now!",
+            "part": "Chapters 1–6 (Facts/Rules, Unification, Recursion, Lists, Arithmetic, and `append/3`)",
+            "url": "https://lpn.swi-prolog.org/",
+            "by": "Patrick Blackburn, Johan Bos, and Kristina Striegnitz"
+          },
+          {
+            "kind": "watch",
+            "title": "Prolog Instantiation and Backtracking",
+            "part": "Tracing variable unification, choice points, and backtracking trees step by step",
+            "url": "https://www.youtube.com/watch?v=AmWf6SeFmqc",
+            "by": "Computer Science Lessons"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Manual: `dif/2` and `append/3`",
+            "part": "Sound disequality constraints (`dif/2`) versus unsound `\\=` and multi-directional list relations",
+            "url": "https://www.swi-prolog.org/pldoc/man?predicate=dif/2",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "do",
+            "title": "Exercism Prolog track",
+            "part": "First 10 exercises practicing unification, recursive list relations, and `dif/2`",
+            "url": "https://exercism.org/tracks/prolog",
+            "by": "Exercism"
+          }
+        ],
+        "steps": [
+          "Install SWI-Prolog (`swipl`), work through Learn Prolog Now! chapters 1–6, and watch Prolog Instantiation and Backtracking, typing every knowledge base and pressing `;` repeatedly in `swipl` until you see every choice point exhaust.",
+          "Read the SWI-Prolog docs for `dif/2` and `append/3`, then run `dif(A, B)` before vs after binding `A` and `B` alongside `A \\= B` so you see firsthand why `\\=` breaks logical purity on unbound variables.",
+          "Solve the first 10 Exercism Prolog exercises testing each predicate in at least two argument modes (checking and generating).",
+          "Complete every lesson practice item: 10-fact `edge/2` transit KB queried in all 4 bound/unbound combinations; `parent/2`, `grandparent/2`, and `sibling/2` rules; fixing left-recursive/cyclic `reach/2` with a `Visited` list; `my_member/2`, `my_last/2`, and O(n) accumulator `my_reverse/2`; testing `factorial(N, 120)` to observe `is/2`'s instantiation restriction; and a 4-region map-coloring solver using only `dif/2` and `member/2`.",
+          "Build the stage checkpoint: a Prolog knowledge base for course prerequisites and transit routes that prevents infinite loops on cycles, enumerates valid multi-hop paths cleanly, and solves a small map-coloring instance using `dif/2`.",
+          "A week later, trace the SLD search tree of `append(X, Y, [a, b, c])` on paper without `swipl` and rewrite the cycle-safe path finder from memory."
+        ],
+        "doneWhen": [
+          "Your transit and prerequisite knowledge base terminates cleanly on cyclic graphs and enumerates all simple multi-hop paths without repeating nodes.",
+          "Your 4-region map-coloring solver returns every valid coloring using `dif/2` regardless of goal order.",
+          "You can explain, without notes, why `X \\= Y` fails prematurely on unbound variables while `dif(X, Y)` delays soundly, and why `is/2` throws `instantiation_error` in reverse mode.",
+          "You completed at least 10 Exercism Prolog exercises and can query `append/3` in three distinct modes."
+        ]
+      },
+      {
+        "hours": 50,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Learn Prolog Now!",
+            "part": "Chapters 10–11 (Cuts, Negation as Failure, and All-Solutions Predicates)",
+            "url": "https://lpn.swi-prolog.org/",
+            "by": "Patrick Blackburn, Johan Bos, and Kristina Striegnitz"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Manual: Finding All Solutions",
+            "part": "`findall/3`, `bagof/3`, `setof/3`, existential quantification (`^`), and empty-set behavior",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=allsolutions",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Unit Tests (`library(plunit)`)",
+            "part": "`begin_tests`/`end_tests`, `fail`, `all(X == ...)`, `nondet`, and `run_tests`",
+            "url": "https://www.swi-prolog.org/pldoc/package/plunit.html",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "do",
+            "title": "Exercism Prolog track",
+            "part": "8 medium exercises using accumulators, `library(apply)` (`maplist`/`foldl`), and modules",
+            "url": "https://exercism.org/tracks/prolog",
+            "by": "Exercism"
+          }
+        ],
+        "steps": [
+          "Read Learn Prolog Now! chapters 10–11 alongside SWI-Prolog's All-Solutions and `plunit` documentation, paying close attention to green vs red cuts and why `\\+` flounders on nonground goals.",
+          "Reproduce the classic `max_bad(5, 3, 3)` red-cut bug and the `available_room/1` negation-floundering bug in `swipl` before fixing both with post-arrow unification, `dif/2`, and proper grounding.",
+          "Complete every lesson practice item: an O(1) difference-list FIFO queue powering a BFS shortest-path finder; `findall/3`, `bagof/3`, and `setof/3` (with and without `^`) over `employee(Dept, Name, Salary)` facts; rewriting recursive list predicates with `include/3`, `maplist/3`, and `foldl/4`; fixing three cut-heavy predicates; building a grounded prerequisite checker; and packaging a `:- module/2` graph library tested via `library(plunit)`.",
+          "Build the stage checkpoint: a modular Prolog library with a full `library(plunit)` suite (testing success, `fail`, and `all(X == ...)` sets) implementing a difference-list BFS solver, higher-order `setof`/`maplist` report aggregations, and zero red-cut or floundering bugs.",
+          "Run `swipl -g run_tests -t halt` from the command line and confirm zero unexpected nondeterminism warnings in `plunit`.",
+          "A week later, rewrite the difference-list `enqueue/3` and `dequeue/3` predicates from a blank file and explain how Last Call Optimization turns accumulator recursion into O(1) stack."
+        ],
+        "doneWhen": [
+          "`swipl -g run_tests -t halt` passes every `plunit` test covering success, failure, and full solution sets with zero unexpected choice-point warnings.",
+          "Your BFS solver uses an O(1) difference-list queue and finds shortest paths without O(n^2) `append/3` calls.",
+          "Calling your fixed `max/3` predicate with all three arguments bound (`max(5, 3, 3)`) fails soundly instead of succeeding due to a red cut.",
+          "You can explain, without notes, the differences among `findall/3`, `bagof/3`, and `setof/3` (including `^`) and why `\\+` requires ground arguments."
+        ]
+      },
+      {
+        "hours": 65,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "The Power of Prolog",
+            "part": "Integer Arithmetic (`CLP(FD)`), Definite Clause Grammars (DCGs), and Meta-Interpreters chapters",
+            "url": "https://www.metalevel.at/prolog",
+            "by": "Markus Triska"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Manual: `library(clpfd)`",
+            "part": "`#=`, `in`/`ins`, `all_distinct/1`, `tuples_in/2`, `cumulative/2`, and `labeling/2` strategies (`ff`)",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=clpfd",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Manual: Tabling (SLG Resolution)",
+            "part": "`:- table`, cyclic graph termination, mode-directed tabling (`min`/`max`), and `tnot/1`",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=tabling",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "watch",
+            "title": "Prolog Integer Arithmetic",
+            "part": "Why relational `library(clpfd)` replaces one-way `is/2` for declarative arithmetic",
+            "url": "https://www.youtube.com/watch?v=sHo6-hk21L8",
+            "by": "The Power of Prolog"
+          }
+        ],
+        "steps": [
+          "Work through Markus Triska's The Power of Prolog chapters on CLP(FD), DCGs, and Meta-Interpreters alongside the SWI-Prolog `clpfd` and `tabling` manual pages, and watch Prolog Integer Arithmetic.",
+          "Compare a naive generate-and-test N-Queens or 9×9 Sudoku solver against `library(clpfd)` with `all_distinct/1` and `labeling([ff], Vars)` using `time/1` to witness constraint propagation pruning the search space.",
+          "Complete every lesson practice item: CLP(FD) Sudoku/N-Queens; a bidirectional JSON-subset DCG using `library(dcg/basics)` and `phrase/2`; tabled Levenshtein edit distance and cyclic shortest path via mode-directed `min`; an iterative-deepening proof-tree meta-interpreter using `clause/2`; circuit equivalence via `library(clpb)` `taut/2` and a rational system via `library(clpq)`; and streaming a multi-megabyte log file through a DCG with `library(pio)` `phrase_from_file/2` + `setup_call_cleanup/3` into JSON.",
+          "Build the stage checkpoint: a CLP(FD) scheduling solver paired with a DCG input-file parser streamed via `phrase_from_file/2`, tabled dependency resolution, and a `library(plunit)` test suite covering both feasible and infeasible fixtures.",
+          "Verify your DCG parser both parses valid files and reports clean errors on malformed fixtures, and verify resource cleanup under `setup_call_cleanup/3`.",
+          "A week later, write the 4-clause vanilla meta-interpreter and a tiny arithmetic DCG from a blank file, explaining how DCG rules expand into difference lists."
+        ],
+        "doneWhen": [
+          "Your CLP(FD) scheduler solves feasible fixtures cleanly via `labeling([ff], ...)` and proves infeasible fixtures unsatisfiable without hanging.",
+          "Your DCG streams input via `phrase_from_file/2` (`library(pio)`) and builds structured terms cleanly with zero left recursion.",
+          "Your tabled recursive predicates terminate on cyclic graphs and measurably outperform untabled recursion via `time/1`.",
+          "Your `library(clpb)` equivalence proof (`taut/2`) and iterative-deepening meta-interpreter pass automated `plunit` checks."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Manual: Execution Profiling",
+            "part": "`time/1` inferences/Lips, `profile/1`, `show_profile/1`, and Byrd 4-port `trace/0` / `spy/1`",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=profile",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Manual: Creating Saved States",
+            "part": "`qsave_program/2`, `initialization/2`, standalone binaries, and `pack.pl` distribution",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=saved-states",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "read",
+            "title": "SWI-Prolog Reference Manual",
+            "part": "JIT Indexing, `det/1`, `vm_list/1`, `term_expansion/2`, `library(http/thread_httpd)`, and `call_with_time_limit/2`",
+            "url": "https://www.swi-prolog.org/pldoc/man?section=manual",
+            "by": "SWI-Prolog project"
+          },
+          {
+            "kind": "course",
+            "title": "The Power of Prolog",
+            "part": "Efficiency, Indexing, Determinism, and Declarative Debugging chapters",
+            "url": "https://www.metalevel.at/prolog",
+            "by": "Markus Triska"
+          }
+        ],
+        "steps": [
+          "Read SWI-Prolog's Profiling, Saved States, Indexing, and HTTP Server manual sections together with The Power of Prolog's efficiency and determinism chapters.",
+          "Inspect a tail-recursive predicate with and without a dangling choice point using `statistics/0` and `vm_list/1` over 1,000,000 iterations to see how a single unwanted choice point defeats Last Call Optimization.",
+          "Complete every lesson practice item: benchmark querying 100,000 facts by an indexed argument vs an unindexed compound sub-term and guard deterministic helpers with `det/1`; profile a slow puzzle with `profile/1` and `time/1`, tighten goal order/constraints, and record the inference reduction; compile a `state(A) --event--> state(B)` DSL via module-scoped `term_expansion/2` verified with `listing/1`; expose a solver over `library(http/thread_httpd)` with JSON and `call_with_time_limit/2`; and build a standalone binary with `qsave_program/2`.",
+          "Build the stage checkpoint: deliver a profiled, deterministically indexed CLP(FD) or DCG engine exposed via a time- and inference-bounded SWI-Prolog HTTP service or CLI binary packaged with `qsave_program/2`, passing full `plunit` suites via `swipl -g run_tests -t halt`.",
+          "Stress-test your service with an adversarial hard query confirming `call_with_time_limit/2` or `call_with_inference_limit/3` aborts cleanly without taking down the server.",
+          "A week later, diagnose a deliberately introduced choice-point leak using `deterministic/1` and `gtrace`/`trace`, then fix argument ordering or indexing so `det/1` succeeds."
+        ],
+        "doneWhen": [
+          "Running `profile/1` and `time/1` documents a measured inference reduction from improved goal ordering, constraint propagation, or argument indexing.",
+          "Deterministic helpers are verified with `det/1` and run 1,000,000 tail-recursive iterations in constant stack space.",
+          "Your `qsave_program/2` standalone binary runs cleanly outside an interactive session, and adversarial inputs hit `call_with_time_limit/2` or `call_with_inference_limit/3` safely.",
+          "Your `term_expansion/2` DSL compiles into clean indexed clauses confirmed via `listing/1`, and `swipl -g run_tests -t halt` passes green."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert Prolog engineer writes pure, multi-directional relational programs backed by CLP(FD)/CLP(B)/DCGs, eliminates WAM choice-point leaks through indexing and determinism declarations, and deploys time-bounded, profiled logic engines in production.",
+      "steps": [
+        "Ship and maintain an SWI-Prolog pack (or standalone `qsave_program/2` CLI/HTTP solver) with ISO-portable core logic, `plunit` tests, and documented complexity/inference budgets.",
+        "Read the implementation of SWI-Prolog's standard libraries (`library(clpfd)`, `library(dcg/basics)`, `library(apply)`) or Scryer Prolog's Rust WAM engine to understand indexing and constraint propagation internals.",
+        "Submit an accepted pull request—such as a library test, documentation improvement, or bug fix—to SWI-Prolog, Scryer Prolog, or the Exercism Prolog track.",
+        "Port one of your pure CLP(FD)/DCG libraries to run identically on both SWI-Prolog and Scryer Prolog, isolating any dialect-specific I/O behind a thin module.",
+        "Profile a real combinatorial scheduling, static-analysis, or configuration-verification problem with `profile/1`, comparing labeling heuristics (`ff`, `ffc`, `bisect`) and documenting exact inference counts.",
+        "Review other developers' Prolog on Exercism or forums, spotting red cuts, floundering `\\+`, O(n^2) `append/3`, and choice-point leaks that break LCO.",
+        "Teach a session modeling a real business scheduling or parser problem in CLP(FD) + DCGs so imperative programmers see where logic programming shines."
+      ],
+      "signals": [
+        "Your CLP(FD) and DCG modules run cleanly without red cuts, floundering negations, or dangling choice points breaking tail recursion.",
+        "You can read `profile/1` and `vm_list/1` output to pinpoint whether a slowdown stems from unindexed lookups, weak propagation, or bad goal ordering.",
+        "Maintainers of an open Prolog implementation, pack, or Exercism track have merged your contribution.",
+        "Your deployed HTTP or CLI solver stays responsive under adversarial queries via `call_with_time_limit/2` and `call_with_inference_limit/3`.",
+        "Other engineers ask you to model constraint-satisfaction problems, grammars, or rule engines in Prolog."
+      ],
+      "learn": [
+        {
+          "kind": "course",
+          "title": "The Power of Prolog",
+          "part": "Full book: Logical Purity, CLP(FD)/CLP(B), DCGs, Declarative Debugging, and Thinking in States",
+          "url": "https://www.metalevel.at/prolog",
+          "by": "Markus Triska"
+        },
+        {
+          "kind": "read",
+          "title": "SWI-Prolog Reference Manual",
+          "part": "Attributed Variables (`attvars`), Term Expansion, Foreign Language Interface, and Multi-threading",
+          "url": "https://www.swi-prolog.org/pldoc/man?section=manual",
+          "by": "SWI-Prolog project"
+        },
+        {
+          "kind": "read",
+          "title": "SWI-Prolog Manual: `library(clpfd)`",
+          "part": "Global constraints (`cumulative/2`, `circuit/1`, `automaton/3`) and custom labeling",
+          "url": "https://www.swi-prolog.org/pldoc/man?section=clpfd",
+          "by": "SWI-Prolog project"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Reaching for `!` (cut) to patch duplicate answers before understanding why a choice point exists. Red cuts break multi-directional queries; prefer `dif/2`, proper argument indexing, and `library(clpfd)`.",
+      "Writing `A \\= B` or `\\+ Goal` before variables are ground. Negation as failure flounders silently on unbound variables; use `dif/2` or ground variables first.",
+      "Using `is/2` for relational integer math instead of `library(clpfd)` (`#=`, `#<`). `is/2` throws `instantiation_error` unless the right-hand side is completely bound.",
+      "Building lists by appending to the tail (`append(Acc, [X], NewAcc)`) inside recursion. That turns linear traversal into O(n^2); use head-cons accumulators or difference lists.",
+      "Writing left-recursive rules or DCGs (`reach(X, Y) :- reach(X, Z), edge(Z, Y).`). Depth-first SLD loops forever; reorder goals, thread a `Visited` list, or use `:- table`."
+    ]
+  },
+  "lang:python": {
+    "approach": "Python feels easy to start, which tempts learners into treating objects, types, and performance superficially. From week one, work inside isolated virtual environments (`venv` or `uv`), keep the REPL open to inspect `id()`, `repr()`, and bytecode (`dis.dis`), and pair every project with `pytest`, `ruff`, and `mypy --strict` (or `pyright`). Work each stage by reading the official docs or courses, coding every lesson practice from scratch without copy-pasting, and proving checkpoints under memory, typing, and concurrency checks.",
+    "weekly": "6–8 h a week: three 1.5 h study and coding sessions (working CS50P / Official Python Tutorial / library docs and typing every example), two 1 h practice sessions (Exercism Python track and `pytest`/`mypy` drills), and one 1 h review session refactoring a data model, generator pipeline, or `asyncio` task group from memory.",
+    "totalHours": 270,
+    "stages": [
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "CS50’s Introduction to Programming with Python (CS50P)",
+            "part": "Weeks 0–6 (Functions, Conditionals, Loops, Exceptions, Libraries, Unit Tests, and File I/O)",
+            "url": "https://cs50.harvard.edu/python/",
+            "by": "Harvard University"
+          },
+          {
+            "kind": "read",
+            "title": "The Python Tutorial: Data Structures & Input/Output",
+            "part": "Chapters 5–8 (`list`/`tuple`/`dict`/`set`, comprehensions, f-strings, files, and exceptions)",
+            "url": "https://docs.python.org/3/tutorial/datastructures.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "course",
+            "title": "University of Helsinki Python Programming MOOC",
+            "part": "Parts 1–7 for hands-on string, container, and file-processing drills",
+            "url": "https://programming-25.mooc.fi/",
+            "by": "University of Helsinki"
+          },
+          {
+            "kind": "do",
+            "title": "Exercism Python track",
+            "part": "First 15 exercises practicing containers, string slicing, `match`/`case`, and clean functions",
+            "url": "https://exercism.org/tracks/python",
+            "by": "Exercism"
+          }
+        ],
+        "steps": [
+          "Create an isolated environment (`python3 -m venv` or `uv venv`), work through CS50P weeks 0–6 or the Official Python Tutorial chapters 5–8, and type every example directly into the REPL and scripts.",
+          "Inspect `id()` and `repr()` on aliased lists, shallow vs `copy.deepcopy` nested lists, and the mutable default argument bug (`fn.__defaults__`) so Python's name-to-object reference model is crystal clear.",
+          "Solve the first 15 Exercism Python exercises focusing on `enumerate`, `zip(..., strict=True)`, comprehensions, and `pathlib.Path` with explicit `encoding=\"utf-8\"`.",
+          "Complete every lesson practice item: UTF-8 log normalizer using `str.partition` and aligned f-strings; `list` vs `set` `in` benchmark over 100,000 ints + deterministic `Counter`; a `match`/`case` CLI command router; reproducing and fixing a mutable default argument with a `None` sentinel; and a `Path.rglob` UTF-8 scanner with chained custom exceptions (`raise ... from err`) and zero bare `except:`.",
+          "Build the stage checkpoint: a command-line log analyzer reading UTF-8 files via `pathlib` and `with` blocks, tallying severity counts and unique error messages with `Counter`, printing aligned f-string tables, and reporting unreadable or bad paths cleanly.",
+          "A week later, rewrite the `Path.rglob` UTF-8 scanner with chained exceptions and the `match`/`case` router from a blank `.py` file without checking notes."
+        ],
+        "doneWhen": [
+          "Your CLI log analyzer handles missing files, directories, empty files, and invalid UTF-8 inputs cleanly via chained exceptions without a single bare `except:`.",
+          "You can explain, without notes, why `def f(xs=[]):` shares state across calls and why `is` differs from `==`.",
+          "Your `list` vs `set` membership benchmark demonstrates O(n) vs O(1) lookup, and all file I/O specifies `encoding=\"utf-8\"` via `pathlib` and `with`.",
+          "You completed at least 15 Exercism Python exercises inside an isolated virtual environment."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "watch",
+            "title": "Python Tutorial: Generators - How to use them and the benefits you receive",
+            "part": "Lazy `yield` pipelines versus eager list materialization and memory savings",
+            "url": "https://www.youtube.com/watch?v=bD05uGo_sVI",
+            "by": "Corey Schafer"
+          },
+          {
+            "kind": "read",
+            "title": "Python Documentation: `typing` and `Protocol`",
+            "part": "PEP 604 unions (`X | None`), `collections.abc`, `Protocol`, `TypedDict`, and generic functions",
+            "url": "https://docs.python.org/3/library/typing.html#typing.Protocol",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Python Documentation: `contextlib` and `ExitStack`",
+            "part": "`@contextmanager` `try`/`finally` guarantees and `ExitStack` for dynamic resource sets",
+            "url": "https://docs.python.org/3/library/contextlib.html#contextlib.ExitStack",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "do",
+            "title": "Exercism Python track",
+            "part": "10 medium exercises refactored with dataclasses, generators, type hints, and `pytest`",
+            "url": "https://exercism.org/tracks/python",
+            "by": "Exercism"
+          }
+        ],
+        "steps": [
+          "Watch Corey Schafer's Generators walkthrough and read the `typing` (`Protocol`) and `contextlib` (`ExitStack`) reference docs, noting how single-pass generators exhaust after one iteration.",
+          "Complete every lesson practice item: priority queue with `@dataclass(frozen=True, order=True)`, `StrEnum`, and `heapq`; a 3-stage lazy generator pipeline over 1,000,000 synthetic CSV rows comparing peak RSS against a list version; a `@retry(attempts=3, exceptions=(TimeoutError,))` decorator using `@functools.wraps`; an `atomic_write(path)` context manager using temp file + `fsync` + `os.replace`; annotating a 150-line parser cleanly for `mypy --strict`; and scaffolding a `src/`-layout `pyproject.toml` project with `pytest` (`tmp_path`, `@pytest.mark.parametrize`) and `ruff`.",
+          "Build the stage checkpoint: a typed, `src/`-layout CSV ledger reconciler built with frozen slotted dataclasses, lazy generator pipelines, `contextlib.ExitStack`, and an atomic output writer.",
+          "Write a comprehensive `pytest` suite using `tmp_path` fixtures and `@pytest.mark.parametrize` covering empty inputs, malformed rows, tied keys, and write failures.",
+          "Run `pytest`, `ruff check`, and `mypy --strict` (or `pyright`) as one automated check until every warning and type error is resolved.",
+          "A week later, rewrite the parameterized `@retry` decorator (preserving `__name__`/`__doc__` via `@functools.wraps`) and `atomic_write` context manager from memory."
+        ],
+        "doneWhen": [
+          "Your `src/`-layout CSV reconciler passes `pytest`, `ruff check`, and `mypy --strict` with zero errors or `# type: ignore` crutches.",
+          "Streaming 1,000,000 rows through your generator pipeline shows flat, dramatically lower peak RSS than an eager list implementation.",
+          "Forcing an exception inside your `atomic_write` context manager removes the temp file and leaves the original target file untouched.",
+          "You can explain, without notes, structural subtyping with `Protocol`, late-binding loop closures, and why `@functools.wraps` matters."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "The Python Data Model",
+            "part": "Special methods (`__repr__`, `__eq__`/`__hash__`, sequence/mapping protocols, `__slots__`, and MRO)",
+            "url": "https://docs.python.org/3/reference/datamodel.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Descriptor HowTo Guide",
+            "part": "Data vs non-data descriptors, attribute lookup chain, `__set_name__`, and `@property` mechanics",
+            "url": "https://docs.python.org/3/howto/descriptor.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Python Documentation: `asyncio` Coroutines and Tasks",
+            "part": "`asyncio.TaskGroup`, `ExceptionGroup`/`except*`, `asyncio.timeout`, `asyncio.Queue`, and cancellation",
+            "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "watch",
+            "title": "Python Coding Problem: Creating Your Own Iterators",
+            "part": "Implementing `__iter__` and `__next__` directly to connect Python syntax with dunder protocols",
+            "url": "https://www.youtube.com/watch?v=C3Z9lJXI6Qw",
+            "by": "Corey Schafer"
+          }
+        ],
+        "steps": [
+          "Read the Python Data Model, Descriptor HowTo Guide, and `asyncio` TaskGroups docs carefully, tracing the exact attribute lookup order (`data descriptor` -> `instance __dict__` -> `non-data descriptor`) on paper.",
+          "Complete every lesson practice item: immutable `Interval(start, end)` implementing `__contains__`, `__len__`, `__eq__`, `__hash__`, `__lt__`, and `__repr__` verified in sets/dicts/`sorted()`; a `Column` descriptor using `__set_name__` plus a memory comparison with and without `__slots__`; an `__init_subclass__` + `abc.ABC` plugin registry (without needing a custom metaclass); an `asyncio.TaskGroup` + bounded `asyncio.Queue(maxsize=16)` + `asyncio.timeout` pipeline verifying clean cancellation when a worker raises; benchmarking CPU-bound vs I/O-bound workloads across sequential, `ThreadPoolExecutor`, and `ProcessPoolExecutor`; and a safe arithmetic evaluator using `ast.parse` and `ast.NodeVisitor`.",
+          "Build the stage checkpoint: an async concurrent crawler or feed recorder combining `asyncio.TaskGroup`, bounded `asyncio.Queue` backpressure, `asyncio.Semaphore` rate limits, descriptor-validated domain models, and custom dunder containers.",
+          "Write automated tests proving that raising an error in one worker or hitting `asyncio.timeout` cancels sibling tasks cleanly without leaking tasks or swallowing `CancelledError`.",
+          "A week later, write a 400-word note from memory explaining when to choose `asyncio`, `ThreadPoolExecutor`, or `ProcessPoolExecutor` under the GIL (and what PEP 703 free-threaded builds change)."
+        ],
+        "doneWhen": [
+          "Your async crawler/recorder shuts down cleanly under `TaskGroup` worker failures and timeouts with zero orphaned tasks or swallowed `CancelledError`s.",
+          "Your `Interval` class obeys the `__eq__`/`__hash__` contract inside `set` and `dict` lookups, and your `Column` descriptor validates fields via `__set_name__`.",
+          "Your benchmark demonstrates why threads speed up I/O-bound work while `ProcessPoolExecutor` is needed for CPU-bound pure Python under the GIL.",
+          "Your `ast.NodeVisitor` evaluator safely computes arithmetic while rejecting attribute access and arbitrary function calls."
+        ]
+      },
+      {
+        "hours": 85,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "Python Documentation: `tracemalloc` and `gc`",
+            "part": "Snapshot diffs, retaining-line diagnosis, reference cycles, and `weakref` fixes",
+            "url": "https://docs.python.org/3/library/tracemalloc.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Python Documentation: The Python Profilers",
+            "part": "`cProfile`, `pstats` (`cumtime` vs `tottime`), `timeit`, and `dis` bytecode inspection",
+            "url": "https://docs.python.org/3/library/profile.html",
+            "by": "Python Software Foundation"
+          },
+          {
+            "kind": "read",
+            "title": "Python Packaging User Guide",
+            "part": "`pyproject.toml`, build backends (`hatchling`/`maturin`), wheels (`py3-none-any`/`abi3`), and console scripts",
+            "url": "https://packaging.python.org/",
+            "by": "Python Packaging Authority (PyPA)"
+          },
+          {
+            "kind": "read",
+            "title": "Python 3 Official Documentation",
+            "part": "`dis` module, Buffer Protocol (`memoryview`), `ctypes`/`cffi`, `faulthandler`, and `contextvars`",
+            "url": "https://docs.python.org/3/",
+            "by": "Python Software Foundation"
+          }
+        ],
+        "steps": [
+          "Read the `tracemalloc`, Python Profilers, and Python Packaging User Guide docs, then practice reading `dis.dis(fn, adaptive=True)` to see `LOAD_FAST` vs `LOAD_GLOBAL` and PEP 659 specializing opcodes.",
+          "Complete every lesson practice item: compare bytecode and `timeit` for local vs global lookups and comprehensions vs manual append loops; plant a cyclic cache leak, locate the retaining line with `tracemalloc` snapshot diffs, and fix it with `weakref.WeakValueDictionary`; profile a slow log/JSON processor with `cProfile` and `py-spy`, fix the top two bottlenecks, and verify with `timeit`; bind a small C shared library via `ctypes` (or a Rust PyO3 module via `maturin`) summing a byte buffer vs pure Python; build and install a wheel/sdist into a fresh disposable venv; and add Hypothesis `@given` property tests, `contextvars` request-ID logging, and a `SIGTERM` drain handler.",
+          "Build the stage checkpoint: ship a packaged Python CLI/library wheel (optionally accelerating its hot path via `ctypes`/Cython/PyO3) verified with `pytest` + Hypothesis, profiled with `cProfile`/`py-spy` and `tracemalloc`, and installed + tested from the built `.whl` inside a brand-new clean venv.",
+          "Inspect the built wheel's `METADATA` and `entry_points.txt` and record before/after profiler numbers showing the exact speedup of your optimization.",
+          "A week later, diagnose a deliberately introduced memory growth bug using `tracemalloc.take_snapshot().compare_to(...)` from memory without looking up the API."
+        ],
+        "doneWhen": [
+          "Your `.whl` installs cleanly into a disposable fresh venv and executes its `[project.scripts]` CLI entry point and test suite with zero missing dependencies.",
+          "Your `tracemalloc` snapshot diff identifies and verifies the fix for a cyclic cache leak, and your `cProfile`/`py-spy` report documents measurable before/after timings.",
+          "Your Hypothesis `@given` property tests pass across randomized inputs, and your native `ctypes`/PyO3 extension beats the pure Python loop cleanly.",
+          "You can read `dis.dis()` output and explain `LOAD_FAST` vs `LOAD_GLOBAL`, refcounting vs cyclic GC, and zero-copy `memoryview` slicing without notes."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert Python engineer designs strictly typed, idiomatic Pythonic APIs around the data model, diagnoses CPython bytecode, GIL/async, and memory-leak bottlenecks empirically with profilers and `tracemalloc`, bridges cleanly to C or Rust when CPU-bound, and ships reproducible wheels.",
+      "steps": [
+        "Ship and maintain a PyPI-quality Python package (pure Python or Rust PyO3/Cython hybrid) with strict typing (`py.typed`), `pytest` + Hypothesis suites, `ruff` + `mypy --strict` CI, and semantic versioning.",
+        "Read CPython source (`Objects/dictobject.c`, `Python/ceval.c`, `Lib/asyncio/`) or major libraries like Pydantic, httpx, pytest, or FastAPI to understand real-world descriptor, typing, and C-API patterns.",
+        "Get pull requests merged into a well-known Python project—such as CPython, pytest, Ruff, mypy, Pydantic, Trio/AnyIO, or a SciPy/NumPy ecosystem package.",
+        "Profile a real production Python service under load with `py-spy` or `scalene` and `memray`, eliminating both a CPU hotspot and a native/Python memory leak with reproducible metrics.",
+        "Build and distribute a multi-platform `abi3` native extension (via PyO3 + `maturin` or Cython) that releases the GIL on heavy compute and supports the PEP 3118 buffer protocol.",
+        "Read accepted PEPs (such as PEP 659, PEP 695, PEP 703) so you understand where CPython's runtime, typing, and free-threaded concurrency model are heading.",
+        "Mentor on Exercism or write a technical deep dive explaining the descriptor protocol, structured `asyncio` cancellation, or CPython memory profiling."
+      ],
+      "signals": [
+        "Your packages ship clean `py.typed` wheels that pass `mypy --strict`/`pyright` for downstream callers without type hacks.",
+        "Maintainers of an established Python open-source project have merged your pull requests.",
+        "You can go from a `py-spy` flamegraph or `tracemalloc`/`memray` diff to the exact root cause—whether algorithmic, async blocking, or cyclic retention—in minutes.",
+        "You know when pure Python + stdlib is best, when NumPy/Polars vectorization solves it, and when a C/Rust PyO3 extension is actually justified.",
+        "Other engineers ask you to review data-model protocols, `asyncio` cancellation safety, packaging, and performance investigations."
+      ],
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Python Enhancement Proposals (PEPs)",
+          "part": "PEP 3118 (Buffer Protocol), PEP 659 (Specializing Adaptive Interpreter), PEP 695 (Type Parameter Syntax), and PEP 703 (Free-Threaded CPython)",
+          "url": "https://peps.python.org/",
+          "by": "Python Software Foundation"
+        },
+        {
+          "kind": "read",
+          "title": "The Python Data Model & C-API Reference",
+          "part": "Data model internals, descriptor protocol, and Limited C API (`abi3`)",
+          "url": "https://docs.python.org/3/reference/datamodel.html",
+          "by": "Python Software Foundation"
+        },
+        {
+          "kind": "read",
+          "title": "Python Packaging User Guide",
+          "part": "Binary extensions, manylinux/abi3 wheels, and reproducible lockfile workflows",
+          "url": "https://packaging.python.org/",
+          "by": "Python Packaging Authority (PyPA)"
+        },
+        {
+          "kind": "read",
+          "title": "Python Official Documentation",
+          "part": "`dis`, `gc`, `inspect`, `ast`, and `asyncio` internals reference",
+          "url": "https://docs.python.org/3/",
+          "by": "Python Software Foundation"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Using mutable default arguments (`def add(item, bag=[]):`) or ignoring bare `except:`. Always default to `None` and catch specific exceptions so bugs and `KeyboardInterrupt` are never hidden.",
+      "Swallowing `asyncio.CancelledError` or running blocking synchronous I/O (like `requests.get` or `time.sleep`) directly inside `async def` coroutines, stalling the entire event loop.",
+      "Writing custom metaclasses where `__init_subclass__`, decorators, or `Protocol` solve the problem cleanly with far less complexity.",
+      "Installing packages globally instead of using isolated virtual environments and lockfiles (`uv`/`venv`), leading to non-reproducible \"works on my machine\" environments.",
+      "Optimizing blindly by rewriting clean Python into clever micro-hacks before profiling with `cProfile`/`py-spy`. Measure first; algorithmic complexity, I/O batching, or `memoryview`/vectorization usually beats micro-tweaks by orders of magnitude."
+    ]
+  },
+  "lang:racket": {
+    "approach": "Racket is built around two reinforcing habits: data-driven program design (following the HtDP recipe—data definition, examples, tests, then implementation) and language-oriented programming (growing clean notations via hygienic macros and `#lang`). Work every stage by starting in `#lang racket/base`, inspecting expansions in DrRacket's Macro Stepper or `raco`, keeping RackUnit tests co-located in `(module+ test ...)`, and treating contracts, Typed Racket, and `syntax/parse` as precision engineering tools rather than afterthoughts.",
+    "weekly": "6–8 h a week: three 1.5 h study and coding sessions (reading HtDP / The Racket Guide / Beautiful Racket and typing every form in DrRacket or the `racket` REPL), two 1 h practice sessions (Exercism Racket track and `raco test` drills), and one 1 h review session rewriting a `match` pass, contract boundary, or `syntax/parse` macro from memory.",
+    "totalHours": 255,
+    "stages": [
+      {
+        "hours": 40,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "How to Design Programs (2nd Edition)",
+            "part": "Prologue and Parts I–III (Design Recipe, Structs, Arbitrarily Large Data, and Abstraction)",
+            "url": "https://htdp.org/",
+            "by": "Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, and Shriram Krishnamurthi"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide: Pairs, Lists, and Racket Syntax",
+            "part": "Prefix S-expressions, exact rationals, structs, `cond`, and truthiness (`#f` only)",
+            "url": "https://docs.racket-lang.org/guide/Pairs__Lists__and_Racket_Syntax.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide: Lists, Iteration, and Recursion",
+            "part": "Structural recursion, tail calls, `for/list`, `for/fold`, and sequence generators (`in-range`/`in-list`)",
+            "url": "https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "do",
+            "title": "Exercism Racket track",
+            "part": "First 12 exercises drilling recursion, exact numbers, structs, and `for/fold`",
+            "url": "https://exercism.org/tracks/racket",
+            "by": "Exercism"
+          }
+        ],
+        "steps": [
+          "Install Racket (`racket`, `raco`, and DrRacket), watch Racket Programming Part 1 if you want a quick syntax orientation, and read The Racket Guide's opening syntax, list, and iteration chapters alongside HtDP Parts I–III.",
+          "Work examples directly in `#lang racket/base` so you learn which bindings come from the core language and intentionally parenthesize a bare number `(42)` once so application errors are immediately recognizable.",
+          "Solve the first 12 Exercism Racket exercises following the HtDP design recipe: write data definitions and tests before writing function bodies.",
+          "Complete every lesson practice item: exact-rational currency splitter proving `(+ 1/10 2/10)` equals `3/10` vs float `(+ 0.1 0.2)`; transparent vs opaque 2D point/rectangle `struct-copy` union; naive vs tail-recursive named-`let` list reversal and RLE tested on a 500,000-element `build-list`; a closure-based moving-average filter plus `map`/`filter`/`foldl` rewrites (verifying `foldl`'s argument order); and multiplication table + word-frequency hash using `for*/list` and `for/fold`.",
+          "Build the stage checkpoint: a `#lang racket/base` CLI tool that parses an S-expression arithmetic AST, evaluates expressions using exact rationals and variable bindings in an immutable hash, and handles division by zero cleanly without crashing.",
+          "A week later, rewrite the tail-recursive RLE with named-`let` and a `for/fold` frequency counter from a blank `.rkt` file without looking up the syntax."
+        ],
+        "doneWhen": [
+          "Your S-expression calculator evaluates exact rational arithmetic, resolves immutable-hash variable bindings, and returns clean errors on division by zero or unbound names.",
+          "Your tail-recursive named-`let` reversal and RLE run cleanly on a 500,000-element list with zero stack overflow.",
+          "You can explain, without notes, why only `#f` is falsy in Racket, how `#:transparent` changes `equal?`, and why `foldl`'s callback takes `(element accumulator)`.",
+          "You completed at least 12 Exercism Racket exercises running cleanly under `raco test`."
+        ]
+      },
+      {
+        "hours": 55,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "The Racket Reference: Pattern Matching (`racket/match`)",
+            "part": "Matching lists, structs, quasiquote ASTs, ellipsis (`...`), and `?` predicates",
+            "url": "https://docs.racket-lang.org/reference/match.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Reference: Contracts",
+            "part": "`contract-out`, `->` / `->i` dependent contracts, higher-order contracts, and positive vs negative blame",
+            "url": "https://docs.racket-lang.org/reference/contracts.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "course",
+            "title": "The Racket Guide",
+            "part": "Modules (`provide`/`require`/`module+ test`), Ports & Custodians, Contracts, and Typed Racket chapters",
+            "url": "https://docs.racket-lang.org/guide/",
+            "by": "Racket project"
+          },
+          {
+            "kind": "do",
+            "title": "Exercism Racket track",
+            "part": "10 medium exercises refactored with `racket/match`, immutable hashes/sets, and RackUnit",
+            "url": "https://exercism.org/tracks/racket",
+            "by": "Exercism"
+          }
+        ],
+        "steps": [
+          "Read The Racket Guide chapters on Modules, Ports/Exceptions, Contracts, and Typed Racket alongside the Reference pages for `racket/match` and `racket/contract`.",
+          "Complete every lesson practice item: extend your AST evaluator with `let` bindings and constant-folding rules in `racket/match`; build an immutable inverted index using hashes and `racket/set`; split a project into two modules with `(module+ test ...)` RackUnit `check-equal?`/`check-exn` suites passing `raco test`; write a port-based CSV filter with `with-handlers` and a dedicated `custodian`; export a binary search with a dependent `->i` contract and deliberately trigger both caller (negative) and server (positive) blame; and port a 40-line AST evaluator to `#lang typed/racket` imported from an untyped module.",
+          "Build the stage checkpoint: a multi-module RackUnit-tested S-expression query engine combining `match`-based evaluation, immutable hash/set indexing, module-boundary `contract-out` specs, and one interoperable `#lang typed/racket` module.",
+          "Verify `raco test` discovers and passes every `(module+ test ...)` submodule across the entire project directory.",
+          "A week later, write a dependent `->i` contract and a `custodian`-scoped port reader from memory, explaining without notes why contracts belong on module boundaries rather than hot inner loops."
+        ],
+        "doneWhen": [
+          "`raco test` discovers and passes every RackUnit suite across your multi-module query engine, including `check-exn` tests for invalid inputs.",
+          "Your `contract-out` tests deliberately trigger and verify both caller blame (bad input) and server blame (broken output).",
+          "Your `#lang typed/racket` module type-checks cleanly using `define-type` unions and occurrence typing, and interoperates with an untyped client module.",
+          "Your port-streaming CSV filter cleans up resources deterministically under `custodian-shutdown-all`."
+        ]
+      },
+      {
+        "hours": 70,
+        "learn": [
+          {
+            "kind": "read",
+            "title": "The Racket Guide: Pattern-Based Macros",
+            "part": "`define-syntax-rule`, `syntax-rules`, syntax objects, hygiene, and DrRacket's Macro Stepper",
+            "url": "https://docs.racket-lang.org/guide/pattern-macros.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "Syntax: Meta-Programming Helpers (`syntax/parse`)",
+            "part": "`define-syntax-parse-rule`, syntax classes (`id`/`expr`/`nat`), keyword options, and source-pinned errors",
+            "url": "https://docs.racket-lang.org/syntax/Parsing_Syntax.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide: Macros & Phase Separation",
+            "part": "Compile-time phase 1 (`for-syntax`, `begin-for-syntax`, `syntax-local-value`) and hygiene",
+            "url": "https://docs.racket-lang.org/guide/macros.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide",
+            "part": "Control (Delimited Continuations, Prompts, `racket/generator`), Concurrency (`sync`/`channel`/`alarm-evt`), and `racket/generic`",
+            "url": "https://docs.racket-lang.org/guide/",
+            "by": "Racket project"
+          }
+        ],
+        "steps": [
+          "Read The Racket Guide chapters on Control, Concurrency, Pattern-Based Macros, and Phase Separation alongside the `syntax/parse` Parsing Syntax guide, stepping through every macro in DrRacket's Macro Stepper.",
+          "Complete every lesson practice item: implement same-fringe binary tree comparison with two `racket/generator` streams terminating on the first mismatch; build a bounded worker pool with `thread`, `channel`, `sync`, and `alarm-evt` timeouts + shutdown event; write hygienic `syntax-rules` macros (`unless`, `or-default`, `swap!`) tested with a caller variable named `tmp`; build a `syntax/parse` `define-record` macro checking distinct field identifiers and optional `#:mutable` with clear syntax errors; build a phase-1 `syntax-local-value` field-validation table; and implement a `gen:serializable` + `gen:custom-write` generic interface across two structs.",
+          "Build the stage checkpoint: a concurrent task-pipeline DSL using `syntax/parse` for declarative stage wiring with source-located compile-time errors, `racket/generator` for lazy streaming stages, and `sync`/`channel`/`alarm-evt` for bounded timeouts and clean custodian shutdown.",
+          "Write both positive RackUnit tests and negative compile-time `convert-compile-time-error` (or `expand` + `check-exn`) tests proving malformed DSL forms fail at compile time with clear source-pinned messages.",
+          "A week later, rewrite a `syntax/parse` macro with a custom `define-syntax-class` and a `sync` timeout race from memory, explaining phase 0 vs phase 1 separation without notes."
+        ],
+        "doneWhen": [
+          "Your `syntax/parse` pipeline DSL compiles valid declarations cleanly and produces clear, source-located compile-time errors on duplicate stage names or malformed options.",
+          "Your concurrent pipeline respects per-job `alarm-evt` timeouts and drains/terminates all green threads cleanly on shutdown.",
+          "Your `swap!` macro passes a hygiene test where the caller already defines `tmp` without variable capture.",
+          "Your same-fringe generator comparison terminates immediately at the first mismatched leaf without traversing the remainder of either tree."
+        ]
+      },
+      {
+        "hours": 75,
+        "learn": [
+          {
+            "kind": "course",
+            "title": "Beautiful Racket",
+            "part": "Language-oriented programming tutorials: custom readers, `syntax/module-reader`, `#%module-begin`, and `brag`",
+            "url": "https://beautifulracket.com/",
+            "by": "Matthew Butterick"
+          },
+          {
+            "kind": "read",
+            "title": "The Racket Guide: Creating Languages",
+            "part": "`#%module-begin`, `#%app`, `#%datum`, `read-syntax`, and DrRacket Check Syntax integration",
+            "url": "https://docs.racket-lang.org/guide/languages.html",
+            "by": "Racket project"
+          },
+          {
+            "kind": "read",
+            "title": "Racket Official Documentation",
+            "part": "Racket CS (`raco decompile`), `raco profile` / `contract-profile`, `ffi/unsafe`, `raco pkg`, and Scribble manuals",
+            "url": "https://docs.racket-lang.org/",
+            "by": "Racket project"
+          },
+          {
+            "kind": "watch",
+            "title": "(sixth RacketCon): Matthew Butterick -- The Making of “Beautiful Racket”",
+            "part": "Real-world architecture of `#lang` languages, readers, and domain-specific toolchains",
+            "url": "https://www.youtube.com/watch?v=o_ptYjf8Bes",
+            "by": "Racket"
+          }
+        ],
+        "steps": [
+          "Work through Beautiful Racket's core `#lang` tutorials and The Racket Guide's Creating Languages chapter alongside Matthew Butterick's RacketCon talk.",
+          "Complete every lesson practice item: build a minimal `#lang calc` using `syntax/module-reader` overriding `#%module-begin`/`#%datum` with source spans; use `local-expand` in a custom `#%module-begin` to reject unused definitions at compile time; compare generic `+` vs `racket/flonum` `fl+` in `raco make` + `raco decompile`; benchmark a 1,000,000-element dot product across lists, generic vectors, and `flvector`s with `(time ...)` and `raco profile`; bind two C library functions with `ffi/unsafe` `define-ffi-definer`, `_cstruct`, and finalizers; and package a collection with `info.rkt` + `#lang scribble/manual` `@defproc` docs checked via `raco setup --check-pkg-deps`.",
+          "Build the stage checkpoint: ship a `raco pkg install --link`-ready package implementing a custom `#lang` DSL with `syntax/parse` source-located compile-time diagnostics, full RackUnit suites (`raco test`), Scribble documentation (`@defproc`), and a `raco profile` performance audit.",
+          "Run `raco setup --check-pkg-deps` and `raco test` from a clean terminal to verify declared package dependencies and documentation build cleanly with zero warnings.",
+          "A week later, explain without notes how Racket's sets-of-scopes model achieves macro hygiene and how `raco decompile` reveals whether a numeric loop unboxed its flonums."
+        ],
+        "doneWhen": [
+          "Your custom `#lang` installs cleanly via `raco pkg install --link`, runs programs starting with `#lang <your-lang>`, and reports source-pinned compile errors on invalid forms.",
+          "`raco setup --check-pkg-deps` passes with zero missing or unused dependency warnings, and your Scribble manual renders clean HTML docs.",
+          "Your `raco decompile` and `raco profile` benchmark shows unboxed `flvector`/`fl+` operations measurably reducing CPU and GC pause milliseconds versus lists and generic vectors.",
+          "Your `ffi/unsafe` binding passes a `_cstruct` to C and releases native resources cleanly via finalizers or custodians."
+        ]
+      }
+    ],
+    "expert": {
+      "meaning": "An expert Racket engineer designs domain-specific `#lang` languages with IDE-grade source-pinned diagnostics, reasons fluently about sets-of-scopes expansion, phase separation, and Racket CS / Chez Scheme compilation, and ships documented, profiled `raco` packages.",
+      "steps": [
+        "Publish and maintain a package on the Racket Package Catalog (`pkgs.racket-lang.org`)—such as a `#lang` DSL, parser, or data library—with complete Scribble docs, RackUnit tests, and passing `raco setup --check-pkg-deps` CI.",
+        "Read the source of Racket's own macro/language tooling—such as `syntax/parse`, `typed-racket`, `scribble`, or the Racket CS expander—to study sets-of-scopes, `local-expand`, and compile-time metadata.",
+        "Get pull requests merged into `racket/racket`, a core package in the Racket organization, or a well-known community `#lang` (such as Rhombus, Pollen, or Turnstile).",
+        "Profile a real contract-heavy or typed/untyped boundary workload with `raco profile` and `contract-profile`, eliminating a measured boundary bottleneck while keeping invariants intact.",
+        "Build a macro-based static checker or tiny typed `#lang` using `local-expand` and `syntax-local-value` (the Turnstile pattern) that rejects type errors with exact source spans in DrRacket.",
+        "Mentor on the Exercism Racket track or review community PRs for hygiene bugs, phase-separation mistakes, and contract-placement performance traps.",
+        "Write a Scribble tutorial or give a talk demonstrating how to take an ad-hoc config format or problem domain and turn it into a clean `#lang`."
+      ],
+      "signals": [
+        "Other Racket developers install your package via `raco pkg install` and rely on its Scribble docs and `#lang` diagnostics without reading your implementation.",
+        "Maintainers of a Racket core or community package have merged your pull request.",
+        "You can step through complex `syntax/parse` and `local-expand` expansions and immediately spot phase-level mismatches or hygiene leaks.",
+        "You can read `raco decompile` and `contract-profile` output to eliminate flonum boxing or hot-loop contract overhead systematically.",
+        "Others ask you to review `#lang` designs, `ffi/unsafe` GC lifetimes, and `sync`/custodian concurrency protocols."
+      ],
+      "learn": [
+        {
+          "kind": "course",
+          "title": "Beautiful Racket",
+          "part": "Full book including explainers on expanders, readers, hygiene, and custom syntax coloring",
+          "url": "https://beautifulracket.com/",
+          "by": "Matthew Butterick"
+        },
+        {
+          "kind": "read",
+          "title": "Racket Official Documentation",
+          "part": "The Racket Reference: Syntax Model (Sets of Scopes), `local-expand`, `ffi/unsafe`, and Performance",
+          "url": "https://docs.racket-lang.org/",
+          "by": "Racket project"
+        },
+        {
+          "kind": "read",
+          "title": "Syntax: Meta-Programming Helpers (`syntax/parse`)",
+          "part": "Splicing syntax classes, syntax properties, and compile-time error reporting conventions",
+          "url": "https://docs.racket-lang.org/syntax/Parsing_Syntax.html",
+          "by": "Racket project"
+        },
+        {
+          "kind": "read",
+          "title": "Racket Package Catalog",
+          "part": "Study well-structured production `info.rkt` layouts and Scribble manuals of top packages",
+          "url": "https://pkgs.racket-lang.org/",
+          "by": "Racket community"
+        }
+      ]
+    },
+    "pitfalls": [
+      "Reaching for `eval` or unhygienic `datum->syntax` hacks when a hygienic `syntax/parse` macro or higher-order function solves the problem cleanly and preserves source locations.",
+      "Placing expensive `contract-out` or typed/untyped boundaries inside a tight inner loop called millions of times. Enforce contracts at module boundaries and verify overhead with `contract-profile`.",
+      "Writing `#lang racket` everywhere out of habit when shipping libraries. Use `#lang racket/base` and explicit `require` imports so startup time, dependencies, and `raco setup --check-pkg-deps` stay lean.",
+      "Forgetting `#:transparent` on data structs and wondering why `(equal? (pt 1 2) (pt 1 2))` returns `#f`. Opaque structs compare by identity unless marked `#:transparent` or implementing `gen:equal+hash`.",
+      "Confusing `foldl`'s argument order with Haskell or OCaml, or assuming `0` or `'()` is falsy. In Racket, only `#f` is falsy, and `foldl` passes `(elem acc)` to its combining function."
+    ]
+  }
+}

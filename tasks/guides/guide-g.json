@@ -2445,3 +2445,987 @@
    "Leaving `Debug.log` or `Debug.todo` in source files. `elm make --optimize` refuses to compile while any `Debug` call remains; gate CI on `elm make --optimize` and `elm-review`."
   ]
  },
+ "lang:matlab": {
+  "approach": "MATLAB is learned best as a numerical laboratory where every matrix equation has a tiny hand-checkable oracle beside it. Start every function on a 3×5 rectangular matrix (never a square one, which hides transposed axes), verify 1-based indexing, column-major layout, and physical units explicitly, and then scale up while watching `whos`, Code Analyzer warnings, and `timeit` rather than trusting a single `tic`/`toc`. Work each stage by reading MathWorks documentation and Cleve Moler's chapters, drilling MATLAB Cody and the lesson items in MATLAB (or GNU Octave where compatible), building each checkpoint with reproducible figures and tests, and re-deriving key numerical formulas from memory a week later.",
+  "weekly": "6–8 h a week: three 1.5 h study sessions reading Numerical Computing with MATLAB and MathWorks docs while typing scripts in a clean workspace, two 1 h practice sessions on MATLAB Cody and the lesson exercises, and one 1 h review where you clear the workspace (`clear`), re-run your figures/tests headlessly, and re-derive last week's indexing or FFT/ODE setup from memory.",
+  "totalHours": 240,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "MATLAB Onramp",
+      "part": "Full interactive course: matrices, indexing, elementwise math, logical masks, and plotting",
+      "url": "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "read",
+      "title": "Array indexing",
+      "part": "1-based row/col indexing, colon slicing, end, column-major linear indexing, and logical masks",
+      "url": "https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "read",
+      "title": "tiledlayout",
+      "part": "Explicit axes handles, nexttile multi-panel plots, linkaxes, and exportgraphics",
+      "url": "https://www.mathworks.com/help/matlab/ref/tiledlayout.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "do",
+      "title": "MATLAB Cody",
+      "part": "First 20 foundational problems using vectorization, logical indexing, and matrix constructors",
+      "url": "https://www.mathworks.com/matlabcentral/cody",
+      "by": "MathWorks"
+     }
+    ],
+    "steps": [
+     "Complete MATLAB Onramp end to end and read MathWorks' Array indexing guide, testing `size`, `numel`, `whos`, `2:end-1`, `ind2sub`, and column-major linear indexing `A(:)` on a rectangular 4×6 matrix.",
+     "Watch How to Index Data Sets in MATLAB (`https://www.youtube.com/watch?v=2BvbrcCiF1g`) and read the `tiledlayout` reference; run a live check comparing conjugate transpose (`z'`) against plain transpose (`z.'`) on a complex vector and `*` against `.*`.",
+     "Solve 20 introductory problems on MATLAB Cody without using scalar `for` loops where implicit expansion or logical masks express the transform cleanly.",
+     "Complete every stage 1 lesson practice item on this page with a fixed `rng` seed, including handling 5% injected `NaN`s (`isnan`, `\"omitnan\"`), storing uneven waveforms in cell arrays (`C{i}` vs `C(i)`), and building a two-panel `tiledlayout` figure exported via `exportgraphics`.",
+     "Build the stage checkpoint: a script that synthesizes a noisy multi-channel waveform with injected `NaN` dropouts and spikes, clamps outliers with logical masks, normalizes each channel to zero mean and unit standard deviation via implicit expansion, and exports a labeled multi-panel `tiledlayout` PNG/PDF with shared axes (`linkaxes`) from a clean workspace.",
+     "A week later, close your script, sketch where column-major linear indices land on a 3×4 matrix, and recreate the logical outlier mask and z-score normalization on a new sampling grid from memory."
+    ],
+    "doneWhen": [
+     "Running your checkpoint script in a fresh workspace produces the exact requested sample count, normalizes every non-constant cleaned channel to mean ≈ 0 and std ≈ 1, and exports the labeled `tiledlayout` figure with zero manual clicks.",
+     "You completed MATLAB Onramp and at least 20 foundational problems on MATLAB Cody.",
+     "You can explain, without notes, `'` vs `.'`, `C{i}` vs `C(i)` on cell arrays, `&`/`|` vs `&&`/`||`, and why `linspace` avoids colon endpoint drift.",
+     "Your spike-clamping and `NaN`-filtering tests pass on rectangular arrays without branching loops."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Numerical Computing with MATLAB",
+      "part": "Chapters 2, 7, and 8 (Linear Equations & backslash, Ordinary Differential Equations, and Fourier Analysis)",
+      "url": "https://www.mathworks.com/moler/chapters.html",
+      "by": "Cleve Moler"
+     },
+     {
+      "kind": "read",
+      "title": "fft",
+      "part": "One-sided amplitude spectrum scaling (2/N interior bins), Nyquist bin, fftshift, and Parseval check",
+      "url": "https://www.mathworks.com/help/matlab/ref/fft.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "read",
+      "title": "ode45",
+      "part": "1st-order state-vector reduction, odeset RelTol/AbsTol/Events, and ode45 vs stiff ode15s",
+      "url": "https://www.mathworks.com/help/matlab/ref/ode45.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "do",
+      "title": "MATLAB Cody",
+      "part": "15 intermediate problems on functions, tables, linear systems, and signal processing",
+      "url": "https://www.mathworks.com/matlabcentral/cody",
+      "by": "MathWorks"
+     }
+    ],
+    "steps": [
+     "Read Cleve Moler's Numerical Computing with MATLAB chapter 2 on linear equations and MATLAB's `arguments` validation documentation (`https://www.mathworks.com/help/matlab/`); compare `inv(A)*b`, `A\\b`, and `decomposition(A)\\b` across 50 right-hand sides on an ill-conditioned 500×500 matrix, printing relative residuals and `cond(A)`.",
+     "Read the `fft` reference and Moler chapter 8; synthesize two tones (one bin-aligned and one off-bin at 50.3 Hz), recover amplitudes with and without a Hann window, and check Parseval's energy conservation.",
+     "Read the `ode45` reference and Moler chapter 7; simulate a Van der Pol oscillator at non-stiff `mu = 1` and stiff `mu = 500`, comparing step counts, errors against a tight-tolerance reference, and wall time between `ode45` and `ode15s`.",
+     "Complete all remaining stage 2 lesson practice items and 15 MATLAB Cody problems: write an `arguments`-validated moving-average function rejecting bad inputs, resample an irregular CSV timetable with `readtable`/`retime`/`groupsummary`, and time a growing vs preallocated 200,000-element loop with `timeit`.",
+     "Build the stage checkpoint: a validated signal-and-system analysis toolkit with `arguments`-checked functions, `timetable` resampling, one-sided FFT peak detection, and an `ode45`/`ode15s` stiff-system comparison script exporting clean `tiledlayout` plots.",
+     "A week later, derive the one-sided FFT frequency axis and explain from memory why DC and Nyquist bins are NOT doubled while interior bins are scaled by `2/N`, and why `A\\b` beats `inv(A)*b`."
+    ],
+    "doneWhen": [
+     "Your FFT peak detector recovers bin-aligned frequency and amplitude within a stated tolerance and passes a Parseval energy check.",
+     "Passing a negative sampling rate or even window size into your functions fails immediately at the `arguments` validation boundary.",
+     "Your `ode45` vs `ode15s` comparison records step counts, reference errors at matched tolerances, and elapsed times on stiff and non-stiff cases.",
+     "Your `timeit` preallocation test and `decomposition(A)\\b` benchmark document concrete timing and residual improvements."
+    ]
+   },
+   {
+    "hours": 65,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "sparse",
+      "part": "CSC storage, sparse(i, j, v, m, n) triplet assembly, spdiags, spy, and amd fill-in ordering",
+      "url": "https://www.mathworks.com/help/matlab/ref/sparse.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "read",
+      "title": "pcg",
+      "part": "Preconditioned conjugate gradient, ichol preconditioning, solver flags, and residual histories",
+      "url": "https://www.mathworks.com/help/matlab/ref/pcg.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "course",
+      "title": "Numerical Computing with MATLAB",
+      "part": "Chapters 5 and 10 (Least Squares / QR / SVD stability and Eigenvalues / conditioning)",
+      "url": "https://www.mathworks.com/moler/chapters.html",
+      "by": "Cleve Moler"
+     },
+     {
+      "kind": "read",
+      "title": "MATLAB Official Documentation",
+      "part": "Value vs Handle Classes (classdef), MException/onCleanup, Datastores/Tall Arrays, and Updating Plot Data (drawnow limitrate)",
+      "url": "https://www.mathworks.com/help/matlab/",
+      "by": "MathWorks"
+     }
+    ],
+    "steps": [
+     "Read the `sparse` and `pcg` references; assemble a 2D 5-point Poisson Laplacian on a tiny grid both densely and via `sparse(i, j, v, m, n)` triplets to verify exact parity, then scale to 150×150 and compare direct `\\`, `amd` ordering, and `pcg` + `ichol` residual histories.",
+     "Read Moler chapter 5 on least-squares conditioning; construct a nearly collinear Vandermonde matrix and compare coefficient error across normal equations `(A'*A)\\(A'*b)`, QR backslash `A\\b`, and truncated `svd(A, \"econ\")`.",
+     "Read the `classdef` and `onCleanup` docs; implement a value-class `PIDController` and a `< handle` `TelemetryLogger` with a `delete()` hook, test `b = a` copy vs alias behavior, and deliberately trigger a divide-by-zero under `dbstop if naninf`.",
+     "Complete the remaining stage 3 lesson practice items: benchmark row-by-row vs column-by-column traversal on a 4000×4000 `double` matrix with `timeit` to measure column-major L1 cache locality, and animate a 1D wave across 1,000 steps by mutating `YData` with `drawnow limitrate` vs re-calling `plot()`.",
+     "Build the stage checkpoint: a 2D sparse thermal or structural solver using triplet `sparse` assembly, `amd`/`pcg` benchmarking, a value-class configuration object, `onCleanup`-protected file export, and an in-place `YData`/`CData` live convergence plot.",
+     "A week later, sketch one interior row of your 5-point stencil grid by hand without opening the script, explain why normal equations square the condition number `cond(A)^2`, and explain why `x = f(x)` enables MATLAB's in-place optimization."
+    ],
+    "doneWhen": [
+     "Your sparse and dense thermal solvers agree within stated tolerance on a small grid, and boundary temperatures match prescribed values.",
+     "Your benchmark report records matrix dimensions, `nnz`, `amd` fill-in, `pcg` convergence flag, and final relative residual.",
+     "Forcing an export error triggers `onCleanup` and closes the file handle cleanly, and `checkcode` reports zero unresolved warnings.",
+     "Your column-major vs row-major `timeit` benchmark and `YData`/`drawnow limitrate` animation benchmark document exact measured speedups."
+    ]
+   },
+   {
+    "hours": 75,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Function-based unit tests",
+      "part": "Writing local test functions, fixtures, RelTol/AbsTol checks, and matlab.unittest.TestCase",
+      "url": "https://www.mathworks.com/help/matlab/matlab_prog/function-based-unit-tests.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "read",
+      "title": "timeit",
+      "part": "Accurate warm-median timing with function handles and isolating setup from timed work",
+      "url": "https://www.mathworks.com/help/matlab/ref/timeit.html",
+      "by": "MathWorks"
+     },
+     {
+      "kind": "watch",
+      "title": "How to Speed Up MATLAB Code",
+      "part": "Memory Profiler, LXE JIT specialization, preallocation, and vectorization tradeoffs",
+      "url": "https://www.youtube.com/watch?v=dXo191HvvY0",
+      "by": "MATLAB"
+     },
+     {
+      "kind": "read",
+      "title": "Getting started with the C++ MEX API",
+      "part": "matlab::mex::Function, TypedArray, ArrayFactory, mex -R2018a, and %#codegen / +pkg namespaces",
+      "url": "https://www.mathworks.com/help/matlab/matlab_external/getting-started.html",
+      "by": "MathWorks"
+     }
+    ],
+    "steps": [
+     "Watch How to Speed Up MATLAB Code and read the `timeit` reference; profile a 2D stencil or signal pipeline with `profile(\"-memory\", \"on\")`, eliminate the largest temporary allocation reported, and verify the speedup with `timeit`.",
+     "Read Function-based unit tests and write a `matlab.unittest.TestCase` suite with `TestParameter` grid sweeps verifying solver residuals with `RelTol`/`AbsTol` and exact error identifiers via `verifyError`, runnable headlessly with `matlab -batch`.",
+     "Run a 1,000-trial Monte Carlo sweep sequentially and with `parfor`, ensuring bit-reproducible RNG streams via `RandStream` (and measuring PCIe transfer overhead separately if testing `gpuArray` + `gputimeit`).",
+     "Read Getting started with the C++ MEX API and build either a C++ MEX kernel (`matlab::mex::Function` + `TypedArray`) parity-tested against pure MATLAB or a `%#codegen`-clean filter/Kalman module verified warning-free by Code Analyzer; also verify calling a Python helper via `pyenv`/`py.*`.",
+     "Build the stage checkpoint: refactor your solver/DSP toolkit into a `+namespace` package with `private/` helpers, `which -all` clean resolution, `arguments`-validated APIs, `matlab.unittest` tolerance suites, `timeit` + memory-profiler reports, and your C++ MEX or `%#codegen` kernel.",
+     "A week later, unpack your `+pkg` package (or `.mltbx`) into a completely fresh MATLAB project path, run `runtests` headlessly, and confirm every test and timing script reproduces without manual path edits."
+    ],
+    "doneWhen": [
+     "`runtests` passes all `matlab.unittest` parameterized tests (including singleton, rectangular, and singular inputs) from a clean session using package-qualified `+pkg` names.",
+     "Your `profile(\"-memory\", \"on\")` and `timeit` report documents exact before/after allocations, input sizes, hardware, and speedup.",
+     "Your C++ MEX kernel matches the pure-MATLAB reference within stated tolerances (or your `%#codegen` module clears every Code Analyzer codegen check).",
+     "`which -all` shows zero path shadowing and your headless `matlab -batch` command exits with status 0."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert MATLAB engineer defends every algorithm's numerical conditioning, memory footprint, and runtime against an analytical or dense reference, profiles LXE JIT and BLAS/MEX/GPU boundaries methodically, and delivers tested, versioned `+namespace`/`.mltbx` toolboxes or `%#codegen` C/C++ targets to other labs.",
+   "steps": [
+    "Publish and maintain a documented `+namespace` / `.mltbx` toolbox (on GitHub and File Exchange) with synthetic fixtures, `matlab.unittest` CI via `matlab -batch`, and reproducible figures.",
+    "Inspect readable MathWorks shipping functions using `edit` (such as `pcg`, `ode45`, or `fft` helpers) to study input validation, edge-case guards, and dimension handling.",
+    "Contribute a regression test, numerical fix, or benchmark example to an established open MATLAB/Octave project such as MATPOWER, Chebfun, FieldTrip, or GNU Octave.",
+    "Read *MATLAB Guide* (Higham & Higham) and *Accelerating MATLAB Performance* (Yair Altman), applying their conditioning and memory-profiling techniques to a real lab workload.",
+    "Benchmark where sparse storage stops beating dense BLAS on a real engineering problem, publishing matrix size, fill-in, memory, and `timeit` curves.",
+    "Set up a SIL/PIL numerical equivalence harness for a `%#codegen` or C++ MEX module comparing embedded C output against double-precision MATLAB references.",
+    "Teach a lab seminar demonstrating the difference between a tiny residual (`||Ax - b||`) and actual forward error (`||x - x_true||`) using an ill-conditioned system."
+   ],
+   "signals": [
+    "Another researcher or lab reproduces your published figures and tests from a clean MATLAB session on the first try.",
+    "Your `matlab.unittest` suites catch tolerance regressions, dimension transposes, and FFT scaling mistakes automatically.",
+    "You diagnose slow MATLAB code directly from `profile(\"-memory\", \"on\")`, column-major stride rules, and `timeit` rather than guessing.",
+    "Maintainers of an open scientific MATLAB/Octave project have accepted your test or numerical fix.",
+    "Colleagues ask you to review conditioning (`cond`), sparse preconditioning, C++ MEX interfaces, and `%#codegen` readiness."
+   ],
+   "learn": [
+    {
+     "kind": "course",
+     "title": "Numerical Computing with MATLAB",
+     "part": "Full text (floating-point arithmetic, linear systems, interpolation, quadrature, ODEs, PDEs, FFT)",
+     "url": "https://www.mathworks.com/moler/chapters.html",
+     "by": "Cleve Moler"
+    },
+    {
+     "kind": "read",
+     "title": "Getting started with the C++ MEX API",
+     "part": "Interleaved complex arrays (-R2018a), zero-copy TypedArray moves, and error propagation",
+     "url": "https://www.mathworks.com/help/matlab/matlab_external/getting-started.html",
+     "by": "MathWorks"
+    },
+    {
+     "kind": "read",
+     "title": "MATLAB Official Documentation",
+     "part": "MATLAB Coder (%#codegen) rules, Parallel Computing parfor/gpuArray, and Toolbox Packaging",
+     "url": "https://www.mathworks.com/help/matlab/",
+     "by": "MathWorks"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Testing numerical code only on square matrices (e.g., 10×10). Square shapes mask transposed dimensions and wrong `sum(A, dim)` arguments; always include rectangular and singleton test cases.",
+   "Growing arrays inside loops (`y(k) = ...`) or inserting into sparse matrices element by element (`S(i,j) = v`). Both trigger quadratic memory copies; preallocate dense arrays with `zeros`/`NaN` and build sparse matrices from `(i, j, v)` triplets.",
+   "Solving linear systems with `inv(A) * b` or normal equations `(A'*A)\\(A'*b)`. Both sacrifice speed and numerical accuracy; use `A\\b`, `decomposition(A)`, or QR/SVD.",
+   "Timing the first call with `tic`/`toc` instead of `timeit`. First calls include JIT warmup and allocation noise; warm the function and measure with `timeit(@() ...)`.",
+   "Doubling every bin in a one-sided FFT amplitude spectrum. DC (index 1) and Nyquist (for even N) have no negative-frequency mirror and must not be multiplied by 2; verify total energy with Parseval's theorem."
+  ]
+ },
+ "lang:nim": {
+  "approach": "Nim gives you Python-like syntax backed by a systems compiler that emits readable C and gives you exact visibility into macros and memory ownership. Keep three compiler inspection switches in your muscle memory from week one: `--expandMacro:name` to see what templates and macros generate, `--expandArc:procName` to verify ARC/ORC moves and destructors, and `--nimcache:dir` to audit the emitted C loops. Work each stage by reading the official Nim Tutorials and Manual, practicing on Exercism and the lesson exercises, testing both valid calls and compile-time `not compiles(...)` rejections, and benchmarking `-d:release` carefully.",
+  "weekly": "6–8 h a week: three 1.5 h study sessions reading the Nim Tutorials/Manual and compiling small modules, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you inspect `--expandMacro`/`--expandArc` output and rebuild last week's hardest iterator, macro, or destructor exercise from memory.",
+  "totalHours": 225,
+  "stages": [
+   {
+    "hours": 30,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Nim tutorial, part I",
+      "part": "All sections: const/let/var, ranges, enums, sets, arrays/seqs, control flow, procs/funcs, UFCS, and modules",
+      "url": "https://nim-lang.org/docs/tut1.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "read",
+      "title": "Nim Official Language Manual",
+      "part": "Ordinal types, subranges (range[a..b]), sets (set[T]), procs/funcs, and module exports (*)",
+      "url": "https://nim-lang.org/docs/manual.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "watch",
+      "title": "Full Nim Programming Crash Course - Beginner to Advanced",
+      "part": "Opening sections on toolchain, types, sequences, procs, UFCS, and modules",
+      "url": "https://www.youtube.com/watch?v=n6R44lHYNBg",
+      "by": "Steve's teacher"
+     },
+     {
+      "kind": "do",
+      "title": "Exercism Nim Track",
+      "part": "First 15 exercises compiled with nim c and idiomatic UFCS/funcs",
+      "url": "https://exercism.org/tracks/nim",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install Nim 2.x (`choosenim` or package manager) and work through Nim tutorial, part I from start to finish, typing every example and compiling with `nim c -r`.",
+     "Read the Language Manual sections on `const` compile-time evaluation, `range[a..b]` checked subtypes, `set[T]` bitsets, and pure `func`; intentionally assign 150 to a `range[-40..125]` variable and put an `echo` inside a `func` so you see both compiler/runtime diagnostics.",
+     "Complete the first 15 exercises on the Exercism Nim track, using `std/`-prefixed imports, `std/strformat` `fmt\"...\"`, backwards indexing `^1`, and Uniform Function Call Syntax (UFCS).",
+     "Complete every stage 1 lesson practice item on this page, including a compile-time `const` 256-entry lookup table, a `block outer:` / `break outer` nested search, and splitting a program into an exported-`*` library module plus a `std/parseopt` CLI.",
+     "Build the stage checkpoint: a two-module Nim 2.x CLI using `std/parseopt` for flags, checked `range[...]` and `set[...]` validation, pure UFCS `func` transformations, and aligned `std/strformat` tables; verify a client module can import only `*`-exported symbols.",
+     "A week later, recreate the `std/parseopt` flag parser and checked subrange bounds test from a blank file without looking at your code, and explain aloud how `const`, `let`, and `var` differ."
+    ],
+    "doneWhen": [
+     "Your two-module checkpoint compiles cleanly with `nim c`, hides unexported helpers from callers, validates inputs via `range`/`set`, and prints aligned `std/strformat` columns.",
+     "Out-of-range numeric flags produce a readable error instead of silently wrapping.",
+     "You completed at least 15 Exercism Nim exercises using `std/` imports and pure `func` chains.",
+     "You can explain, without notes, `const` vs `let` vs `var`, UFCS, mandatory `discard`, and why Nim forbids implicit lossy float-to-int conversions."
+    ]
+   },
+   {
+    "hours": 45,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Nim tutorial, part II",
+      "part": "All sections: objects, ref objects, object variants, generics, iterators, and exceptions",
+      "url": "https://nim-lang.org/docs/tut2.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "read",
+      "title": "Nim Standard Library Documentation",
+      "part": "Module docs for std/tables, std/options, std/json, std/streams, std/sequtils, and std/unittest",
+      "url": "https://nim-lang.org/docs/lib.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "watch",
+      "title": "Nim for Beginners #23 Iterators",
+      "part": "Inline iterators vs closure iterators and zero-allocation streaming",
+      "url": "https://www.youtube.com/watch?v=avTodIhY5lc",
+      "by": "Kiloneie"
+     },
+     {
+      "kind": "do",
+      "title": "Exercism Nim Track",
+      "part": "10 medium exercises using openArray, object variants, generics, and std/tables",
+      "url": "https://exercism.org/tracks/nim",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read Nim tutorial, part II and build a 4-branch AST object variant (`case kind: ExprKind of ...`), drawing which fields exist per branch and testing `FieldDefect` on an invalid branch access.",
+     "Watch Nim for Beginners #23 Iterators and read the `std/tables`, `std/options`, `std/json`, and `std/unittest` docs; write both an inline iterator streaming matching lines from a file and a `{.closure.}` Fibonacci iterator passed into a generic `take()` helper.",
+     "Complete every stage 2 lesson practice item and 10 medium Exercism Nim exercises, including a zero-copy `openArray[float64]` sliding window tested on both static `array` and dynamic `seq` callers, `distinct` `Seconds`/`Meters` types with `{.borrow.}`, and `open()` + `defer: f.close()`.",
+     "Initialize a Nimble package (`src/` + `tests/`) and write a `std/unittest` suite exercising happy paths, `Option` `none` paths, malformed JSON (`expect(JsonParsingError)`), and `doAssert` invariants under both `--mm:orc` and `-d:release`.",
+     "Build the stage checkpoint: a Nimble-structured library and CLI combining `openArray` views, object variants, inline iterators, `CountTable`, `std/json` `.to(T)`, `defer` cleanup on failed reads, and a passing `nimble test` suite.",
+     "A week later, write an inline iterator over your tagged object variant from memory and explain aloud the difference between `CatchableError` and `Defect`, and between value `object` and `ref object`."
+    ],
+    "doneWhen": [
+     "`nimble test` passes cleanly from a fresh checkout under both default debug and `-d:release` modes.",
+     "Your `openArray` function accepts both fixed `array` and `seq` inputs without copying, and `Seconds + Meters` fails compilation.",
+     "Malformed JSON triggers clean error handling via `CatchableError` with `defer` closing the file handle.",
+     "You completed at least 10 medium Exercism Nim exercises and can explain inline vs closure iterators without notes."
+    ]
+   },
+   {
+    "hours": 65,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Nim tutorial, part III",
+      "part": "Templates (typed vs untyped, hygiene) and AST Macros",
+      "url": "https://nim-lang.org/docs/tut3.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "read",
+      "title": "Standard macros",
+      "part": "std/macros API: NimNode kinds, treeRepr, repr, quote do, error(..., node), and --expandMacro",
+      "url": "https://nim-lang.org/docs/macros.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "watch",
+      "title": "Metaprogramming in Nim #1 Introduction",
+      "part": "AST inspection with treeRepr, hygienic templates, and macro expansion",
+      "url": "https://www.youtube.com/watch?v=2EWLE-IFgGM",
+      "by": "Kiloneie"
+     },
+     {
+      "kind": "read",
+      "title": "Nim Official Language Manual",
+      "part": "Effect System ({.raises: [].}, {.gcsafe.}, tags), Compile-time VM (static:, staticRead), and Concurrency",
+      "url": "https://nim-lang.org/docs/manual.html",
+      "by": "Nim project"
+     }
+    ],
+    "steps": [
+     "Read the Language Manual's Effect System and Compile-time VM chapters; annotate a core module with `{.raises: [].}`, deliberately call a file-reading proc inside it to inspect the compiler's effect trace, and precompute a CRC-32 table at compile time with `const` + `static: doAssert sizeof(...)`.",
+     "Read Nim tutorial, part III and watch Metaprogramming in Nim #1; write a `withRetry` and a `safeMax` template, first demonstrating double evaluation of a side-effecting argument and then fixing it with a hygienic `let` binding.",
+     "Read the `std/macros` docs, print `treeRepr` on three sample AST shapes (literal, call, nested block), and write a macro generating a checked enum-lookup or unit-conversion table that rejects duplicate keys at compile time with `error(\"duplicate key\", node)`—verifying the exact expansion with `nim c --expandMacro:name`.",
+     "Complete the concurrency practice items: build an async TCP line echo/KV server with `std/asyncdispatch` + `std/asyncnet` (without blocking `std/os.sleep`), and a `--threads:on -d:release` multithreaded parallel hasher using `std/typedthreads` and `Channel[T]` verified `{.gcsafe.}`.",
+     "Build the stage checkpoint: a Nimble project combining a compile-time CRC/lookup table, a `{.raises: [].}` pure core, a custom AST macro verified by `--expandMacro`, and a concurrent async or multithreaded worker tested against a sequential oracle on empty and repeated messages.",
+     "A week later, corrupt one entry in your compile-time table or pass a side-effecting expression to your macro to verify your tests catch it, and explain from memory when to pick a `proc`, a `generic`, a `template`, or a `macro`."
+    ],
+    "doneWhen": [
+     "`nim c --expandMacro` confirms your macro generates clean code that evaluates side-effecting arguments once and rejects duplicate keys at compile time with accurate source locations.",
+     "Attempting to call a raising proc inside your `{.raises: [].}` core fails compilation cleanly.",
+     "Your concurrent worker/async server matches sequential output across empty and repeated payloads under `--threads:on -d:release`.",
+     "You can explain `typed` vs `untyped` template parameters, default gensym hygiene vs `{.inject.}`, and `{.gcsafe.}` without notes."
+    ]
+   },
+   {
+    "hours": 70,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Destructors and move semantics",
+      "part": "Full guide: ARC vs ORC, =destroy, =copy, =sink, =wasMoved, sink/lent, and --expandArc",
+      "url": "https://nim-lang.org/docs/destructors.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "read",
+      "title": "Nim Official Language Manual",
+      "part": "Foreign Function Interface (importc, exportc, header, cdecl, passL/passC, ptr/UncheckedArray)",
+      "url": "https://nim-lang.org/docs/manual.html#foreign-function-interface",
+      "by": "Nim project"
+     },
+     {
+      "kind": "read",
+      "title": "Compiler user guide",
+      "part": "--nimcache, -d:release vs -d:danger, --mm:arc/--mm:orc, nim js, --app:lib, and config.nims",
+      "url": "https://nim-lang.org/docs/nimc.html",
+      "by": "Nim project"
+     },
+     {
+      "kind": "read",
+      "title": "Nim Standard Library Documentation",
+      "part": "System memory helpers (getOccupiedMem, allocShared), NimScript config.nims, and nim doc --project",
+      "url": "https://nim-lang.org/docs/lib.html",
+      "by": "Nim project"
+     }
+    ],
+    "steps": [
+     "Read Destructors and move semantics end to end; implement a move-only RAII resource wrapper with `=copy {.error.}` and `=destroy`, pass it into a `sink` parameter, add a `static: doAssert not compiles(let b = a)` negative test, and run `nim c --expandArc:main` to verify zero copies and deterministic destruction.",
+     "Read the FFI manual section and wrap a small C library (e.g. `zlib` or `SQLite`) behind a move-only RAII Nim type via `{.importc, header, cdecl.}`, plus compile a Nim `--app:lib` shared library called from a 15-line C driver under ASan.",
+     "Read the Compiler user guide; compile a tight parsing/filter loop with `--nimcache:./cache -d:release`, read the emitted C loop inside `cache/`, compare `-d:release` vs `-d:danger` timings, and capture a Linux `perf stat` report.",
+     "Complete the remaining stage 4 lesson practice items: share one validator module across `nim c` and `nim js` using `when defined(js)` with identical test results, configure a project-local `config.nims` with debug/release/test tasks, and run `nim doc --project`.",
+     "Build the stage checkpoint: a Nimble/Atlas-packaged native CLI or parser generator featuring move-only ARC/ORC RAII handles verified by `--expandArc`, a C FFI binding or macro DSL guarded by `static: doAssert not compiles(...)`, `nimcache` C inspection notes, `perf` benchmarks, and a test matrix passing under `--mm:orc`, `--mm:arc`, and `-d:release`.",
+     "A week later, trace an early-return path through your `--expandArc` dump from memory to confirm the handle destroys exactly once on every branch, and explain when `--mm:arc` beats `--mm:orc`."
+    ],
+    "doneWhen": [
+     "`static: doAssert not compiles(...)` confirms copying your move-only handle fails compilation, and `--expandArc` shows deterministic single destruction on both normal and early-return paths.",
+     "Your C FFI wrapper (and `--app:lib` C driver under ASan) passes with zero leaks or memory errors.",
+     "Your `nimcache` inspection and `perf stat` benchmark record exact compiler flags, `-d:release` vs `-d:danger` timings, and emitted C loop behavior.",
+     "`config.nims` builds cleanly under `--mm:orc`, `--mm:arc`, and `-d:release`, and `nim doc --project` generates clean HTML docs."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Nim engineer climbs the abstraction ladder deliberately (`proc` → `generic` → `template` → `macro`), verifies ARC/ORC lifetime hooks with `--expandArc` and C codegen in `nimcache`, writes leak-free C/C++ FFI wrappers, and ships multi-backend Nimble/Atlas packages.",
+   "steps": [
+    "Publish and maintain a Nimble/Atlas package with a documented supported Nim version matrix, `nim doc --project` docs, `nph`/`nimpretty` formatting, and CI testing `--mm:orc`, `--mm:arc`, and `-d:release`.",
+    "Read and annotate two standard-library modules (`std/macros`, `std/tables`, or `std/json`) alongside their `--expandMacro` and `--expandArc` expansions.",
+    "Get pull requests or minimized regression tests merged into `nim-lang/Nim`, `status-im/nim-chronos`, `arnetheduck/nim-results`, or another major Nim library.",
+    "Read *Mastering Nim* (Andreas Rumpf) to deepen understanding of ARC/ORC cursor/sink inference, type classes, and compiler design.",
+    "Profile a real Nim hot path with `perf` and `nimcache` C inspection, eliminating an unexpected copy or heap allocation and publishing the before/after `--expandArc` diff.",
+    "Mentor on the Exercism Nim track or review community PRs for macro hygiene, missing `not compiles(...)` negative tests, and `-d:danger` misuse.",
+    "Write a blog post or give a talk walking through building a move-only C FFI wrapper verified by `--expandArc` and ASan."
+   ],
+   "signals": [
+    "You read `--expandArc`, `--expandMacro`, and `nimcache` C files comfortably to diagnose copies, AST mismatches, or missed C optimizations.",
+    "Your APIs guard ownership and DSL invariants with `static: doAssert not compiles(...)` negative tests.",
+    "Your packages build cleanly across `--mm:orc`, `--mm:arc`, and `-d:release` (and static musl Linux binaries when shipping CLIs).",
+    "Maintainers of `nim-lang/Nim` or active Nimble libraries have merged your PRs or regression tests.",
+    "Other Nim developers ask you to review macros, `{.raises.}` effect annotations, and C/C++ interop lifetimes."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Destructors and move semantics",
+     "part": "Cursor inference, =wasMoved, sink optimization, and custom allocators under ARC/ORC",
+     "url": "https://nim-lang.org/docs/destructors.html",
+     "by": "Nim project"
+    },
+    {
+     "kind": "read",
+     "title": "Compiler user guide",
+     "part": "nimcache C inspection, --profiler:on compile-time profiling, cross-compilation, and musl static linking",
+     "url": "https://nim-lang.org/docs/nimc.html",
+     "by": "Nim project"
+    },
+    {
+     "kind": "read",
+     "title": "Standard macros",
+     "part": "Complex AST transformations, getImpl/getTypeInst introspection, and compile-time error reporting",
+     "url": "https://nim-lang.org/docs/macros.html",
+     "by": "Nim project"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Developing or testing only with `-d:danger`. `-d:danger` disables range, index, and overflow checks, hiding real bugs until production; run your full test suite in debug and `-d:release` first.",
+   "Writing a macro that pattern-matches one exact `treeRepr` shape without testing equivalent Nim syntax (UFCS calls, command syntax, blocks). Save multiple `treeRepr` fixtures and keep macros small.",
+   "Forgetting to bind template arguments into a local `let` variable. Because templates substitute ASTs, calling `safeMax(expensive(), y)` evaluates `expensive()` twice unless captured once.",
+   "Confusing value `object` with heap `ref object`. Assigning a `ref object` aliases the same heap instance while assigning an `object` copies/moves values; choose explicitly and verify with tests.",
+   "Jumping straight to AST macros before checking if a `proc`, `generic`, `inline iterator`, or `template` solves the problem. Macros are hardest to debug and slow down compilation."
+  ]
+ },
+ "lang:pascal": {
+  "approach": "Modern Object Pascal with Free Pascal (`fpc`) compiles in milliseconds and gives you industrial-grade runtime safety when you turn the right switches on: always compile development builds with `fpc -g -gl -gh -Cr -Co` (`{$mode objfpc}{$H+}`) so range errors, overflows, and memory leaks (`heaptrc`) report exact file and line numbers immediately. Work each stage by reading Modern Object Pascal Introduction and the Free Pascal Reference Guide, doing Exercism and lesson exercises with `heaptrc` reporting `0 unfreed memory blocks`, and verifying binary layouts, C FFI, and FPCUnit suites as you build each checkpoint.",
+  "weekly": "6–7 h a week: three 1.5 h study sessions reading Modern Object Pascal Introduction and FPC docs while compiling units with `fpc -gl -gh -Cr -Co`, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you inspect `heaptrc`/`-al` outputs and rebuild last week's hardest stream, interface, or record exercise from memory.",
+  "totalHours": 235,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Modern Object Pascal Introduction for Programmers",
+      "part": "Basics, {$mode objfpc}{$H+}, scalar types, sets, control flow, procedures/functions, and strings",
+      "url": "https://castle-engine.io/modern_pascal",
+      "by": "Michalis Kamburelis"
+     },
+     {
+      "kind": "course",
+      "title": "Learn Pascal",
+      "part": "Fundamental chapters on program structure, enumerations, sets, case ranges, and parameter modes",
+      "url": "https://www.taoyue.com/tutorials/pascal/",
+      "by": "Tao Yue"
+     },
+     {
+      "kind": "read",
+      "title": "TryStrToInt",
+      "part": "Safe non-throwing parsing in SysUtils alongside Format, Trim, and SplitString",
+      "url": "https://www.freepascal.org/docs-html/rtl/sysutils/trystrtoint.html",
+      "by": "Free Pascal project"
+     },
+     {
+      "kind": "do",
+      "title": "Free Pascal practice track",
+      "part": "First 15 exercises on Exercism compiled with {$mode objfpc}{$H+} and -gl -Cr -Co",
+      "url": "https://exercism.org/tracks/free-pascal",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Install Free Pascal (`fpc`) and work through the opening chapters of Modern Object Pascal Introduction and Learn Pascal; intentionally omit `{$H+}` once and assign a 300-character string to witness the 255-byte `ShortString` truncation trap firsthand, then keep `{$mode objfpc}{$H+}` in every file.",
+     "Read the Free Pascal Reference Guide (`https://downloads.freepascal.org/fpc/docs-pdf/ref.pdf`) on subranges (`0..100`), `Currency`, enumerations, and native bitsets (`set of TEnum`), compiling with `fpc -gl -Cr -Co` and confirming that assigning 105 to `0..100` raises `ERangeError`.",
+     "Read the `SysUtils.TryStrToInt` documentation and complete the first 15 exercises on Exercism's Free Pascal track, practicing `const`, `var`, and `out` parameter modes and parenthesizing compound boolean expressions (`(a > 0) and (b < 10)`).",
+     "Complete every stage 1 lesson practice item on this page, including Unix permissions via `set of TPerm` (`in`, `+`, `*`, `-`), a `case` range character tokenizer, and a CSV-line parser using `TryStrToInt` and `Format`.",
+     "Build the stage checkpoint: a Free Pascal CLI compiled with `fpc -gl -Cr -Co` that reads an operational-code fixture, classifies codes with enumerations, sets, and `case` ranges, validates numeric columns with `TryStrToInt`, and prints an aligned summary table without crashing on bad lines.",
+     "A week later, from a blank file, write an overloaded `Clamp` function and a `set of TPerm` missing-permissions check, and explain aloud why `and`/`or` bind tighter than `=`/`<` in Pascal."
+    ],
+    "doneWhen": [
+     "Your operational-code CLI compiles cleanly with `fpc -gl -Cr -Co`, validates bad numeric lines via `TryStrToInt`, and prints aligned `Format` reports.",
+     "Your subrange test raises `ERangeError` on out-of-bounds values and your `{$H+}` `AnsiString` test handles >255-character strings without truncation.",
+     "You completed at least 15 exercises on Exercism's Free Pascal track.",
+     "You can explain, without notes, `ShortString` vs `AnsiString`, `const`/`var`/`out` parameters, and Pascal boolean operator precedence."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Modern Object Pascal Introduction for Programmers",
+      "part": "Units (interface/implementation), Arrays, Advanced Records, Exceptions (try/finally), and Generics.Collections",
+      "url": "https://castle-engine.io/modern_pascal",
+      "by": "Michalis Kamburelis"
+     },
+     {
+      "kind": "read",
+      "title": "TStream",
+      "part": "TStream polymorphic ReadBuffer/WriteBuffer, TFileStream, TMemoryStream, and TStringList",
+      "url": "https://www.freepascal.org/docs-html/rtl/classes/tstream.html",
+      "by": "Free Pascal project"
+     },
+     {
+      "kind": "watch",
+      "title": "Arrays in Pascal (Swinburne CodeCasts - Introduction to Programming in Pascal 5.1)",
+      "part": "Static bounds (Low/High), dynamic arrays, and array parameter passing",
+      "url": "https://www.youtube.com/watch?v=BrZKt_bW20g",
+      "by": "Swinburne Commons"
+     },
+     {
+      "kind": "watch",
+      "title": "File I/O in Pascal: Writing and Reading Text Files",
+      "part": "Deterministic file lifecycle and safe reading patterns before moving to TStream",
+      "url": "https://www.youtube.com/watch?v=Nj_Szf5DTEA",
+      "by": "Silver Pascal Coder"
+     }
+    ],
+    "steps": [
+     "Read Modern Object Pascal Introduction on units (`interface`/`implementation`, `initialization`/`finalization`), static vs dynamic arrays, and `{$modeswitch advancedrecords}`; write a short test demonstrating dynamic array aliasing (`B := A`) versus `B := Copy(A)`.",
+     "Watch Arrays in Pascal and build an open-array (`array of Integer`) binary search and histogram that accepts both 1-based static arrays and 0-based dynamic arrays via `Low`/`High`.",
+     "Read the `TStream` RTL documentation and File I/O in Pascal; build a stream-agnostic binary key-value codec tested in memory with `TMemoryStream` and on disk with `TFileStream`, using nested `try ... finally` blocks (always calling `Create` OUTSIDE `try`) verified under `fpc -gh`.",
+     "Complete the remaining stage 2 lesson practice items: implement an immutable `TVec2` or `TRational` advanced record with `+`/`-`/`=` operators, and a word-frequency index using `Generics.Collections` (`specialize TDictionary<string, Int64>` and `TList`) reporting `0 unfreed memory blocks` under `-gh`.",
+     "Build the stage checkpoint: a multi-unit Free Pascal CLI using advanced records, open arrays, `TFileStream`/`TMemoryStream`, `Generics.Collections` `TDictionary`, and nested `try ... finally` resource guards reporting zero leaks under `fpc -g -gl -gh -Cr -Co`.",
+     "A week later, deliberately raise an exception mid-copy while two `TFileStream`s are open under `-gh` to confirm zero leaked bytes, and explain from memory why `Create` must happen before `try`."
+    ],
+    "doneWhen": [
+     "Running your multi-unit checkpoint under `fpc -g -gl -gh -Cr -Co` finishes with `heaptrc` reporting `0 unfreed memory blocks` on both normal and forced-exception runs.",
+     "Your open-array functions handle both 1-based static and 0-based dynamic arrays cleanly using `Low`/`High`.",
+     "Your `TStream` binary codec round-trips identically on `TMemoryStream` and `TFileStream`.",
+     "You can explain dynamic array aliasing vs `Copy(A)`, `TObjectList` `OwnsObjects`, and why `with` causes shadowing bugs without notes."
+    ]
+   },
+   {
+    "hours": 65,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Modern Object Pascal Introduction for Programmers",
+      "part": "Classes, Virtual/Override, Interfaces (COM vs CORBA), Procedural Types & Events, and FCL/Lazarus",
+      "url": "https://castle-engine.io/modern_pascal",
+      "by": "Michalis Kamburelis"
+     },
+     {
+      "kind": "read",
+      "title": "TThread",
+      "part": "TThread.Execute, Terminated, TCriticalSection, TThread.Queue vs Synchronize, and cthreads on Unix",
+      "url": "https://www.freepascal.org/docs-html/rtl/classes/tthread.html",
+      "by": "Free Pascal project"
+     },
+     {
+      "kind": "read",
+      "title": "Lazarus & Free Pascal Wiki",
+      "part": "Articles on fpjson, SQLDB Tutorial, Lazarus LCL / lazbuild, and Multithreaded Application Tutorial",
+      "url": "https://wiki.freepascal.org/",
+      "by": "Free Pascal & Lazarus community"
+     },
+     {
+      "kind": "watch",
+      "title": "Delphi Pascal Programming",
+      "part": "Object Pascal classes, properties, inheritance, interfaces, and event-driven patterns",
+      "url": "https://www.youtube.com/watch?v=i6LjnHNLzUU",
+      "by": "Derek Banas"
+     }
+    ],
+    "steps": [
+     "Read Modern Object Pascal Introduction on classes (`virtual`, `override`, `inherited`, `FreeAndNil`, `class of TBase` factories) and COM vs CORBA interfaces; build a `TExporter` hierarchy with a class-reference factory and an `IStorage` `TInterfacedObject` service verified leak-free under `-gh`.",
+     "Implement `OnProgress` and `OnError` method-pointer (`of object`) events on a file scanner, guarding invocation with `Assigned(FOnEvent)` and testing clean cancellation via a `var Cancel: Boolean` parameter.",
+     "Read the `TThread` RTL reference and the Wiki Multithreaded Application Tutorial; add `{$IFDEF UNIX}cthreads,{$ENDIF}` as the very first unit in the `.lpr` `uses` clause and build a cancellable background directory-hashing `TThread` marshaling progress via `TThread.Queue`.",
+     "Read the Wiki guides on `fpjson`, `SQLDB`, and `lazbuild`; parse a JSON config with `GetJSON` (freeing the returned `TJSONData` in `try ... finally`), insert filtered records into SQLite with parameterized `SQLDB` queries, and structure a headless-buildable Lazarus project keeping domain logic outside the form unit.",
+     "Build the stage checkpoint: a multi-unit Object Pascal application combining polymorphic `TExporter`/domain classes, COM-interface dependency injection, an event-emitting background `TThread` with clean shutdown, `fpjson` config loading, and zero leaks under `heaptrc`.",
+     "A week later, explain without notes why mixing a class reference (`TMyObj`) and a COM interface reference (`IMyIntf`) to the same `TInterfacedObject` causes double-free crashes, and why `TThread.Queue` avoids form-close deadlocks that `Synchronize` can trigger."
+    ],
+    "doneWhen": [
+     "Your checkpoint builds cleanly (`fpc` / `lazbuild`), runs its background `TThread`, cancels cleanly mid-run without deadlocking on `WaitFor`, and reports `0 unfreed memory blocks` under `-gh`.",
+     "Your class-reference factory instantiates subclasses dynamically by name and frees them cleanly via `FreeAndNil`.",
+     "Your `fpjson` loader frees every parsed `TJSONData` tree even on validation errors, and your `SQLDB` writes use bound parameters.",
+     "You can explain COM vs CORBA interfaces, `TComponent` owner trees, and why `cthreads` must be first in `uses` on Unix without notes."
+    ]
+   },
+   {
+    "hours": 75,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Using heaptrc",
+      "part": "Whole page: -gh leak call stacks, HaltOnNotReleased for CI, and KeepReleased use-after-free checks",
+      "url": "https://www.freepascal.org/docs-html/rtl/heaptrc/usage.html",
+      "by": "Free Pascal project"
+     },
+     {
+      "kind": "read",
+      "title": "User's guide",
+      "part": "Compiler switches (-O3, -CX -XX -Xs smartlinking, -al assembly output, -T/-P cross-compilation, fpc.cfg)",
+      "url": "https://downloads.freepascal.org/fpc/docs-pdf/user.pdf",
+      "by": "Free Pascal project"
+     },
+     {
+      "kind": "read",
+      "title": "Reference guide",
+      "part": "Packed/bitpacked records, external C calling conventions (cdecl/stdcall), ctypes, and shared libraries",
+      "url": "https://downloads.freepascal.org/fpc/docs-pdf/ref.pdf",
+      "by": "Free Pascal project"
+     },
+     {
+      "kind": "read",
+      "title": "Lazarus & Free Pascal Wiki",
+      "part": "Articles on FPCUnit (fpcunitconsolerunner), Cross compiling, and Endianness (LEtoN/BEtoN)",
+      "url": "https://wiki.freepascal.org/",
+      "by": "Free Pascal & Lazarus community"
+     }
+    ],
+    "steps": [
+     "Read Using `heaptrc`; intentionally leak one `TStringList` and trigger a subrange overflow under `fpc -g -gl -gh -Cr -Co`, trace the exact source line from the `heaptrc` backtrace, fix both, and enable `HaltOnNotReleased := True` so CI fails on any leak.",
+     "Read the Reference Guide on `packed record`, `SizeOf`, `LEtoN`/`BEtoN`, and C `external cdecl` bindings; build a portable BMP or PNG chunk-header decoder rejecting corrupt magic bytes and truncated streams, plus bind two `libm`/`zlib` functions via `ctypes` and export a tiny Pascal `.so` called from a 10-line C host.",
+     "Read the User's guide on optimization and smartlinking; compile a tight parsing or math kernel with `fpc -O1` vs `fpc -O3 -al`, inspect the annotated `.s` assembly file for inlining and register allocation, and measure binary size before and after `-CX -XX -Xs`.",
+     "Read the Wiki on FPCUnit and `lazbuild`; configure separate debug (`-g -gl -gh -Cr -Co`) and release (`-O3 -CX -XX -Xs`) build modes in `.lpi` or `fpc.cfg` and write a console `FPCUnit` test suite (`fpcunitconsolerunner`).",
+     "Build the stage checkpoint: an FPCUnit-tested, `heaptrc` (`HaltOnNotReleased := True`) leak-free Free Pascal native utility featuring portable `packed record` binary decoding with `BEtoN`/`LEtoN`, C FFI or SQLDB persistence, `-al` assembly inspection notes, and reproducible debug/release builds.",
+     "A week later, run your console FPCUnit binary from a clean build directory, verify zero leaks and golden-file parity, and explain from memory why unaligned pointer dereferences into a `packed record` fault on strict ARM targets."
+    ],
+    "doneWhen": [
+     "Your console `FPCUnit` runner passes all tests with `HaltOnNotReleased := True` under `-gh` (0 leaked blocks).",
+     "Your `packed record` BMP/PNG decoder matches known byte fixtures via `BEtoN`/`LEtoN` and rejects truncated or corrupt headers cleanly.",
+     "Your Pascal `.so` shared library runs cleanly from a C host driver and your `ctypes`/`external cdecl` binding matches reference results.",
+     "Your build report records debug vs `-O3 -CX -XX -Xs` binary sizes, runtime benchmarks, and annotated `-al` assembly observations."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Object Pascal / Free Pascal engineer ships fast, zero-leak native desktop and CLI binaries across Linux, Windows, and macOS, reads FPC `-al` assembly and RTL source comfortably, enforces deterministic `try/finally` and `heaptrc` discipline in CI, and interfaces seamlessly with C libraries and legacy Delphi codebases.",
+   "steps": [
+    "Ship and maintain a cross-platform Free Pascal / Lazarus utility or library with reproducible debug/release `lazbuild` modes, console `FPCUnit` CI, and `heaptrc` `HaltOnNotReleased` enforcement.",
+    "Read and annotate two Free Pascal RTL/FCL units (such as `classes/streams.inc`, `fpjson.pp`, or `generics.collections.pas`) to see idiomatic memory management and cross-platform `{$IFDEF}` hygiene.",
+    "Get a bug fix, unit test, or documentation improvement merged into Free Pascal (`gitlab.com/freepascal.org/fpc/source`), Lazarus, Castle Game Engine, or the Free Pascal Wiki.",
+    "Read *Object Pascal Handbook* (Marco Cantù) and *Algorithms + Data Structures = Programs* (Niklaus Wirth) to connect modern Object Pascal idioms with Pascal's original clarity.",
+    "Build and verify a real cross-compilation pipeline (for example Linux x86_64 compiling a Windows or ARM64 binary via `fpc -T -P` / `fpcupdeluxe`) with automated smoke tests.",
+    "Mentor on Exercism's Free Pascal track or review Object Pascal code for `ShortString` omissions, missing `try/finally` guards, and COM-interface reference-count traps.",
+    "Write a technical guide or give a talk walking through hunting a subtle leak with `heaptrc` + `KeepReleased` or profiling FPC `-O3 -al` assembly."
+   ],
+   "signals": [
+    "Your CI fails automatically if a single byte leaks (`HaltOnNotReleased := True`) or a range check triggers under `-Cr -Co`.",
+    "You read FPC `-al` assembly output and RTL unit sources effortlessly when diagnosing performance or ABI bugs.",
+    "You keep Lazarus LCL forms thin, pushing all domain logic into headless `FPCUnit`-tested units.",
+    "Maintainers of Free Pascal, Lazarus, Castle Game Engine, or the Wiki have accepted your fixes or tests.",
+    "Teammates ask you to untangle circular `uses` graphs, C FFI `h2pas` headers, and `{$mode delphi}` legacy migrations."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "Free Pascal Official Documentation & Manuals",
+     "part": "Programmer's Guide (memory layout, assembler, cross-compiling) and RTL/FCL reference",
+     "url": "https://www.freepascal.org/docs.html",
+     "by": "Free Pascal project"
+    },
+    {
+     "kind": "read",
+     "title": "Using heaptrc",
+     "part": "Advanced KeepReleased, QuickTrace, and CI leak-gating workflows",
+     "url": "https://www.freepascal.org/docs-html/rtl/heaptrc/usage.html",
+     "by": "Free Pascal project"
+    },
+    {
+     "kind": "read",
+     "title": "Lazarus IDE Homepage",
+     "part": "LCL architecture, widgetset targets (GTK/Qt/Win32/Cocoa), and lazbuild automation",
+     "url": "https://www.lazarus-ide.org/",
+     "by": "Lazarus team"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Forgetting `{$mode objfpc}{$H+}` at the top of a unit or program. Without `{$H+}`, `string` silently defaults to 255-byte `ShortString` and truncates longer text without error.",
+   "Calling `Obj := TMyClass.Create;` INSIDE the `try` block instead of immediately BEFORE `try ... finally Obj.Free; end;`. If the constructor throws, `Obj` is unassigned and `finally` crashes calling `Free` on garbage.",
+   "Mixing raw object variables (`TMyImpl`) and COM interface variables (`IMyIntf`) pointing to the same `TInterfacedObject`. Reference counting frees the object when the last interface drops, leaving the object variable dangling.",
+   "Omitting `cthreads` as the very first unit in the `.lpr` `uses` list on Linux/macOS. Threaded programs compile without it and crash immediately at runtime when creating a `TThread`.",
+   "Using `with Obj do` across multiple objects or long blocks. A newly added field or property silently shadows a local variable with zero compiler warnings; use a short local variable alias instead."
+  ]
+ },
+ "lang:perl": {
+  "approach": "Modern Perl (`use v5.36;` or newer) is a clean, expressive Unix and text-engineering language—nothing like 1990s Perl 4 scripts—once you make scalar vs list context, references, and `perldoc` second nature. Put `use v5.36;` (which enables `strict`, `warnings`, `say`, and subroutine signatures) at the top of every file, run `perl -c` and `prove -lr t/` continuously, and inspect tricky data structures or regexes directly with `Data::Dumper`, `use re 'debug'`, and `perl -MO=Concise`. Work each stage by reading Perldoc tutorials and Perl Maven, practicing on Exercism and the lesson exercises, and building modular `lib/` + `t/` checkpoints tested with `Test2::V0`.",
+  "weekly": "6–7 h a week: three 1.5 h study sessions reading Perldoc tutorials (`perldata`, `perlreftut`, `perlretut`, `perlunitut`, `perlguts`) and typing every script with `use v5.36;`, two 1 h practice sessions on Exercism and the lesson exercises, and one 1 h review where you run `perlcritic`, `Devel::NYTProf`, or `B::Concise` and rewrite last week's hardest regex or reference exercise from memory.",
+  "totalHours": 245,
+  "stages": [
+   {
+    "hours": 35,
+    "learn": [
+     {
+      "kind": "course",
+      "title": "Perl Tutorial",
+      "part": "Modern Perl basics: scalars, arrays, hashes, context, loops, and files",
+      "url": "https://perlmaven.com/perl-tutorial",
+      "by": "Gábor Szabó"
+     },
+     {
+      "kind": "read",
+      "title": "perldata",
+      "part": "Variable types ($/@/%), scalar vs list vs void context, slices, and type semantics",
+      "url": "https://perldoc.perl.org/perldata",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "read",
+      "title": "perlopentut",
+      "part": "Three-argument open, lexical filehandles, $!, autodie, and safe file loops",
+      "url": "https://perldoc.perl.org/perlopentut",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "do",
+      "title": "Perl practice track",
+      "part": "First 15 exercises on Exercism written with use v5.36;",
+      "url": "https://exercism.org/tracks/perl5",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Verify your Perl version (`perl -v`, ideally 5.36+) and work through Perl Maven's Perl Tutorial alongside `perldata`, putting `use v5.36;` in every file and running `perl -c` after every edit.",
+     "Test scalar vs list context live by comparing `reverse`, `localtime`, and `@array` inside scalar assignment, list assignment, and `say`, and contrast numeric (`==`, `<=>`) vs string (`eq`, `cmp`) operators plus `//` defined-or.",
+     "Read `perlopentut` end to end; rewrite a file-summing task both as a standalone script using three-argument `open my $fh, '<', $path` + `autodie` and as an equivalent `perl -lane` one-liner.",
+     "Complete the first 15 exercises on Exercism's `perl5` track and every stage 1 lesson practice item on this page, including a word-frequency counter demonstrating `exists` vs `defined` and a labeled `last OUTER` 2D matrix search.",
+     "Build the stage checkpoint: a `use v5.36;` CLI script with three-argument `open` that parses an Nginx/Apache access log, counts HTTP status classes and top 10 URLs, skips malformed lines cleanly without warnings, and passes `perl -c`.",
+     "A week later, close your notes and predict what `my $x = @arr;`, `my ($x) = @arr;`, `say scalar localtime;`, and `say localtime;` each produce, then write a `perl -lane` column-summing one-liner from memory."
+    ],
+    "doneWhen": [
+     "Your Nginx/Apache log parser runs under `use v5.36;` with zero warnings, handles malformed lines cleanly, matches a hand tally of status classes/top 10 URLs, and passes `perl -c`.",
+     "You completed at least 15 exercises on Exercism's Perl 5 track.",
+     "You can explain, without notes, scalar vs list context, `==` vs `eq`, `exists` vs `defined`, and why three-argument `open` with lexical filehandles beats legacy two-argument `open`.",
+     "You can write an equivalent `perl -lane` one-liner for a multi-line column aggregation script."
+    ]
+   },
+   {
+    "hours": 50,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "perlreftut",
+      "part": "Whole tutorial: references (\\), anonymous [...]/[...], arrow ->, postfix ->@*, and nested structures",
+      "url": "https://perldoc.perl.org/perlreftut",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "course",
+      "title": "Perl regular expressions tutorial",
+      "part": "m//, s///, /xms modifiers, /r non-destructive substitution, named captures (?<name>...) and %+",
+      "url": "https://perldoc.perl.org/perlretut",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Perldoc (Official Perl documentation)",
+      "part": "List::Util, Exporter (@EXPORT_OK), Data::Dumper, and Test2::V0 / prove",
+      "url": "https://perldoc.perl.org/",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "do",
+      "title": "Perl practice track",
+      "part": "10 medium exercises using references, closures, regex /xms pipelines, and Test2::V0",
+      "url": "https://exercism.org/tracks/perl5",
+      "by": "Exercism"
+     }
+    ],
+    "steps": [
+     "Read `perlreftut` end to end; build a word-to-line-numbers inverted index using references, inspect it with `Data::Dumper`, and write a test demonstrating how a deep `exists` check avoids unintended autovivification.",
+     "Read `perlretut` focusing on `/xms`, `/r`, and named captures (`(?<key>...)` via `%+`), then parse a stream of `key=value` log lines containing quoted values with spaces into hashrefs using a readable, commented `/x` regex.",
+     "Read the Perldoc pages for `List::Util`, `Exporter`, and `Test2::V0` (and search `Test2::V0` on MetaCPAN `https://metacpan.org/`); implement a `memoize($coderef)` closure, a Schwartzian transform sorting files by `-s` size with one `stat` per path, and extract reusable code into `lib/MyApp/Parser.pm` with `@EXPORT_OK` and a `cpanfile`.",
+     "Complete all remaining stage 2 lesson practice items and 10 medium Exercism Perl 5 exercises, verifying error handling with `Carp::croak`, `try`/`catch` (or `Try::Tiny`), and `Test2::V0` `dies { ... }` assertions run via `prove -lvr t/`.",
+     "Build the stage checkpoint: a multi-module Perl CLI with `lib/`, `t/`, and `cpanfile` that converts CSV logs into filtered JSONL using references, postfix dereferencing, commented `/x` named-capture regexes, and a passing `prove -lr t/` `Test2::V0` suite covering empty and malformed inputs.",
+     "A week later, from a blank file, write a Schwartzian transform and a commented `/x` regex with named captures, and explain aloud why `eval { ... }; if ($@)` can lose `$@` if a destructor runs its own `eval`."
+    ],
+    "doneWhen": [
+     "`prove -lvr t/` passes all `Test2::V0` assertions (valid records, empty lines, and `dies { ... }` malformed inputs) in your `lib/` + `t/` checkpoint.",
+     "Your inverted-index test proves deep lookups do not autovivify intermediate hash keys.",
+     "Your regexes use `/x` formatting and named captures (`%+`) cleanly without mutating original strings (using `/r` where appropriate).",
+     "You completed at least 10 medium Exercism Perl 5 exercises and can explain `@EXPORT_OK`, `cpanfile`, and the Schwartzian transform without notes."
+    ]
+   },
+   {
+    "hours": 70,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "perlunitut",
+      "part": "Whole tutorial: decoded character strings vs raw UTF-8 bytes, Encode, PerlIO :encoding(UTF-8), and use utf8",
+      "url": "https://perldoc.perl.org/perlunitut",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "read",
+      "title": "Mojolicious documentation",
+      "part": "Mojolicious::Lite routing, Mojo::IOLoop non-blocking I/O, and Mojo::UserAgent",
+      "url": "https://docs.mojolicious.org/",
+      "by": "Mojolicious project"
+     },
+     {
+      "kind": "read",
+      "title": "Mojolicious testing guide",
+      "part": "Test::Mojo endpoint assertions (get_ok, post_ok, status_is, json_is) and DB/app integration",
+      "url": "https://docs.mojolicious.org/Mojolicious/Guides/Testing",
+      "by": "Mojolicious project"
+     },
+     {
+      "kind": "read",
+      "title": "MetaCPAN",
+      "part": "POD docs for Moo, Moo::Role, Type::Tiny, DBI (RaiseError + placeholders), and Scalar::Util::weaken",
+      "url": "https://metacpan.org/",
+      "by": "CPAN community"
+     }
+    ],
+    "steps": [
+     "Read `perlunitut` twice so the decode-at-input / encode-at-output boundary is permanent; write a script normalizing NFD and NFC UTF-8 filenames via `Unicode::Normalize::NFC`, counting `\\X` grapheme clusters vs UTF-8 bytes, and asserting zero mojibake on round-trip.",
+     "Read the MetaCPAN docs for `Moo`, `Moo::Role`, `Type::Tiny`, and `Scalar::Util::weaken`; implement a rate limiter twice (with `Moo` + role, and with `feature 'class'` or blessed hashrefs), and build a doubly-linked tree with a `DESTROY` log proving reference cycles leak until `weaken()` is added.",
+     "Inspect catastrophic regex backtracking (ReDoS) by running `use re 'debug'` on a naive nested quantifier against a 30-character failing input, then rewrite it with atomic groups `(?>...)` or possessive quantifiers (`++`, `*+`) and compare step counts.",
+     "Read Mojolicious docs, the Mojolicious testing guide, and `DBI` docs (`RaiseError => 1`, `?` placeholders); build a bounded 4-worker command runner using list-form `open '-|'` / `IPC::Open3` or `Mojo::IOLoop` (never shell-interpolated `system`), capturing stdout/stderr and non-zero exit codes separately.",
+     "Build the stage checkpoint: a non-blocking `Mojolicious` HTTP service backed by `DBI`/SQLite (with parameterized queries and transactions) that stores UTF-8 records safely, validates payloads with `Moo` or `Type::Tiny`, and passes `Test::Mojo` integration tests checking 200, 400, and 404 responses.",
+     "A week later, explain from memory what `use utf8;` does (and does NOT do), why Perl's reference-counting GC needs `Scalar::Util::weaken`, and why list-form `system`/`open '-|'` prevents shell injection."
+    ],
+    "doneWhen": [
+     "`Test::Mojo` passes all 200, 400, and 404 integration checks against your `DBI`/SQLite Mojolicious service, including round-tripping multi-byte Unicode / emoji payloads without mojibake.",
+     "Your `use re 'debug'` experiment documents the exact step-count collapse from switching a backtracking quantifier to atomic/possessive matching.",
+     "Your doubly-linked tree test proves `DESTROY` runs deterministically for every node once `weaken()` breaks the parent-child cycle.",
+     "Your concurrent worker runner captures stdout/stderr and exit codes cleanly using list-form subprocess execution with zero shell interpolation."
+    ]
+   },
+   {
+    "hours": 80,
+    "learn": [
+     {
+      "kind": "read",
+      "title": "Devel::NYTProf",
+      "part": "Profiling with perl -d:NYTProf, nytprofhtml flame/subroutine reports, and hotspot tuning",
+      "url": "https://metacpan.org/pod/Devel::NYTProf",
+      "by": "Devel::NYTProf authors"
+     },
+     {
+      "kind": "read",
+      "title": "perlguts",
+      "part": "SV/IV/NV/PV/RV structures, REFCNT, COW strings, Devel::Peek::Dump, and B::Concise optrees",
+      "url": "https://perldoc.perl.org/perlguts",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "read",
+      "title": "perlxstut",
+      "part": "XS architecture, xsubpp, typemaps, ExtUtils::MakeMaker, and comparing with FFI::Platypus",
+      "url": "https://perldoc.perl.org/perlxstut",
+      "by": "Perl documentation contributors"
+     },
+     {
+      "kind": "read",
+      "title": "MetaCPAN",
+      "part": "POD docs for FFI::Platypus, Benchmark::cmpthese, Perl::Critic, PPI, and Plack/Starman",
+      "url": "https://metacpan.org/",
+      "by": "CPAN community"
+     }
+    ],
+    "steps": [
+     "Read `perlguts` on SV layouts and COW buffers; run `perl -MO=Concise,-exec` on two tight loops (constant expressions vs method calls) and inspect `Devel::Peek::Dump` flags and `REFCNT` on strings and references.",
+     "Read the `Devel::NYTProf` documentation, profile your log parser with `perl -d:NYTProf`, generate the report via `nytprofhtml`, optimize the top inclusive hotspot (such as preallocating hashes or cutting method overhead), and document exact before/after timings with `Benchmark::cmpthese`.",
+     "Read `perlxstut` and the `FFI::Platypus` MetaCPAN docs; compile a small C shared library (CRC32 or FNV-1a), bind it from Perl via `FFI::Platypus` (or XS), and benchmark native vs pure-Perl throughput with `Benchmark::cmpthese`.",
+     "Complete the remaining stage 4 lesson practice items: write a `PPI` or custom `Perl::Critic` check flagging two-argument `open` or unchecked bare `eval`, audit a script under taint mode (`perl -T`) sanitizing `$ENV{PATH}` and inputs via anchored regex captures, and package a PSGI app for Starman.",
+     "Build the stage checkpoint: a CPAN-structured distribution (`Makefile.PL`, `lib/`, `t/`, `META.json`, `cpanfile`, clean `podchecker` POD docs) containing your C-accelerated `FFI::Platypus` or XS component, passing `perlcritic --gentle`, installing cleanly into a fresh `local::lib` via `cpanm`, and including a `Devel::NYTProf` + `Benchmark::cmpthese` report.",
+     "A week later, install your distribution tarball into a brand-new empty `local::lib` directory with `cpanm`, run its tests, and explain from memory how Perl's `SV` refcount, `sv_2mortal`, and COW string buffers work."
+    ],
+    "doneWhen": [
+     "Your CPAN-structured tarball installs cleanly into a fresh `local::lib` via `cpanm` and passes `prove -lr t/`, `podchecker`, and `perlcritic --gentle`.",
+     "Your `FFI::Platypus` or XS binding matches pure-Perl checksums identically and your `Devel::NYTProf` + `Benchmark::cmpthese` report records the exact native speedup.",
+     "Your `perl -T` audited script untaints CLI inputs and `$ENV{PATH}` cleanly via anchored regex captures.",
+     "Your `B::Concise` and `Devel::Peek` notes explain at least one optree difference and one SV flag/COW observation from your own code."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Perl engineer writes clean, modern `v5.36+` modular distributions that survive CPAN Testers across platforms, reads `B::Concise` optrees, `Devel::NYTProf` flamegraphs, and `perlguts` SV memory layouts fluently, prevents Unicode and ReDoS bugs by habit, and bridges cleanly to C via `FFI::Platypus` or XS.",
+   "steps": [
+    "Publish and maintain a CPAN distribution (via PAUSE / `Minilla` or `Dist::Zilla`) with `Test2::V0`, clean `podchecker`/`perlcritic`, and green CPAN Testers reports across Linux, BSD, and Windows.",
+    "Read *Higher-Order Perl* (Mark Jason Dominus) and *Modern Perl* (chromatic) to master lazy iterators, currying, parser combinators, and idiomatic Perl design.",
+    "Read and annotate the source of two widely used CPAN distributions (`Moo`, `Mojolicious`, `Path::Tiny`, or `FFI::Platypus`) to study clean Perl/XS architecture.",
+    "Get pull requests merged into an active CPAN distribution, `Perl::Critic`, `Mojolicious`, `Devel::NYTProf`, or Perl's core documentation (`Perl/perl5`).",
+    "Profile a real production Perl ETL or web service with `Devel::NYTProf` and `Devel::Cycle`, eliminating the top CPU hotspot and any cyclic reference leaks.",
+    "Mentor on the Exercism Perl 5 track or audit legacy Perl codebases to migrate them safely to `use v5.36;`, three-argument `open`, `Test2::V0`, and parameterized `DBI`.",
+    "Write a technical article or give a Perl Mongers / YAPC talk walking through a `Devel::NYTProf` optimization, `use re 'debug'` ReDoS fix, or `FFI::Platypus` C bridge."
+   ],
+   "signals": [
+    "Your modules pass `perlcritic`, `podchecker`, `Test2::V0`, and CPAN Testers cleanly across Perl versions.",
+    "You immediately spot scalar/list context bugs, autovivification traps, missing Unicode decoding boundaries, and catastrophic regex backtracking during code review.",
+    "You use `Devel::NYTProf`, `Devel::Peek`, and `B::Concise` routinely instead of guessing where time or memory goes.",
+    "CPAN maintainers or Perl core contributors have merged your patches or regression tests.",
+    "Teammates rely on you to modernize legacy Perl services, harden `perl -T`/PSGI deployments, and build C extensions."
+   ],
+   "learn": [
+    {
+     "kind": "read",
+     "title": "perlguts",
+     "part": "Full reference: SVs, AVs, HVs, mortal stacks, magic, and XS memory management",
+     "url": "https://perldoc.perl.org/perlguts",
+     "by": "Perl documentation contributors"
+    },
+    {
+     "kind": "read",
+     "title": "Devel::NYTProf",
+     "part": "Subroutine/statement profiling, flamegraphs, and profiling PSGI/Mojolicious services",
+     "url": "https://metacpan.org/pod/Devel::NYTProf",
+     "by": "Devel::NYTProf authors"
+    },
+    {
+     "kind": "read",
+     "title": "perlxstut",
+     "part": "Writing and debugging real XS modules and typemaps",
+     "url": "https://perldoc.perl.org/perlxstut",
+     "by": "Perl documentation contributors"
+    },
+    {
+     "kind": "read",
+     "title": "Mojolicious documentation",
+     "part": "Hypnotoad zero-downtime deployment, Mojo::IOLoop internals, and WebSockets",
+     "url": "https://docs.mojolicious.org/",
+     "by": "Mojolicious project"
+    }
+   ]
+  },
+  "pitfalls": [
+   "Omitting `use v5.36;` (or `use strict; use warnings;`). Without them, typos silently create global variables and undefined values fail quietly; start every script and module with `use v5.36;`.",
+   "Using `==` to compare strings or `eq` to compare numbers. In Perl, operators—not value types—determine numeric vs string comparison (`'foo' == 'bar'` is true because both coerce to `0`).",
+   "Thinking `use utf8;` enables UTF-8 on files, stdin, and stdout. `use utf8;` ONLY declares that your `.pl`/`.pm` source file is UTF-8; decode/encode I/O explicitly with `:encoding(UTF-8)` or `Encode`.",
+   "Checking nested hash keys like `if (exists $h->{a}{b}{c})` carelessly. Reading intermediate levels autovivifies empty `$h->{a}` and `$h->{a}{b}` hashrefs; guard each level or check existence step by step.",
+   "Passing a single shell-interpolated string to `system(\"... $user_input\")` or two-argument `open`. That invites command injection; always pass a list to `system(@cmd)` and use three-argument `open my $fh, '-|', @cmd`."
+  ]
+ }
+}

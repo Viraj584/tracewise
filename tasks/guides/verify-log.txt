@@ -1,9 +1,40 @@
-DROPPED 1
-lang:julia  https://juliadatascience.io/  (TypeError)  "Julia Data Science"
+DROPPED 5
+lang:ada  https://exercism.org/tracks/ada  (http 404)  "Exercism Ada track"
+lang:ada  https://exercism.org/tracks/ada  (http 404)  "Exercism Ada track"
+lang:cobol  https://openmainframeproject.github.io/cobol-programming-course/  (http 404)  "COBOL Programming Course"
+lang:cobol  https://openmainframeproject.github.io/cobol-programming-course/  (http 404)  "COBOL Programming Course"
+lang:cobol  https://openmainframeproject.github.io/cobol-programming-course/  (http 404)  "COBOL Programming Course"
 
-SOFT 2
-lang:x86-assembly  https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html  (http 403)
-lang:x86-assembly  https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html  (http 403)
+SOFT 29
+lang:apl  https://aplwiki.com/  (http 403)
+lang:apl  https://aplwiki.com/  (http 403)
+lang:apl  https://aplwiki.com/  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/tiledlayout.html  (http 403)
+lang:matlab  https://www.mathworks.com/matlabcentral/cody  (http 403)
+lang:matlab  https://www.mathworks.com/moler/chapters.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/fft.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/ode45.html  (http 403)
+lang:matlab  https://www.mathworks.com/matlabcentral/cody  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/sparse.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/pcg.html  (http 403)
+lang:matlab  https://www.mathworks.com/moler/chapters.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/matlab_prog/function-based-unit-tests.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/ref/timeit.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/matlab_external/getting-started.html  (http 403)
+lang:matlab  https://www.mathworks.com/moler/chapters.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/matlab_external/getting-started.html  (http 403)
+lang:matlab  https://www.mathworks.com/help/matlab/  (http 403)
+lang:arm-assembly  https://aarch64-playground.com/learn  (http 429)
+lang:arm-assembly  https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference  (http 403)
+lang:arm-assembly  https://developer.arm.com/documentation  (http 403)
+lang:arm-assembly  https://developer.arm.com/documentation  (http 403)
+lang:cobol  https://www.ibm.com/docs/en/cobol-zos  (http 403)
+lang:cobol  https://www.ibm.com/docs/en/cobol-zos  (http 403)
+lang:cobol  https://gnucobol.sourceforge.io/  (http 403)
+lang:cobol  https://gnucobol.sourceforge.io/doc/gnucobol.html  (http 403)
+lang:cobol  https://www.ibm.com/docs/en/cobol-zos  (http 403)
 
 NO LINKS LEFT 0
 

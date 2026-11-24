@@ -9,7 +9,9 @@ export const certifications: Certification[] = [
     level: "foundation",
     value: "valuable",
     costUSD: "≈ $100 USD before local taxes",
-    why: "Cloud vocabulary and shared responsibility. useful when collaborating across technical and business teams.",
+    prerequisites: "No prior certification. Familiarity with a cloud bill helps.",
+    format: "Proctored multiple-choice and multiple-response exam.",
+    why: "Questions ask who manages a control, how a service is billed and which support model fits. For a cloud support internship this demonstrates vocabulary. Take it early if you need that foundation before building on AWS.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -18,9 +20,11 @@ export const certifications: Certification[] = [
     issuer: "Amazon Web Services",
     domains: ["cloud", "backend"],
     level: "core",
-    value: "valuable",
+    value: "essential",
     costUSD: "≈ $150 USD before local taxes",
-    why: "Maps availability and cost requirements to AWS service choices.",
+    prerequisites: "No required credential. Practice designing and operating an AWS workload.",
+    format: "Proctored multiple-choice and multiple-response scenarios.",
+    why: "Scenarios ask you to meet resilience, security and cost constraints at the same time. AWS architecture teams can use this as a baseline in hiring. Take it after building a service whose recovery and cost decisions you can defend.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -31,7 +35,9 @@ export const certifications: Certification[] = [
     level: "core",
     value: "valuable",
     costUSD: "≈ $150 USD before local taxes",
-    why: "Centers on SDKs, deployment and troubleshooting for AWS applications.",
+    prerequisites: "No required credential. Be comfortable using an AWS SDK and deploying an application.",
+    format: "Proctored selected-response exam.",
+    why: "Questions follow application code through permissions, deployment and troubleshooting. It fits AWS backend roles where developers own their releases. Wait until you have diagnosed a failed deployment and an access denial yourself.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -42,7 +48,9 @@ export const certifications: Certification[] = [
     level: "expert",
     value: "valuable",
     costUSD: "≈ $300 USD before local taxes",
-    why: "Relevant for experienced engineers responsible for AWS delivery automation and operations.",
+    prerequisites: "Prior AWS delivery and operations experience recommended.",
+    format: "Proctored multiple-choice and multiple-response scenarios.",
+    why: "Scenario questions span deployment automation, monitoring and recovery across environments. It carries weight for senior AWS operations roles. Revisit it after supporting a release pipeline through a failed rollout.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -53,7 +61,9 @@ export const certifications: Certification[] = [
     level: "expert",
     value: "valuable",
     costUSD: "≈ $300 USD before local taxes",
-    why: "Covers organizational boundaries and architectural tradeoffs across complex AWS estates.",
+    prerequisites: "Experience designing complex AWS environments recommended. An associate exam is optional.",
+    format: "Proctored scenario-based selected-response exam.",
+    why: "Design scenarios introduce competing organizational, migration and continuity requirements. Consulting teams can use it to assess architecture breadth. Students gain more from it after working through multi-account designs with real constraints.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -64,7 +74,9 @@ export const certifications: Certification[] = [
     level: "core",
     value: "valuable",
     costUSD: "≈ $150 USD before local taxes",
-    why: "Connects ingestion and transformation jobs to storage and governance choices on AWS.",
+    prerequisites: "SQL and hands-on AWS ingestion, storage and orchestration experience recommended.",
+    format: "Proctored multiple-choice and multiple-response exam.",
+    why: "Questions follow data from ingestion through transformation, access control and operations. AWS data teams can pair the result with a pipeline portfolio. Take it after implementing a backfill and testing how retries affect the output.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -75,7 +87,9 @@ export const certifications: Certification[] = [
     level: "foundation",
     value: "niche",
     costUSD: "≈ $100 USD before local taxes",
-    why: "Introduces AI terminology and responsible use for teams evaluating managed AI services.",
+    prerequisites: "No prior certification. Familiarity with basic AI concepts helps.",
+    format: "Proctored knowledge assessment with selected-response items.",
+    why: "Questions cover model selection, responsible use and managed AI capabilities. It fits product and customer-facing roles that discuss these choices. Take it early if that is your target and include an evaluated model project for engineering applications.",
     url: "https://aws.amazon.com/certification/"
   },
   {
@@ -85,9 +99,11 @@ export const certifications: Certification[] = [
     domains: ["mlops", "machine-learning"],
     level: "core",
     value: "valuable",
-    costUSD: "≈ $150 USD before local taxes",
-    why: "Targets building and operating machine learning workloads on AWS.",
-    url: "https://aws.amazon.com/certification/"
+    costUSD: "≈ $75 USD for the MLA-C02 beta or $150 USD for the standard exam before local taxes",
+    prerequisites: "Experience developing and operating ML workloads on AWS recommended.",
+    format: "Proctored exam with multiple-choice and multiple-response items.",
+    why: "The exam asks how to prepare data, deploy a model and monitor its behavior on AWS. MLOps teams can use it as a platform-specific signal. Attempt it after taking a model through deployment and diagnosing a change in its inputs.",
+    url: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
   },
   {
     id: "azure-fund",
@@ -96,7 +112,9 @@ export const certifications: Certification[] = [
     domains: ["cloud"],
     level: "foundation",
     value: "valuable",
-    why: "Introduces the platform's identity, billing and compute models.",
+    prerequisites: "No prior Azure credential or professional experience required.",
+    format: "Proctored AZ-900 knowledge assessment.",
+    why: "AZ-900 questions cover service categories, shared responsibility and governance. It is a useful introductory credential for customer-facing Azure roles. Take it while exploring cloud support, especially if billing and subscriptions are new to you.",
     url: "https://learn.microsoft.com/en-us/credentials/"
   },
   {
@@ -106,7 +124,9 @@ export const certifications: Certification[] = [
     domains: ["cloud", "devops"],
     level: "core",
     value: "valuable",
-    why: "Covers operating Azure subscriptions, networks, compute and storage.",
+    prerequisites: "Working knowledge of identity, networking, compute and Azure administration recommended.",
+    format: "Proctored AZ-104 role-based exam.",
+    why: "AZ-104 asks you to choose and troubleshoot configurations for identities, compute, networks and storage. Azure operations teams can use it to screen for breadth. Attempt it after configuring and recovering a small environment yourself.",
     url: "https://learn.microsoft.com/en-us/credentials/"
   },
   {
@@ -116,7 +136,9 @@ export const certifications: Certification[] = [
     domains: ["networking", "cloud"],
     level: "advanced",
     value: "valuable",
-    why: "Fits teams connecting private networks and Azure services.",
+    prerequisites: "Experience with routing, name resolution and Azure networking recommended.",
+    format: "Proctored AZ-700 role-based exam.",
+    why: "AZ-700 uses network design and implementation questions covering private connectivity, routing and traffic delivery. It fits employers running hybrid Azure estates. Study for it after you can trace a request through DNS, a route table and a private endpoint.",
     url: "https://learn.microsoft.com/en-us/credentials/"
   },
   {
@@ -126,7 +148,9 @@ export const certifications: Certification[] = [
     domains: ["data-engineering", "databases"],
     level: "foundation",
     value: "valuable",
-    why: "Introduces relational and analytical workloads on Azure.",
+    prerequisites: "No prior certification. Basic familiarity with tables is helpful.",
+    format: "Proctored DP-900 knowledge assessment.",
+    why: "DP-900 questions distinguish transactional, analytical and nonrelational workloads and their Azure services. It gives a junior analyst useful platform vocabulary. Take it when exploring Azure data roles alongside a small SQL project.",
     url: "https://learn.microsoft.com/en-us/credentials/"
   },
   {
@@ -136,7 +160,9 @@ export const certifications: Certification[] = [
     domains: ["data-engineering"],
     level: "core",
     value: "valuable",
-    why: "Matches roles building pipelines and lakehouses in Microsoft Fabric.",
+    prerequisites: "Experience with Fabric pipelines and querying data using SQL, PySpark or KQL recommended.",
+    format: "Proctored DP-700 role-based exam.",
+    why: "DP-700 presents implementation and operations decisions for Fabric ingestion, transformation and monitoring. It fits employers already using Fabric. Take it after building a lakehouse pipeline and recovering a failed incremental load.",
     url: "https://learn.microsoft.com/en-us/credentials/"
   },
   {
@@ -147,7 +173,9 @@ export const certifications: Certification[] = [
     level: "foundation",
     value: "niche",
     costUSD: "≈ $99 USD before local taxes",
-    why: "Explains managed cloud capabilities for people participating in platform decisions.",
+    prerequisites: "No prerequisite credential. Familiarity with business use cases helps.",
+    format: "Proctored multiple-choice exam.",
+    why: "Business scenarios ask which Google Cloud capabilities support an organization's goals. The signal fits sales engineering and product roles discussing adoption. Consider it before technical specialization if explaining tradeoffs to stakeholders is part of your target job.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -158,7 +186,9 @@ export const certifications: Certification[] = [
     level: "core",
     value: "valuable",
     costUSD: "≈ $125 USD before local taxes",
-    why: "Tests the deployment and maintenance decisions of a Google Cloud operator.",
+    prerequisites: "No required certification. Hands-on Google Cloud deployment experience recommended.",
+    format: "Proctored multiple-choice and multiple-select exam.",
+    why: "Questions ask how to provision resources, assign access and keep a Google Cloud deployment running. It fits junior platform roles on this stack. Take it after deploying a service and using its audit and application logs to resolve a failure.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -169,7 +199,9 @@ export const certifications: Certification[] = [
     level: "advanced",
     value: "valuable",
     costUSD: "≈ $200 USD before local taxes",
-    why: "Uses business and technical constraints to evaluate design choices.",
+    prerequisites: "Google Cloud design experience recommended. No formal prerequisite.",
+    format: "Proctored multiple-choice and multiple-select assessment including case studies.",
+    why: "Case studies combine business constraints with reliability, access and migration decisions. Cloud consultancies value the ability to justify those choices. Wait until you can compare two viable designs and explain the costs of operating each.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -180,7 +212,9 @@ export const certifications: Certification[] = [
     level: "advanced",
     value: "valuable",
     costUSD: "≈ $200 USD before local taxes",
-    why: "Tests data processing design, governance and operational decisions on Google Cloud.",
+    prerequisites: "Data processing experience on Google Cloud recommended. No required credential.",
+    format: "Proctored multiple-choice and multiple-select exam.",
+    why: "Scenarios weigh batch and streaming designs, governance and operational cost. This speaks to employers running Google Cloud analytics pipelines. Attempt it after choosing storage layouts and testing late-arriving data in a working pipeline.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -191,7 +225,9 @@ export const certifications: Certification[] = [
     level: "advanced",
     value: "valuable",
     costUSD: "≈ $200 USD before local taxes",
-    why: "Connects Google Cloud model development to deployment and monitoring.",
+    prerequisites: "Experience building and operating ML systems on Google Cloud recommended.",
+    format: "Proctored multiple-choice and multiple-select exam.",
+    why: "Scenario questions cover model development, serving, automation and monitoring. It fits ML platform roles using Google Cloud. Students should first deploy an evaluated model and explain how they would detect training-serving skew.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -202,7 +238,9 @@ export const certifications: Certification[] = [
     level: "advanced",
     value: "valuable",
     costUSD: "≈ $200 USD before local taxes",
-    why: "Connects service objectives and incident response to Google Cloud delivery practices.",
+    prerequisites: "Experience with cloud delivery, monitoring and service operations recommended.",
+    format: "Proctored multiple-choice and multiple-select exam.",
+    why: "Questions ask how to manage releases, observe services and respond when reliability falls below target. SRE teams on Google Cloud can relate that to their work. Take it after operating a service with an explicit objective and a rollback procedure.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -213,7 +251,9 @@ export const certifications: Certification[] = [
     level: "advanced",
     value: "valuable",
     costUSD: "≈ $200 USD before local taxes",
-    why: "Relevant to hybrid routing and connectivity decisions on Google Cloud.",
+    prerequisites: "Practical experience with Google Cloud networking and hybrid connectivity recommended.",
+    format: "Proctored multiple-choice and multiple-select exam.",
+    why: "Selected-response scenarios cover VPC design, routing and connections between cloud and on-premises networks. It is relevant to specialist network teams. Wait until you can diagnose a route and DNS failure across two connected networks.",
     url: "https://cloud.google.com/learn/certification"
   },
   {
@@ -222,8 +262,10 @@ export const certifications: Certification[] = [
     issuer: "Cloud Native Computing Foundation and The Linux Foundation",
     domains: ["devops", "sre", "cloud"],
     level: "advanced",
-    value: "valuable",
-    why: "Hands-on cluster administration is directly relevant to platform operators.",
+    value: "essential",
+    prerequisites: "Linux shell, networking and Kubernetes administration practice recommended.",
+    format: "Online proctored performance exam in a command-line environment.",
+    why: "The live exam requires you to operate and troubleshoot clusters under time pressure. Platform teams can use it as a baseline for Kubernetes administration. Take it once you can diagnose a pending workload and restore a broken service from the terminal.",
     url: "https://www.cncf.io/training/certification/"
   },
   {
@@ -233,7 +275,9 @@ export const certifications: Certification[] = [
     domains: ["backend", "devops"],
     level: "core",
     value: "valuable",
-    why: "Tests application deployment and troubleshooting against a live cluster.",
+    prerequisites: "Familiarity with containers, manifests and kubectl recommended.",
+    format: "Online proctored hands-on Kubernetes tasks.",
+    why: "Candidates configure, deploy and troubleshoot applications against a live Kubernetes environment. Application platform teams can use it as evidence of deployment fluency. Attempt it once you can debug probes, configuration and rollouts for your own service.",
     url: "https://www.cncf.io/training/certification/"
   },
   {
@@ -243,8 +287,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-defensive", "devops"],
     level: "advanced",
     value: "valuable",
-    prerequisites: "Pass the CKA exam before attempting CKS.",
-    why: "Tests cluster hardening and workload security under practical constraints.",
+    prerequisites: "Pass CKA before sitting CKS. The CKA may be expired.",
+    format: "Online proctored practical exam in Kubernetes environments.",
+    why: "Live tasks assess workload protection, cluster configuration and runtime security. It fits platform security roles that own cluster policy. Take it after CKA and after evaluating how a restriction affects real workloads.",
     url: "https://www.cncf.io/training/certification/"
   },
   {
@@ -254,7 +299,9 @@ export const certifications: Certification[] = [
     domains: ["cloud", "devops"],
     level: "foundation",
     value: "valuable",
-    why: "Introduces orchestration and cloud-native vocabulary before hands-on specialization.",
+    prerequisites: "No prerequisite certification. Containers and basic networking are helpful.",
+    format: "Online proctored multiple-choice exam.",
+    why: "Questions assess orchestration concepts, observability and application delivery in cloud-native systems. It signals introductory vocabulary for platform internships. Take it while learning cluster concepts and pair it with a small deployment you can explain.",
     url: "https://www.cncf.io/training/certification/"
   },
   {
@@ -264,7 +311,9 @@ export const certifications: Certification[] = [
     domains: ["devops", "systems-programming", "os-internals"],
     level: "core",
     value: "valuable",
-    why: "Performance-based system administration covers transferable command-line operations.",
+    prerequisites: "No required certification. Practice managing Linux hosts from a shell.",
+    format: "Online proctored performance-based command-line exam.",
+    why: "The timed lab assesses administration through working file, storage, service and network configurations. Linux operations teams can interpret the result as practical evidence. Take it after you can recover a misconfigured guest without a walkthrough.",
     url: "https://training.linuxfoundation.org/certification-catalog/"
   },
   {
@@ -273,20 +322,23 @@ export const certifications: Certification[] = [
     issuer: "Red Hat",
     domains: ["devops", "sre"],
     level: "core",
-    value: "valuable",
-    why: "Demonstrates hands-on RHEL administration including services, filesystems and access controls.",
+    value: "essential",
+    prerequisites: "RHEL administration experience or equivalent preparation recommended.",
+    format: "EX200 performance-based system administration exam.",
+    why: "EX200 requires a working RHEL system with persistent configuration for services, storage and access. Red Hat operations teams commonly look for this baseline. Take it after you can configure a fresh VM and verify that your changes survive a reboot.",
     url: "https://www.redhat.com/en/services/certifications"
   },
   {
     id: "rhce",
-    name: "Red Hat Certified Engineer",
+    name: "Red Hat Certified Engineer in Ansible",
     issuer: "Red Hat",
     domains: ["devops"],
     level: "advanced",
     value: "valuable",
-    prerequisites: "For the systems administration path, earn RHCSA and the advanced Ansible administration credential.",
-    why: "The updated framework combines foundational and advanced credentials in a specialization. In systems administration the advanced credential recognizes Ansible automation.",
-    url: "https://www.redhat.com/en/services/certifications"
+    prerequisites: "Hold RHCSA and earn the advanced Ansible administration credential through EX294.",
+    format: "EX294 performance-based Ansible automation tasks.",
+    why: "On the renamed RHCE in Ansible path, EX294 tests playbooks that configure managed systems. It fits RHEL teams responsible for repeatable fleet changes. Pursue it after RHCSA and after testing idempotence and recovery across several hosts.",
+    url: "https://www.redhat.com/en/services/certification/red-hat-certified-engineer-in-ansible"
   },
   {
     id: "ccna",
@@ -294,10 +346,11 @@ export const certifications: Certification[] = [
     issuer: "Cisco",
     domains: ["networking"],
     level: "core",
-    value: "valuable",
+    value: "essential",
     costUSD: "≈ $300 USD before local taxes",
     prerequisites: "Cisco specifies no formal prerequisites.",
-    why: "Provides a common baseline for network support roles using Cisco equipment.",
+    format: "Proctored 200-301 exam covering network concepts and configuration.",
+    why: "The exam assesses switching, IP connectivity, services, security fundamentals and automation. It is a common baseline for Cisco network support roles. Take it after building a routed lab and diagnosing why two hosts cannot reach each other.",
     url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html"
   },
   {
@@ -307,7 +360,9 @@ export const certifications: Certification[] = [
     domains: ["networking"],
     level: "advanced",
     value: "valuable",
-    why: "Validates enterprise network specialization through a core exam and a concentration.",
+    prerequisites: "No required CCNA credential. Enterprise networking experience recommended.",
+    format: "Two proctored exams covering ENCOR and a chosen concentration.",
+    why: "The core exam assesses enterprise architecture and operations, while a concentration examines a specialty in depth. Enterprise network teams value the match to their infrastructure. Wait until you can choose a concentration from work you actually do.",
     url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html"
   },
   {
@@ -317,7 +372,9 @@ export const certifications: Certification[] = [
     domains: ["networking"],
     level: "foundation",
     value: "valuable",
-    why: "Vendor-neutral grounding in addressing, troubleshooting and network operations.",
+    prerequisites: "Networking and support experience recommended. No mandatory prior certification.",
+    format: "Proctored multiple-choice and performance-based questions.",
+    why: "Both question types cover connectivity, operations and troubleshooting across vendors. It fits early network support roles with mixed equipment. Take it after practicing subnetting and tracing a failed client connection through the local network.",
     url: "https://www.comptia.org/"
   },
   {
@@ -326,8 +383,10 @@ export const certifications: Certification[] = [
     issuer: "CompTIA",
     domains: ["cybersecurity-defensive", "cybersecurity-offensive"],
     level: "core",
-    value: "valuable",
-    why: "Broad security baseline for roles that explicitly list it as a qualification.",
+    value: "essential",
+    prerequisites: "Networking fundamentals and hands-on security administration recommended.",
+    format: "Proctored multiple-choice and performance-based questions.",
+    why: "Questions and practical items cover threats, controls, incident handling and governance. It is a baseline for security positions that list it in their hiring criteria. Take it after learning networking and applying access controls and logging in a small environment.",
     url: "https://www.comptia.org/"
   },
   {
@@ -337,7 +396,9 @@ export const certifications: Certification[] = [
     domains: ["devops", "systems-programming"],
     level: "core",
     value: "valuable",
-    why: "Surveys Linux operations across distributions for administrators entering mixed environments.",
+    prerequisites: "Hands-on Linux administration recommended. No prerequisite credential.",
+    format: "Proctored multiple-choice and performance-based questions.",
+    why: "The exam mixes knowledge and practical items on system management, automation and troubleshooting. It suits support teams maintaining several distributions. Prepare after managing users, storage and boot problems on a Linux guest of your own.",
     url: "https://www.comptia.org/"
   },
   {
@@ -347,8 +408,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-defensive"],
     level: "expert",
     value: "valuable",
-    prerequisites: "Five years of qualifying experience across at least two domains, subject to ISC2 waiver rules.",
-    why: "Recognizes broad security leadership experience across technical and organizational domains.",
+    prerequisites: "Five years of qualifying work in at least two CISSP domains, subject to ISC2 waiver rules. Earlier exam passers may pursue Associate of ISC2 status.",
+    format: "Proctored computer-based exam with multiple-choice and advanced item types.",
+    why: "The exam asks for risk and control decisions across eight security domains. Employers often associate the full credential with experienced security leadership. Students can study the domains now and schedule the exam when their experience supports the endorsement.",
     url: "https://www.isc2.org/certifications"
   },
   {
@@ -358,7 +420,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-defensive"],
     level: "foundation",
     value: "valuable",
-    why: "An entry point for security principles, access control and security operations.",
+    prerequisites: "No security work experience or prior certification required.",
+    format: "Proctored computer-based knowledge exam.",
+    why: "Questions cover access control, continuity, network security and operations. It signals foundational knowledge for a first security internship. Consider it early and bring a short investigation or access review to demonstrate how you applied the concepts.",
     url: "https://www.isc2.org/certifications"
   },
   {
@@ -368,8 +432,9 @@ export const certifications: Certification[] = [
     domains: ["cloud", "cybersecurity-defensive"],
     level: "advanced",
     value: "valuable",
-    prerequisites: "ISC2 requires qualifying IT, security and cloud experience or an applicable substitution.",
-    why: "Useful for experienced practitioners reviewing shared responsibility and cloud controls.",
+    prerequisites: "Five years in IT, including three in cybersecurity and one in a CCSP domain. ISC2 allows substitutions including an active CISSP.",
+    format: "Proctored computer-based security knowledge exam.",
+    why: "Scenario questions cover cloud data, platform and application security alongside operations and legal risk. Cloud assurance employers can value the experience-backed designation. Save it until you have owned a cloud control and can document qualifying work.",
     url: "https://www.isc2.org/certifications"
   },
   {
@@ -379,7 +444,9 @@ export const certifications: Certification[] = [
     domains: ["data-engineering", "databases"],
     level: "core",
     value: "valuable",
-    why: "Assesses introductory ETL and platform workflows on Databricks.",
+    prerequisites: "SQL, Spark and hands-on Databricks pipeline practice recommended.",
+    format: "Proctored multiple-choice assessment.",
+    why: "Questions cover ingestion, transformations and orchestration in Databricks. It fits junior data engineering roles using this platform. Take it after building an incremental pipeline and explaining what happens when the same batch runs twice.",
     url: "https://www.databricks.com/learn/training/certification"
   },
   {
@@ -389,7 +456,9 @@ export const certifications: Certification[] = [
     domains: ["data-engineering"],
     level: "advanced",
     value: "valuable",
-    why: "Targets operation and optimization of production Databricks pipelines.",
+    prerequisites: "Experience designing and operating production Databricks pipelines recommended.",
+    format: "Proctored multiple-choice assessment.",
+    why: "Scenario questions focus on reliable, governed and observable production pipelines. Teams operating Databricks at scale can use it to assess platform breadth. Wait until you have diagnosed a failed job and weighed optimization against recovery cost.",
     url: "https://www.databricks.com/learn/training/certification"
   },
   {
@@ -399,7 +468,9 @@ export const certifications: Certification[] = [
     domains: ["machine-learning", "mlops"],
     level: "core",
     value: "valuable",
-    why: "Validates platform-specific experience in model development and tracking.",
+    prerequisites: "Familiarity with model evaluation, Spark and the Databricks ML workflow recommended.",
+    format: "Proctored multiple-choice assessment.",
+    why: "Questions cover preparing data, building models and tracking experiments in Databricks. It fits teams using that workspace for applied ML. Take it after comparing model runs with a reproducible split and logging artifacts for a collaborator.",
     url: "https://www.databricks.com/learn/training/certification"
   },
   {
@@ -409,7 +480,9 @@ export const certifications: Certification[] = [
     domains: ["ai-engineering"],
     level: "core",
     value: "niche",
-    why: "Matches engineers evaluating and deploying generative AI applications on Databricks.",
+    prerequisites: "Experience building and evaluating generative AI applications on Databricks recommended.",
+    format: "Proctored multiple-choice assessment.",
+    why: "Questions assess design, evaluation and deployment of applications that use language models on Databricks. It fits a specialist platform role. Pursue it after building a retrieval-based application and measuring where its answers fail.",
     url: "https://www.databricks.com/learn/training/certification"
   },
   {
@@ -419,7 +492,9 @@ export const certifications: Certification[] = [
     domains: ["data-science", "databases"],
     level: "core",
     value: "valuable",
-    why: "Relevant to producing analytical queries and dashboards in Databricks SQL.",
+    prerequisites: "SQL and practice using a Databricks SQL warehouse recommended.",
+    format: "Proctored multiple-choice assessment.",
+    why: "Questions follow analysis from queries to visualizations and dashboards in Databricks SQL. It fits analyst jobs where this is the reporting environment. Attempt it after delivering a dashboard whose numbers you can reconcile to source data.",
     url: "https://www.databricks.com/learn/training/certification"
   },
   {
@@ -429,7 +504,9 @@ export const certifications: Certification[] = [
     domains: ["devops", "fullstack"],
     level: "foundation",
     value: "valuable",
-    why: "Useful for new contributors learning collaboration, repositories and account permissions.",
+    prerequisites: "Experience contributing to a GitHub repository recommended.",
+    format: "Proctored GH-900 knowledge exam.",
+    why: "Questions cover repositories, collaboration, permissions and GitHub features. It gives internship reviewers a basic familiarity signal. Take it if you are new to team workflows and include a pull request that shows your own review and revision history.",
     url: "https://resources.github.com/learn/certifications/"
   },
   {
@@ -439,7 +516,9 @@ export const certifications: Certification[] = [
     domains: ["devops", "qa-testing"],
     level: "core",
     value: "valuable",
-    why: "Validates CI workflow design that transfers directly to repositories hosted on GitHub.",
+    prerequisites: "Practice writing and debugging GitHub Actions workflows recommended.",
+    format: "Proctored GH-200 role-based exam.",
+    why: "Questions assess triggers, jobs, runners and workflow maintenance. Teams standardizing on Actions may value it for build engineering roles. Attempt it after diagnosing a failed matrix job and setting appropriate permissions for a release workflow.",
     url: "https://resources.github.com/learn/certifications/"
   },
   {
@@ -449,7 +528,9 @@ export const certifications: Certification[] = [
     domains: ["devops"],
     level: "advanced",
     value: "niche",
-    why: "Relevant to administrators managing organization policy, identity and repository settings.",
+    prerequisites: "Experience administering GitHub organizations and access policies recommended.",
+    format: "Proctored GH-100 administration exam.",
+    why: "The exam asks how to manage identity, repository access and enterprise policies. It fits teams delegating organization administration. Students should wait until they have applied team-based permissions and reviewed their effect across repositories.",
     url: "https://resources.github.com/learn/certifications/"
   },
   {
@@ -459,7 +540,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-defensive"],
     level: "advanced",
     value: "valuable",
-    why: "Fits organizations operating dependency, secret and code scanning at scale.",
+    prerequisites: "Experience managing security alerts and scanning configuration on GitHub recommended.",
+    format: "Proctored GH-500 security administration exam.",
+    why: "Questions assess how to configure scanning, triage alerts and manage security features across repositories. It fits application security teams using GitHub. Take it after documenting a finding from detection through review and remediation.",
     url: "https://resources.github.com/learn/certifications/"
   },
   {
@@ -470,8 +553,9 @@ export const certifications: Certification[] = [
     level: "core",
     value: "valuable",
     costUSD: "≈ $70.50 USD before local taxes",
-    prerequisites: "Basic command-line skills and familiarity with infrastructure.",
-    why: "Tests configuration, providers and state management for infrastructure as code.",
+    prerequisites: "Basic terminal skills and understanding of on-premises and cloud architecture recommended.",
+    format: "Online proctored multiple-choice Terraform Associate exam.",
+    why: "Questions cover providers, plans, state and the infrastructure change workflow. It is relevant for platform roles that review Terraform changes. Take it after using shared state and explaining why a proposed replacement appears in a plan.",
     url: "https://developer.hashicorp.com/certifications/terraform-associate"
   },
   {
@@ -481,8 +565,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-offensive"],
     level: "core",
     value: "niche",
-    prerequisites: "Check EC-Council eligibility for the training or experience-based route.",
-    why: "Most relevant when a hiring framework explicitly requests CEH.",
+    prerequisites: "Official training or EC-Council approval through its experience-based eligibility route.",
+    format: "Proctored multiple-choice knowledge exam. CEH Practical is separate.",
+    why: "The knowledge exam covers assessment concepts, terminology and controls. Its strongest hiring value comes from roles that explicitly request CEH. Check those requirements before paying and pursue it when you meet the applicable eligibility route.",
     url: "https://www.eccouncil.org/"
   },
   {
@@ -492,7 +577,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-offensive"],
     level: "advanced",
     value: "valuable",
-    why: "Passing the updated exam earns OSCP and the renewable OSCP+ designation. OSCP itself remains valid indefinitely.",
+    prerequisites: "Strong networking, operating system and technical reporting skills recommended.",
+    format: "Proctored practical assessment followed by a written report.",
+    why: "The practical exam and evidence report assess independent work on a scoped security engagement. Passing earns permanent OSCP and renewable OSCP+. Specialist assessment teams recognize the distinction. Attempt it after you can deliver a clear, evidence-backed report under a deadline.",
     url: "https://www.offsec.com/blog/everything-you-need-to-know-about-the-oscp-plus/"
   },
   {
@@ -502,7 +589,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-offensive"],
     level: "foundation",
     value: "valuable",
-    why: "An entry-level practical assessment for learners pursuing authorized assessment work.",
+    prerequisites: "Networking, Linux and basic security assessment knowledge recommended.",
+    format: "Hands-on lab environment with questions answered from lab evidence.",
+    why: "Candidates answer questions using observations from an authorized assessment environment. Junior assessment teams can use it as evidence of practical fundamentals. Take it after learning to interpret network behavior and document your reasoning.",
     url: "https://ine.com/security/certifications/ejpt-certification"
   },
   {
@@ -512,8 +601,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-offensive"],
     level: "advanced",
     value: "valuable",
-    prerequisites: "Prior networking and system administration practice is helpful.",
-    why: "Relevant to assessment roles that require a written report and communication of findings.",
+    prerequisites: "Networking, system administration and technical reporting experience recommended.",
+    format: "Practical engagement, written report and live debrief.",
+    why: "The assessment culminates in a client-style report and a live explanation of findings. Consultancies can use this to discuss communication as well as technical judgment. Attempt it after practicing scoping, evidence collection and a concise remediation briefing.",
     url: "https://certifications.tcm-sec.com/"
   },
   {
@@ -523,7 +613,9 @@ export const certifications: Certification[] = [
     domains: ["cybersecurity-defensive"],
     level: "core",
     value: "valuable",
-    why: "Practical incident analysis and evidence handling align with junior SOC responsibilities.",
+    prerequisites: "Basic networking, Windows administration and familiarity with logs recommended.",
+    format: "Practical incident response exam using a simulated investigation.",
+    why: "The practical exam asks you to interpret evidence during an incident investigation. SOC teams can connect that work to junior triage duties. Prepare after you can correlate an alert with host and network records and explain the limits of your conclusion.",
     url: "https://www.securityblue.team/"
   },
   {
@@ -533,7 +625,9 @@ export const certifications: Certification[] = [
     domains: ["data-science"],
     level: "foundation",
     value: "valuable",
-    why: "Course-completion credential with applied analytical exercises for a first portfolio.",
+    prerequisites: "No prior degree or analytics experience required.",
+    format: "Course series with graded activities and a capstone case study.",
+    why: "Coursework and a capstone cover cleaning, analyzing and presenting data. For junior analyst hiring, the case study gives reviewers something concrete to discuss. Take it early and publish an analysis that explains a decision, its assumptions and its limitations.",
     url: "https://grow.google/certificates/data-analytics/"
   },
   {
@@ -543,8 +637,9 @@ export const certifications: Certification[] = [
     domains: ["embedded-iot", "robotics", "vlsi-digital-design"],
     level: "core",
     value: "niche",
-    prerequisites: "Training and assessment depend on the endorsement modules.",
-    why: "Relevant to electronics assembly inspection against workmanship and acceptance criteria.",
+    prerequisites: "No prerequisite endorsement for IPC-A-610. Select modules relevant to the assemblies inspected.",
+    format: "Standards-based endorsement examination with module assessments.",
+    why: "The module exams assess interpretation of workmanship and acceptability criteria for electronic assemblies. Inspection employers value the endorsement when their contracts specify IPC-A-610. Seek it when a placement or production role identifies the relevant modules.",
     url: "https://www.ipc.org/"
   },
   {
@@ -554,7 +649,9 @@ export const certifications: Certification[] = [
     domains: ["qa-testing"],
     level: "foundation",
     value: "valuable",
-    why: "Introduces shared terminology for test design and is the entry credential for advanced ISTQB study.",
+    prerequisites: "No prerequisites for Foundation Level.",
+    format: "Multiple-choice exam based on the CTFL syllabus.",
+    why: "Questions cover test design techniques, lifecycle activities and defect management. QA employers that use ISTQB terminology may list CTFL for junior roles. Take it after applying boundary value analysis and equivalence partitioning to an actual feature.",
     url: "https://istqb.org/"
   }
 ]

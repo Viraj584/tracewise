@@ -25,6 +25,60 @@
    "group": "learn"
   },
   {
+   "id": "books-courses",
+   "label": "Free books and courses",
+   "blurb": "Open-access textbooks, university lecture directories, foundational computer science papers, and practical tooling curricula.",
+   "group": "learn"
+  },
+  {
+   "id": "cli-linux",
+   "label": "Command line and Linux",
+   "blurb": "Shell scripting references, command cheat sheets, and modern terminal utilities written in Rust and Go for daily Linux workflows.",
+   "group": "learn"
+  },
+  {
+   "id": "web-dev",
+   "label": "Web development",
+   "blurb": "Browser documentation, JavaScript and TypeScript deep dives, Node.js production checklists, and front-end engineering exercises.",
+   "group": "learn"
+  },
+  {
+   "id": "ml-data",
+   "label": "Data science, ML, and deep learning",
+   "blurb": "Interactive machine learning textbooks, from-scratch neural network and LLM codebases, and core scientific Python frameworks.",
+   "group": "learn"
+  },
+  {
+   "id": "security",
+   "label": "Security and networking",
+   "blurb": "OWASP defense guides, intentionally vulnerable practice labs, payload references, binary exploitation toolkits, and network scanners.",
+   "group": "learn"
+  },
+  {
+   "id": "systems-os",
+   "label": "Systems and OS",
+   "blurb": "Operating system kernels, socket programming guides, systems exercises, and compiler inspection tools for low-level engineering.",
+   "group": "learn"
+  },
+  {
+   "id": "devops-selfhosting",
+   "label": "DevOps and self-hosting",
+   "blurb": "Container stacks, Kubernetes-from-scratch labs, cloud emulators, infrastructure exercises, and self-hosted software catalogs.",
+   "group": "learn"
+  },
+  {
+   "id": "apis-datasets",
+   "label": "Public APIs and datasets",
+   "blurb": "Free REST API directories, curated open datasets, and mock server utilities for prototyping data-driven projects.",
+   "group": "learn"
+  },
+  {
+   "id": "git-oss",
+   "label": "Git and open-source contribution",
+   "blurb": "Git source code, recovery handbooks, interactive branching trainers, terminal UIs, and starter directories for your first pull requests.",
+   "group": "learn"
+  },
+  {
    "id": "official-skills",
    "label": "Official skill libraries",
    "blurb": "First-party skill catalogs, plugin marketplaces, and the package CLI maintained by Anthropic, OpenAI, and Vercel.",
@@ -730,6 +784,1545 @@
     "specs/frontend-specs/ UI spec",
     "Automated API test suite",
     "Cross-framework interoperability standard"
+   ]
+  },
+  {
+   "repo": "EbookFoundation/free-programming-books",
+   "name": "Free Programming Books",
+   "section": "books-courses",
+   "what": "Community-maintained index of legally free programming books, free online courses, interactive coding platforms, and technical podcasts organized by language and subject.",
+   "howToUse": [
+    "Open `books/free-programming-books-langs.md` for language-specific texts or `books/free-programming-books-subjects.md` for topics like compilers, databases, and operating systems.",
+    "Clone the repository and search locally with `rg -i \"compilers|postgresql\" books/` to locate free books without scrolling through long pages.",
+    "Browse `courses/` and `more/free-programming-interactive-tutorials-en.md` when you want structured exercises alongside reading.",
+    "Run the repository's link-check rules from `CONTRIBUTING.md` before opening a pull request to fix a broken book URL or add a newly open-licensed text."
+   ],
+   "bestFor": "Students sourcing free, legally open textbooks across languages and CS subjects",
+   "highlights": [
+    "books/free-programming-books-langs.md",
+    "books/free-programming-books-subjects.md",
+    "courses/ free course index",
+    "more/ interactive tutorials & podcasts"
+   ]
+  },
+  {
+   "repo": "Developer-Y/cs-video-courses",
+   "name": "CS Video Courses",
+   "section": "books-courses",
+   "what": "Directory of university computer science courses with complete recorded video lectures from institutions including MIT, Stanford, UC Berkeley, and CMU, grouped by CS subfield.",
+   "howToUse": [
+    "Open `README.md` and jump to one core subject heading such as `Operating Systems`, `Computer Networks`, or `Database Systems`.",
+    "Pair each lecture playlist with the linked university syllabus page so you complete the actual problem sets and readings alongside the videos.",
+    "Select one foundational course per term and schedule two fixed lecture blocks plus one lab block per week.",
+    "Submit a pull request when a university publishes a newer recorded semester with updated slides and assignments."
+   ],
+   "bestFor": "Learners studying university CS courses through recorded lectures",
+   "highlights": [
+    "Systems & Architecture lecture lists",
+    "Databases & Distributed Systems courses",
+    "Machine Learning & Vision playlists",
+    "Theory, Algorithms & Security sections"
+   ]
+  },
+  {
+   "repo": "prakhar1989/awesome-courses",
+   "name": "University CS Courses",
+   "section": "books-courses",
+   "what": "Curated catalog of university computer science courses whose syllabi, lecture notes, homework assignments, and exams are publicly available online. Entries flag whether lecture videos and self-graded assignments are included.",
+   "howToUse": [
+    "Scan `README.md` by discipline (`Systems`, `Algorithms`, `Networking`, `Machine Learning`) and check the legend icons for video and assignment availability.",
+    "Pick a course with public lab starters—such as MIT 6.824 or CMU 15-445—and mirror its weekly schedule in a local study folder.",
+    "Complete the course's readings and coding projects in a version-controlled repository rather than only reading lecture slides.",
+    "Cross-reference prerequisite courses listed under `Intro to CS` and `Math` before starting upper-level systems classes."
+   ],
+   "bestFor": "Self-directed students seeking public university syllabi and problem sets",
+   "highlights": [
+    "Systems & Networking course tables",
+    "Databases & Compilers syllabi",
+    "Theory & Mathematics links",
+    "Icon flags for videos and assignments"
+   ]
+  },
+  {
+   "repo": "papers-we-love/papers-we-love",
+   "name": "Papers We Love",
+   "section": "books-courses",
+   "what": "Topic-organized repository of foundational computer science research papers—from Lamport clocks and Dynamo to MapReduce and Raft—paired with reading guides and local chapter notes.",
+   "howToUse": [
+    "Open a domain directory such as `distributed_systems/`, `databases/`, `compilers/`, or `operating_systems/` and read its local `README.md` first.",
+    "Pick one landmark paper per fortnight and write a one-page summary covering the problem statement, core mechanism, evaluation, and limitations.",
+    "Use `scripts/` or clone locally with `git clone https://github.com/papers-we-love/papers-we-love` to search paper titles and annotations offline.",
+    "Build a 100-line toy prototype of one paper's idea—such as a vector clock or LSM-tree memtable—to verify you understood the design."
+   ],
+   "bestFor": "Upper-year CS students reading classic systems and theory papers",
+   "highlights": [
+    "distributed_systems/ landmark papers",
+    "databases/ & storage engines",
+    "compilers/ & programming languages",
+    "operating_systems/ & networking"
+   ]
+  },
+  {
+   "repo": "missing-semester/missing-semester",
+   "name": "MIT Missing Semester",
+   "section": "books-courses",
+   "what": "Source repository for MIT's course 'The Missing Semester of Your CS Education,' covering everyday engineering tools rarely taught in lectures: shells, Vim, data wrangling, Git, debugging, profiling, and cryptography.",
+   "howToUse": [
+    "Open `_2020/` (and newer lecture Markdown files) and read the lectures in order, starting with `course-shell.md` and `shell-tools.md`.",
+    "Complete every exercise listed at the bottom of each lecture file in a real Linux terminal rather than skimming the solutions.",
+    "Build the course site locally with `bundle exec jekyll serve` if you want offline formatted notes and exercises.",
+    "Apply one lecture's workflow immediately to your daily setup—for example, configuring `tmux`, `ssh` keys, or shell scripts for repetitive builds."
+   ],
+   "bestFor": "CS students building fluency with developer tools and Unix workflows",
+   "highlights": [
+    "_2020/ lecture notes & exercises",
+    "Shell tools, Vim & data wrangling",
+    "Debugging, profiling & metaprogramming",
+    "Git, cryptography & potpourri modules"
+   ]
+  },
+  {
+   "repo": "freeCodeCamp/freeCodeCamp",
+   "name": "freeCodeCamp Curriculum",
+   "section": "books-courses",
+   "what": "Open-source codebase and full curriculum behind freeCodeCamp.org, containing thousands of interactive coding challenges, automated test assertions, and certification projects across web, Python, relational databases, and security.",
+   "howToUse": [
+    "Browse `curriculum/challenges/english/` to inspect individual lesson Markdown files, starter code, and mocha/pytest verification tests.",
+    "Follow `docs/how-to-setup-freecodecamp-locally.md` and run `pnpm install && pnpm run develop` if you want to run the interactive platform offline.",
+    "Pick one certification track—such as Relational Database or Information Security—and complete all five capstone projects from scratch.",
+    "Check `curriculum/` issues labeled `help wanted` to contribute clearer challenge hints or test cases."
+   ],
+   "bestFor": "Learners wanting test-verified interactive exercises and full project tracks",
+   "highlights": [
+    "curriculum/challenges/ lesson specs",
+    "Automated per-challenge test suites",
+    "Web, Python & SQL certification tracks",
+    "docs/ contributor setup guides"
+   ]
+  },
+  {
+   "repo": "TheOdinProject/curriculum",
+   "name": "The Odin Project Curriculum",
+   "section": "books-courses",
+   "what": "Markdown source for The Odin Project's full-stack web engineering curriculum, emphasizing local Git workflows, Linux setup, reading primary documentation, and building unguided projects from specifications.",
+   "howToUse": [
+    "Start in `foundations/` to work through Git basics, HTML/CSS layout, and vanilla JavaScript assignments in order.",
+    "Choose either `javascript/` + `nodeJS/` or `ruby_programming/` + `ruby_on_rails/` once you finish the foundations projects.",
+    "Treat every `project_*.md` file as a strict engineering spec: initialize a clean Git repository and build without following video walkthroughs.",
+    "Review `databases/` and `advanced_html_css/` to deepen SQL modeling and responsive layout skills."
+   ],
+   "bestFor": "Self-taught web developers learning through project specs instead of hand-holding",
+   "highlights": [
+    "foundations/ core lessons & projects",
+    "javascript/ & nodeJS/ full-stack track",
+    "ruby_programming/ & ruby_on_rails/",
+    "databases/ & react/ modules"
+   ]
+  },
+  {
+   "repo": "rust-lang/book",
+   "name": "The Rust Programming Language",
+   "section": "books-courses",
+   "what": "Official Markdown source and runnable code listings for 'The Rust Programming Language' (known as The Book), walking through ownership, borrowing, lifetimes, traits, smart pointers, fearless concurrency, and a multithreaded web server.",
+   "howToUse": [
+    "Clone the repo and build the book locally with `mdbook serve` (after installing `mdbook`) for fast offline study.",
+    "Read `src/ch01-00-getting-started.md` through `src/ch20-00-final-project-a-web-server.md`, typing every listing in `listings/` into your own Cargo crate.",
+    "Break borrow-checker examples on purpose and read `rustc` diagnostics to internalize ownership and lifetime rules.",
+    "Run the embedded code checks with `cargo test` inside individual chapter listing folders to confirm compiler behavior."
+   ],
+   "bestFor": "Systems and application programmers learning Rust from first principles",
+   "highlights": [
+    "src/ chapter Markdown files",
+    "listings/ runnable Cargo projects",
+    "Ownership, lifetimes & trait chapters",
+    "Final multithreaded web server project"
+   ]
+  },
+  {
+   "repo": "quii/learn-go-with-tests",
+   "name": "Learn Go with Tests",
+   "section": "books-courses",
+   "what": "An open-source book and runnable Go module teaching Go fundamentals, interfaces, concurrency, reflection, and HTTP servers strictly through Test-Driven Development (red-green-refactor).",
+   "howToUse": [
+    "Clone the repository and run `go test ./...` to verify every chapter's test suite passes on your Go toolchain.",
+    "Work through the chapters sequentially—starting with `hello-world/`, `integers/`, `pointers/`, and `concurrency/`—writing each `_test.go` file before the implementation.",
+    "Run `go test -race ./...` in the concurrency and HTTP chapters to see Go's race detector catch shared-state bugs.",
+    "Build the final `http-server/` application chapter step by step, refactoring storage behind Go interfaces as tests grow."
+   ],
+   "bestFor": "Developers learning idiomatic Go and disciplined test-driven development",
+   "highlights": [
+    "pointers/ & maps/ fundamentals",
+    "concurrency/ & select/ chapters",
+    "http-server/ multi-chapter app",
+    "Table-driven tests & benchmarks"
+   ]
+  },
+  {
+   "repo": "jlevy/the-art-of-command-line",
+   "name": "The Art of Command Line",
+   "section": "cli-linux",
+   "what": "A single-page, carefully edited reference of practical POSIX and Linux command-line techniques covering everyday navigation, file and text processing, process debugging, and one-liners.",
+   "howToUse": [
+    "Read `README.md` one section at a time (`Basics`, `Everyday use`, `Processing files and data`, `System debugging`) with an open terminal beside it.",
+    "Try five unfamiliar commands per session—such as `xargs -P`, `ss -tulpn`, `strace`, or `awk` field filters—on sample files in `/tmp`.",
+    "Keep a personal `~/notes/cli-habits.md` listing the 10 idioms you want to turn into muscle memory over the next month.",
+    "Check the `More resources` section at the bottom for POSIX and Bash documentation links when you need formal semantics."
+   ],
+   "bestFor": "Linux users leveling up from basic shell commands to daily fluency",
+   "highlights": [
+    "Basics & Everyday use sections",
+    "Processing files and data one-liners",
+    "System debugging & networking commands",
+    "Multi-language translations"
+   ]
+  },
+  {
+   "repo": "dylanaraps/pure-bash-bible",
+   "name": "Pure Bash Bible",
+   "section": "cli-linux",
+   "what": "A reference book of idiomatic pure-Bash snippets for string manipulation, arrays, loops, file I/O, and parsing that avoid spawning external subprocesses like `sed`, `awk`, or `tr`.",
+   "howToUse": [
+    "Open `README.md` and jump to `Strings`, `Arrays`, or `Parameter Expansion` when writing a Bash script.",
+    "Test snippets interactively in a subshell (`bash --norc`) and benchmark them against piped `sed`/`awk` commands using `time`.",
+    "Run `test.sh` locally (`bash test.sh`) to see how the repository validates each Bash idiom across edge cases.",
+    "Replace fragile external-command pipelines in your dotfiles or build scripts with clear parameter expansions where readability improves."
+   ],
+   "bestFor": "Linux power users and script authors writing fast, dependency-free Bash",
+   "highlights": [
+    "Parameter expansion & string trimming",
+    "Arrays & associative array patterns",
+    "File reading & path parsing idioms",
+    "test.sh verification suite"
+   ]
+  },
+  {
+   "repo": "tldr-pages/tldr",
+   "name": "tldr pages",
+   "section": "cli-linux",
+   "what": "Community-maintained collection of concise, example-first command-line cheat sheets covering thousands of Unix, Linux, Git, and developer tools as a practical companion to full `man` pages.",
+   "howToUse": [
+    "Install a client such as `tealdeer` or `tldr` and query any unfamiliar command via `tldr tar` or `tldr rsync` before opening a long manual.",
+    "Browse `pages/common/` and `pages/linux/` in the repository to inspect how everyday utilities are documented with concrete flags.",
+    "Keep a local offline cache updated with `tldr --update` so cheat sheets work without network access.",
+    "Read `contributing-guides/style-guide.md` and submit a PR adding examples for a missing CLI tool you use regularly."
+   ],
+   "bestFor": "Students and engineers who want quick, runnable CLI flag examples",
+   "highlights": [
+    "pages/common/ cross-platform commands",
+    "pages/linux/ Linux-specific tools",
+    "contributing-guides/style-guide.md",
+    "Multi-language localized pages"
+   ]
+  },
+  {
+   "repo": "chubin/cheat.sh",
+   "name": "cheat.sh",
+   "section": "cli-linux",
+   "what": "Unified command-line cheat sheet service and CLI client (`cht.sh`) that aggregates tldr pages, language snippets, and community answers directly in your terminal over plain `curl`.",
+   "howToUse": [
+    "Query Linux tools or language syntax straight from any terminal with `curl cheat.sh/tar` or `curl cheat.sh/python/list+comprehension`.",
+    "Install the `cht.sh` standalone wrapper script from `share/cht.sh.txt` to enable interactive shell mode (`cht.sh --shell`).",
+    "Inspect `lib/` to see how the server aggregates upstream repositories and strips HTML for terminal ANSI rendering.",
+    "Self-host a local offline instance with Docker using the included `Dockerfile` if you study without internet access."
+   ],
+   "bestFor": "Terminal-first developers who want instant lookup without leaving the shell",
+   "highlights": [
+    "curl cheat.sh/<topic> zero-install API",
+    "share/cht.sh.txt interactive client",
+    "Multi-language programming snippets",
+    "Self-hostable Docker setup"
+   ]
+  },
+  {
+   "repo": "koalaman/shellcheck",
+   "name": "ShellCheck",
+   "section": "cli-linux",
+   "what": "Static analysis tool for `sh`, `bash`, `dash`, and `ksh` scripts written in Haskell. It detects unquoted variable expansions, word-splitting hazards, POSIX incompatibilities, and subtle quoting bugs with numbered explanations.",
+   "howToUse": [
+    "Install `shellcheck` from your distro package manager and lint any script with `shellcheck myscript.sh`.",
+    "Look up every reported warning code (such as `SC2086` or `SC2046`) in the repository's wiki or `src/ShellCheck/Analytics.hs` to learn why the pattern fails on spaces or globs.",
+    "Add `shellcheck` to your editor LSP/linter and pre-commit hooks so every shell script you write gets checked automatically.",
+    "Run `shellcheck -s sh script.sh` to verify strict POSIX portability when targeting `/bin/sh`."
+   ],
+   "bestFor": "Anyone writing shell scripts who wants to avoid quoting and portability bugs",
+   "highlights": [
+    "src/ShellCheck/Analytics.hs rule engine",
+    "SCxxxx numbered diagnostic codes",
+    "POSIX sh, Bash, Dash & Ksh support",
+    "Editor & CI integration guides"
+   ]
+  },
+  {
+   "repo": "BurntSushi/ripgrep",
+   "name": "ripgrep",
+   "section": "cli-linux",
+   "what": "Line-oriented recursive regex search tool (`rg`) written in Rust that automatically respects `.gitignore`, skips binary and hidden files, and uses SIMD-accelerated string matching for rapid codebase searches.",
+   "howToUse": [
+    "Install `ripgrep` and run `rg \"pattern\"` inside any project directory to search tracked source files without scanning `node_modules` or `.git`.",
+    "Filter by file type or context lines with `rg -t rust -C 3 \"unsafe\"` or search ignored files with `rg -uu`.",
+    "Combine with file listing (`rg --files`) as a fast input generator for `fzf` or shell pipelines.",
+    "Read `GUIDE.md` in the repository to learn PCRE2 lookarounds, multiline search (`-U`), and configuration files via `RIPGREP_CONFIG_PATH`."
+   ],
+   "bestFor": "Developers searching large codebases and learning high-performance Rust CLI design",
+   "highlights": [
+    "GUIDE.md user manual",
+    "crates/searcher & crates/grep libraries",
+    "Automatic .gitignore filtering",
+    "SIMD-accelerated regex engine"
+   ]
+  },
+  {
+   "repo": "sharkdp/fd",
+   "name": "fd",
+   "section": "cli-linux",
+   "what": "A fast, parallel Rust alternative to GNU `find` with sensible defaults: smart-case regex matching, colorized output, automatic `.gitignore` filtering, and ergonomic parallel command execution.",
+   "howToUse": [
+    "Install `fd` (sometimes `fd-find` on Debian/Ubuntu) and find files by extension with `fd -e rs` or by pattern with `fd config`.",
+    "Run commands in parallel across matched files using `-x` or batch them with `-X`, such as `fd -e jpg -x convert {} {.}.png`.",
+    "Include hidden and gitignored paths when debugging builds using `fd -HI pattern`.",
+    "Read `src/walk.rs` and `doc/fd.1` to see how parallel directory traversal and ignore rules are implemented in Rust."
+   ],
+   "bestFor": "Linux developers replacing verbose `find` invocations in daily workflows",
+   "highlights": [
+    "Smart-case & regex path matching",
+    "-x / -X parallel execution flags",
+    "Automatic .gitignore awareness",
+    "src/walk.rs parallel walker"
+   ]
+  },
+  {
+   "repo": "sharkdp/bat",
+   "name": "bat",
+   "section": "cli-linux",
+   "what": "A `cat` replacement written in Rust adding syntax highlighting, line numbers, automatic paging, and Git modification markers while falling back cleanly to plain output when piped.",
+   "howToUse": [
+    "Install `bat` and inspect source files with `bat src/main.rs` or view specific line ranges via `bat -r 40:80 path/to/file`.",
+    "Configure `bat` as a colorized `man` pager in your shell profile with `export MANPAGER=\"sh -c 'col -bx | bat -l man -p'\"`.",
+    "Pair `bat` with `git diff` or `fzf --preview 'bat --color=always {}'` for instant syntax-highlighted previews.",
+    "Browse `assets/syntaxes/` and `assets/themes/` to see how Sublime Text syntax definitions are bundled and customized."
+   ],
+   "bestFor": "Terminal users inspecting code, logs, diffs, and man pages",
+   "highlights": [
+    "Git gutter diff indicators",
+    "Automatic pipe-friendly plain mode",
+    "Colorized MANPAGER integration",
+    "assets/syntaxes/ & themes"
+   ]
+  },
+  {
+   "repo": "junegunn/fzf",
+   "name": "fzf",
+   "section": "cli-linux",
+   "what": "General-purpose command-line fuzzy finder written in Go that filters any newline-delimited stdin stream—files, command history, processes, Git commits, or hostnames—interactively in the terminal.",
+   "howToUse": [
+    "Install `fzf` and enable its shell keybindings (`source <(fzf --bash)` or `--zsh`) to upgrade `Ctrl-R` history search and `Ctrl-T` file completion.",
+    "Pipe any CLI output into `fzf` with a live preview pane, such as `git log --oneline | fzf --preview 'git show --color=always {1}'`.",
+    "Inspect `shell/` in the repo to customize keybindings (`key-bindings.bash`, `completion.zsh`) and wire `FZF_DEFAULT_COMMAND` to `fd` or `rg`.",
+    "Read `ADVANCED.md` to build interactive ripgrep launchers that reload matches live as you type."
+   ],
+   "bestFor": "Engineers speeding up terminal navigation, history search, and custom pipelines",
+   "highlights": [
+    "shell/ Bash, Zsh & Fish integrations",
+    "Interactive --preview window flag",
+    "ADVANCED.md live-reload recipes",
+    "Zero-dependency Go binary"
+   ]
+  },
+  {
+   "repo": "mdn/content",
+   "name": "MDN Web Docs Content",
+   "section": "web-dev",
+   "what": "Official Markdown source repository for MDN Web Docs, documenting HTML elements, CSS layout specifications, JavaScript built-ins, HTTP headers, and browser Web APIs with live examples and compatibility notes.",
+   "howToUse": [
+    "Navigate `files/en-us/web/` into `html/`, `css/`, `javascript/`, `http/`, or `api/` to read authoritative reference pages offline.",
+    "Clone with a shallow history (`git clone --depth 1 https://github.com/mdn/content`) and search locally with `rg` for exact HTTP header or DOM API details.",
+    "Inspect `files/en-us/learn_web_development/` for structured tutorials covering accessibility, forms, and asynchronous JavaScript.",
+    "Fix typos, clarify examples, or update outdated browser notes following `CONTRIBUTING.md` as an accessible open-source documentation contribution."
+   ],
+   "bestFor": "Web developers referencing primary HTML, CSS, JS, and HTTP specifications",
+   "highlights": [
+    "files/en-us/web/javascript/",
+    "files/en-us/web/css/ & html/",
+    "files/en-us/web/http/ protocol docs",
+    "files/en-us/learn_web_development/"
+   ]
+  },
+  {
+   "repo": "getify/You-Dont-Know-JS",
+   "name": "You Don't Know JS Yet",
+   "section": "web-dev",
+   "what": "Kyle Simpson's open-access book series examining JavaScript's core language mechanics in detail: lexical scope, closures, prototypes, `this` binding, type coercion, and grammar.",
+   "howToUse": [
+    "Switch to the `2nd-ed` branch (default) and start with `get-started/` before reading `scope-closures/` and `objects-classes/`.",
+    "Run every small code snippet in Node (`node -e '...'`) and predict the output before executing it so mental-model errors surface immediately.",
+    "Study the appendices in `scope-closures/apB.md` for worked practice problems on closure and module patterns.",
+    "Refer back to `1st-ed` branch chapters (`async & performance`, `types & grammar`) for topics still being revised in the second edition."
+   ],
+   "bestFor": "JavaScript developers moving beyond surface syntax to language semantics",
+   "highlights": [
+    "get-started/ overview book",
+    "scope-closures/ lexical scope deep dive",
+    "objects-classes/ prototype mechanics",
+    "1st-ed archive (async, types, ES6)"
+   ]
+  },
+  {
+   "repo": "goldbergyoni/nodebestpractices",
+   "name": "Node.js Best Practices",
+   "section": "web-dev",
+   "what": "Maintained engineering checklist of over 100 Node.js production practices covering project structure, centralized error handling, testing, security hardening, Docker packaging, and observability.",
+   "howToUse": [
+    "Open `sections/` and read one area matching your current project phase, such as `sections/errorhandling/` or `sections/security/`.",
+    "Audit an existing Express or Fastify backend against `sections/production/` (graceful shutdown, structured logging, memory limits, and health checks).",
+    "Compare the code examples inside each bullet's `Code Example` and `Anti-Pattern` blocks before adopting a pattern in your repository.",
+    "Use `sections/testingandquality/` to structure unit, component, and contract tests without brittle mocks."
+   ],
+   "bestFor": "Backend JavaScript and TypeScript engineers hardening Node.js services",
+   "highlights": [
+    "sections/projectstructre/ architecture",
+    "sections/errorhandling/ patterns",
+    "sections/security/ hardening checklist",
+    "sections/production/ & docker/ guides"
+   ]
+  },
+  {
+   "repo": "type-challenges/type-challenges",
+   "name": "TypeScript Type Challenges",
+   "section": "web-dev",
+   "what": "A progressive suite of TypeScript type-level programming puzzles—spanning warm-up, easy, medium, hard, and extreme tiers—teaching conditional types, `infer`, mapped types, template literals, and recursive type evaluation.",
+   "howToUse": [
+    "Open `README.md` and start with the `easy` tier (`00004-easy-pick`, `00007-easy-readonly`, `00011-easy-tuple-to-object`) using the linked TypeScript Playground or local checkout.",
+    "Clone the repo, inspect `questions/<id>/template.ts` and `test-cases.ts`, and verify your solutions locally with `pnpm test`.",
+    "Work through at least 20 `medium` challenges to master `infer`, distributive conditional types, and template literal parsing.",
+    "After solving each puzzle yourself, read the linked community solutions in GitHub Issues to compare cleaner type idioms."
+   ],
+   "bestFor": "TypeScript developers mastering advanced generic and library-level types",
+   "highlights": [
+    "questions/ tiered puzzle folders",
+    "test-cases.ts compile-time assertions",
+    "Utility type reimplementations (Pick, Omit, DeepReadonly)",
+    "Template literal & recursive type puzzles"
+   ]
+  },
+  {
+   "repo": "ryanmcdermott/clean-code-javascript",
+   "name": "Clean Code JavaScript",
+   "section": "web-dev",
+   "what": "Software engineering guidelines adapted from Robert C. Martin's Clean Code to modern JavaScript, pairing side-by-side 'Bad' and 'Good' examples across naming, functions, SOLID principles, concurrency, and error handling.",
+   "howToUse": [
+    "Read `README.md` section by section—focusing first on `Variables`, `Functions`, and `Error Handling`—and note recurring smells in your own code.",
+    "Pick one module in a personal JavaScript project and refactor overly long functions using the `Function arguments (2 or fewer)` and `Single Responsibility` guidelines.",
+    "Study the `Concurrency` section to compare callback pyramids, Promise chains, and `async/await` error propagation.",
+    "Use the `SOLID` section as a concrete code-review checklist when designing frontend hooks or backend service layers."
+   ],
+   "bestFor": "JavaScript learners improving readability, modularity, and code review habits",
+   "highlights": [
+    "Bad vs Good side-by-side snippets",
+    "Functions & side-effect hygiene",
+    "SOLID principles in JavaScript",
+    "Async/await & error-handling patterns"
+   ]
+  },
+  {
+   "repo": "lydiahallie/javascript-questions",
+   "name": "JavaScript Questions",
+   "section": "web-dev",
+   "what": "An annotated quiz collection of over 150 subtle JavaScript questions testing hoisting, `this`, prototypes, coercion, generators, event loop microtasks, and ES module evaluation with concise step-by-step explanations.",
+   "howToUse": [
+    "Open `README.md` and answer batches of 10 questions on paper before expanding each `<details>` answer block.",
+    "Whenever you miss a question, copy the snippet into `node` and inspect intermediate values with `console.log` until the ECMAScript rule makes sense.",
+    "Keep a list of recurring blind spots (such as `setTimeout` vs Promise microtasks or arrow function `this`) and re-test yourself a week later.",
+    "Use the repository as a targeted warm-up before frontend technical screenings."
+   ],
+   "bestFor": "Frontend developers sharpening their mental model of JS runtime quirks",
+   "highlights": [
+    "150+ multiple-choice runtime snippets",
+    "Step-by-step event loop & closure explanations",
+    "Hoisting, coercion & prototype edge cases",
+    "Multi-language translations"
+   ]
+  },
+  {
+   "repo": "leonardomso/33-js-concepts",
+   "name": "33 JavaScript Concepts",
+   "section": "web-dev",
+   "what": "A structured index of 33 core JavaScript topics—from the call stack, value vs reference, and message queues to closures, functional composition, and promises—linking curated articles, talks, and books per topic.",
+   "howToUse": [
+    "Open `README.md` and audit all 33 headings, marking topics you cannot explain cleanly in two minutes.",
+    "Pick two weak topics per week, read one linked article and watch one talk, then write a 20-line demonstration script in Node.",
+    "Focus early on concepts 1–12 (Call Stack, Primitive Types, Coercion, Scope, Event Loop) before studying functional patterns and design patterns.",
+    "Compile your demonstration scripts into a study repository with short comments explaining why each behavior occurs."
+   ],
+   "bestFor": "Intermediate JavaScript developers closing conceptual gaps systematically",
+   "highlights": [
+    "Call Stack, Scope & Event Loop links",
+    "Coercion, Bitwise & Prototype sections",
+    "Promises, async/await & Generators",
+    "Curated articles, videos & books per topic"
+   ]
+  },
+  {
+   "repo": "h5bp/Front-end-Developer-Interview-Questions",
+   "name": "Front-end Interview Questions",
+   "section": "web-dev",
+   "what": "Crowd-sourced study bank maintained by HTML5 Boilerplate covering HTML semantics, CSS cascade and layout, JavaScript mechanics, browser rendering performance, networking, accessibility, and testing.",
+   "howToUse": [
+    "Open `src/questions/` and work through `html-questions.md`, `css-questions.md`, `javascript-questions.md`, and `performance-questions.md`.",
+    "Write concise 3–4 sentence spoken answers for each question—especially browser topics like critical rendering path, CORS, and ARIA landmarks—rather than memorizing definitions.",
+    "Pair up with a peer for 30-minute mock rounds drawing five questions from different category files.",
+    "Verify every answer you are unsure about against MDN documentation and browser DevTools experiments."
+   ],
+   "bestFor": "Frontend engineers reviewing HTML, CSS, browser internals, and accessibility",
+   "highlights": [
+    "src/questions/html-questions.md",
+    "src/questions/css-questions.md",
+    "src/questions/javascript-questions.md",
+    "src/questions/performance-questions.md"
+   ]
+  },
+  {
+   "repo": "wesbos/JavaScript30",
+   "name": "JavaScript30",
+   "section": "web-dev",
+   "what": "Starter and finished code for 30 small browser applications built purely with vanilla HTML, CSS, and DOM APIs—no frameworks, bundlers, or libraries—covering audio, Canvas, CSS variables, Speech Recognition, and Fetch.",
+   "howToUse": [
+    "Clone the repository and open one numbered directory (starting at `01 - JavaScript Drum Kit/`) in a local static server such as `npx serve .`.",
+    "Work strictly inside `index-START.html`, writing event listeners, DOM updates, and CSS transitions yourself before opening `index-FINISHED.html`.",
+    "Pay special attention to `04 - Array Cardio Day 1` and `07 - Array Cardio Day 2` to drill `map`, `filter`, `reduce`, and `sort` fluently.",
+    "After finishing a day's build, add keyboard accessibility or responsive touch support to make it production-clean."
+   ],
+   "bestFor": "Web learners building direct fluency with browser DOM APIs without frameworks",
+   "highlights": [
+    "30 self-contained numbered project folders",
+    "index-START.html & index-FINISHED.html pairs",
+    "Array Cardio data transformation drills",
+    "Canvas, Audio, LocalStorage & Fetch projects"
+   ]
+  },
+  {
+   "repo": "d2l-ai/d2l-en",
+   "name": "Dive into Deep Learning",
+   "section": "ml-data",
+   "what": "Open-access interactive deep learning textbook written by Aston Zhang, Zachary C. Lipton, Mu Li, and Alexander J. Smola, combining math derivations, prose, and executable code in PyTorch, JAX, TensorFlow, and MXNet.",
+   "howToUse": [
+    "Open `chapter_preliminaries/` and `chapter_linear-regression/` to run tensor, autograd, and optimization notebooks in PyTorch.",
+    "Create a virtual environment and install dependencies (`pip install d2l torch jupyter`) to execute chapter notebooks interactively and modify hyperparameters.",
+    "Work sequentially through `chapter_multilayer-perceptrons/`, `chapter_convolutional-modern/`, and `chapter_attention-mechanisms-and-transformers/`.",
+    "Complete the numbered `Exercises` at the end of each section to verify mathematical derivations and empirical behavior."
+   ],
+   "bestFor": "Students studying deep learning with side-by-side math and runnable PyTorch",
+   "highlights": [
+    "chapter_preliminaries/ math & autograd",
+    "chapter_convolutional-modern/ CNNs",
+    "chapter_attention-mechanisms-and-transformers/",
+    "Multi-framework PyTorch & JAX notebooks"
+   ]
+  },
+  {
+   "repo": "karpathy/micrograd",
+   "name": "micrograd",
+   "section": "ml-data",
+   "what": "A minimal scalar-valued automatic differentiation engine (~100 lines) paired with a tiny PyTorch-like neural network module (~50 lines) by Andrej Karpathy. It exposes exactly how reverse-mode backpropagation builds and differentiates computation graphs.",
+   "howToUse": [
+    "Read `micrograd/engine.py` line by line to see how `Value`, `_backward`, and topological sorting implement reverse-mode autodiff.",
+    "Open `micrograd/nn.py` and `demo.ipynb` to train a 2-layer MLP on a moons classification dataset without PyTorch or NumPy.",
+    "Run the unit tests with `pytest` (`test/test_engine.py`) to see micrograd's gradients verified numerically against PyTorch.",
+    "Extend `Value` in a local fork with `exp`, `tanh`, or cross-entropy loss and write matching PyTorch parity tests."
+   ],
+   "bestFor": "Learners demystifying backpropagation and autograd from scratch",
+   "highlights": [
+    "micrograd/engine.py scalar autograd",
+    "micrograd/nn.py Neuron, Layer & MLP",
+    "demo.ipynb binary classifier walkthrough",
+    "test/test_engine.py PyTorch gradient checks"
+   ]
+  },
+  {
+   "repo": "karpathy/nanoGPT",
+   "name": "nanoGPT",
+   "section": "ml-data",
+   "what": "A clean, readable PyTorch codebase for training and fine-tuning GPT-2 scale autoregressive transformers in roughly 300 lines of model code and 300 lines of training loop. It strips away framework layers so every matrix multiply is visible.",
+   "howToUse": [
+    "Prepare the character-level Shakespeare dataset with `python data/shakespeare_char/prepare.py` and train on CPU or a single GPU via `python train.py config/train_shakespeare_char.py`.",
+    "Read `model.py` top to bottom alongside `CausalSelfAttention`, `MLP`, `Block`, and `GPT.generate()` to trace tensor shapes.",
+    "Sample generated text from your checkpoint using `python sample.py --out_dir=out-shakespeare-char`.",
+    "Load pretrained OpenAI GPT-2 weights (`--init_from=gpt2`) and study `train.py` to see gradient accumulation, mixed precision, and PyTorch DDP."
+   ],
+   "bestFor": "Engineers learning modern transformer internals and LLM training loops",
+   "highlights": [
+    "model.py (~300-line GPT implementation)",
+    "train.py mixed-precision & DDP trainer",
+    "data/shakespeare_char/ quick CPU/GPU lab",
+    "config/ reproducible training presets"
+   ]
+  },
+  {
+   "repo": "rasbt/LLMs-from-scratch",
+   "name": "Build a Large Language Model (From Scratch)",
+   "section": "ml-data",
+   "what": "Official code repository for Sebastian Raschka's book implementing a GPT-style LLM end to end in pure PyTorch—from byte-pair tokenization and multi-head causal attention to pretraining, weight loading, classification fine-tuning, and instruction tuning.",
+   "howToUse": [
+    "Work through folders `ch02/` through `ch07/` in order, running each chapter's Jupyter notebook and reading the companion `.py` scripts.",
+    "Inspect `ch03/01_main-chapter-code/` to build self-attention and causal multi-head attention incrementally from plain `torch.nn.Linear` layers.",
+    "Run the unit tests (`pytest`) and explore `appendix-A/` if you need a concise PyTorch refresher before Chapter 2.",
+    "Check the `bonus/` folders inside later chapters for LoRA parameter-efficient fine-tuning, DPO preference alignment, and KV-cache implementations."
+   ],
+   "bestFor": "Developers building a complete LLM pipeline step by step in PyTorch",
+   "highlights": [
+    "ch02/–ch04/ tokenization, attention & GPT architecture",
+    "ch05/ pretraining & GPT-2 weight loading",
+    "ch06/–ch07/ classification & instruction fine-tuning",
+    "Bonus LoRA, DPO & KV-cache notebooks"
+   ]
+  },
+  {
+   "repo": "ageron/handson-ml3",
+   "name": "Hands-On Machine Learning (3rd Ed.)",
+   "section": "ml-data",
+   "what": "Executable Jupyter notebook collection accompanying Aurélien Géron's machine learning textbook, progressing from end-to-end scikit-learn pipelines, ensembles, and dimensionality reduction to neural networks, CNNs, RNNs, transformers, and RL.",
+   "howToUse": [
+    "Create the project environment using `conda env create -f environment.yml` (or install `scikit-learn`, `pandas`, `matplotlib`, and `tensorflow` in a virtualenv).",
+    "Start with `02_end_to_end_machine_learning_project.ipynb` to practice train/test splitting, `ColumnTransformer` preprocessing pipelines, and cross-validation.",
+    "Clear cell outputs before opening a chapter notebook, then re-implement key modeling cells yourself before comparing with the reference.",
+    "Work through the end-of-chapter exercise solutions included at the bottom of each notebook."
+   ],
+   "bestFor": "Students applying classical ML and deep learning on realistic datasets",
+   "highlights": [
+    "02_end_to_end_machine_learning_project.ipynb",
+    "03–09 classical ML & unsupervised notebooks",
+    "10–18 deep learning, NLP & RL notebooks",
+    "math_linear_algebra.ipynb & calculus appendices"
+   ]
+  },
+  {
+   "repo": "jakevdp/PythonDataScienceHandbook",
+   "name": "Python Data Science Handbook",
+   "section": "ml-data",
+   "what": "Full text and Jupyter notebooks of Jake VanderPlas's O'Reilly handbook covering IPython profiling, vectorized NumPy arrays, Pandas DataFrame manipulation, Matplotlib visualization, and scikit-learn modeling.",
+   "howToUse": [
+    "Open `notebooks/` and run `02.00-Introduction-to-NumPy.ipynb` through `02.09-Structured-Data-NumPy.ipynb` to master broadcasting and vectorized operations.",
+    "Work through `03.00-Introduction-to-Pandas.ipynb` series to practice groupby aggregations, joins, time-series resampling, and missing-data handling.",
+    "Run `%timeit` benchmarks in IPython (from `01.07-Timing-and-Profiling.ipynb`) comparing Python loops against NumPy ufuncs.",
+    "Use `05.00-Machine-Learning.ipynb` to learn the scikit-learn estimator API, bias-variance curves, and feature engineering."
+   ],
+   "bestFor": "Python learners building core fluency in NumPy, Pandas, and Matplotlib",
+   "highlights": [
+    "notebooks/01.* IPython & profiling",
+    "notebooks/02.* NumPy broadcasting & ufuncs",
+    "notebooks/03.* Pandas DataFrames & time series",
+    "notebooks/04.*–05.* Matplotlib & scikit-learn"
+   ]
+  },
+  {
+   "repo": "scikit-learn/scikit-learn",
+   "name": "scikit-learn",
+   "section": "ml-data",
+   "what": "The canonical Python library for classical machine learning, providing consistent estimator APIs for classification, regression, clustering, preprocessing, and model evaluation alongside thorough user guides and runnable gallery examples.",
+   "howToUse": [
+    "Browse `examples/` (such as `examples/model_selection/` and `examples/compose/`) and run scripts directly with `python examples/compose/plot_column_transformer_mixed_types.py`.",
+    "Read `doc/modules/` Markdown/RST guides for crisp mathematical explanations of regularization, cross-validation leakage, and calibration.",
+    "Inspect source modules under `sklearn/linear_model/` or `sklearn/tree/` to see how textbook algorithms handle numerical stability and sparse matrices.",
+    "Look for `good first issue` labels in the tracker and run targeted checks with `pytest sklearn/linear_model/tests/` when contributing."
+   ],
+   "bestFor": "Data science and ML students studying classical algorithms and clean API design",
+   "highlights": [
+    "examples/ runnable gallery scripts",
+    "doc/modules/ algorithm user guides",
+    "sklearn/pipeline.py & compose/ utilities",
+    "sklearn/metrics/ & model_selection/"
+   ]
+  },
+  {
+   "repo": "pytorch/pytorch",
+   "name": "PyTorch",
+   "section": "ml-data",
+   "what": "Open-source deep learning framework providing GPU-accelerated tensors, dynamic reverse-mode automatic differentiation, neural network primitives (`torch.nn`), distributed training, and `torch.compile` graph compilation.",
+   "howToUse": [
+    "Inspect `torch/nn/modules/` (such as `attention.py`, `linear.py`, and `normalization.py`) to see exact production definitions of standard neural network layers.",
+    "Read `torch/optim/` (`adamw.py`, `sgd.py`) to compare textbook optimizer equations against decoupled weight decay and fused kernel implementations.",
+    "Trace how Python tensor ops dispatch to C++ ATen kernels by inspecting `aten/src/ATen/native/`.",
+    "Use `torch/utils/data/` (`dataset.py`, `dataloader.py`) as a reference when designing efficient custom data pipelines."
+   ],
+   "bestFor": "ML engineers reading production deep learning layer and optimizer source code",
+   "highlights": [
+    "torch/nn/modules/ layer implementations",
+    "torch/optim/ AdamW & SGD source",
+    "aten/src/ATen/ C++ & CUDA tensor kernels",
+    "torch/_inductor/ & torch.compile internals"
+   ]
+  },
+  {
+   "repo": "huggingface/transformers",
+   "name": "Hugging Face Transformers",
+   "section": "ml-data",
+   "what": "Standard open-source library implementing hundreds of pretrained transformer architectures for text, vision, audio, and multimodal tasks in PyTorch with consistent single-file model definitions.",
+   "howToUse": [
+    "Open `src/transformers/models/llama/modeling_llama.py` or `gpt2/modeling_gpt2.py` to study modern architectural details like RoPE, RMSNorm, and grouped-query attention.",
+    "Run a quick local inference or tokenization test using `python -c \"from transformers import AutoTokenizer; print(AutoTokenizer.from_pretrained('gpt2')('hello world'))\"`.",
+    "Inspect `examples/pytorch/` (such as `language-modeling/` or `text-classification/`) for clean reference training and fine-tuning scripts.",
+    "Compare two neighboring folders in `src/transformers/models/` (for example `bert/` vs `llama/`) to see how encoder-only and decoder-only designs differ."
+   ],
+   "bestFor": "Practitioners studying real-world modern transformer architectures and training scripts",
+   "highlights": [
+    "src/transformers/models/llama/ & gpt2/",
+    "examples/pytorch/ reference training scripts",
+    "generation/ decoding & KV-cache utilities",
+    "trainer.py training loop abstraction"
+   ]
+  },
+  {
+   "repo": "OWASP/CheatSheetSeries",
+   "name": "OWASP Cheat Sheet Series",
+   "section": "security",
+   "what": "Concise, implementation-ready application security checklists maintained by OWASP covering authentication, password storage, SQL injection prevention, XSS defense, JWT handling, TLS configuration, and API security.",
+   "howToUse": [
+    "Open `cheatsheets/` and read the guides directly matching your current stack—such as `Authentication_Cheat_Sheet.md`, `Password_Storage_Cheat_Sheet.md`, and `SQL_Injection_Prevention_Cheat_Sheet.md`.",
+    "Turn relevant bullets from `REST_Security_Cheat_Sheet.md` and `Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md` into a pre-deployment audit checklist for your own web backend.",
+    "Search offline across all defensive patterns with `rg -i \"argon2|samesite|csp\" cheatsheets/`.",
+    "Preview the full handbook locally with `mkdocs serve` or submit a PR updating deprecated cipher or framework guidance."
+   ],
+   "bestFor": "Software engineers writing secure authentication, web APIs, and backends",
+   "highlights": [
+    "cheatsheets/Authentication_Cheat_Sheet.md",
+    "cheatsheets/Password_Storage_Cheat_Sheet.md",
+    "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+    "cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md"
+   ]
+  },
+  {
+   "repo": "juice-shop/juice-shop",
+   "name": "OWASP Juice Shop",
+   "section": "security",
+   "what": "An intentionally insecure Node.js, Express, and Angular e-commerce application containing over 100 built-in security challenges spanning the entire OWASP Top 10, complete with a live scoreboard and hint system.",
+   "howToUse": [
+    "Run the isolated container locally via `docker run --rm -p 3000:3000 bkimminich/juice-shop` and open `http://localhost:3000` (never expose it to the public internet).",
+    "Discover the hidden Score Board challenge first, then work through 1-star and 2-star injection, broken access control, and XSS challenges using browser DevTools or an intercepting proxy.",
+    "Inspect the vulnerable source files under `routes/` (such as `routes/login.ts` or `routes/search.ts`) after solving a challenge to see the exact coding flaw.",
+    "Patch a vulnerability locally in `routes/` and verify your fix prevents the exploit without breaking normal functionality."
+   ],
+   "bestFor": "Students practicing web security vulnerabilities safely in a local lab",
+   "highlights": [
+    "100+ tiered OWASP Top 10 challenges",
+    "Built-in Score Board & progressive hints",
+    "routes/ intentionally vulnerable Express code",
+    "One-command Docker local lab"
+   ]
+  },
+  {
+   "repo": "digininja/DVWA",
+   "name": "Damn Vulnerable Web Application",
+   "section": "security",
+   "what": "A classic PHP and MySQL intentionally vulnerable web application featuring four selectable security levels (Low, Medium, High, Impossible) so learners can study both exploitation and progressively stronger defensive patches side by side.",
+   "howToUse": [
+    "Launch the local stack with `docker compose up` from the repository root and initialize the lab database on `http://localhost` (keep bound to localhost only).",
+    "Start on `Low` security in modules like SQL Injection, Command Injection, CSRF, and File Upload, then click `View Source` to examine why the PHP code fails.",
+    "Raise the level to `Medium` and `High` to test filter bypasses, then read `vulnerabilities/<module>/source/impossible.php` to study the proper parameterized or token-based fix.",
+    "Compare `low.php` against `impossible.php` across modules using `diff -u` to internalize concrete secure-coding patterns."
+   ],
+   "bestFor": "Beginners learning classic web vulnerabilities alongside their exact code fixes",
+   "highlights": [
+    "vulnerabilities/ per-flaw lab modules",
+    "Low, Medium, High & Impossible difficulty tiers",
+    "Built-in View Source & diff comparison",
+    "docker-compose.yml isolated setup"
+   ]
+  },
+  {
+   "repo": "swisskyrepo/PayloadsAllTheThings",
+   "name": "PayloadsAllTheThings",
+   "section": "security",
+   "what": "A structured reference library of security testing methodologies, attack vectors, filter-bypass techniques, and verification payloads organized by vulnerability class—including SQLi, SSRF, XXE, JWT flaws, and Linux privilege escalation.",
+   "howToUse": [
+    "Open a single vulnerability directory—such as `SQL Injection/`, `Server Side Request Forgery/`, or `JSON Web Token/`—while working through an authorized CTF or local lab like Juice Shop.",
+    "Read the methodology summary and detection checks first before testing specific payload variants.",
+    "Inspect `Methodology and Resources/` for structured checklists covering network enumeration, Linux privilege escalation, and reverse shells.",
+    "Pair every technique you test in your local lab with the corresponding OWASP Cheat Sheet defense so you learn both offense and remediation."
+   ],
+   "bestFor": "CTF players and security students researching vulnerability mechanics in authorized labs",
+   "highlights": [
+    "SQL Injection/ & XSS Injection/ guides",
+    "Server Side Request Forgery/ & XXE/",
+    "JSON Web Token/ & OAuth attack checks",
+    "Methodology and Resources/ checklists"
+   ]
+  },
+  {
+   "repo": "Gallopsled/pwntools",
+   "name": "pwntools",
+   "section": "security",
+   "what": "Python binary exploitation framework and CTF library providing structured interfaces for ELF inspection, ROP chain construction, format-string payloads, assembly/disassembly, GDB attachment, and local/remote process I/O.",
+   "howToUse": [
+    "Install in a virtual environment with `pip install pwntools` and verify with `pwn checksec /bin/ls` to inspect binary mitigations (NX, PIE, Canary, RELRO).",
+    "Practice driving a local C binary from Python using `from pwn import *; io = process('./vuln')` and `io.sendline()` / `io.recvuntil()`.",
+    "Use `pwn cyclic 200` and `pwn cyclic -l <pattern>` with `gdb.attach(io)` to find exact stack buffer overflow offsets cleanly.",
+    "Read `pwnlib/rop/` and `pwnlib/elf/` to understand how symbol resolution, PLT/GOT entries, and gadget searches work programmatically."
+   ],
+   "bestFor": "Students learning binary exploitation, ELF internals, and CTF pwn challenges",
+   "highlights": [
+    "pwn checksec & cyclic CLI utilities",
+    "pwnlib/tubes/ process & remote I/O",
+    "pwnlib/elf/ & pwnlib/rop/ gadget builders",
+    "GDB scripting integration"
+   ]
+  },
+  {
+   "repo": "nmap/nmap",
+   "name": "Nmap",
+   "section": "security",
+   "what": "Official GitHub mirror of Network Mapper, the standard open-source tool for host discovery, TCP/UDP port scanning, service fingerprinting, OS detection, and extensible Lua-based network auditing via the Nmap Scripting Engine (NSE).",
+   "howToUse": [
+    "Run authorized scans against your own local lab network or loopback interface, such as `nmap -sV -sC 127.0.0.1` to identify listening services and banner versions.",
+    "Inspect `scripts/` in the repository to read real NSE Lua scripts (like `http-headers.nse` or `ssl-cert.nse`) and see how protocol probes work.",
+    "Capture a local scan in Wireshark or `tcpdump` while running `nmap -sS` vs `nmap -sT` to observe SYN vs full TCP three-way handshakes directly.",
+    "Read `nmap-service-probes` to understand how active service fingerprinting matches protocol banners."
+   ],
+   "bestFor": "Networking and security students mastering TCP/IP scanning and service discovery",
+   "highlights": [
+    "scripts/ Nmap Scripting Engine (Lua)",
+    "nmap-service-probes & nmap-os-db databases",
+    "nsock/ & ncat/ networking tools",
+    "Raw packet TCP/UDP scanning engine"
+   ]
+  },
+  {
+   "repo": "projectdiscovery/nuclei",
+   "name": "Nuclei",
+   "section": "security",
+   "what": "Go-based vulnerability and misconfiguration scanner driven by declarative YAML templates that test HTTP endpoints, DNS records, TLS certificates, and raw network protocols reproducibly.",
+   "howToUse": [
+    "Install with `go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest` and verify template loading against a local test container such as Juice Shop.",
+    "Run a targeted local scan with `nuclei -u http://localhost:3000 -tags misconfig,exposure` rather than blasting every template blindly.",
+    "Write a small custom YAML template matching a specific security header or version banner in your own local web app and execute it with `nuclei -t my-check.yaml -u http://localhost:3000`.",
+    "Inspect `pkg/protocols/` to see how Go handles concurrent HTTP, DNS, and network protocol matchers safely."
+   ],
+   "bestFor": "Security engineers automating repeatable vulnerability and configuration checks",
+   "highlights": [
+    "Declarative YAML template DSL",
+    "HTTP, DNS, SSL & TCP protocol engines",
+    "pkg/protocols/ concurrent Go matchers",
+    "Custom local regression-test templates"
+   ]
+  },
+  {
+   "repo": "NationalSecurityAgency/ghidra",
+   "name": "Ghidra",
+   "section": "security",
+   "what": "Open-source software reverse-engineering framework developed by the NSA Research Directorate, providing multi-architecture disassembly, a C-like decompiler, control-flow graphs, and Java/Python scripting for analyzing compiled binaries.",
+   "howToUse": [
+    "Compile a small C program of your own (`gcc -O2 sample.c -o sample`), import it into Ghidra's CodeBrowser, and compare the decompiler output against your original C source.",
+    "Practice renaming variables (`L`), retyping structs (`T`), and tracing cross-references (`Ctrl+Shift+F`) on stripped x86_64 or ARM binaries.",
+    "Inspect `Ghidra/Features/Decompiler/src/decompile/cpp/` if you want to study how a production decompiler lifts machine code to P-code and recovers control flow.",
+    "Automate repetitive binary analysis tasks using scripts in `Ghidra/Features/Base/ghidra_scripts/` or headless mode via `analyzeHeadless`."
+   ],
+   "bestFor": "Students studying reverse engineering, assembly reading, and compiler output",
+   "highlights": [
+    "Multi-architecture disassembler & decompiler",
+    "Ghidra/Processors/ SLEIGH ISA specs",
+    "ghidra_scripts/ Java & Python automation",
+    "analyzeHeadless batch analysis CLI"
+   ]
+  },
+  {
+   "repo": "danielmiessler/SecLists",
+   "name": "SecLists",
+   "section": "security",
+   "what": "Standard open-source repository of wordlists used during authorized security assessments and fuzz testing, organized into Discovery, Fuzzing, Passwords, Usernames, and Pattern-Matching directories.",
+   "howToUse": [
+    "Clone with shallow history (`git clone --depth 1 https://github.com/danielmiessler/SecLists`) so you only download the current wordlists.",
+    "Use small targeted lists from `Discovery/Web-Content/` (such as `common.txt`) against your local Juice Shop or DVWA container with `ffuf` or `gobuster`.",
+    "Inspect `Fuzzing/XSS/` and `Fuzzing/SQLi/` to build automated security regression tests for your own input validators.",
+    "Audit your application's password-policy denylist against `Passwords/Common-Credentials/` to block breached or trivial passwords."
+   ],
+   "bestFor": "Security learners practicing web discovery, fuzzing, and input validation testing",
+   "highlights": [
+    "Discovery/Web-Content/ & DNS/ lists",
+    "Fuzzing/ injection & boundary payloads",
+    "Passwords/Common-Credentials/ denylists",
+    "Miscellaneous/ & Pattern-Matching/"
+   ]
+  },
+  {
+   "repo": "mit-pdos/xv6-riscv",
+   "name": "xv6 (RISC-V)",
+   "section": "systems-os",
+   "what": "MIT's clean, modern re-implementation of Unix Version 6 in roughly 10,000 lines of ANSI C for multiprocessor RISC-V systems, used in MIT 6.1810 to teach virtual memory, traps, scheduling, locks, and crash-safe file systems.",
+   "howToUse": [
+    "Install `qemu-system-riscv64` and a RISC-V GCC cross-compiler, clone the repo, and boot the kernel with `make qemu`.",
+    "Run `make qemu-gdb` in one terminal and connect `riscv64-unknown-elf-gdb` in another to single-step through `kernel/main.c` and `kernel/trap.c`.",
+    "Read `kernel/vm.c` (Sv39 page tables), `kernel/proc.c` (context switch & scheduler), and `kernel/fs.c` (logging file system) alongside the free MIT xv6 textbook.",
+    "Implement a classic lab exercise—such as adding a `trace` system call in `kernel/syscall.c` and `user/usys.pl`—and verify it inside QEMU."
+   ],
+   "bestFor": "Computer engineering students learning real OS kernel internals in C",
+   "highlights": [
+    "kernel/vm.c Sv39 virtual memory",
+    "kernel/proc.c & swtch.S scheduler",
+    "kernel/trap.c & trampoline.S interrupts",
+    "kernel/fs.c & log.c crash-safe filesystem"
+   ]
+  },
+  {
+   "repo": "phil-opp/blog_os",
+   "name": "Writing an OS in Rust",
+   "section": "systems-os",
+   "what": "Complete source code and article series by Philipp Oppermann building a freestanding x86_64 operating system kernel in Rust from scratch—covering bare-metal builds, VGA text buffers, CPU exceptions, paging, heap allocators, and async/await.",
+   "howToUse": [
+    "Read the post Markdown files under `blog/content/edition-2/posts/` sequentially starting from `01-freestanding-rust-binary`.",
+    "Check out the matching post branch (such as `post-03` for VGA text mode or `post-08` for paging) and boot your kernel in QEMU with `cargo run`.",
+    "Run the custom bare-metal integration test framework via `cargo test` to see how kernel code is tested without the Rust standard library.",
+    "Implement the heap allocator chapters (`post-10` and `post-11`) by coding bump, linked-list, and fixed-size block allocators yourself."
+   ],
+   "bestFor": "Systems learners building a bare-metal x86_64 kernel in Rust",
+   "highlights": [
+    "blog/content/edition-2/ step-by-step posts",
+    "Per-chapter Git branches (post-01..post-12)",
+    "IDT interrupts, paging & heap allocators",
+    "Bare-metal QEMU cargo test harness"
+   ]
+  },
+  {
+   "repo": "0xAX/linux-insides",
+   "name": "Linux Insides",
+   "section": "systems-os",
+   "what": "A detailed open-access technical book walking through Linux kernel internals from the first bootloader instruction to interrupt descriptor tables, system calls, timers, synchronization primitives, and memory initialization.",
+   "howToUse": [
+    "Open `Booting/linux-bootstrap-1.md` and trace x86 real-mode startup through protected mode and kernel decompression.",
+    "Keep a checkout of `torvalds/linux` open alongside `Interrupts/`, `SysCall/`, and `SyncPrim/` so you can jump directly to the referenced kernel C and assembly files.",
+    "Read `Misc/linux-misc-2.md` and `DataStructures/` to study how the kernel implements intrusive doubly linked lists (`list_head`) and red-black trees in C.",
+    "Build the book locally with `mdbook` or read Markdown chapters directly in your editor while annotating call chains."
+   ],
+   "bestFor": "Systems students bridging textbook OS concepts with real Linux kernel code",
+   "highlights": [
+    "Booting/ x86_64 bootstrap sequence",
+    "Interrupts/ & SysCall/ kernel entry paths",
+    "SyncPrim/ spinlocks, mutexes & RCU",
+    "DataStructures/ kernel list & rbtree guides"
+   ]
+  },
+  {
+   "repo": "remzi-arpacidusseau/ostep-projects",
+   "name": "OSTEP Projects",
+   "section": "systems-os",
+   "what": "Official programming projects and automated test suites accompanying 'Operating Systems: Three Easy Pieces' (OSTEP), challenging students to build Unix utilities, a custom shell, a parallel zip tool, an xv6 lottery scheduler, and a MapReduce library in C.",
+   "howToUse": [
+    "Start in `initial-utilities/` (`wcat`, `wgrep`, `wzip`, `wunzip`) to warm up on C file I/O, command-line argument parsing, and edge-case exit codes.",
+    "Run each project's verification script—such as `./test-wish.sh` inside `processes-shell/`—against your compiled binary until every test passes.",
+    "Progress to `concurrency-pzip/` and `concurrency-mapreduce/` to practice POSIX threads (`pthread`), mutexes, and condition variables under load.",
+    "Pair the `scheduling-xv6-lottery/` and `vm-xv6-intro/` tasks with the matching virtualization chapters of the free OSTEP book."
+   ],
+   "bestFor": "CS students pairing OSTEP OS theory with graded C systems projects",
+   "highlights": [
+    "initial-utilities/ C Unix tools",
+    "processes-shell/ custom Unix shell (wish)",
+    "concurrency-pzip/ & concurrency-mapreduce/",
+    "Automated test-*.sh grading harnesses"
+   ]
+  },
+  {
+   "repo": "beejjorgensen/bgnet",
+   "name": "Beej's Guide to Network Programming",
+   "section": "systems-os",
+   "what": "Official source and C code examples for Brian 'Beej' Hall's classic guide to POSIX and Internet socket programming, covering IPv4/IPv6 structs, `getaddrinfo`, TCP/UDP servers, `poll`, partial sends, and binary data serialization.",
+   "howToUse": [
+    "Browse `source/examples/` and compile the reference client/server pair with `gcc server.c -o server && gcc client.c -o client`.",
+    "Read `source/markdown/` chapters alongside the C examples, tracing byte-order conversion (`htons`, `ntohl`) and `struct addrinfo` resolution.",
+    "Run `pollserver.c` with multiple `nc localhost 9034` terminal clients to observe multiplexed non-blocking I/O without threads.",
+    "Build a miniature HTTP/1.1 static file server or chat daemon from scratch using `getaddrinfo()` and `poll()` instead of higher-level libraries."
+   ],
+   "bestFor": "Systems programmers learning low-level TCP/UDP sockets in C",
+   "highlights": [
+    "source/examples/ runnable C socket demos",
+    "pollserver.c & selectserver.c multiplexing",
+    "source/markdown/ full book text",
+    "IPv4/IPv6 dual-stack getaddrinfo patterns"
+   ]
+  },
+  {
+   "repo": "rust-lang/rustlings",
+   "name": "Rustlings",
+   "section": "systems-os",
+   "what": "Official interactive suite of small Rust compiler exercises guiding learners through variables, ownership, move semantics, enums, pattern matching, traits, lifetimes, smart pointers, and threads via failing code that you fix.",
+   "howToUse": [
+    "Install the CLI with `cargo install rustlings` and initialize a workspace via `rustlings init` followed by `cd rustlings && rustlings`.",
+    "Fix each failing file in `exercises/` (starting at `00_intro/` through `22_clippy/`) while the watch loop recompiles automatically on save.",
+    "Read the `rustc` compiler error messages completely before typing `h` for a hint, treating compiler diagnostics as the primary teacher.",
+    "Re-run sections `06_move_semantics/`, `16_lifetimes/`, and `19_smart_pointers/` after a week without hints to verify retention."
+   ],
+   "bestFor": "Programmers drilling Rust syntax, ownership, and compiler diagnostics by hand",
+   "highlights": [
+    "exercises/ 90+ focused micro-challenges",
+    "Interactive watch mode & progressive hints",
+    "Move semantics, lifetimes & smart pointers",
+    "Clippy & idiomatic Rust refactoring drills"
+   ]
+  },
+  {
+   "repo": "compiler-explorer/compiler-explorer",
+   "name": "Compiler Explorer (Godbolt)",
+   "section": "systems-os",
+   "what": "Source code behind godbolt.org, the interactive tool that compiles C, C++, Rust, Go, and dozens of other languages to annotated assembly, LLVM IR, and control-flow graphs side by side with source lines.",
+   "howToUse": [
+    "Clone the repo and start a local offline instance with `npm install && make dev` to inspect assembly from the GCC, Clang, or `rustc` compilers already installed on your machine.",
+    "Compare `-O0`, `-O2`, and `-O3` outputs for small loops or data-structure traversals to observe inlining, SIMD auto-vectorization, and tail-call elimination.",
+    "Inspect `lib/compilers/` and `lib/parsers/asm-parser.ts` to see how Compiler Explorer demangles symbols and maps DWARF line directives back to source code.",
+    "Configure custom local cross-compilers (such as RISC-V or ARM GCC) in `etc/config/c++.local.properties` for computer architecture coursework."
+   ],
+   "bestFor": "Systems and architecture students connecting high-level code to machine assembly",
+   "highlights": [
+    "Local offline assembly & LLVM IR viewer",
+    "lib/parsers/asm-parser.ts DWARF mapper",
+    "etc/config/ multi-compiler presets",
+    "Support for C, C++, Rust, Go & Zig"
+   ]
+  },
+  {
+   "repo": "torvalds/linux",
+   "name": "Linux Kernel",
+   "section": "systems-os",
+   "what": "Canonical GitHub mirror of Linus Torvalds's Linux kernel source tree, including CPU architecture backends, the CFS/EEVDF scheduler, virtual memory subsystem, networking stack, device drivers, and primary kernel documentation.",
+   "howToUse": [
+    "Clone with shallow depth (`git clone --depth 1 https://github.com/torvalds/linux`) to keep disk usage manageable while browsing source and docs locally.",
+    "Start in `Documentation/` (especially `Documentation/process/`, `Documentation/scheduler/`, and `Documentation/mm/`) before diving into raw C files.",
+    "Trace concrete system calls using `rg \"SYSCALL_DEFINE.*read\" fs/` or study small self-contained subsystems like `kernel/sched/` and `mm/slub.c`.",
+    "Build a tiny custom kernel (`make defconfig && make -j$(nproc)`) and boot it with a minimal initramfs inside QEMU to test kernel config changes."
+   ],
+   "bestFor": "Systems engineers reading production OS source code and kernel documentation",
+   "highlights": [
+    "Documentation/ primary kernel manuals",
+    "kernel/sched/ CPU scheduler",
+    "mm/ virtual memory & page allocators",
+    "net/ & fs/ networking and VFS subsystems"
+   ]
+  },
+  {
+   "repo": "rui314/chibicc",
+   "name": "chibicc",
+   "section": "systems-os",
+   "what": "A small, self-hosting C11 compiler targeting x86-64 written by Rui Ueyama specifically to be read as a book via its Git history. Each commit adds one small language feature—from integer arithmetic to structs, pointers, and preprocessor macros—with passing tests.",
+   "howToUse": [
+    "Clone the repo, build with `make`, and run the entire compiler test suite via `make test` (on x86-64 Linux).",
+    "Step through the repository commit by commit using `git log --reverse --oneline` so you see how the compiler grows from a 50-line integer emitter into a full C11 compiler.",
+    "Read `tokenize.c`, `parse.c`, `type.c`, and `codegen.c` to trace recursive-descent parsing, AST typing, and x86-64 assembly generation without LLVM overhead.",
+    "Run `make stage2` to watch chibicc compile its own source code and pass its self-hosting test suite."
+   ],
+   "bestFor": "Students learning how a real C compiler translates source code to x86-64 assembly",
+   "highlights": [
+    "Step-by-step teaching Git commit history",
+    "tokenize.c, parse.c & codegen.c pipeline",
+    "Self-hosting C11 compilation (stage2)",
+    "test/ per-feature C compliance tests"
+   ]
+  },
+  {
+   "repo": "kelseyhightower/kubernetes-the-hard-way",
+   "name": "Kubernetes The Hard Way",
+   "section": "devops-selfhosting",
+   "what": "Kelsey Hightower's hands-on guide to bootstrapping a multi-node Kubernetes cluster completely manually without automated installers, forcing you to configure TLS certificates, kubeconfigs, etcd, the control plane, worker kubelets, and pod networking yourself.",
+   "howToUse": [
+    "Open `docs/` and work strictly in sequence from `01-prerequisites.md` through `13-smoke-test.md` on three small Linux VMs (such as QEMU, multipass, or cloud VMs).",
+    "Generate every CA, component certificate, and `kubeconfig` file manually in `04-certificate-authority.md` and `05-kubernetes-configuration-files.md` rather than pasting blindly.",
+    "Inspect `units/` and `configs/` to understand the exact systemd flags passed to `kube-apiserver`, `kube-controller-manager`, `kube-scheduler`, and `kubelet`.",
+    "Verify pod-to-pod routing, DNS, and secret encryption at rest in `13-smoke-test.md`, then break and repair one component (like `etcd`) to practice cluster recovery."
+   ],
+   "bestFor": "Engineers learning Kubernetes internals, mTLS PKI, and control-plane plumbing",
+   "highlights": [
+    "docs/01–13 step-by-step bootstrap labs",
+    "configs/ & units/ systemd manifests",
+    "Manual PKI, etcd & pod route setup",
+    "End-to-end cluster smoke test"
+   ]
+  },
+  {
+   "repo": "bregman-arie/devops-exercises",
+   "name": "DevOps Exercises",
+   "section": "devops-selfhosting",
+   "what": "A structured library of technical questions, troubleshooting prompts, and practical exercises spanning Linux administration, networking, Docker, Kubernetes, Terraform, CI/CD, Prometheus, and cloud infrastructure.",
+   "howToUse": [
+    "Open `topics/` (such as `topics/linux/`, `topics/containers/`, `topics/kubernetes/`, or `topics/networking/`) and pick one focus area per week.",
+    "Attempt each troubleshooting prompt in a local container or VM before expanding the answer—for example, diagnosing high load averages, zombie processes, or broken DNS.",
+    "Use `exercises/` for longer hands-on labs in Python, Bash, Ansible, and Terraform that produce runnable configurations.",
+    "Review `README.md` topic checklists before infrastructure or SRE technical interviews."
+   ],
+   "bestFor": "Students and SRE candidates drilling Linux, containers, and infrastructure scenarios",
+   "highlights": [
+    "topics/linux/ & topics/networking/",
+    "topics/containers/ & topics/kubernetes/",
+    "topics/terraform/ & CI/CD sections",
+    "exercises/ hands-on scripting labs"
+   ]
+  },
+  {
+   "repo": "awesome-selfhosted/awesome-selfhosted",
+   "name": "Self-Hosted Software Directory",
+   "section": "devops-selfhosting",
+   "what": "Community-curated catalog of free-software web applications and network services you can host on your own Linux server or home lab, categorized across Git forges, wikis, monitoring, photo galleries, password managers, and DNS blockers.",
+   "howToUse": [
+    "Open `README.md` and browse categories like `Software Development - Project Management`, `Wikis`, `Analytics`, or `DNS` to pick one service you actually use daily.",
+    "Check each entry's license and programming stack tags (such as `Go`, `Rust`, `Docker`, `MIT`) to select lightweight apps suitable for a laptop or Raspberry Pi.",
+    "Deploy one chosen service locally behind a reverse proxy with Docker Compose, automatic backups, and systemd restart policies.",
+    "Consult the `awesome-selfhosted-data` repository or `CONTRIBUTING.md` if you want to submit a newly packaged open-source service."
+   ],
+   "bestFor": "Linux users building a home lab or learning real-world service operations",
+   "highlights": [
+    "Categorized catalog of 1,000+ FOSS services",
+    "License & implementation language tags",
+    "Self-hosted Git, CI, DNS & monitoring picks",
+    "Strict free-software inclusion criteria"
+   ]
+  },
+  {
+   "repo": "docker/awesome-compose",
+   "name": "Docker Compose Samples",
+   "section": "devops-selfhosting",
+   "what": "Official Docker repository of minimal, working multi-container `compose.yaml` blueprints combining common frontends, backend runtimes (Go, Python, Node, Rust, Java), reverse proxies (Nginx, Traefik), and databases (PostgreSQL, Redis, MongoDB).",
+   "howToUse": [
+    "Pick a folder matching your stack—such as `react-nginx/`, `fastapi/`, or `nginx-golang-postgres/`—and read both its `compose.yaml` and `Dockerfile`.",
+    "Start the multi-service stack locally with `docker compose up --build` and inspect inter-container DNS resolution and exposed ports via `docker compose ps`.",
+    "Study how health checks, named volumes, and `depends_on` conditions prevent race conditions during database startup.",
+    "Adapt a sample `compose.yaml` as the local development baseline for your own full-stack side project, adding `.env` configuration and non-root container users."
+   ],
+   "bestFor": "Developers learning multi-container Docker Compose wiring and reverse proxies",
+   "highlights": [
+    "nginx-golang-postgres/ & react-nginx/",
+    "prometheus-grafana/ observability stack",
+    "Minimal production-oriented Dockerfiles",
+    "Health checks, networks & volume patterns"
+   ]
+  },
+  {
+   "repo": "localstack/localstack",
+   "name": "LocalStack",
+   "section": "devops-selfhosting",
+   "what": "A local AWS cloud emulator running inside a single container that simulates core services—including S3, SQS, SNS, DynamoDB, Lambda, IAM, and API Gateway—so you can test cloud architectures and Terraform configs offline with zero cloud bills.",
+   "howToUse": [
+    "Start the local cloud emulator with `docker run --rm -it -p 4566:4566 localstack/localstack` (or `localstack start` via the CLI).",
+    "Point the standard AWS CLI at `http://localhost:4566` (`aws --endpoint-url=http://localhost:4566 s3 mb s3://study-bucket`) to practice S3, SQS, and DynamoDB operations safely.",
+    "Run Terraform or CDK configurations against LocalStack (`tflocal apply`) to iterate on infrastructure-as-code plans without creating paid cloud resources.",
+    "Inspect `localstack-core/localstack/services/` to see how AWS HTTP/JSON/XML API protocols are emulated in Python."
+   ],
+   "bestFor": "Students practicing AWS services and Terraform locally without cloud costs",
+   "highlights": [
+    "Single-container AWS S3, SQS, Lambda & DynamoDB",
+    "Port 4566 unified local AWS gateway",
+    "Terraform & AWS CLI compatibility",
+    "localstack-core/ service implementations"
+   ]
+  },
+  {
+   "repo": "hashicorp/terraform",
+   "name": "Terraform",
+   "section": "devops-selfhosting",
+   "what": "Declarative infrastructure-as-code engine written in Go that builds a dependency DAG of cloud and local resources, computes minimal execution plans, and tracks desired versus real-world infrastructure state.",
+   "howToUse": [
+    "Write a tiny local starter config using the `local` or `docker` provider and run `terraform init`, `terraform plan`, and `terraform apply` to see state files (`terraform.tfstate`) in action.",
+    "Run `terraform graph | dot -Tsvg > graph.svg` on a multi-resource config to visualize how Terraform derives its parallel execution DAG.",
+    "Read `internal/terraform/` and `internal/dag/` in the repository to learn how a real infrastructure tool models graph traversal, diffs, and state locking.",
+    "Practice organizing reusable modules (`variables.tf`, `outputs.tf`, `main.tf`) against LocalStack or Docker containers before targeting live clouds."
+   ],
+   "bestFor": "Engineers learning declarative infrastructure as code, DAG planners, and state management",
+   "highlights": [
+    "internal/dag/ resource dependency graph",
+    "internal/terraform/ plan & apply engine",
+    "HCL declarative module workflow",
+    "State diffing & drift detection model"
+   ]
+  },
+  {
+   "repo": "kubernetes/minikube",
+   "name": "minikube",
+   "section": "devops-selfhosting",
+   "what": "Official Kubernetes local cluster launcher that spins up a single-node or multi-node Kubernetes cluster on Linux using Docker, KVM/QEMU, or Podman, complete with built-in addons for Ingress, metrics-server, and container registries.",
+   "howToUse": [
+    "Install `minikube` and `kubectl`, then boot a local cluster with `minikube start --driver=docker` (or `--driver=kvm2` on Linux).",
+    "Deploy a sample container and expose it using `kubectl create deployment hello --image=nginx && kubectl expose deployment hello --type=NodePort --port=80`.",
+    "Enable built-in addons via `minikube addons enable ingress` and `minikube addons enable metrics-server` to practice routing and horizontal pod autoscaling locally.",
+    "Practice rolling updates, liveness probes, ConfigMaps, and clean teardown (`minikube delete`) without paying for managed cloud clusters."
+   ],
+   "bestFor": "Developers practicing `kubectl`, Deployments, Ingress, and Helm locally",
+   "highlights": [
+    "Docker, Podman & KVM2 Linux drivers",
+    "Built-in ingress & metrics-server addons",
+    "Multi-node local cluster testing (--nodes)",
+    "Direct container image loading (minikube image load)"
+   ]
+  },
+  {
+   "repo": "caddyserver/caddy",
+   "name": "Caddy",
+   "section": "devops-selfhosting",
+   "what": "Extensible Go web server, static file server, and reverse proxy with automatic HTTPS (ACME/Let's Encrypt and local internal CAs), HTTP/3 support, and a concise declarative `Caddyfile` configuration format.",
+   "howToUse": [
+    "Serve any local project directory immediately with `caddy file-server --listen :8080` or spin up a reverse proxy in one command via `caddy reverse-proxy --from :8080 --to :3000`.",
+    "Write a 5-line `Caddyfile` with `tls internal` to test real HTTPS, HTTP/2, and secure cookie flags on `localhost` during local web development.",
+    "Inspect `modules/caddyhttp/` and `caddyconfig/caddyfile/` to study modular Go HTTP middleware and zero-downtime config reloads.",
+    "Use Caddy as the TLS-terminating reverse proxy in front of your self-hosted Docker Compose services."
+   ],
+   "bestFor": "Developers replacing verbose reverse-proxy configs with automatic TLS",
+   "highlights": [
+    "Concise Caddyfile reverse-proxy syntax",
+    "Automatic HTTPS & local internal CA",
+    "Zero-downtime JSON admin API reloads",
+    "modules/caddyhttp/ Go middleware architecture"
+   ]
+  },
+  {
+   "repo": "prometheus/prometheus",
+   "name": "Prometheus",
+   "section": "devops-selfhosting",
+   "what": "Open-source systems monitoring engine and embedded time-series database written in Go that scrapes `/metrics` HTTP endpoints on a schedule and evaluates dimensional PromQL queries and alerting rules.",
+   "howToUse": [
+    "Run Prometheus locally against its own built-in metrics endpoint (`./prometheus --config.file=documentation/examples/prometheus.yml`) and open `http://localhost:9090`.",
+    "Practice PromQL expressions in the web UI—such as `rate(http_requests_total[5m])` and `histogram_quantile(0.95, ...)`—to understand counters, gauges, and histograms.",
+    "Add a `/metrics` exporter to a small Go, Python, or Node service and configure a scrape target in `prometheus.yml` plus a basic `alert.rules.yml` threshold.",
+    "Inspect `tsdb/` in the repository to see how a real time-series database compresses sample chunks and writes write-ahead logs."
+   ],
+   "bestFor": "Backend and DevOps learners mastering metrics instrumentation and PromQL",
+   "highlights": [
+    "tsdb/ embedded time-series storage engine",
+    "promql/ query parser & evaluator",
+    "documentation/examples/ starter configs",
+    "Pull-based /metrics scraping & alerting"
+   ]
+  },
+  {
+   "repo": "public-apis/public-apis",
+   "name": "Public APIs Directory",
+   "section": "apis-datasets",
+   "what": "A categorized index of hundreds of free public REST APIs spanning weather, finance, geocoding, astronomy, music, open data, and developer utilities, annotated with authentication type, HTTPS support, and CORS status.",
+   "howToUse": [
+    "Open `README.md`, pick a category (such as `Weather`, `Science & Math`, or `Open Data`), and filter for rows marked `Auth: No` and `CORS: Yes` when prototyping purely in the browser.",
+    "Inspect a chosen API directly from your shell with `curl -s <endpoint> | jq .` before writing client parsing code.",
+    "Build a typed frontend or CLI client against a real public endpoint, practicing pagination, rate-limit handling, caching, and offline fallback states.",
+    "Read `scripts/` in the repo to see how automated Python validation checks keep the Markdown tables formatted cleanly."
+   ],
+   "bestFor": "Students choosing real external REST APIs for portfolio and hackathon builds",
+   "highlights": [
+    "Category tables with Auth, HTTPS & CORS columns",
+    "No-auth endpoints for fast frontend demos",
+    "Open Data, Science, Weather & Finance APIs",
+    "scripts/ Markdown format validators"
+   ]
+  },
+  {
+   "repo": "awesomedata/awesome-public-datasets",
+   "name": "Public Datasets Directory",
+   "section": "apis-datasets",
+   "what": "Topic-centric directory of freely downloadable open datasets across climate, economics, energy, natural language processing, computer vision, medicine, transportation, and social networks.",
+   "howToUse": [
+    "Open `README.md` and jump to a domain heading (`Climate+Weather`, `MachineLearning`, `NaturalLanguage`, or `Transportation`) to select a real dataset for analysis.",
+    "Verify the dataset's license and schema before downloading, and store raw immutable files in a `data/raw/` folder separate from cleaned outputs.",
+    "Load a downloaded CSV or Parquet file in Python (`pandas` or `duckdb`) and profile missing values, outliers, and column distributions before modeling.",
+    "Pair one dataset from this catalog with a Jupyter notebook or SQLite database to practice reproducible exploratory data analysis."
+   ],
+   "bestFor": "Data science and ML students sourcing domain-specific open datasets",
+   "highlights": [
+    "30+ subject-indexed dataset categories",
+    "MachineLearning & NaturalLanguage links",
+    "Climate, Economics & Transportation data",
+    "Direct links to primary institutional archives"
+   ]
+  },
+  {
+   "repo": "fivethirtyeight/data",
+   "name": "FiveThirtyEight Data",
+   "section": "apis-datasets",
+   "what": "Clean, self-contained CSV datasets and accompanying analysis notebooks behind FiveThirtyEight's data journalism articles, covering elections, sports, demographics, polling, and pop culture with plain-English data dictionaries.",
+   "howToUse": [
+    "Browse the top-level project folders (such as `airline-safety/`, `college-majors/`, or `bechdel/`) and read each folder's `README.md` column dictionary first.",
+    "Fetch a single CSV directly or clone the repo (`git clone --depth 1 https://github.com/fivethirtyeight/data`) and query it locally with `duckdb -c \"SELECT * FROM 'college-majors/recent-grads.csv' LIMIT 5\"`.",
+    "Reproduce one published chart from the linked article using Matplotlib, Observable, or Vega-Lite to practice faithful visual encoding.",
+    "Use the messy real-world columns to practice SQL joins, aggregations, and statistical sanity checks."
+   ],
+   "bestFor": "Learners practicing SQL, Pandas, and data visualization on clean small CSVs",
+   "highlights": [
+    "100+ self-contained CSV project folders",
+    "Per-dataset README.md schema dictionaries",
+    "college-majors/, airline-safety/ & polling data",
+    "Linked primary articles for replication"
+   ]
+  },
+  {
+   "repo": "owid/co2-data",
+   "name": "Our World in Data CO2 & Energy Dataset",
+   "section": "apis-datasets",
+   "what": "Our World in Data's regularly updated, fully documented open dataset of global greenhouse gas emissions, energy intensity, GDP, and population by country and year, shipped in CSV, JSON, and Excel formats with a complete codebook.",
+   "howToUse": [
+    "Read `owid-co2-codebook.csv` first to understand exact units (million tonnes, per-capita figures, cumulative totals) and upstream sources for every column.",
+    "Load `owid-co2-data.csv` into DuckDB, SQLite, or Pandas to practice multi-country time-series queries, window functions, and missing-year interpolation.",
+    "Compare `owid-co2-data.csv` with `owid-co2-data.json` to practice ingesting both tabular and nested JSON representations of the same real-world dataset.",
+    "Build an interactive dashboard or CLI report comparing per-capita versus total emissions trajectories across decades."
+   ],
+   "bestFor": "Students building time-series SQL, Pandas, or interactive chart projects",
+   "highlights": [
+    "owid-co2-data.csv & owid-co2-data.json",
+    "owid-co2-codebook.csv variable definitions",
+    "Country-year panel data spanning centuries",
+    "Clean, reproducible institutional pipeline"
+   ]
+  },
+  {
+   "repo": "rfordatascience/tidytuesday",
+   "name": "TidyTuesday Datasets",
+   "section": "apis-datasets",
+   "what": "Weekly social data project from the Data Science Learning Community archiving hundreds of documented, real-world CSV datasets organized by year and date—each accompanied by a schema table, cleaning script, and original source citation.",
+   "howToUse": [
+    "Open `data/2024/` or `data/2025/` and choose any dated folder, reading its `readme.md` to inspect the variable descriptions and data cleaning script.",
+    "Download the folder's CSV files (or pull them in Python/R via raw GitHub URLs) and set a two-hour timebox to clean, explore, and plot one clear question.",
+    "Read the included cleaning script inside each weekly folder to learn practical techniques for scraping, reshaping, and normalizing messy source data.",
+    "Publish your resulting chart and code in a personal portfolio notebook to build a steady visualization habit."
+   ],
+   "bestFor": "Data analysts practicing weekly exploratory analysis and chart design",
+   "highlights": [
+    "data/<year>/<date>/ weekly archive",
+    "Per-dataset schema tables & cleaning scripts",
+    "Diverse real-world tabular datasets",
+    "Language-agnostic CSV files (Python, R, SQL)"
+   ]
+  },
+  {
+   "repo": "typicode/json-server",
+   "name": "JSON Server",
+   "section": "apis-datasets",
+   "what": "A zero-code Node.js mock REST API server that turns a single local `db.json` file into a full CRUD HTTP backend supporting `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, pagination, sorting, and filtering in seconds.",
+   "howToUse": [
+    "Create a `db.json` file with top-level arrays (such as `posts` and `comments`) and start the server via `npx json-server db.json`.",
+    "Test full CRUD persistence immediately with `curl http://localhost:3000/posts` and `curl -X POST -H 'Content-Type: application/json' -d '{\"title\":\"test\"}' http://localhost:3000/posts`.",
+    "Use query parameters like `?_page=1&_per_page=10` and `?_sort=-views` to build and test frontend pagination and sorting UI before a real backend exists.",
+    "Inspect `src/app.ts` and `src/service.ts` to see how a minimal REST API router and file-backed store are structured in TypeScript."
+   ],
+   "bestFor": "Frontend developers prototyping CRUD apps offline without writing a backend",
+   "highlights": [
+    "Single db.json file to full REST CRUD",
+    "Built-in filtering, sorting & pagination",
+    "Persistent writes back to local JSON",
+    "Minimal TypeScript source in src/"
+   ]
+  },
+  {
+   "repo": "typicode/jsonplaceholder",
+   "name": "JSONPlaceholder",
+   "section": "apis-datasets",
+   "what": "Source repository behind jsonplaceholder.typicode.com, the free hosted fake REST API exposing linked `/posts`, `/comments`, `/albums`, `/photos`, `/todos`, and `/users` resources for quick HTTP experiments and frontend demos.",
+   "howToUse": [
+    "Test HTTP client code or `curl` commands immediately against `https://jsonplaceholder.typicode.com/posts/1` without API keys or signup.",
+    "Practice nested relational queries like `/posts/1/comments` and simulated write operations (`POST`, `PUT`, `PATCH`, `DELETE`) to verify status codes and request payloads.",
+    "Clone the repository and run it locally when working offline so your tutorials and integration tests never depend on external network reachability.",
+    "Use it as a clean reference schema when teaching `fetch`, `AbortController`, optimistic UI updates, and error retry logic."
+   ],
+   "bestFor": "Learners testing HTTP clients, fetch wrappers, and UI prototypes fast",
+   "highlights": [
+    "6 linked REST resource collections",
+    "Zero-auth hosted & self-hostable endpoints",
+    "Simulated POST/PUT/PATCH/DELETE responses",
+    "CORS-enabled for browser sandboxes"
+   ]
+  },
+  {
+   "repo": "postmanlabs/httpbin",
+   "name": "httpbin",
+   "section": "apis-datasets",
+   "what": "An HTTP request and response inspection service written in Python (Flask) that echoes headers, cookies, auth tokens, query parameters, status codes, redirects, gzip streams, and artificial delays for debugging HTTP clients.",
+   "howToUse": [
+    "Run a private local instance with `docker run --rm -p 8080:80 kennethreitz/httpbin` so you can test HTTP behavior offline at `http://localhost:8080`.",
+    "Verify how your HTTP client sends headers, cookies, and auth by calling `curl -i http://localhost:8080/headers` and `curl -i -u user:pass http://localhost:8080/basic-auth/user/pass`.",
+    "Test timeout, retry, and redirect handling reliably against `/delay/3`, `/status/503`, and `/redirect/4`.",
+    "Read `httpbin/core.py` to see clean Flask handlers for streaming responses, ETag caching, and range requests."
+   ],
+   "bestFor": "Backend and systems developers debugging HTTP clients, timeouts, and retries",
+   "highlights": [
+    "/headers, /cookies & /basic-auth inspectors",
+    "/status/<code> & /delay/<n> failure endpoints",
+    "/redirect/<n> & /stream/<n> testing routes",
+    "httpbin/core.py Flask implementation"
+   ]
+  },
+  {
+   "repo": "faker-js/faker",
+   "name": "Faker.js",
+   "section": "apis-datasets",
+   "what": "TypeScript library for generating realistic synthetic datasets—including names, addresses, commerce records, finance figures, dates, and localized text—with deterministic seeding for reproducible test fixtures and database seeding.",
+   "howToUse": [
+    "Install as a dev dependency (`npm install -D @faker-js/faker`) and write a `seed.ts` script populating your local PostgreSQL, SQLite, or `db.json` store with 1,000 realistic rows.",
+    "Call `faker.seed(42)` at the top of test suites and seed scripts so generated records stay deterministic across runs and CI builds.",
+    "Explore domain modules under `src/modules/` (such as `person`, `internet`, `commerce`, `database`, and `date`) and localized generators (`fakerDE`, `fakerJA`).",
+    "Use `faker.helpers.multiple()` and `faker.helpers.arrayElement()` to generate realistic relational graphs with foreign-key consistency."
+   ],
+   "bestFor": "Developers seeding databases, UI stories, and deterministic test suites",
+   "highlights": [
+    "Deterministic faker.seed() reproducibility",
+    "src/modules/ domain data generators",
+    "60+ localized dataset definitions",
+    "Zero-dependency TypeScript package"
+   ]
+  },
+  {
+   "repo": "git/git",
+   "name": "Git Source Code",
+   "section": "git-oss",
+   "what": "Official mirror of the Git distributed version control system written in C, containing the complete implementation of Git's object database, index, packfiles, merge-ort engine, and authoritative `Documentation/` man pages.",
+   "howToUse": [
+    "Open `Documentation/` (especially `Documentation/git-rebase.txt`, `Documentation/gitrevisions.txt`, and `Documentation/technical/pack-format.txt`) to read primary references and internal specs.",
+    "Study small plumbing commands under `builtin/` (such as `builtin/hash-object.c` and `builtin/cat-file.c`) to see how Git hashes and stores blobs, trees, and commits in `.git/objects/`.",
+    "Build Git from source on Linux with `make -j$(nproc)` and run a single test script from `t/` (for example `./t/t0000-basic.sh`) to see Git's shell-based test harness.",
+    "Inspect `Documentation/MyFirstContribution.txt` if you want to understand Git's mailing-list patch workflow and coding conventions."
+   ],
+   "bestFor": "Engineers studying Git internals, content-addressed storage, and clean C",
+   "highlights": [
+    "Documentation/technical/ internal specs",
+    "builtin/ Git subcommand implementations",
+    "t/ comprehensive shell test suite",
+    "Documentation/MyFirstContribution.txt"
+   ]
+  },
+  {
+   "repo": "progit/progit2",
+   "name": "Pro Git (2nd Edition)",
+   "section": "git-oss",
+   "what": "Official AsciiDoc source repository for Scott Chacon and Ben Straub's authoritative open-source book 'Pro Git,' progressing from daily commits and branching to interactive rebasing, submodules, hooks, and Chapter 10 Git Internals.",
+   "howToUse": [
+    "Browse `book/` and start with `03-git-branching/sections/` to build an accurate mental model of branches as movable 40-character commit pointers.",
+    "Read `07-git-tools/sections/` (`reset-demystified`, `rewriting-history`, `debugging`) while testing each command in a disposable `/tmp/git-lab` repository.",
+    "Work carefully through `10-git-internals/sections/` using plumbing commands (`git hash-object`, `git cat-file -p`, `git update-index`) to build a commit by hand.",
+    "Build an offline HTML or PDF copy locally with `asciidoctor` or submit documentation errata via pull request."
+   ],
+   "bestFor": "Every developer learning Git properly from branching models to `.git` internals",
+   "highlights": [
+    "book/03-git-branching/ pointer model",
+    "book/07-git-tools/ reset, bisect & rebase",
+    "book/10-git-internals/ plumbing commands",
+    "Open-licensed AsciiDoc source"
+   ]
+  },
+  {
+   "repo": "k88hudson/git-flight-rules",
+   "name": "Git Flight Rules",
+   "section": "git-oss",
+   "what": "A scenario-indexed troubleshooting handbook modeled on NASA flight rules, giving exact, safe Git recovery commands for common emergencies: amending commits, recovering deleted branches via `reflog`, splitting commits, and aborting bad rebases.",
+   "howToUse": [
+    "Keep a local clone and search symptoms immediately with `rg -i \"detached|unstage|deleted branch\" README.md` whenever a repository gets into a tangled state.",
+    "Create a throwaway test repo (`mkdir /tmp/flight-test && cd /tmp/flight-test && git init`) and rehearse three scary recoveries—like `git reflog`, `git revert`, and `git reset --soft HEAD~1`—before you ever need them under pressure.",
+    "Study the `Editing commits`, `Rebasing and Merging`, and `Recovery` headings to understand when history rewriting is local-only versus unsafe on shared branches.",
+    "Bookmark the `Bisect` and `Submodules` sections for recurring team-workflow edge cases."
+   ],
+   "bestFor": "Developers recovering safely from Git mistakes and history tangles",
+   "highlights": [
+    "Reflog & deleted-branch recovery recipes",
+    "Editing, squashing & splitting commits",
+    "Merge, rebase & detached HEAD fixes",
+    "Searchable symptom-first index"
+   ]
+  },
+  {
+   "repo": "pcottle/learnGitBranching",
+   "name": "Learn Git Branching",
+   "section": "git-oss",
+   "what": "Source code for the interactive visual Git sandbox and puzzle game that animates live commit DAGs as you type `commit`, `branch`, `merge`, `rebase`, `cherry-pick`, `reset`, and remote tracking commands.",
+   "howToUse": [
+    "Clone the repo and run locally (`yarn install && yarn start`) or play the hosted build, completing the entire `Main` sequence from `Introduction` through `Moving Work Around`.",
+    "Finish the `Remote` tab (`Push & Pull` and `To Origin And Beyond`) to visualize `origin/main` tracking pointers, `git fetch` vs `git pull --rebase`, and refspecs.",
+    "Use `sandbox` mode inside the UI to visualize complex rebase or merge scenarios before executing them on a real repository.",
+    "Inspect `src/levels/` to see how level commit graphs and goal trees are defined if you want to author custom team training levels."
+   ],
+   "bestFor": "Visual learners mastering Git commit graphs, rebasing, and remote tracking",
+   "highlights": [
+    "Interactive animated commit DAG visualizer",
+    "src/levels/intro/ & rebase/ puzzle suites",
+    "src/levels/remote/ fetch, pull & push labs",
+    "Freeform sandbox mode for experiments"
+   ]
+  },
+  {
+   "repo": "jesseduffield/lazygit",
+   "name": "lazygit",
+   "section": "git-oss",
+   "what": "Terminal UI for Git written in Go that makes line-by-line hunk staging, interactive rebasing, squashing, cherry-picking, stash inspection, and merge conflict resolution fast without memorizing obscure flags.",
+   "howToUse": [
+    "Install `lazygit` and launch it inside any Git repository by running `lazygit`, pressing `?` to inspect context-sensitive keybindings.",
+    "Open a modified file with `Enter`, then press `Space` on individual lines or `a` on hunks to build clean, atomic commits.",
+    "Practice interactive rebasing in the Commits panel using `s` (squash), `f` (fixup), `r` (reword), and `e` (edit) while watching the command log panel show the exact underlying Git commands.",
+    "Read `docs/Config.md` to integrate `delta` as the custom diff pager inside `~/.config/lazygit/config.yml`."
+   ],
+   "bestFor": "Terminal-first developers doing atomic staging and interactive rebases daily",
+   "highlights": [
+    "Line-by-line & hunk-level staging UI",
+    "Visual interactive rebase & fixup controls",
+    "Live Git command log for learning",
+    "docs/Config.md custom pager & keybindings"
+   ]
+  },
+  {
+   "repo": "firstcontributions/first-contributions",
+   "name": "First Contributions",
+   "section": "git-oss",
+   "what": "A guided sandbox repository specifically designed to walk beginners step by step through their first open-source GitHub workflow: forking, cloning, creating a topic branch, editing `Contributors.md`, pushing, and opening a pull request.",
+   "howToUse": [
+    "Follow `README.md` strictly from your terminal: fork the repo on GitHub, clone your fork, and create a new branch with `git switch -c add-your-name`.",
+    "Add your name alphabetically to `Contributors.md`, verify the diff with `git diff`, commit with a clear message, and push to your fork.",
+    "Open a pull request against the upstream repository and inspect the automated checks and merge confirmation.",
+    "Browse `additional-material/git_workflow_scenarios/` afterward to learn how to sync a fork with `upstream` and resolve merge conflicts."
+   ],
+   "bestFor": "Beginners rehearsing the full fork-branch-PR workflow safely for the first time",
+   "highlights": [
+    "Step-by-step fork & PR walkthrough",
+    "additional-material/git_workflow_scenarios/",
+    "CLI and GUI tool guides",
+    "Translations in 70+ languages"
+   ]
+  },
+  {
+   "repo": "MunGell/awesome-for-beginners",
+   "name": "Beginner-Friendly OSS Directory",
+   "section": "git-oss",
+   "what": "A language-sorted directory of active open-source projects that maintain welcoming contribution guides and tag approachable starter tickets (`good first issue`, `help wanted`, `easy`) for new contributors.",
+   "howToUse": [
+    "Open `README.md` and jump to your primary programming language heading (`Python`, `Rust`, `Go`, `JavaScript`, `C++`, `Java`).",
+    "Pick one project you already use or understand, click its direct starter-issue filter link, and read its `CONTRIBUTING.md` before commenting.",
+    "Clone the target project, get its local test suite passing first, and reproduce the bug or docs gap locally before proposing a fix.",
+    "Start with a small documentation improvement, test case, or isolated bug fix to learn code-review etiquette."
+   ],
+   "bestFor": "Students finding real open-source repositories for their first genuine PRs",
+   "highlights": [
+    "Language-indexed project directory",
+    "Direct links to labeled starter issue queues",
+    "Projects spanning CLI, web, ML & systems",
+    "Contributor-friendly maintenance focus"
+   ]
+  },
+  {
+   "repo": "github/gitignore",
+   "name": "GitHub .gitignore Templates",
+   "section": "git-oss",
+   "what": "GitHub's official collection of battle-tested `.gitignore` templates for programming languages, build systems, frameworks, IDEs, and operating systems, preventing compiled artifacts, virtual environments, and OS metadata from polluting Git history.",
+   "howToUse": [
+    "Copy the matching root template (such as `Python.gitignore`, `Node.gitignore`, `Rust.gitignore`, or `C++.gitignore`) into every new project before your first commit.",
+    "Combine a language template with OS and editor rules from `Global/` (such as `Global/Linux.gitignore` and `Global/VisualStudioCode.gitignore`) into a global `~/.config/git/ignore` file.",
+    "Configure Git to apply your personal global ignore list across all repos with `git config --global core.excludesfile ~/.config/git/ignore`.",
+    "Verify why a specific file is ignored or tracked at any time using `git check-ignore -v path/to/file`."
+   ],
+   "bestFor": "Developers keeping repositories clean of build outputs, caches, and editor files",
+   "highlights": [
+    "Root language templates (Python, Rust, Go, C++)",
+    "Global/ OS & editor ignore templates",
+    "community/ framework-specific rules",
+    "Official source behind GitHub repo creation"
+   ]
+  },
+  {
+   "repo": "dandavison/delta",
+   "name": "delta",
+   "section": "git-oss",
+   "what": "A syntax-highlighting pager written in Rust for `git diff`, `git log -p`, `git blame`, and `grep`/`ripgrep` output, adding word-level inline diff highlighting, side-by-side views, line numbers, and clickable file paths.",
+   "howToUse": [
+    "Install `git-delta` from your package manager and wire it into `~/.gitconfig` under `[core] pager = delta` and `[interactive] diffFilter = delta --color-only`.",
+    "Enable `navigate = true` and `side-by-side = true` in `[delta]` so you can jump between files and hunks with `n` and `N` inside `git log -p`.",
+    "Set `[merge] conflictstyle = zdiff3` alongside `delta` so three-way merge conflicts display base, ours, and theirs clearly with syntax highlighting.",
+    "Run `delta --list-syntax-themes` and customize color palettes to match your dark or light terminal theme."
+   ],
+   "bestFor": "Engineers reviewing diffs, commit histories, and merge conflicts in the terminal",
+   "highlights": [
+    "Word-level inline & side-by-side diffs",
+    "Syntax highlighting for 100+ languages",
+    "zdiff3 merge-conflict formatting",
+    "n/N file navigation & git blame styling"
    ]
   },
   {

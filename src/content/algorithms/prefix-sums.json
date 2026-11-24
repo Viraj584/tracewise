@@ -1,0 +1,128 @@
+{
+  "id": "prefix-sums",
+  "summary": "Precomputes cumulative totals to answer any range sum in O(1), and inverts the idea into difference arrays to apply range additions in O(1).",
+  "intuition": "The sum of elements from index l to r is everything up to r minus everything strictly before l. Storing a running-total array pref of length n + 1 with pref[0] = 0 turns every range sum into a single subtraction pref[r + 1] - pref[l], with no special case when l is zero. Difference arrays are the exact inverse: adding +v at l and -v at r + 1 records an entire range update in two O(1) writes, and a single prefix-sum pass at the end reconstructs the final values.",
+  "whenToUse": [
+    "You need to answer many range-sum or range-XOR queries on a static 1D array or 2D grid.",
+    "You want to count subarrays with a target sum k (including negative values) by storing seen prefix sums in a hash map.",
+    "You have many offline range-add updates [l, r] += v and only need the resulting array after all updates finish (difference array).",
+    "Constraints are n, q <= 2 * 10^5, so O(nq) per-query loops time out while O(n + q) finishes instantly."
+  ],
+  "steps": [
+    "Allocate pref of length n + 1 with pref[0] = 0 so pref[k] always represents the sum of the first k elements.",
+    "Compute pref[i + 1] = pref[i] + a[i] for i = 0, 1, ..., n - 1.",
+    "Answer any inclusive range query [l, r] in O(1) as pref[r + 1] - pref[l].",
+    "For offline range updates on an array of length n, allocate a zeroed difference array diff of length n + 1.",
+    "For each update adding v to [l, r], set diff[l] += v and diff[r + 1] -= v, then take a single running sum of diff[0..n-1] to get the final array."
+  ],
+  "complexity": {
+    "best": "O(n + q)",
+    "average": "O(n + q)",
+    "worst": "O(n + q)",
+    "space": "O(n)",
+    "note": "O(n) preprocessing and O(1) per query or offline range update. If point updates and range queries are interleaved, switch to a Fenwick or segment tree."
+  },
+  "code": {
+    "python": "def build_prefix(a):\n    \"\"\"Return prefix array pref where pref[k] = sum(a[:k]).\"\"\"\n    pref = [0] * (len(a) + 1)\n    for i, x in enumerate(a):\n        pref[i + 1] = pref[i] + x\n    return pref\n\ndef range_sum(pref, l, r):\n    \"\"\"Inclusive sum a[l..r] in O(1).\"\"\"\n    return pref[r + 1] - pref[l]\n\ndef apply_range_adds(n, updates):\n    \"\"\"Apply (l, r, delta) inclusive range additions via a difference array.\"\"\"\n    diff = [0] * (n + 1)        # extra sentinel slot avoids bounds check on r + 1\n    for l, r, delta in updates:\n        diff[l] += delta\n        diff[r + 1] -= delta\n    out = [0] * n\n    running = 0\n    for i in range(n):\n        running += diff[i]\n        out[i] = running\n    return out\n\npref = build_prefix([3, 1, 4, 1, 5, 9])\nprint(range_sum(pref, 1, 4), range_sum(pref, 0, 5))                 # 11 23\nprint(*apply_range_adds(5, [(1, 3, 2), (2, 4, 5), (0, 1, -1)]))     # -1 1 7 7 5\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<long long> buildPrefix(const vector<int>& a) {\n    vector<long long> pref(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) {\n        pref[i + 1] = pref[i] + a[i];\n    }\n    return pref;\n}\n\nlong long rangeSum(const vector<long long>& pref, int l, int r) {\n    return pref[r + 1] - pref[l];\n}\n\nvector<long long> applyRangeAdds(int n, const vector<tuple<int, int, int>>& updates) {\n    vector<long long> diff(n + 1, 0); // sentinel slot at index n\n    for (auto [l, r, delta] : updates) {\n        diff[l] += delta;\n        diff[r + 1] -= delta;\n    }\n    vector<long long> out(n);\n    long long running = 0;\n    for (int i = 0; i < n; i++) {\n        running += diff[i];\n        out[i] = running;\n    }\n    return out;\n}\n\nint main() {\n    auto pref = buildPrefix({3, 1, 4, 1, 5, 9});\n    cout << rangeSum(pref, 1, 4) << ' ' << rangeSum(pref, 0, 5) << '\\n'; // 11 23\n    auto res = applyRangeAdds(5, {{1, 3, 2}, {2, 4, 5}, {0, 1, -1}});\n    for (size_t i = 0; i < res.size(); i++) cout << (i ? \" \" : \"\") << res[i];\n    cout << '\\n';                                                          // -1 1 7 7 5\n}\n",
+    "java": "public class Main {\n    static long[] buildPrefix(int[] a) {\n        long[] pref = new long[a.length + 1];\n        for (int i = 0; i < a.length; i++) {\n            pref[i + 1] = pref[i] + a[i];\n        }\n        return pref;\n    }\n\n    static long rangeSum(long[] pref, int l, int r) {\n        return pref[r + 1] - pref[l];\n    }\n\n    static long[] applyRangeAdds(int n, int[][] updates) {\n        long[] diff = new long[n + 1]; // sentinel slot at index n\n        for (int[] u : updates) {\n            diff[u[0]] += u[2];\n            diff[u[1] + 1] -= u[2];\n        }\n        long[] out = new long[n];\n        long running = 0;\n        for (int i = 0; i < n; i++) {\n            running += diff[i];\n            out[i] = running;\n        }\n        return out;\n    }\n\n    public static void main(String[] args) {\n        long[] pref = buildPrefix(new int[]{3, 1, 4, 1, 5, 9});\n        System.out.println(rangeSum(pref, 1, 4) + \" \" + rangeSum(pref, 0, 5)); // 11 23\n        long[] res = applyRangeAdds(5, new int[][]{{1, 3, 2}, {2, 4, 5}, {0, 1, -1}});\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(res[i]);\n        }\n        System.out.println(sb.toString());                                      // -1 1 7 7 5\n    }\n}\n",
+    "javascript": "function buildPrefix(a) {\n  const pref = new Array(a.length + 1).fill(0);\n  for (let i = 0; i < a.length; i++) {\n    pref[i + 1] = pref[i] + a[i];\n  }\n  return pref;\n}\n\nfunction rangeSum(pref, l, r) {\n  return pref[r + 1] - pref[l];\n}\n\nfunction applyRangeAdds(n, updates) {\n  const diff = new Array(n + 1).fill(0); // sentinel slot at index n\n  for (const [l, r, delta] of updates) {\n    diff[l] += delta;\n    diff[r + 1] -= delta;\n  }\n  const out = new Array(n);\n  let running = 0;\n  for (let i = 0; i < n; i++) {\n    running += diff[i];\n    out[i] = running;\n  }\n  return out;\n}\n\nconst pref = buildPrefix([3, 1, 4, 1, 5, 9]);\nconsole.log(rangeSum(pref, 1, 4), rangeSum(pref, 0, 5));                   // 11 23\nconsole.log(applyRangeAdds(5, [[1, 3, 2], [2, 4, 5], [0, 1, -1]]).join(' ')); // -1 1 7 7 5\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc buildPrefix(a []int) []int64 {\n\tpref := make([]int64, len(a)+1)\n\tfor i, x := range a {\n\t\tpref[i+1] = pref[i] + int64(x)\n\t}\n\treturn pref\n}\n\nfunc rangeSum(pref []int64, l, r int) int64 {\n\treturn pref[r+1] - pref[l]\n}\n\nfunc applyRangeAdds(n int, updates [][3]int) []int64 {\n\tdiff := make([]int64, n+1) // sentinel slot at index n\n\tfor _, u := range updates {\n\t\tdiff[u[0]] += int64(u[2])\n\t\tdiff[u[1]+1] -= int64(u[2])\n\t}\n\tout := make([]int64, n)\n\tvar running int64\n\tfor i := 0; i < n; i++ {\n\t\trunning += diff[i]\n\t\tout[i] = running\n\t}\n\treturn out\n}\n\nfunc main() {\n\tpref := buildPrefix([]int{3, 1, 4, 1, 5, 9})\n\tfmt.Println(rangeSum(pref, 1, 4), rangeSum(pref, 0, 5)) // 11 23\n\tres := applyRangeAdds(5, [][3]int{{1, 3, 2}, {2, 4, 5}, {0, 1, -1}})\n\tparts := make([]string, len(res))\n\tfor i, v := range res {\n\t\tparts[i] = strconv.FormatInt(v, 10)\n\t}\n\tfmt.Println(strings.Join(parts, \" \")) // -1 1 7 7 5\n}\n",
+    "rust": "fn build_prefix(a: &[i64]) -> Vec<i64> {\n    let mut pref = vec![0i64; a.len() + 1];\n    for (i, &x) in a.iter().enumerate() {\n        pref[i + 1] = pref[i] + x;\n    }\n    pref\n}\n\nfn range_sum(pref: &[i64], l: usize, r: usize) -> i64 {\n    pref[r + 1] - pref[l]\n}\n\nfn apply_range_adds(n: usize, updates: &[(usize, usize, i64)]) -> Vec<i64> {\n    let mut diff = vec![0i64; n + 1]; // sentinel slot at index n\n    for &(l, r, delta) in updates {\n        diff[l] += delta;\n        diff[r + 1] -= delta;\n    }\n    let mut out = Vec::with_capacity(n);\n    let mut running = 0i64;\n    for i in 0..n {\n        running += diff[i];\n        out.push(running);\n    }\n    out\n}\n\nfn main() {\n    let pref = build_prefix(&[3, 1, 4, 1, 5, 9]);\n    println!(\"{} {}\", range_sum(&pref, 1, 4), range_sum(&pref, 0, 5)); // 11 23\n    let res = apply_range_adds(5, &[(1, 3, 2), (2, 4, 5), (0, 1, -1)]);\n    let out: Vec<String> = res.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", out.join(\" \"));                                      // -1 1 7 7 5\n}\n"
+  },
+  "langNotes": {
+    "python": "`itertools.accumulate(a, initial=0)` builds the exact length-(n+1) prefix sum array in one line.",
+    "cpp": "Use `vector<long long>` (never `int`) because summing 10^5 ints of size 10^9 overflows 32 bits; `std::partial_sum` builds a prefix array in place.",
+    "java": "Store prefix totals in `long[]`, and allocate `n + 1` elements so `pref[r + 1] - pref[l]` needs no `l == 0` branch.",
+    "javascript": "`Float64Array` / standard `Number` stays exact up to 2^53 - 1 (~9e15), which covers most prefix sums; use `BigInt` if sums can exceed that.",
+    "go": "Use `[]int64` for totals; allocating `make([]int64, n+1)` zero-initializes both `pref[0]` and the sentinel `diff[n]`.",
+    "rust": "Use `i64` for sums to avoid overflow, or `iter().scan(0, |acc, &x| { *acc += x; Some(*acc) })` for functional-style running totals."
+  },
+  "pitfalls": [
+    "Using length `n` instead of `n + 1` for `pref`, which forces an `if l == 0` special case everywhere and makes off-by-one bugs far more likely.",
+    "Computing `pref[r] - pref[l]` instead of `pref[r + 1] - pref[l]` for inclusive `[l, r]`, silently dropping `a[r]`.",
+    "Overflowing 32-bit `int` when accumulating prefix sums over large arrays.",
+    "Forgetting to allocate `diff` with size `n + 1`, causing an out-of-bounds write at `diff[r + 1]` when an update reaches the last element `r = n - 1`.",
+    "Trying to apply prefix sums to non-invertible operations like `min` or `max` — you cannot undo a `max` by subtraction (use a sparse table or segment tree instead)."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "USACO Guide: Introduction to Prefix Sums",
+      "part": "Silver module — 1D prefix sums, subarray counts, and 2D prefix sums",
+      "url": "https://usaco.guide/silver/prefix-sums",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: More on Prefix Sums",
+      "part": "2D prefix sums and difference arrays",
+      "url": "https://usaco.guide/silver/more-prefix-sums",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 9.1, Static array queries (prefix sums)",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "watch",
+      "title": "Prefix Sum Algorithm | Prefix Sum Array | Difference Array | Range Sum QueryO(1) | EP2",
+      "part": "Core range-sum and range-update techniques",
+      "url": "https://www.youtube.com/watch?v=pVS3yhlzrlQ",
+      "by": "JAVAAID - Coding Interview Preparation"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Range Sum Query - Immutable",
+      "url": "https://leetcode.com/problems/range-sum-query-immutable/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Static Range Sum Queries",
+      "url": "https://cses.fi/problemset/task/1646",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Subarray Sum Equals K",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Corporate Flight Bookings",
+      "url": "https://leetcode.com/problems/corporate-flight-bookings/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Subarray Sums II",
+      "url": "https://cses.fi/problemset/task/1661",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Subarray Divisibility",
+      "url": "https://cses.fi/problemset/task/1662",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Range Sum Query 2D - Immutable",
+      "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "sliding-window",
+    "fenwick-tree",
+    "segment-tree",
+    "sparse-table"
+  ]
+}

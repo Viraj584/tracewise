@@ -1,0 +1,721 @@
+{
+  "sections": [
+    {
+      "id": "roadmaps-paths",
+      "label": "Learning paths and roadmaps",
+      "blurb": "Structured curricula and topic trees that sequence computer science fundamentals and engineering roles from zero to production readiness."
+    },
+    {
+      "id": "dsa-interviews",
+      "label": "DSA and interview prep",
+      "blurb": "Reference implementations of algorithms, data structures, competitive programming libraries, and technical interview study guides."
+    },
+    {
+      "id": "system-design",
+      "label": "System design and architecture",
+      "blurb": "Distributed systems case studies, scalability architectures, low-level design problems, and software design pattern catalogs."
+    },
+    {
+      "id": "build-your-own",
+      "label": "Build your own X",
+      "blurb": "Hands-on guides and companion repositories for building interpreters, databases, editors, renderers, and full-stack applications from scratch."
+    },
+    {
+      "id": "books-courses",
+      "label": "Free books and courses",
+      "blurb": "Open-access textbooks, university lecture directories, foundational computer science papers, and practical tooling curricula."
+    },
+    {
+      "id": "cli-linux",
+      "label": "Command line and Linux",
+      "blurb": "Shell scripting references, command cheat sheets, and modern terminal utilities written in Rust and Go for daily Linux workflows."
+    },
+    {
+      "id": "web-dev",
+      "label": "Web development",
+      "blurb": "Browser documentation, JavaScript and TypeScript deep dives, Node.js production checklists, and front-end engineering exercises."
+    },
+    {
+      "id": "ml-data",
+      "label": "Data science, ML, and deep learning",
+      "blurb": "Interactive machine learning textbooks, from-scratch neural network and LLM codebases, and core scientific Python frameworks."
+    },
+    {
+      "id": "security",
+      "label": "Security and networking",
+      "blurb": "OWASP defense guides, intentionally vulnerable practice labs, payload references, binary exploitation toolkits, and network scanners."
+    },
+    {
+      "id": "systems-os",
+      "label": "Systems and OS",
+      "blurb": "Operating system kernels, socket programming guides, systems exercises, and compiler inspection tools for low-level engineering."
+    },
+    {
+      "id": "devops-selfhosting",
+      "label": "DevOps and self-hosting",
+      "blurb": "Container stacks, Kubernetes-from-scratch labs, cloud emulators, infrastructure exercises, and self-hosted software catalogs."
+    },
+    {
+      "id": "apis-datasets",
+      "label": "Public APIs and datasets",
+      "blurb": "Free REST API directories, curated open datasets, and mock server utilities for prototyping data-driven projects."
+    },
+    {
+      "id": "git-oss",
+      "label": "Git and open-source contribution",
+      "blurb": "Git source code, recovery handbooks, interactive branching trainers, terminal UIs, and starter directories for your first pull requests."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "kamranahmedse/developer-roadmap",
+      "name": "Developer Roadmap",
+      "section": "roadmaps-paths",
+      "what": "Source repository for roadmap.sh, offering interactive skill trees and study guides for backend, frontend, DevOps, cybersecurity, and computer science roles. Each node links to vetted reading material and topic explanations.",
+      "howToUse": [
+        "Open `src/data/roadmaps/` and pick the folder matching your target track, such as `backend` or `computer-science`.",
+        "Read the Markdown topic files under `content/` inside your chosen roadmap to understand why each concept is required.",
+        "Clone the repo and run `npm install && npm run dev` if you want to browse or edit roadmap definitions locally.",
+        "Track completed nodes on a personal checklist and submit a pull request to `src/data/roadmaps/` when you find outdated resource links."
+      ],
+      "bestFor": "Students mapping out role-specific study plans",
+      "highlights": [
+        "src/data/roadmaps/computer-science",
+        "src/data/roadmaps/backend",
+        "src/data/roadmaps/devops",
+        "src/data/roadmaps/cyber-security"
+      ]
+    },
+    {
+      "repo": "jwasham/coding-interview-university",
+      "name": "Coding Interview University",
+      "section": "roadmaps-paths",
+      "what": "A multi-month computer science study plan originally written by an engineer transitioning into software engineering at a large tech company. It organizes data structures, algorithms, operating systems, and C/Python practice into checkable milestones.",
+      "howToUse": [
+        "Fork the repository so you can check off `- [x]` boxes directly inside `README.md` as you finish each topic.",
+        "Follow the ordered sections starting with Algorithmic Complexity and Data Structures before moving to Graphs and Dynamic Programming.",
+        "Implement every listed data structure from scratch in your primary language inside a sibling `practice/` directory and write unit tests for edge cases.",
+        "Use the `extras/` folder for flashcards and supplementary reading once you finish the core curriculum."
+      ],
+      "bestFor": "Self-taught learners preparing for CS fundamentals and interviews",
+      "highlights": [
+        "Algorithmic Complexity & Data Structures checklist",
+        "Systems Programming & OS section",
+        "extras/ cheat sheets",
+        "Multi-language translations"
+      ]
+    },
+    {
+      "repo": "ossu/computer-science",
+      "name": "OSSU Computer Science",
+      "section": "roadmaps-paths",
+      "what": "A complete undergraduate-equivalent computer science curriculum assembled from free university courses following the ACM/IEEE CS curricular guidelines. It sequences math, programming, systems, theory, and ethics into a multi-year degree path.",
+      "howToUse": [
+        "Open `README.md` and inspect the Prerequisites and Intro CS tables to verify where you should enter the sequence.",
+        "Read `FAQ.md` and `CURRICULAR_GUIDELINES.md` to understand how Core CS splits into Core Programming, Math, Tools, Systems, and Theory.",
+        "Create a tracking spreadsheet or GitHub issue board mirroring the Core CS table, completing one math and one programming course in parallel.",
+        "Browse `coursepages/` for course-specific setup notes and community errata before enrolling in a class."
+      ],
+      "bestFor": "Learners seeking a structured CS degree equivalent",
+      "highlights": [
+        "Core CS curriculum table",
+        "Advanced CS specialization tracks",
+        "coursepages/ notes",
+        "CURRICULAR_GUIDELINES.md"
+      ]
+    },
+    {
+      "repo": "ossu/data-science",
+      "name": "OSSU Data Science",
+      "section": "roadmaps-paths",
+      "what": "Open Source Society University's structured data science curriculum combining linear algebra, probability, statistics, SQL, Python, and machine learning courses. It mirrors an undergraduate data science degree using free online university classes.",
+      "howToUse": [
+        "Start at the Introduction to Data Science and Linear Algebra rows in `README.md` to establish your math baseline.",
+        "Work through the Core Data Science sequence in order, pairing statistical theory modules with Python or R notebook exercises.",
+        "Build a portfolio repository for every capstone assignment listed under the Projects and Capstone sections.",
+        "Open an issue on the repository if a linked MOOC changes availability or syllabus."
+      ],
+      "bestFor": "Students building rigorous math and data science foundations",
+      "highlights": [
+        "Linear Algebra & Probability track",
+        "Data Mining & Machine Learning courses",
+        "Databases & Big Data modules",
+        "Capstone project guidelines"
+      ]
+    },
+    {
+      "repo": "ForrestKnight/open-source-cs",
+      "name": "Open Source CS",
+      "section": "roadmaps-paths",
+      "what": "A condensed four-year computer science degree outline built strictly from free university courses at MIT, Stanford, Princeton, and Harvard. Unlike broader lists, it focuses tightly on core CS classes without general-education filler.",
+      "howToUse": [
+        "Open `README.md` and audit the Computer Science and Mathematics tables against courses you have already completed.",
+        "Start with CS50 or MIT 6.0001 for programming fundamentals alongside Single Variable Calculus and Discrete Mathematics.",
+        "Complete the posted problem sets for each linked course rather than passively watching lectures.",
+        "Move into the Computer Architecture, Operating Systems, and Compilers rows once you can write non-trivial C and Python programs."
+      ],
+      "bestFor": "Students wanting a compact university-grade CS course list",
+      "highlights": [
+        "Core CS university syllabus table",
+        "Mathematics prerequisites block",
+        "Systems & Architecture sequence",
+        "Elective tracks"
+      ]
+    },
+    {
+      "repo": "mtdvio/every-programmer-should-know",
+      "name": "Every Programmer Should Know",
+      "section": "roadmaps-paths",
+      "what": "A topic-indexed collection of technical articles, papers, and references covering floating-point arithmetic, timezones, Unicode, latency numbers, memory, and distributed systems. It targets the practical edge cases that cause real production bugs.",
+      "howToUse": [
+        "Scan the category index in `README.md` and pick one blind spot each week, such as `Falsehoods Programmers Believe` or `Floating Point`.",
+        "Read the linked primary article and write a 10-line reproduction script demonstrating the quirk (for example, `0.1 + 0.2` in IEEE 754 or DST clock jumps).",
+        "Bookmark the `Latency Numbers Every Programmer Should Know` entry to anchor back-of-the-envelope performance estimates.",
+        "Keep a personal notes file summarizing the invariants you take away from each section."
+      ],
+      "bestFor": "Developers closing subtle gaps in systems and engineering fundamentals",
+      "highlights": [
+        "Falsehoods Programmers Believe",
+        "Memory, CPU & Latency references",
+        "Encoding, Unicode & Floating Point",
+        "Networking & Security articles"
+      ]
+    },
+    {
+      "repo": "charlax/professional-programming",
+      "name": "Professional Programming",
+      "section": "roadmaps-paths",
+      "what": "A curated library of essays, books, and technical talks focused on full-stack engineering judgment, debugging, architecture, and career craft. It emphasizes durable software engineering principles over framework churn.",
+      "howToUse": [
+        "Open `README.md` and jump to a theme relevant to your current work, such as `Debugging`, `Testing`, or `Architecture`.",
+        "Read two linked essays per week and apply one concrete habit, like writing minimal bug reproductions or structured design docs.",
+        "Use the `Books` section to pick one foundational text per semester rather than skimming short blog posts.",
+        "Search the file locally with `git clone https://github.com/charlax/professional-programming && rg -i \"testing\" README.md` to locate references fast."
+      ],
+      "bestFor": "Upper-year students transitioning from coursework to production teams",
+      "highlights": [
+        "Engineering Philosophy & Craft",
+        "Debugging & Testing guides",
+        "Architecture & Distributed Systems",
+        "Curated books and talks"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/Python",
+      "name": "The Algorithms — Python",
+      "section": "dsa-interviews",
+      "what": "Community-maintained educational implementations of hundreds of algorithms and data structures written in readable, typed Python. Every module is self-contained with doctests so learners can trace logic directly.",
+      "howToUse": [
+        "Clone the repo and run `pytest --doctest-modules sorts/quick_sort.py` to execute built-in test cases for any single algorithm.",
+        "Browse topic directories like `graphs/`, `dynamic_programming/`, and `data_structures/` to compare clean implementations against your own.",
+        "Study `DIRECTORY.md` to jump directly to a specific algorithm without clicking through nested folders.",
+        "Pick an open issue or missing doctest and run `pytest` and `ruff` locally before submitting a contribution."
+      ],
+      "bestFor": "Python learners studying clear, testable algorithm implementations",
+      "highlights": [
+        "data_structures/",
+        "graphs/",
+        "dynamic_programming/",
+        "sorts/",
+        "DIRECTORY.md"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/C-Plus-Plus",
+      "name": "The Algorithms — C++",
+      "section": "dsa-interviews",
+      "what": "An educational catalog of data structures, graph algorithms, sorting routines, and numerical methods implemented in modern C++ with CMake builds and inline self-tests. It emphasizes clear STL usage and Doxygen documentation.",
+      "howToUse": [
+        "Clone the repo and inspect a category folder such as `graph/` or `dynamic_programming/`.",
+        "Compile any single file directly with `g++ -std=c++17 graph/dijkstra.cpp -o dijkstra && ./dijkstra` to run its embedded assertions.",
+        "Configure the full CMake test suite with `cmake -B build && cmake --build build --target dijkstra` when modifying multiple files.",
+        "Compare pointer-based structures in `data_structures/` against standard containers to understand memory ownership."
+      ],
+      "bestFor": "C++ students practicing STL idioms and algorithm coding",
+      "highlights": [
+        "data_structures/",
+        "graph/",
+        "dynamic_programming/",
+        "sorting/",
+        "CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/Java",
+      "name": "The Algorithms — Java",
+      "section": "dsa-interviews",
+      "what": "A Maven-built collection of algorithms and data structures in Java paired with JUnit tests under `src/test/`. It covers classic CS coursework topics from binary trees and tries to shortest-path and string-matching algorithms.",
+      "howToUse": [
+        "Open `src/main/java/com/thealgorithms/` and navigate to `datastructures/`, `sorts/`, or `searches/`.",
+        "Run a single algorithm's unit tests with `mvn test -Dtest=QuickSortTest` to verify behavior and inspect edge-case coverage.",
+        "Read the matching JUnit test class first, then try implementing the algorithm yourself before checking `src/main/`.",
+        "Review `CONTRIBUTING.md` and run `mvn checkstyle:check` if you add a new algorithm or test case."
+      ],
+      "bestFor": "Java students reinforcing CS2 and interview data structures",
+      "highlights": [
+        "src/main/java/com/thealgorithms/datastructures",
+        "src/main/java/com/thealgorithms/sorts",
+        "src/main/java/com/thealgorithms/dynamicprogramming",
+        "src/test/ JUnit suites"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/C",
+      "name": "The Algorithms — C",
+      "section": "dsa-interviews",
+      "what": "Pure C implementations of classic algorithms, data structures, bit manipulation tricks, and numerical routines. Writing these without high-level standard containers forces explicit handling of pointers, structs, and dynamic allocation.",
+      "howToUse": [
+        "Inspect `data_structures/` to see manual memory allocation in linked lists, heaps, hash tables, and AVL trees.",
+        "Compile an individual program with sanitizers enabled: `gcc -Wall -Wextra -fsanitize=address,undefined sorting/merge_sort.c -o merge_sort && ./merge_sort`.",
+        "Build the full project via `cmake -B build && cmake --build build` and run `ctest --test-dir build`.",
+        "Trace pointer updates by stepping through a compiled binary in `gdb` to build fluency with C memory layouts."
+      ],
+      "bestFor": "Systems students mastering manual memory and pointers in C",
+      "highlights": [
+        "data_structures/",
+        "sorting/",
+        "searching/",
+        "bit_manipulation/",
+        "graph/"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/Go",
+      "name": "The Algorithms — Go",
+      "section": "dsa-interviews",
+      "what": "Idiomatic Go implementations of algorithms, data structures, ciphers, and graph routines using Go generics and table-driven unit tests. It serves as both an algorithm study aid and a reference for clean Go package layout.",
+      "howToUse": [
+        "Clone the repo and run tests for a specific package with `go test -v ./sort/...` or `go test -v ./graph/...`.",
+        "Benchmark competing implementations using `go test -bench=. ./sort/` to observe constant-factor differences in practice.",
+        "Study `structure/` to see generic slices, stacks, queues, and trees written with Go type parameters.",
+        "Copy a `_test.go` file into a scratch package and implement the functions from scratch until all table tests pass."
+      ],
+      "bestFor": "Go developers practicing idiomatic generics and benchmarking",
+      "highlights": [
+        "structure/",
+        "graph/",
+        "sort/",
+        "dynamic/",
+        "cipher/"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/Rust",
+      "name": "The Algorithms — Rust",
+      "section": "dsa-interviews",
+      "what": "A Cargo crate containing Rust implementations of data structures, graph traversals, string algorithms, and dynamic programming solutions. It demonstrates how to satisfy Rust's borrow checker while building graphs, trees, and sorting routines.",
+      "howToUse": [
+        "Open `src/data_structures/` and `src/graph/` to see idiomatic use of `Option<Box<Node>>`, `Vec`, and slices.",
+        "Run targeted unit tests using `cargo test graph::dijkstra` or run the entire crate with `cargo test`.",
+        "Inspect `src/sorting/` to see how trait bounds like `Ord` and `Copy` keep generic algorithms zero-cost.",
+        "Run `cargo clippy` after making edits to learn idiomatic Rust patterns enforced by the maintainers."
+      ],
+      "bestFor": "Rust learners bridging ownership rules with classic DSA",
+      "highlights": [
+        "src/data_structures/",
+        "src/graph/",
+        "src/sorting/",
+        "src/dynamic_programming/",
+        "src/string/"
+      ]
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "name": "JavaScript Algorithms",
+      "section": "dsa-interviews",
+      "what": "Well-documented JavaScript implementations of data structures and algorithms paired with complexity tables, ASCII diagrams, and Jest test suites. Each folder includes a standalone README explaining intuition and time-space tradeoffs.",
+      "howToUse": [
+        "Clone the repo and install dependencies with `npm install`, then run a single test file via `npx jest src/data-structures/heap`.",
+        "Read the local `README.md` inside each folder under `src/data-structures/` or `src/algorithms/` before looking at the implementation file.",
+        "Delete the body of a class in `src/data-structures/` and reimplement it until the existing Jest suite turns green.",
+        "Use the `B` (beginner) and `A` (advanced) tags in the root `README.md` to sequence your study order."
+      ],
+      "bestFor": "JavaScript and TypeScript developers studying DSA visually",
+      "highlights": [
+        "src/data-structures/",
+        "src/algorithms/graph/",
+        "src/algorithms/string/",
+        "Per-topic complexity READMEs"
+      ]
+    },
+    {
+      "repo": "kdn251/interviews",
+      "name": "Interviews",
+      "section": "dsa-interviews",
+      "what": "A focused technical interview preparation repository combining concise data structure summaries, Big-O charts, and Java solutions organized by company and problem category. It pairs quick revision notes with code examples.",
+      "howToUse": [
+        "Read the top-level `README.md` tables to review time and space complexities before practice sessions.",
+        "Open `leetcode/` or `company/` to select problems grouped by topic such as trees, dynamic programming, or linked lists.",
+        "Solve each problem on a blank file in your own language first, then compare your edge-case handling against the reference Java solution.",
+        "Use the `notes/` and study-guide sections as a two-week pre-interview refresher checklist."
+      ],
+      "bestFor": "Students reviewing DSA patterns and LeetCode solutions in Java",
+      "highlights": [
+        "leetcode/ topic folders",
+        "company/ question sets",
+        "Big-O complexity summary tables",
+        "Data structure quick notes"
+      ]
+    },
+    {
+      "repo": "yangshun/tech-interview-handbook",
+      "name": "Tech Interview Handbook",
+      "section": "dsa-interviews",
+      "what": "A structured software engineering interview guide covering algorithm study sheets, Blind 75 curated problems, resume writing, behavioral preparation, and offer negotiation. It backs techinterviewhandbook.org with open Markdown sources.",
+      "howToUse": [
+        "Open `apps/website/contents/algorithms/` to read the per-topic cheat sheets (arrays, graphs, trees, intervals) with corner-case checklists.",
+        "Follow the curated Grind 75 / study-plan order rather than solving random online judge problems.",
+        "Use `apps/website/contents/behavioral-interview.md` to draft STAR stories for your projects before internship recruiting season.",
+        "Consult `apps/website/contents/resume.md` to audit your CV formatting and impact bullets."
+      ],
+      "bestFor": "Students preparing end-to-end for software engineering interviews",
+      "highlights": [
+        "apps/website/contents/algorithms/ cheat sheets",
+        "Behavioral interview frameworks",
+        "Resume & negotiation guides",
+        "Curated coding problem patterns"
+      ]
+    },
+    {
+      "repo": "kth-competitive-programming/kactl",
+      "name": "KACTL",
+      "section": "dsa-interviews",
+      "what": "The KTH Algorithm Competition Template Library: a 25-page, battle-tested C++ competitive programming reference covering number theory, geometry, flows, strings, and data structures. Every algorithm is stress-tested and trimmed to a few dozen lines.",
+      "howToUse": [
+        "Browse `content/` by domain (`graph/`, `data-structures/`, `geometry/`, `strings/`, `number-theory/`) to study compact C++ implementations.",
+        "Build the printable PDF notebook locally with `make kactl` (requires LaTeX) or read `kactl.pdf` directly.",
+        "Run the fuzz and stress tests under `stress-tests/` using `python3 doc/scripts/run-all.sh` to see how competitive programmers verify tricky algorithms.",
+        "Adapt individual header files like `SegmentTree.h` or `Dinic.h` into your personal ICPC or Codeforces template."
+      ],
+      "bestFor": "Competitive programmers and ICPC contestants using C++",
+      "highlights": [
+        "content/graph/ (Dinic, SCC, LCA)",
+        "content/data-structures/ (Fenwick, SegmentTree)",
+        "content/geometry/",
+        "stress-tests/ verification suite"
+      ]
+    },
+    {
+      "repo": "cp-algorithms/cp-algorithms",
+      "name": "CP-Algorithms",
+      "section": "dsa-interviews",
+      "what": "Open-source Markdown repository powering cp-algorithms.com, the English continuation of e-maxx.ru. It provides rigorous mathematical proofs, complexity analyses, C++ implementations, and linked practice problems for advanced algorithms.",
+      "howToUse": [
+        "Open `src/` and choose a topic directory such as `algebra/`, `graph/`, `string/`, or `data_structures/`.",
+        "Read the mathematical derivation in a Markdown article, then implement the algorithm from memory without copying the snippet.",
+        "Click through the `Practice Problems` list at the bottom of each article to test your implementation on live judges.",
+        "Build the documentation site locally with `mkdocs serve` or open a PR to clarify proofs and add practice links."
+      ],
+      "bestFor": "Students learning proof-backed algorithms beyond intro DSA",
+      "highlights": [
+        "src/graph/ (flows, bridges, MST)",
+        "src/data_structures/ (DSU, treap, sparse table)",
+        "src/algebra/ (FFT, number theory)",
+        "src/string/ (KMP, suffix automaton)"
+      ]
+    },
+    {
+      "repo": "donnemartin/system-design-primer",
+      "name": "System Design Primer",
+      "section": "system-design",
+      "what": "A foundational guide to designing large-scale distributed systems, pairing core concepts (caching, sharding, CAP theorem, load balancing) with worked architecture walkthroughs and Anki flashcard decks.",
+      "howToUse": [
+        "Work through `README.md` top-to-bottom from Performance vs Scalability through Databases, Caches, and Asynchronism.",
+        "Import the `.apkg` Anki decks from `resources/flash_cards/` to retain latency numbers and tradeoffs through spaced repetition.",
+        "Open `solutions/system_design/` (such as `twitter/` or `pastebin/`), sketch your own architecture diagram first, and then compare bottlenecks.",
+        "Review `solutions/object_oriented_design/` for Python class diagrams covering classic low-level design prompts."
+      ],
+      "bestFor": "Students learning distributed systems architecture and interview design",
+      "highlights": [
+        "solutions/system_design/ walkthroughs",
+        "solutions/object_oriented_design/",
+        "resources/flash_cards/ Anki decks",
+        "Tradeoff & latency reference tables"
+      ]
+    },
+    {
+      "repo": "ByteByteGoHq/system-design-101",
+      "name": "System Design 101",
+      "section": "system-design",
+      "what": "A visual reference repository explaining how real-world internet infrastructure works—from HTTP/3, OAuth 2.0, and Kafka to payment pipelines, CI/CD, and cloud databases—using clear architecture diagrams.",
+      "howToUse": [
+        "Open `README.md` and jump to one domain such as `Communication Protocols`, `Databases`, or `Payment Systems`.",
+        "Study each diagram under `images/` and explain the request flow aloud step by step without looking at the caption.",
+        "Compare adjacent diagrams (for example REST vs GraphQL vs gRPC, or Polling vs SSE vs WebSockets) to list concrete selection criteria.",
+        "Use the real-world architecture diagrams as blueprints when designing side-project backends."
+      ],
+      "bestFor": "Visual learners grasping protocols and backend infrastructure quickly",
+      "highlights": [
+        "Communication Protocols diagrams",
+        "Databases & Caching visuals",
+        "Authentication & Payment flows",
+        "Microservices & Cloud patterns"
+      ]
+    },
+    {
+      "repo": "binhnguyennus/awesome-scalability",
+      "name": "Scalability Reading List",
+      "section": "system-design",
+      "what": "A categorized index of engineering blog posts, conference talks, and postmortems from high-traffic companies explaining how they built scalable, reliable, and fault-tolerant systems. It connects textbook theory to production trade-offs.",
+      "howToUse": [
+        "Open `README.md` and pick one architectural category, such as `Caching`, `Consistent Hashing`, or `Stream Processing`.",
+        "Read two primary engineering case studies (from companies like Discord, Stripe, or Cloudflare) and note what bottleneck triggered their redesign.",
+        "Use `git clone https://github.com/binhnguyennus/awesome-scalability && rg -i \"kafka|postgres\" README.md` to pull real-world stories for a specific technology.",
+        "Summarize each case study into problem, constraints, architecture chosen, and failure modes."
+      ],
+      "bestFor": "Engineers studying real-world production architectures and war stories",
+      "highlights": [
+        "Principles & System Architecture",
+        "Caching, Storage & Sharding case studies",
+        "Availability, Resilience & Chaos Engineering",
+        "Engineering blogs directory"
+      ]
+    },
+    {
+      "repo": "karanpratapsingh/system-design",
+      "name": "System Design Course",
+      "section": "system-design",
+      "what": "A structured, chapter-by-chapter written course on distributed systems covering networking fundamentals, consensus, databases, queues, and architectural patterns. Its concise prose bridges university networking classes and backend system design.",
+      "howToUse": [
+        "Read `README.md` sequentially from Chapter I (IP, OSI, TCP/UDP, DNS) through Chapter IV (Architectural Patterns) rather than skipping straight to case studies.",
+        "Inspect the accompanying diagrams in `images/` to trace load balancer algorithms, replication topologies, and consistent hashing rings.",
+        "Write short summary notes comparing strong vs eventual consistency and vertical vs horizontal partitioning after Chapter III.",
+        "Use the `Real-world architectures` section at the end to practice combining building blocks into complete systems."
+      ],
+      "bestFor": "Learners wanting a linear, textbook-style system design course",
+      "highlights": [
+        "Chapter I: Networking & Protocols",
+        "Chapter II: Load Balancing & Caching",
+        "Chapter III: Databases & Replication",
+        "Chapter IV: Architectural Patterns"
+      ]
+    },
+    {
+      "repo": "ashishps1/awesome-low-level-design",
+      "name": "Low-Level Design Guide",
+      "section": "system-design",
+      "what": "A hands-on repository for object-oriented design and machine-coding rounds featuring SOLID principles, design patterns, UML diagrams, and full multi-language implementations of classic LLD problems like Parking Lot, Chess, and Splitwise.",
+      "howToUse": [
+        "Read `design-patterns/` first to review creational, structural, and behavioral patterns with minimal code.",
+        "Open `problems/` and pick one prompt (such as `parking-lot.md` or `elevator-system.md`), then draft your own classes and interfaces before opening `solutions/`.",
+        "Inspect the reference code inside `solutions/` (available in Java, Python, C++, Go, and C#) to compare concurrency handling and extensibility.",
+        "Extend one solution by adding a new requirement—such as dynamic pricing or priority queues—without breaking existing classes."
+      ],
+      "bestFor": "Students practicing object-oriented modeling and machine-coding interviews",
+      "highlights": [
+        "problems/ specification sheets",
+        "solutions/ in Java, Python, C++, Go",
+        "design-patterns/ reference code",
+        "UML class diagrams"
+      ]
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "name": "Java Design Patterns",
+      "section": "system-design",
+      "what": "A large, Maven-tested catalog of over 100 software design patterns in Java, covering Gang of Four patterns alongside concurrency, cloud, and architectural patterns like CQRS, Circuit Breaker, and Event Sourcing.",
+      "howToUse": [
+        "Browse top-level directories named after each pattern (for example `strategy/`, `observer/`, `circuit-breaker/`) and read its `README.md` first.",
+        "Run a single pattern's demo and tests with `mvn -pl strategy test` so you do not have to build the entire repository.",
+        "Study the `etc/` UML diagram alongside `src/main/java/` to see how interfaces decouple collaborators.",
+        "Read the 'When to use' and 'Real world examples' sections to avoid over-engineering simple code."
+      ],
+      "bestFor": "Java and OOP engineers learning idiomatic architectural patterns",
+      "highlights": [
+        "Gang of Four pattern modules",
+        "Concurrency patterns (Thread Pool, Reactor)",
+        "Cloud & resilience patterns (Circuit Breaker, Retry)",
+        "Per-module READMEs and UML diagrams"
+      ]
+    },
+    {
+      "repo": "faif/python-patterns",
+      "name": "Python Patterns",
+      "section": "system-design",
+      "what": "A concise collection of Gang of Four and Pythonic idioms demonstrating how classic design patterns translate into a dynamic language with first-class functions, modules, and decorators. Each file explains when Python makes a pattern unnecessary.",
+      "howToUse": [
+        "Clone the repo and run `pytest` to verify all pattern modules and doctests.",
+        "Open `patterns/creational/`, `patterns/structural/`, and `patterns/behavioral/` and run individual examples with `python3 patterns/behavioral/strategy.py`.",
+        "Read the module docstrings carefully to understand where Python features like closures or module globals replace Java-style boilerplate.",
+        "Refactor one verbose class hierarchy in your own Python project using an idiomatic pattern from `patterns/fundamental/` or `patterns/behavioral/`."
+      ],
+      "bestFor": "Python developers writing clean, idiomatic abstractions",
+      "highlights": [
+        "patterns/creational/",
+        "patterns/structural/",
+        "patterns/behavioral/",
+        "pytest verification suite"
+      ]
+    },
+    {
+      "repo": "codecrafters-io/build-your-own-x",
+      "name": "Build Your Own X",
+      "section": "build-your-own",
+      "what": "A categorized index of step-by-step tutorials for recreating core software from scratch—including databases, Git, Docker containers, shells, compilers, ray tracers, and neural networks—across many programming languages.",
+      "howToUse": [
+        "Open `README.md` and pick one foundational system you use daily, such as `Build your own Shell`, `Build your own Git`, or `Build your own Database`.",
+        "Choose a tutorial in a language you are learning and commit each milestone to a new repository with automated tests.",
+        "Resist copying code verbatim: read one chapter's design goal, implement it yourself, and compare only when stuck.",
+        "After finishing the tutorial, add one non-trivial extension (such as pipes in your shell or `git diff` in your Git clone)."
+      ],
+      "bestFor": "Learners who understand systems best by building them from scratch",
+      "highlights": [
+        "Build your own Operating System",
+        "Build your own Database",
+        "Build your own Git",
+        "Build your own Programming Language",
+        "Build your own Docker"
+      ]
+    },
+    {
+      "repo": "practical-tutorials/project-based-learning",
+      "name": "Project-Based Learning",
+      "section": "build-your-own",
+      "what": "A language-sorted directory of hands-on coding tutorials that walk learners through building complete applications such as web scrapers, chat servers, game engines, and emulators. It bridges language syntax and real software.",
+      "howToUse": [
+        "Jump to your target language heading in `README.md` (C/C++, Python, Rust, Go, JavaScript, Java, and more).",
+        "Select a small weekend project first (such as a CLI tool or web scraper) before tackling a multi-week emulator or web framework.",
+        "Initialize a fresh git repo and build the project incrementally, documenting architectural decisions in your own README.",
+        "Reimplement the same project spec in a second language to compare standard libraries and error-handling models."
+      ],
+      "bestFor": "Students moving past syntax tutorials into complete projects",
+      "highlights": [
+        "C / C++ systems tutorials",
+        "Python & Go backend projects",
+        "JavaScript & TypeScript apps",
+        "Rust & Java build guides"
+      ]
+    },
+    {
+      "repo": "munificent/craftinginterpreters",
+      "name": "Crafting Interpreters",
+      "section": "build-your-own",
+      "what": "Official source repository for Robert Nystrom's book Crafting Interpreters, containing the full text plus both reference implementations of the Lox programming language: a tree-walk interpreter in Java (`jlox`) and a bytecode VM in C (`clox`).",
+      "howToUse": [
+        "Clone the repo and run `make` to inspect how `java/` (`jlox`) and `c/` (`clox`) are built and tested.",
+        "Follow the book chapters sequentially, writing your own interpreter in a fresh repo while checking `java/` or `c/` only when debugging.",
+        "Run the official Lox compliance test suite in `test/` against your own interpreter binary using `dart tool/bin/test.dart clox --interpreter ./your_lox`.",
+        "Tackle the design-note challenges at the end of each chapter, such as adding `break` statements or hash-table optimizations."
+      ],
+      "bestFor": "Students learning compilers, parsing, bytecode VMs, and garbage collection",
+      "highlights": [
+        "java/ (jlox tree-walk interpreter)",
+        "c/ (clox bytecode VM & mark-sweep GC)",
+        "test/ Lox language test suite",
+        "book/ Markdown source"
+      ]
+    },
+    {
+      "repo": "cstack/db_tutorial",
+      "name": "Let's Build a Simple Database",
+      "section": "build-your-own",
+      "what": "A step-by-step tutorial and C codebase that builds a miniature SQLite clone from scratch, covering REPL parsing, binary row serialization, a disk pager, and a B-tree index with leaf and internal node splitting.",
+      "howToUse": [
+        "Open `_parts/` and read `part1.md` through `part13.md` in order while writing your own `db.c` file from scratch.",
+        "Compile the reference implementation with `gcc db.c -o db` and run `./db mydb.db` to test `insert` and `select` persistence.",
+        "Run the RSpec integration tests in `spec/main_spec.rb` via `bundle exec rspec` against your own binary to catch subtle B-tree bugs.",
+        "Extend the engine with a `delete` command or multi-column `WHERE` filtering after completing the final part."
+      ],
+      "bestFor": "Computer engineering students learning storage engines and B-trees",
+      "highlights": [
+        "_parts/ step-by-step chapters",
+        "db.c single-file C engine",
+        "spec/main_spec.rb test suite",
+        "Pager and B-tree diagrams"
+      ]
+    },
+    {
+      "repo": "antirez/kilo",
+      "name": "Kilo",
+      "section": "build-your-own",
+      "what": "A self-contained terminal text editor written in roughly 1,000 lines of C with syntax highlighting and incremental search, using zero external libraries like ncurses. It demonstrates direct POSIX termios control and VT100 escape sequences.",
+      "howToUse": [
+        "Clone the repo, build with `make`, and open a C file using `./kilo kilo.c` to inspect its editor behavior.",
+        "Read `kilo.c` top to bottom in one sitting, annotating how `enableRawMode()`, `editorRefreshScreen()`, and `editorProcessKeypress()` interact.",
+        "Use `strace` or a second terminal to inspect raw VT100 escape sequences written to stdout during scrolling.",
+        "Add a feature such as line numbers, undo history, or syntax highlighting for another language to test your understanding."
+      ],
+      "bestFor": "C learners studying POSIX terminal I/O and clean small codebases",
+      "highlights": [
+        "kilo.c (~1,000-line C editor)",
+        "Raw termios mode handling",
+        "VT100 escape-sequence renderer",
+        "Incremental search & syntax highlighting"
+      ]
+    },
+    {
+      "repo": "ssloy/tinyrenderer",
+      "name": "TinyRenderer",
+      "section": "build-your-own",
+      "what": "A minimalist C++ software rasterizer teaching how OpenGL works under the hood in about 500 lines of code without graphics APIs. It walks through Bresenham line drawing, barycentric triangle rasterization, z-buffering, perspective projection, and shaders.",
+      "howToUse": [
+        "Clone the repo and follow the wiki lessons while checking out branch snapshots or inspecting `main.cpp`, `our_gl.cpp`, and `geometry.h`.",
+        "Build with `cmake -B build && cmake --build build` and run `./build/tinyrenderer obj/african_head/african_head.obj` to render a TGA image.",
+        "Inspect each generated `framebuffer.tga` after implementing wireframe, flat shading, z-buffer, and Gouraud/Phong shading steps.",
+        "Write a custom fragment shader in `main.cpp` (such as toon shading or normal mapping) and re-render the included OBJ meshes."
+      ],
+      "bestFor": "Students learning 3D computer graphics math and rasterization",
+      "highlights": [
+        "our_gl.cpp software pipeline",
+        "geometry.h vector & matrix math",
+        "obj/ 3D test models",
+        "tgaimage.cpp zero-dependency image writer"
+      ]
+    },
+    {
+      "repo": "RayTracing/raytracing.github.io",
+      "name": "Ray Tracing in One Weekend",
+      "section": "build-your-own",
+      "what": "Official repository for Peter Shirley, Trevor David Black, and Steve Hollasch's three-book series on building a Monte Carlo path tracer in modern C++. It outputs plain PPM images so you focus purely on rays, materials, BVHs, and light transport.",
+      "howToUse": [
+        "Build Book 1's reference binary with `cmake -B build && cmake --build build --target inOneWeekend` and render via `./build/inOneWeekend > image.ppm`.",
+        "Open `books/RayTracingInOneWeekend.html` (or read online) and code `vec3.h`, `ray.h`, and `hittable.h` yourself in a clean C++ project.",
+        "Compare your output against the reference code in `src/InOneWeekend/` when debugging refraction, depth of field, or antialiasing.",
+        "Continue into `src/TheNextWeek/` to add bounding volume hierarchies (BVH), Perlin noise textures, and motion blur."
+      ],
+      "bestFor": "Learners exploring physically based rendering and modern C++",
+      "highlights": [
+        "src/InOneWeekend/",
+        "src/TheNextWeek/ (BVH & textures)",
+        "src/TheRestOfYourLife/ (importance sampling)",
+        "books/ HTML book sources"
+      ]
+    },
+    {
+      "repo": "florinpop17/app-ideas",
+      "name": "App Ideas Collection",
+      "section": "build-your-own",
+      "what": "A tiered catalog of software project specifications split into Beginner, Intermediate, and Advanced folders. Each specification lists explicit user stories, bonus features, and edge cases so you practice translating requirements into code.",
+      "howToUse": [
+        "Open `Projects/1-Beginner/`, `Projects/2-Intermediate/`, or `Projects/3-Advanced/` based on your comfort level.",
+        "Pick one Markdown spec (such as `Bin2Dec-App.md` or `Bit-Masks-App.md`) and convert its User Stories into GitHub issues.",
+        "Build the minimum viable version strictly meeting every required user story before attempting the Bonus Features list.",
+        "Write automated tests for every acceptance criterion and deploy or package the finished app for your portfolio."
+      ],
+      "bestFor": "Students escaping tutorial loops with well-scoped project specs",
+      "highlights": [
+        "Projects/1-Beginner/",
+        "Projects/2-Intermediate/",
+        "Projects/3-Advanced/",
+        "Structured User Stories & Bonus Features"
+      ]
+    },
+    {
+      "repo": "gothinkster/realworld",
+      "name": "RealWorld (Conduit)",
+      "section": "build-your-own",
+      "what": "A standardized full-stack application specification for a Medium-like blogging platform called Conduit, complete with OpenAPI specs, authentication rules, and community implementations in dozens of frontend and backend frameworks.",
+      "howToUse": [
+        "Read `specs/api/` and `specs/frontend-specs/` to understand the exact REST endpoints, JWT authentication format, and UI behaviors.",
+        "Run the Postman/Newman API verification collection in `api/` against your own backend implementation to validate every endpoint.",
+        "Pair your custom backend with an existing Conduit frontend (or vice versa) to test real cross-stack interoperability.",
+        "Compare two community implementations in different frameworks to see how each handles auth middleware, pagination, and state."
+      ],
+      "bestFor": "Full-stack learners benchmarking frameworks against a real API spec",
+      "highlights": [
+        "specs/api/ OpenAPI contract",
+        "specs/frontend-specs/ UI spec",
+        "Automated API test suite",
+        "Cross-framework interoperability standard"
+      ]
+    },

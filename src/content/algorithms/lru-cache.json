@@ -1,0 +1,114 @@
+{
+  "id": "lru-cache",
+  "summary": "Maintains a fixed-capacity cache that evicts the least recently used entry in O(1) time for both reads and writes.",
+  "intuition": "Neither a hash map nor a linked list can solve LRU alone: a hash map finds any key in O(1) but does not know which key was touched longest ago, while a doubly linked list tracks recency order in O(1) per move but takes O(n) to find a key. Composing both solves the gap: the hash map points directly to each key's node inside the doubly linked list. Every read or write unlinks that node in O(1) and moves it to the head, leaving the least recently used item sitting at the tail ready for O(1) eviction.",
+  "whenToUse": [
+    "You need a bounded-memory cache or memoisation table with O(1) get, put, and eviction of stale entries.",
+    "System design or interview problems ask to track recency order under capacity limits (page replacement, DNS/session caches).",
+    "You need to combine fast key lookup with O(1) arbitrary-position removal and re-insertion in an ordered sequence."
+  ],
+  "steps": [
+    "Create a doubly linked list with two permanent sentinel nodes, head (most-recent end) and tail (least-recent end), initially linked to each other.",
+    "Maintain a hash map from each key to its node in the doubly linked list, plus the maximum capacity.",
+    "Write two O(1) list helpers: detach(node) splices node out by rewiring node.prev and node.next, and push_front(node) inserts node right after head.",
+    "On get(key), look up key in the hash map; if absent return -1, otherwise detach the node, push_front it, and return its value.",
+    "On put(key, value), if key already exists, update its node's value, detach it, and push_front it.",
+    "If key is new and the cache is at capacity, detach tail.prev (the least recently used node) and delete its key from the hash map; then insert the new node at head and record it in the map."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(1)",
+    "space": "O(c)",
+    "note": "Here c is the cache capacity. Both get and put are O(1) expected time (dominated by hash table lookup)."
+  },
+  "code": {
+    "python": "class Node:\n    __slots__ = (\"key\", \"val\", \"prev\", \"next\")\n    def __init__(self, key=0, val=0):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.map = {}\n        # Sentinel nodes eliminate null checks on empty/single-element lists\n        self.head, self.tail = Node(), Node()\n        self.head.next, self.tail.prev = self.tail, self.head\n\n    def _detach(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _push_front(self, node):\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key):\n        node = self.map.get(key)\n        if node is None:\n            return -1\n        self._detach(node)\n        self._push_front(node)\n        return node.val\n\n    def put(self, key, val):\n        if key in self.map:\n            node = self.map[key]\n            node.val = val\n            self._detach(node)\n            self._push_front(node)\n            return\n        if len(self.map) == self.cap:\n            lru = self.tail.prev\n            self._detach(lru)\n            del self.map[lru.key]\n        node = Node(key, val)\n        self._push_front(node)\n        self.map[key] = node\n\ncache = LRUCache(2)\ncache.put(1, 10)\ncache.put(2, 20)\nr1 = cache.get(1)     # 10 (1 becomes most recent)\ncache.put(3, 30)      # evicts key 2\nr2 = cache.get(2)     # -1\ncache.put(4, 40)      # evicts key 1\nprint(r1, r2, cache.get(1), cache.get(3), cache.get(4))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass LRUCache {\n    size_t cap;\n    // Front of list is most recently used; back is least recently used\n    list<pair<int, int>> order;\n    unordered_map<int, list<pair<int, int>>::iterator> pos;\n\npublic:\n    explicit LRUCache(size_t capacity) : cap(capacity) {}\n\n    int get(int key) {\n        auto it = pos.find(key);\n        if (it == pos.end()) return -1;\n        order.splice(order.begin(), order, it->second); // O(1) move to front\n        return it->second->second;\n    }\n\n    void put(int key, int val) {\n        auto it = pos.find(key);\n        if (it != pos.end()) {\n            it->second->second = val;\n            order.splice(order.begin(), order, it->second);\n            return;\n        }\n        if (order.size() == cap) {\n            pos.erase(order.back().first);\n            order.pop_back();\n        }\n        order.emplace_front(key, val);\n        pos[key] = order.begin();\n    }\n};\n\nint main() {\n    LRUCache cache(2);\n    cache.put(1, 10);\n    cache.put(2, 20);\n    int r1 = cache.get(1);\n    cache.put(3, 30);\n    int r2 = cache.get(2);\n    cache.put(4, 40);\n    cout << r1 << ' ' << r2 << ' ' << cache.get(1) << ' ' << cache.get(3) << ' ' << cache.get(4) << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class LRUCache {\n        static class Node {\n            int key, val;\n            Node prev, next;\n            Node(int key, int val) { this.key = key; this.val = val; }\n        }\n\n        private final int cap;\n        private final Map<Integer, Node> map = new HashMap<>();\n        private final Node head = new Node(0, 0), tail = new Node(0, 0);\n\n        LRUCache(int capacity) {\n            this.cap = capacity;\n            head.next = tail;\n            tail.prev = head;\n        }\n\n        private void detach(Node node) {\n            node.prev.next = node.next;\n            node.next.prev = node.prev;\n        }\n\n        private void pushFront(Node node) {\n            node.prev = head;\n            node.next = head.next;\n            head.next.prev = node;\n            head.next = node;\n        }\n\n        int get(int key) {\n            Node node = map.get(key);\n            if (node == null) return -1;\n            detach(node);\n            pushFront(node);\n            return node.val;\n        }\n\n        void put(int key, int val) {\n            Node node = map.get(key);\n            if (node != null) {\n                node.val = val;\n                detach(node);\n                pushFront(node);\n                return;\n            }\n            if (map.size() == cap) {\n                Node lru = tail.prev;\n                detach(lru);\n                map.remove(lru.key);\n            }\n            Node fresh = new Node(key, val);\n            pushFront(fresh);\n            map.put(key, fresh);\n        }\n    }\n\n    public static void main(String[] args) {\n        LRUCache cache = new LRUCache(2);\n        cache.put(1, 10);\n        cache.put(2, 20);\n        int r1 = cache.get(1);\n        cache.put(3, 30);\n        int r2 = cache.get(2);\n        cache.put(4, 40);\n        System.out.println(r1 + \" \" + r2 + \" \" + cache.get(1) + \" \" + cache.get(3) + \" \" + cache.get(4));\n    }\n}\n",
+    "javascript": "class LRUCache {\n  constructor(capacity) {\n    this.cap = capacity;\n    // JS Map maintains insertion order in O(1); oldest entry is always first\n    this.map = new Map();\n  }\n\n  get(key) {\n    if (!this.map.has(key)) return -1;\n    const val = this.map.get(key);\n    this.map.delete(key);\n    this.map.set(key, val); // refresh as most recently used\n    return val;\n  }\n\n  put(key, val) {\n    if (this.map.has(key)) this.map.delete(key);\n    else if (this.map.size === this.cap) {\n      const oldestKey = this.map.keys().next().value;\n      this.map.delete(oldestKey);\n    }\n    this.map.set(key, val);\n  }\n}\n\nconst cache = new LRUCache(2);\ncache.put(1, 10);\ncache.put(2, 20);\nconst r1 = cache.get(1);\ncache.put(3, 30);\nconst r2 = cache.get(2);\ncache.put(4, 40);\nconsole.log(r1, r2, cache.get(1), cache.get(3), cache.get(4));\n",
+    "go": "package main\n\nimport \"fmt\"\n\ntype node struct {\n\tkey, val   int\n\tprev, next *node\n}\n\ntype LRUCache struct {\n\tcap        int\n\titems      map[int]*node\n\thead, tail *node\n}\n\nfunc NewLRUCache(capacity int) *LRUCache {\n\thead, tail := &node{}, &node{}\n\thead.next, tail.prev = tail, head\n\treturn &LRUCache{cap: capacity, items: make(map[int]*node), head: head, tail: tail}\n}\n\nfunc (c *LRUCache) detach(n *node) {\n\tn.prev.next = n.next\n\tn.next.prev = n.prev\n}\n\nfunc (c *LRUCache) pushFront(n *node) {\n\tn.prev = c.head\n\tn.next = c.head.next\n\tc.head.next.prev = n\n\tc.head.next = n\n}\n\nfunc (c *LRUCache) Get(key int) int {\n\tn, ok := c.items[key]\n\tif !ok {\n\t\treturn -1\n\t}\n\tc.detach(n)\n\tc.pushFront(n)\n\treturn n.val\n}\n\nfunc (c *LRUCache) Put(key, val int) {\n\tif n, ok := c.items[key]; ok {\n\t\tn.val = val\n\t\tc.detach(n)\n\t\tc.pushFront(n)\n\t\treturn\n\t}\n\tif len(c.items) == c.cap {\n\t\tlru := c.tail.prev\n\t\tc.detach(lru)\n\t\tdelete(c.items, lru.key)\n\t}\n\tfresh := &node{key: key, val: val}\n\tc.pushFront(fresh)\n\tc.items[key] = fresh\n}\n\nfunc main() {\n\tcache := NewLRUCache(2)\n\tcache.Put(1, 10)\n\tcache.Put(2, 20)\n\tr1 := cache.Get(1)\n\tcache.Put(3, 30)\n\tr2 := cache.Get(2)\n\tcache.Put(4, 40)\n\tfmt.Println(r1, r2, cache.Get(1), cache.Get(3), cache.Get(4))\n}\n",
+    "rust": "use std::collections::HashMap;\n\nstruct Node {\n    key: i32,\n    val: i32,\n    prev: usize,\n    next: usize,\n}\n\nstruct LRUCache {\n    cap: usize,\n    // Arena-indexed doubly linked list: index 0 = head sentinel, index 1 = tail sentinel\n    nodes: Vec<Node>,\n    map: HashMap<i32, usize>,\n}\n\nimpl LRUCache {\n    fn new(cap: usize) -> Self {\n        let nodes = vec![\n            Node { key: 0, val: 0, prev: 0, next: 1 }, // head\n            Node { key: 0, val: 0, prev: 0, next: 1 }, // tail\n        ];\n        Self { cap, nodes, map: HashMap::with_capacity(cap) }\n    }\n\n    fn detach(&mut self, i: usize) {\n        let (p, n) = (self.nodes[i].prev, self.nodes[i].next);\n        self.nodes[p].next = n;\n        self.nodes[n].prev = p;\n    }\n\n    fn push_front(&mut self, i: usize) {\n        let first = self.nodes[0].next;\n        self.nodes[i].prev = 0;\n        self.nodes[i].next = first;\n        self.nodes[0].next = i;\n        self.nodes[first].prev = i;\n    }\n\n    fn get(&mut self, key: i32) -> i32 {\n        if let Some(&i) = self.map.get(&key) {\n            self.detach(i);\n            self.push_front(i);\n            self.nodes[i].val\n        } else {\n            -1\n        }\n    }\n\n    fn put(&mut self, key: i32, val: i32) {\n        if let Some(&i) = self.map.get(&key) {\n            self.nodes[i].val = val;\n            self.detach(i);\n            self.push_front(i);\n            return;\n        }\n        let idx = if self.map.len() == self.cap {\n            // Reuse the evicted LRU node's arena slot so memory stays O(cap)\n            let lru = self.nodes[1].prev;\n            self.detach(lru);\n            self.map.remove(&self.nodes[lru].key);\n            self.nodes[lru].key = key;\n            self.nodes[lru].val = val;\n            lru\n        } else {\n            let i = self.nodes.len();\n            self.nodes.push(Node { key, val, prev: 0, next: 0 });\n            i\n        };\n        self.push_front(idx);\n        self.map.insert(key, idx);\n    }\n}\n\nfn main() {\n    let mut cache = LRUCache::new(2);\n    cache.put(1, 10);\n    cache.put(2, 20);\n    let r1 = cache.get(1);\n    cache.put(3, 30);\n    let r2 = cache.get(2);\n    cache.put(4, 40);\n    println!(\"{} {} {} {} {}\", r1, r2, cache.get(1), cache.get(3), cache.get(4));\n}\n"
+  },
+  "langNotes": {
+    "python": "`collections.OrderedDict` gives O(1) `move_to_end(key)` and `popitem(last=False)`; for function memoisation use `@functools.lru_cache(maxsize=...)`.",
+    "cpp": "`std::list` supports O(1) `splice` without invalidating iterators, so storing `list::iterator` in `unordered_map` avoids writing manual pointers.",
+    "java": "`LinkedHashMap` with `accessOrder = true` and an overridden `removeEldestEntry` implements an LRU cache in ~6 lines.",
+    "javascript": "`Map` preserves insertion order with O(1) delete and re-insert, so `map.keys().next().value` yields the least recently used key directly.",
+    "go": "`container/list` works for quick prototypes, though writing a typed doubly linked list struct avoids `any` type assertions and extra allocations.",
+    "rust": "Safe Rust discourages raw doubly linked pointers; an arena `Vec<Node>` indexed by `usize` gives cache-friendly O(1) operations with zero `unsafe`."
+  },
+  "pitfalls": [
+    "Storing only values (not keys) in the linked list nodes—when you evict `tail.prev`, you need its key to remove it from the hash map.",
+    "Forgetting that `put` on an existing key must also move the node to the most-recent end, not just overwrite its value.",
+    "Checking capacity before checking whether `put`'s key already exists, which wrongly evicts a valid entry on an update.",
+    "Omitting dummy head/tail sentinels and introducing null-pointer bugs when capacity is 1 or when the list empties."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "LRU Cache - Twitch Interview Question - Leetcode 146",
+      "part": "Full walkthrough of the hash map + doubly linked list pointer rewiring",
+      "url": "https://www.youtube.com/watch?v=7ABFKPK2hD4",
+      "by": "NeetCode"
+    },
+    {
+      "kind": "watch",
+      "title": "Implement An LRU Cache - The LRU Cache Eviction Policy (\"LRU Cache\" on LeetCode)",
+      "part": "Why hash table + doubly linked list achieves O(1) for every operation",
+      "url": "https://www.youtube.com/watch?v=S6IfqDXWa10",
+      "by": "Back To Back SWE"
+    },
+    {
+      "kind": "read",
+      "title": "Python docs: collections.OrderedDict",
+      "part": "LRU recipe using move_to_end and popitem",
+      "url": "https://docs.python.org/3/library/collections.html#collections.OrderedDict",
+      "by": "Python Software Foundation"
+    },
+    {
+      "kind": "read",
+      "title": "Java docs: LinkedHashMap",
+      "part": "Access-order mode and removeEldestEntry hook",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html",
+      "by": "Oracle"
+    }
+  ],
+  "practice": [
+    {
+      "title": "LRU Cache",
+      "url": "https://leetcode.com/problems/lru-cache/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Design Linked List",
+      "url": "https://leetcode.com/problems/design-linked-list/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Insert Delete GetRandom O(1)",
+      "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "LFU Cache",
+      "url": "https://leetcode.com/problems/lfu-cache/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "All O`one Data Structure",
+      "url": "https://leetcode.com/problems/all-oone-data-structure/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "hash-table",
+    "linked-list",
+    "queue-deque"
+  ]
+}

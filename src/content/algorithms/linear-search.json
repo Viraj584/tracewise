@@ -1,0 +1,115 @@
+{
+  "id": "linear-search",
+  "summary": "Scans a sequence from one end to the other, checking each element in turn until it finds a match or reaches the end.",
+  "intuition": "When data has no order or index you can exploit, you cannot rule out any element without looking at it. Linear search walks through the sequence keeping a single invariant: nothing before the current index matches. The moment you see the target you stop early, and if you fall off the end you have proved the target is absent.",
+  "whenToUse": [
+    "The input is unsorted and you only need one or a few lookups, so sorting first (O(n log n)) would cost more than scanning.",
+    "The array is tiny (roughly under a few dozen elements), where cache-friendly sequential scans outperform trees or hash tables.",
+    "The data structure does not support random access, such as a singly linked list or a one-pass stream.",
+    "You need the first element matching a general predicate rather than an ordered key comparison."
+  ],
+  "steps": [
+    "Set index i = 0; at the start of each step, no element in a[0..i-1] equals target.",
+    "While i < n, compare a[i] with target.",
+    "If a[i] == target, stop immediately and return i as the first matching index.",
+    "Otherwise increment i by 1 to inspect the next element.",
+    "If the loop finishes without a match, every element has been checked; return -1 to signal absence."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(1)",
+    "note": "Information-theoretically optimal for an unsorted array; a sentinel trick removes the bounds check inside the loop but keeps the same O(n) complexity."
+  },
+  "code": {
+    "python": "def linear_search(a, target):\n    \"\"\"First index i with a[i] == target, or -1 if absent.\"\"\"\n    for i, x in enumerate(a):\n        if x == target:\n            return i\n    return -1\n\ndef last_index(a, target):\n    \"\"\"Last index i with a[i] == target, or -1 if absent.\"\"\"\n    for i in range(len(a) - 1, -1, -1):  # scan right-to-left to stop on first hit\n        if a[i] == target:\n            return i\n    return -1\n\na = [14, 7, 23, 7, 42, 9]\nidx = linear_search(a, 7)\nprint(idx, idx != -1)          # 1 True\nprint(last_index(a, 7))        # 3\nmiss = linear_search(a, 99)\nprint(miss, miss != -1)        # -1 False\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// First index i with a[i] == target, or -1 if absent.\nint linearSearch(const vector<int>& a, int target) {\n    for (int i = 0; i < (int)a.size(); i++) {\n        if (a[i] == target) return i;\n    }\n    return -1;\n}\n\n// Last index i with a[i] == target, or -1 if absent.\nint lastIndex(const vector<int>& a, int target) {\n    for (int i = (int)a.size() - 1; i >= 0; i--) { // scan right-to-left\n        if (a[i] == target) return i;\n    }\n    return -1;\n}\n\nint main() {\n    vector<int> a = {14, 7, 23, 7, 42, 9};\n    int idx = linearSearch(a, 7);\n    cout << idx << ' ' << (idx != -1 ? \"True\" : \"False\") << '\\n';    // 1 True\n    cout << lastIndex(a, 7) << '\\n';                                 // 3\n    int miss = linearSearch(a, 99);\n    cout << miss << ' ' << (miss != -1 ? \"True\" : \"False\") << '\\n';  // -1 False\n}\n",
+    "java": "public class Main {\n    // First index i with a[i] == target, or -1 if absent.\n    static int linearSearch(int[] a, int target) {\n        for (int i = 0; i < a.length; i++) {\n            if (a[i] == target) return i;\n        }\n        return -1;\n    }\n\n    // Last index i with a[i] == target, or -1 if absent.\n    static int lastIndex(int[] a, int target) {\n        for (int i = a.length - 1; i >= 0; i--) { // scan right-to-left\n            if (a[i] == target) return i;\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {14, 7, 23, 7, 42, 9};\n        int idx = linearSearch(a, 7);\n        System.out.println(idx + \" \" + (idx != -1 ? \"True\" : \"False\"));   // 1 True\n        System.out.println(lastIndex(a, 7));                              // 3\n        int miss = linearSearch(a, 99);\n        System.out.println(miss + \" \" + (miss != -1 ? \"True\" : \"False\")); // -1 False\n    }\n}\n",
+    "javascript": "// First index i with a[i] == target, or -1 if absent.\nfunction linearSearch(a, target) {\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === target) return i;\n  }\n  return -1;\n}\n\n// Last index i with a[i] == target, or -1 if absent.\nfunction lastIndex(a, target) {\n  for (let i = a.length - 1; i >= 0; i--) { // scan right-to-left\n    if (a[i] === target) return i;\n  }\n  return -1;\n}\n\nconst a = [14, 7, 23, 7, 42, 9];\nconst idx = linearSearch(a, 7);\nconsole.log(idx, idx !== -1 ? 'True' : 'False');   // 1 True\nconsole.log(lastIndex(a, 7));                      // 3\nconst miss = linearSearch(a, 99);\nconsole.log(miss, miss !== -1 ? 'True' : 'False'); // -1 False\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// linearSearch returns the first index i with a[i] == target, or -1 if absent.\nfunc linearSearch(a []int, target int) int {\n\tfor i, x := range a {\n\t\tif x == target {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n\n// lastIndex returns the last index i with a[i] == target, or -1 if absent.\nfunc lastIndex(a []int, target int) int {\n\tfor i := len(a) - 1; i >= 0; i-- { // scan right-to-left\n\t\tif a[i] == target {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\ta := []int{14, 7, 23, 7, 42, 9}\n\tidx := linearSearch(a, 7)\n\tfmt.Println(idx, show(idx != -1))   // 1 True\n\tfmt.Println(lastIndex(a, 7))        // 3\n\tmiss := linearSearch(a, 99)\n\tfmt.Println(miss, show(miss != -1)) // -1 False\n}\n",
+    "rust": "/// First index i with a[i] == target, or None if absent.\nfn linear_search(a: &[i32], target: i32) -> Option<usize> {\n    for (i, &x) in a.iter().enumerate() {\n        if x == target {\n            return Some(i);\n        }\n    }\n    None\n}\n\n/// Last index i with a[i] == target, or None if absent.\nfn last_index(a: &[i32], target: i32) -> Option<usize> {\n    for (i, &x) in a.iter().enumerate().rev() { // scan right-to-left\n        if x == target {\n            return Some(i);\n        }\n    }\n    None\n}\n\nfn main() {\n    let a = [14, 7, 23, 7, 42, 9];\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    let fmt_opt = |o: Option<usize>| o.map_or(-1isize, |i| i as isize);\n    let idx = linear_search(&a, 7);\n    println!(\"{} {}\", fmt_opt(idx), show(idx.is_some()));   // 1 True\n    println!(\"{}\", fmt_opt(last_index(&a, 7)));              // 3\n    let miss = linear_search(&a, 99);\n    println!(\"{} {}\", fmt_opt(miss), show(miss.is_some())); // -1 False\n}\n"
+  },
+  "langNotes": {
+    "python": "`x in a` and `a.index(x)` do linear scans; `list.index` raises `ValueError` instead of returning `-1` when absent.",
+    "cpp": "`std::find(a.begin(), a.end(), x)` returns `a.end()` when absent; `std::find_if` accepts any predicate.",
+    "java": "`List.indexOf` and `List.lastIndexOf` scan linearly using `.equals()`; primitive arrays have no built-in linear search.",
+    "javascript": "`Array.prototype.indexOf`, `lastIndexOf`, `includes`, and `findIndex` are all O(n) scans; `indexOf` uses `===` so it cannot find `NaN`, while `includes` can.",
+    "go": "`slices.Index(a, target)` (Go 1.21+) returns the first index or `-1`, and `slices.IndexFunc` accepts a predicate.",
+    "rust": "`a.iter().position(|&x| x == target)` and `rposition` return `Option<usize>`, avoiding `-1` sentinel bugs."
+  },
+  "pitfalls": [
+    "Returning `i` inside an `else` branch on the first iteration, which checks only `a[0]` and skips the rest of the array.",
+    "Confusing `-1` (not found) with a valid index in languages like Python where `a[-1]` silently reads the last element.",
+    "Using `==` instead of `.equals()` on objects or strings in Java, which compares references rather than values.",
+    "Calling linear search inside another loop over the same input, accidentally turning an O(n) task into O(n^2) when a hash set or sort was needed."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Linear Search",
+      "part": "Algorithm explanation, complexity, and comparison with binary search",
+      "url": "https://www.khanacademy.org/computing/computer-science/algorithms/intro-to-algorithms/a/a-guessing-game",
+      "by": "Khan Academy"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA: Linear and Binary Search Visualisation",
+      "part": "Compare step counts of linear vs binary search on the same array",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Search.html",
+      "by": "University of San Francisco"
+    },
+    {
+      "kind": "read",
+      "title": "Princeton Algorithms: Symbol Tables",
+      "part": "Section 3.1, Sequential search in an unordered list",
+      "url": "https://algs4.cs.princeton.edu/31elementary/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Simulation",
+      "part": "Bronze module — linear scans over arrays and tracking best values",
+      "url": "https://usaco.guide/bronze/simulation",
+      "by": "USACO Guide"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Find Numbers with Even Number of Digits",
+      "url": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Max Consecutive Ones",
+      "url": "https://leetcode.com/problems/max-consecutive-ones/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Check If N and Its Double Exist",
+      "url": "https://leetcode.com/problems/check-if-n-and-its-double-exist/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Repetitions",
+      "url": "https://cses.fi/problemset/task/1069",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Majority Element",
+      "url": "https://leetcode.com/problems/majority-element/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    }
+  ],
+  "related": [
+    "binary-search",
+    "two-pointers",
+    "dynamic-array",
+    "linked-list"
+  ]
+}

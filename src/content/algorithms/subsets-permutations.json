@@ -1,0 +1,128 @@
+{
+  "id": "subsets-permutations",
+  "summary": "Enumerates all 2^n subsets or all n! permutations of a collection by recursively choosing elements, exploring, and undoing each choice on return.",
+  "intuition": "Backtracking builds an answer one decision at a time along a shared scratchpad list, then undoes the last decision as the recursion unwinds so the next branch starts clean. For subsets, each index only considers elements to its right so the same set is never generated in two different orders; for permutations, every position may pick any element not yet marked as used. Because every leaf of the recursion tree is a valid complete answer, the whole search takes time proportional to the number of outputs times the cost to copy each one.",
+  "whenToUse": [
+    "Input size is tiny: n <= 20 for subsets (2^n <= ~10^6) or n <= 10–11 for permutations (n! <= ~4 * 10^7).",
+    "The problem asks to enumerate all combinations, partitions, orderings, or valid placements rather than just count them.",
+    "You need a brute-force baseline to stress-test a faster greedy or dynamic programming solution on small random inputs.",
+    "Constraints allow pruning partial choices early when a prefix already violates a condition."
+  ],
+  "steps": [
+    "Maintain a mutable working list (`path`) representing the partial subset or permutation built so far, and an output list (`res`) of completed copies.",
+    "For subsets, define `dfs(start)`: record a copy of `path` immediately, then loop `i` from `start` to `n - 1`.",
+    "Inside the subset loop, append `nums[i]` to `path`, recurse with `dfs(i + 1)`, and pop `nums[i]` from `path` after returning.",
+    "For permutations, maintain a boolean array `used` of length `n` and define `dfs()` with no `start` index.",
+    "When `path` reaches length `n`, record a copy of `path` and return; otherwise loop `i` from `0` to `n - 1`, skipping indices where `used[i]` is true.",
+    "For each unused index `i`, mark `used[i] = true`, append `nums[i]` to `path`, recurse, then pop from `path` and reset `used[i] = false`."
+  ],
+  "complexity": {
+    "best": "O(n * 2^n) subsets; O(n * n!) permutations",
+    "average": "O(n * 2^n) subsets; O(n * n!) permutations",
+    "worst": "O(n * 2^n) subsets; O(n * n!) permutations",
+    "space": "O(n) auxiliary recursion stack (excluding output)",
+    "note": "Each generated subset or permutation takes O(n) to copy into the output list; total output size is O(n * 2^n) or O(n * n!)."
+  },
+  "code": {
+    "python": "def subsets(nums):\n    \"\"\"Return all 2^n subsets of nums using backtracking.\"\"\"\n    res, path = [], []\n    def dfs(start):\n        res.append(path.copy())          # snapshot current subset\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            dfs(i + 1)                   # only consider elements to the right\n            path.pop()\n    dfs(0)\n    return res\n\ndef permutations(nums):\n    \"\"\"Return all n! permutations of nums in lexicographical index order.\"\"\"\n    res, path = [], []\n    used = [False] * len(nums)\n    def dfs():\n        if len(path) == len(nums):\n            res.append(path.copy())\n            return\n        for i, x in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(x)\n            dfs()\n            path.pop()\n            used[i] = False\n    dfs()\n    return res\n\ndef fmt(lists):\n    return f\"{len(lists)}: \" + \" \".join(\"(\" + \",\".join(map(str, a)) + \")\" for a in lists)\n\nnums = [1, 2, 3]\nprint(fmt(subsets(nums)))\nprint(fmt(permutations(nums)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> subsets(const vector<int>& nums) {\n    vector<vector<int>> res;\n    vector<int> path;\n    function<void(int)> dfs = [&](int start) {\n        res.push_back(path); // snapshot current subset\n        for (int i = start; i < (int)nums.size(); ++i) {\n            path.push_back(nums[i]);\n            dfs(i + 1);      // only consider elements to the right\n            path.pop_back();\n        }\n    };\n    dfs(0);\n    return res;\n}\n\nvector<vector<int>> permutations(const vector<int>& nums) {\n    vector<vector<int>> res;\n    vector<int> path;\n    vector<bool> used(nums.size(), false);\n    function<void()> dfs = [&]() {\n        if (path.size() == nums.size()) {\n            res.push_back(path);\n            return;\n        }\n        for (size_t i = 0; i < nums.size(); ++i) {\n            if (used[i]) continue;\n            used[i] = true;\n            path.push_back(nums[i]);\n            dfs();\n            path.pop_back();\n            used[i] = false;\n        }\n    };\n    dfs();\n    return res;\n}\n\nvoid printLists(const vector<vector<int>>& lists) {\n    cout << lists.size() << ':';\n    for (const auto& a : lists) {\n        cout << \" (\";\n        for (size_t i = 0; i < a.size(); ++i) {\n            if (i) cout << ',';\n            cout << a[i];\n        }\n        cout << ')';\n    }\n    cout << '\\n';\n}\n\nint main() {\n    vector<int> nums = {1, 2, 3};\n    printLists(subsets(nums));\n    printLists(permutations(nums));\n}\n",
+    "java": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        dfsSubsets(nums, 0, new ArrayList<>(), res);\n        return res;\n    }\n\n    static void dfsSubsets(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {\n        res.add(new ArrayList<>(path)); // snapshot current subset\n        for (int i = start; i < nums.length; i++) {\n            path.add(nums[i]);\n            dfsSubsets(nums, i + 1, path, res);\n            path.remove(path.size() - 1);\n        }\n    }\n\n    static List<List<Integer>> permutations(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        dfsPerms(nums, new boolean[nums.length], new ArrayList<>(), res);\n        return res;\n    }\n\n    static void dfsPerms(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> res) {\n        if (path.size() == nums.length) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int i = 0; i < nums.length; i++) {\n            if (used[i]) continue;\n            used[i] = true;\n            path.add(nums[i]);\n            dfsPerms(nums, used, path, res);\n            path.remove(path.size() - 1);\n            used[i] = false;\n        }\n    }\n\n    static String fmt(List<List<Integer>> lists) {\n        StringBuilder sb = new StringBuilder();\n        sb.append(lists.size()).append(':');\n        for (List<Integer> a : lists) {\n            sb.append(\" (\");\n            for (int i = 0; i < a.size(); i++) {\n                if (i > 0) sb.append(',');\n                sb.append(a.get(i));\n            }\n            sb.append(')');\n        }\n        return sb.toString();\n    }\n\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3};\n        System.out.println(fmt(subsets(nums)));\n        System.out.println(fmt(permutations(nums)));\n    }\n}\n",
+    "javascript": "function subsets(nums) {\n  const res = [], path = [];\n  function dfs(start) {\n    res.push(path.slice());          // snapshot current subset\n    for (let i = start; i < nums.length; i++) {\n      path.push(nums[i]);\n      dfs(i + 1);                    // only consider elements to the right\n      path.pop();\n    }\n  }\n  dfs(0);\n  return res;\n}\n\nfunction permutations(nums) {\n  const res = [], path = [];\n  const used = new Array(nums.length).fill(false);\n  function dfs() {\n    if (path.length === nums.length) {\n      res.push(path.slice());\n      return;\n    }\n    for (let i = 0; i < nums.length; i++) {\n      if (used[i]) continue;\n      used[i] = true;\n      path.push(nums[i]);\n      dfs();\n      path.pop();\n      used[i] = false;\n    }\n  }\n  dfs();\n  return res;\n}\n\nconst fmt = (lists) => `${lists.length}: ` + lists.map((a) => `(${a.join(',')})`).join(' ');\n\nconst nums = [1, 2, 3];\nconsole.log(fmt(subsets(nums)));\nconsole.log(fmt(permutations(nums)));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc subsets(nums []int) [][]int {\n\tvar res [][]int\n\tvar path []int\n\tvar dfs func(int)\n\tdfs = func(start int) {\n\t\tsnap := make([]int, len(path))\n\t\tcopy(snap, path) // snapshot; path's backing array will be mutated\n\t\tres = append(res, snap)\n\t\tfor i := start; i < len(nums); i++ {\n\t\t\tpath = append(path, nums[i])\n\t\t\tdfs(i + 1)\n\t\t\tpath = path[:len(path)-1]\n\t\t}\n\t}\n\tdfs(0)\n\treturn res\n}\n\nfunc permutations(nums []int) [][]int {\n\tvar res [][]int\n\tvar path []int\n\tused := make([]bool, len(nums))\n\tvar dfs func()\n\tdfs = func() {\n\t\tif len(path) == len(nums) {\n\t\t\tsnap := make([]int, len(path))\n\t\t\tcopy(snap, path)\n\t\t\tres = append(res, snap)\n\t\t\treturn\n\t\t}\n\t\tfor i, x := range nums {\n\t\t\tif used[i] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tused[i] = true\n\t\t\tpath = append(path, x)\n\t\t\tdfs()\n\t\t\tpath = path[:len(path)-1]\n\t\t\tused[i] = false\n\t\t}\n\t}\n\tdfs()\n\treturn res\n}\n\nfunc fmtLists(lists [][]int) string {\n\tparts := make([]string, len(lists))\n\tfor i, a := range lists {\n\t\telems := make([]string, len(a))\n\t\tfor j, v := range a {\n\t\t\telems[j] = strconv.Itoa(v)\n\t\t}\n\t\tparts[i] = \"(\" + strings.Join(elems, \",\") + \")\"\n\t}\n\treturn fmt.Sprintf(\"%d: %s\", len(lists), strings.Join(parts, \" \"))\n}\n\nfunc main() {\n\tnums := []int{1, 2, 3}\n\tfmt.Println(fmtLists(subsets(nums)))\n\tfmt.Println(fmtLists(permutations(nums)))\n}\n",
+    "rust": "fn dfs_subsets(nums: &[i32], start: usize, path: &mut Vec<i32>, res: &mut Vec<Vec<i32>>) {\n    res.push(path.clone()); // snapshot current subset\n    for i in start..nums.len() {\n        path.push(nums[i]);\n        dfs_subsets(nums, i + 1, path, res);\n        path.pop();\n    }\n}\n\nfn subsets(nums: &[i32]) -> Vec<Vec<i32>> {\n    let mut res = Vec::new();\n    let mut path = Vec::new();\n    dfs_subsets(nums, 0, &mut path, &mut res);\n    res\n}\n\nfn dfs_perms(nums: &[i32], used: &mut [bool], path: &mut Vec<i32>, res: &mut Vec<Vec<i32>>) {\n    if path.len() == nums.len() {\n        res.push(path.clone());\n        return;\n    }\n    for i in 0..nums.len() {\n        if used[i] {\n            continue;\n        }\n        used[i] = true;\n        path.push(nums[i]);\n        dfs_perms(nums, used, path, res);\n        path.pop();\n        used[i] = false;\n    }\n}\n\nfn permutations(nums: &[i32]) -> Vec<Vec<i32>> {\n    let mut res = Vec::new();\n    let mut path = Vec::new();\n    let mut used = vec![false; nums.len()];\n    dfs_perms(nums, &mut used, &mut path, &mut res);\n    res\n}\n\nfn fmt_lists(lists: &[Vec<i32>]) -> String {\n    let parts: Vec<String> = lists\n        .iter()\n        .map(|a| {\n            let elems: Vec<String> = a.iter().map(|v| v.to_string()).collect();\n            format!(\"({})\", elems.join(\",\"))\n        })\n        .collect();\n    format!(\"{}: {}\", lists.len(), parts.join(\" \"))\n}\n\nfn main() {\n    let nums = [1, 2, 3];\n    println!(\"{}\", fmt_lists(&subsets(&nums)));\n    println!(\"{}\", fmt_lists(&permutations(&nums)));\n}\n"
+  },
+  "langNotes": {
+    "python": "`itertools.combinations` and `itertools.permutations` implement both lazily in C; when writing backtracking yourself, remember `res.append(path.copy())` rather than `res.append(path)`.",
+    "cpp": "`std::next_permutation(a.begin(), a.end())` generates all distinct permutations in place in lexicographical order once `a` is sorted.",
+    "java": "Always wrap `path` in `new ArrayList<>(path)` when storing a result, otherwise every entry in `res` aliases the same emptied list at the end.",
+    "javascript": "Call `path.slice()` or `[...path]` when recording a result so later `.push()` and `.pop()` mutations do not overwrite earlier entries.",
+    "go": "Go slices share backing arrays; `append(res, path)` will be silently corrupted by subsequent appends to `path` unless you copy into a fresh slice.",
+    "rust": "The borrow checker makes accidental aliasing impossible here: pushing `path.clone()` into `res` owns an independent `Vec<i32>`."
+  },
+  "pitfalls": [
+    "Appending a reference to the mutable `path` buffer instead of a copy, leaving the output full of empty or identical lists once backtracking finishes.",
+    "Forgetting to undo state (`path.pop()` and `used[i] = false`) on return, which poisons sibling branches of the search tree.",
+    "Passing `start + 1` instead of `i + 1` in subset recursion, which duplicates elements and generates invalid supersets.",
+    "Handling duplicate input values without sorting first and skipping `i > start && nums[i] == nums[i - 1]` (or for permutations, `!used[i - 1]`), which emits duplicate outputs."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Sections 5.1–5.2, Generating subsets and Generating permutations",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Complete Search with Recursion",
+      "part": "Bronze module covering subsets, permutations, and backtracking",
+      "url": "https://usaco.guide/bronze/complete-rec",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Generating all K-combinations",
+      "part": "Lexicographical generation and bitmask enumeration",
+      "url": "https://cp-algorithms.com/combinatorics/generating_combinations.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Backtracking",
+      "part": "General recursive search template and pruning",
+      "url": "https://en.wikipedia.org/wiki/Backtracking",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Creating Strings",
+      "url": "https://cses.fi/problemset/task/1622",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Apple Division",
+      "url": "https://cses.fi/problemset/task/1623",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Subsets",
+      "url": "https://leetcode.com/problems/subsets/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Permutations",
+      "url": "https://leetcode.com/problems/permutations/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Subsets II",
+      "url": "https://leetcode.com/problems/subsets-ii/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Permutations II",
+      "url": "https://leetcode.com/problems/permutations-ii/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Permutation Sequence",
+      "url": "https://leetcode.com/problems/permutation-sequence/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "n-queens",
+    "sudoku-solver",
+    "bitmask-dp",
+    "dfs"
+  ]
+}

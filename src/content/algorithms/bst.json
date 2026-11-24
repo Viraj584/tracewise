@@ -1,0 +1,121 @@
+{
+  "id": "bst",
+  "summary": "Maintains keys in a binary tree where every left subtree holds smaller keys and every right subtree holds larger keys, enabling ordered search, insert, and delete.",
+  "intuition": "A binary search tree turns binary search into a dynamic pointer structure. Instead of shifting half an array whenever you insert or delete a key, each node acts as a pivot: everything smaller lives to its left and everything larger lives to its right. Walking down from the root discards one whole subtree at every step, so operations take O(h) time—O(log n) when balanced, though inserting already-sorted keys degrades the tree into a linked list of height n.",
+  "whenToUse": [
+    "You need an ordered set or map supporting predecessor, successor, floor/ceiling, or range queries [L, R] alongside dynamic inserts and deletes.",
+    "You want to understand the foundation behind balanced trees (AVL, red-black, treaps, splay trees).",
+    "You need sorted iteration over a changing collection without re-sorting on every update."
+  ],
+  "steps": [
+    "To search for key k, start at the root: if null return absent; if k equals node.val return found; otherwise step left when k < node.val or right when k > node.val.",
+    "To insert key k, follow the same search path until hitting a null child pointer, then attach a new leaf node there (ignoring duplicates or incrementing a count).",
+    "To delete key k, first locate the node; if it is a leaf, replace it with null.",
+    "If the node to delete has only one child, replace the node with that single child.",
+    "If the node has two children, find its inorder successor (the leftmost node in its right subtree), copy the successor's key into the node, and delete the successor from the right subtree (which has at most one child).",
+    "Perform an inorder traversal (left, root, right) whenever you need all keys in sorted ascending order."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(n)",
+    "space": "O(n)",
+    "note": "All operations are O(h) where h is tree height. Random insertion order yields expected h = O(log n), while sorted input yields h = n unless self-balancing is added."
+  },
+  "code": {
+    "python": "class Node:\n    def __init__(self, val):\n        self.val = val\n        self.left = self.right = None\n\ndef insert(root, key):\n    if root is None:\n        return Node(key)\n    if key < root.val:\n        root.left = insert(root.left, key)\n    elif key > root.val:\n        root.right = insert(root.right, key)\n    return root\n\ndef contains(root, key):\n    cur = root\n    while cur:\n        if key == cur.val:\n            return True\n        cur = cur.left if key < cur.val else cur.right\n    return False\n\ndef delete(root, key):\n    if root is None:\n        return None\n    if key < root.val:\n        root.left = delete(root.left, key)\n    elif key > root.val:\n        root.right = delete(root.right, key)\n    else:\n        if root.left is None:\n            return root.right\n        if root.right is None:\n            return root.left\n        # Two children: replace with inorder successor (min of right subtree)\n        succ = root.right\n        while succ.left:\n            succ = succ.left\n        root.val = succ.val\n        root.right = delete(root.right, succ.val)\n    return root\n\ndef inorder(root, out):\n    if not root: return\n    inorder(root.left, out)\n    out.append(root.val)\n    inorder(root.right, out)\n\nroot = None\nfor x in [5, 3, 7, 2, 4, 6, 8]:\n    root = insert(root, x)\nprint(contains(root, 4), contains(root, 9))\nroot = delete(root, 3)\nroot = delete(root, 8)\nout = []\ninorder(root, out)\nprint(\" \".join(map(str, out)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int val;\n    unique_ptr<Node> left, right;\n    explicit Node(int v) : val(v) {}\n};\n\nunique_ptr<Node> insertNode(unique_ptr<Node> root, int key) {\n    if (!root) return make_unique<Node>(key);\n    if (key < root->val) root->left = insertNode(move(root->left), key);\n    else if (key > root->val) root->right = insertNode(move(root->right), key);\n    return root;\n}\n\nbool contains(const Node* root, int key) {\n    while (root) {\n        if (key == root->val) return true;\n        root = (key < root->val) ? root->left.get() : root->right.get();\n    }\n    return false;\n}\n\nunique_ptr<Node> deleteNode(unique_ptr<Node> root, int key) {\n    if (!root) return nullptr;\n    if (key < root->val) root->left = deleteNode(move(root->left), key);\n    else if (key > root->val) root->right = deleteNode(move(root->right), key);\n    else {\n        if (!root->left) return move(root->right);\n        if (!root->right) return move(root->left);\n        // Two children: replace with inorder successor\n        const Node* succ = root->right.get();\n        while (succ->left) succ = succ->left.get();\n        root->val = succ->val;\n        root->right = deleteNode(move(root->right), succ->val);\n    }\n    return root;\n}\n\nvoid inorder(const Node* u, vector<int>& out) {\n    if (!u) return;\n    inorder(u->left.get(), out);\n    out.push_back(u->val);\n    inorder(u->right.get(), out);\n}\n\nint main() {\n    unique_ptr<Node> root;\n    for (int x : {5, 3, 7, 2, 4, 6, 8}) root = insertNode(move(root), x);\n    cout << (contains(root.get(), 4) ? \"True\" : \"False\") << ' '\n         << (contains(root.get(), 9) ? \"True\" : \"False\") << '\\n';\n    root = deleteNode(move(root), 3);\n    root = deleteNode(move(root), 8);\n    vector<int> out;\n    inorder(root.get(), out);\n    for (size_t i = 0; i < out.size(); ++i) cout << (i ? \" \" : \"\") << out[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Node {\n        int val;\n        Node left, right;\n        Node(int val) { this.val = val; }\n    }\n\n    static Node insert(Node root, int key) {\n        if (root == null) return new Node(key);\n        if (key < root.val) root.left = insert(root.left, key);\n        else if (key > root.val) root.right = insert(root.right, key);\n        return root;\n    }\n\n    static boolean contains(Node root, int key) {\n        while (root != null) {\n            if (key == root.val) return true;\n            root = (key < root.val) ? root.left : root.right;\n        }\n        return false;\n    }\n\n    static Node delete(Node root, int key) {\n        if (root == null) return null;\n        if (key < root.val) root.left = delete(root.left, key);\n        else if (key > root.val) root.right = delete(root.right, key);\n        else {\n            if (root.left == null) return root.right;\n            if (root.right == null) return root.left;\n            // Two children: replace with inorder successor\n            Node succ = root.right;\n            while (succ.left != null) succ = succ.left;\n            root.val = succ.val;\n            root.right = delete(root.right, succ.val);\n        }\n        return root;\n    }\n\n    static void inorder(Node u, List<Integer> out) {\n        if (u == null) return;\n        inorder(u.left, out);\n        out.add(u.val);\n        inorder(u.right, out);\n    }\n\n    static String show(boolean b) { return b ? \"True\" : \"False\"; }\n\n    public static void main(String[] args) {\n        Node root = null;\n        for (int x : new int[]{5, 3, 7, 2, 4, 6, 8}) root = insert(root, x);\n        System.out.println(show(contains(root, 4)) + \" \" + show(contains(root, 9)));\n        root = delete(root, 3);\n        root = delete(root, 8);\n        List<Integer> out = new ArrayList<>();\n        inorder(root, out);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < out.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(out.get(i));\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class Node {\n  constructor(val) {\n    this.val = val;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nfunction insert(root, key) {\n  if (!root) return new Node(key);\n  if (key < root.val) root.left = insert(root.left, key);\n  else if (key > root.val) root.right = insert(root.right, key);\n  return root;\n}\n\nfunction contains(root, key) {\n  let cur = root;\n  while (cur) {\n    if (key === cur.val) return true;\n    cur = key < cur.val ? cur.left : cur.right;\n  }\n  return false;\n}\n\nfunction remove(root, key) {\n  if (!root) return null;\n  if (key < root.val) root.left = remove(root.left, key);\n  else if (key > root.val) root.right = remove(root.right, key);\n  else {\n    if (!root.left) return root.right;\n    if (!root.right) return root.left;\n    // Two children: replace with inorder successor\n    let succ = root.right;\n    while (succ.left) succ = succ.left;\n    root.val = succ.val;\n    root.right = remove(root.right, succ.val);\n  }\n  return root;\n}\n\nfunction inorder(u, out = []) {\n  if (!u) return out;\n  inorder(u.left, out);\n  out.push(u.val);\n  inorder(u.right, out);\n  return out;\n}\n\nlet root = null;\nfor (const x of [5, 3, 7, 2, 4, 6, 8]) root = insert(root, x);\nconst show = (b) => (b ? 'True' : 'False');\nconsole.log(show(contains(root, 4)), show(contains(root, 9)));\nroot = remove(root, 3);\nroot = remove(root, 8);\nconsole.log(inorder(root).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Node struct {\n\tval         int\n\tleft, right *Node\n}\n\nfunc insert(root *Node, key int) *Node {\n\tif root == nil {\n\t\treturn &Node{val: key}\n\t}\n\tif key < root.val {\n\t\troot.left = insert(root.left, key)\n\t} else if key > root.val {\n\t\troot.right = insert(root.right, key)\n\t}\n\treturn root\n}\n\nfunc contains(root *Node, key int) bool {\n\tfor root != nil {\n\t\tif key == root.val {\n\t\t\treturn true\n\t\t}\n\t\tif key < root.val {\n\t\t\troot = root.left\n\t\t} else {\n\t\t\troot = root.right\n\t\t}\n\t}\n\treturn false\n}\n\nfunc deleteNode(root *Node, key int) *Node {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tif key < root.val {\n\t\troot.left = deleteNode(root.left, key)\n\t} else if key > root.val {\n\t\troot.right = deleteNode(root.right, key)\n\t} else {\n\t\tif root.left == nil {\n\t\t\treturn root.right\n\t\t}\n\t\tif root.right == nil {\n\t\t\treturn root.left\n\t\t}\n\t\t// Two children: replace with inorder successor\n\t\tsucc := root.right\n\t\tfor succ.left != nil {\n\t\t\tsucc = succ.left\n\t\t}\n\t\troot.val = succ.val\n\t\troot.right = deleteNode(root.right, succ.val)\n\t}\n\treturn root\n}\n\nfunc inorder(u *Node, out *[]int) {\n\tif u == nil {\n\t\treturn\n\t}\n\tinorder(u.left, out)\n\t*out = append(*out, u.val)\n\tinorder(u.right, out)\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\tvar root *Node\n\tfor _, x := range []int{5, 3, 7, 2, 4, 6, 8} {\n\t\troot = insert(root, x)\n\t}\n\tfmt.Println(show(contains(root, 4)), show(contains(root, 9)))\n\troot = deleteNode(root, 3)\n\troot = deleteNode(root, 8)\n\tvar out []int\n\tinorder(root, &out)\n\tparts := make([]string, len(out))\n\tfor i, v := range out {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "struct Node {\n    val: i32,\n    left: Option<Box<Node>>,\n    right: Option<Box<Node>>,\n}\n\nfn insert(node: Option<Box<Node>>, key: i32) -> Option<Box<Node>> {\n    match node {\n        None => Some(Box::new(Node { val: key, left: None, right: None })),\n        Some(mut n) => {\n            if key < n.val {\n                n.left = insert(n.left, key);\n            } else if key > n.val {\n                n.right = insert(n.right, key);\n            }\n            Some(n)\n        }\n    }\n}\n\nfn contains(mut cur: &Option<Box<Node>>, key: i32) -> bool {\n    while let Some(n) = cur {\n        if key == n.val { return true; }\n        cur = if key < n.val { &n.left } else { &n.right };\n    }\n    false\n}\n\nfn take_min(mut n: Box<Node>) -> (i32, Option<Box<Node>>) {\n    match n.left {\n        None => (n.val, n.right),\n        Some(l) => {\n            let (val, new_left) = take_min(l);\n            n.left = new_left;\n            (val, Some(n))\n        }\n    }\n}\n\nfn delete(node: Option<Box<Node>>, key: i32) -> Option<Box<Node>> {\n    let mut n = node?;\n    if key < n.val {\n        n.left = delete(n.left, key);\n    } else if key > n.val {\n        n.right = delete(n.right, key);\n    } else {\n        if n.left.is_none() { return n.right; }\n        if n.right.is_none() { return n.left; }\n        // Two children: replace with inorder successor\n        let (succ, right) = take_min(n.right.unwrap());\n        n.val = succ;\n        n.right = right;\n    }\n    Some(n)\n}\n\nfn inorder(u: &Option<Box<Node>>, out: &mut Vec<i32>) {\n    if let Some(n) = u {\n        inorder(&n.left, out);\n        out.push(n.val);\n        inorder(&n.right, out);\n    }\n}\n\nfn main() {\n    let mut root = None;\n    for x in [5, 3, 7, 2, 4, 6, 8] {\n        root = insert(root, x);\n    }\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    println!(\"{} {}\", show(contains(&root, 4)), show(contains(&root, 9)));\n    root = delete(root, 3);\n    root = delete(root, 8);\n    let mut out = Vec::new();\n    inorder(&root, &mut out);\n    let s: Vec<String> = out.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", s.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "The standard library has no balanced BST; use `bisect` on small lists or the third-party `sortedcontainers` package when you need ordered maps.",
+    "cpp": "`std::set` and `std::map` are balanced BSTs (red-black trees) with O(log n) `lower_bound` and `upper_bound`.",
+    "java": "`TreeSet` and `TreeMap` provide a balanced BST with `floor`, `ceiling`, `higher`, `lower`, and `subMap`.",
+    "javascript": "There is no built-in balanced BST; `Map` preserves insertion order rather than key order.",
+    "go": "The standard library has no built-in ordered map; sort a slice of keys or use a B-tree package such as `google/btree`.",
+    "rust": "`std::collections::BTreeSet` and `BTreeMap` are ordered B-trees that outperform pointer-heavy BSTs thanks to cache locality and offer `.range(..)`."
+  },
+  "pitfalls": [
+    "Validating a BST by only checking `left.val < node.val < right.val` instead of passing `(min_bound, max_bound)` down the recursion—a deep grandchild can still violate an ancestor's bound.",
+    "Inserting already-sorted input into an unbalanced BST, silently degrading O(log n) operations into O(n) chains.",
+    "Forgetting to handle the two-child case in deletion (or deleting the successor incorrectly when it has a right child).",
+    "Forgetting to reassign the returned root pointer (`root = delete(root, key)`) when the root itself is inserted or deleted."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Binary Search Trees",
+      "part": "Section 3.2, Search, Insert, Hibbard Deletion, and Order Operations",
+      "url": "https://algs4.cs.princeton.edu/32bst/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "watch",
+      "title": "Lecture 5: Binary Search Trees, BST Sort",
+      "part": "Full lecture on BST invariant and augmentation",
+      "url": "https://www.youtube.com/watch?v=9Jry5-82I68",
+      "by": "MIT OpenCourseWare"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Binary Search Tree",
+      "part": "Interactive insert, search, successor, and delete visualisations",
+      "url": "https://visualgo.net/en/bst",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Binary Search Tree Visualisation",
+      "part": "Step through BST insertion and deletion animations",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/BST.html",
+      "by": "David Galles (USFCA)"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Search in a Binary Search Tree",
+      "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Validate Binary Search Tree",
+      "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Insert into a Binary Search Tree",
+      "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Delete Node in a BST",
+      "url": "https://leetcode.com/problems/delete-node-in-a-bst/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Kth Smallest Element in a BST",
+      "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "tree-traversal",
+    "avl-tree",
+    "red-black-tree",
+    "binary-search"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "two-pointers",
+  "summary": "Maintains two indices moving monotonically through one or two sequences so pairs, partitions, or merges finish in linear time.",
+  "intuition": "A nested loop tests every pair (i, j) from scratch, spending O(n^2) time even when the answer behaves monotonically as indices move. Two pointers exploits that order: each comparison rules out an entire row or column of pairs at once, so the other pointer never needs to walk backwards. Since each pointer advances at most n times in total, the whole scan finishes in O(n).",
+  "whenToUse": [
+    "You need a pair or triplet in a sorted array hitting a target sum, difference, or area bound.",
+    "You are deduplicating, reversing, or partitioning an array in place with O(1) extra memory (slow/fast pointers).",
+    "You are merging two already-sorted lists or intersecting two sorted sets.",
+    "The input size is around 10^5–10^6, where an O(n^2) pair search times out but O(n) or O(n log n) passes easily."
+  ],
+  "steps": [
+    "Choose the pointer layout: opposite ends (l = 0, r = n - 1) for sorted pair problems, or same direction (write/read) for in-place compaction.",
+    "Maintain a clear invariant: for sorted two-sum, no index outside [l, r] can form the target with any remaining element.",
+    "Evaluate the current state at the two pointers (for example, s = a[l] + a[r]).",
+    "Advance the pointer that safely discards impossible states: if s < target increment l (even paired with the largest remaining element, a[l] is too small); if s > target decrement r.",
+    "Stop as soon as the target condition is met or the pointers meet/cross (l >= r), which proves no solution exists."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(1)",
+    "note": "Each pointer moves at most n steps; add O(n log n) if the input is unsorted and must be sorted first."
+  },
+  "code": {
+    "python": "def two_sum_sorted(a, target):\n    \"\"\"Return indices (l, r) with a[l] + a[r] == target in sorted array a, or (-1, -1).\"\"\"\n    l, r = 0, len(a) - 1\n    while l < r:\n        s = a[l] + a[r]\n        if s == target:\n            return l, r\n        if s < target:\n            l += 1              # sum too small; discard smallest element\n        else:\n            r -= 1              # sum too large; discard largest element\n    return -1, -1\n\ndef dedup_sorted(a):\n    \"\"\"Compact unique values to the front of sorted list a; return new length.\"\"\"\n    if not a:\n        return 0\n    w = 1                       # write pointer: next free slot\n    for r in range(1, len(a)):  # read pointer scans every element once\n        if a[r] != a[w - 1]:\n            a[w] = a[r]\n            w += 1\n    return w\n\na = [1, 3, 4, 6, 8, 10, 14]\nprint(*two_sum_sorted(a, 14))           # 2 5\nprint(*two_sum_sorted(a, 25))           # -1 -1\nb = [1, 1, 2, 2, 2, 5, 8, 8]\nk = dedup_sorted(b)\nprint(*b[:k])                           # 1 2 5 8\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Return indices {l, r} with a[l] + a[r] == target in sorted array a, or {-1, -1}.\npair<int, int> twoSumSorted(const vector<int>& a, int target) {\n    int l = 0, r = (int)a.size() - 1;\n    while (l < r) {\n        int s = a[l] + a[r];\n        if (s == target) return {l, r};\n        if (s < target) l++;    // sum too small; discard smallest element\n        else r--;               // sum too large; discard largest element\n    }\n    return {-1, -1};\n}\n\n// Compact unique values to the front of sorted vector a; return new length.\nint dedupSorted(vector<int>& a) {\n    if (a.empty()) return 0;\n    int w = 1;                  // write pointer\n    for (int r = 1; r < (int)a.size(); r++) {\n        if (a[r] != a[w - 1]) a[w++] = a[r];\n    }\n    return w;\n}\n\nint main() {\n    vector<int> a = {1, 3, 4, 6, 8, 10, 14};\n    auto p1 = twoSumSorted(a, 14);\n    cout << p1.first << ' ' << p1.second << '\\n';  // 2 5\n    auto p2 = twoSumSorted(a, 25);\n    cout << p2.first << ' ' << p2.second << '\\n';  // -1 -1\n    vector<int> b = {1, 1, 2, 2, 2, 5, 8, 8};\n    int k = dedupSorted(b);\n    for (int i = 0; i < k; i++) cout << (i ? \" \" : \"\") << b[i];\n    cout << '\\n';                                   // 1 2 5 8\n}\n",
+    "java": "public class Main {\n    // Return indices {l, r} with a[l] + a[r] == target in sorted array a, or {-1, -1}.\n    static int[] twoSumSorted(int[] a, int target) {\n        int l = 0, r = a.length - 1;\n        while (l < r) {\n            int s = a[l] + a[r];\n            if (s == target) return new int[]{l, r};\n            if (s < target) l++;    // sum too small; discard smallest\n            else r--;               // sum too large; discard largest\n        }\n        return new int[]{-1, -1};\n    }\n\n    // Compact unique values to the front of sorted array a; return new length.\n    static int dedupSorted(int[] a) {\n        if (a.length == 0) return 0;\n        int w = 1;                  // write pointer\n        for (int r = 1; r < a.length; r++) {\n            if (a[r] != a[w - 1]) a[w++] = a[r];\n        }\n        return w;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1, 3, 4, 6, 8, 10, 14};\n        int[] p1 = twoSumSorted(a, 14);\n        System.out.println(p1[0] + \" \" + p1[1]);    // 2 5\n        int[] p2 = twoSumSorted(a, 25);\n        System.out.println(p2[0] + \" \" + p2[1]);    // -1 -1\n        int[] b = {1, 1, 2, 2, 2, 5, 8, 8};\n        int k = dedupSorted(b);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < k; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(b[i]);\n        }\n        System.out.println(sb.toString());          // 1 2 5 8\n    }\n}\n",
+    "javascript": "// Return indices [l, r] with a[l] + a[r] == target in sorted array a, or [-1, -1].\nfunction twoSumSorted(a, target) {\n  let l = 0, r = a.length - 1;\n  while (l < r) {\n    const s = a[l] + a[r];\n    if (s === target) return [l, r];\n    if (s < target) l++;      // sum too small; discard smallest\n    else r--;                 // sum too large; discard largest\n  }\n  return [-1, -1];\n}\n\n// Compact unique values to the front of sorted array a; return new length.\nfunction dedupSorted(a) {\n  if (a.length === 0) return 0;\n  let w = 1;                  // write pointer\n  for (let r = 1; r < a.length; r++) {\n    if (a[r] !== a[w - 1]) a[w++] = a[r];\n  }\n  return w;\n}\n\nconst a = [1, 3, 4, 6, 8, 10, 14];\nconsole.log(twoSumSorted(a, 14).join(' '));   // 2 5\nconsole.log(twoSumSorted(a, 25).join(' '));   // -1 -1\nconst b = [1, 1, 2, 2, 2, 5, 8, 8];\nconst k = dedupSorted(b);\nconsole.log(b.slice(0, k).join(' '));         // 1 2 5 8\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// twoSumSorted returns indices (l, r) with a[l]+a[r] == target in sorted slice a, or (-1, -1).\nfunc twoSumSorted(a []int, target int) (int, int) {\n\tl, r := 0, len(a)-1\n\tfor l < r {\n\t\ts := a[l] + a[r]\n\t\tif s == target {\n\t\t\treturn l, r\n\t\t}\n\t\tif s < target {\n\t\t\tl++ // sum too small; discard smallest\n\t\t} else {\n\t\t\tr-- // sum too large; discard largest\n\t\t}\n\t}\n\treturn -1, -1\n}\n\n// dedupSorted compacts unique values to the front of sorted slice a and returns the new length.\nfunc dedupSorted(a []int) int {\n\tif len(a) == 0 {\n\t\treturn 0\n\t}\n\tw := 1\n\tfor r := 1; r < len(a); r++ {\n\t\tif a[r] != a[w-1] {\n\t\t\ta[w] = a[r]\n\t\t\tw++\n\t\t}\n\t}\n\treturn w\n}\n\nfunc main() {\n\ta := []int{1, 3, 4, 6, 8, 10, 14}\n\tl1, r1 := twoSumSorted(a, 14)\n\tfmt.Println(l1, r1) // 2 5\n\tl2, r2 := twoSumSorted(a, 25)\n\tfmt.Println(l2, r2) // -1 -1\n\tb := []int{1, 1, 2, 2, 2, 5, 8, 8}\n\tk := dedupSorted(b)\n\tparts := make([]string, k)\n\tfor i := 0; i < k; i++ {\n\t\tparts[i] = strconv.Itoa(b[i])\n\t}\n\tfmt.Println(strings.Join(parts, \" \")) // 1 2 5 8\n}\n",
+    "rust": "/// Return indices Some((l, r)) with a[l] + a[r] == target in sorted slice a.\nfn two_sum_sorted(a: &[i32], target: i32) -> Option<(usize, usize)> {\n    if a.len() < 2 {\n        return None;\n    }\n    let (mut l, mut r) = (0usize, a.len() - 1);\n    while l < r {\n        let s = a[l] + a[r];\n        if s == target {\n            return Some((l, r));\n        }\n        if s < target {\n            l += 1; // sum too small; discard smallest\n        } else {\n            r -= 1; // sum too large; discard largest\n        }\n    }\n    None\n}\n\n/// Compact unique values to the front of sorted slice a; return new length.\nfn dedup_sorted(a: &mut [i32]) -> usize {\n    if a.is_empty() {\n        return 0;\n    }\n    let mut w = 1usize;\n    for r in 1..a.len() {\n        if a[r] != a[w - 1] {\n            a[w] = a[r];\n            w += 1;\n        }\n    }\n    w\n}\n\nfn main() {\n    let a = [1, 3, 4, 6, 8, 10, 14];\n    let show_pair = |p: Option<(usize, usize)>| match p {\n        Some((l, r)) => format!(\"{} {}\", l, r),\n        None => \"-1 -1\".to_string(),\n    };\n    println!(\"{}\", show_pair(two_sum_sorted(&a, 14))); // 2 5\n    println!(\"{}\", show_pair(two_sum_sorted(&a, 25))); // -1 -1\n    let mut b = [1, 1, 2, 2, 2, 5, 8, 8];\n    let k = dedup_sorted(&mut b);\n    let out: Vec<String> = b[..k].iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", out.join(\" \"));                     // 1 2 5 8\n}\n"
+  },
+  "langNotes": {
+    "python": "For sorted merging, `heapq.merge` streams two or more sorted iterables lazily; plain index loops stay clearest for in-place compaction.",
+    "cpp": "`std::unique` implements the exact slow/fast deduplication pointer pattern in place and returns the new end iterator.",
+    "java": "Java strings are immutable, so opposite-end pointer edits (like reversing) should operate on a `char[]` rather than concatenating `String` objects.",
+    "javascript": "Remember `Array.prototype.sort()` sorts lexicographically by default — pass `(a, b) => a - b` before running sorted two-pointers on numbers.",
+    "go": "`slices.Compact` (Go 1.21+) runs the slow/fast deduplication pass in place and returns the shortened slice.",
+    "rust": "Guard `a.len() < 2` before computing `a.len() - 1` because `usize` underflows on empty slices; `Vec::dedup` provides in-place deduplication."
+  },
+  "pitfalls": [
+    "Using `while l <= r` when the two indices must refer to distinct elements (like two-sum), allowing an element to be paired with itself.",
+    "Forgetting to sort the input first, or losing original indices after sorting when the problem asks for original positions.",
+    "Failing to skip duplicate values when enumerating all unique pairs or triplets (as in 3Sum), which produces duplicate answers.",
+    "Underflowing `r = 0` when decrementing an unsigned index (`size_t` in C++ or `usize` in Rust) on an empty or single-element array."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "USACO Guide: Two Pointers",
+      "part": "Silver module — opposite-end and same-direction patterns with proofs",
+      "url": "https://usaco.guide/silver/two-pointers",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 8.1, Two pointers method",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "LeetCode Explore: Two-Pointer Technique",
+      "part": "Classic opposite-end and slow/fast walkthroughs",
+      "url": "https://leetcode.com/articles/two-pointer-technique/",
+      "by": "LeetCode"
+    },
+    {
+      "kind": "watch",
+      "title": "TWO SUM II - Amazon Coding Interview Question - Leetcode 167 - Python",
+      "part": "Core intuition for sorted pairs and container with most water",
+      "url": "https://www.youtube.com/watch?v=cQ1Oz4ckceM",
+      "by": "NeetCode"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Valid Palindrome",
+      "url": "https://leetcode.com/problems/valid-palindrome/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Remove Duplicates from Sorted Array",
+      "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Two Sum II - Input Array Is Sorted",
+      "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Sum of Two Values",
+      "url": "https://cses.fi/problemset/task/1640",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Container With Most Water",
+      "url": "https://leetcode.com/problems/container-with-most-water/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "3Sum",
+      "url": "https://leetcode.com/problems/3sum/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Trapping Rain Water",
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "sliding-window",
+    "binary-search",
+    "merge-sort"
+  ]
+}

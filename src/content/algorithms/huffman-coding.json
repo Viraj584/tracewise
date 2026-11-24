@@ -1,0 +1,110 @@
+{
+  "id": "huffman-coding",
+  "summary": "Builds an optimal prefix-free binary code for a set of symbol frequencies by repeatedly merging the two least frequent nodes in a min-heap.",
+  "intuition": "To minimize total encoded bits, frequent symbols should get short bit strings and rare symbols can afford long ones, while no codeword may be a prefix of another so decoding is unambiguous. Representing codewords as leaves of a binary tree guarantees the prefix-free property, and any optimal tree can be rearranged so the two rarest symbols sit as siblings at the deepest level. Merging those two into a single combined node reduces the problem by one symbol, so repeating the merge with a min-heap yields a globally optimal code.",
+  "whenToUse": [
+    "You want lossless variable-length compression given known symbol frequencies (as used inside DEFLATE, gzip, and JPEG).",
+    "A problem asks for the minimum total cost to repeatedly merge any two elements where merging costs the sum of their weights (optimal merge pattern).",
+    "You have up to 10^5–10^6 symbols and need O(n log n) time to construct the merge tree or compute the weighted path length.",
+    "Elements can be merged in any pair order (if merges are restricted to adjacent elements, use interval DP instead)."
+  ],
+  "steps": [
+    "Create one leaf node for each symbol carrying its frequency, and push all leaves into a min-heap keyed by frequency.",
+    "Handle the single-symbol edge case by assigning that sole symbol the one-bit code '0'.",
+    "While the min-heap contains more than one node, pop the two nodes with the smallest frequencies.",
+    "Create a new internal parent node whose frequency is the sum of the two popped frequencies, attaching the first popped node as its left child and the second as its right child.",
+    "Push the new internal node back into the min-heap and repeat until a single root node remains.",
+    "Traverse the finished tree from the root to every leaf, appending '0' when going left and '1' when going right, to read off each symbol's codeword."
+  ],
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)",
+    "note": "n is the number of distinct symbols; if symbols are already sorted by frequency, two queues construct the tree in O(n) time."
+  },
+  "code": {
+    "python": "import heapq\n\ndef huffman_codes(freqs):\n    \"\"\"Return a dict mapping each symbol to its optimal prefix-free bit string.\"\"\"\n    if not freqs:\n        return {}\n    if len(freqs) == 1:\n        return {next(iter(freqs)): '0'}\n\n    # Heap entries: (frequency, tie_breaker_id, symbol_or_None, left, right)\n    heap = []\n    uid = 0\n    for ch, f in sorted(freqs.items()):\n        heapq.heappush(heap, (f, uid, ch, None, None))\n        uid += 1\n\n    while len(heap) > 1:\n        left = heapq.heappop(heap)\n        right = heapq.heappop(heap)\n        heapq.heappush(heap, (left[0] + right[0], uid, None, left, right))\n        uid += 1\n\n    codes = {}\n    def walk(node, prefix):\n        _, _, ch, left, right = node\n        if ch is not None:\n            codes[ch] = prefix\n            return\n        walk(left, prefix + '0')\n        walk(right, prefix + '1')\n\n    walk(heap[0], '')\n    return codes\n\nfreqs = {'a': 5, 'b': 9, 'c': 12, 'd': 13, 'e': 16, 'f': 45}\ncodes = huffman_codes(freqs)\nprint(' '.join(f'{ch}:{codes[ch]}' for ch in sorted(codes)))\nprint(sum(freqs[ch] * len(codes[ch]) for ch in freqs))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    char ch;\n    int left, right;\n};\n\nmap<char, string> huffmanCodes(const map<char, int>& freqs) {\n    map<char, string> codes;\n    if (freqs.empty()) return codes;\n    if (freqs.size() == 1) {\n        codes[freqs.begin()->first] = \"0\";\n        return codes;\n    }\n\n    vector<Node> pool;\n    // Min-heap of (frequency, node_index) so ties break deterministically.\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;\n    for (auto [ch, f] : freqs) {\n        int idx = (int)pool.size();\n        pool.push_back({ch, -1, -1});\n        pq.push({f, idx});\n    }\n\n    while (pq.size() > 1) {\n        auto [f1, l] = pq.top(); pq.pop();\n        auto [f2, r] = pq.top(); pq.pop();\n        int idx = (int)pool.size();\n        pool.push_back({'\\0', l, r});\n        pq.push({f1 + f2, idx});\n    }\n\n    int root = pq.top().second;\n    function<void(int, string)> walk = [&](int u, string prefix) {\n        if (pool[u].left == -1) {\n            codes[pool[u].ch] = prefix;\n            return;\n        }\n        walk(pool[u].left, prefix + '0');\n        walk(pool[u].right, prefix + '1');\n    };\n    walk(root, \"\");\n    return codes;\n}\n\nint main() {\n    map<char, int> freqs = {{'a', 5}, {'b', 9}, {'c', 12}, {'d', 13}, {'e', 16}, {'f', 45}};\n    auto codes = huffmanCodes(freqs);\n    bool first = true;\n    long long totalBits = 0;\n    for (auto& [ch, code] : codes) {\n        if (!first) cout << ' ';\n        first = false;\n        cout << ch << ':' << code;\n        totalBits += 1LL * freqs[ch] * (long long)code.size();\n    }\n    cout << '\\n' << totalBits << '\\n';\n}\n",
+    "java": "import java.util.Map;\nimport java.util.PriorityQueue;\nimport java.util.TreeMap;\n\npublic class Main {\n    static class Node {\n        int freq, id;\n        char ch;\n        Node left, right;\n\n        Node(int freq, int id, char ch, Node left, Node right) {\n            this.freq = freq;\n            this.id = id;\n            this.ch = ch;\n            this.left = left;\n            this.right = right;\n        }\n    }\n\n    static Map<Character, String> huffmanCodes(Map<Character, Integer> freqs) {\n        Map<Character, String> codes = new TreeMap<>();\n        if (freqs.isEmpty()) return codes;\n        if (freqs.size() == 1) {\n            codes.put(freqs.keySet().iterator().next(), \"0\");\n            return codes;\n        }\n\n        PriorityQueue<Node> pq = new PriorityQueue<>((a, b) ->\n            a.freq != b.freq ? Integer.compare(a.freq, b.freq) : Integer.compare(a.id, b.id));\n        int uid = 0;\n        for (Map.Entry<Character, Integer> e : new TreeMap<>(freqs).entrySet()) {\n            pq.offer(new Node(e.getValue(), uid++, e.getKey(), null, null));\n        }\n        while (pq.size() > 1) {\n            Node l = pq.poll();\n            Node r = pq.poll();\n            pq.offer(new Node(l.freq + r.freq, uid++, '\\0', l, r));\n        }\n        walk(pq.poll(), \"\", codes);\n        return codes;\n    }\n\n    static void walk(Node node, String prefix, Map<Character, String> codes) {\n        if (node.left == null) {\n            codes.put(node.ch, prefix);\n            return;\n        }\n        walk(node.left, prefix + \"0\", codes);\n        walk(node.right, prefix + \"1\", codes);\n    }\n\n    public static void main(String[] args) {\n        Map<Character, Integer> freqs = new TreeMap<>();\n        freqs.put('a', 5); freqs.put('b', 9); freqs.put('c', 12);\n        freqs.put('d', 13); freqs.put('e', 16); freqs.put('f', 45);\n        Map<Character, String> codes = huffmanCodes(freqs);\n        StringBuilder sb = new StringBuilder();\n        long totalBits = 0;\n        for (Map.Entry<Character, String> e : codes.entrySet()) {\n            if (sb.length() > 0) sb.append(' ');\n            sb.append(e.getKey()).append(':').append(e.getValue());\n            totalBits += (long) freqs.get(e.getKey()) * e.getValue().length();\n        }\n        System.out.println(sb);\n        System.out.println(totalBits);\n    }\n}\n",
+    "javascript": "class MinHeap {\n  constructor() { this.a = []; }\n  get size() { return this.a.length; }\n  less(i, j) {\n    const x = this.a[i], y = this.a[j];\n    return x.freq !== y.freq ? x.freq < y.freq : x.id < y.id;\n  }\n  push(item) {\n    this.a.push(item);\n    let i = this.a.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (!this.less(i, p)) break;\n      [this.a[i], this.a[p]] = [this.a[p], this.a[i]];\n      i = p;\n    }\n  }\n  pop() {\n    const top = this.a[0];\n    const last = this.a.pop();\n    if (this.a.length > 0) {\n      this.a[0] = last;\n      let i = 0;\n      while (true) {\n        let l = 2 * i + 1, r = l + 1, best = i;\n        if (l < this.a.length && this.less(l, best)) best = l;\n        if (r < this.a.length && this.less(r, best)) best = r;\n        if (best === i) break;\n        [this.a[i], this.a[best]] = [this.a[best], this.a[i]];\n        i = best;\n      }\n    }\n    return top;\n  }\n}\n\nfunction huffmanCodes(freqs) {\n  const entries = Object.entries(freqs).sort(([a], [b]) => a.localeCompare(b));\n  if (entries.length === 0) return {};\n  if (entries.length === 1) return { [entries[0][0]]: '0' };\n\n  const heap = new MinHeap();\n  let uid = 0;\n  for (const [ch, freq] of entries) {\n    heap.push({ freq, id: uid++, ch, left: null, right: null });\n  }\n  while (heap.size > 1) {\n    const left = heap.pop();\n    const right = heap.pop();\n    heap.push({ freq: left.freq + right.freq, id: uid++, ch: null, left, right });\n  }\n\n  const codes = {};\n  function walk(node, prefix) {\n    if (node.ch !== null) { codes[node.ch] = prefix; return; }\n    walk(node.left, prefix + '0');\n    walk(node.right, prefix + '1');\n  }\n  walk(heap.pop(), '');\n  return codes;\n}\n\nconst freqs = { a: 5, b: 9, c: 12, d: 13, e: 16, f: 45 };\nconst codes = huffmanCodes(freqs);\nconst keys = Object.keys(codes).sort();\nconsole.log(keys.map((ch) => `${ch}:${codes[ch]}`).join(' '));\nconsole.log(keys.reduce((sum, ch) => sum + freqs[ch] * codes[ch].length, 0));\n",
+    "go": "package main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n)\n\ntype Node struct {\n\tfreq  int\n\tid    int\n\tch    byte\n\tleft  *Node\n\tright *Node\n}\n\ntype NodeHeap []*Node\n\nfunc (h NodeHeap) Len() int { return len(h) }\nfunc (h NodeHeap) Less(i, j int) bool {\n\tif h[i].freq != h[j].freq {\n\t\treturn h[i].freq < h[j].freq\n\t}\n\treturn h[i].id < h[j].id\n}\nfunc (h NodeHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }\nfunc (h *NodeHeap) Push(x any)   { *h = append(*h, x.(*Node)) }\nfunc (h *NodeHeap) Pop() any {\n\told := *h\n\tn := len(old)\n\titem := old[n-1]\n\t*h = old[:n-1]\n\treturn item\n}\n\nfunc huffmanCodes(freqs map[byte]int) map[byte]string {\n\tcodes := make(map[byte]string)\n\tif len(freqs) == 0 {\n\t\treturn codes\n\t}\n\tkeys := make([]byte, 0, len(freqs))\n\tfor k := range freqs {\n\t\tkeys = append(keys, k)\n\t}\n\tsort.Slice(keys, func(i, j int) bool { return keys[i] < keys[j] })\n\tif len(keys) == 1 {\n\t\tcodes[keys[0]] = \"0\"\n\t\treturn codes\n\t}\n\n\th := &NodeHeap{}\n\theap.Init(h)\n\tuid := 0\n\tfor _, ch := range keys {\n\t\theap.Push(h, &Node{freq: freqs[ch], id: uid, ch: ch})\n\t\tuid++\n\t}\n\tfor h.Len() > 1 {\n\t\tl := heap.Pop(h).(*Node)\n\t\tr := heap.Pop(h).(*Node)\n\t\theap.Push(h, &Node{freq: l.freq + r.freq, id: uid, left: l, right: r})\n\t\tuid++\n\t}\n\n\tvar walk func(*Node, string)\n\twalk = func(n *Node, prefix string) {\n\t\tif n.left == nil {\n\t\t\tcodes[n.ch] = prefix\n\t\t\treturn\n\t\t}\n\t\twalk(n.left, prefix+\"0\")\n\t\twalk(n.right, prefix+\"1\")\n\t}\n\twalk(heap.Pop(h).(*Node), \"\")\n\treturn codes\n}\n\nfunc main() {\n\tfreqs := map[byte]int{'a': 5, 'b': 9, 'c': 12, 'd': 13, 'e': 16, 'f': 45}\n\tcodes := huffmanCodes(freqs)\n\tkeys := make([]byte, 0, len(codes))\n\tfor k := range codes {\n\t\tkeys = append(keys, k)\n\t}\n\tsort.Slice(keys, func(i, j int) bool { return keys[i] < keys[j] })\n\tparts := make([]string, len(keys))\n\ttotalBits := 0\n\tfor i, ch := range keys {\n\t\tparts[i] = fmt.Sprintf(\"%c:%s\", ch, codes[ch])\n\t\ttotalBits += freqs[ch] * len(codes[ch])\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n\tfmt.Println(totalBits)\n}\n",
+    "rust": "use std::cmp::Reverse;\nuse std::collections::{BTreeMap, BinaryHeap};\n\nstruct Node {\n    ch: Option<char>,\n    left: Option<usize>,\n    right: Option<usize>,\n}\n\nfn walk(pool: &[Node], idx: usize, prefix: String, codes: &mut BTreeMap<char, String>) {\n    if let Some(ch) = pool[idx].ch {\n        codes.insert(ch, prefix);\n        return;\n    }\n    if let Some(l) = pool[idx].left {\n        walk(pool, l, format!(\"{prefix}0\"), codes);\n    }\n    if let Some(r) = pool[idx].right {\n        walk(pool, r, format!(\"{prefix}1\"), codes);\n    }\n}\n\nfn huffman_codes(freqs: &BTreeMap<char, u32>) -> BTreeMap<char, String> {\n    let mut codes = BTreeMap::new();\n    if freqs.is_empty() {\n        return codes;\n    }\n    if freqs.len() == 1 {\n        let (&ch, _) = freqs.iter().next().unwrap();\n        codes.insert(ch, \"0\".to_string());\n        return codes;\n    }\n\n    let mut pool = Vec::new();\n    let mut heap = BinaryHeap::new();\n    for (&ch, &f) in freqs {\n        let idx = pool.len();\n        pool.push(Node { ch: Some(ch), left: None, right: None });\n        heap.push(Reverse((f, idx)));\n    }\n\n    while heap.len() > 1 {\n        let Reverse((f1, l)) = heap.pop().unwrap();\n        let Reverse((f2, r)) = heap.pop().unwrap();\n        let idx = pool.len();\n        pool.push(Node { ch: None, left: Some(l), right: Some(r) });\n        heap.push(Reverse((f1 + f2, idx)));\n    }\n\n    let Reverse((_, root)) = heap.pop().unwrap();\n    walk(&pool, root, String::new(), &mut codes);\n    codes\n}\n\nfn main() {\n    let freqs = BTreeMap::from([('a', 5), ('b', 9), ('c', 12), ('d', 13), ('e', 16), ('f', 45)]);\n    let codes = huffman_codes(&freqs);\n    let parts: Vec<String> = codes.iter().map(|(c, s)| format!(\"{c}:{s}\")).collect();\n    println!(\"{}\", parts.join(\" \"));\n    let total_bits: u32 = codes.iter().map(|(c, s)| freqs[c] * s.len() as u32).sum();\n    println!(\"{total_bits}\");\n}\n"
+  },
+  "langNotes": {
+    "python": "`heapq` is a min-heap that compares tuple elements left to right; always put a unique integer tie-breaker before node references or Python will raise `TypeError` comparing unequal types.",
+    "cpp": "`std::priority_queue` is a max-heap by default; pass `std::greater<>` to make it a min-heap, and store nodes in a `std::vector` arena by index to avoid manual `new`/`delete`.",
+    "java": "`PriorityQueue` is a min-heap; provide a comparator with `Integer.compare` so tied frequencies break predictably.",
+    "javascript": "JavaScript has no standard-library priority queue; writing a 25-line binary heap keeps construction at O(n log n) instead of re-sorting an array in O(n^2 log n).",
+    "go": "`container/heap` requires implementing five methods on a slice type (`Len`, `Less`, `Swap`, `Push`, `Pop`), and Go map iteration order is randomized, so sort keys first for deterministic trees.",
+    "rust": "`BinaryHeap` is a max-heap; wrapping `(freq, idx)` in `std::cmp::Reverse` turns it into a min-heap, and an index arena avoids recursive `Box<Node>` boilerplate."
+  },
+  "pitfalls": [
+    "Forgetting the single-symbol edge case, where the root is immediately a leaf and the recursive traversal produces an empty codeword \"\" instead of \"0\".",
+    "Using a max-heap by mistake in C++ (`priority_queue`) or Rust (`BinaryHeap`), which merges the largest frequencies first and creates the worst possible tree.",
+    "Computing total encoded bits as the sum of all leaf frequencies instead of the sum of all internal node frequencies (which equals the weighted path length).",
+    "Re-sorting the list after every merge instead of using a min-heap, degrading runtime from O(n log n) to O(n^2 log n) on large inputs.",
+    "Overflowing 32-bit integers when summing frequencies in optimal-merge problems with up to 10^5 items of size 10^9."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 6.5, Data compression",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Data Compression",
+      "part": "Huffman compression section and trie encoding walkthrough",
+      "url": "https://algs4.cs.princeton.edu/55compression/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Data Structure Visualizations",
+      "part": "Huffman Coding interactive tree builder",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html",
+      "by": "David Galles"
+    },
+    {
+      "kind": "read",
+      "title": "Huffman coding",
+      "part": "Basic technique, optimality proof, and canonical Huffman codes",
+      "url": "https://en.wikipedia.org/wiki/Huffman_coding",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Last Stone Weight",
+      "url": "https://leetcode.com/problems/last-stone-weight/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Stick Divisions",
+      "url": "https://cses.fi/problemset/task/1161",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum Cost to Connect Sticks",
+      "url": "https://leetcode.com/problems/minimum-cost-to-connect-sticks/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum Cost to Merge Stones",
+      "url": "https://leetcode.com/problems/minimum-cost-to-merge-stones/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "binary-heap",
+    "interval-scheduling",
+    "trie"
+  ]
+}

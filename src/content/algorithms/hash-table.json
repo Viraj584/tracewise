@@ -1,0 +1,130 @@
+{
+  "id": "hash-table",
+  "summary": "Maps keys to values in O(1) expected time by hashing each key into a bucket index in an underlying array.",
+  "intuition": "An array gives instant O(1) lookup, but only when your key is a small integer index. A hash function turns any key—a string, a tuple, a struct—into an integer index into an array of buckets. Two different keys will occasionally land in the same bucket (a collision), so each bucket holds a short chain of entries (or probes forward to an empty slot) and the table doubles its array whenever the average chain length grows past a fixed load factor.",
+  "whenToUse": [
+    "You need O(1) expected insert, lookup, and delete by arbitrary keys (counting frequencies, memoisation, deduplication).",
+    "You want to turn an O(n^2) nested loop looking for a complement (like Two Sum or subarray sum equals k) into O(n).",
+    "You do not need keys in sorted order, predecessor/successor queries, or range scans.",
+    "Constraints have n up to 10^5–10^6 where O(n log n) is fine but O(n) is cleaner and faster."
+  ],
+  "steps": [
+    "Allocate an array of m buckets (often a power of two or prime) and track the number of stored entries n.",
+    "To locate a key, compute its integer hash h(key) and map it to bucket index idx = h(key) mod m.",
+    "For lookup, scan the small list in buckets[idx]; if an entry matches the key, return its value, otherwise report absent.",
+    "For insertion, scan buckets[idx]: if the key already exists, overwrite its value; otherwise append (key, value) and increment n.",
+    "If the load factor n / m exceeds a threshold such as 0.75, allocate a new array of size 2m and re-insert every existing entry using its hash mod 2m.",
+    "For deletion, scan buckets[idx], unlink the matching entry if present, and decrement n."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(n)",
+    "space": "O(n)",
+    "note": "Insert is O(1) amortised across resizes. Worst case O(n) happens only if all keys collide into one bucket."
+  },
+  "code": {
+    "python": "class HashTable:\n    def __init__(self, cap=4):\n        self.buckets = [[] for _ in range(cap)]\n        self.size = 0\n\n    def _idx(self, key, cap=None):\n        # Simple deterministic polynomial hash (real code uses built-in hash())\n        h = 0\n        for ch in key:\n            h = (h * 31 + ord(ch)) & 0xFFFFFFFF\n        return h % (cap or len(self.buckets))\n\n    def _resize(self):\n        new_cap = len(self.buckets) * 2\n        new_buckets = [[] for _ in range(new_cap)]\n        for bucket in self.buckets:\n            for k, v in bucket:\n                new_buckets[self._idx(k, new_cap)].append([k, v])\n        self.buckets = new_buckets\n\n    def put(self, key, val):\n        bucket = self.buckets[self._idx(key)]\n        for pair in bucket:\n            if pair[0] == key:\n                pair[1] = val\n                return\n        bucket.append([key, val])\n        self.size += 1\n        if self.size * 4 > len(self.buckets) * 3:  # load factor > 0.75\n            self._resize()\n\n    def get(self, key):\n        for k, v in self.buckets[self._idx(key)]:\n            if k == key:\n                return v\n        return None\n\n    def remove(self, key):\n        bucket = self.buckets[self._idx(key)]\n        for i, (k, _) in enumerate(bucket):\n            if k == key:\n                bucket.pop(i)\n                self.size -= 1\n                return True\n        return False\n\nht = HashTable()\nfor k, v in [(\"apple\", 3), (\"banana\", 7), (\"cherry\", 11), (\"date\", 19)]:\n    ht.put(k, v)\nht.put(\"apple\", 5)\nprint(ht.get(\"apple\"), ht.get(\"banana\"), ht.get(\"date\"))\nprint(ht.remove(\"banana\"), ht.remove(\"fig\"), ht.size)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass HashTable {\n    vector<vector<pair<string, int>>> buckets;\n    int sz = 0;\n\n    static size_t hashKey(const string& key) {\n        uint32_t h = 0;\n        for (unsigned char ch : key) h = h * 31u + ch;\n        return h;\n    }\n\n    void resize() {\n        vector<vector<pair<string, int>>> next(buckets.size() * 2);\n        for (auto& b : buckets)\n            for (auto& kv : b)\n                next[hashKey(kv.first) % next.size()].push_back(move(kv));\n        buckets = move(next);\n    }\n\npublic:\n    explicit HashTable(size_t cap = 4) : buckets(cap) {}\n\n    void put(const string& key, int val) {\n        auto& b = buckets[hashKey(key) % buckets.size()];\n        for (auto& kv : b) {\n            if (kv.first == key) { kv.second = val; return; }\n        }\n        b.emplace_back(key, val);\n        ++sz;\n        if (sz * 4 > (int)buckets.size() * 3) resize(); // load factor > 0.75\n    }\n\n    optional<int> get(const string& key) const {\n        const auto& b = buckets[hashKey(key) % buckets.size()];\n        for (const auto& kv : b) if (kv.first == key) return kv.second;\n        return nullopt;\n    }\n\n    bool remove(const string& key) {\n        auto& b = buckets[hashKey(key) % buckets.size()];\n        for (size_t i = 0; i < b.size(); ++i) {\n            if (b[i].first == key) {\n                b.erase(b.begin() + i);\n                --sz;\n                return true;\n            }\n        }\n        return false;\n    }\n\n    int size() const { return sz; }\n};\n\nstring fmtOpt(optional<int> v) { return v ? to_string(*v) : \"None\"; }\n\nint main() {\n    HashTable ht;\n    for (auto& [k, v] : vector<pair<string, int>>{{\"apple\", 3}, {\"banana\", 7}, {\"cherry\", 11}, {\"date\", 19}})\n        ht.put(k, v);\n    ht.put(\"apple\", 5);\n    cout << fmtOpt(ht.get(\"apple\")) << ' ' << fmtOpt(ht.get(\"banana\")) << ' ' << fmtOpt(ht.get(\"date\")) << '\\n';\n    cout << (ht.remove(\"banana\") ? \"True\" : \"False\") << ' ' << (ht.remove(\"fig\") ? \"True\" : \"False\") << ' ' << ht.size() << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class HashTable {\n        static class Entry {\n            String key;\n            int val;\n            Entry(String key, int val) { this.key = key; this.val = val; }\n        }\n\n        private List<Entry>[] buckets;\n        private int size = 0;\n\n        @SuppressWarnings(\"unchecked\")\n        HashTable(int cap) {\n            buckets = new ArrayList[cap];\n            for (int i = 0; i < cap; i++) buckets[i] = new ArrayList<>();\n        }\n\n        private int idx(String key, int cap) {\n            long h = 0;\n            for (int i = 0; i < key.length(); i++) h = (h * 31 + key.charAt(i)) & 0xFFFFFFFFL;\n            return (int) (h % cap);\n        }\n\n        @SuppressWarnings(\"unchecked\")\n        private void resize() {\n            int newCap = buckets.length * 2;\n            List<Entry>[] next = new ArrayList[newCap];\n            for (int i = 0; i < newCap; i++) next[i] = new ArrayList<>();\n            for (List<Entry> b : buckets)\n                for (Entry e : b) next[idx(e.key, newCap)].add(e);\n            buckets = next;\n        }\n\n        void put(String key, int val) {\n            List<Entry> b = buckets[idx(key, buckets.length)];\n            for (Entry e : b) {\n                if (e.key.equals(key)) { e.val = val; return; }\n            }\n            b.add(new Entry(key, val));\n            size++;\n            if (size * 4 > buckets.length * 3) resize(); // load factor > 0.75\n        }\n\n        Integer get(String key) {\n            for (Entry e : buckets[idx(key, buckets.length)])\n                if (e.key.equals(key)) return e.val;\n            return null;\n        }\n\n        boolean remove(String key) {\n            List<Entry> b = buckets[idx(key, buckets.length)];\n            for (int i = 0; i < b.size(); i++) {\n                if (b.get(i).key.equals(key)) {\n                    b.remove(i);\n                    size--;\n                    return true;\n                }\n            }\n            return false;\n        }\n\n        int size() { return size; }\n    }\n\n    static String fmt(Integer v) { return v == null ? \"None\" : v.toString(); }\n    static String show(boolean b) { return b ? \"True\" : \"False\"; }\n\n    public static void main(String[] args) {\n        HashTable ht = new HashTable(4);\n        ht.put(\"apple\", 3);\n        ht.put(\"banana\", 7);\n        ht.put(\"cherry\", 11);\n        ht.put(\"date\", 19);\n        ht.put(\"apple\", 5);\n        System.out.println(fmt(ht.get(\"apple\")) + \" \" + fmt(ht.get(\"banana\")) + \" \" + fmt(ht.get(\"date\")));\n        System.out.println(show(ht.remove(\"banana\")) + \" \" + show(ht.remove(\"fig\")) + \" \" + ht.size());\n    }\n}\n",
+    "javascript": "class HashTable {\n  constructor(cap = 4) {\n    this.buckets = Array.from({ length: cap }, () => []);\n    this.size = 0;\n  }\n\n  _idx(key, cap = this.buckets.length) {\n    let h = 0;\n    for (let i = 0; i < key.length; i++) {\n      h = (Math.imul(h, 31) + key.charCodeAt(i)) >>> 0;\n    }\n    return h % cap;\n  }\n\n  _resize() {\n    const newCap = this.buckets.length * 2;\n    const next = Array.from({ length: newCap }, () => []);\n    for (const bucket of this.buckets) {\n      for (const pair of bucket) next[this._idx(pair[0], newCap)].push(pair);\n    }\n    this.buckets = next;\n  }\n\n  put(key, val) {\n    const bucket = this.buckets[this._idx(key)];\n    for (const pair of bucket) {\n      if (pair[0] === key) { pair[1] = val; return; }\n    }\n    bucket.push([key, val]);\n    this.size++;\n    if (this.size * 4 > this.buckets.length * 3) this._resize(); // load factor > 0.75\n  }\n\n  get(key) {\n    for (const [k, v] of this.buckets[this._idx(key)]) {\n      if (k === key) return v;\n    }\n    return null;\n  }\n\n  remove(key) {\n    const bucket = this.buckets[this._idx(key)];\n    for (let i = 0; i < bucket.length; i++) {\n      if (bucket[i][0] === key) {\n        bucket.splice(i, 1);\n        this.size--;\n        return true;\n      }\n    }\n    return false;\n  }\n}\n\nconst ht = new HashTable();\nfor (const [k, v] of [['apple', 3], ['banana', 7], ['cherry', 11], ['date', 19]]) ht.put(k, v);\nht.put('apple', 5);\nconst fmt = (v) => (v === null ? 'None' : String(v));\nconst show = (b) => (b ? 'True' : 'False');\nconsole.log(fmt(ht.get('apple')), fmt(ht.get('banana')), fmt(ht.get('date')));\nconsole.log(show(ht.remove('banana')), show(ht.remove('fig')), ht.size);\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\ntype entry struct {\n\tkey string\n\tval int\n}\n\ntype HashTable struct {\n\tbuckets [][]entry\n\tsize    int\n}\n\nfunc NewHashTable(cap int) *HashTable {\n\treturn &HashTable{buckets: make([][]entry, cap)}\n}\n\nfunc hashKey(key string) uint32 {\n\tvar h uint32\n\tfor i := 0; i < len(key); i++ {\n\t\th = h*31 + uint32(key[i])\n\t}\n\treturn h\n}\n\nfunc (ht *HashTable) resize() {\n\tnext := make([][]entry, len(ht.buckets)*2)\n\tfor _, b := range ht.buckets {\n\t\tfor _, e := range b {\n\t\t\tidx := int(hashKey(e.key)) % len(next)\n\t\t\tnext[idx] = append(next[idx], e)\n\t\t}\n\t}\n\tht.buckets = next\n}\n\nfunc (ht *HashTable) Put(key string, val int) {\n\tidx := int(hashKey(key)) % len(ht.buckets)\n\tfor i := range ht.buckets[idx] {\n\t\tif ht.buckets[idx][i].key == key {\n\t\t\tht.buckets[idx][i].val = val\n\t\t\treturn\n\t\t}\n\t}\n\tht.buckets[idx] = append(ht.buckets[idx], entry{key, val})\n\tht.size++\n\tif ht.size*4 > len(ht.buckets)*3 { // load factor > 0.75\n\t\tht.resize()\n\t}\n}\n\nfunc (ht *HashTable) Get(key string) (int, bool) {\n\tidx := int(hashKey(key)) % len(ht.buckets)\n\tfor _, e := range ht.buckets[idx] {\n\t\tif e.key == key {\n\t\t\treturn e.val, true\n\t\t}\n\t}\n\treturn 0, false\n}\n\nfunc (ht *HashTable) Remove(key string) bool {\n\tidx := int(hashKey(key)) % len(ht.buckets)\n\tb := ht.buckets[idx]\n\tfor i, e := range b {\n\t\tif e.key == key {\n\t\t\tht.buckets[idx] = append(b[:i], b[i+1:]...)\n\t\t\tht.size--\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\nfunc fmtOpt(v int, ok bool) string {\n\tif !ok {\n\t\treturn \"None\"\n\t}\n\treturn strconv.Itoa(v)\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\tht := NewHashTable(4)\n\tfor _, e := range []entry{{\"apple\", 3}, {\"banana\", 7}, {\"cherry\", 11}, {\"date\", 19}} {\n\t\tht.Put(e.key, e.val)\n\t}\n\tht.Put(\"apple\", 5)\n\tv1, ok1 := ht.Get(\"apple\")\n\tv2, ok2 := ht.Get(\"banana\")\n\tv3, ok3 := ht.Get(\"date\")\n\tfmt.Println(fmtOpt(v1, ok1), fmtOpt(v2, ok2), fmtOpt(v3, ok3))\n\tfmt.Println(show(ht.Remove(\"banana\")), show(ht.Remove(\"fig\")), ht.size)\n}\n",
+    "rust": "struct HashTable {\n    buckets: Vec<Vec<(String, i32)>>,\n    size: usize,\n}\n\nimpl HashTable {\n    fn new(cap: usize) -> Self {\n        Self { buckets: vec![Vec::new(); cap], size: 0 }\n    }\n\n    fn hash_key(key: &str) -> usize {\n        let mut h: u32 = 0;\n        for b in key.bytes() {\n            h = h.wrapping_mul(31).wrapping_add(b as u32);\n        }\n        h as usize\n    }\n\n    fn resize(&mut self) {\n        let new_cap = self.buckets.len() * 2;\n        let mut next = vec![Vec::new(); new_cap];\n        for bucket in std::mem::take(&mut self.buckets) {\n            for (k, v) in bucket {\n                let idx = Self::hash_key(&k) % new_cap;\n                next[idx].push((k, v));\n            }\n        }\n        self.buckets = next;\n    }\n\n    fn put(&mut self, key: &str, val: i32) {\n        let idx = Self::hash_key(key) % self.buckets.len();\n        for (k, v) in &mut self.buckets[idx] {\n            if k == key { *v = val; return; }\n        }\n        self.buckets[idx].push((key.to_string(), val));\n        self.size += 1;\n        if self.size * 4 > self.buckets.len() * 3 { // load factor > 0.75\n            self.resize();\n        }\n    }\n\n    fn get(&self, key: &str) -> Option<i32> {\n        let idx = Self::hash_key(key) % self.buckets.len();\n        self.buckets[idx].iter().find(|(k, _)| k == key).map(|(_, v)| *v)\n    }\n\n    fn remove(&mut self, key: &str) -> bool {\n        let idx = Self::hash_key(key) % self.buckets.len();\n        if let Some(pos) = self.buckets[idx].iter().position(|(k, _)| k == key) {\n            self.buckets[idx].remove(pos);\n            self.size -= 1;\n            return true;\n        }\n        false\n    }\n}\n\nfn main() {\n    let mut ht = HashTable::new(4);\n    for (k, v) in [(\"apple\", 3), (\"banana\", 7), (\"cherry\", 11), (\"date\", 19)] {\n        ht.put(k, v);\n    }\n    ht.put(\"apple\", 5);\n    let fmt = |v: Option<i32>| v.map_or_else(|| \"None\".to_string(), |x| x.to_string());\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    println!(\"{} {} {}\", fmt(ht.get(\"apple\")), fmt(ht.get(\"banana\")), fmt(ht.get(\"date\")));\n    println!(\"{} {} {}\", show(ht.remove(\"banana\")), show(ht.remove(\"fig\")), ht.size);\n}\n"
+  },
+  "langNotes": {
+    "python": "`dict` and `set` use compact open addressing and preserve insertion order; only immutable hashable keys (like `tuple`, not `list`) are allowed.",
+    "cpp": "`std::unordered_map` uses separate chaining and is vulnerable to anti-hash tests on Codeforces unless given a custom `splitmix64` hash; call `reserve(n)` to avoid rehashes.",
+    "java": "`HashMap` converts long bucket chains (8+ items) into red-black trees for O(log n) worst-case lookup; always override both `hashCode()` and `equals()` on custom keys.",
+    "javascript": "Prefer `Map` and `Set` over plain objects `{}` for arbitrary keys: `Map` avoids prototype collisions (`__proto__`, `toString`) and accepts non-string keys.",
+    "go": "Built-in `map[K]V` randomises iteration order on every run; reading a missing key returns the zero value, so use the two-value `v, ok := m[k]` form.",
+    "rust": "`std::collections::HashMap` uses SipHash by default to resist hash-flooding DoS; for CPU-bound code with trusted keys, `FxHashMap` or `ahash` is much faster."
+  },
+  "pitfalls": [
+    "Mutating a key after inserting it into the table, which changes its hash and makes the entry unreachable.",
+    "Using `std::unordered_map` with default `std::hash<int>` in competitive programming, where crafted inputs trigger O(n^2) collisions.",
+    "Forgetting to handle negative remainders from `%` in C++/Java when a hash function returns a signed negative integer.",
+    "In open addressing, clearing a deleted slot directly instead of placing a tombstone, which breaks probe chains for keys stored further along.",
+    "Assuming hash table iteration order is sorted or deterministic across languages."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Hash Tables",
+      "part": "Section 3.4, Separate Chaining and Linear Probing",
+      "url": "https://algs4.cs.princeton.edu/34hash/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "watch",
+      "title": "Lecture 8: Hashing with Chaining",
+      "part": "Full lecture on universal hashing and table doubling",
+      "url": "https://www.youtube.com/watch?v=0M_kIqhwbFo",
+      "by": "MIT OpenCourseWare"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Hash Table",
+      "part": "Compare linear probing, quadratic probing, and separate chaining",
+      "url": "https://visualgo.net/en/hashtable",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Hash Table Visualisation",
+      "part": "Step through open and closed hashing animations",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/OpenHash.html",
+      "by": "David Galles (USFCA)"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Sets & Maps",
+      "part": "Bronze/Silver notes on hash maps vs balanced BST maps",
+      "url": "https://usaco.guide/bronze/intro-sets",
+      "by": "USACO Guide"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Two Sum",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Design HashMap",
+      "url": "https://leetcode.com/problems/design-hashmap/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Sum of Two Values",
+      "url": "https://cses.fi/problemset/task/1640",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Group Anagrams",
+      "url": "https://leetcode.com/problems/group-anagrams/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Subarray Sum Equals K",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Longest Consecutive Sequence",
+      "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "dynamic-array",
+    "lru-cache",
+    "rabin-karp",
+    "bst"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "insertion-sort",
+  "summary": "Builds a sorted prefix one element at a time by shifting larger elements right and dropping each incoming item into its proper slot.",
+  "intuition": "Picture sorting playing cards in your hand: the cards in your left hand are already ordered, and each new card you pick up slides left past every card larger than it until it settles into place. Because you stop shifting the moment you see a smaller or equal card, insertion sort finishes in O(n) on sorted arrays and O(n + I) on arrays with I inversions. Its tiny constant factor and cache-friendly shifts are why production sorters like Timsort, introsort, and pdqsort switch to insertion sort for small subarrays.",
+  "whenToUse": [
+    "The array is small (roughly n <= 32), where insertion sort beats divide-and-conquer sorts thanks to minimal overhead and sequential memory access.",
+    "The data is already nearly sorted — if every element is at most k positions from its sorted slot, runtime is O(nk).",
+    "Elements arrive one by one (online) and you want to keep a small buffer sorted after each arrival.",
+    "As the base case inside hybrid sorts (merge sort, quicksort, Timsort) or as the inner step of Shell sort."
+  ],
+  "steps": [
+    "Loop i from 1 to n - 1; at the start of each step, the prefix a[0..i-1] is already sorted.",
+    "Store the incoming value key = a[i] and set j = i - 1.",
+    "While j >= 0 and a[j] > key, shift a[j] right into a[j + 1] and decrement j (using strict '>' keeps equal elements in original order).",
+    "Write key into the vacated slot a[j + 1].",
+    "Continue until i reaches n, leaving the entire array sorted in place."
+  ],
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n^2)",
+    "worst": "O(n^2)",
+    "space": "O(1)",
+    "note": "Stable, in-place, online, and adaptive: runs in O(n + I) time where I is the inversion count."
+  },
+  "code": {
+    "python": "def insertion_sort(a):\n    \"\"\"Sort list `a` in place using insertion sort and return the number of shifts.\"\"\"\n    shifts = 0\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i - 1\n        while j >= 0 and a[j] > key:    # strict '>' preserves stability\n            a[j + 1] = a[j]             # shift right instead of full swaps\n            j -= 1\n            shifts += 1\n        a[j + 1] = key\n    return shifts\n\na = [9, 3, 5, 1, 5, 2, 8]\ns1 = insertion_sort(a)\nprint(*a)                               # 1 2 3 5 5 8 9\ns2 = insertion_sort([1, 2, 4, 3, 5, 6])\nprint(s1, s2)                           # 11 1\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Sort vector `a` in place using insertion sort and return the number of shifts.\nint insertionSort(vector<int>& a) {\n    int shifts = 0;\n    for (int i = 1; i < (int)a.size(); i++) {\n        int key = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > key) {  // strict '>' preserves stability\n            a[j + 1] = a[j];            // shift right rather than swapping\n            j--;\n            shifts++;\n        }\n        a[j + 1] = key;\n    }\n    return shifts;\n}\n\nint main() {\n    vector<int> a = {9, 3, 5, 1, 5, 2, 8};\n    int s1 = insertionSort(a);\n    for (size_t i = 0; i < a.size(); i++) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';                       // 1 2 3 5 5 8 9\n    vector<int> b = {1, 2, 4, 3, 5, 6};\n    int s2 = insertionSort(b);\n    cout << s1 << ' ' << s2 << '\\n';    // 11 1\n}\n",
+    "java": "public class Main {\n    // Sort array `a` in place using insertion sort and return the number of shifts.\n    static int insertionSort(int[] a) {\n        int shifts = 0;\n        for (int i = 1; i < a.length; i++) {\n            int key = a[i];\n            int j = i - 1;\n            while (j >= 0 && a[j] > key) { // strict '>' preserves stability\n                a[j + 1] = a[j];\n                j--;\n                shifts++;\n            }\n            a[j + 1] = key;\n        }\n        return shifts;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {9, 3, 5, 1, 5, 2, 8};\n        int s1 = insertionSort(a);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < a.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a[i]);\n        }\n        System.out.println(sb.toString()); // 1 2 3 5 5 8 9\n        int s2 = insertionSort(new int[]{1, 2, 4, 3, 5, 6});\n        System.out.println(s1 + \" \" + s2); // 11 1\n    }\n}\n",
+    "javascript": "// Sort array `a` in place using insertion sort and return the number of shifts.\nfunction insertionSort(a) {\n  let shifts = 0;\n  for (let i = 1; i < a.length; i++) {\n    const key = a[i];\n    let j = i - 1;\n    while (j >= 0 && a[j] > key) { // strict '>' preserves stability\n      a[j + 1] = a[j];\n      j--;\n      shifts++;\n    }\n    a[j + 1] = key;\n  }\n  return shifts;\n}\n\nconst a = [9, 3, 5, 1, 5, 2, 8];\nconst s1 = insertionSort(a);\nconsole.log(a.join(' '));          // 1 2 3 5 5 8 9\nconst s2 = insertionSort([1, 2, 4, 3, 5, 6]);\nconsole.log(s1, s2);               // 11 1\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// insertionSort sorts slice `a` in place and returns the number of shifts.\nfunc insertionSort(a []int) int {\n\tshifts := 0\n\tfor i := 1; i < len(a); i++ {\n\t\tkey := a[i]\n\t\tj := i - 1\n\t\tfor j >= 0 && a[j] > key { // strict '>' preserves stability\n\t\t\ta[j+1] = a[j]\n\t\t\tj--\n\t\t\tshifts++\n\t\t}\n\t\ta[j+1] = key\n\t}\n\treturn shifts\n}\n\nfunc main() {\n\ta := []int{9, 3, 5, 1, 5, 2, 8}\n\ts1 := insertionSort(a)\n\tparts := make([]string, len(a))\n\tfor i, v := range a {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \")) // 1 2 3 5 5 8 9\n\ts2 := insertionSort([]int{1, 2, 4, 3, 5, 6})\n\tfmt.Println(s1, s2)                   // 11 1\n}\n",
+    "rust": "/// Sort slice `a` in place using insertion sort and return the number of shifts.\nfn insertion_sort(a: &mut [i32]) -> usize {\n    let mut shifts = 0usize;\n    for i in 1..a.len() {\n        let key = a[i];\n        let mut j = i;\n        while j > 0 && a[j - 1] > key { // j > 0 avoids usize underflow; strict '>' stays stable\n            a[j] = a[j - 1];\n            j -= 1;\n            shifts += 1;\n        }\n        a[j] = key;\n    }\n    shifts\n}\n\nfn main() {\n    let mut a = [9, 3, 5, 1, 5, 2, 8];\n    let s1 = insertion_sort(&mut a);\n    let out: Vec<String> = a.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", out.join(\" \")); // 1 2 3 5 5 8 9\n    let mut b = [1, 2, 4, 3, 5, 6];\n    let s2 = insertion_sort(&mut b);\n    println!(\"{} {}\", s1, s2);     // 11 1\n}\n"
+  },
+  "langNotes": {
+    "python": "CPython's Timsort uses binary insertion sort to extend short runs up to `minrun` (32–64 elements); `bisect.insort` maintains a sorted list online.",
+    "cpp": "`std::sort` in libstdc++ and libc++ finishes with an insertion-sort pass on partitions smaller than ~16 elements; `std::rotate` can express it via `upper_bound`.",
+    "java": "OpenJDK's `Arrays.sort` switches to insertion sort (and pair-insertion sort) once quicksort subarrays shrink below 44 elements.",
+    "javascript": "V8's `Array.prototype.sort` uses Timsort, which falls back to binary insertion sort on small slices.",
+    "go": "Go's `slices.Sort` (pdqsort) calls an internal `insertionSortOrdered` once a partition is at most 12 elements long.",
+    "rust": "Use `j = i` with `while j > 0 && a[j - 1] > key` instead of signed `j = i - 1` to avoid `usize` underflow; Rust's `slice::sort` also uses insertion sort on tiny runs."
+  },
+  "pitfalls": [
+    "Using `a[j] >= key` instead of `a[j] > key`, which shifts equal elements past `key` and breaks stability.",
+    "Doing full 3-write swaps inside the inner loop instead of saving `key` once and shifting elements right, roughly tripling memory writes.",
+    "Checking `a[j] > key` before `j >= 0` in the `while` condition, reading out of bounds at index `-1` (in Python `a[-1]` silently reads the last element!).",
+    "Using unsigned `j = i - 1` in C++ (`size_t`) or Rust (`usize`) with `j >= 0`, which wraps around to `SIZE_MAX` and causes an infinite loop or panic."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Princeton Algorithms: Elementary Sorts",
+      "part": "Section 2.1, Insertion sort — inversion analysis and partially sorted arrays",
+      "url": "https://algs4.cs.princeton.edu/21elementary/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Sorting",
+      "part": "Watch Insertion Sort shift elements right and stop early on nearly sorted arrays",
+      "url": "https://visualgo.net/en/sorting",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA: Comparison Sorting Algorithms",
+      "part": "Interactive Insertion Sort visualisation",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html",
+      "by": "University of San Francisco"
+    },
+    {
+      "kind": "read",
+      "title": "MIT OCW 6.006: Introduction to Algorithms",
+      "part": "Lecture 3, Sets and Sorting (insertion sort & merge sort)",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "by": "MIT OpenCourseWare"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Insertion Sort List",
+      "url": "https://leetcode.com/problems/insertion-sort-list/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Sort an Array",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Merge Sorted Array",
+      "url": "https://leetcode.com/problems/merge-sorted-array/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Increasing Array",
+      "url": "https://cses.fi/problemset/task/1094",
+      "site": "CSES",
+      "difficulty": "easy"
+    }
+  ],
+  "related": [
+    "shell-sort",
+    "merge-sort",
+    "quick-sort",
+    "bubble-sort"
+  ]
+}

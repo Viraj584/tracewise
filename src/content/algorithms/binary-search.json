@@ -1,0 +1,129 @@
+{
+  "id": "binary-search",
+  "summary": "Finds a target in a sorted array by halving the search range each step, so a million elements take about twenty comparisons.",
+  "intuition": "Because the array is sorted, one comparison against the middle element tells you which half cannot contain the target, so you throw that half away. Keep a range [lo, hi) that always contains the answer if it exists, and shrink it until it is empty. The hard part is not the idea but the boundaries: decide once whether hi is inclusive or exclusive and keep every line consistent with that choice.",
+  "whenToUse": [
+    "The input is sorted, or can be sorted once and queried many times.",
+    "You need the first or last position where something becomes true (lower_bound / upper_bound).",
+    "The constraints allow O(log n) per query with up to 10^5–10^6 queries.",
+    "A brute-force scan is O(n) per query and there are many queries."
+  ],
+  "steps": [
+    "Set lo = 0 and hi = n, so the half-open range [lo, hi) covers the whole array.",
+    "While lo < hi, compute mid = lo + (hi - lo) / 2; this form never overflows.",
+    "If a[mid] < target, the answer lies strictly right of mid, so set lo = mid + 1.",
+    "Otherwise the answer is at mid or to its left, so set hi = mid.",
+    "When the loop ends, lo is the first index whose value is at least target (the lower bound).",
+    "The target exists only if lo < n and a[lo] == target; otherwise lo is where it would be inserted."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(1)",
+    "note": "Iterative form; the recursive form uses O(log n) stack."
+  },
+  "code": {
+    "python": "from bisect import bisect_left\n\ndef lower_bound(a, target):\n    \"\"\"First index i with a[i] >= target, or len(a) if none.\"\"\"\n    lo, hi = 0, len(a)          # search range is [lo, hi)\n    while lo < hi:\n        mid = (lo + hi) // 2    # Python ints never overflow\n        if a[mid] < target:\n            lo = mid + 1        # answer is right of mid\n        else:\n            hi = mid            # mid might be the answer\n    return lo\n\ndef contains(a, target):\n    i = lower_bound(a, target)\n    return i < len(a) and a[i] == target\n\na = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\nprint(lower_bound(a, 23), contains(a, 23))  # 5 True\nprint(lower_bound(a, 24), contains(a, 24))  # 6 False\nprint(bisect_left(a, 23))                   # 5, the standard-library version\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// First index i with a[i] >= target, or a.size() if none.\nint lowerBound(const vector<int>& a, int target) {\n    int lo = 0, hi = (int)a.size();      // search range is [lo, hi)\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;    // avoids overflow of lo + hi\n        if (a[mid] < target) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo;\n}\n\nbool contains(const vector<int>& a, int target) {\n    int i = lowerBound(a, target);\n    return i < (int)a.size() && a[i] == target;\n}\n\nint main() {\n    vector<int> a = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n    cout << lowerBound(a, 23) << ' ' << (contains(a, 23) ? \"True\" : \"False\") << '\\n';  // 5 True\n    cout << lowerBound(a, 24) << ' ' << (contains(a, 24) ? \"True\" : \"False\") << '\\n';  // 6 False\n    cout << lower_bound(a.begin(), a.end(), 23) - a.begin() << '\\n';                   // 5, the STL version\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    // First index i with a[i] >= target, or a.length if none.\n    static int lowerBound(int[] a, int target) {\n        int lo = 0, hi = a.length;           // search range is [lo, hi)\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;    // avoids int overflow\n            if (a[mid] < target) lo = mid + 1;\n            else hi = mid;\n        }\n        return lo;\n    }\n\n    static boolean contains(int[] a, int target) {\n        int i = lowerBound(a, target);\n        return i < a.length && a[i] == target;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n        System.out.println(lowerBound(a, 23) + \" \" + (contains(a, 23) ? \"True\" : \"False\")); // 5 True\n        System.out.println(lowerBound(a, 24) + \" \" + (contains(a, 24) ? \"True\" : \"False\")); // 6 False\n        System.out.println(Arrays.binarySearch(a, 23)); // 5; returns -(insertion point) - 1 when absent\n    }\n}\n",
+    "javascript": "// First index i with a[i] >= target, or a.length if none.\nfunction lowerBound(a, target) {\n  let lo = 0, hi = a.length;           // search range is [lo, hi)\n  while (lo < hi) {\n    const mid = (lo + hi) >>> 1;       // unsigned shift: floor division without floats\n    if (a[mid] < target) lo = mid + 1;\n    else hi = mid;\n  }\n  return lo;\n}\n\nconst contains = (a, target) => {\n  const i = lowerBound(a, target);\n  return i < a.length && a[i] === target;\n};\n\nconst a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];\nconsole.log(lowerBound(a, 23), contains(a, 23) ? 'True' : 'False'); // 5 True\nconsole.log(lowerBound(a, 24), contains(a, 24) ? 'True' : 'False'); // 6 False\nconsole.log(a.findIndex((x) => x >= 23));                            // 5, but O(n): no built-in binary search\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n)\n\n// lowerBound returns the first index i with a[i] >= target, or len(a) if none.\nfunc lowerBound(a []int, target int) int {\n\tlo, hi := 0, len(a) // search range is [lo, hi)\n\tfor lo < hi {\n\t\tmid := lo + (hi-lo)/2\n\t\tif a[mid] < target {\n\t\t\tlo = mid + 1\n\t\t} else {\n\t\t\thi = mid\n\t\t}\n\t}\n\treturn lo\n}\n\nfunc contains(a []int, target int) bool {\n\ti := lowerBound(a, target)\n\treturn i < len(a) && a[i] == target\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\ta := []int{2, 5, 8, 12, 16, 23, 38, 56, 72, 91}\n\tfmt.Println(lowerBound(a, 23), show(contains(a, 23))) // 5 True\n\tfmt.Println(lowerBound(a, 24), show(contains(a, 24))) // 6 False\n\tfmt.Println(sort.SearchInts(a, 23))                   // 5, the standard-library version\n}\n",
+    "rust": "/// First index i with a[i] >= target, or a.len() if none.\nfn lower_bound(a: &[i32], target: i32) -> usize {\n    let (mut lo, mut hi) = (0usize, a.len()); // search range is [lo, hi)\n    while lo < hi {\n        let mid = lo + (hi - lo) / 2;\n        if a[mid] < target {\n            lo = mid + 1;\n        } else {\n            hi = mid;\n        }\n    }\n    lo\n}\n\nfn contains(a: &[i32], target: i32) -> bool {\n    let i = lower_bound(a, target);\n    i < a.len() && a[i] == target\n}\n\nfn main() {\n    let a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    println!(\"{} {}\", lower_bound(&a, 23), show(contains(&a, 23))); // 5 True\n    println!(\"{} {}\", lower_bound(&a, 24), show(contains(&a, 24))); // 6 False\n    println!(\"{}\", a.partition_point(|&x| x < 23));                  // 5, the standard-library version\n}\n"
+  },
+  "langNotes": {
+    "python": "Use `bisect_left` and `bisect_right` in real code; since 3.10 they take a `key=` argument.",
+    "cpp": "`std::lower_bound`, `upper_bound` and `equal_range` work on any sorted random-access range; `std::binary_search` only returns a bool.",
+    "java": "`Arrays.binarySearch` returns an arbitrary match when duplicates exist and `-(insertion point) - 1` when absent.",
+    "javascript": "There is no built-in binary search; `findIndex` and `indexOf` are linear scans.",
+    "go": "`sort.Search(n, pred)` is the general form; `slices.BinarySearch` (Go 1.21+) returns the index and a found flag.",
+    "rust": "`slice::binary_search` returns `Result<usize, usize>`; `partition_point` is the clean lower bound."
+  },
+  "pitfalls": [
+    "Mixing inclusive and exclusive bounds, for example `hi = n - 1` with `while lo < hi`, which skips the last element or loops forever.",
+    "Writing `mid = (lo + hi) / 2` with 32-bit ints; it overflows once lo + hi exceeds 2^31 - 1.",
+    "Setting `lo = mid` instead of `mid + 1`, which loops forever when hi = lo + 1.",
+    "Running binary search on unsorted data. It returns an answer, just a wrong one.",
+    "Returning on the first `a[mid] == target` when the question asks for the first or last occurrence."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Binary search",
+      "part": "Whole article, including lower_bound and search on the answer",
+      "url": "https://cp-algorithms.com/num_methods/binary_search.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Binary Search",
+      "part": "Silver module, with the practice set",
+      "url": "https://usaco.guide/silver/binary-search",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "watch",
+      "title": "Binary Search tutorial (C++ and Python)",
+      "part": "Theory and invariants",
+      "url": "https://www.youtube.com/watch?v=GU7DpgHINWQ",
+      "by": "Errichto Algorithms"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Sorting and searching",
+      "part": "Step through searches on your own arrays",
+      "url": "https://visualgo.net/en/sorting",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 3.3, Binary search",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Binary Search",
+      "url": "https://leetcode.com/problems/binary-search/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Search Insert Position",
+      "url": "https://leetcode.com/problems/search-insert-position/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Search in Rotated Sorted Array",
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Factory Machines",
+      "url": "https://cses.fi/problemset/task/1620",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Median of Two Sorted Arrays",
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "binary-search-answer",
+    "ternary-search",
+    "lis"
+  ]
+}

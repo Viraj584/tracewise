@@ -1,0 +1,122 @@
+{
+  "id": "kmp",
+  "summary": "Finds all occurrences of a pattern in a text in guaranteed O(n + m) time by precomputing a prefix-function fallback table that never re-scans matched text characters.",
+  "intuition": "When naive matching fails at position j of the pattern, you already know the last j characters of the text matched pattern[0..j-1], so throwing away all that progress and shifting by one is wasteful. The prefix function pi[i] stores the length of the longest proper prefix of pattern[0..i] that is also a suffix of it, telling you the exact largest overlap that can still match after a mismatch. Because each step either advances the text pointer or strictly reduces the matched prefix length j (which can grow at most once per character), the total work is strictly linear.",
+  "whenToUse": [
+    "You need guaranteed worst-case O(n + m) single-pattern substring search with zero hash-collision risk.",
+    "You need to find all borders (prefixes that are also suffixes) or the shortest period of a string.",
+    "You want to count occurrences of every prefix of a string, or build a finite automaton for pattern matching over a small alphabet.",
+    "For matching many patterns simultaneously, generalize KMP's failure links to Aho-Corasick."
+  ],
+  "steps": [
+    "Build the prefix-function array `pi` of length m for the pattern, starting with `pi[0] = 0` and matched length `j = 0`.",
+    "For each index `i` from 1 to m - 1, while `j > 0` and `pattern[i] != pattern[j]`, fall back by setting `j = pi[j - 1]`.",
+    "If `pattern[i] == pattern[j]`, increment `j`; then store `pi[i] = j`.",
+    "To search a text of length n, reset `j = 0` and scan each character `text[i]` for `i` from 0 to n - 1.",
+    "While `j > 0` and `text[i] != pattern[j]`, fall back via `j = pi[j - 1]`; then if `text[i] == pattern[j]`, increment `j`.",
+    "Whenever `j == m`, record a match starting at `i - m + 1` and immediately fall back via `j = pi[j - 1]` so overlapping matches are found too."
+  ],
+  "complexity": {
+    "best": "O(n + m)",
+    "average": "O(n + m)",
+    "worst": "O(n + m)",
+    "space": "O(m)",
+    "note": "Amortized O(1) fallbacks per character: j increases at most once per loop iteration and never drops below 0."
+  },
+  "code": {
+    "python": "def prefix_function(s):\n    \"\"\"pi[i] = length of longest proper prefix of s[:i+1] that is also a suffix.\"\"\"\n    pi = [0] * len(s)\n    j = 0\n    for i in range(1, len(s)):\n        while j > 0 and s[i] != s[j]:\n            j = pi[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        pi[i] = j\n    return pi\n\ndef kmp_search(text, pattern):\n    \"\"\"Return all 0-based starting indices of pattern in text.\"\"\"\n    if not pattern:\n        return []\n    pi = prefix_function(pattern)\n    hits = []\n    j = 0\n    for i, ch in enumerate(text):\n        while j > 0 and ch != pattern[j]:\n            j = pi[j - 1]\n        if ch == pattern[j]:\n            j += 1\n        if j == len(pattern):\n            hits.append(i - len(pattern) + 1)\n            j = pi[j - 1]  # continue searching for overlapping matches\n    return hits\n\nprint(\" \".join(map(str, prefix_function(\"ababaca\"))))\nprint(\" \".join(map(str, kmp_search(\"abababa\", \"aba\"))))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> prefixFunction(const string& s) {\n    vector<int> pi(s.size(), 0);\n    int j = 0;\n    for (int i = 1; i < (int)s.size(); ++i) {\n        while (j > 0 && s[i] != s[j]) j = pi[j - 1];\n        if (s[i] == s[j]) ++j;\n        pi[i] = j;\n    }\n    return pi;\n}\n\nvector<int> kmpSearch(const string& text, const string& pattern) {\n    if (pattern.empty()) return {};\n    vector<int> pi = prefixFunction(pattern);\n    vector<int> hits;\n    int j = 0, m = (int)pattern.size();\n    for (int i = 0; i < (int)text.size(); ++i) {\n        while (j > 0 && text[i] != pattern[j]) j = pi[j - 1];\n        if (text[i] == pattern[j]) ++j;\n        if (j == m) {\n            hits.push_back(i - m + 1);\n            j = pi[j - 1]; // continue searching for overlapping matches\n        }\n    }\n    return hits;\n}\n\nvoid printVec(const vector<int>& a) {\n    for (size_t i = 0; i < a.size(); ++i) {\n        if (i) cout << ' ';\n        cout << a[i];\n    }\n    cout << '\\n';\n}\n\nint main() {\n    printVec(prefixFunction(\"ababaca\"));\n    printVec(kmpSearch(\"abababa\", \"aba\"));\n}\n",
+    "java": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static int[] prefixFunction(String s) {\n        int[] pi = new int[s.length()];\n        int j = 0;\n        for (int i = 1; i < s.length(); i++) {\n            while (j > 0 && s.charAt(i) != s.charAt(j)) j = pi[j - 1];\n            if (s.charAt(i) == s.charAt(j)) j++;\n            pi[i] = j;\n        }\n        return pi;\n    }\n\n    static List<Integer> kmpSearch(String text, String pattern) {\n        List<Integer> hits = new ArrayList<>();\n        if (pattern.isEmpty()) return hits;\n        int[] pi = prefixFunction(pattern);\n        int j = 0, m = pattern.length();\n        for (int i = 0; i < text.length(); i++) {\n            while (j > 0 && text.charAt(i) != pattern.charAt(j)) j = pi[j - 1];\n            if (text.charAt(i) == pattern.charAt(j)) j++;\n            if (j == m) {\n                hits.add(i - m + 1);\n                j = pi[j - 1]; // continue searching for overlapping matches\n            }\n        }\n        return hits;\n    }\n\n    public static void main(String[] args) {\n        int[] pi = prefixFunction(\"ababaca\");\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < pi.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(pi[i]);\n        }\n        System.out.println(sb);\n\n        List<Integer> hits = kmpSearch(\"abababa\", \"aba\");\n        sb.setLength(0);\n        for (int i = 0; i < hits.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(hits.get(i));\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "function prefixFunction(s) {\n  const pi = new Array(s.length).fill(0);\n  let j = 0;\n  for (let i = 1; i < s.length; i++) {\n    while (j > 0 && s[i] !== s[j]) j = pi[j - 1];\n    if (s[i] === s[j]) j++;\n    pi[i] = j;\n  }\n  return pi;\n}\n\nfunction kmpSearch(text, pattern) {\n  if (pattern.length === 0) return [];\n  const pi = prefixFunction(pattern);\n  const hits = [];\n  let j = 0;\n  for (let i = 0; i < text.length; i++) {\n    while (j > 0 && text[i] !== pattern[j]) j = pi[j - 1];\n    if (text[i] === pattern[j]) j++;\n    if (j === pattern.length) {\n      hits.push(i - pattern.length + 1);\n      j = pi[j - 1]; // continue searching for overlapping matches\n    }\n  }\n  return hits;\n}\n\nconsole.log(prefixFunction('ababaca').join(' '));\nconsole.log(kmpSearch('abababa', 'aba').join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc prefixFunction(s string) []int {\n\tpi := make([]int, len(s))\n\tj := 0\n\tfor i := 1; i < len(s); i++ {\n\t\tfor j > 0 && s[i] != s[j] {\n\t\t\tj = pi[j-1]\n\t\t}\n\t\tif s[i] == s[j] {\n\t\t\tj++\n\t\t}\n\t\tpi[i] = j\n\t}\n\treturn pi\n}\n\nfunc kmpSearch(text, pattern string) []int {\n\tif len(pattern) == 0 {\n\t\treturn nil\n\t}\n\tpi := prefixFunction(pattern)\n\tvar hits []int\n\tj, m := 0, len(pattern)\n\tfor i := 0; i < len(text); i++ {\n\t\tfor j > 0 && text[i] != pattern[j] {\n\t\t\tj = pi[j-1]\n\t\t}\n\t\tif text[i] == pattern[j] {\n\t\t\tj++\n\t\t}\n\t\tif j == m {\n\t\t\thits = append(hits, i-m+1)\n\t\t\tj = pi[j-1] // continue searching for overlapping matches\n\t\t}\n\t}\n\treturn hits\n}\n\nfunc printSlice(a []int) {\n\tparts := make([]string, len(a))\n\tfor i, v := range a {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n\nfunc main() {\n\tprintSlice(prefixFunction(\"ababaca\"))\n\tprintSlice(kmpSearch(\"abababa\", \"aba\"))\n}\n",
+    "rust": "fn prefix_function(s: &[u8]) -> Vec<usize> {\n    let mut pi = vec![0usize; s.len()];\n    let mut j = 0usize;\n    for i in 1..s.len() {\n        while j > 0 && s[i] != s[j] {\n            j = pi[j - 1];\n        }\n        if s[i] == s[j] {\n            j += 1;\n        }\n        pi[i] = j;\n    }\n    pi\n}\n\nfn kmp_search(text: &str, pattern: &str) -> Vec<usize> {\n    let (t, p) = (text.as_bytes(), pattern.as_bytes());\n    if p.is_empty() {\n        return Vec::new();\n    }\n    let pi = prefix_function(p);\n    let mut hits = Vec::new();\n    let mut j = 0usize;\n    for (i, &ch) in t.iter().enumerate() {\n        while j > 0 && ch != p[j] {\n            j = pi[j - 1];\n        }\n        if ch == p[j] {\n            j += 1;\n        }\n        if j == p.len() {\n            hits.push(i + 1 - p.len());\n            j = pi[j - 1]; // continue searching for overlapping matches\n        }\n    }\n    hits\n}\n\nfn print_vec(a: &[usize]) {\n    let parts: Vec<String> = a.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n\nfn main() {\n    print_vec(&prefix_function(b\"ababaca\"));\n    print_vec(&kmp_search(\"abababa\", \"aba\"));\n}\n"
+  },
+  "langNotes": {
+    "python": "CPython's built-in `str.find` uses a fast two-way / Boyer-Moore-Horspool hybrid in C; write KMP yourself when you need the `pi` array (borders, periods, or streaming input).",
+    "cpp": "`std::search` with `std::boyer_moore_searcher` (C++17) handles plain substring search; hand-written KMP is only ~15 lines and gives direct access to `pi`.",
+    "java": "Indexing a `char[]` converted once via `toCharArray()` avoids repeated `charAt` calls in tight competitive-programming loops.",
+    "javascript": "Using `Int32Array` for `pi` keeps memory contiguous on megabyte-long strings; `String.prototype.indexOf` only finds the next match without exposing border lengths.",
+    "go": "`strings.Index` uses Rabin-Karp / SIMD assembly under the hood; indexing `s[i]` works on UTF-8 bytes, which is valid for exact byte-pattern matching.",
+    "rust": "Compute the match start as `i + 1 - p.len()` instead of `i - p.len() + 1` so unsigned `usize` subtraction cannot underflow when `p.len() == 1` and `i == 0`."
+  },
+  "pitfalls": [
+    "Resetting `j = 0` instead of `j = pi[j - 1]` after finding a full match, which misses overlapping occurrences like \"aba\" inside \"abababa\".",
+    "Using `if` instead of `while` in the fallback loop (`while j > 0 && s[i] != s[j]: j = pi[j - 1]`), which fails when multiple border steps are needed.",
+    "Concatenating `pattern + \"#\" + text` to run `prefix_function` alone while forgetting that `#` must not appear in either string, or forgetting that this uses O(n + m) space instead of O(m).",
+    "Confusing `pi[i]` (0-based length of the longest proper border of `s[0..i]`) with the 1-indexed CLRS convention, causing off-by-one errors in `pi[j - 1]`."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Prefix function. Knuth-Morris-Pratt algorithm",
+      "part": "Prefix function definition, linear proof, and applications (borders, periods, counting prefixes)",
+      "url": "https://cp-algorithms.com/string/prefix-function.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: String Searching",
+      "part": "KMP and prefix-function section with worked problems",
+      "url": "https://usaco.guide/adv/string-search",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Substring Search",
+      "part": "Knuth-Morris-Pratt section and DFA interpretation",
+      "url": "https://algs4.cs.princeton.edu/53substring/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "read",
+      "title": "Knuth–Morris–Pratt algorithm",
+      "part": "Failure table walkthrough and complexity analysis",
+      "url": "https://en.wikipedia.org/wiki/Knuth%E2%80%93Morris%E2%80%93Pratt_algorithm",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Find the Index of the First Occurrence in a String",
+      "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Repeated Substring Pattern",
+      "url": "https://leetcode.com/problems/repeated-substring-pattern/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "String Matching",
+      "url": "https://cses.fi/problemset/task/1753",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Finding Borders",
+      "url": "https://cses.fi/problemset/task/1732",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Shortest Palindrome",
+      "url": "https://leetcode.com/problems/shortest-palindrome/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Longest Happy Prefix",
+      "url": "https://leetcode.com/problems/longest-happy-prefix/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "z-function",
+    "rabin-karp",
+    "aho-corasick",
+    "manacher"
+  ]
+}

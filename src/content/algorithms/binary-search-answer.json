@@ -1,0 +1,115 @@
+{
+  "id": "binary-search-answer",
+  "summary": "Finds the smallest or largest feasible answer to an optimisation problem by binary searching the answer space with a monotonic feasibility check.",
+  "intuition": "Even when the input has no sorted array, the answer itself is often monotonic: if a ship of capacity C can deliver every package in D days, then every larger capacity works too. That flips a hard optimisation question ('find the minimum C') into a sequence of easy yes/no checks ('does capacity C work?'). Binary search over the candidate range finds the exact boundary where 'no' turns into 'yes' in logarithmic calls to the check.",
+  "whenToUse": [
+    "The prompt asks to 'minimize the maximum' or 'maximize the minimum' (e.g. minimum capacity, maximum spacing, smallest largest subarray sum).",
+    "Finding the optimum directly looks awkward, but testing whether a candidate value x works takes a simple O(n) greedy scan.",
+    "The feasibility predicate ok(x) is monotonic: false then true (or true then false) with no reversals.",
+    "The answer lives in a huge range such as [1, 10^18] or a continuous interval where testing values one by one would time out."
+  ],
+  "steps": [
+    "Write a predicate feasible(x) that returns true iff candidate answer x satisfies all problem constraints, and confirm it is monotonic.",
+    "Pick safe bounds [lo, hi] that are guaranteed to contain the optimum, such as lo = max(weights) and hi = sum(weights).",
+    "While lo < hi, compute mid = lo + (hi - lo) / 2 when searching for the smallest feasible x (use lo + (hi - lo + 1) / 2 when searching for the largest).",
+    "Evaluate feasible(mid): for minimization, if true keep mid by setting hi = mid; if false discard mid and everything below by setting lo = mid + 1.",
+    "When lo == hi, the loop terminates at the exact threshold value; return lo."
+  ],
+  "complexity": {
+    "best": "O(T(n) log R)",
+    "average": "O(T(n) log R)",
+    "worst": "O(T(n) log R)",
+    "space": "O(1)",
+    "note": "R is the width of the answer range (hi - lo) and T(n) is the cost of one feasibility check (often O(n))."
+  },
+  "code": {
+    "python": "def can_ship(weights, days, cap):\n    \"\"\"True if all packages can be shipped in order within `days` using capacity `cap`.\"\"\"\n    used_days, load = 1, 0\n    for w in weights:\n        if load + w > cap:\n            used_days += 1\n            load = 0\n        load += w\n    return used_days <= days\n\ndef min_ship_capacity(weights, days):\n    lo, hi = max(weights), sum(weights)  # answer is guaranteed inside [lo, hi]\n    while lo < hi:\n        mid = (lo + hi) // 2             # lower midpoint for finding first True\n        if can_ship(weights, days, mid):\n            hi = mid                     # mid works; try smaller\n        else:\n            lo = mid + 1                 # mid too small; exclude it\n    return lo\n\nprint(min_ship_capacity([3, 2, 2, 4, 1, 4], 3))             # 6\nprint(min_ship_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)) # 15\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// True if all packages can be shipped in order within `days` using capacity `cap`.\nbool canShip(const vector<int>& weights, int days, long long cap) {\n    int usedDays = 1;\n    long long load = 0;\n    for (int w : weights) {\n        if (load + w > cap) {\n            usedDays++;\n            load = 0;\n        }\n        load += w;\n    }\n    return usedDays <= days;\n}\n\nlong long minShipCapacity(const vector<int>& weights, int days) {\n    long long lo = *max_element(weights.begin(), weights.end());\n    long long hi = accumulate(weights.begin(), weights.end(), 0LL);\n    while (lo < hi) {\n        long long mid = lo + (hi - lo) / 2; // lower midpoint for first True\n        if (canShip(weights, days, mid)) hi = mid;\n        else lo = mid + 1;\n    }\n    return lo;\n}\n\nint main() {\n    cout << minShipCapacity({3, 2, 2, 4, 1, 4}, 3) << '\\n';              // 6\n    cout << minShipCapacity({1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5) << '\\n'; // 15\n}\n",
+    "java": "public class Main {\n    // True if all packages can be shipped in order within `days` using capacity `cap`.\n    static boolean canShip(int[] weights, int days, long cap) {\n        int usedDays = 1;\n        long load = 0;\n        for (int w : weights) {\n            if (load + w > cap) {\n                usedDays++;\n                load = 0;\n            }\n            load += w;\n        }\n        return usedDays <= days;\n    }\n\n    static long minShipCapacity(int[] weights, int days) {\n        long lo = 0, hi = 0;\n        for (int w : weights) {\n            if (w > lo) lo = w;\n            hi += w;\n        }\n        while (lo < hi) {\n            long mid = lo + (hi - lo) / 2; // lower midpoint for first True\n            if (canShip(weights, days, mid)) hi = mid;\n            else lo = mid + 1;\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(minShipCapacity(new int[]{3, 2, 2, 4, 1, 4}, 3));              // 6\n        System.out.println(minShipCapacity(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5)); // 15\n    }\n}\n",
+    "javascript": "// True if all packages can be shipped in order within `days` using capacity `cap`.\nfunction canShip(weights, days, cap) {\n  let usedDays = 1, load = 0;\n  for (const w of weights) {\n    if (load + w > cap) {\n      usedDays++;\n      load = 0;\n    }\n    load += w;\n  }\n  return usedDays <= days;\n}\n\nfunction minShipCapacity(weights, days) {\n  let lo = Math.max(...weights);\n  let hi = weights.reduce((s, w) => s + w, 0);\n  while (lo < hi) {\n    const mid = lo + Math.floor((hi - lo) / 2); // works beyond 32-bit int range\n    if (canShip(weights, days, mid)) hi = mid;\n    else lo = mid + 1;\n  }\n  return lo;\n}\n\nconsole.log(minShipCapacity([3, 2, 2, 4, 1, 4], 3));              // 6\nconsole.log(minShipCapacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)); // 15\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// canShip reports whether all packages fit within `days` using capacity `cap`.\nfunc canShip(weights []int, days int, cap int64) bool {\n\tusedDays := 1\n\tvar load int64\n\tfor _, w := range weights {\n\t\tif load+int64(w) > cap {\n\t\t\tusedDays++\n\t\t\tload = 0\n\t\t}\n\t\tload += int64(w)\n\t}\n\treturn usedDays <= days\n}\n\nfunc minShipCapacity(weights []int, days int) int64 {\n\tvar lo, hi int64\n\tfor _, w := range weights {\n\t\tif int64(w) > lo {\n\t\t\tlo = int64(w)\n\t\t}\n\t\thi += int64(w)\n\t}\n\tfor lo < hi {\n\t\tmid := lo + (hi-lo)/2 // lower midpoint for first True\n\t\tif canShip(weights, days, mid) {\n\t\t\thi = mid\n\t\t} else {\n\t\t\tlo = mid + 1\n\t\t}\n\t}\n\treturn lo\n}\n\nfunc main() {\n\tfmt.Println(minShipCapacity([]int{3, 2, 2, 4, 1, 4}, 3))              // 6\n\tfmt.Println(minShipCapacity([]int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5)) // 15\n}\n",
+    "rust": "/// True if all packages can be shipped in order within `days` using capacity `cap`.\nfn can_ship(weights: &[i64], days: usize, cap: i64) -> bool {\n    let mut used_days = 1usize;\n    let mut load = 0i64;\n    for &w in weights {\n        if load + w > cap {\n            used_days += 1;\n            load = 0;\n        }\n        load += w;\n    }\n    used_days <= days\n}\n\nfn min_ship_capacity(weights: &[i64], days: usize) -> i64 {\n    let mut lo = *weights.iter().max().unwrap();\n    let mut hi: i64 = weights.iter().sum();\n    while lo < hi {\n        let mid = lo + (hi - lo) / 2; // lower midpoint for first True\n        if can_ship(weights, days, mid) {\n            hi = mid;\n        } else {\n            lo = mid + 1;\n        }\n    }\n    lo\n}\n\nfn main() {\n    println!(\"{}\", min_ship_capacity(&[3, 2, 2, 4, 1, 4], 3));              // 6\n    println!(\"{}\", min_ship_capacity(&[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)); // 15\n}\n"
+  },
+  "langNotes": {
+    "python": "Arbitrary-precision ints prevent overflow even when `hi` is 10^18, so `lo` and `hi` never wrap.",
+    "cpp": "Use `long long` for `lo`, `hi`, and sums inside `feasible`, and watch for overflow when multiplying inside the check (cap sums early).",
+    "java": "Use `long` for `lo`, `hi`, and running totals; `int` overflows quickly when summing up to 10^5 elements of size 10^9.",
+    "javascript": "Avoid bitwise shifts like `(lo + hi) >>> 1` when `hi` exceeds 2^31 - 1; use `Math.floor` or `BigInt` for 64-bit answer ranges.",
+    "go": "Use `int64` explicitly for large bounds; `sort.Search` takes an `int`, so a manual loop is cleaner for 64-bit ranges.",
+    "rust": "Use `i64` or `u64` and `lo + (hi - lo) / 2` (or `lo.midpoint(hi)` in modern Rust) to avoid overflow in debug and release builds."
+  },
+  "pitfalls": [
+    "Infinite loop when maximizing (finding the last True): writing `mid = lo + (hi - lo) / 2` with `lo = mid` stalls forever when `hi == lo + 1`. Use `mid = lo + (hi - lo + 1) / 2`.",
+    "Choosing `hi` too small (for example `10^9` when the true answer can reach `10^14`), which silently clamps the returned answer at `hi`.",
+    "Integer overflow inside `feasible(mid)` when summing `mid / t[i]` or multiplying `mid * k`; stop accumulating once the target count is reached.",
+    "Using `while hi - lo > eps` for floating-point binary search when `lo` and `hi` are large: `eps` can be smaller than one ULP and loop forever. Run a fixed 80–100 iterations instead.",
+    "Applying binary search on a predicate that is not actually monotonic (e.g. an odd/even parity condition)."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "USACO Guide: Binary Search",
+      "part": "Binary search on a monotonic boolean function (Silver module)",
+      "url": "https://usaco.guide/silver/binary-search",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "CP-Algorithms: Binary Search",
+      "part": "Section on binary search on the answer and floating-point iterations",
+      "url": "https://cp-algorithms.com/num_methods/binary_search.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 3.3, Finding the smallest solution",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "watch",
+      "title": "Binary Search tutorial (C++ and Python)",
+      "part": "Monotonic predicates and finding first/last true",
+      "url": "https://www.youtube.com/watch?v=GU7DpgHINWQ",
+      "by": "Errichto Algorithms"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Koko Eating Bananas",
+      "url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Capacity To Ship Packages Within D Days",
+      "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Factory Machines",
+      "url": "https://cses.fi/problemset/task/1620",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Array Division",
+      "url": "https://cses.fi/problemset/task/1085",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Split Array Largest Sum",
+      "url": "https://leetcode.com/problems/split-array-largest-sum/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "binary-search",
+    "ternary-search",
+    "interval-scheduling"
+  ]
+}

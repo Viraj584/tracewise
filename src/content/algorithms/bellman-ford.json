@@ -1,0 +1,117 @@
+{
+  "id": "bellman-ford",
+  "summary": "Computes single-source shortest paths on a weighted directed graph even with negative edge weights, and detects reachable negative-weight cycles.",
+  "intuition": "Any shortest simple path in a graph with V vertices uses at most V - 1 edges. If you sweep through every edge once and relax each one, paths of length 1 are guaranteed correct; after k sweeps, every shortest path of at most k edges is settled. So V - 1 full passes settle all shortest paths when no negative cycle exists, and if a V-th pass can still shorten any distance, a reachable negative cycle must be the culprit.",
+  "whenToUse": [
+    "The graph has negative edge weights, where Dijkstra's greedy assumption breaks.",
+    "You need to detect whether a negative-weight cycle is reachable from a source (such as currency arbitrage).",
+    "The problem caps paths at most K edges, which maps directly to running K relaxation rounds.",
+    "V * E is small enough to stay within time limits (roughly V * E <= 10^7, such as V <= 2000 and E <= 5000)."
+  ],
+  "steps": [
+    "Initialise dist[source] = 0 and dist[v] = infinity for every other vertex v.",
+    "Repeat V - 1 times: iterate over every directed edge (u, v, w) in the graph.",
+    "For each edge, if dist[u] is not infinity and dist[u] + w < dist[v], update dist[v] = dist[u] + w.",
+    "If a complete pass relaxes no edges, stop early because all shortest distances have already converged.",
+    "Run one extra pass over all edges; if any reachable edge (u, v, w) still satisfies dist[u] + w < dist[v], report a negative-weight cycle.",
+    "Otherwise, dist[v] holds the shortest distance from the source to every reachable vertex v."
+  ],
+  "complexity": {
+    "best": "O(E)",
+    "average": "O(V * E)",
+    "worst": "O(V * E)",
+    "space": "O(V)",
+    "note": "Best case O(E) occurs with the early-exit check when no edges relax on the first pass; edge storage itself takes O(E)."
+  },
+  "code": {
+    "python": "INF = 10**18\n\ndef bellman_ford(n, edges, src):\n    \"\"\"Returns (dist, has_neg_cycle) from src on an n-vertex directed graph.\"\"\"\n    dist = [INF] * n\n    dist[src] = 0\n\n    for _ in range(n - 1):\n        updated = False\n        for u, v, w in edges:\n            # Only relax from vertices already reached from src\n            if dist[u] != INF and dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                updated = True\n        if not updated:\n            break\n\n    # A relaxation on the n-th pass proves a reachable negative cycle\n    has_neg_cycle = any(\n        dist[u] != INF and dist[u] + w < dist[v] for u, v, w in edges\n    )\n    return dist, has_neg_cycle\n\nedges = [\n    (0, 1, 6), (0, 2, 7), (1, 2, 8), (1, 3, 5), (1, 4, -4),\n    (2, 3, -3), (2, 4, 9), (3, 1, -2), (4, 0, 2), (4, 3, 7),\n]\ndist, neg = bellman_ford(5, edges, 0)\nprint(\" \".join(str(d) for d in dist))\nprint(neg)\n\n_, neg_cycle = bellman_ford(3, [(0, 1, 1), (1, 2, -3), (2, 1, 1)], 0)\nprint(neg_cycle)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Edge { int u, v; long long w; };\nconstexpr long long INF = 1LL << 60;\n\n// Returns {distances, hasNegCycle} from src.\npair<vector<long long>, bool> bellmanFord(int n, const vector<Edge>& edges, int src) {\n    vector<long long> dist(n, INF);\n    dist[src] = 0;\n\n    for (int i = 0; i < n - 1; ++i) {\n        bool updated = false;\n        for (const auto& e : edges) {\n            // Guard against relaxing unreachable nodes (avoids INF + negative weight)\n            if (dist[e.u] != INF && dist[e.u] + e.w < dist[e.v]) {\n                dist[e.v] = dist[e.u] + e.w;\n                updated = true;\n            }\n        }\n        if (!updated) break;\n    }\n\n    bool hasNegCycle = false;\n    for (const auto& e : edges) {\n        if (dist[e.u] != INF && dist[e.u] + e.w < dist[e.v]) {\n            hasNegCycle = true;\n            break;\n        }\n    }\n    return {dist, hasNegCycle};\n}\n\nint main() {\n    vector<Edge> edges = {\n        {0, 1, 6}, {0, 2, 7}, {1, 2, 8}, {1, 3, 5}, {1, 4, -4},\n        {2, 3, -3}, {2, 4, 9}, {3, 1, -2}, {4, 0, 2}, {4, 3, 7}\n    };\n    auto [dist, neg] = bellmanFord(5, edges, 0);\n    for (int i = 0; i < (int)dist.size(); ++i) {\n        cout << (i ? \" \" : \"\") << dist[i];\n    }\n    cout << '\\n' << (neg ? \"True\" : \"False\") << '\\n';\n\n    auto [_, negCycle] = bellmanFord(3, {{0, 1, 1}, {1, 2, -3}, {2, 1, 1}}, 0);\n    cout << (negCycle ? \"True\" : \"False\") << '\\n';\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    static final long INF = Long.MAX_VALUE / 4;\n\n    static class Result {\n        long[] dist;\n        boolean hasNegCycle;\n        Result(long[] dist, boolean hasNegCycle) {\n            this.dist = dist;\n            this.hasNegCycle = hasNegCycle;\n        }\n    }\n\n    // Computes shortest paths from src and checks for a reachable negative cycle.\n    static Result bellmanFord(int n, int[][] edges, int src) {\n        long[] dist = new long[n];\n        Arrays.fill(dist, INF);\n        dist[src] = 0;\n\n        for (int i = 0; i < n - 1; i++) {\n            boolean updated = false;\n            for (int[] e : edges) {\n                int u = e[0], v = e[1], w = e[2];\n                if (dist[u] != INF && dist[u] + w < dist[v]) {\n                    dist[v] = dist[u] + w;\n                    updated = true;\n                }\n            }\n            if (!updated) break;\n        }\n\n        boolean hasNegCycle = false;\n        for (int[] e : edges) {\n            int u = e[0], v = e[1], w = e[2];\n            if (dist[u] != INF && dist[u] + w < dist[v]) {\n                hasNegCycle = true;\n                break;\n            }\n        }\n        return new Result(dist, hasNegCycle);\n    }\n\n    public static void main(String[] args) {\n        int[][] edges = {\n            {0, 1, 6}, {0, 2, 7}, {1, 2, 8}, {1, 3, 5}, {1, 4, -4},\n            {2, 3, -3}, {2, 4, 9}, {3, 1, -2}, {4, 0, 2}, {4, 3, 7}\n        };\n        Result r1 = bellmanFord(5, edges, 0);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < r1.dist.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(r1.dist[i]);\n        }\n        System.out.println(sb);\n        System.out.println(r1.hasNegCycle ? \"True\" : \"False\");\n\n        Result r2 = bellmanFord(3, new int[][]{{0, 1, 1}, {1, 2, -3}, {2, 1, 1}}, 0);\n        System.out.println(r2.hasNegCycle ? \"True\" : \"False\");\n    }\n}\n",
+    "javascript": "// Returns { dist, hasNegCycle } from src on an n-vertex directed graph.\nfunction bellmanFord(n, edges, src) {\n  const dist = Array(n).fill(Infinity);\n  dist[src] = 0;\n\n  for (let i = 0; i < n - 1; i++) {\n    let updated = false;\n    for (const [u, v, w] of edges) {\n      // Infinity + w is still Infinity, but an explicit check avoids NaN or surprises\n      if (dist[u] !== Infinity && dist[u] + w < dist[v]) {\n        dist[v] = dist[u] + w;\n        updated = true;\n      }\n    }\n    if (!updated) break;\n  }\n\n  const hasNegCycle = edges.some(\n    ([u, v, w]) => dist[u] !== Infinity && dist[u] + w < dist[v]\n  );\n  return { dist, hasNegCycle };\n}\n\nconst edges = [\n  [0, 1, 6], [0, 2, 7], [1, 2, 8], [1, 3, 5], [1, 4, -4],\n  [2, 3, -3], [2, 4, 9], [3, 1, -2], [4, 0, 2], [4, 3, 7],\n];\nconst r1 = bellmanFord(5, edges, 0);\nconsole.log(r1.dist.join(' '));\nconsole.log(r1.hasNegCycle ? 'True' : 'False');\n\nconst r2 = bellmanFord(3, [[0, 1, 1], [1, 2, -3], [2, 1, 1]], 0);\nconsole.log(r2.hasNegCycle ? 'True' : 'False');\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Edge struct{ u, v, w int }\n\nconst inf = 1 << 60\n\n// bellmanFord returns shortest distances from src and whether a reachable negative cycle exists.\nfunc bellmanFord(n int, edges []Edge, src int) ([]int, bool) {\n\tdist := make([]int, n)\n\tfor i := range dist {\n\t\tdist[i] = inf\n\t}\n\tdist[src] = 0\n\n\tfor i := 0; i < n-1; i++ {\n\t\tupdated := false\n\t\tfor _, e := range edges {\n\t\t\tif dist[e.u] != inf && dist[e.u]+e.w < dist[e.v] {\n\t\t\t\tdist[e.v] = dist[e.u] + e.w\n\t\t\t\tupdated = true\n\t\t\t}\n\t\t}\n\t\tif !updated {\n\t\t\tbreak\n\t\t}\n\t}\n\n\tfor _, e := range edges {\n\t\tif dist[e.u] != inf && dist[e.u]+e.w < dist[e.v] {\n\t\t\treturn dist, true\n\t\t}\n\t}\n\treturn dist, false\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\tedges := []Edge{\n\t\t{0, 1, 6}, {0, 2, 7}, {1, 2, 8}, {1, 3, 5}, {1, 4, -4},\n\t\t{2, 3, -3}, {2, 4, 9}, {3, 1, -2}, {4, 0, 2}, {4, 3, 7},\n\t}\n\tdist, neg := bellmanFord(5, edges, 0)\n\tparts := make([]string, len(dist))\n\tfor i, d := range dist {\n\t\tparts[i] = strconv.Itoa(d)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n\tfmt.Println(show(neg))\n\n\t_, negCycle := bellmanFord(3, []Edge{{0, 1, 1}, {1, 2, -3}, {2, 1, 1}}, 0)\n\tfmt.Println(show(negCycle))\n}\n",
+    "rust": "const INF: i64 = i64::MAX / 4;\n\n/// Returns (dist, has_neg_cycle) from src on an n-vertex directed graph.\nfn bellman_ford(n: usize, edges: &[(usize, usize, i64)], src: usize) -> (Vec<i64>, bool) {\n    let mut dist = vec![INF; n];\n    dist[src] = 0;\n\n    for _ in 0..n.saturating_sub(1) {\n        let mut updated = false;\n        for &(u, v, w) in edges {\n            if dist[u] != INF && dist[u] + w < dist[v] {\n                dist[v] = dist[u] + w;\n                updated = true;\n            }\n        }\n        if !updated {\n            break;\n        }\n    }\n\n    let has_neg_cycle = edges\n        .iter()\n        .any(|&(u, v, w)| dist[u] != INF && dist[u] + w < dist[v]);\n    (dist, has_neg_cycle)\n}\n\nfn main() {\n    let edges = [\n        (0, 1, 6), (0, 2, 7), (1, 2, 8), (1, 3, 5), (1, 4, -4),\n        (2, 3, -3), (2, 4, 9), (3, 1, -2), (4, 0, 2), (4, 3, 7),\n    ];\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    let (dist, neg) = bellman_ford(5, &edges, 0);\n    let line: Vec<String> = dist.iter().map(|d| d.to_string()).collect();\n    println!(\"{}\", line.join(\" \"));\n    println!(\"{}\", show(neg));\n\n    let (_, neg_cycle) = bellman_ford(3, &[(0, 1, 1), (1, 2, -3), (2, 1, 1)], 0);\n    println!(\"{}\", show(neg_cycle));\n}\n"
+  },
+  "langNotes": {
+    "python": "A flat list of `(u, v, w)` tuples is faster and cleaner than an adjacency list here, and `10**18` avoids `math.inf` float conversions.",
+    "cpp": "Use `long long` with a sentinel like `1LL << 60` rather than `LLONG_MAX`, which overflows when adding positive edge weights.",
+    "java": "Store edges as `int[][]` or a lightweight record/class and use `Long.MAX_VALUE / 4` for infinity to avoid 32-bit overflow across long paths.",
+    "javascript": "`Infinity` works safely with integer weights up to `Number.MAX_SAFE_INTEGER` (2^53 - 1); use `BigInt` if path sums can exceed that.",
+    "go": "On 64-bit targets `int` is 64 bits so `1 << 60` is safe; use explicit `int64` if the code must also run on 32-bit platforms.",
+    "rust": "Use `i64::MAX / 4` (or `Option<i64>`) and `n.saturating_sub(1)` so an empty graph (`n == 0`) does not underflow `usize`."
+  },
+  "pitfalls": [
+    "Forgetting to check `dist[u] != INF` before relaxing: with negative weights, `INF + (-w) < INF` falsely relaxes unreachable vertices and can even trigger a bogus negative-cycle alarm.",
+    "Using `INT_MAX` as infinity and then evaluating `dist[u] + w`, which wraps around to a huge negative integer.",
+    "Assuming the V-th pass detects every negative cycle in the graph; it only detects cycles reachable from `src` (to find any negative cycle anywhere, initialise every `dist[v] = 0`).",
+    "Mutating `dist` in place when solving a 'at most K edges' problem, which lets a single pass chain multiple edges together; copy the previous round's array instead.",
+    "Using Bellman-Ford on graphs with tens of thousands of vertices and edges when all weights are non-negative, where Dijkstra is orders of magnitude faster."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Bellman-Ford Algorithm",
+      "part": "Full article, including negative cycle retrieval and SPFA notes",
+      "url": "https://cp-algorithms.com/graph/bellman_ford.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 13.1, Bellman-Ford algorithm",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Shortest Paths: Bellman-Ford",
+      "part": "Bellman-Ford and negative cycle detection sections",
+      "url": "https://algs4.cs.princeton.edu/44sp/",
+      "by": "Princeton Algorithms"
+    },
+    {
+      "kind": "watch",
+      "title": "Bellman Ford Algorithm | Shortest path & Negative cycles | Graph Theory",
+      "part": "Full intuition and negative-cycle propagation walkthrough",
+      "url": "https://www.youtube.com/watch?v=lyw4FaxrwHg",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Single-Source Shortest Paths",
+      "part": "Select Bellman-Ford and step through each relaxation pass",
+      "url": "https://visualgo.net/en/sssp",
+      "by": "VisuAlgo"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Network Delay Time",
+      "url": "https://leetcode.com/problems/network-delay-time/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Cheapest Flights Within K Stops",
+      "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "High Score",
+      "url": "https://cses.fi/problemset/task/1673",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Cycle Finding",
+      "url": "https://cses.fi/problemset/task/1197",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dijkstra",
+    "floyd-warshall",
+    "cycle-detection"
+  ]
+}

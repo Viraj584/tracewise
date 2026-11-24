@@ -12,6 +12,8 @@ const nav = [
   { to: '/linux', label: 'Linux' },
   { to: '/git', label: 'Git' },
   { to: '/hardware', label: 'Hardware' },
+  { to: '/dsa/algorithms', label: 'Algorithms' },
+  { to: '/repos', label: 'Repos' },
   { to: '/library', label: 'Library' },
   { to: '/certifications', label: 'Certifications' },
   { to: '/projects', label: 'Projects' },

@@ -1,0 +1,114 @@
+{
+  "id": "red-black-tree",
+  "summary": "A self-balancing binary search tree that colours every node red or black to keep tree height at most 2 log2(n + 1) with fewer rotations than an AVL tree.",
+  "intuition": "A red-black tree is an isometric encoding of a 2-3 (or 2-3-4) balanced multiway tree inside an ordinary binary tree: red edges glue two binary nodes together to form a 3-node, while black edges connect different levels. Requiring every root-to-null path to have the same number of black nodes and forbidding two consecutive red nodes ensures the longest path is at most twice the shortest path. Because its balance rule is looser than AVL's, inserts and deletes need at most O(1) amortised rotations—which is why C++ `std::map`, Java `TreeMap`, and the Linux kernel scheduler use it.",
+  "whenToUse": [
+    "You need an ordered map or set with guaranteed O(log n) worst-case insert, delete, and search under heavy mixed read/write workloads.",
+    "You want to understand the data structure powering `std::map`/`std::set` (C++), `TreeMap`/`TreeSet` (Java), and OS schedulers.",
+    "You want fewer rotations per mutation than an AVL tree while still keeping height O(log n)."
+  ],
+  "steps": [
+    "Give every node a colour (red or black) representing the link from its parent; treat null links as black and keep the root black.",
+    "Maintain three invariants (using Sedgewick's left-leaning form): no right-leaning red links, no node has two consecutive red links on the left, and every root-to-null path has the same black height.",
+    "Insert the new key as a standard BST leaf coloured red so the black height is preserved.",
+    "As recursion unwinds, if a node has a red right child and a black left child, left-rotate to make the red link lean left.",
+    "If a node has a red left child whose own left child is also red, right-rotate to balance the temporary 4-node.",
+    "If a node has both left and right children red, flip colours (children become black, node becomes red) to split the 4-node and push the red link up; finally force the root back to black."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)",
+    "note": "Height is strictly at most 2 * log2(n + 1). Standard red-black trees perform at most 2 rotations per insert and 3 per delete."
+  },
+  "code": {
+    "python": "class Node:\n    def __init__(self, val, red=True):\n        self.val = val\n        self.red = red\n        self.left = self.right = None\n\ndef is_red(n):\n    return n is not None and n.red\n\ndef rotate_left(h):\n    x = h.right\n    h.right = x.left\n    x.left = h\n    x.red = h.red\n    h.red = True\n    return x\n\ndef rotate_right(h):\n    x = h.left\n    h.left = x.right\n    x.right = h\n    x.red = h.red\n    h.red = True\n    return x\n\ndef flip_colors(h):\n    h.red = True\n    h.left.red = False\n    h.right.red = False\n\n# Left-leaning red-black tree (LLRB) insertion\ndef _insert(h, key):\n    if h is None:\n        return Node(key, True)\n    if key < h.val:\n        h.left = _insert(h.left, key)\n    elif key > h.val:\n        h.right = _insert(h.right, key)\n    if is_red(h.right) and not is_red(h.left):\n        h = rotate_left(h)\n    if is_red(h.left) and is_red(h.left.left):\n        h = rotate_right(h)\n    if is_red(h.left) and is_red(h.right):\n        flip_colors(h)\n    return h\n\ndef insert(root, key):\n    root = _insert(root, key)\n    root.red = False  # root is always black\n    return root\n\ndef contains(root, key):\n    cur = root\n    while cur:\n        if key == cur.val: return True\n        cur = cur.left if key < cur.val else cur.right\n    return False\n\ndef black_height(root):\n    bh, cur = 0, root\n    while cur:\n        if not cur.red: bh += 1\n        cur = cur.left\n    return bh\n\ndef inorder(u, out):\n    if not u: return\n    inorder(u.left, out)\n    out.append(u.val)\n    inorder(u.right, out)\n\nroot = None\nfor x in [10, 20, 30, 40, 50, 25]:\n    root = insert(root, x)\nprint(root.val, black_height(root), contains(root, 25), contains(root, 35))\nout = []\ninorder(root, out)\nprint(\" \".join(map(str, out)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int val;\n    bool red;\n    unique_ptr<Node> left, right;\n    Node(int v, bool r = true) : val(v), red(r) {}\n};\n\nbool isRed(const unique_ptr<Node>& n) { return n && n->red; }\n\nunique_ptr<Node> rotateLeft(unique_ptr<Node> h) {\n    auto x = move(h->right);\n    h->right = move(x->left);\n    x->red = h->red;\n    h->red = true;\n    x->left = move(h);\n    return x;\n}\n\nunique_ptr<Node> rotateRight(unique_ptr<Node> h) {\n    auto x = move(h->left);\n    h->left = move(x->right);\n    x->red = h->red;\n    h->red = true;\n    x->right = move(h);\n    return x;\n}\n\nvoid flipColors(Node* h) {\n    h->red = true;\n    h->left->red = false;\n    h->right->red = false;\n}\n\n// Left-leaning red-black tree (LLRB) insertion\nunique_ptr<Node> insertRec(unique_ptr<Node> h, int key) {\n    if (!h) return make_unique<Node>(key, true);\n    if (key < h->val) h->left = insertRec(move(h->left), key);\n    else if (key > h->val) h->right = insertRec(move(h->right), key);\n    if (isRed(h->right) && !isRed(h->left)) h = rotateLeft(move(h));\n    if (isRed(h->left) && isRed(h->left->left)) h = rotateRight(move(h));\n    if (isRed(h->left) && isRed(h->right)) flipColors(h.get());\n    return h;\n}\n\nunique_ptr<Node> insertNode(unique_ptr<Node> root, int key) {\n    root = insertRec(move(root), key);\n    root->red = false; // root is always black\n    return root;\n}\n\nbool contains(const Node* cur, int key) {\n    while (cur) {\n        if (key == cur->val) return true;\n        cur = (key < cur->val) ? cur->left.get() : cur->right.get();\n    }\n    return false;\n}\n\nint blackHeight(const Node* cur) {\n    int bh = 0;\n    while (cur) { if (!cur->red) ++bh; cur = cur->left.get(); }\n    return bh;\n}\n\nvoid inorder(const Node* u, vector<int>& out) {\n    if (!u) return;\n    inorder(u->left.get(), out);\n    out.push_back(u->val);\n    inorder(u->right.get(), out);\n}\n\nint main() {\n    unique_ptr<Node> root;\n    for (int x : {10, 20, 30, 40, 50, 25}) root = insertNode(move(root), x);\n    cout << root->val << ' ' << blackHeight(root.get()) << ' '\n         << (contains(root.get(), 25) ? \"True\" : \"False\") << ' '\n         << (contains(root.get(), 35) ? \"True\" : \"False\") << '\\n';\n    vector<int> out;\n    inorder(root.get(), out);\n    for (size_t i = 0; i < out.size(); ++i) cout << (i ? \" \" : \"\") << out[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Node {\n        int val;\n        boolean red;\n        Node left, right;\n        Node(int val, boolean red) { this.val = val; this.red = red; }\n    }\n\n    static boolean isRed(Node n) { return n != null && n.red; }\n\n    static Node rotateLeft(Node h) {\n        Node x = h.right;\n        h.right = x.left;\n        x.left = h;\n        x.red = h.red;\n        h.red = true;\n        return x;\n    }\n\n    static Node rotateRight(Node h) {\n        Node x = h.left;\n        h.left = x.right;\n        x.right = h;\n        x.red = h.red;\n        h.red = true;\n        return x;\n    }\n\n    static void flipColors(Node h) {\n        h.red = true;\n        h.left.red = false;\n        h.right.red = false;\n    }\n\n    // Left-leaning red-black tree (LLRB) insertion\n    static Node insertRec(Node h, int key) {\n        if (h == null) return new Node(key, true);\n        if (key < h.val) h.left = insertRec(h.left, key);\n        else if (key > h.val) h.right = insertRec(h.right, key);\n        if (isRed(h.right) && !isRed(h.left)) h = rotateLeft(h);\n        if (isRed(h.left) && isRed(h.left.left)) h = rotateRight(h);\n        if (isRed(h.left) && isRed(h.right)) flipColors(h);\n        return h;\n    }\n\n    static Node insert(Node root, int key) {\n        root = insertRec(root, key);\n        root.red = false; // root is always black\n        return root;\n    }\n\n    static boolean contains(Node cur, int key) {\n        while (cur != null) {\n            if (key == cur.val) return true;\n            cur = (key < cur.val) ? cur.left : cur.right;\n        }\n        return false;\n    }\n\n    static int blackHeight(Node cur) {\n        int bh = 0;\n        while (cur != null) { if (!cur.red) bh++; cur = cur.left; }\n        return bh;\n    }\n\n    static void inorder(Node u, List<Integer> out) {\n        if (u == null) return;\n        inorder(u.left, out);\n        out.add(u.val);\n        inorder(u.right, out);\n    }\n\n    static String show(boolean b) { return b ? \"True\" : \"False\"; }\n\n    public static void main(String[] args) {\n        Node root = null;\n        for (int x : new int[]{10, 20, 30, 40, 50, 25}) root = insert(root, x);\n        System.out.println(root.val + \" \" + blackHeight(root) + \" \" + show(contains(root, 25)) + \" \" + show(contains(root, 35)));\n        List<Integer> out = new ArrayList<>();\n        inorder(root, out);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < out.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(out.get(i));\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class Node {\n  constructor(val, red = true) {\n    this.val = val;\n    this.red = red;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nconst isRed = (n) => n !== null && n.red;\n\nfunction rotateLeft(h) {\n  const x = h.right;\n  h.right = x.left;\n  x.left = h;\n  x.red = h.red;\n  h.red = true;\n  return x;\n}\n\nfunction rotateRight(h) {\n  const x = h.left;\n  h.left = x.right;\n  x.right = h;\n  x.red = h.red;\n  h.red = true;\n  return x;\n}\n\nfunction flipColors(h) {\n  h.red = true;\n  h.left.red = false;\n  h.right.red = false;\n}\n\n// Left-leaning red-black tree (LLRB) insertion\nfunction insertRec(h, key) {\n  if (!h) return new Node(key, true);\n  if (key < h.val) h.left = insertRec(h.left, key);\n  else if (key > h.val) h.right = insertRec(h.right, key);\n  if (isRed(h.right) && !isRed(h.left)) h = rotateLeft(h);\n  if (isRed(h.left) && isRed(h.left.left)) h = rotateRight(h);\n  if (isRed(h.left) && isRed(h.right)) flipColors(h);\n  return h;\n}\n\nfunction insert(root, key) {\n  root = insertRec(root, key);\n  root.red = false; // root is always black\n  return root;\n}\n\nfunction contains(cur, key) {\n  while (cur) {\n    if (key === cur.val) return true;\n    cur = key < cur.val ? cur.left : cur.right;\n  }\n  return false;\n}\n\nfunction blackHeight(cur) {\n  let bh = 0;\n  while (cur) { if (!cur.red) bh++; cur = cur.left; }\n  return bh;\n}\n\nfunction inorder(u, out = []) {\n  if (!u) return out;\n  inorder(u.left, out);\n  out.push(u.val);\n  inorder(u.right, out);\n  return out;\n}\n\nlet root = null;\nfor (const x of [10, 20, 30, 40, 50, 25]) root = insert(root, x);\nconst show = (b) => (b ? 'True' : 'False');\nconsole.log(root.val, blackHeight(root), show(contains(root, 25)), show(contains(root, 35)));\nconsole.log(inorder(root).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Node struct {\n\tval         int\n\tred         bool\n\tleft, right *Node\n}\n\nfunc isRed(n *Node) bool { return n != nil && n.red }\n\nfunc rotateLeft(h *Node) *Node {\n\tx := h.right\n\th.right = x.left\n\tx.left = h\n\tx.red = h.red\n\th.red = true\n\treturn x\n}\n\nfunc rotateRight(h *Node) *Node {\n\tx := h.left\n\th.left = x.right\n\tx.right = h\n\tx.red = h.red\n\th.red = true\n\treturn x\n}\n\nfunc flipColors(h *Node) {\n\th.red = true\n\th.left.red = false\n\th.right.red = false\n}\n\n// Left-leaning red-black tree (LLRB) insertion\nfunc insertRec(h *Node, key int) *Node {\n\tif h == nil {\n\t\treturn &Node{val: key, red: true}\n\t}\n\tif key < h.val {\n\t\th.left = insertRec(h.left, key)\n\t} else if key > h.val {\n\t\th.right = insertRec(h.right, key)\n\t}\n\tif isRed(h.right) && !isRed(h.left) {\n\t\th = rotateLeft(h)\n\t}\n\tif isRed(h.left) && isRed(h.left.left) {\n\t\th = rotateRight(h)\n\t}\n\tif isRed(h.left) && isRed(h.right) {\n\t\tflipColors(h)\n\t}\n\treturn h\n}\n\nfunc insert(root *Node, key int) *Node {\n\troot = insertRec(root, key)\n\troot.red = false // root is always black\n\treturn root\n}\n\nfunc contains(cur *Node, key int) bool {\n\tfor cur != nil {\n\t\tif key == cur.val {\n\t\t\treturn true\n\t\t}\n\t\tif key < cur.val {\n\t\t\tcur = cur.left\n\t\t} else {\n\t\t\tcur = cur.right\n\t\t}\n\t}\n\treturn false\n}\n\nfunc blackHeight(cur *Node) int {\n\tbh := 0\n\tfor cur != nil {\n\t\tif !cur.red {\n\t\t\tbh++\n\t\t}\n\t\tcur = cur.left\n\t}\n\treturn bh\n}\n\nfunc inorder(u *Node, out *[]int) {\n\tif u == nil {\n\t\treturn\n\t}\n\tinorder(u.left, out)\n\t*out = append(*out, u.val)\n\tinorder(u.right, out)\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\tvar root *Node\n\tfor _, x := range []int{10, 20, 30, 40, 50, 25} {\n\t\troot = insert(root, x)\n\t}\n\tfmt.Println(root.val, blackHeight(root), show(contains(root, 25)), show(contains(root, 35)))\n\tvar out []int\n\tinorder(root, &out)\n\tparts := make([]string, len(out))\n\tfor i, v := range out {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "struct Node {\n    val: i32,\n    red: bool,\n    left: Option<Box<Node>>,\n    right: Option<Box<Node>>,\n}\n\nfn is_red(n: &Option<Box<Node>>) -> bool {\n    n.as_ref().map_or(false, |x| x.red)\n}\n\nfn rotate_left(mut h: Box<Node>) -> Box<Node> {\n    let mut x = h.right.take().unwrap();\n    h.right = x.left.take();\n    x.red = h.red;\n    h.red = true;\n    x.left = Some(h);\n    x\n}\n\nfn rotate_right(mut h: Box<Node>) -> Box<Node> {\n    let mut x = h.left.take().unwrap();\n    h.left = x.right.take();\n    x.red = h.red;\n    h.red = true;\n    x.right = Some(h);\n    x\n}\n\nfn flip_colors(h: &mut Box<Node>) {\n    h.red = true;\n    h.left.as_mut().unwrap().red = false;\n    h.right.as_mut().unwrap().red = false;\n}\n\n// Left-leaning red-black tree (LLRB) insertion\nfn insert_rec(node: Option<Box<Node>>, key: i32) -> Box<Node> {\n    let mut h = match node {\n        None => return Box::new(Node { val: key, red: true, left: None, right: None }),\n        Some(n) => n,\n    };\n    if key < h.val {\n        h.left = Some(insert_rec(h.left, key));\n    } else if key > h.val {\n        h.right = Some(insert_rec(h.right, key));\n    }\n    if is_red(&h.right) && !is_red(&h.left) {\n        h = rotate_left(h);\n    }\n    if is_red(&h.left) && is_red(&h.left.as_ref().unwrap().left) {\n        h = rotate_right(h);\n    }\n    if is_red(&h.left) && is_red(&h.right) {\n        flip_colors(&mut h);\n    }\n    h\n}\n\nfn insert(root: Option<Box<Node>>, key: i32) -> Box<Node> {\n    let mut r = insert_rec(root, key);\n    r.red = false; // root is always black\n    r\n}\n\nfn contains(mut cur: &Option<Box<Node>>, key: i32) -> bool {\n    while let Some(n) = cur {\n        if key == n.val { return true; }\n        cur = if key < n.val { &n.left } else { &n.right };\n    }\n    false\n}\n\nfn black_height(mut cur: &Option<Box<Node>>) -> i32 {\n    let mut bh = 0;\n    while let Some(n) = cur {\n        if !n.red { bh += 1; }\n        cur = &n.left;\n    }\n    bh\n}\n\nfn inorder(u: &Option<Box<Node>>, out: &mut Vec<i32>) {\n    if let Some(n) = u {\n        inorder(&n.left, out);\n        out.push(n.val);\n        inorder(&n.right, out);\n    }\n}\n\nfn main() {\n    let mut root: Option<Box<Node>> = None;\n    for x in [10, 20, 30, 40, 50, 25] {\n        root = Some(insert(root, x));\n    }\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    println!(\"{} {} {} {}\", root.as_ref().unwrap().val, black_height(&root), show(contains(&root, 25)), show(contains(&root, 35)));\n    let mut out = Vec::new();\n    inorder(&root, &mut out);\n    let s: Vec<String> = out.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", s.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "The standard library does not include a red-black tree; use `sortedcontainers` in production or LLRB when implementing one for study.",
+    "cpp": "`std::map`, `std::set`, `std::multimap`, and `std::multiset` are all backed by red-black trees in GCC libstdc++, Clang libc++, and MSVC STL.",
+    "java": "`java.util.TreeMap` and `java.util.TreeSet` are classic CLRS-style red-black trees; `HashMap` also treeifies long collision buckets into red-black trees.",
+    "javascript": "No built-in red-black tree exists in JavaScript; LLRB avoids parent pointers and fits in ~50 lines when an ordered map is required.",
+    "go": "Go's standard library intentionally omits a balanced tree; LLRB's recursive return-root style fits Go cleanly without parent pointers.",
+    "rust": "Rust's standard `BTreeMap` chose a B-tree over a red-black tree for better CPU cache locality, while LLRB with `Box<Node>` lets you write a safe red-black tree with zero `unsafe`."
+  },
+  "pitfalls": [
+    "Forgetting to recolour the root black after every insert (a colour flip at the root leaves it red, breaking the root-black invariant).",
+    "Checking the three LLRB fixup `if` statements with `else if` instead of three independent `if` statements—all three can legitimately trigger in sequence on a single node.",
+    "Forgetting to copy `h.red` to the newly promoted node `x` during a rotation (`x.red = h.red; h.red = true`), which corrupts the black height.",
+    "Attempting to implement full CLRS parent-pointer deletion from memory during a contest instead of using `std::set`/`TreeMap` or a treap."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Balanced Search Trees",
+      "part": "Section 3.3, 2-3 Search Trees and Left-Leaning Red-Black BSTs",
+      "url": "https://algs4.cs.princeton.edu/33balanced/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Red-Black Tree Visualisation",
+      "part": "Interactive red-black insertion, recolouring, and rotation animations",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/RedBlack.html",
+      "by": "David Galles (USFCA)"
+    },
+    {
+      "kind": "watch",
+      "title": "Red-black trees in 4 minutes — Intro",
+      "part": "Intuition behind the colour rules, rotations, and recolouring cases",
+      "url": "https://www.youtube.com/watch?v=qvZGUFHWChY",
+      "by": "Michael Sambol"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 4.2, Set structures (balanced binary search trees in practice)",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Contains Duplicate III",
+      "url": "https://leetcode.com/problems/contains-duplicate-iii/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "My Calendar I",
+      "url": "https://leetcode.com/problems/my-calendar-i/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Concert Tickets",
+      "url": "https://cses.fi/problemset/task/1091",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Traffic Lights",
+      "url": "https://cses.fi/problemset/task/1163",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Count of Range Sum",
+      "url": "https://leetcode.com/problems/count-of-range-sum/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "bst",
+    "avl-tree",
+    "tree-traversal"
+  ]
+}

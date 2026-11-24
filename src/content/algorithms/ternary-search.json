@@ -1,0 +1,113 @@
+{
+  "id": "ternary-search",
+  "summary": "Finds the minimum or maximum of a unimodal function by probing two interior points per step and discarding one third of the search interval.",
+  "intuition": "Binary search needs a function that only rises or only falls, so it cannot directly locate the peak of a hill where the slope changes sign once. Ternary search evaluates two interior points m1 < m2 inside [lo, hi]: when maximizing, if f(m1) < f(m2) the peak cannot lie to the left of m1 because the curve is still climbing there, so you drop [lo, m1]. Each step cuts the remaining interval to two thirds of its width, zooming in on the optimum in logarithmic evaluations.",
+  "whenToUse": [
+    "You need to maximize or minimize a strictly unimodal function (single peak or single valley, such as any strictly convex or concave cost) without a closed-form derivative.",
+    "The domain is continuous (e.g. finding the point on a line or circle that minimizes a sum of distances or travel times).",
+    "You have a unimodal array or discrete integer objective over a large range where evaluating f(x) is fast.",
+    "Computing a derivative is awkward or noisy, while comparing two function values f(m1) and f(m2) is straightforward."
+  ],
+  "steps": [
+    "Verify that f(x) is strictly unimodal on [lo, hi] — it has no flat plateaus away from the optimum and only one local extremum.",
+    "For a continuous domain, loop for a fixed number of iterations (typically 80–100) rather than comparing hi - lo against epsilon.",
+    "Compute the two trisection points m1 = lo + (hi - lo) / 3 and m2 = hi - (hi - lo) / 3.",
+    "When maximizing, if f(m1) < f(m2) set lo = m1 (discard the left third); otherwise set hi = m2 (discard the right third). Reverse the inequality when minimizing.",
+    "For discrete integer domains, stop the loop when hi - lo < 3 and check the remaining 2 or 3 integers directly to pick the exact optimum."
+  ],
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(1)",
+    "note": "Takes O(log_{3/2}((hi - lo) / eps)) evaluations of f; on integers, binary search on the finite difference f(m) < f(m + 1) uses fewer evaluations per reduction."
+  },
+  "code": {
+    "python": "def ternary_max_continuous(f, lo, hi, iters=100):\n    \"\"\"Approximate x in [lo, hi] maximizing unimodal f(x).\"\"\"\n    for _ in range(iters):\n        m1 = lo + (hi - lo) / 3.0\n        m2 = hi - (hi - lo) / 3.0\n        if f(m1) < f(m2):\n            lo = m1     # peak cannot be left of m1\n        else:\n            hi = m2     # peak cannot be right of m2\n    return (lo + hi) / 2.0\n\ndef ternary_peak_index(a):\n    \"\"\"Index of the maximum element in a strictly unimodal array.\"\"\"\n    lo, hi = 0, len(a) - 1\n    while hi - lo >= 3:                 # stop once <= 3 candidates remain\n        m1 = lo + (hi - lo) // 3\n        m2 = hi - (hi - lo) // 3\n        if a[m1] < a[m2]:\n            lo = m1\n        else:\n            hi = m2\n    return max(range(lo, hi + 1), key=lambda i: a[i])\n\nf = lambda x: -((x - 3.5) ** 2) + 12.0\nx_best = ternary_max_continuous(f, -10.0, 10.0)\nprint(f\"{x_best:.4f} {f(x_best):.4f}\")  # 3.5000 12.0000\na = [1, 4, 9, 15, 22, 18, 11, 5, 2]\np = ternary_peak_index(a)\nprint(p, a[p])                          # 4 22\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Approximate x in [lo, hi] maximizing unimodal f(x).\ndouble ternaryMaxContinuous(const function<double(double)>& f, double lo, double hi, int iters = 100) {\n    for (int i = 0; i < iters; i++) {\n        double m1 = lo + (hi - lo) / 3.0;\n        double m2 = hi - (hi - lo) / 3.0;\n        if (f(m1) < f(m2)) lo = m1;     // peak cannot be left of m1\n        else hi = m2;                   // peak cannot be right of m2\n    }\n    return (lo + hi) / 2.0;\n}\n\n// Index of the maximum element in a strictly unimodal array.\nint ternaryPeakIndex(const vector<int>& a) {\n    int lo = 0, hi = (int)a.size() - 1;\n    while (hi - lo >= 3) {              // finish the final <= 3 elements linearly\n        int m1 = lo + (hi - lo) / 3;\n        int m2 = hi - (hi - lo) / 3;\n        if (a[m1] < a[m2]) lo = m1;\n        else hi = m2;\n    }\n    int best = lo;\n    for (int i = lo + 1; i <= hi; i++) {\n        if (a[i] > a[best]) best = i;\n    }\n    return best;\n}\n\nint main() {\n    auto f = [](double x) { return -(x - 3.5) * (x - 3.5) + 12.0; };\n    double xBest = ternaryMaxContinuous(f, -10.0, 10.0);\n    cout << fixed << setprecision(4) << xBest << ' ' << f(xBest) << '\\n'; // 3.5000 12.0000\n    vector<int> a = {1, 4, 9, 15, 22, 18, 11, 5, 2};\n    int p = ternaryPeakIndex(a);\n    cout << p << ' ' << a[p] << '\\n';                                     // 4 22\n}\n",
+    "java": "import java.util.Locale;\nimport java.util.function.DoubleUnaryOperator;\n\npublic class Main {\n    // Approximate x in [lo, hi] maximizing unimodal f(x).\n    static double ternaryMaxContinuous(DoubleUnaryOperator f, double lo, double hi, int iters) {\n        for (int i = 0; i < iters; i++) {\n            double m1 = lo + (hi - lo) / 3.0;\n            double m2 = hi - (hi - lo) / 3.0;\n            if (f.applyAsDouble(m1) < f.applyAsDouble(m2)) lo = m1;\n            else hi = m2;\n        }\n        return (lo + hi) / 2.0;\n    }\n\n    // Index of the maximum element in a strictly unimodal array.\n    static int ternaryPeakIndex(int[] a) {\n        int lo = 0, hi = a.length - 1;\n        while (hi - lo >= 3) { // finish the final <= 3 elements linearly\n            int m1 = lo + (hi - lo) / 3;\n            int m2 = hi - (hi - lo) / 3;\n            if (a[m1] < a[m2]) lo = m1;\n            else hi = m2;\n        }\n        int best = lo;\n        for (int i = lo + 1; i <= hi; i++) {\n            if (a[i] > a[best]) best = i;\n        }\n        return best;\n    }\n\n    public static void main(String[] args) {\n        DoubleUnaryOperator f = x -> -(x - 3.5) * (x - 3.5) + 12.0;\n        double xBest = ternaryMaxContinuous(f, -10.0, 10.0, 100);\n        System.out.printf(Locale.US, \"%.4f %.4f%n\", xBest, f.applyAsDouble(xBest)); // 3.5000 12.0000\n        int[] a = {1, 4, 9, 15, 22, 18, 11, 5, 2};\n        int p = ternaryPeakIndex(a);\n        System.out.println(p + \" \" + a[p]);                                          // 4 22\n    }\n}\n",
+    "javascript": "// Approximate x in [lo, hi] maximizing unimodal f(x).\nfunction ternaryMaxContinuous(f, lo, hi, iters = 100) {\n  for (let i = 0; i < iters; i++) {\n    const m1 = lo + (hi - lo) / 3;\n    const m2 = hi - (hi - lo) / 3;\n    if (f(m1) < f(m2)) lo = m1; // peak cannot be left of m1\n    else hi = m2;               // peak cannot be right of m2\n  }\n  return (lo + hi) / 2;\n}\n\n// Index of the maximum element in a strictly unimodal array.\nfunction ternaryPeakIndex(a) {\n  let lo = 0, hi = a.length - 1;\n  while (hi - lo >= 3) {        // finish the final <= 3 elements linearly\n    const m1 = lo + Math.floor((hi - lo) / 3);\n    const m2 = hi - Math.floor((hi - lo) / 3);\n    if (a[m1] < a[m2]) lo = m1;\n    else hi = m2;\n  }\n  let best = lo;\n  for (let i = lo + 1; i <= hi; i++) {\n    if (a[i] > a[best]) best = i;\n  }\n  return best;\n}\n\nconst f = (x) => -((x - 3.5) ** 2) + 12.0;\nconst xBest = ternaryMaxContinuous(f, -10.0, 10.0);\nconsole.log(`${xBest.toFixed(4)} ${f(xBest).toFixed(4)}`); // 3.5000 12.0000\nconst a = [1, 4, 9, 15, 22, 18, 11, 5, 2];\nconst p = ternaryPeakIndex(a);\nconsole.log(p, a[p]);                                       // 4 22\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// ternaryMaxContinuous approximates x in [lo, hi] maximizing unimodal f(x).\nfunc ternaryMaxContinuous(f func(float64) float64, lo, hi float64, iters int) float64 {\n\tfor i := 0; i < iters; i++ {\n\t\tm1 := lo + (hi-lo)/3.0\n\t\tm2 := hi - (hi-lo)/3.0\n\t\tif f(m1) < f(m2) {\n\t\t\tlo = m1\n\t\t} else {\n\t\t\thi = m2\n\t\t}\n\t}\n\treturn (lo + hi) / 2.0\n}\n\n// ternaryPeakIndex returns the index of the maximum in a strictly unimodal slice.\nfunc ternaryPeakIndex(a []int) int {\n\tlo, hi := 0, len(a)-1\n\tfor hi-lo >= 3 { // finish the final <= 3 elements linearly\n\t\tm1 := lo + (hi-lo)/3\n\t\tm2 := hi - (hi-lo)/3\n\t\tif a[m1] < a[m2] {\n\t\t\tlo = m1\n\t\t} else {\n\t\t\thi = m2\n\t\t}\n\t}\n\tbest := lo\n\tfor i := lo + 1; i <= hi; i++ {\n\t\tif a[i] > a[best] {\n\t\t\tbest = i\n\t\t}\n\t}\n\treturn best\n}\n\nfunc main() {\n\tf := func(x float64) float64 { return -(x-3.5)*(x-3.5) + 12.0 }\n\txBest := ternaryMaxContinuous(f, -10.0, 10.0, 100)\n\tfmt.Printf(\"%.4f %.4f\\n\", xBest, f(xBest)) // 3.5000 12.0000\n\ta := []int{1, 4, 9, 15, 22, 18, 11, 5, 2}\n\tp := ternaryPeakIndex(a)\n\tfmt.Println(p, a[p]) // 4 22\n}\n",
+    "rust": "/// Approximate x in [lo, hi] maximizing unimodal f(x).\nfn ternary_max_continuous<F: Fn(f64) -> f64>(f: F, mut lo: f64, mut hi: f64, iters: usize) -> f64 {\n    for _ in 0..iters {\n        let m1 = lo + (hi - lo) / 3.0;\n        let m2 = hi - (hi - lo) / 3.0;\n        if f(m1) < f(m2) {\n            lo = m1;\n        } else {\n            hi = m2;\n        }\n    }\n    (lo + hi) / 2.0\n}\n\n/// Index of the maximum element in a strictly unimodal slice.\nfn ternary_peak_index(a: &[i32]) -> usize {\n    let (mut lo, mut hi) = (0usize, a.len() - 1);\n    while hi - lo >= 3 { // finish the final <= 3 elements linearly\n        let m1 = lo + (hi - lo) / 3;\n        let m2 = hi - (hi - lo) / 3;\n        if a[m1] < a[m2] {\n            lo = m1;\n        } else {\n            hi = m2;\n        }\n    }\n    let mut best = lo;\n    for i in (lo + 1)..=hi {\n        if a[i] > a[best] {\n            best = i;\n        }\n    }\n    best\n}\n\nfn main() {\n    let f = |x: f64| -(x - 3.5) * (x - 3.5) + 12.0;\n    let x_best = ternary_max_continuous(f, -10.0, 10.0, 100);\n    println!(\"{:.4} {:.4}\", x_best, f(x_best)); // 3.5000 12.0000\n    let a = [1, 4, 9, 15, 22, 18, 11, 5, 2];\n    let p = ternary_peak_index(&a);\n    println!(\"{} {}\", p, a[p]);                  // 4 22\n}\n"
+  },
+  "langNotes": {
+    "python": "For continuous optimisation in production, `scipy.optimize.minimize_scalar` uses Brent's method, which reuses evaluations like golden-section search.",
+    "cpp": "Use `double` (or `long double` when tight 10^-12 precision is required) and a fixed iteration count of 100–200 to avoid infinite `while (hi - lo > eps)` loops.",
+    "java": "Pass `Locale.US` to `String.format`/`printf` so decimal points never render as commas on non-US locales.",
+    "javascript": "IEEE-754 doubles have 53 bits of significand (~15–17 decimal digits), so ~100 iterations of factor 2/3 reaches machine precision.",
+    "go": "Accepting `func(float64) float64` keeps continuous ternary search concise; for discrete arrays, binary searching `a[mid] < a[mid+1]` needs fewer lookups.",
+    "rust": "Use generic `F: Fn(f64) -> f64` for zero-overhead inlining of the objective closure, and check `hi - lo >= 3` before integer trisection."
+  },
+  "pitfalls": [
+    "Applying ternary search to a function with flat plateaus (`f(x) == f(y)` across a range): when `f(m1) == f(m2)`, you cannot tell which side the true optimum sits on, and discarding a third can throw away the answer.",
+    "Looping `while hi - lo > 1` on integers without switching to linear scan at `hi - lo < 3`: integer division makes `m1 == lo` and `m2 == hi`, looping forever.",
+    "Terminating a floating-point ternary search with `while hi - lo > 1e-12` when `lo` and `hi` are around `10^9`, where 1e-12 is smaller than floating-point spacing and the loop never ends.",
+    "Using ternary search on a sorted array for key lookup: it does 2 comparisons per 1/3 reduction (`2 * log_3(n) ≈ 1.26 log_2(n)`), which is strictly slower than binary search."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "CP-Algorithms: Ternary Search",
+      "part": "Continuous and discrete forms, proof of correctness, and caveats on plateaus",
+      "url": "https://cp-algorithms.com/num_methods/ternary_search.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 3.3, Finding the maximum value of a unimodal function",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Binary Search",
+      "part": "Comparing discrete ternary search with binary search on the difference f(m) < f(m+1)",
+      "url": "https://usaco.guide/silver/binary-search",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Wikipedia: Ternary search",
+      "part": "Algorithm derivation and golden-section search comparison",
+      "url": "https://en.wikipedia.org/wiki/Ternary_search",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Peak Index in a Mountain Array",
+      "url": "https://leetcode.com/problems/peak-index-in-a-mountain-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Best Position for a Service Centre",
+      "url": "https://leetcode.com/problems/best-position-for-a-service-centre/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Minimum Cost to Make Array Equal",
+      "url": "https://leetcode.com/problems/minimum-cost-to-make-array-equal/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Restorer Distance",
+      "url": "https://codeforces.com/problemset/problem/1355/E",
+      "site": "Codeforces",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Devu and his Brother",
+      "url": "https://codeforces.com/problemset/problem/439/D",
+      "site": "Codeforces",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "binary-search",
+    "binary-search-answer"
+  ]
+}

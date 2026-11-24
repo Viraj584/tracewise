@@ -1,0 +1,108 @@
+{
+  "id": "bubble-sort",
+  "summary": "Sorts an array in place by repeatedly stepping through adjacent pairs and swapping any pair that is out of order until a pass makes no swaps.",
+  "intuition": "Whenever two neighbours are out of order, swapping them removes one inversion without changing the relative order of equal values. One full left-to-right pass carries the largest remaining element all the way to the right edge like a bubble rising to the top, locking it into its final slot. Repeating passes over the shrinking unsorted prefix sorts the whole array, and an early-exit flag stops in O(n) as soon as a pass finishes with zero swaps.",
+  "whenToUse": [
+    "Teaching loop invariants, stability, and how adjacent swaps directly count inversions in a sequence.",
+    "Checking whether a very small array is already sorted while fixing a handful of adjacent inversions (though insertion sort is faster in practice).",
+    "Constrained settings where only adjacent-element comparisons and swaps are allowed.",
+    "Avoid for general sorting of large inputs: O(n^2) time makes it impractical beyond a few thousand elements."
+  ],
+  "steps": [
+    "Loop the unsorted upper boundary end from n - 1 down to 1; everything at indices > end is already in its final sorted place.",
+    "Set swapped = false before starting the pass.",
+    "Scan i from 0 to end - 1; if a[i] > a[i + 1], swap a[i] and a[i + 1] and set swapped = true (strict > keeps equal keys in original order).",
+    "After the inner loop finishes, if swapped is still false, no adjacent inversions remain so break early.",
+    "Otherwise repeat with end decremented by 1 until end reaches 0."
+  ],
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n^2)",
+    "worst": "O(n^2)",
+    "space": "O(1)",
+    "note": "Stable and in-place. O(n) best case requires the early-exit flag; total swaps always equal the array's inversion count."
+  },
+  "code": {
+    "python": "def bubble_sort(a):\n    \"\"\"Sort list `a` in place using bubble sort and return the number of swaps.\"\"\"\n    swaps = 0\n    for end in range(len(a) - 1, 0, -1):\n        swapped = False\n        for i in range(end):\n            if a[i] > a[i + 1]:             # strict '>' preserves stability\n                a[i], a[i + 1] = a[i + 1], a[i]\n                swaps += 1\n                swapped = True\n        if not swapped:                     # already sorted; exit in O(n)\n            break\n    return swaps\n\na = [5, 1, 4, 2, 8, 2]\ns1 = bubble_sort(a)\nprint(*a)                                   # 1 2 2 4 5 8\ns2 = bubble_sort([1, 2, 3, 4])\nprint(s1, s2)                               # 7 0\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Sort vector `a` in place using bubble sort and return the number of swaps.\nint bubbleSort(vector<int>& a) {\n    int swaps = 0;\n    for (int end = (int)a.size() - 1; end > 0; end--) {\n        bool swapped = false;\n        for (int i = 0; i < end; i++) {\n            if (a[i] > a[i + 1]) {          // strict '>' preserves stability\n                swap(a[i], a[i + 1]);\n                swaps++;\n                swapped = true;\n            }\n        }\n        if (!swapped) break;                // already sorted; exit early\n    }\n    return swaps;\n}\n\nint main() {\n    vector<int> a = {5, 1, 4, 2, 8, 2};\n    int s1 = bubbleSort(a);\n    for (size_t i = 0; i < a.size(); i++) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';                           // 1 2 2 4 5 8\n    vector<int> b = {1, 2, 3, 4};\n    int s2 = bubbleSort(b);\n    cout << s1 << ' ' << s2 << '\\n';        // 7 0\n}\n",
+    "java": "public class Main {\n    // Sort array `a` in place using bubble sort and return the number of swaps.\n    static int bubbleSort(int[] a) {\n        int swaps = 0;\n        for (int end = a.length - 1; end > 0; end--) {\n            boolean swapped = false;\n            for (int i = 0; i < end; i++) {\n                if (a[i] > a[i + 1]) {      // strict '>' preserves stability\n                    int tmp = a[i];\n                    a[i] = a[i + 1];\n                    a[i + 1] = tmp;\n                    swaps++;\n                    swapped = true;\n                }\n            }\n            if (!swapped) break;            // already sorted; exit early\n        }\n        return swaps;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {5, 1, 4, 2, 8, 2};\n        int s1 = bubbleSort(a);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < a.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a[i]);\n        }\n        System.out.println(sb.toString());  // 1 2 2 4 5 8\n        int s2 = bubbleSort(new int[]{1, 2, 3, 4});\n        System.out.println(s1 + \" \" + s2);  // 7 0\n    }\n}\n",
+    "javascript": "// Sort array `a` in place using bubble sort and return the number of swaps.\nfunction bubbleSort(a) {\n  let swaps = 0;\n  for (let end = a.length - 1; end > 0; end--) {\n    let swapped = false;\n    for (let i = 0; i < end; i++) {\n      if (a[i] > a[i + 1]) {                // strict '>' preserves stability\n        [a[i], a[i + 1]] = [a[i + 1], a[i]];\n        swaps++;\n        swapped = true;\n      }\n    }\n    if (!swapped) break;                    // already sorted; exit early\n  }\n  return swaps;\n}\n\nconst a = [5, 1, 4, 2, 8, 2];\nconst s1 = bubbleSort(a);\nconsole.log(a.join(' '));                   // 1 2 2 4 5 8\nconst s2 = bubbleSort([1, 2, 3, 4]);\nconsole.log(s1, s2);                        // 7 0\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// bubbleSort sorts slice `a` in place and returns the number of swaps performed.\nfunc bubbleSort(a []int) int {\n\tswaps := 0\n\tfor end := len(a) - 1; end > 0; end-- {\n\t\tswapped := false\n\t\tfor i := 0; i < end; i++ {\n\t\t\tif a[i] > a[i+1] { // strict '>' preserves stability\n\t\t\t\ta[i], a[i+1] = a[i+1], a[i]\n\t\t\t\tswaps++\n\t\t\t\tswapped = true\n\t\t\t}\n\t\t}\n\t\tif !swapped { // already sorted; exit early\n\t\t\tbreak\n\t\t}\n\t}\n\treturn swaps\n}\n\nfunc main() {\n\ta := []int{5, 1, 4, 2, 8, 2}\n\ts1 := bubbleSort(a)\n\tparts := make([]string, len(a))\n\tfor i, v := range a {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \")) // 1 2 2 4 5 8\n\ts2 := bubbleSort([]int{1, 2, 3, 4})\n\tfmt.Println(s1, s2)                   // 7 0\n}\n",
+    "rust": "/// Sort slice `a` in place using bubble sort and return the number of swaps.\nfn bubble_sort(a: &mut [i32]) -> usize {\n    let mut swaps = 0usize;\n    for end in (1..a.len()).rev() {\n        let mut swapped = false;\n        for i in 0..end {\n            if a[i] > a[i + 1] { // strict '>' preserves stability\n                a.swap(i, i + 1);\n                swaps += 1;\n                swapped = true;\n            }\n        }\n        if !swapped { // already sorted; exit early\n            break;\n        }\n    }\n    swaps\n}\n\nfn main() {\n    let mut a = [5, 1, 4, 2, 8, 2];\n    let s1 = bubble_sort(&mut a);\n    let out: Vec<String> = a.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", out.join(\" \")); // 1 2 2 4 5 8\n    let mut b = [1, 2, 3, 4];\n    let s2 = bubble_sort(&mut b);\n    println!(\"{} {}\", s1, s2);     // 7 0\n}\n"
+  },
+  "langNotes": {
+    "python": "In real Python code use `a.sort()` or `sorted(a)`, which run Timsort in C (stable, O(n log n) worst case, O(n) on already-sorted data).",
+    "cpp": "Use `std::sort` (introsort) or `std::stable_sort` in production; `std::swap` handles adjacent swaps cleanly without a temporary variable.",
+    "java": "Use `Arrays.sort` (Dual-Pivot Quicksort for primitives, Timsort for objects) instead of hand-rolled quadratic sorts.",
+    "javascript": "Destructuring swap `[a[i], a[i + 1]] = [a[i + 1], a[i]]` is concise, though a temp variable avoids allocating a short-lived array in tight loops.",
+    "go": "Use `slices.Sort(a)` (pdqsort) or `slices.SortStableFunc` in real Go code; Go supports simultaneous tuple swap `a[i], a[i+1] = a[i+1], a[i]`.",
+    "rust": "Use `a.swap(i, i + 1)` rather than indexing twice with a temp, and reach for `a.sort()` (drift sort / merge sort) or `a.sort_unstable()` in real code."
+  },
+  "pitfalls": [
+    "Using `>=` instead of `>` when comparing neighbours, which swaps equal elements, breaks stability, and wastes work.",
+    "Looping `i` up to `n - 1` instead of `end - 1`, reading `a[i + 1]` out of bounds or re-scanning the already-sorted suffix every pass.",
+    "Omitting the `swapped` early-exit flag, which degrades best-case runtime on sorted input from O(n) to O(n^2).",
+    "Assuming bubble sort is fast on 'nearly sorted' arrays with one small element at the very end (a 'turtle'): moving that one element left takes n - 1 full passes, whereas insertion sort fixes it in one."
+  ],
+  "learn": [
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Sorting",
+      "part": "Step through Bubble Sort and observe the sorted suffix growing from the right",
+      "url": "https://visualgo.net/en/sorting",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA: Comparison Sorting Algorithms",
+      "part": "Interactive step-by-step Bubble Sort animation",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html",
+      "by": "University of San Francisco"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 3.1, Sorting theory — bubble sort and inversions",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Introduction to Sorting",
+      "part": "Bronze module — elementary O(n^2) sorts vs library sorting",
+      "url": "https://usaco.guide/bronze/intro-sorting",
+      "by": "USACO Guide"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Height Checker",
+      "url": "https://leetcode.com/problems/height-checker/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Sort Colors",
+      "url": "https://leetcode.com/problems/sort-colors/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Sort an Array",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Distinct Numbers",
+      "url": "https://cses.fi/problemset/task/1621",
+      "site": "CSES",
+      "difficulty": "easy"
+    }
+  ],
+  "related": [
+    "selection-sort",
+    "insertion-sort",
+    "merge-sort"
+  ]
+}

@@ -1,0 +1,1226 @@
+{
+  "sections": [
+    {
+      "id": "official-skills",
+      "label": "Official skill libraries",
+      "blurb": "First-party skill catalogs, plugin marketplaces, and the package CLI maintained by Anthropic, OpenAI, and Vercel."
+    },
+    {
+      "id": "engineering-skills",
+      "label": "Engineering workflow skills",
+      "blurb": "Structured skill sets that enforce specs, test-driven development, systematic debugging, browser checks, and code review."
+    },
+    {
+      "id": "design-frontend-skills",
+      "label": "Design and frontend skills",
+      "blurb": "UI art direction, motion engineering, animation libraries, 3D scenes, and component system rules for coding agents."
+    },
+    {
+      "id": "platform-skills",
+      "label": "Platform vendor skills",
+      "blurb": "Official skills published by cloud, database, auth, and mobile vendors so agents generate current platform code."
+    },
+    {
+      "id": "science-domain-skills",
+      "label": "Science and domain skills",
+      "blurb": "Specialized procedural skill libraries for scientific computing, knowledge bases, and technical marketing."
+    },
+    {
+      "id": "mcp",
+      "label": "Model Context Protocol",
+      "blurb": "The MCP specification, reference servers, inspector tool, and widely used servers that connect agents to live systems."
+    },
+    {
+      "id": "curated-lists",
+      "label": "Curated lists and rules",
+      "blurb": "Community-maintained directories of skills, slash commands, hooks, and editor rule files for Claude Code and Cursor."
+    },
+    {
+      "id": "instruction-formats",
+      "label": "Agent instruction formats",
+      "blurb": "Open specifications defining how repositories describe project conventions and portable skill directories to any coding agent."
+    },
+    {
+      "id": "agent-frameworks",
+      "label": "Coding agents and frameworks",
+      "blurb": "Reference terminal agents and SDKs worth studying to understand tool loops, handoffs, typed outputs, and graph orchestration."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "anthropics/skills",
+      "name": "Anthropic Agent Skills",
+      "section": "official-skills",
+      "what": "Anthropic's reference collection of portable agent skills covering frontend UI craft, Office document generation, and MCP server authoring, with about 3.3M installs on skills.sh (Nov 2026). Studying its folders shows how concise SKILL.md files pair instructions with helper scripts.",
+      "howToUse": [
+        "Open `skills/frontend-design/SKILL.md` first to see how Anthropic structures YAML frontmatter and concise operational guidance.",
+        "Install a single skill across supported coding agents with `npx skills add anthropics/skills@frontend-design` or add the repo in Claude Code with `/plugin marketplace add anthropics/skills`.",
+        "Inspect the scripts inside `skills/docx/`, `skills/pdf/`, `skills/pptx/`, and `skills/xlsx/` to see how document-processing skills delegate formatting and validation to Python.",
+        "Use `skills/mcp-builder/` as a template when writing a new MCP server and adapt its directory layout for your own team skills."
+      ],
+      "bestFor": "Developers learning the canonical SKILL.md structure and adding official document or UI skills",
+      "install": "npx skills add anthropics/skills@frontend-design",
+      "highlights": [
+        "frontend-design",
+        "docx",
+        "pdf",
+        "pptx",
+        "mcp-builder"
+      ]
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "name": "Claude Plugins Official",
+      "section": "official-skills",
+      "what": "Anthropic's curated plugin marketplace for Claude Code bundling slash commands, specialized subagents, lifecycle hooks, and vetted MCP server integrations. Each plugin demonstrates how commands, hooks, and MCP configs compose into a single installable package.",
+      "howToUse": [
+        "Browse the `plugins/` directory to inspect `.claude-plugin/plugin.json` manifests alongside command and hook definitions.",
+        "Register the catalog inside Claude Code with `/plugin marketplace add anthropics/claude-plugins-official` or open `/plugin` and check the Discover tab.",
+        "Install workflow plugins such as `/plugin install code-review@claude-plugins-official` and `/plugin install feature-dev@claude-plugins-official`.",
+        "Install `hookify` and create `.claude/hookify.*.local.md` rules to block unsafe shell commands or enforce project checks automatically."
+      ],
+      "bestFor": "Claude Code users adding vetted workflows, safety hooks, and official MCP bundles",
+      "install": "/plugin marketplace add anthropics/claude-plugins-official",
+      "highlights": [
+        "code-review",
+        "feature-dev",
+        "hookify",
+        "plugin-dev",
+        "pr-review-toolkit"
+      ]
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "name": "Anthropic Knowledge Work Plugins",
+      "section": "official-skills",
+      "what": "Open-source role-specific plugins built for Claude Cowork and compatible agent harnesses, totaling about 140K installs on skills.sh (Nov 2026). Each plugin packages domain skills, slash commands, and MCP connector templates for product, data, and engineering teams.",
+      "howToUse": [
+        "Inspect a plugin folder such as `product-management/` or `data/` to see how `.claude-plugin/plugin.json`, `.mcp.json`, `commands/`, and `skills/` work together.",
+        "Install individual skills with `npx skills add anthropics/knowledge-work-plugins@data-visualization` or register the repo as a Claude plugin marketplace.",
+        "Connect the placeholder MCP entries in `.mcp.json` to your actual issue tracker, docs, or warehouse tools before running commands like `/write-spec` or `/roadmap-update`.",
+        "Fork a role folder and replace its templates with your organization's PRD, analytics, or runbook standards."
+      ],
+      "bestFor": "Product, analytics, and engineering teams standardizing recurring specs and reporting",
+      "install": "npx skills add anthropics/knowledge-work-plugins",
+      "highlights": [
+        "data-visualization",
+        "product-management",
+        "data",
+        "engineering",
+        "enterprise-search"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "name": "OpenAI Codex Skills",
+      "section": "official-skills",
+      "what": "OpenAI's official skills catalog for Codex CLI, IDE extensions, and compatible agents using progressive disclosure through SKILL.md packages. It provides reusable engineering workflows for git operations, CI debugging, documentation lookup, and creating new skills.",
+      "howToUse": [
+        "Open the `skills/` directory to compare system-level skills against curated workflow packages.",
+        "In Codex, invoke `@skill-installer` to pull packages from `openai/skills`, or install them into any agent with `npx skills add openai/skills`.",
+        "Run `@skill-creator` on a recurring local task to scaffold a new `SKILL.md` with proper trigger metadata and supporting scripts.",
+        "Keep project-specific skills under `.agents/skills/` in your repository so teammates share identical workflows."
+      ],
+      "bestFor": "Codex users and engineers building cross-agent SKILL.md workflows",
+      "install": "npx skills add openai/skills",
+      "highlights": [
+        "skill-creator",
+        "skill-installer",
+        "gh-fix-ci",
+        "openai-docs",
+        "linear"
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "name": "Vercel Agent Skills",
+      "section": "official-skills",
+      "what": "Vercel Engineering's official skill library encoding React and Next.js performance rules, UI accessibility audits, and deployment workflows, with about 3.4M installs on skills.sh (Nov 2026). It turns production frontend checklists into rules agents apply during generation and review.",
+      "howToUse": [
+        "Open `skills/react-best-practices/` to review the prioritized rule set covering waterfalls, bundle size, server performance, and re-renders.",
+        "Install the full pack with `npx skills add vercel-labs/agent-skills` or target one skill using `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`.",
+        "Ask your agent to audit an existing React route against `vercel-react-best-practices` and inspect each flagged waterfall or barrel import.",
+        "Run `web-design-guidelines` on completed UI pages to catch focus-state, semantic HTML, and reduced-motion omissions before opening a PR."
+      ],
+      "bestFor": "React and Next.js developers automating performance and UI quality reviews",
+      "install": "npx skills add vercel-labs/agent-skills",
+      "highlights": [
+        "vercel-react-best-practices",
+        "web-design-guidelines",
+        "vercel-composition-patterns",
+        "vercel-react-native-skills"
+      ]
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "name": "Vercel Skills CLI (skills.sh)",
+      "section": "official-skills",
+      "what": "The open-source `npx skills` package manager and CLI backing the skills.sh registry, with about 4.5M installs on skills.sh (Nov 2026). It installs any GitHub-hosted SKILL.md package across Claude Code, Cursor, Codex, Copilot, Windsurf, and other agents while tracking versions in `skills-lock.json`.",
+      "howToUse": [
+        "Search the live registry from your terminal with `npx skills find` to discover skills by stack or task.",
+        "Install the meta-skill itself with `npx skills add vercel-labs/skills@find-skills` so your agent knows how to search and install skills on demand.",
+        "Audit installed packages with `npx skills list` and keep them current via `npx skills update`.",
+        "Inspect `src/` in the repository to see how agent directory mappings and lockfile resolution work when targeting multiple harnesses."
+      ],
+      "bestFor": "Any developer managing agent skills across multiple editors and CLI agents",
+      "install": "npx skills add vercel-labs/skills@find-skills",
+      "highlights": [
+        "find-skills",
+        "npx skills add",
+        "npx skills find",
+        "skills-lock.json"
+      ]
+    },
+    {
+      "repo": "obra/superpowers",
+      "name": "Superpowers",
+      "section": "engineering-skills",
+      "what": "Jesse Vincent's structured software development methodology for coding agents, enforcing design clarification, task planning, strict red-green TDD, and isolated git worktrees. It stops agents from jumping straight into unverified edits on complex tasks.",
+      "howToUse": [
+        "Read `skills/brainstorming/SKILL.md` and `skills/systematic-debugging/SKILL.md` to understand the mandatory gating rules before running them.",
+        "Install in Claude Code with `/plugin marketplace add obra/superpowers` or across agents with `npx skills add obra/superpowers`.",
+        "Start a non-trivial feature by invoking `brainstorming`, then `writing-plans`, and let `using-git-worktrees` isolate the implementation branch.",
+        "Require `test-driven-development` and `verification-before-completion` on bug fixes so every change has a reproduced failing test and fresh passing evidence."
+      ],
+      "bestFor": "Engineers running autonomous multi-step feature builds and bug investigations",
+      "install": "npx skills add obra/superpowers",
+      "highlights": [
+        "systematic-debugging",
+        "brainstorming",
+        "test-driven-development",
+        "using-git-worktrees",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "repo": "mattpocock/skills",
+      "name": "Matt Pocock Skills",
+      "section": "engineering-skills",
+      "what": "Opinionated engineering skills exported from Matt Pocock's personal agent setup, totaling about 19.9M installs on skills.sh (Nov 2026) as the most-installed skill repo on the registry. Its signature workflow interviews you until every design ambiguity is resolved before writing PRDs and vertical-slice tests.",
+      "howToUse": [
+        "Install the collection with `npx skills add mattpocock/skills` or pull just the planning interview with `npx skills add mattpocock/skills@grill-me`.",
+        "Open `grill-me/SKILL.md` and `tdd/SKILL.md` to see how concise rules steer agent questioning and vertical-slice testing.",
+        "Run the full sequence on a new feature: interrogate requirements with `grill-me`, formalize scope with `write-a-prd`, and implement with `tdd`.",
+        "Pair `prd-to-issues` with your issue tracker to slice large specs into independent implementation tickets."
+      ],
+      "bestFor": "Engineers who want structured requirements interviews before any code is generated",
+      "install": "npx skills add mattpocock/skills",
+      "highlights": [
+        "grill-me",
+        "write-a-prd",
+        "tdd",
+        "prd-to-issues",
+        "improve-codebase-architecture"
+      ]
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "name": "Addy Osmani Agent Skills",
+      "section": "engineering-skills",
+      "what": "A full-lifecycle engineering skill suite covering specification, planning, building, verification, review, and shipping, with about 1.3M installs on skills.sh (Nov 2026). It encodes senior-engineer review axes and guardrails that keep diffs small and verified.",
+      "howToUse": [
+        "Open `skills/spec-driven-development/SKILL.md` and `skills/code-review-and-quality/SKILL.md` to see the lifecycle stages and review criteria.",
+        "Install all skills via `npx skills add addyosmani/agent-skills` or add a single skill with `npx skills add addyosmani/agent-skills --skill code-review-and-quality`.",
+        "Use `spec-driven-development` to produce a concrete spec with constraints and test boundaries before starting implementation.",
+        "Run `code-review-and-quality` and `verification-before-completion` on every pull request to enforce severity-labeled findings."
+      ],
+      "bestFor": "Teams wanting end-to-end SDLC guardrails across Claude Code, Cursor, and Codex",
+      "install": "npx skills add addyosmani/agent-skills",
+      "highlights": [
+        "code-review-and-quality",
+        "spec-driven-development",
+        "test-driven-development",
+        "systematic-debugging",
+        "shipping-and-launch"
+      ]
+    },
+    {
+      "repo": "wshobson/agents",
+      "name": "wshobson Agents Marketplace",
+      "section": "engineering-skills",
+      "what": "A modular multi-harness plugin and skill catalog with nearly a hundred listed skills across languages, backend architecture, security, and infrastructure, reaching about 1.7M installs on skills.sh (Nov 2026). Instead of imposing one workflow, it lets you install only the domain specialists a project needs.",
+      "howToUse": [
+        "Browse `plugins/` by domain (such as `plugins/javascript-typescript/` or `plugins/python-development/`) to pick only relevant modules.",
+        "Register the marketplace in Claude Code with `/plugin marketplace add wshobson/agents` or install individual skills via `npx skills add wshobson/agents@typescript-advanced-types`.",
+        "Install a focused bundle such as `/plugin install python-development` rather than loading every agent into context.",
+        "Review the Markdown generator setup in the repo to adapt specialist prompts for Cursor, Codex, or Copilot."
+      ],
+      "bestFor": "Developers picking targeted language and architecture specialists per repository",
+      "install": "npx skills add wshobson/agents@typescript-advanced-types",
+      "highlights": [
+        "typescript-advanced-types",
+        "python-testing-patterns",
+        "async-python-patterns",
+        "api-design-principles",
+        "architecture-patterns"
+      ]
+    },
+    {
+      "repo": "affaan-m/ecc",
+      "name": "ECC (Agent Harness System)",
+      "section": "engineering-skills",
+      "what": "An agent harness optimization library packaging over a hundred engineering, security, TDD, and memory skills, with about 1.4M installs on skills.sh (Nov 2026). It organizes sessions around a plan, test, implement, review, verify, and retain loop with built-in security checks.",
+      "howToUse": [
+        "Start by reading `skills/security-review/SKILL.md` and `skills/tdd-workflow/SKILL.md` to see how severity gates and 80% coverage thresholds are defined.",
+        "Install specific skills with `npx skills add affaan-m/ecc@security-review` or pull the full repository into your agent setup.",
+        "Trigger `security-review` whenever editing auth flows, SQL queries, file uploads, or payment handlers so critical findings block merge.",
+        "Enable the continuous-learning skills selectively to capture recurring codebase fixes into project-scoped notes."
+      ],
+      "bestFor": "Engineers building repeatable security, TDD, and session-memory loops",
+      "install": "npx skills add affaan-m/ecc@security-review",
+      "highlights": [
+        "security-review",
+        "tdd-workflow",
+        "continuous-learning",
+        "verification-loop",
+        "backend-patterns"
+      ]
+    },
+    {
+      "repo": "samber/cc-skills-golang",
+      "name": "Golang Agent Skills (samber)",
+      "section": "engineering-skills",
+      "what": "Hugo Samber's collection of 41 atomic Go engineering skills covering idiomatic style, error wrapping, concurrency safety, performance profiling, and security auditing, with about 1.7M installs on skills.sh (Nov 2026). It prevents common LLM Go mistakes like swallowed errors and data races.",
+      "howToUse": [
+        "Browse the skill directories to inspect `golang-code-style`, `golang-safety`, and `golang-security` rules.",
+        "Install the full Go pack with `npx skills add samber/cc-skills-golang` or install single skills like `npx skills add samber/cc-skills-golang@golang-safety`.",
+        "Run `golang-security` alongside `govulncheck` and `go test -race ./...` when reviewing HTTP handlers and database layers.",
+        "Use `golang-performance` before benchmarking hot loops to guide allocation reduction and escape-analysis checks."
+      ],
+      "bestFor": "Go developers enforcing idiomatic error handling, safety, and concurrency rules",
+      "install": "npx skills add samber/cc-skills-golang",
+      "highlights": [
+        "golang-code-style",
+        "golang-safety",
+        "golang-performance",
+        "golang-security",
+        "golang-design-patterns"
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-browser",
+      "name": "Vercel Agent Browser",
+      "section": "engineering-skills",
+      "what": "A native Rust headless-browser CLI and companion agent skill built by Vercel Labs so coding agents can inspect and drive web pages through compact accessibility-tree references, with about 1.6M installs on skills.sh (Nov 2026). Using short element refs avoids brittle CSS selectors and bloated DOM dumps.",
+      "howToUse": [
+        "Install the CLI globally with `npm install -g agent-browser` and add its skill with `npx skills add vercel-labs/agent-browser`.",
+        "Run `agent-browser open http://localhost:5173` followed by `agent-browser snapshot -i` to see interactive elements labeled as `@e1`, `@e2`, and so on.",
+        "Drive forms and navigation using commands like `agent-browser click @e3` and capture verification screenshots with `agent-browser screenshot`.",
+        "Include `agent-browser` in your verification instructions so agents test live UI flows before reporting a frontend task complete."
+      ],
+      "bestFor": "Frontend and full-stack developers giving CLI agents fast browser verification",
+      "install": "npx skills add vercel-labs/agent-browser",
+      "highlights": [
+        "agent-browser",
+        "accessibility-tree snapshots",
+        "element reference clicks (@e1)",
+        "headless Chrome CDP driver"
+      ]
+    },
+    {
+      "repo": "addyosmani/web-quality-skills",
+      "name": "Web Quality Skills",
+      "section": "engineering-skills",
+      "what": "Addy Osmani's measurement-first web auditing skills for Core Web Vitals, WCAG 2.2 accessibility, technical SEO, and Lighthouse checks, with about 204K installs on skills.sh (Nov 2026). It teaches agents to diagnose real bottlenecks with metrics rather than guessing optimizations.",
+      "howToUse": [
+        "Open `skills/accessibility/SKILL.md` and `skills/core-web-vitals/SKILL.md` to review the concrete thresholds and WCAG 2.2 checklist.",
+        "Install the pack with `npx skills add addyosmani/web-quality-skills`.",
+        "Ask your agent to run `web-quality-audit` against a local build and prioritize fixes for LCP, INP, CLS, and keyboard navigation.",
+        "Re-run Lighthouse or Playwright accessibility checks after applying changes to confirm measurable improvements."
+      ],
+      "bestFor": "Web engineers auditing accessibility, Core Web Vitals, and technical SEO",
+      "install": "npx skills add addyosmani/web-quality-skills",
+      "highlights": [
+        "accessibility",
+        "core-web-vitals",
+        "performance",
+        "web-quality-audit",
+        "seo"
+      ]
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "name": "Impeccable",
+      "section": "design-frontend-skills",
+      "what": "Paul Bakaus's design vocabulary and review skill suite for coding agents, with about 1.6M installs on skills.sh (Nov 2026). It replaces vague requests like 'make it look nicer' with explicit review, polish, accessibility, and UX-copy passes.",
+      "howToUse": [
+        "Install the suite with `npx skills add pbakaus/impeccable` and inspect the bundled skill definitions.",
+        "Run `critique` on an existing screen to get a structured hierarchy and UX review before editing any CSS.",
+        "Run `audit` for technical accessibility, contrast, and responsive checks, then run `polish` for final spacing and typographic rhythm.",
+        "Use `clarify` on labels, empty states, and error banners to replace robotic interface copy with concise wording."
+      ],
+      "bestFor": "Frontend engineers and solo builders systematically polishing product UI",
+      "install": "npx skills add pbakaus/impeccable",
+      "highlights": [
+        "impeccable",
+        "audit",
+        "critique",
+        "polish",
+        "clarify"
+      ]
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "name": "UI/UX Pro Max Skill",
+      "section": "design-frontend-skills",
+      "what": "A local, BM25-searchable design intelligence database packaged as an agent skill, with about 910K installs on skills.sh (Nov 2026). Agents query bundled datasets of visual styles, product palettes, font pairings, chart types, and stack rules to generate a consistent design system before coding.",
+      "howToUse": [
+        "Install the skill with `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` and inspect the local CSV datasets and `search.py` script.",
+        "Run a query against `search.py` for your product category (such as developer tool, SaaS, or docs) to pull a matching palette, font pairing, and UX checklist.",
+        "Have your agent write a project `DESIGN.md` or token sheet from those query results before creating components.",
+        "Restrict stack lookups to your exact framework (React, Next.js, Tailwind, SwiftUI, or Flutter) so generated markup stays idiomatic."
+      ],
+      "bestFor": "Developers seeking structured palette, typography, and UX references offline",
+      "install": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill",
+      "highlights": [
+        "ui-ux-pro-max",
+        "design-system",
+        "ui-styling",
+        "search.py BM25 engine"
+      ]
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "name": "Emil Kowalski Design Engineering Skills",
+      "section": "design-frontend-skills",
+      "what": "Design engineering and UI motion skills by Emil Kowalski, reaching about 3.6M installs on skills.sh (Nov 2026). They teach agents compositor-safe animation timing, purposeful micro-interactions, and when to remove distracting motion altogether.",
+      "howToUse": [
+        "Install the library with `npx skills add emilkowalski/skills` and inspect `emil-design-eng` and `animation-performance`.",
+        "Invoke `animate` when adding state transitions so durations, easing curves, and interruptible springs stay crisp and under frame budgets.",
+        "Run `review-animations` or `remove-animations` on AI-generated UI to strip gratuitous entrance fades and layout-thrashing properties.",
+        "Use `animate-expo` when building React Native gesture interactions with Reanimated and haptics."
+      ],
+      "bestFor": "Frontend engineers refining UI micro-interactions and motion performance",
+      "install": "npx skills add emilkowalski/skills",
+      "highlights": [
+        "emil-design-eng",
+        "animate",
+        "animation-performance",
+        "review-animations",
+        "animate-expo"
+      ]
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "name": "GreenSock GSAP Skills",
+      "section": "design-frontend-skills",
+      "what": "Official GreenSock skills for GSAP 3 timelines, ScrollTrigger, React cleanup, and compositor-safe animation performance, with about 700K installs on skills.sh (Nov 2026). They stop agents from mixing deprecated TweenMax syntax or leaking listeners in React.",
+      "howToUse": [
+        "Install the official pack with `npx skills add greensock/gsap-skills`.",
+        "Load `gsap-core` and `gsap-timeline` when choreographing multi-step SVG or DOM explainers with position labels.",
+        "Pair `gsap-react` in React or Next.js projects so animations always wrap in `useGSAP()` and honor `gsap.matchMedia()` for reduced motion.",
+        "Consult `gsap-performance` and `gsap-scrolltrigger` before pinning or scrubbing heavy sections."
+      ],
+      "bestFor": "Developers building timeline-driven web animations and React GSAP components",
+      "install": "npx skills add greensock/gsap-skills",
+      "highlights": [
+        "gsap-core",
+        "gsap-timeline",
+        "gsap-react",
+        "gsap-scrolltrigger",
+        "gsap-performance"
+      ]
+    },
+    {
+      "repo": "shadcn-ui/ui",
+      "name": "shadcn/ui (with Official Agent Skill)",
+      "section": "design-frontend-skills",
+      "what": "The open-code React component collection built on Radix UI and Tailwind CSS, shipping official project-aware agent skills with about 483K installs on skills.sh (Nov 2026). Its skill reads `components.json` so agents add and compose components with your project's exact aliases, CSS variables, and CLI flags.",
+      "howToUse": [
+        "Initialize a project with `npx shadcn@latest init` so `components.json` defines your aliases, style, and Tailwind setup.",
+        "Install the official agent skill with `npx skills add shadcn-ui/ui` so your agent stops hand-rolling duplicate primitives.",
+        "Add individual accessible components using `npx shadcn@latest add dialog command tabs` and inspect the generated source in `src/components/ui/`.",
+        "Read the component source files directly to learn Radix accessibility wiring and adapt styling to your own CSS tokens."
+      ],
+      "bestFor": "React and Tailwind developers building accessible component systems with agents",
+      "install": "npx skills add shadcn-ui/ui",
+      "highlights": [
+        "shadcn",
+        "components.json context",
+        "Radix UI primitives",
+        "shadcn CLI registry"
+      ]
+    },
+    {
+      "repo": "CloudAI-X/threejs-skills",
+      "name": "Three.js Agent Skills",
+      "section": "design-frontend-skills",
+      "what": "Modular agent skills for modern Three.js and WebGL/WebGPU development covering scenes, shaders, PBR materials, animation, and glTF asset pipelines, with about 260K installs on skills.sh (Nov 2026). It keeps agents on current Three.js APIs and enforces GPU resource disposal.",
+      "howToUse": [
+        "Install the full pack with `npx skills add CloudAI-X/threejs-skills` or pull a single topic such as `npx skills add CloudAI-X/threejs-skills@threejs-animation`.",
+        "Start with `threejs-fundamentals` and `threejs-lighting` when setting up cameras, renderers, and resize handling.",
+        "Use `threejs-shaders` and `threejs-materials` when writing custom GLSL or node-based materials.",
+        "Run through `threejs-performance` and `threejs-asset-pipeline` to add instancing, Draco/meshopt compression, and unmount disposal."
+      ],
+      "bestFor": "Creative developers and engineers building 3D visuals with Three.js or R3F",
+      "install": "npx skills add CloudAI-X/threejs-skills",
+      "highlights": [
+        "threejs-animation",
+        "threejs-fundamentals",
+        "threejs-shaders",
+        "threejs-materials",
+        "threejs-performance"
+      ]
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "name": "Remotion Skills",
+      "section": "design-frontend-skills",
+      "what": "Official Remotion skills teaching agents how to scaffold, compose, style, and render programmatic React videos, with about 3.9M installs on skills.sh (Nov 2026). They prevent frame-timing bugs, CSS transition misuse, and broken media preloading in headless renders.",
+      "howToUse": [
+        "Scaffold a video project with `npx create-video@latest` and install the skills using `npx skills add remotion-dev/skills` (or `npx remotion skills add`).",
+        "Start with `remotion-best-practices` as the top-level router before generating compositions.",
+        "Use `remotion-markup` to enforce `useCurrentFrame()` and `interpolate()` instead of CSS animations that break frame-accurate rendering.",
+        "Preview locally with `remotion-studio` and export final MP4 or still frames following `remotion-render`."
+      ],
+      "bestFor": "React developers generating programmatic explainer videos and motion graphics",
+      "install": "npx skills add remotion-dev/skills",
+      "highlights": [
+        "remotion-best-practices",
+        "remotion-create",
+        "remotion-markup",
+        "remotion-studio",
+        "remotion-render"
+      ]
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "name": "Taste Skill",
+      "section": "design-frontend-skills",
+      "what": "Art-direction and anti-template frontend skills with tunable variance, density, and motion controls, reaching about 4.4M installs on skills.sh (Nov 2026). It pushes agents away from generic SaaS grids toward deliberate typography, cohesive visual systems, and browser-checked layouts.",
+      "howToUse": [
+        "Install the pack with `npx skills add Leonxlnx/taste-skill`.",
+        "Open `design-taste-frontend/SKILL.md` and set the `DESIGN_VARIANCE`, `MOTION_INTENSITY`, and `VISUAL_DENSITY` dials to fit your project before generating UI.",
+        "Use it on greenfield landing pages or editorial interfaces, and avoid stacking it simultaneously with conflicting design-system routers.",
+        "Verify generated pages in a real viewport to confirm hierarchy, spacing, and typography match the chosen density dial."
+      ],
+      "bestFor": "Frontend builders eliminating generic AI-generated landing page layouts",
+      "install": "npx skills add Leonxlnx/taste-skill",
+      "highlights": [
+        "design-taste-frontend",
+        "DESIGN_VARIANCE dial",
+        "MOTION_INTENSITY dial",
+        "VISUAL_DENSITY dial"
+      ]
+    },
+    {
+      "repo": "microsoft/azure-skills",
+      "name": "Microsoft Azure Skills",
+      "section": "platform-skills",
+      "what": "Microsoft's official suite of 27 Azure skills covering Microsoft Foundry AI workloads, architecture selection, Bicep/Terraform validation, deployment, diagnostics, and cost checks, with about 15.4M installs on skills.sh (Nov 2026). It pairs curated decision trees with Azure CLI and Azure MCP workflows.",
+      "howToUse": [
+        "Install the library with `npx skills add microsoft/azure-skills` and inspect `skills/discover-azure-skills/` to see how tasks route to specific skills.",
+        "Start a deployment workflow with `azure-prepare`, verify templates with `azure-validate`, and ship using `azure-deploy`.",
+        "Use `microsoft-foundry` and `azure-ai` when provisioning model endpoints and AI gateways.",
+        "Run `azure-diagnostics` and `azure-cost` to trace production errors and compare compute pricing before scaling."
+      ],
+      "bestFor": "Cloud engineers deploying, troubleshooting, and governing Azure workloads",
+      "install": "npx skills add microsoft/azure-skills",
+      "highlights": [
+        "microsoft-foundry",
+        "azure-prepare",
+        "azure-deploy",
+        "azure-diagnostics",
+        "azure-cost"
+      ]
+    },
+    {
+      "repo": "google/agents-cli",
+      "name": "Google Agents CLI & Skills",
+      "section": "platform-skills",
+      "what": "Google's official CLI and 7-skill workflow for scaffolding, coding, evaluating, deploying, and observing agents built with Google's Agent Development Kit (ADK), totaling about 4.1M installs on skills.sh (Nov 2026). It guides agents from local prototype through dataset evaluation to Cloud Run or Agent Engine deployment.",
+      "howToUse": [
+        "Install the companion skills with `npx skills add google/agents-cli`.",
+        "Use `google-agents-cli-scaffold` and `google-agents-cli-adk-code` to generate a Python or Go ADK agent following current API patterns.",
+        "Build evaluation datasets and automated prompt grading with `google-agents-cli-eval` before shipping changes.",
+        "Deploy to Cloud Run or GKE with `google-agents-cli-deploy` and connect Cloud Trace telemetry via `google-agents-cli-observability`."
+      ],
+      "bestFor": "Developers building and evaluating ADK agents on Google Cloud",
+      "install": "npx skills add google/agents-cli",
+      "highlights": [
+        "google-agents-cli-adk-code",
+        "google-agents-cli-workflow",
+        "google-agents-cli-scaffold",
+        "google-agents-cli-eval",
+        "google-agents-cli-deploy"
+      ]
+    },
+    {
+      "repo": "prisma/skills",
+      "name": "Prisma Agent Skills",
+      "section": "platform-skills",
+      "what": "Official Prisma skills covering Prisma Client queries, Prisma Postgres, CLI migrations, driver adapters, and v7 upgrades, with about 3.2M installs on skills.sh (Nov 2026). They prevent agents from generating outdated Prisma schema directives or mismatched adapter configurations.",
+      "howToUse": [
+        "Install the Prisma skills with `npx skills add prisma/skills`.",
+        "Use `prisma-database-setup` when configuring PostgreSQL, MySQL, SQLite, or MongoDB connections and `prisma-cli` for safe migration workflows.",
+        "Load `prisma-client-api` when authoring type-safe queries, transactions, and relational selects.",
+        "Run `prisma-upgrade-v7` on older repositories to migrate ESM configuration, driver adapters, and breaking schema changes cleanly."
+      ],
+      "bestFor": "TypeScript backend developers using Prisma ORM and Prisma Postgres",
+      "install": "npx skills add prisma/skills",
+      "highlights": [
+        "prisma-client-api",
+        "prisma-postgres",
+        "prisma-database-setup",
+        "prisma-upgrade-v7",
+        "prisma-cli"
+      ]
+    },
+    {
+      "repo": "firebase/agent-skills",
+      "name": "Firebase Agent Skills",
+      "section": "platform-skills",
+      "what": "Google Firebase's official collection of 18 agent skills covering Firestore, Authentication, Firebase AI Logic, Data Connect, and Local Emulator setup, with about 2.1M installs on skills.sh (Nov 2026). It keeps security rules and modern modular SDK calls accurate across web and mobile targets.",
+      "howToUse": [
+        "Install the skill pack with `npx skills add firebase/agent-skills`.",
+        "Start with `firebase-basics` and `firebase-local-env-setup` so your agent tests changes against the Firebase Local Emulator Suite first.",
+        "Use `firebase-firestore` and `firebase-auth-basics` to draft collections, indexes, and least-privilege security rules together.",
+        "Add `firebase-ai-logic-basics` when wiring Gemini multimodal or structured-output calls directly into web or mobile clients."
+      ],
+      "bestFor": "Web and mobile developers building backends on Firebase and Firestore",
+      "install": "npx skills add firebase/agent-skills",
+      "highlights": [
+        "firebase-basics",
+        "firebase-firestore",
+        "firebase-auth-basics",
+        "firebase-ai-logic-basics",
+        "firebase-local-env-setup"
+      ]
+    },
+    {
+      "repo": "cloudflare/skills",
+      "name": "Cloudflare Agent Skills",
+      "section": "platform-skills",
+      "what": "Cloudflare's official 25-skill catalog for Workers, Durable Objects, Wrangler, Cloudflare Agents SDK, and full-stack framework adapters, with about 2.0M installs on skills.sh (Nov 2026). It teaches agents edge runtime constraints and SQLite-backed Durable Objects patterns.",
+      "howToUse": [
+        "Install the catalog with `npx skills add cloudflare/skills`.",
+        "Use the top-level `cloudflare` skill to choose the right primitives (Workers, KV, D1, R2, Queues, or Durable Objects) for your workload.",
+        "Apply `workers-best-practices` and `durable-objects` when implementing stateful RPC or real-time coordination.",
+        "Check `wrangler` and `frameworks-on-cloudflare` when deploying Astro, React Router, Next.js, or Hono apps to Workers."
+      ],
+      "bestFor": "Full-stack and edge engineers building on Cloudflare Workers",
+      "install": "npx skills add cloudflare/skills",
+      "highlights": [
+        "cloudflare",
+        "workers-best-practices",
+        "durable-objects",
+        "agents-sdk",
+        "wrangler"
+      ]
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "name": "GitHub Awesome Copilot",
+      "section": "platform-skills",
+      "what": "GitHub's official community catalog of over 150 reusable skills, custom instructions, prompt files, and agent modes for GitHub Copilot and compatible tools, with about 1.6M installs on skills.sh (Nov 2026). It serves as both an installable skill repo and a reference for `.github/copilot-instructions.md` authoring.",
+      "howToUse": [
+        "Explore `skills/`, `instructions/`, and `prompts/` in the repository to find conventions for your language or framework.",
+        "Install specific skills with `npx skills add github/awesome-copilot@git-commit` or copy relevant `.instructions.md` files into `.github/instructions/`.",
+        "Adopt scoped `applyTo` globs in instruction files so backend, frontend, and test rules only activate on matching paths.",
+        "Contribute improvements back by following the schema and frontmatter checks documented in the repository."
+      ],
+      "bestFor": "GitHub Copilot users and teams organizing repository-level instructions",
+      "install": "npx skills add github/awesome-copilot@git-commit",
+      "highlights": [
+        "git-commit",
+        "instructions/ library",
+        "prompts/ library",
+        "custom chat modes"
+      ]
+    },
+    {
+      "repo": "convex/agent-skills",
+      "name": "Convex Agent Skills",
+      "section": "platform-skills",
+      "what": "Official skills from Convex covering reactive schema design, component isolation, authentication, authorization audits, and safe migrations, with about 1.1M installs on skills.sh (Nov 2026). They steer agents away from common public-query leaks and OCC contention pitfalls.",
+      "howToUse": [
+        "Install the skills with `npx skills add convex/agent-skills`.",
+        "Use `convex` and `convex-create-component` when designing isolated backend modules and validators.",
+        "Run `convex-authz` before deploying to audit every query and mutation for missing identity or ownership checks.",
+        "Use `convex-migration-helper` and `convex-performance-audit` when evolving live schemas or diagnosing read-limit warnings."
+      ],
+      "bestFor": "TypeScript developers building reactive full-stack apps on Convex",
+      "install": "npx skills add convex/agent-skills",
+      "highlights": [
+        "convex-create-component",
+        "convex-authz",
+        "convex-migration-helper",
+        "convex-performance-audit",
+        "convex-agent"
+      ]
+    },
+    {
+      "repo": "supabase/agent-skills",
+      "name": "Supabase Agent Skills",
+      "section": "platform-skills",
+      "what": "Supabase's official agent skills focused on Postgres schema design, query indexing, Row Level Security (RLS), and client SDK patterns, with about 871K installs on skills.sh (Nov 2026). They help agents write fast, locked-down Postgres migrations rather than fragile ad-hoc SQL.",
+      "howToUse": [
+        "Install with `npx skills add supabase/agent-skills` and inspect `supabase-postgres-best-practices`.",
+        "Pair the skill with Supabase migrations (`supabase db diff` and `supabase db push`) so schema changes stay version-controlled.",
+        "Ask your agent to review every new table against RLS policy and index checklists in `supabase-postgres-best-practices`.",
+        "Combine these skills with the Supabase MCP server when inspecting live schema caches or debugging JWT auth flows."
+      ],
+      "bestFor": "Full-stack developers designing secure Postgres schemas on Supabase",
+      "install": "npx skills add supabase/agent-skills",
+      "highlights": [
+        "supabase-postgres-best-practices",
+        "supabase",
+        "RLS security checklists"
+      ]
+    },
+    {
+      "repo": "expo/skills",
+      "name": "Expo Agent Skills",
+      "section": "platform-skills",
+      "what": "Official Expo playbooks covering Expo Router project structure, native UI conventions, development builds, native modules, and EAS workflows, with about 817K installs on skills.sh (Nov 2026). They keep agents aligned with current Expo SDKs and React Native tooling.",
+      "howToUse": [
+        "Install the Expo skill set with `npx skills add expo/skills`.",
+        "Use `expo-project-structure` and `expo-native-ui` when scaffolding screens, tabs, and modals with Expo Router.",
+        "Load `expo-dev-client` and `expo-module` whenever adding native Swift or Kotlin code that requires custom dev builds.",
+        "Follow `expo-upgrade` and `eas-workflows` when upgrading Expo SDK versions or automating App Store and Play Store builds."
+      ],
+      "bestFor": "React Native and Expo developers building cross-platform mobile apps",
+      "install": "npx skills add expo/skills",
+      "highlights": [
+        "expo-dev-client",
+        "expo-native-ui",
+        "expo-project-structure",
+        "expo-upgrade",
+        "eas-workflows"
+      ]
+    },
+    {
+      "repo": "aws/agent-toolkit-for-aws",
+      "name": "Agent Toolkit for AWS",
+      "section": "platform-skills",
+      "what": "AWS's official toolkit bundling over 100 skills and domain plugins for serverless, containers, IAM, Bedrock, data analytics, and Well-Architected reviews, with about 657K installs on skills.sh (Nov 2026). It pairs local architecture guardrails with the AWS MCP server.",
+      "howToUse": [
+        "Inspect the plugin directories (`aws-core`, `aws-agents`, `aws-data-analytics`, `aws-agents-for-devsecops`) to choose only the AWS services you use.",
+        "Install individual skills with `npx skills add aws/agent-toolkit-for-aws@aws-serverless` or install the full toolkit.",
+        "Use `aws-iam` when drafting policies so agents produce least-privilege JSON instead of wildcard permissions.",
+        "Run `aws-well-architected-review` against CDK or CloudFormation stacks to surface reliability, security, and cost gaps."
+      ],
+      "bestFor": "Cloud and DevSecOps engineers architecting and reviewing AWS infrastructure",
+      "install": "npx skills add aws/agent-toolkit-for-aws@aws-serverless",
+      "highlights": [
+        "aws-serverless",
+        "aws-iam",
+        "aws-containers",
+        "amazon-bedrock",
+        "aws-well-architected-review"
+      ]
+    },
+    {
+      "repo": "flutter/agent-plugins",
+      "name": "Flutter Agent Plugins",
+      "section": "platform-skills",
+      "what": "The Flutter team's official repository of 55 skills, lint rules, and MCP configurations for modern Dart and Flutter engineering, with about 643K installs on skills.sh (Nov 2026). It covers architecture patterns, GoRouter navigation, state management, localization, and performance profiling.",
+      "howToUse": [
+        "Install the skills with `npx skills add flutter/agent-plugins` or inspect the plugin packages in the repository.",
+        "Apply `flutter-apply-architecture-best-practices` when structuring feature layers, repositories, and state management.",
+        "Use `flutter-setup-localization` and the GoRouter skills to configure multi-language builds and declarative deep-linking.",
+        "Pair the widget-testing and profile-mode performance skills with `flutter test` before shipping UI changes."
+      ],
+      "bestFor": "Dart and Flutter engineers enforcing modern architecture and testing practices",
+      "install": "npx skills add flutter/agent-plugins",
+      "highlights": [
+        "flutter-apply-architecture-best-practices",
+        "flutter-setup-localization",
+        "go-router",
+        "widget and integration testing",
+        "semantics and accessibility"
+      ]
+    },
+    {
+      "repo": "clerk/skills",
+      "name": "Clerk Agent Skills",
+      "section": "platform-skills",
+      "what": "Clerk's official 13-skill pack covering authentication setup, backend API verification, Next.js and mobile patterns, B2B organizations, and Playwright auth testing, with about 414K installs on skills.sh (Nov 2026). It keeps middleware and SDK hooks aligned with current Clerk releases.",
+      "howToUse": [
+        "Install the catalog with `npx skills add clerk/skills`.",
+        "Use `clerk-setup` for initial project wiring and `clerk-nextjs-patterns` or `clerk-expo` for framework-specific middleware and session hooks.",
+        "Load `clerk-backend-api` and `clerk-webhooks` when syncing user records or verifying server-side session tokens.",
+        "Apply `clerk-testing` to write deterministic Playwright or Cypress tests for protected routes."
+      ],
+      "bestFor": "Web and mobile developers integrating Clerk authentication and B2B orgs",
+      "install": "npx skills add clerk/skills",
+      "highlights": [
+        "clerk-backend-api",
+        "clerk-setup",
+        "clerk-nextjs-patterns",
+        "clerk-orgs",
+        "clerk-testing"
+      ]
+    },
+    {
+      "repo": "neondatabase/agent-skills",
+      "name": "Neon Agent Skills",
+      "section": "platform-skills",
+      "what": "Official skills from Neon for serverless Postgres connection pooling, database branching, Neon Auth, and real-time subscriptions, with about 394K installs on skills.sh (Nov 2026). They prevent serverless connection exhaustion and guide safe branch-per-PR workflows.",
+      "howToUse": [
+        "Install the package via `npx skills add neondatabase/agent-skills`.",
+        "Use `neon-postgres` when choosing between pooled HTTP/WebSocket drivers and direct TCP connections in serverless functions.",
+        "Create isolated preview database branches before testing destructive migrations against production-like schemas.",
+        "Load `neon-auth` or `neon-realtime` when integrating Neon's managed auth or SQL change subscriptions."
+      ],
+      "bestFor": "Developers running serverless Postgres and database branching on Neon",
+      "install": "npx skills add neondatabase/agent-skills",
+      "highlights": [
+        "neon-postgres",
+        "neon-auth",
+        "neon-realtime",
+        "neon-functions"
+      ]
+    },
+    {
+      "repo": "better-auth/skills",
+      "name": "Better Auth Skills",
+      "section": "platform-skills",
+      "what": "Official skills for the TypeScript Better Auth framework covering scaffolding, database adapters, multi-tenant organizations, two-factor auth, and security hardening, with about 320K installs on skills.sh (Nov 2026). They ensure `auth.ts` configs and cookie settings follow current library conventions.",
+      "howToUse": [
+        "Install the skill pack with `npx skills add better-auth/skills`.",
+        "Run `create-auth` to scaffold `auth.ts`, route handlers, and your chosen ORM adapter (Prisma, Drizzle, or Kysely).",
+        "Load `better-auth-best-practices` and `security` to verify `BETTER_AUTH_SECRET`, CSRF checks, rate limits, and secure cookie flags.",
+        "Add `organization` or `twoFactor` skills when enabling team roles, invitations, or TOTP verification."
+      ],
+      "bestFor": "TypeScript engineers self-hosting authentication with Better Auth",
+      "install": "npx skills add better-auth/skills",
+      "highlights": [
+        "better-auth-best-practices",
+        "create-auth",
+        "organization",
+        "twoFactor",
+        "security"
+      ]
+    },
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "name": "Scientific Agent Skills (K-Dense)",
+      "section": "science-domain-skills",
+      "what": "A validated library of scientific and research agent skills spanning bioinformatics, cheminformatics, proteomics, physics, clinical analysis, and publication-grade visualization, with about 208K installs on skills.sh (Nov 2026). It encodes statistical and domain checks so agents avoid flawed pipelines such as omitting multiple-testing corrections.",
+      "howToUse": [
+        "Browse `scientific-skills/` by discipline to locate the exact packages and database integrations relevant to your research.",
+        "Install a focused skill with `npx skills add K-Dense-AI/scientific-agent-skills@scientific-visualization` or install the full suite.",
+        "Use the bundled validation checklists when writing Python or R pipelines for single-cell RNA-seq, molecular docking, or microscopy data.",
+        "Inspect the reference scripts to verify units, statistical assumptions, and figure typography before publishing results."
+      ],
+      "bestFor": "Researchers, bioinformaticians, and data scientists building reproducible pipelines",
+      "install": "npx skills add K-Dense-AI/scientific-agent-skills",
+      "highlights": [
+        "scientific-visualization",
+        "bioinformatics and genomics pipelines",
+        "cheminformatics and RDKit workflows",
+        "clinical and pharmacokinetic modeling",
+        "scientific writing and schematics"
+      ]
+    },
+    {
+      "repo": "obsidianmd/obsidian-skills",
+      "name": "Obsidian Agent Skills",
+      "section": "science-domain-skills",
+      "what": "Official Obsidian skills teaching coding agents to read and write Obsidian-flavored Markdown, Bases, JSON Canvas graphs, and headless CLI commands, with about 440K installs on skills.sh (Nov 2026). It keeps wikilinks, frontmatter properties, and `.canvas` coordinates valid.",
+      "howToUse": [
+        "Install the official pack with `npx skills add obsidianmd/obsidian-skills`.",
+        "Use `obsidian-markdown` when generating notes so wikilinks, embeds, callouts, and YAML properties match Obsidian's parser.",
+        "Use `json-canvas` to programmatically generate or refactor spatial `.canvas` study maps without corrupting node geometry.",
+        "Load `obsidian-bases` and `headless` when automating structured vault views or sync tasks from the terminal."
+      ],
+      "bestFor": "Students and engineers maintaining technical knowledge vaults in Obsidian",
+      "install": "npx skills add obsidianmd/obsidian-skills",
+      "highlights": [
+        "obsidian-markdown",
+        "obsidian-bases",
+        "json-canvas",
+        "headless"
+      ]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "name": "Marketing Skills for AI Agents",
+      "section": "science-domain-skills",
+      "what": "A catalog of 67 domain skills for copywriting, technical SEO, conversion optimization, product positioning, and launch workflows, with about 6.6M installs on skills.sh (Nov 2026). Solo engineers and founders use it to turn coding agents into structured technical writing and growth reviewers.",
+      "howToUse": [
+        "Install the library with `npx skills add coreyhaines31/marketingskills` or add a single skill like `npx skills add coreyhaines31/marketingskills@copywriting`.",
+        "Start by running `product-marketing-context` to write a concise positioning file that other skills read as shared context.",
+        "Use `copywriting` and `page-cro` to tighten landing-page headlines, value propositions, and pricing tables.",
+        "Run `seo-audit` and `programmatic-seo` on documentation or marketing sites to check metadata, schema markup, and crawlability."
+      ],
+      "bestFor": "Indie hackers, founders, and developer advocates shipping product sites",
+      "install": "npx skills add coreyhaines31/marketingskills",
+      "highlights": [
+        "copywriting",
+        "product-marketing-context",
+        "seo-audit",
+        "page-cro",
+        "pricing-strategy"
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "name": "Model Context Protocol Specification",
+      "section": "mcp",
+      "what": "The canonical specification, JSON-RPC schema, architecture docs, and governance repo for the Model Context Protocol (MCP). Reading the spec directly explains how hosts, clients, and servers exchange tools, resources, prompts, and sampling requests.",
+      "howToUse": [
+        "Open `schema/` to read the exact TypeScript and JSON Schema message definitions for tools, resources, and prompts.",
+        "Read `docs/specification/` to compare stdio and Streamable HTTP transports along with OAuth authorization flows.",
+        "Track protocol revisions in `docs/specification/` before implementing a custom MCP client or server.",
+        "Follow the links from the root README to the official TypeScript, Python, Go, or Rust SDK repositories."
+      ],
+      "bestFor": "Engineers implementing MCP clients, servers, or security reviews",
+      "highlights": [
+        "JSON-RPC schema definitions",
+        "Tools, resources, and prompts spec",
+        "Stdio and Streamable HTTP transports",
+        "Authorization and security model"
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "name": "Official MCP Reference Servers",
+      "section": "mcp",
+      "what": "The Model Context Protocol organization's reference MCP servers for filesystem access, Git repositories, web fetching, persistent memory, and sequential thinking. Each server is a clean, minimal codebase showing idiomatic MCP tool and resource exposure.",
+      "howToUse": [
+        "Open `src/filesystem/` or `src/git/` to study a complete, self-contained MCP server implementation.",
+        "Add a reference server in Claude Code such as `claude mcp add fetch -- uvx mcp-server-fetch` or `claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /path/to/dir`.",
+        "Scope directory paths and permissions tightly when configuring `filesystem` or `git` servers on your machine.",
+        "Use `src/everything/` as a test fixture when validating a custom MCP client against every protocol capability."
+      ],
+      "bestFor": "Developers wiring core local tools into agents or learning MCP server design",
+      "install": "claude mcp add fetch -- uvx mcp-server-fetch",
+      "highlights": [
+        "filesystem",
+        "git",
+        "fetch",
+        "memory",
+        "sequentialthinking"
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/inspector",
+      "name": "MCP Inspector",
+      "section": "mcp",
+      "what": "The official visual developer tool for testing and debugging MCP servers over stdio, SSE, or Streamable HTTP. It lets you list tools, invoke calls with JSON arguments, and inspect raw protocol payloads without launching a full agent loop.",
+      "howToUse": [
+        "Launch the inspector against any local server with `npx @modelcontextprotocol/inspector <server-command>`.",
+        "Open the local browser UI to inspect advertised tools, resources, prompts, and JSON Schema input validation.",
+        "Execute individual tool calls with edge-case payloads and watch the raw JSON-RPC request/response log.",
+        "Use the CLI mode (`npx @modelcontextprotocol/inspector --cli`) in automated tests to verify server regressions in CI."
+      ],
+      "bestFor": "Developers authoring or troubleshooting custom MCP servers",
+      "install": "npx @modelcontextprotocol/inspector",
+      "highlights": [
+        "Interactive web UI",
+        "JSON-RPC message trace",
+        "Stdio and HTTP transport testing",
+        "Headless CLI mode"
+      ]
+    },
+    {
+      "repo": "punkpeye/awesome-mcp-servers",
+      "name": "Awesome MCP Servers",
+      "section": "mcp",
+      "what": "The primary community directory cataloging hundreds of MCP servers across databases, browsers, cloud providers, observability, and developer tools. Each entry tags implementation language, scope (local vs cloud), and OS support.",
+      "howToUse": [
+        "Search `README.md` by category (Databases, Browser Automation, Developer Tools, Cloud Platforms) before writing a custom server from scratch.",
+        "Check each server's language badge and local-versus-cloud indicator to verify it fits your security and runtime constraints.",
+        "Follow the linked server repo and test it with `npx @modelcontextprotocol/inspector` before granting it credentials in your coding agent.",
+        "Submit a pull request adding your own open-source MCP server following the formatting rules in `CONTRIBUTING.md`."
+      ],
+      "bestFor": "Developers discovering vetted MCP servers for databases, cloud, and dev tools",
+      "highlights": [
+        "Categorized server index",
+        "Language and platform badges",
+        "Database and DevOps connectors",
+        "MCP client and framework directory"
+      ]
+    },
+    {
+      "repo": "microsoft/playwright-mcp",
+      "name": "Playwright MCP",
+      "section": "mcp",
+      "what": "Microsoft's official MCP server exposing Playwright browser automation to AI agents through structured accessibility snapshots. Driving pages via accessibility trees makes form interaction, UI testing, and debugging faster and more deterministic than pixel-only screenshots.",
+      "howToUse": [
+        "Register the server in Claude Code with `claude mcp add playwright -- npx @playwright/mcp@latest` or add `@playwright/mcp` to your editor's MCP JSON config.",
+        "Ask your agent to open your local dev server URL, inspect the accessibility snapshot, and exercise critical user flows.",
+        "Enable `--headless` for CI or background runs and `--caps=vision` only when visual coordinate clicks are genuinely required.",
+        "Inspect the CLI flags in `README.md` to persist browser profiles or restrict allowed origins."
+      ],
+      "bestFor": "Engineers automating end-to-end UI checks and web interactions from an agent",
+      "install": "claude mcp add playwright -- npx @playwright/mcp@latest",
+      "highlights": [
+        "Accessibility-tree snapshots",
+        "Cross-browser Chromium/Firefox/WebKit",
+        "Console and network log inspection",
+        "Headless and persistent-profile flags"
+      ]
+    },
+    {
+      "repo": "github/github-mcp-server",
+      "name": "GitHub MCP Server",
+      "section": "mcp",
+      "what": "GitHub's official Go-based MCP server connecting agents directly to repositories, issues, pull requests, code search, Actions workflows, and Dependabot alerts. It supports both GitHub's hosted remote MCP endpoint and local container execution.",
+      "howToUse": [
+        "Connect to GitHub's hosted endpoint in Claude Code with `claude mcp add --transport http github https://api.githubcopilot.com/mcp`.",
+        "Alternatively, run locally via Docker with a fine-grained `GITHUB_PERSONAL_ACCESS_TOKEN` scoped to the exact repositories needed.",
+        "Pass `--toolsets` (such as `repos,issues,pull_requests,actions`) to expose only the tool groups you use and keep context lean.",
+        "Use read-only mode (`--read-only`) when you want agents to triage issues and inspect CI logs without mutating branches."
+      ],
+      "bestFor": "Developers managing PR reviews, issue triage, and CI diagnostics from an agent",
+      "install": "claude mcp add --transport http github https://api.githubcopilot.com/mcp",
+      "highlights": [
+        "Remote HTTP and local Docker modes",
+        "Scoped --toolsets filtering",
+        "GitHub Actions log inspection",
+        "Read-only safety flag"
+      ]
+    },
+    {
+      "repo": "upstash/context7",
+      "name": "Context7 MCP",
+      "section": "mcp",
+      "what": "Upstash's MCP server and CLI that fetches up-to-date, version-specific documentation and code examples directly into an agent's context. It eliminates hallucinations caused by stale model training cutoffs on fast-moving frameworks and SDKs.",
+      "howToUse": [
+        "Add the server to Claude Code with `claude mcp add context7 -- npx -y @upstash/context7-mcp` or run `npx ctx7 setup` for multi-editor setup.",
+        "Mention the library and version (or add `use context7` to your prompt) when implementing APIs for Tailwind v4, React 19, Next.js, or FastAPI.",
+        "Verify the resolved library ID and doc snippets returned so the agent pulls from the exact major version in your `package.json`.",
+        "Check the repository docs to add your own open-source library's documentation to the Context7 index."
+      ],
+      "bestFor": "Developers working with rapidly changing frameworks and SDK versions",
+      "install": "claude mcp add context7 -- npx -y @upstash/context7-mcp",
+      "highlights": [
+        "resolve-library-id tool",
+        "query-docs versioned lookup",
+        "npx ctx7 setup CLI",
+        "Remote and stdio transports"
+      ]
+    },
+    {
+      "repo": "hesreallyhim/awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "section": "curated-lists",
+      "what": "A hand-curated index of Claude Code skills, slash commands, lifecycle hooks, plugins, status lines, and `CLAUDE.md` patterns. It is the fastest way to survey how power users extend terminal-based coding agents.",
+      "howToUse": [
+        "Open `README.md` and jump straight to the `Hooks`, `Slash-Commands`, or `CLAUDE.md Files` sections depending on what you want to automate.",
+        "Inspect two or three real-world `CLAUDE.md` examples to see how teams document build commands and architecture invariants concisely.",
+        "Audit any third-party hook script before adding it to `.claude/settings.json`, because hooks execute shell commands locally.",
+        "Bookmark the Workflows section to compare spec-driven, worktree, and multi-agent approaches."
+      ],
+      "bestFor": "Claude Code users discovering hooks, status lines, and workflow patterns",
+      "highlights": [
+        "Hooks and guardrails index",
+        "Slash commands catalog",
+        "CLAUDE.md examples",
+        "Status lines and tooling"
+      ]
+    },
+    {
+      "repo": "travisvn/awesome-claude-skills",
+      "name": "Awesome Claude Skills (travisvn)",
+      "section": "curated-lists",
+      "what": "A structured community directory introducing the Agent Skills ecosystem, linking official Anthropic skills, community skill packs, creation guides, and security hygiene notes. It organizes entries cleanly by task domain for quick discovery.",
+      "howToUse": [
+        "Read the top overview in `README.md` to review how skill discovery and progressive loading work across Claude apps and Claude Code.",
+        "Filter by category (Document Processing, Development, Research, Design) and click through to inspect each skill's `SKILL.md` before installing.",
+        "Review the linked security checklist before running skills that bundle executable scripts in `scripts/`.",
+        "Use the Skill Creation section to verify metadata requirements before publishing your own skill repo."
+      ],
+      "bestFor": "Learners orienting themselves in the Claude and Agent Skills ecosystem",
+      "highlights": [
+        "Official vs community skill index",
+        "Domain-categorized directory",
+        "Skill authoring resources",
+        "Security review pointers"
+      ]
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "name": "Awesome Claude Skills (ComposioHQ)",
+      "section": "curated-lists",
+      "what": "A broad community list of Claude skills and automation integrations spanning software engineering, SaaS connectors, document pipelines, and data analysis. Alongside standalone `SKILL.md` packs, it highlights action-oriented skills connected to external APIs.",
+      "howToUse": [
+        "Scan `README.md` by category to locate skills that connect coding agents to external services like Slack, Linear, Jira, or Notion.",
+        "Open each linked repository to confirm whether the skill is pure Markdown instructions or requires an external API token or gateway.",
+        "Test standalone skills locally in a scratch repo before adding them to your global agent skills folder.",
+        "Use the repository's template guidelines to open a PR listing your own tested skill."
+      ],
+      "bestFor": "Builders combining agent skills with external SaaS and workflow automation",
+      "highlights": [
+        "Coding and devops skills",
+        "SaaS and workspace automation skills",
+        "Document and media skills",
+        "Contribution guidelines"
+      ]
+    },
+    {
+      "repo": "PatrickJS/awesome-cursorrules",
+      "name": "Awesome CursorRules",
+      "section": "curated-lists",
+      "what": "The largest community archive of framework- and language-specific rule files (`.cursorrules` and `.cursor/rules/*.mdc`) for the Cursor IDE. Even outside Cursor, its rules are practical templates for translating stack conventions into `AGENTS.md` or scoped instruction files.",
+      "howToUse": [
+        "Open `rules/` or `rules-new/` and search for your exact stack (for example Next.js App Router, FastAPI, Go, or Rust).",
+        "Copy a single `.mdc` file into `.cursor/rules/` and set its YAML `globs` field so the rules only apply to matching files.",
+        "Trim generic advice from the template and replace it with your repository's real commands, folder paths, and naming rules.",
+        "Keep rules under a few hundred lines so they reinforce conventions without crowding out task context."
+      ],
+      "bestFor": "Cursor users and engineers drafting stack-specific coding conventions",
+      "highlights": [
+        "rules/ archive by framework",
+        "rules-new/ .mdc frontmatter format",
+        "Frontend, backend, and mobile templates",
+        "Testing and code-style rules"
+      ]
+    },
+    {
+      "repo": "agentsmd/agents.md",
+      "name": "AGENTS.md Specification",
+      "section": "instruction-formats",
+      "what": "The open specification and reference site for `AGENTS.md`, a vendor-neutral Markdown file placed at a repository root to give coding agents build commands, test steps, and code constraints. Supported across Codex, Claude Code, Cursor, Copilot, Zed, and Aider, it prevents duplicating separate instruction files per tool.",
+      "howToUse": [
+        "Read `README.md` and the example files in the repo to see what belongs in `AGENTS.md` versus human-facing `README.md`.",
+        "Create a concise `AGENTS.md` at your project root listing exact install, lint, typecheck, and test commands plus directory boundaries.",
+        "Add nested `AGENTS.md` files inside monorepo packages when subdirectories use different toolchains or style rules.",
+        "Revisit `AGENTS.md` whenever an agent repeats a mistake and add one concrete rule rather than pasting long prose."
+      ],
+      "bestFor": "Every software team configuring repositories for cross-tool coding agents",
+      "highlights": [
+        "Vendor-neutral AGENTS.md format",
+        "Monorepo nested-file scoping",
+        "Cross-agent compatibility matrix",
+        "Reference repository examples"
+      ]
+    },
+    {
+      "repo": "agentskills/agentskills",
+      "name": "Agent Skills Specification",
+      "section": "instruction-formats",
+      "what": "The open format specification behind portable `SKILL.md` directories, standardizing YAML frontmatter discovery, progressive disclosure, optional `scripts/`, `references/`, and `assets/` folders. It is the shared contract that lets one skill work across Claude Code, Codex, Cursor, Copilot, and `npx skills`.",
+      "howToUse": [
+        "Read `docs/specification.md` (or the specification folder) to learn required frontmatter fields (`name`, `description`) and size budgets.",
+        "Structure new skills with a concise `SKILL.md` for triggerable instructions and move large docs into `references/` so startup context stays small.",
+        "Validate your skill's frontmatter and directory naming against the spec's naming constraints before publishing to GitHub.",
+        "Check the reference integration docs if you are adding Agent Skills loading to your own custom agent runtime."
+      ],
+      "bestFor": "Skill authors and agent runtime developers implementing portable SKILL.md support",
+      "highlights": [
+        "SKILL.md frontmatter schema",
+        "Three-phase progressive disclosure",
+        "scripts/ and references/ layout",
+        "Validation rules"
+      ]
+    },
+    {
+      "repo": "anthropics/claude-code",
+      "name": "Claude Code",
+      "section": "agent-frameworks",
+      "what": "Anthropic's terminal-native coding agent with built-in support for `CLAUDE.md`, Agent Skills, plugin marketplaces, lifecycle hooks, subagents, and MCP servers. Studying its repo, plugins, and issue tracker reveals practical patterns for tool permissions and context management.",
+      "howToUse": [
+        "Install the CLI globally via `npm install -g @anthropic-ai/claude-code` (or the native installer documented in the README) and run `claude` inside a git repo.",
+        "Run `/init` to generate a baseline `CLAUDE.md`, then configure MCP servers with `claude mcp add` and plugins with `/plugin`.",
+        "Inspect the `plugins/` and `examples/` folders in the repo to study real hook configurations and permission policies.",
+        "Use `Shift+Tab` plan mode and `/compact` on long sessions to separate design review from file edits."
+      ],
+      "bestFor": "Engineers using or extending Anthropic's terminal coding agent",
+      "highlights": [
+        "Native skills and plugin system",
+        "PreToolUse and PostToolUse hooks",
+        "MCP client integration",
+        "Plan mode and subagents"
+      ]
+    },
+    {
+      "repo": "openai/codex",
+      "name": "OpenAI Codex CLI",
+      "section": "agent-frameworks",
+      "what": "OpenAI's open-source terminal coding agent written in Rust that reads `AGENTS.md`, executes sandboxed commands, loads Codex skills, and connects to MCP servers. Because the full CLI and sandboxing engine are open source, it is a strong codebase to read for real-world agent loop design.",
+      "howToUse": [
+        "Install with `npm install -g @openai/codex` (or `brew install --cask codex`) and start a session in a repository with `codex`.",
+        "Read `codex-rs/` to see how tool execution, OS-level sandboxing (Seatbelt/Landlock), and approval policies are implemented in Rust.",
+        "Place project rules in `AGENTS.md` and configure MCP servers or profiles in `~/.codex/config.toml`.",
+        "Use `codex exec` for non-interactive CI checks, automated code reviews, or scripted refactors."
+      ],
+      "bestFor": "Developers using Codex CLI or studying open-source agent sandboxing in Rust",
+      "highlights": [
+        "codex-rs Rust implementation",
+        "OS-level command sandboxing",
+        "AGENTS.md and skills loader",
+        "Non-interactive codex exec mode"
+      ]
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "name": "Gemini CLI",
+      "section": "agent-frameworks",
+      "what": "Google's open-source terminal AI agent built in TypeScript with native MCP support, custom extensions, `GEMINI.md` context files, and shell/file tool loops. Reading its clean monorepo shows how streaming tool calls, checkpoints, and extension manifests are wired in Node.js.",
+      "howToUse": [
+        "Run directly with `npx @google/gemini-cli` or install globally via `npm install -g @google/gemini-cli`.",
+        "Inspect `packages/core/` and `packages/cli/` to study tool registration, streaming responses, and confirmation prompts.",
+        "Configure MCP servers and custom slash commands in `.gemini/settings.json` and document repo conventions in `GEMINI.md`.",
+        "Use headless mode (`gemini -p \"...\"`) to integrate repository queries into shell scripts or CI workflows."
+      ],
+      "bestFor": "Developers running Gemini in the terminal or studying TypeScript agent architecture",
+      "highlights": [
+        "packages/core agent loop",
+        "MCP server and extension system",
+        "GEMINI.md context hierarchy",
+        "Headless CLI scripting mode"
+      ]
+    },
+    {
+      "repo": "langchain-ai/langgraph",
+      "name": "LangGraph",
+      "section": "agent-frameworks",
+      "what": "A stateful orchestration framework for building cyclic, multi-actor agent workflows modeled as directed graphs with durable checkpoints and human-in-the-loop interrupts. It is widely used when production agents need deterministic branching, retries, and resumable state.",
+      "howToUse": [
+        "Install in Python with `pip install -U langgraph` (or `@langchain/langgraph` in TypeScript) and inspect the `examples/` directory.",
+        "Define a typed `State` object, wire small node functions with `StateGraph`, and add conditional edges for tool calls and retries.",
+        "Attach a checkpointer (`MemorySaver` locally, Postgres in production) so long-running threads can pause for human approval and resume.",
+        "Visualize your compiled graph structure before deployment to verify every cycle has an explicit termination condition."
+      ],
+      "bestFor": "Backend engineers building stateful, resumable, human-in-the-loop agent graphs",
+      "highlights": [
+        "StateGraph cyclic orchestration",
+        "Durable thread checkpointers",
+        "Human-in-the-loop interrupts",
+        "Streaming token and state updates"
+      ]
+    },
+    {
+      "repo": "openai/openai-agents-python",
+      "name": "OpenAI Agents SDK (Python)",
+      "section": "agent-frameworks",
+      "what": "OpenAI's lightweight Python SDK for multi-agent applications built around four small primitives: agents, tool functions, handoffs, and input/output guardrails. It avoids heavy abstractions while shipping built-in tracing and MCP client support.",
+      "howToUse": [
+        "Install with `pip install openai-agents` and open `examples/basic/` and `examples/handoffs/` to see minimal runnable scripts.",
+        "Wrap ordinary Python functions with `@function_tool` so Pydantic automatically generates strict JSON schemas from type hints.",
+        "Add input and output guardrails to validate user prompts or block malformed responses before downstream tool calls run.",
+        "Connect external tools via `MCPServerStdio` or `MCPServerStreamableHttp` and inspect execution spans with built-in tracing."
+      ],
+      "bestFor": "Python developers building lightweight multi-agent workflows with handoffs",
+      "highlights": [
+        "Agent and Runner loop",
+        "Typed @function_tool schemas",
+        "Multi-agent handoffs",
+        "Input/output guardrails and MCP client"
+      ]
+    },
+    {
+      "repo": "pydantic/pydantic-ai",
+      "name": "PydanticAI",
+      "section": "agent-frameworks",
+      "what": "A model-agnostic Python agent framework built by the Pydantic team emphasizing strict type safety, validated structured outputs, dependency injection, and native MCP integration. It feels like FastAPI for AI agents, catching schema mismatches at runtime and in static type checkers.",
+      "howToUse": [
+        "Install with `pip install pydantic-ai` (or `uv add pydantic-ai`) and review `examples/pydantic_ai_examples/`.",
+        "Create an `Agent` parameterized with `deps_type` and `output_type` Pydantic models so responses are validated and automatically retried on schema errors.",
+        "Inject database pools or API clients through `RunContext` instead of globals so tools stay easy to unit-test with `TestModel`.",
+        "Attach MCP servers via `pydantic_ai.mcp` and inspect latency and token usage with OpenTelemetry or Logfire."
+      ],
+      "bestFor": "Python engineers who want strict typed outputs, dependency injection, and testable agents",
+      "highlights": [
+        "Pydantic-validated structured outputs",
+        "RunContext dependency injection",
+        "Model-agnostic providers and TestModel",
+        "Native MCP client support"
+      ]
+    }
+  ]
+}

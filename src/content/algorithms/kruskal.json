@@ -1,0 +1,116 @@
+{
+  "id": "kruskal",
+  "summary": "Builds a minimum spanning tree of a connected weighted undirected graph by greedily adding the lightest edge that does not create a cycle.",
+  "intuition": "If you sort every edge from cheapest to most expensive and try to add them one by one, any edge connecting two components that are not yet joined is guaranteed to be safe by the cut property: it is the cheapest bridge out of its component. An edge whose endpoints already lie in the same component would close a cycle, so you discard it. A union-find (disjoint set union) structure answers the 'same component?' check and merges components in nearly O(1) time per edge.",
+  "whenToUse": [
+    "You need a minimum (or maximum) spanning tree or spanning forest of an undirected weighted graph.",
+    "The graph is sparse (E is close to V), or edges are already given as an edge list rather than an adjacency matrix.",
+    "You need the minimum bottleneck path between two nodes (the heaviest edge on the path between them in any MST).",
+    "You want to cluster points into k groups by stopping Kruskal once V - k edges have been added."
+  ],
+  "steps": [
+    "Sort all undirected edges (u, v, w) in ascending order of weight w.",
+    "Initialise a disjoint-set union (DSU) structure with V singleton sets, one for each vertex.",
+    "Iterate over the sorted edges one by one.",
+    "For each edge (u, v, w), check whether find(u) differs from find(v).",
+    "If they differ, unite their sets, append (u, v, w) to the MST, and add w to the total weight; stop early once V - 1 edges have been chosen.",
+    "If fewer than V - 1 edges were selected after scanning all edges, the graph is disconnected and the selected edges form a minimum spanning forest."
+  ],
+  "complexity": {
+    "best": "O(E log E)",
+    "average": "O(E log E)",
+    "worst": "O(E log E)",
+    "space": "O(V + E)",
+    "note": "Sorting the edge list dominates; the DSU operations take O(E * alpha(V)), where alpha is the inverse Ackermann function (<= 4 in practice)."
+  },
+  "code": {
+    "python": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]  # path halving\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.rank[ra] < self.rank[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        if self.rank[ra] == self.rank[rb]:\n            self.rank[ra] += 1\n        return True\n\ndef kruskal(n, edges):\n    \"\"\"Returns (total_weight, chosen_edges) of the MST (or spanning forest).\"\"\"\n    dsu = DSU(n)\n    total = 0\n    mst = []\n    for u, v, w in sorted(edges, key=lambda e: e[2]):\n        if dsu.union(u, v):\n            total += w\n            mst.append((u, v, w))\n            if len(mst) == n - 1:\n                break\n    return total, mst\n\nedges = [\n    (0, 1, 4), (0, 2, 3), (1, 2, 1), (1, 3, 2), (2, 3, 7),\n    (3, 4, 5), (4, 5, 6), (2, 4, 8), (3, 5, 9),\n]\nweight, mst = kruskal(6, edges)\nprint(weight)\nprint(\" \".join(f\"{u}-{v}\" for u, v, _ in mst))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Edge { int u, v, w; };\n\nstruct DSU {\n    vector<int> parent, rnk;\n    explicit DSU(int n) : parent(n), rnk(n, 0) { iota(parent.begin(), parent.end(), 0); }\n\n    int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]]; // path halving\n            x = parent[x];\n        }\n        return x;\n    }\n\n    bool unite(int a, int b) {\n        a = find(a); b = find(b);\n        if (a == b) return false;\n        if (rnk[a] < rnk[b]) swap(a, b);\n        parent[b] = a;\n        if (rnk[a] == rnk[b]) rnk[a]++;\n        return true;\n    }\n};\n\npair<long long, vector<Edge>> kruskal(int n, vector<Edge> edges) {\n    sort(edges.begin(), edges.end(), [](const Edge& a, const Edge& b) { return a.w < b.w; });\n    DSU dsu(n);\n    long long total = 0;\n    vector<Edge> mst;\n    for (const auto& e : edges) {\n        if (dsu.unite(e.u, e.v)) {\n            total += e.w;\n            mst.push_back(e);\n            if ((int)mst.size() == n - 1) break;\n        }\n    }\n    return {total, mst};\n}\n\nint main() {\n    vector<Edge> edges = {\n        {0, 1, 4}, {0, 2, 3}, {1, 2, 1}, {1, 3, 2}, {2, 3, 7},\n        {3, 4, 5}, {4, 5, 6}, {2, 4, 8}, {3, 5, 9}\n    };\n    auto [weight, mst] = kruskal(6, edges);\n    cout << weight << '\\n';\n    for (int i = 0; i < (int)mst.size(); ++i) {\n        cout << (i ? \" \" : \"\") << mst[i].u << '-' << mst[i].v;\n    }\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class DSU {\n        int[] parent, rank;\n        DSU(int n) {\n            parent = new int[n];\n            rank = new int[n];\n            for (int i = 0; i < n; i++) parent[i] = i;\n        }\n        int find(int x) {\n            while (parent[x] != x) {\n                parent[x] = parent[parent[x]];\n                x = parent[x];\n            }\n            return x;\n        }\n        boolean union(int a, int b) {\n            a = find(a); b = find(b);\n            if (a == b) return false;\n            if (rank[a] < rank[b]) { int t = a; a = b; b = t; }\n            parent[b] = a;\n            if (rank[a] == rank[b]) rank[a]++;\n            return true;\n        }\n    }\n\n    static class Result {\n        long weight;\n        List<int[]> mst;\n        Result(long weight, List<int[]> mst) {\n            this.weight = weight;\n            this.mst = mst;\n        }\n    }\n\n    static Result kruskal(int n, int[][] edges) {\n        int[][] sorted = Arrays.copyOf(edges, edges.length);\n        Arrays.sort(sorted, Comparator.comparingInt(e -> e[2]));\n        DSU dsu = new DSU(n);\n        long total = 0;\n        List<int[]> mst = new ArrayList<>();\n        for (int[] e : sorted) {\n            if (dsu.union(e[0], e[1])) {\n                total += e[2];\n                mst.add(e);\n                if (mst.size() == n - 1) break;\n            }\n        }\n        return new Result(total, mst);\n    }\n\n    public static void main(String[] args) {\n        int[][] edges = {\n            {0, 1, 4}, {0, 2, 3}, {1, 2, 1}, {1, 3, 2}, {2, 3, 7},\n            {3, 4, 5}, {4, 5, 6}, {2, 4, 8}, {3, 5, 9}\n        };\n        Result r = kruskal(6, edges);\n        System.out.println(r.weight);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < r.mst.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(r.mst.get(i)[0]).append('-').append(r.mst.get(i)[1]);\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class DSU {\n  constructor(n) {\n    this.parent = Array.from({ length: n }, (_, i) => i);\n    this.rank = new Uint8Array(n);\n  }\n  find(x) {\n    while (this.parent[x] !== x) {\n      this.parent[x] = this.parent[this.parent[x]];\n      x = this.parent[x];\n    }\n    return x;\n  }\n  union(a, b) {\n    let ra = this.find(a), rb = this.find(b);\n    if (ra === rb) return false;\n    if (this.rank[ra] < this.rank[rb]) [ra, rb] = [rb, ra];\n    this.parent[rb] = ra;\n    if (this.rank[ra] === this.rank[rb]) this.rank[ra]++;\n    return true;\n  }\n}\n\nfunction kruskal(n, edges) {\n  const sorted = [...edges].sort((a, b) => a[2] - b[2]);\n  const dsu = new DSU(n);\n  let total = 0;\n  const mst = [];\n  for (const e of sorted) {\n    if (dsu.union(e[0], e[1])) {\n      total += e[2];\n      mst.push(e);\n      if (mst.length === n - 1) break;\n    }\n  }\n  return { total, mst };\n}\n\nconst edges = [\n  [0, 1, 4], [0, 2, 3], [1, 2, 1], [1, 3, 2], [2, 3, 7],\n  [3, 4, 5], [4, 5, 6], [2, 4, 8], [3, 5, 9],\n];\nconst { total, mst } = kruskal(6, edges);\nconsole.log(total);\nconsole.log(mst.map(([u, v]) => `${u}-${v}`).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n)\n\ntype Edge struct{ u, v, w int }\n\ntype DSU struct {\n\tparent, rank []int\n}\n\nfunc newDSU(n int) *DSU {\n\tp := make([]int, n)\n\tfor i := range p {\n\t\tp[i] = i\n\t}\n\treturn &DSU{parent: p, rank: make([]int, n)}\n}\n\nfunc (d *DSU) find(x int) int {\n\tfor d.parent[x] != x {\n\t\td.parent[x] = d.parent[d.parent[x]]\n\t\tx = d.parent[x]\n\t}\n\treturn x\n}\n\nfunc (d *DSU) union(a, b int) bool {\n\tra, rb := d.find(a), d.find(b)\n\tif ra == rb {\n\t\treturn false\n\t}\n\tif d.rank[ra] < d.rank[rb] {\n\t\tra, rb = rb, ra\n\t}\n\td.parent[rb] = ra\n\tif d.rank[ra] == d.rank[rb] {\n\t\td.rank[ra]++\n\t}\n\treturn true\n}\n\nfunc kruskal(n int, edges []Edge) (int, []Edge) {\n\tsorted := append([]Edge(nil), edges...)\n\tsort.Slice(sorted, func(i, j int) bool { return sorted[i].w < sorted[j].w })\n\tdsu := newDSU(n)\n\ttotal := 0\n\tvar mst []Edge\n\tfor _, e := range sorted {\n\t\tif dsu.union(e.u, e.v) {\n\t\t\ttotal += e.w\n\t\t\tmst = append(mst, e)\n\t\t\tif len(mst) == n-1 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn total, mst\n}\n\nfunc main() {\n\tedges := []Edge{\n\t\t{0, 1, 4}, {0, 2, 3}, {1, 2, 1}, {1, 3, 2}, {2, 3, 7},\n\t\t{3, 4, 5}, {4, 5, 6}, {2, 4, 8}, {3, 5, 9},\n\t}\n\tweight, mst := kruskal(6, edges)\n\tfmt.Println(weight)\n\tparts := make([]string, len(mst))\n\tfor i, e := range mst {\n\t\tparts[i] = fmt.Sprintf(\"%d-%d\", e.u, e.v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "struct Dsu {\n    parent: Vec<usize>,\n    rank: Vec<u8>,\n}\n\nimpl Dsu {\n    fn new(n: usize) -> Self {\n        Self { parent: (0..n).collect(), rank: vec![0; n] }\n    }\n    fn find(&mut self, mut x: usize) -> usize {\n        while self.parent[x] != x {\n            self.parent[x] = self.parent[self.parent[x]];\n            x = self.parent[x];\n        }\n        x\n    }\n    fn union(&mut self, a: usize, b: usize) -> bool {\n        let (mut ra, mut rb) = (self.find(a), self.find(b));\n        if ra == rb {\n            return false;\n        }\n        if self.rank[ra] < self.rank[rb] {\n            std::mem::swap(&mut ra, &mut rb);\n        }\n        self.parent[rb] = ra;\n        if self.rank[ra] == self.rank[rb] {\n            self.rank[ra] += 1;\n        }\n        true\n    }\n}\n\nfn kruskal(n: usize, edges: &[(usize, usize, i64)]) -> (i64, Vec<(usize, usize, i64)>) {\n    let mut sorted = edges.to_vec();\n    sorted.sort_unstable_by_key(|&(_, _, w)| w);\n    let mut dsu = Dsu::new(n);\n    let mut total = 0;\n    let mut mst = Vec::new();\n    for &(u, v, w) in &sorted {\n        if dsu.union(u, v) {\n            total += w;\n            mst.push((u, v, w));\n            if mst.len() + 1 == n {\n                break;\n            }\n        }\n    }\n    (total, mst)\n}\n\nfn main() {\n    let edges = [\n        (0, 1, 4), (0, 2, 3), (1, 2, 1), (1, 3, 2), (2, 3, 7),\n        (3, 4, 5), (4, 5, 6), (2, 4, 8), (3, 5, 9),\n    ];\n    let (weight, mst) = kruskal(6, &edges);\n    println!(\"{}\", weight);\n    let line: Vec<String> = mst.iter().map(|&(u, v, _)| format!(\"{}-{}\", u, v)).collect();\n    println!(\"{}\", line.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "`sorted(edges, key=lambda e: e[2])` leaves the original list untouched; iterative path halving avoids Python's recursion limit on large graphs.",
+    "cpp": "Putting weight first in a `tuple<int, int, int>` lets `std::sort` work without a custom comparator, and `std::iota` cleanly fills `parent`.",
+    "java": "Use `Comparator.comparingInt(e -> e[2])` instead of `a[2] - b[2]`, which overflows when edge weights span negative and positive extremes.",
+    "javascript": "Always copy with `[...edges].sort(...)` if you do not want to mutate the caller's edge array, and always pass a numeric comparator.",
+    "go": "`slices.SortFunc` (Go 1.21+) avoids reflection overhead compared to `sort.Slice` when sorting large edge lists.",
+    "rust": "`sort_unstable_by_key` is faster than `sort_by_key` and requires no extra buffer; checking `mst.len() + 1 == n` avoids underflow when `n == 0`."
+  },
+  "pitfalls": [
+    "Forgetting to check whether `mst.size() == V - 1` at the end when the problem asks whether the graph is actually connected.",
+    "Implementing DSU without union by rank/size or path compression, which degrades cycle checks to O(V) per edge on skewed graphs.",
+    "Using 32-bit integers for the accumulated MST weight when edge weights are up to 10^9 and V is up to 10^5.",
+    "Applying Kruskal to a directed graph—minimum spanning trees are defined for undirected graphs (directed minimum arborescence needs Edmonds' algorithm)."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Minimum spanning tree — Kruskal with Disjoint Set Union",
+      "part": "Full article and proof via the cut property",
+      "url": "https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Minimum Spanning Trees",
+      "part": "Kruskal's algorithm section and comparison with Prim's",
+      "url": "https://usaco.guide/gold/mst",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Sections 15.1–15.2, Kruskal's algorithm and Union-find",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Minimum Spanning Trees",
+      "part": "Cut property and Kruskal's implementation",
+      "url": "https://algs4.cs.princeton.edu/43mst/",
+      "by": "Princeton Algorithms"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Minimum Spanning Tree",
+      "part": "Select Kruskal's and watch components merge as edges are scanned",
+      "url": "https://visualgo.net/en/mst",
+      "by": "VisuAlgo"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Min Cost to Connect All Points",
+      "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Road Reparation",
+      "url": "https://cses.fi/problemset/task/1675",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+      "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Remove Max Number of Edges to Keep Graph Fully Traversable",
+      "url": "https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "union-find",
+    "prim",
+    "dijkstra"
+  ]
+}

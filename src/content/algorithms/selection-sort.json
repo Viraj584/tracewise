@@ -1,0 +1,108 @@
+{
+  "id": "selection-sort",
+  "summary": "Sorts an array in place by repeatedly finding the smallest element in the unsorted suffix and swapping it into the next sorted position.",
+  "intuition": "Split the array conceptually into a sorted prefix on the left and an unsorted suffix on the right. On each pass, scan the entire unsorted suffix to locate its minimum element, then make one swap to drop that minimum into the next slot of the prefix. Selection sort never adapts to existing order — it always spends n(n - 1)/2 comparisons — but it performs at most n - 1 swaps in total.",
+  "whenToUse": [
+    "Writing or swapping elements is far more expensive than comparing them (for example, flash memory or huge records moved in place), since it performs at most n - 1 swaps.",
+    "You only need the k smallest elements of an array for a tiny constant k — stop after k outer iterations for O(nk) time.",
+    "Teaching loop invariants and illustrating why swapping non-adjacent elements breaks sorting stability.",
+    "Avoid for general sorting of large or nearly sorted arrays, where insertion sort or O(n log n) algorithms dominate."
+  ],
+  "steps": [
+    "Iterate i from 0 to n - 2; at the start of pass i, a[0..i-1] already holds the i smallest elements in sorted order.",
+    "Assume the minimum of the unsorted suffix is at minIdx = i.",
+    "Scan j from i + 1 to n - 1; whenever a[j] < a[minIdx], update minIdx = j.",
+    "If minIdx != i, swap a[i] and a[minIdx] to lock the smallest remaining value into index i.",
+    "After i reaches n - 2, the single remaining element at n - 1 is guaranteed to be the maximum, so the array is sorted."
+  ],
+  "complexity": {
+    "best": "O(n^2)",
+    "average": "O(n^2)",
+    "worst": "O(n^2)",
+    "space": "O(1)",
+    "note": "In-place and not stable (the swap can jump a[i] past an equal element); always performs n(n - 1)/2 comparisons and at most n - 1 swaps."
+  },
+  "code": {
+    "python": "def selection_sort(a):\n    \"\"\"Sort list `a` in place using selection sort and return the number of swaps.\"\"\"\n    swaps = 0\n    n = len(a)\n    for i in range(n - 1):\n        min_idx = i\n        for j in range(i + 1, n):\n            if a[j] < a[min_idx]:           # strict '<' picks the earliest minimum\n                min_idx = j\n        if min_idx != i:\n            a[i], a[min_idx] = a[min_idx], a[i]\n            swaps += 1\n    return swaps\n\na = [64, 25, 12, 22, 11, 25]\nswaps = selection_sort(a)\nprint(*a)                                   # 11 12 22 25 25 64\nprint(swaps)                                # 4\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Sort vector `a` in place using selection sort and return the number of swaps.\nint selectionSort(vector<int>& a) {\n    int swaps = 0, n = (int)a.size();\n    for (int i = 0; i < n - 1; i++) {\n        int minIdx = i;\n        for (int j = i + 1; j < n; j++) {\n            if (a[j] < a[minIdx]) minIdx = j;\n        }\n        if (minIdx != i) {\n            swap(a[i], a[minIdx]);\n            swaps++;\n        }\n    }\n    return swaps;\n}\n\nint main() {\n    vector<int> a = {64, 25, 12, 22, 11, 25};\n    int swaps = selectionSort(a);\n    for (size_t i = 0; i < a.size(); i++) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';                           // 11 12 22 25 25 64\n    cout << swaps << '\\n';                  // 4\n}\n",
+    "java": "public class Main {\n    // Sort array `a` in place using selection sort and return the number of swaps.\n    static int selectionSort(int[] a) {\n        int swaps = 0;\n        for (int i = 0; i < a.length - 1; i++) {\n            int minIdx = i;\n            for (int j = i + 1; j < a.length; j++) {\n                if (a[j] < a[minIdx]) minIdx = j;\n            }\n            if (minIdx != i) {\n                int tmp = a[i];\n                a[i] = a[minIdx];\n                a[minIdx] = tmp;\n                swaps++;\n            }\n        }\n        return swaps;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {64, 25, 12, 22, 11, 25};\n        int swaps = selectionSort(a);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < a.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a[i]);\n        }\n        System.out.println(sb.toString());  // 11 12 22 25 25 64\n        System.out.println(swaps);          // 4\n    }\n}\n",
+    "javascript": "// Sort array `a` in place using selection sort and return the number of swaps.\nfunction selectionSort(a) {\n  let swaps = 0;\n  for (let i = 0; i < a.length - 1; i++) {\n    let minIdx = i;\n    for (let j = i + 1; j < a.length; j++) {\n      if (a[j] < a[minIdx]) minIdx = j;\n    }\n    if (minIdx !== i) {\n      [a[i], a[minIdx]] = [a[minIdx], a[i]];\n      swaps++;\n    }\n  }\n  return swaps;\n}\n\nconst a = [64, 25, 12, 22, 11, 25];\nconst swaps = selectionSort(a);\nconsole.log(a.join(' '));                   // 11 12 22 25 25 64\nconsole.log(swaps);                         // 4\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// selectionSort sorts slice `a` in place and returns the number of swaps.\nfunc selectionSort(a []int) int {\n\tswaps := 0\n\tfor i := 0; i < len(a)-1; i++ {\n\t\tminIdx := i\n\t\tfor j := i + 1; j < len(a); j++ {\n\t\t\tif a[j] < a[minIdx] {\n\t\t\t\tminIdx = j\n\t\t\t}\n\t\t}\n\t\tif minIdx != i {\n\t\t\ta[i], a[minIdx] = a[minIdx], a[i]\n\t\t\tswaps++\n\t\t}\n\t}\n\treturn swaps\n}\n\nfunc main() {\n\ta := []int{64, 25, 12, 22, 11, 25}\n\tswaps := selectionSort(a)\n\tparts := make([]string, len(a))\n\tfor i, v := range a {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \")) // 11 12 22 25 25 64\n\tfmt.Println(swaps)                    // 4\n}\n",
+    "rust": "/// Sort slice `a` in place using selection sort and return the number of swaps.\nfn selection_sort(a: &mut [i32]) -> usize {\n    let mut swaps = 0usize;\n    if a.len() < 2 {\n        return 0;\n    }\n    for i in 0..(a.len() - 1) {\n        let mut min_idx = i;\n        for j in (i + 1)..a.len() {\n            if a[j] < a[min_idx] {\n                min_idx = j;\n            }\n        }\n        if min_idx != i {\n            a.swap(i, min_idx);\n            swaps += 1;\n        }\n    }\n    swaps\n}\n\nfn main() {\n    let mut a = [64, 25, 12, 22, 11, 25];\n    let swaps = selection_sort(&mut a);\n    let out: Vec<String> = a.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", out.join(\" \")); // 11 12 22 25 25 64\n    println!(\"{}\", swaps);          // 4\n}\n"
+  },
+  "langNotes": {
+    "python": "For finding the smallest k elements without a full sort, `heapq.nsmallest(k, a)` beats selection sort whenever k > 1.",
+    "cpp": "`std::min_element(a.begin() + i, a.end())` expresses the inner scan directly, and `std::partial_sort` finds the top k in O(n log k).",
+    "java": "Selection sort's long-range swap breaks stability; for sorting objects by multiple keys, use `Arrays.sort` / `Collections.sort` (Timsort).",
+    "javascript": "Check `if (minIdx !== i)` before swapping to avoid redundant self-writes on already-placed elements.",
+    "go": "`slices.Sort` uses pdqsort in O(n log n); for finding a single minimum, `slices.Min` (Go 1.21+) is cleaner than a manual loop.",
+    "rust": "Guard `a.len() < 2` before `0..(a.len() - 1)` so an empty slice never underflows `usize`."
+  },
+  "pitfalls": [
+    "Assuming selection sort is stable: on `[2a, 2b, 1]`, swapping `2a` with `1` moves `2a` after `2b`, flipping equal keys.",
+    "Swapping inside the inner `j` loop every time a smaller element is seen instead of tracking `minIdx` and swapping once per pass, which throws away selection sort's one advantage (O(n) writes).",
+    "Starting `j` at `i` instead of `i + 1` (harmless extra comparison) or looping `i` to `n - 1` on an empty array with unsigned indices (underflow bug).",
+    "Expecting selection sort to finish faster on an already-sorted array — it still scans the full remaining suffix on every pass."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Princeton Algorithms: Elementary Sorts",
+      "part": "Section 2.1, Selection sort — trace, properties, and swap count analysis",
+      "url": "https://algs4.cs.princeton.edu/21elementary/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Sorting",
+      "part": "Step through Selection Sort and compare swap counts with Bubble and Insertion Sort",
+      "url": "https://visualgo.net/en/sorting",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA: Comparison Sorting Algorithms",
+      "part": "Visualise Selection Sort scanning the suffix for the minimum",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html",
+      "by": "University of San Francisco"
+    },
+    {
+      "kind": "read",
+      "title": "Khan Academy: Selection Sort",
+      "part": "Step-by-step walkthrough and asymptotic analysis",
+      "url": "https://www.khanacademy.org/computing/computer-science/algorithms/sorting-algorithms/a/selection-sort-pseudocode",
+      "by": "Khan Academy"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Sort Colors",
+      "url": "https://leetcode.com/problems/sort-colors/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum Number Game",
+      "url": "https://leetcode.com/problems/minimum-number-game/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Sort Array By Parity",
+      "url": "https://leetcode.com/problems/sort-array-by-parity/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Kth Largest Element in an Array",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "bubble-sort",
+    "insertion-sort",
+    "heap-sort"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "sudoku-solver",
+  "summary": "Solves a 9x9 Sudoku puzzle via backtracking accelerated by 9-bit row/column/box constraint masks and the minimum-remaining-values heuristic.",
+  "intuition": "Plain backtracking fills empty cells in reading order, which wastes huge amounts of time guessing on unconstrained cells while an obvious contradiction sits elsewhere on the board. Representing the digits already used in each row, column, and 3x3 box as 9-bit integers lets you find all legal digits for any cell with a single bitwise OR and NOT. Always branching on the empty cell with the fewest legal digits (Minimum Remaining Values) forces forced moves immediately and detects dead ends before recursing.",
+  "whenToUse": [
+    "You need to solve an exact constraint-satisfaction puzzle (Sudoku, Kakuro, Latin square, KenKen) with interlocking group uniqueness rules.",
+    "Naive backtracking times out, and picking the most constrained variable next dramatically shrinks the branching factor.",
+    "Constraints fit into small integer bitmasks (up to 32 or 64 symbols) so candidate sets can be intersected in O(1).",
+    "You only need one valid solution (or to verify uniqueness) rather than enumerating billions of states."
+  ],
+  "steps": [
+    "Precompute three 9-element bitmask arrays (`rows`, `cols`, `boxes`) where bit `d` (0..8) is set if digit `d + 1` is already placed in that group, using `box = (r / 3) * 3 + (c / 3)`.",
+    "Collect the coordinates of all initially empty cells into a list `empties`.",
+    "At recursion depth `idx`, if `idx == empties.length`, every empty cell has been filled validly, so return true.",
+    "Scan `empties[idx..]` to find the cell with the smallest number of available digits `avail = 0x1FF & ~(rows[r] | cols[c] | boxes[b])`; if any cell has `avail == 0`, return false immediately.",
+    "Swap that most-constrained cell into position `idx` so it is processed next.",
+    "Iterate over each set bit `d` in `avail`, set the bit in `rows[r]`, `cols[c]`, and `boxes[b]`, write `d + 1` to the grid, and recurse on `idx + 1`; if the recursion fails, clear the bit and restore the empty cell, then swap back if no digit succeeds."
+  ],
+  "complexity": {
+    "best": "O(1) per forced cell (linear when no guessing is needed)",
+    "average": "Milliseconds on standard 9x9 puzzles",
+    "worst": "O(9^m) where m is the number of empty cells",
+    "space": "O(m)",
+    "note": "Exact worst-case time is exponential, but bitmask checks plus MRV pruning reduce typical 9x9 puzzles to tens or hundreds of recursive calls."
+  },
+  "code": {
+    "python": "def solve_sudoku(board):\n    \"\"\"Solve a 9x9 Sudoku board in place (0 = empty). Returns True if solved.\"\"\"\n    rows = [0] * 9\n    cols = [0] * 9\n    boxes = [0] * 9\n    empties = []\n\n    for r in range(9):\n        for c in range(9):\n            v = board[r][c]\n            if v == 0:\n                empties.append((r, c))\n            else:\n                bit = 1 << (v - 1)\n                b = (r // 3) * 3 + c // 3\n                rows[r] |= bit\n                cols[c] |= bit\n                boxes[b] |= bit\n\n    def backtrack(idx):\n        if idx == len(empties):\n            return True\n        # Minimum Remaining Values: choose the empty cell with fewest legal digits.\n        best, best_cnt, best_mask = idx, 10, 0\n        for i in range(idx, len(empties)):\n            r, c = empties[i]\n            b = (r // 3) * 3 + c // 3\n            mask = 0x1FF & ~(rows[r] | cols[c] | boxes[b])\n            cnt = mask.bit_count()\n            if cnt == 0:\n                return False\n            if cnt < best_cnt:\n                best, best_cnt, best_mask = i, cnt, mask\n                if cnt == 1:\n                    break\n\n        empties[idx], empties[best] = empties[best], empties[idx]\n        r, c = empties[idx]\n        b = (r // 3) * 3 + c // 3\n        mask = best_mask\n        while mask:\n            bit = mask & -mask          # isolate lowest set bit\n            mask ^= bit\n            d = bit.bit_length()        # 1..9\n            board[r][c] = d\n            rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit\n            if backtrack(idx + 1):\n                return True\n            rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit\n            board[r][c] = 0\n\n        empties[idx], empties[best] = empties[best], empties[idx]\n        return False\n\n    return backtrack(0)\n\npuzzle = [\n    \"53..7....\", \"6..195...\", \".98....6.\",\n    \"8...6...3\", \"4..8.3..1\", \"7...2...6\",\n    \".6....28.\", \"...419..5\", \"....8..79\",\n]\nboard = [[0 if ch == '.' else int(ch) for ch in row] for row in puzzle]\nprint(solve_sudoku(board))\nfor row in board:\n    print(\"\".join(map(str, row)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool solveSudoku(array<array<int, 9>, 9>& board) {\n    int rows[9] = {}, cols[9] = {}, boxes[9] = {};\n    vector<pair<int, int>> empties;\n\n    for (int r = 0; r < 9; ++r) {\n        for (int c = 0; c < 9; ++c) {\n            int v = board[r][c];\n            if (v == 0) {\n                empties.push_back({r, c});\n            } else {\n                int bit = 1 << (v - 1);\n                int b = (r / 3) * 3 + c / 3;\n                rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;\n            }\n        }\n    }\n\n    function<bool(int)> backtrack = [&](int idx) -> bool {\n        if (idx == (int)empties.size()) return true;\n        // Minimum Remaining Values: choose the empty cell with fewest legal digits.\n        int best = idx, bestCnt = 10, bestMask = 0;\n        for (int i = idx; i < (int)empties.size(); ++i) {\n            auto [r, c] = empties[i];\n            int b = (r / 3) * 3 + c / 3;\n            int mask = 0x1FF & ~(rows[r] | cols[c] | boxes[b]);\n            int cnt = __builtin_popcount(mask);\n            if (cnt == 0) return false;\n            if (cnt < bestCnt) {\n                best = i; bestCnt = cnt; bestMask = mask;\n                if (cnt == 1) break;\n            }\n        }\n\n        swap(empties[idx], empties[best]);\n        auto [r, c] = empties[idx];\n        int b = (r / 3) * 3 + c / 3;\n        for (int mask = bestMask; mask; mask &= mask - 1) {\n            int bit = mask & -mask;\n            int d = __builtin_ctz(bit) + 1;\n            board[r][c] = d;\n            rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;\n            if (backtrack(idx + 1)) return true;\n            rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit;\n            board[r][c] = 0;\n        }\n        swap(empties[idx], empties[best]);\n        return false;\n    };\n\n    return backtrack(0);\n}\n\nint main() {\n    vector<string> puzzle = {\n        \"53..7....\", \"6..195...\", \".98....6.\",\n        \"8...6...3\", \"4..8.3..1\", \"7...2...6\",\n        \".6....28.\", \"...419..5\", \"....8..79\"\n    };\n    array<array<int, 9>, 9> board{};\n    for (int r = 0; r < 9; ++r)\n        for (int c = 0; c < 9; ++c)\n            board[r][c] = puzzle[r][c] == '.' ? 0 : puzzle[r][c] - '0';\n\n    cout << (solveSudoku(board) ? \"True\" : \"False\") << '\\n';\n    for (int r = 0; r < 9; ++r) {\n        for (int c = 0; c < 9; ++c) cout << board[r][c];\n        cout << '\\n';\n    }\n}\n",
+    "java": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static boolean solveSudoku(int[][] board) {\n        int[] rows = new int[9], cols = new int[9], boxes = new int[9];\n        List<int[]> empties = new ArrayList<>();\n\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                int v = board[r][c];\n                if (v == 0) {\n                    empties.add(new int[]{r, c});\n                } else {\n                    int bit = 1 << (v - 1);\n                    int b = (r / 3) * 3 + c / 3;\n                    rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;\n                }\n            }\n        }\n        return backtrack(0, board, rows, cols, boxes, empties);\n    }\n\n    static boolean backtrack(int idx, int[][] board, int[] rows, int[] cols, int[] boxes, List<int[]> empties) {\n        if (idx == empties.size()) return true;\n        // Minimum Remaining Values: choose the empty cell with fewest legal digits.\n        int best = idx, bestCnt = 10, bestMask = 0;\n        for (int i = idx; i < empties.size(); i++) {\n            int r = empties.get(i)[0], c = empties.get(i)[1];\n            int b = (r / 3) * 3 + c / 3;\n            int mask = 0x1FF & ~(rows[r] | cols[c] | boxes[b]);\n            int cnt = Integer.bitCount(mask);\n            if (cnt == 0) return false;\n            if (cnt < bestCnt) {\n                best = i; bestCnt = cnt; bestMask = mask;\n                if (cnt == 1) break;\n            }\n        }\n\n        int[] chosen = empties.get(best);\n        empties.set(best, empties.get(idx));\n        empties.set(idx, chosen);\n        int r = chosen[0], c = chosen[1], b = (r / 3) * 3 + c / 3;\n\n        for (int mask = bestMask; mask != 0; mask &= mask - 1) {\n            int bit = mask & -mask;\n            int d = Integer.numberOfTrailingZeros(bit) + 1;\n            board[r][c] = d;\n            rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;\n            if (backtrack(idx + 1, board, rows, cols, boxes, empties)) return true;\n            rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit;\n            board[r][c] = 0;\n        }\n\n        int[] tmp = empties.get(best);\n        empties.set(best, empties.get(idx));\n        empties.set(idx, tmp);\n        return false;\n    }\n\n    public static void main(String[] args) {\n        String[] puzzle = {\n            \"53..7....\", \"6..195...\", \".98....6.\",\n            \"8...6...3\", \"4..8.3..1\", \"7...2...6\",\n            \".6....28.\", \"...419..5\", \"....8..79\"\n        };\n        int[][] board = new int[9][9];\n        for (int r = 0; r < 9; r++)\n            for (int c = 0; c < 9; c++)\n                board[r][c] = puzzle[r].charAt(c) == '.' ? 0 : puzzle[r].charAt(c) - '0';\n\n        System.out.println(solveSudoku(board) ? \"True\" : \"False\");\n        for (int r = 0; r < 9; r++) {\n            StringBuilder sb = new StringBuilder();\n            for (int c = 0; c < 9; c++) sb.append(board[r][c]);\n            System.out.println(sb);\n        }\n    }\n}\n",
+    "javascript": "function popcount(x) {\n  let c = 0;\n  while (x) { x &= x - 1; c++; }\n  return c;\n}\n\nfunction solveSudoku(board) {\n  const rows = new Int32Array(9);\n  const cols = new Int32Array(9);\n  const boxes = new Int32Array(9);\n  const empties = [];\n\n  for (let r = 0; r < 9; r++) {\n    for (let c = 0; c < 9; c++) {\n      const v = board[r][c];\n      if (v === 0) {\n        empties.push([r, c]);\n      } else {\n        const bit = 1 << (v - 1);\n        const b = Math.floor(r / 3) * 3 + Math.floor(c / 3);\n        rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;\n      }\n    }\n  }\n\n  function backtrack(idx) {\n    if (idx === empties.length) return true;\n    // Minimum Remaining Values: choose the empty cell with fewest legal digits.\n    let best = idx, bestCnt = 10, bestMask = 0;\n    for (let i = idx; i < empties.length; i++) {\n      const [r, c] = empties[i];\n      const b = Math.floor(r / 3) * 3 + Math.floor(c / 3);\n      const mask = 0x1FF & ~(rows[r] | cols[c] | boxes[b]);\n      const cnt = popcount(mask);\n      if (cnt === 0) return false;\n      if (cnt < bestCnt) {\n        best = i; bestCnt = cnt; bestMask = mask;\n        if (cnt === 1) break;\n      }\n    }\n\n    [empties[idx], empties[best]] = [empties[best], empties[idx]];\n    const [r, c] = empties[idx];\n    const b = Math.floor(r / 3) * 3 + Math.floor(c / 3);\n    for (let mask = bestMask; mask !== 0; mask &= mask - 1) {\n      const bit = mask & -mask;\n      const d = 32 - Math.clz32(bit); // 1..9\n      board[r][c] = d;\n      rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;\n      if (backtrack(idx + 1)) return true;\n      rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit;\n      board[r][c] = 0;\n    }\n    [empties[idx], empties[best]] = [empties[best], empties[idx]];\n    return false;\n  }\n\n  return backtrack(0);\n}\n\nconst puzzle = [\n  '53..7....', '6..195...', '.98....6.',\n  '8...6...3', '4..8.3..1', '7...2...6',\n  '.6....28.', '...419..5', '....8..79',\n];\nconst board = puzzle.map((row) => [...row].map((ch) => (ch === '.' ? 0 : Number(ch))));\nconsole.log(solveSudoku(board) ? 'True' : 'False');\nfor (const row of board) console.log(row.join(''));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"math/bits\"\n)\n\nfunc solveSudoku(board *[9][9]int) bool {\n\tvar rows, cols, boxes [9]uint16\n\tvar empties [][2]int\n\n\tfor r := 0; r < 9; r++ {\n\t\tfor c := 0; c < 9; c++ {\n\t\t\tv := board[r][c]\n\t\t\tif v == 0 {\n\t\t\t\tempties = append(empties, [2]int{r, c})\n\t\t\t} else {\n\t\t\t\tbit := uint16(1) << (v - 1)\n\t\t\t\tb := (r/3)*3 + c/3\n\t\t\t\trows[r] |= bit\n\t\t\t\tcols[c] |= bit\n\t\t\t\tboxes[b] |= bit\n\t\t\t}\n\t\t}\n\t}\n\n\tvar backtrack func(int) bool\n\tbacktrack = func(idx int) bool {\n\t\tif idx == len(empties) {\n\t\t\treturn true\n\t\t}\n\t\t// Minimum Remaining Values: choose the empty cell with fewest legal digits.\n\t\tbest, bestCnt := idx, 10\n\t\tvar bestMask uint16\n\t\tfor i := idx; i < len(empties); i++ {\n\t\t\tr, c := empties[i][0], empties[i][1]\n\t\t\tb := (r/3)*3 + c/3\n\t\t\tmask := uint16(0x1FF) &^ (rows[r] | cols[c] | boxes[b])\n\t\t\tcnt := bits.OnesCount16(mask)\n\t\t\tif cnt == 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif cnt < bestCnt {\n\t\t\t\tbest, bestCnt, bestMask = i, cnt, mask\n\t\t\t\tif cnt == 1 {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tempties[idx], empties[best] = empties[best], empties[idx]\n\t\tr, c := empties[idx][0], empties[idx][1]\n\t\tb := (r/3)*3 + c/3\n\t\tfor mask := bestMask; mask != 0; mask &= mask - 1 {\n\t\t\tbit := mask & -mask\n\t\t\td := bits.TrailingZeros16(bit) + 1\n\t\t\tboard[r][c] = d\n\t\t\trows[r] |= bit\n\t\t\tcols[c] |= bit\n\t\t\tboxes[b] |= bit\n\t\t\tif backtrack(idx + 1) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\trows[r] ^= bit\n\t\t\tcols[c] ^= bit\n\t\t\tboxes[b] ^= bit\n\t\t\tboard[r][c] = 0\n\t\t}\n\t\tempties[idx], empties[best] = empties[best], empties[idx]\n\t\treturn false\n\t}\n\n\treturn backtrack(0)\n}\n\nfunc main() {\n\tpuzzle := []string{\n\t\t\"53..7....\", \"6..195...\", \".98....6.\",\n\t\t\"8...6...3\", \"4..8.3..1\", \"7...2...6\",\n\t\t\".6....28.\", \"...419..5\", \"....8..79\",\n\t}\n\tvar board [9][9]int\n\tfor r := 0; r < 9; r++ {\n\t\tfor c := 0; c < 9; c++ {\n\t\t\tif puzzle[r][c] != '.' {\n\t\t\t\tboard[r][c] = int(puzzle[r][c] - '0')\n\t\t\t}\n\t\t}\n\t}\n\tif solveSudoku(&board) {\n\t\tfmt.Println(\"True\")\n\t} else {\n\t\tfmt.Println(\"False\")\n\t}\n\tfor r := 0; r < 9; r++ {\n\t\tfor c := 0; c < 9; c++ {\n\t\t\tfmt.Print(board[r][c])\n\t\t}\n\t\tfmt.Println()\n\t}\n}\n",
+    "rust": "fn backtrack(\n    idx: usize,\n    board: &mut [[u8; 9]; 9],\n    rows: &mut [u16; 9],\n    cols: &mut [u16; 9],\n    boxes: &mut [u16; 9],\n    empties: &mut [(usize, usize)],\n) -> bool {\n    if idx == empties.len() {\n        return true;\n    }\n    // Minimum Remaining Values: choose the empty cell with fewest legal digits.\n    let (mut best, mut best_cnt, mut best_mask) = (idx, 10u32, 0u16);\n    for i in idx..empties.len() {\n        let (r, c) = empties[i];\n        let b = (r / 3) * 3 + c / 3;\n        let mask = 0x1FF & !(rows[r] | cols[c] | boxes[b]);\n        let cnt = mask.count_ones();\n        if cnt == 0 {\n            return false;\n        }\n        if cnt < best_cnt {\n            best = i;\n            best_cnt = cnt;\n            best_mask = mask;\n            if cnt == 1 {\n                break;\n            }\n        }\n    }\n\n    empties.swap(idx, best);\n    let (r, c) = empties[idx];\n    let b = (r / 3) * 3 + c / 3;\n    let mut mask = best_mask;\n    while mask != 0 {\n        let bit = mask & mask.wrapping_neg();\n        mask &= mask - 1;\n        let d = (bit.trailing_zeros() + 1) as u8;\n        board[r][c] = d;\n        rows[r] |= bit;\n        cols[c] |= bit;\n        boxes[b] |= bit;\n        if backtrack(idx + 1, board, rows, cols, boxes, empties) {\n            return true;\n        }\n        rows[r] ^= bit;\n        cols[c] ^= bit;\n        boxes[b] ^= bit;\n        board[r][c] = 0;\n    }\n    empties.swap(idx, best);\n    false\n}\n\nfn solve_sudoku(board: &mut [[u8; 9]; 9]) -> bool {\n    let (mut rows, mut cols, mut boxes) = ([0u16; 9], [0u16; 9], [0u16; 9]);\n    let mut empties = Vec::new();\n    for r in 0..9 {\n        for c in 0..9 {\n            let v = board[r][c];\n            if v == 0 {\n                empties.push((r, c));\n            } else {\n                let bit = 1u16 << (v - 1);\n                let b = (r / 3) * 3 + c / 3;\n                rows[r] |= bit;\n                cols[c] |= bit;\n                boxes[b] |= bit;\n            }\n        }\n    }\n    backtrack(0, board, &mut rows, &mut cols, &mut boxes, &mut empties)\n}\n\nfn main() {\n    let puzzle = [\n        \"53..7....\", \"6..195...\", \".98....6.\",\n        \"8...6...3\", \"4..8.3..1\", \"7...2...6\",\n        \".6....28.\", \"...419..5\", \"....8..79\",\n    ];\n    let mut board = [[0u8; 9]; 9];\n    for (r, row) in puzzle.iter().enumerate() {\n        for (c, ch) in row.bytes().enumerate() {\n            if ch != b'.' {\n                board[r][c] = ch - b'0';\n            }\n        }\n    }\n    println!(\"{}\", if solve_sudoku(&mut board) { \"True\" } else { \"False\" });\n    for row in &board {\n        let line: String = row.iter().map(|&d| (b'0' + d) as char).collect();\n        println!(\"{line}\");\n    }\n}\n"
+  },
+  "langNotes": {
+    "python": "`int.bit_count()` (Python 3.10+) and `int.bit_length()` replace manual bit loops cleanly and run in C.",
+    "cpp": "In C++20 use `std::popcount` and `std::countr_zero` from `<bit>` instead of the GCC/Clang-specific `__builtin_popcount` and `__builtin_ctz`.",
+    "java": "`Integer.bitCount` and `Integer.numberOfTrailingZeros` compile down to single hardware `POPCNT`/`TZCNT` instructions on modern JVMs.",
+    "javascript": "JavaScript lacks a built-in popcount, so Brian Kernighan's `x &= x - 1` loop counts set bits quickly; `32 - Math.clz32(bit)` recovers the 1-based digit from a single-bit mask.",
+    "go": "`math/bits` provides `OnesCount16` and `TrailingZeros16`, and Go's bit-clear operator `&^` computes `0x1FF &^ used` without bitwise complement surprises.",
+    "rust": "Use `mask.wrapping_neg()` when isolating the lowest set bit on unsigned integers (`u16`), because unary `-` is disallowed on unsigned types."
+  },
+  "pitfalls": [
+    "Computing the 3x3 box index as `(r / 3) + (c / 3)` instead of `(r / 3) * 3 + (c / 3)`, which collides different boxes onto the same slot.",
+    "Forgetting to restore `board[r][c] = 0` or clear the bitmasks when a branch fails, leaving phantom digits that block valid solutions.",
+    "Failing to swap `empties[idx]` and `empties[best]` back when backtracking with MRV, which leaves the `empties` slice out of sync for ancestor frames.",
+    "Not validating whether the initial clues themselves violate Sudoku rules before starting the solver (needed if inputs are not guaranteed valid)."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Solving Every Sudoku Puzzle",
+      "part": "Constraint propagation and minimum-remaining-values search essay",
+      "url": "https://norvig.com/sudoku.html",
+      "by": "Peter Norvig"
+    },
+    {
+      "kind": "read",
+      "title": "Sudoku solving algorithms",
+      "part": "Backtracking, constraint propagation, and exact cover overview",
+      "url": "https://en.wikipedia.org/wiki/Sudoku_solving_algorithms",
+      "by": "Wikipedia"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 5.3, Backtracking and pruning search trees",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "Dancing Links",
+      "part": "Knuth's Algorithm X exact-cover formulation for Sudoku",
+      "url": "https://en.wikipedia.org/wiki/Dancing_Links",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Valid Sudoku",
+      "url": "https://leetcode.com/problems/valid-sudoku/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Word Search",
+      "url": "https://leetcode.com/problems/word-search/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Sudoku Solver",
+      "url": "https://leetcode.com/problems/sudoku-solver/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Word Search II",
+      "url": "https://leetcode.com/problems/word-search-ii/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "n-queens",
+    "subsets-permutations",
+    "dfs"
+  ]
+}

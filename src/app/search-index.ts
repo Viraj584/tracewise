@@ -1,4 +1,6 @@
 import { books, certifications, distros, languages, roadmaps, tracks } from '@/content'
+import { ALGORITHMS } from '@/content/algorithms/catalog'
+import { repoData } from '@/content/repos'
 
 export interface SearchItem {
   title: string
@@ -19,6 +21,8 @@ export function buildSearchIndex(extra: SearchItem[] = []): SearchItem[] {
     { title: 'Projects', kind: 'Page', href: '/projects' },
     { title: 'Computer organisation & architecture', kind: 'Page', href: '/coa' },
     { title: 'Visual lab', kind: 'Page', href: '/lab/visuals' },
+    { title: 'Algorithm atlas', kind: 'Page', href: '/dsa/algorithms' },
+    { title: 'Repositories', kind: 'Page', href: '/repos' },
   ]
   for (const l of languages) {
     items.push({ title: l.name, kind: 'Language', href: `/languages/${l.id}`, hint: l.tagline })
@@ -39,5 +43,7 @@ export function buildSearchIndex(extra: SearchItem[] = []): SearchItem[] {
   }
   for (const b of books) items.push({ title: b.title, kind: 'Book', href: `/library?book=${b.id}`, hint: b.authors })
   for (const c of certifications) items.push({ title: c.name, kind: 'Certification', href: `/certifications#${c.id}`, hint: c.issuer })
+  for (const a of ALGORITHMS) items.push({ title: a.name, kind: 'Algorithm', href: `/dsa/algorithms/${a.id}`, hint: a.category })
+  for (const r of repoData.repos) items.push({ title: r.name, kind: 'Repository', href: '/repos', hint: r.repo })
   return [...items, ...extra]
 }

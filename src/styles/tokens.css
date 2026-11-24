@@ -10,6 +10,7 @@
   --copper-bright: #f2b36b;
   --tin: #b7c0bc;
   --led: #ff4a3d;
+  --ok: #4fd08a;
   --line: rgba(232, 238, 247, 0.12);
   --line-strong: rgba(232, 238, 247, 0.24);
   --chip: #121a26;           /* epoxy IC package body */
@@ -35,6 +36,7 @@
   --copper-bright: #d4893a;
   --tin: #8a9792;
   --led: #d8332a;
+  --ok: #1f8a50;
   --line: rgba(15, 46, 92, 0.14);
   --line-strong: rgba(15, 46, 92, 0.28);
   --chip: #1a2333;

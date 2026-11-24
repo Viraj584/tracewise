@@ -1,0 +1,114 @@
+{
+  "id": "avl-tree",
+  "summary": "A self-balancing binary search tree that keeps every node's left and right subtree heights within 1 using rotations, guaranteeing O(log n) worst-case height.",
+  "intuition": "An ordinary BST can degenerate into a straight line of height n when keys arrive in sorted order. An AVL tree prevents that by storing each subtree's height and enforcing a strict local invariant: at every node, left height minus right height stays in {-1, 0, +1}. Whenever an insertion tips a node to +2 or -2, one single rotation (for outer skew: LL or RR) or one double rotation (for inner zig-zag skew: LR or RL) restores the height in O(1) while preserving the BST ordering.",
+  "whenToUse": [
+    "You need guaranteed O(log n) worst-case lookup, insert, and delete on ordered keys without risk of adversarial sorted input.",
+    "Lookups vastly outnumber writes and you want the tightest height bound (~1.44 log2 n) among standard balanced BSTs.",
+    "You are implementing an ordered map or augmenting nodes with subtree aggregates (sizes, sums) where height updates fit naturally."
+  ],
+  "steps": [
+    "Augment each BST node with an integer height (1 for a leaf, 0 for null) and define balance(u) = height(u.left) - height(u.right).",
+    "Insert the new key recursively as in a standard BST.",
+    "As recursion unwinds back up to the root, recompute each ancestor's height as 1 + max(height(left), height(right)).",
+    "If balance(u) > 1 (left-heavy), check u.left: if balance(u.left) < 0 (LR case), left-rotate u.left first; then right-rotate u.",
+    "If balance(u) < -1 (right-heavy), check u.right: if balance(u.right) > 0 (RL case), right-rotate u.right first; then left-rotate u.",
+    "During every rotation, update the height of the demoted child first and the newly promoted root second, because the new root's height depends on its updated child."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)",
+    "note": "Height is strictly bounded by 1.44 * log2(n + 2) - 0.328. Insertion requires at most 1 rotation (single or double); deletion may trigger O(log n) rotations up to the root."
+  },
+  "code": {
+    "python": "class Node:\n    def __init__(self, val):\n        self.val = val\n        self.h = 1\n        self.left = self.right = None\n\ndef height(n):\n    return n.h if n else 0\n\ndef update(n):\n    n.h = 1 + max(height(n.left), height(n.right))\n\ndef balance(n):\n    return height(n.left) - height(n.right) if n else 0\n\ndef rotate_right(y):\n    x = y.left\n    y.left = x.right\n    x.right = y\n    update(y)  # demoted node first\n    update(x)\n    return x\n\ndef rotate_left(x):\n    y = x.right\n    x.right = y.left\n    y.left = x\n    update(x)\n    update(y)\n    return y\n\ndef insert(root, key):\n    if root is None:\n        return Node(key)\n    if key < root.val:\n        root.left = insert(root.left, key)\n    elif key > root.val:\n        root.right = insert(root.right, key)\n    else:\n        return root\n    update(root)\n    bf = balance(root)\n    if bf > 1:\n        if balance(root.left) < 0:      # LR case\n            root.left = rotate_left(root.left)\n        return rotate_right(root)       # LL case\n    if bf < -1:\n        if balance(root.right) > 0:     # RL case\n            root.right = rotate_right(root.right)\n        return rotate_left(root)        # RR case\n    return root\n\ndef inorder(u, out):\n    if not u: return\n    inorder(u.left, out)\n    out.append(u.val)\n    inorder(u.right, out)\n\nroot = None\nfor x in [10, 20, 30, 40, 50, 25]:\n    root = insert(root, x)\nprint(root.val, root.h)\nout = []\ninorder(root, out)\nprint(\" \".join(map(str, out)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int val, h = 1;\n    unique_ptr<Node> left, right;\n    explicit Node(int v) : val(v) {}\n};\n\nint height(const unique_ptr<Node>& n) { return n ? n->h : 0; }\nvoid update(Node* n) { n->h = 1 + max(height(n->left), height(n->right)); }\nint balance(const Node* n) { return n ? height(n->left) - height(n->right) : 0; }\n\nunique_ptr<Node> rotateRight(unique_ptr<Node> y) {\n    auto x = move(y->left);\n    y->left = move(x->right);\n    update(y.get()); // demoted node first\n    x->right = move(y);\n    update(x.get());\n    return x;\n}\n\nunique_ptr<Node> rotateLeft(unique_ptr<Node> x) {\n    auto y = move(x->right);\n    x->right = move(y->left);\n    update(x.get());\n    y->left = move(x);\n    update(y.get());\n    return y;\n}\n\nunique_ptr<Node> insertNode(unique_ptr<Node> root, int key) {\n    if (!root) return make_unique<Node>(key);\n    if (key < root->val) root->left = insertNode(move(root->left), key);\n    else if (key > root->val) root->right = insertNode(move(root->right), key);\n    else return root;\n    update(root.get());\n    int bf = balance(root.get());\n    if (bf > 1) {\n        if (balance(root->left.get()) < 0) root->left = rotateLeft(move(root->left)); // LR\n        return rotateRight(move(root));                                               // LL\n    }\n    if (bf < -1) {\n        if (balance(root->right.get()) > 0) root->right = rotateRight(move(root->right)); // RL\n        return rotateLeft(move(root));                                                     // RR\n    }\n    return root;\n}\n\nvoid inorder(const Node* u, vector<int>& out) {\n    if (!u) return;\n    inorder(u->left.get(), out);\n    out.push_back(u->val);\n    inorder(u->right.get(), out);\n}\n\nint main() {\n    unique_ptr<Node> root;\n    for (int x : {10, 20, 30, 40, 50, 25}) root = insertNode(move(root), x);\n    cout << root->val << ' ' << root->h << '\\n';\n    vector<int> out;\n    inorder(root.get(), out);\n    for (size_t i = 0; i < out.size(); ++i) cout << (i ? \" \" : \"\") << out[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Node {\n        int val, h = 1;\n        Node left, right;\n        Node(int val) { this.val = val; }\n    }\n\n    static int height(Node n) { return n == null ? 0 : n.h; }\n    static void update(Node n) { n.h = 1 + Math.max(height(n.left), height(n.right)); }\n    static int balance(Node n) { return n == null ? 0 : height(n.left) - height(n.right); }\n\n    static Node rotateRight(Node y) {\n        Node x = y.left;\n        y.left = x.right;\n        x.right = y;\n        update(y); // demoted node first\n        update(x);\n        return x;\n    }\n\n    static Node rotateLeft(Node x) {\n        Node y = x.right;\n        x.right = y.left;\n        y.left = x;\n        update(x);\n        update(y);\n        return y;\n    }\n\n    static Node insert(Node root, int key) {\n        if (root == null) return new Node(key);\n        if (key < root.val) root.left = insert(root.left, key);\n        else if (key > root.val) root.right = insert(root.right, key);\n        else return root;\n        update(root);\n        int bf = balance(root);\n        if (bf > 1) {\n            if (balance(root.left) < 0) root.left = rotateLeft(root.left); // LR\n            return rotateRight(root);                                      // LL\n        }\n        if (bf < -1) {\n            if (balance(root.right) > 0) root.right = rotateRight(root.right); // RL\n            return rotateLeft(root);                                           // RR\n        }\n        return root;\n    }\n\n    static void inorder(Node u, List<Integer> out) {\n        if (u == null) return;\n        inorder(u.left, out);\n        out.add(u.val);\n        inorder(u.right, out);\n    }\n\n    public static void main(String[] args) {\n        Node root = null;\n        for (int x : new int[]{10, 20, 30, 40, 50, 25}) root = insert(root, x);\n        System.out.println(root.val + \" \" + root.h);\n        List<Integer> out = new ArrayList<>();\n        inorder(root, out);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < out.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(out.get(i));\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class Node {\n  constructor(val) {\n    this.val = val;\n    this.h = 1;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nconst height = (n) => (n ? n.h : 0);\nconst update = (n) => { n.h = 1 + Math.max(height(n.left), height(n.right)); };\nconst balance = (n) => (n ? height(n.left) - height(n.right) : 0);\n\nfunction rotateRight(y) {\n  const x = y.left;\n  y.left = x.right;\n  x.right = y;\n  update(y); // demoted node first\n  update(x);\n  return x;\n}\n\nfunction rotateLeft(x) {\n  const y = x.right;\n  x.right = y.left;\n  y.left = x;\n  update(x);\n  update(y);\n  return y;\n}\n\nfunction insert(root, key) {\n  if (!root) return new Node(key);\n  if (key < root.val) root.left = insert(root.left, key);\n  else if (key > root.val) root.right = insert(root.right, key);\n  else return root;\n  update(root);\n  const bf = balance(root);\n  if (bf > 1) {\n    if (balance(root.left) < 0) root.left = rotateLeft(root.left); // LR\n    return rotateRight(root);                                      // LL\n  }\n  if (bf < -1) {\n    if (balance(root.right) > 0) root.right = rotateRight(root.right); // RL\n    return rotateLeft(root);                                           // RR\n  }\n  return root;\n}\n\nfunction inorder(u, out = []) {\n  if (!u) return out;\n  inorder(u.left, out);\n  out.push(u.val);\n  inorder(u.right, out);\n  return out;\n}\n\nlet root = null;\nfor (const x of [10, 20, 30, 40, 50, 25]) root = insert(root, x);\nconsole.log(root.val, root.h);\nconsole.log(inorder(root).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Node struct {\n\tval, h      int\n\tleft, right *Node\n}\n\nfunc height(n *Node) int {\n\tif n == nil {\n\t\treturn 0\n\t}\n\treturn n.h\n}\n\nfunc update(n *Node) {\n\tl, r := height(n.left), height(n.right)\n\tif l > r {\n\t\tn.h = l + 1\n\t} else {\n\t\tn.h = r + 1\n\t}\n}\n\nfunc balance(n *Node) int {\n\tif n == nil {\n\t\treturn 0\n\t}\n\treturn height(n.left) - height(n.right)\n}\n\nfunc rotateRight(y *Node) *Node {\n\tx := y.left\n\ty.left = x.right\n\tx.right = y\n\tupdate(y) // demoted node first\n\tupdate(x)\n\treturn x\n}\n\nfunc rotateLeft(x *Node) *Node {\n\ty := x.right\n\tx.right = y.left\n\ty.left = x\n\tupdate(x)\n\tupdate(y)\n\treturn y\n}\n\nfunc insert(root *Node, key int) *Node {\n\tif root == nil {\n\t\treturn &Node{val: key, h: 1}\n\t}\n\tif key < root.val {\n\t\troot.left = insert(root.left, key)\n\t} else if key > root.val {\n\t\troot.right = insert(root.right, key)\n\t} else {\n\t\treturn root\n\t}\n\tupdate(root)\n\tbf := balance(root)\n\tif bf > 1 {\n\t\tif balance(root.left) < 0 { // LR\n\t\t\troot.left = rotateLeft(root.left)\n\t\t}\n\t\treturn rotateRight(root) // LL\n\t}\n\tif bf < -1 {\n\t\tif balance(root.right) > 0 { // RL\n\t\t\troot.right = rotateRight(root.right)\n\t\t}\n\t\treturn rotateLeft(root) // RR\n\t}\n\treturn root\n}\n\nfunc inorder(u *Node, out *[]int) {\n\tif u == nil {\n\t\treturn\n\t}\n\tinorder(u.left, out)\n\t*out = append(*out, u.val)\n\tinorder(u.right, out)\n}\n\nfunc main() {\n\tvar root *Node\n\tfor _, x := range []int{10, 20, 30, 40, 50, 25} {\n\t\troot = insert(root, x)\n\t}\n\tfmt.Println(root.val, root.h)\n\tvar out []int\n\tinorder(root, &out)\n\tparts := make([]string, len(out))\n\tfor i, v := range out {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "struct Node {\n    val: i32,\n    h: i32,\n    left: Option<Box<Node>>,\n    right: Option<Box<Node>>,\n}\n\nfn height(n: &Option<Box<Node>>) -> i32 {\n    n.as_ref().map_or(0, |x| x.h)\n}\n\nfn update(n: &mut Box<Node>) {\n    n.h = 1 + height(&n.left).max(height(&n.right));\n}\n\nfn balance(n: &Node) -> i32 {\n    height(&n.left) - height(&n.right)\n}\n\nfn rotate_right(mut y: Box<Node>) -> Box<Node> {\n    let mut x = y.left.take().unwrap();\n    y.left = x.right.take();\n    update(&mut y); // demoted node first\n    x.right = Some(y);\n    update(&mut x);\n    x\n}\n\nfn rotate_left(mut x: Box<Node>) -> Box<Node> {\n    let mut y = x.right.take().unwrap();\n    x.right = y.left.take();\n    update(&mut x);\n    y.left = Some(x);\n    update(&mut y);\n    y\n}\n\nfn insert(node: Option<Box<Node>>, key: i32) -> Box<Node> {\n    let mut n = match node {\n        None => return Box::new(Node { val: key, h: 1, left: None, right: None }),\n        Some(n) => n,\n    };\n    if key < n.val {\n        n.left = Some(insert(n.left, key));\n    } else if key > n.val {\n        n.right = Some(insert(n.right, key));\n    } else {\n        return n;\n    }\n    update(&mut n);\n    let bf = balance(&n);\n    if bf > 1 {\n        if balance(n.left.as_ref().unwrap()) < 0 { // LR\n            n.left = Some(rotate_left(n.left.take().unwrap()));\n        }\n        return rotate_right(n); // LL\n    }\n    if bf < -1 {\n        if balance(n.right.as_ref().unwrap()) > 0 { // RL\n            n.right = Some(rotate_right(n.right.take().unwrap()));\n        }\n        return rotate_left(n); // RR\n    }\n    n\n}\n\nfn inorder(u: &Option<Box<Node>>, out: &mut Vec<i32>) {\n    if let Some(n) = u {\n        inorder(&n.left, out);\n        out.push(n.val);\n        inorder(&n.right, out);\n    }\n}\n\nfn main() {\n    let mut root: Option<Box<Node>> = None;\n    for x in [10, 20, 30, 40, 50, 25] {\n        root = Some(insert(root, x));\n    }\n    let r = root.as_ref().unwrap();\n    println!(\"{} {}\", r.val, r.h);\n    let mut out = Vec::new();\n    inorder(&root, &mut out);\n    let s: Vec<String> = out.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", s.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "In production reach for `sortedcontainers.SortedList` or `SortedDict`; hand-written AVL trees in Python are mostly for learning or augmenting custom subtree metadata.",
+    "cpp": "STL `std::set`/`std::map` use red-black trees; GNU `__gnu_pbds::tree` (policy-based data structure) adds `order_of_key` and `find_by_order` on a balanced tree.",
+    "java": "`TreeMap` and `TreeSet` use red-black trees; write an explicit AVL tree only when you need custom subtree augmentation such as interval queries.",
+    "javascript": "No built-in balanced tree exists in JS; an AVL tree is one of the shortest self-balancing trees (~50 lines) to implement from scratch when needed.",
+    "go": "Go has no built-in ordered tree in the standard library; returning the new subtree root (`root = insert(root, key)`) avoids parent pointers cleanly.",
+    "rust": "Ownership-passing rotations (`Box<Node>` with `.take()`) let you write a 100% safe AVL tree without parent pointers, `Rc`, or `unsafe`."
+  },
+  "pitfalls": [
+    "Updating the promoted root's height before the demoted child's height during a rotation, which leaves the new root with a stale height.",
+    "Checking `key > root.left.val` instead of `balance(root.left) < 0` in the LR/RL check—comparing keys fails if you reuse the same rebalance helper for deletion.",
+    "Forgetting to update heights along the entire path back to the root after deletion (unlike insertion, deletion can require multiple rotations up the tree).",
+    "Forgetting to reassign the rotated subtree back to the parent (`root.left = rotate_left(root.left)`)."
+  ],
+  "learn": [
+    {
+      "kind": "watch",
+      "title": "Lecture 6: AVL Trees, AVL Sort",
+      "part": "Full lecture on rotations and the Fibonacci height proof",
+      "url": "https://www.youtube.com/watch?v=FNeL18KsWPc",
+      "by": "MIT OpenCourseWare"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: AVL Tree",
+      "part": "Insert sorted sequences and watch LL, RR, LR, and RL rotations live",
+      "url": "https://visualgo.net/en/bst",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA AVL Tree Visualisation",
+      "part": "Step-by-step interactive AVL insertion and deletion",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/AVLtree.html",
+      "by": "David Galles (USFCA)"
+    },
+    {
+      "kind": "watch",
+      "title": "10.1 AVL Tree - Insertion and Rotations",
+      "part": "Worked examples of all four imbalance cases",
+      "url": "https://www.youtube.com/watch?v=jDM6_TnYIqE",
+      "by": "Abdul Bari"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Balanced Binary Tree",
+      "url": "https://leetcode.com/problems/balanced-binary-tree/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Convert Sorted Array to Binary Search Tree",
+      "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Balance a Binary Search Tree",
+      "url": "https://leetcode.com/problems/balance-a-binary-search-tree/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Count of Smaller Numbers After Self",
+      "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Sliding Window Median",
+      "url": "https://leetcode.com/problems/sliding-window-median/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "bst",
+    "red-black-tree",
+    "tree-traversal"
+  ]
+}

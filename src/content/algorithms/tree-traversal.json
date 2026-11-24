@@ -1,0 +1,122 @@
+{
+  "id": "tree-traversal",
+  "summary": "Visits every node of a tree in a systematic order—preorder, inorder, postorder, or level-order—in O(n) time.",
+  "intuition": "Every depth-first walk traces the exact same outline around the tree; the three DFS orders only differ in when you record a node: on entry (preorder, useful for copying or serialising), between its two children (inorder, which yields sorted order on a BST), or on exit after both subtrees finish (postorder, ideal for computing subtree aggregates or freeing nodes). Level-order swaps the implicit recursion stack for a FIFO queue, visiting nodes layer by layer in order of depth.",
+  "whenToUse": [
+    "Preorder: serialising a tree, cloning a structure, or passing state down from parent to children (like path sums).",
+    "Inorder: extracting elements of a binary search tree in sorted order or checking BST validity.",
+    "Postorder: computing bottom-up properties (height, subtree size, diameter, tree DP) or deleting nodes safely.",
+    "Level-order (BFS): finding minimum depth, right-side view, zigzag level prints, or anything grouped by depth."
+  ],
+  "steps": [
+    "Represent each node with a value and left/right child references (or a list of children for general trees).",
+    "For preorder, visit the current node first, then recursively traverse its left subtree, then its right subtree.",
+    "For inorder, recursively traverse the left subtree, visit the current node, then traverse the right subtree.",
+    "For postorder, recursively traverse the left subtree, traverse the right subtree, then visit the current node last.",
+    "For level-order, push the root into a FIFO queue; while the queue is non-empty, pop the front node, record its value, and enqueue its non-null left and right children.",
+    "If tree height can reach 10^5 (skewed tree), convert the recursive DFS into an explicit stack to prevent stack overflow."
+  ],
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(h) for DFS, O(w) for level-order",
+    "note": "Every node is visited once. DFS stack depth equals tree height h (O(log n) balanced, O(n) skewed); level-order queue holds at most the maximum level width w (up to n/2)."
+  },
+  "code": {
+    "python": "from collections import deque\n\nclass Node:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef preorder(node, out):\n    if not node: return\n    out.append(node.val)\n    preorder(node.left, out)\n    preorder(node.right, out)\n\ndef inorder(node, out):\n    if not node: return\n    inorder(node.left, out)\n    out.append(node.val)\n    inorder(node.right, out)\n\ndef postorder(node, out):\n    if not node: return\n    postorder(node.left, out)\n    postorder(node.right, out)\n    out.append(node.val)\n\ndef level_order(root):\n    if not root: return []\n    out, q = [], deque([root])\n    while q:\n        cur = q.popleft()\n        out.append(cur.val)\n        if cur.left: q.append(cur.left)\n        if cur.right: q.append(cur.right)\n    return out\n\n#       4\n#      / \\\n#     2   6\n#    / \\   \\\n#   1   3   7\nroot = Node(4, Node(2, Node(1), Node(3)), Node(6, None, Node(7)))\nfor fn in (preorder, inorder, postorder):\n    res = []\n    fn(root, res)\n    print(\" \".join(map(str, res)))\nprint(\" \".join(map(str, level_order(root))))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int val;\n    unique_ptr<Node> left, right;\n    Node(int v, unique_ptr<Node> l = nullptr, unique_ptr<Node> r = nullptr)\n        : val(v), left(move(l)), right(move(r)) {}\n};\n\nvoid preorder(const Node* u, vector<int>& out) {\n    if (!u) return;\n    out.push_back(u->val);\n    preorder(u->left.get(), out);\n    preorder(u->right.get(), out);\n}\n\nvoid inorder(const Node* u, vector<int>& out) {\n    if (!u) return;\n    inorder(u->left.get(), out);\n    out.push_back(u->val);\n    inorder(u->right.get(), out);\n}\n\nvoid postorder(const Node* u, vector<int>& out) {\n    if (!u) return;\n    postorder(u->left.get(), out);\n    postorder(u->right.get(), out);\n    out.push_back(u->val);\n}\n\nvector<int> levelOrder(const Node* root) {\n    vector<int> out;\n    if (!root) return out;\n    queue<const Node*> q;\n    q.push(root);\n    while (!q.empty()) {\n        const Node* cur = q.front(); q.pop();\n        out.push_back(cur->val);\n        if (cur->left) q.push(cur->left.get());\n        if (cur->right) q.push(cur->right.get());\n    }\n    return out;\n}\n\nvoid printVec(const vector<int>& v) {\n    for (size_t i = 0; i < v.size(); ++i) cout << (i ? \" \" : \"\") << v[i];\n    cout << '\\n';\n}\n\nint main() {\n    auto root = make_unique<Node>(4,\n        make_unique<Node>(2, make_unique<Node>(1), make_unique<Node>(3)),\n        make_unique<Node>(6, nullptr, make_unique<Node>(7)));\n    vector<int> pre, in, post;\n    preorder(root.get(), pre);   printVec(pre);\n    inorder(root.get(), in);     printVec(in);\n    postorder(root.get(), post); printVec(post);\n    printVec(levelOrder(root.get()));\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Node {\n        int val;\n        Node left, right;\n        Node(int val, Node left, Node right) { this.val = val; this.left = left; this.right = right; }\n        Node(int val) { this(val, null, null); }\n    }\n\n    static void preorder(Node u, List<Integer> out) {\n        if (u == null) return;\n        out.add(u.val);\n        preorder(u.left, out);\n        preorder(u.right, out);\n    }\n\n    static void inorder(Node u, List<Integer> out) {\n        if (u == null) return;\n        inorder(u.left, out);\n        out.add(u.val);\n        inorder(u.right, out);\n    }\n\n    static void postorder(Node u, List<Integer> out) {\n        if (u == null) return;\n        postorder(u.left, out);\n        postorder(u.right, out);\n        out.add(u.val);\n    }\n\n    static List<Integer> levelOrder(Node root) {\n        List<Integer> out = new ArrayList<>();\n        if (root == null) return out;\n        Deque<Node> q = new ArrayDeque<>();\n        q.add(root);\n        while (!q.isEmpty()) {\n            Node cur = q.poll();\n            out.add(cur.val);\n            if (cur.left != null) q.add(cur.left);\n            if (cur.right != null) q.add(cur.right);\n        }\n        return out;\n    }\n\n    static void printList(List<Integer> v) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < v.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(v.get(i));\n        }\n        System.out.println(sb);\n    }\n\n    public static void main(String[] args) {\n        Node root = new Node(4, new Node(2, new Node(1), new Node(3)), new Node(6, null, new Node(7)));\n        List<Integer> pre = new ArrayList<>(), in = new ArrayList<>(), post = new ArrayList<>();\n        preorder(root, pre);   printList(pre);\n        inorder(root, in);     printList(in);\n        postorder(root, post); printList(post);\n        printList(levelOrder(root));\n    }\n}\n",
+    "javascript": "class Node {\n  constructor(val, left = null, right = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\n\nfunction preorder(u, out = []) {\n  if (!u) return out;\n  out.push(u.val);\n  preorder(u.left, out);\n  preorder(u.right, out);\n  return out;\n}\n\nfunction inorder(u, out = []) {\n  if (!u) return out;\n  inorder(u.left, out);\n  out.push(u.val);\n  inorder(u.right, out);\n  return out;\n}\n\nfunction postorder(u, out = []) {\n  if (!u) return out;\n  postorder(u.left, out);\n  postorder(u.right, out);\n  out.push(u.val);\n  return out;\n}\n\nfunction levelOrder(root) {\n  if (!root) return [];\n  const out = [], q = [root];\n  for (let head = 0; head < q.length; head++) { // index pointer avoids O(n) shift()\n    const cur = q[head];\n    out.push(cur.val);\n    if (cur.left) q.push(cur.left);\n    if (cur.right) q.push(cur.right);\n  }\n  return out;\n}\n\nconst root = new Node(4, new Node(2, new Node(1), new Node(3)), new Node(6, null, new Node(7)));\nconsole.log(preorder(root).join(' '));\nconsole.log(inorder(root).join(' '));\nconsole.log(postorder(root).join(' '));\nconsole.log(levelOrder(root).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Node struct {\n\tval         int\n\tleft, right *Node\n}\n\nfunc preorder(u *Node, out *[]int) {\n\tif u == nil {\n\t\treturn\n\t}\n\t*out = append(*out, u.val)\n\tpreorder(u.left, out)\n\tpreorder(u.right, out)\n}\n\nfunc inorder(u *Node, out *[]int) {\n\tif u == nil {\n\t\treturn\n\t}\n\tinorder(u.left, out)\n\t*out = append(*out, u.val)\n\tinorder(u.right, out)\n}\n\nfunc postorder(u *Node, out *[]int) {\n\tif u == nil {\n\t\treturn\n\t}\n\tpostorder(u.left, out)\n\tpostorder(u.right, out)\n\t*out = append(*out, u.val)\n}\n\nfunc levelOrder(root *Node) []int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tvar out []int\n\tq := []*Node{root}\n\tfor len(q) > 0 {\n\t\tcur := q[0]\n\t\tq = q[1:]\n\t\tout = append(out, cur.val)\n\t\tif cur.left != nil {\n\t\t\tq = append(q, cur.left)\n\t\t}\n\t\tif cur.right != nil {\n\t\t\tq = append(q, cur.right)\n\t\t}\n\t}\n\treturn out\n}\n\nfunc printInts(v []int) {\n\tparts := make([]string, len(v))\n\tfor i, x := range v {\n\t\tparts[i] = strconv.Itoa(x)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n\nfunc main() {\n\troot := &Node{4, &Node{2, &Node{val: 1}, &Node{val: 3}}, &Node{6, nil, &Node{val: 7}}}\n\tvar pre, in, post []int\n\tpreorder(root, &pre)\n\tinorder(root, &in)\n\tpostorder(root, &post)\n\tprintInts(pre)\n\tprintInts(in)\n\tprintInts(post)\n\tprintInts(levelOrder(root))\n}\n",
+    "rust": "use std::collections::VecDeque;\n\nstruct Node {\n    val: i32,\n    left: Option<Box<Node>>,\n    right: Option<Box<Node>>,\n}\n\nimpl Node {\n    fn new(val: i32, left: Option<Box<Node>>, right: Option<Box<Node>>) -> Option<Box<Node>> {\n        Some(Box::new(Self { val, left, right }))\n    }\n}\n\nfn preorder(u: &Option<Box<Node>>, out: &mut Vec<i32>) {\n    if let Some(node) = u {\n        out.push(node.val);\n        preorder(&node.left, out);\n        preorder(&node.right, out);\n    }\n}\n\nfn inorder(u: &Option<Box<Node>>, out: &mut Vec<i32>) {\n    if let Some(node) = u {\n        inorder(&node.left, out);\n        out.push(node.val);\n        inorder(&node.right, out);\n    }\n}\n\nfn postorder(u: &Option<Box<Node>>, out: &mut Vec<i32>) {\n    if let Some(node) = u {\n        postorder(&node.left, out);\n        postorder(&node.right, out);\n        out.push(node.val);\n    }\n}\n\nfn level_order(root: &Option<Box<Node>>) -> Vec<i32> {\n    let mut out = Vec::new();\n    let mut q = VecDeque::new();\n    if let Some(node) = root {\n        q.push_back(node.as_ref());\n    }\n    while let Some(cur) = q.pop_front() {\n        out.push(cur.val);\n        if let Some(ref l) = cur.left { q.push_back(l.as_ref()); }\n        if let Some(ref r) = cur.right { q.push_back(r.as_ref()); }\n    }\n    out\n}\n\nfn print_vec(v: &[i32]) {\n    let s: Vec<String> = v.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", s.join(\" \"));\n}\n\nfn main() {\n    let root = Node::new(\n        4,\n        Node::new(2, Node::new(1, None, None), Node::new(3, None, None)),\n        Node::new(6, None, Node::new(7, None, None)),\n    );\n    let (mut pre, mut ino, mut post) = (Vec::new(), Vec::new(), Vec::new());\n    preorder(&root, &mut pre);   print_vec(&pre);\n    inorder(&root, &mut ino);    print_vec(&ino);\n    postorder(&root, &mut post); print_vec(&post);\n    print_vec(&level_order(&root));\n}\n"
+  },
+  "langNotes": {
+    "python": "The default recursion limit is 1000 (`sys.setrecursionlimit` raises it); use `collections.deque` for O(1) `popleft()` in level-order traversal.",
+    "cpp": "For large trees (n > 10^5), recursion can exhaust the default 8 MB stack on some judges; prefer an explicit `vector` stack or store trees as adjacency lists.",
+    "java": "`ArrayDeque` does not allow `null` elements, so always check `cur.left != null` before calling `q.add(...)`.",
+    "javascript": "Avoid `Array.prototype.shift()` in level-order loops (it is O(n) per call); use a `head` index pointer or a ring buffer instead.",
+    "go": "Go grows goroutine stacks dynamically, so deep recursion rarely overflows, though iterative traversals still avoid call overhead.",
+    "rust": "`Option<Box<Node>>` is the idiomatic owned binary tree; borrow `&Option<Box<Node>>` in traversals so you never move or clone the tree."
+  },
+  "pitfalls": [
+    "Overflowing the call stack on a skewed tree of 10^5 nodes when using recursion in Python, Java, or C++.",
+    "Using `array.shift()` in JavaScript or `list.pop(0)` in Python for level-order traversal, turning an O(n) BFS into O(n^2).",
+    "In iterative preorder, pushing the left child before the right child onto the stack, which visits the right subtree first.",
+    "Forgetting to snapshot `level_size = len(q)` at the start of each level when grouping output by depth."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 14.1, Tree traversal",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Introduction to Tree Algorithms",
+      "part": "Silver module on tree DFS and subtree properties",
+      "url": "https://usaco.guide/silver/intro-tree",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Binary Search Tree Traversal",
+      "part": "Step through Inorder, Preorder, and Postorder animations",
+      "url": "https://visualgo.net/en/bst",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "watch",
+      "title": "Simplest Binary Tree Traversal trick for preorder inorder postorder",
+      "part": "Visual comparison of DFS orders and BFS",
+      "url": "https://www.youtube.com/watch?v=WLvU5EQVZqY",
+      "by": "Techdose"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Binary Tree Inorder Traversal",
+      "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Maximum Depth of Binary Tree",
+      "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Subordinates",
+      "url": "https://cses.fi/problemset/task/1674",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Binary Tree Level Order Traversal",
+      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Serialize and Deserialize Binary Tree",
+      "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "bst",
+    "bfs",
+    "dfs",
+    "tree-dp"
+  ]
+}

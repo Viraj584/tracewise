@@ -243,3 +243,63 @@ export interface SubjectGuide {
   /** common ways people stall, each with the fix */
   pitfalls: string[]
 }
+
+/* ───────────── Algorithm atlas ───────────── */
+
+export type AlgoCategory = 'searching' | 'sorting' | 'linear' | 'trees' | 'graphs' | 'dp' | 'greedy' | 'strings' | 'math' | 'advanced'
+export type AlgoLang = 'python' | 'cpp' | 'java' | 'javascript' | 'go' | 'rust'
+
+/** Catalog row: hand-maintained in src/content/algorithms/catalog.ts. */
+export interface AlgoMeta {
+  id: string
+  name: string
+  category: AlgoCategory
+  level: Level
+  /** ids that should be learned first */
+  prereqs: string[]
+}
+
+/** Full write-up: one file per algorithm at src/content/algorithms/<id>.json. */
+export interface AlgoDetail {
+  id: string
+  /** one sentence: what it does */
+  summary: string
+  /** the core insight in plain words, 2–4 sentences, as you would explain it at a whiteboard */
+  intuition: string
+  /** when to reach for it: the problem shapes and constraint hints that signal it */
+  whenToUse: string[]
+  /** numbered procedure, each a full sentence */
+  steps: string[]
+  complexity: { best?: string; average?: string; worst: string; space: string; note?: string }
+  /** idiomatic, runnable, commented implementation per language (whole function plus a tiny usage example) */
+  code: Record<AlgoLang, string>
+  /** one line per language about what is idiomatic or different there (std library helpers, pitfalls) */
+  langNotes?: Partial<Record<AlgoLang, string>>
+  pitfalls: string[]
+  /** where to learn it: articles, lectures, videos, visualisers; most useful first */
+  learn: GuideLink[]
+  /** problems to practise on, easiest first */
+  practice: { title: string; url: string; site: string; difficulty: 'easy' | 'medium' | 'hard' }[]
+  /** related algorithm ids */
+  related?: string[]
+}
+
+/* ───────────── Repository directory ───────────── */
+
+export interface RepoEntry {
+  /** owner/name on GitHub */
+  repo: string
+  /** short display name */
+  name: string
+  section: string
+  /** what it is, one or two sentences */
+  what: string
+  /** how to actually use it: concrete steps, commands in backticks */
+  howToUse: string[]
+  /** who gets the most from it */
+  bestFor: string
+  /** for AI skill / agent repos: how to install, e.g. `npx skills add owner/repo@skill` */
+  install?: string
+  /** notable items inside (skills, folders, chapters) */
+  highlights?: string[]
+}

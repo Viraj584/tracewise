@@ -1,0 +1,110 @@
+{
+  "id": "floyd-warshall",
+  "summary": "Finds shortest paths between every pair of vertices in a weighted graph in O(V^3) time, handling negative edges and detecting negative cycles via the diagonal.",
+  "intuition": "Instead of growing paths from one source, unlock intermediate vertices one at a time. At step k, you already know the shortest path between every pair (i, j) that only passes through vertices {0, ..., k - 1}; allowing vertex k either leaves that path alone or splices i -> k and k -> j together. Because each step only depends on the previous step, all updates happen in place in a single V x V matrix.",
+  "whenToUse": [
+    "You need all-pairs shortest distances rather than distances from a single source.",
+    "The graph is small (V <= 400–500) so an O(V^3) triple loop runs comfortably in milliseconds.",
+    "You need transitive closure (reachability between every pair) or minimax/maximin bottleneck paths.",
+    "The graph is dense and has negative edge weights, making V runs of Bellman-Ford slower than one O(V^3) pass."
+  ],
+  "steps": [
+    "Create a V x V distance matrix dist, setting dist[i][i] = 0 and all other entries to infinity.",
+    "For each directed edge (u, v, w), set dist[u][v] = min(dist[u][v], w) so parallel edges keep only the lightest one.",
+    "Loop the intermediate vertex k from 0 to V - 1 in the outermost loop.",
+    "For every pair of vertices (i, j), if dist[i][k] and dist[k][j] are both finite, update dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]).",
+    "After all V iterations of k, check the main diagonal: if dist[i][i] < 0 for any vertex i, that vertex lies on a negative-weight cycle.",
+    "Otherwise, dist[i][j] holds the shortest path weight from i to j (or infinity if j is unreachable from i)."
+  ],
+  "complexity": {
+    "best": "O(V^3)",
+    "average": "O(V^3)",
+    "worst": "O(V^3)",
+    "space": "O(V^2)",
+    "note": "Extremely small constant factor and cache-friendly inner loop; for V = 400, 6.4 * 10^7 iterations take well under a second in compiled languages."
+  },
+  "code": {
+    "python": "INF = 10**18\n\ndef floyd_warshall(n, edges):\n    \"\"\"Returns (dist_matrix, has_neg_cycle) for an n-vertex directed graph.\"\"\"\n    dist = [[INF] * n for _ in range(n)]\n    for i in range(n):\n        dist[i][i] = 0\n    for u, v, w in edges:\n        if w < dist[u][v]:\n            dist[u][v] = w\n\n    # k MUST be the outermost loop: it unlocks vertex k as an intermediate stop\n    for k in range(n):\n        for i in range(n):\n            if dist[i][k] == INF:\n                continue\n            for j in range(n):\n                if dist[k][j] != INF and dist[i][k] + dist[k][j] < dist[i][j]:\n                    dist[i][j] = dist[i][k] + dist[k][j]\n\n    has_neg_cycle = any(dist[i][i] < 0 for i in range(n))\n    return dist, has_neg_cycle\n\nedges = [(0, 2, -2), (1, 0, 4), (1, 2, 3), (2, 3, 2), (3, 1, -1)]\ndist, neg = floyd_warshall(4, edges)\nfor row in dist:\n    print(\" \".join(str(x) for x in row))\nprint(neg)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Edge { int u, v; long long w; };\nconstexpr long long INF = 1LL << 60;\n\n// Returns {all-pairs distance matrix, hasNegCycle}.\npair<vector<vector<long long>>, bool> floydWarshall(int n, const vector<Edge>& edges) {\n    vector<vector<long long>> dist(n, vector<long long>(n, INF));\n    for (int i = 0; i < n; ++i) dist[i][i] = 0;\n    for (const auto& e : edges) dist[e.u][e.v] = min(dist[e.u][e.v], e.w);\n\n    // k MUST be the outermost loop\n    for (int k = 0; k < n; ++k) {\n        for (int i = 0; i < n; ++i) {\n            if (dist[i][k] == INF) continue;\n            for (int j = 0; j < n; ++j) {\n                if (dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j]) {\n                    dist[i][j] = dist[i][k] + dist[k][j];\n                }\n            }\n        }\n    }\n\n    bool hasNegCycle = false;\n    for (int i = 0; i < n; ++i) {\n        if (dist[i][i] < 0) hasNegCycle = true;\n    }\n    return {dist, hasNegCycle};\n}\n\nint main() {\n    vector<Edge> edges = {{0, 2, -2}, {1, 0, 4}, {1, 2, 3}, {2, 3, 2}, {3, 1, -1}};\n    auto [dist, neg] = floydWarshall(4, edges);\n    for (const auto& row : dist) {\n        for (int j = 0; j < (int)row.size(); ++j) {\n            cout << (j ? \" \" : \"\") << row[j];\n        }\n        cout << '\\n';\n    }\n    cout << (neg ? \"True\" : \"False\") << '\\n';\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    static final long INF = Long.MAX_VALUE / 4;\n\n    static class Result {\n        long[][] dist;\n        boolean hasNegCycle;\n        Result(long[][] dist, boolean hasNegCycle) {\n            this.dist = dist;\n            this.hasNegCycle = hasNegCycle;\n        }\n    }\n\n    static Result floydWarshall(int n, int[][] edges) {\n        long[][] dist = new long[n][n];\n        for (int i = 0; i < n; i++) {\n            Arrays.fill(dist[i], INF);\n            dist[i][i] = 0;\n        }\n        for (int[] e : edges) {\n            dist[e[0]][e[1]] = Math.min(dist[e[0]][e[1]], e[2]);\n        }\n\n        // k MUST be the outermost loop\n        for (int k = 0; k < n; k++) {\n            for (int i = 0; i < n; i++) {\n                if (dist[i][k] == INF) continue;\n                for (int j = 0; j < n; j++) {\n                    if (dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j]) {\n                        dist[i][j] = dist[i][k] + dist[k][j];\n                    }\n                }\n            }\n        }\n\n        boolean hasNegCycle = false;\n        for (int i = 0; i < n; i++) {\n            if (dist[i][i] < 0) hasNegCycle = true;\n        }\n        return new Result(dist, hasNegCycle);\n    }\n\n    public static void main(String[] args) {\n        int[][] edges = {{0, 2, -2}, {1, 0, 4}, {1, 2, 3}, {2, 3, 2}, {3, 1, -1}};\n        Result r = floydWarshall(4, edges);\n        for (long[] row : r.dist) {\n            StringBuilder sb = new StringBuilder();\n            for (int j = 0; j < row.length; j++) {\n                if (j > 0) sb.append(' ');\n                sb.append(row[j]);\n            }\n            System.out.println(sb);\n        }\n        System.out.println(r.hasNegCycle ? \"True\" : \"False\");\n    }\n}\n",
+    "javascript": "// Returns { dist, hasNegCycle } for an n-vertex directed graph.\nfunction floydWarshall(n, edges) {\n  const dist = Array.from({ length: n }, () => Array(n).fill(Infinity));\n  for (let i = 0; i < n; i++) dist[i][i] = 0;\n  for (const [u, v, w] of edges) {\n    if (w < dist[u][v]) dist[u][v] = w;\n  }\n\n  // k MUST be the outermost loop\n  for (let k = 0; k < n; k++) {\n    for (let i = 0; i < n; i++) {\n      if (dist[i][k] === Infinity) continue;\n      for (let j = 0; j < n; j++) {\n        if (dist[k][j] !== Infinity && dist[i][k] + dist[k][j] < dist[i][j]) {\n          dist[i][j] = dist[i][k] + dist[k][j];\n        }\n      }\n    }\n  }\n\n  const hasNegCycle = dist.some((row, i) => row[i] < 0);\n  return { dist, hasNegCycle };\n}\n\nconst edges = [[0, 2, -2], [1, 0, 4], [1, 2, 3], [2, 3, 2], [3, 1, -1]];\nconst { dist, hasNegCycle } = floydWarshall(4, edges);\nfor (const row of dist) console.log(row.join(' '));\nconsole.log(hasNegCycle ? 'True' : 'False');\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Edge struct{ u, v, w int }\n\nconst inf = 1 << 60\n\n// floydWarshall returns the all-pairs shortest-path matrix and whether a negative cycle exists.\nfunc floydWarshall(n int, edges []Edge) ([][]int, bool) {\n\tdist := make([][]int, n)\n\tfor i := 0; i < n; i++ {\n\t\tdist[i] = make([]int, n)\n\t\tfor j := 0; j < n; j++ {\n\t\t\tdist[i][j] = inf\n\t\t}\n\t\tdist[i][i] = 0\n\t}\n\tfor _, e := range edges {\n\t\tif e.w < dist[e.u][e.v] {\n\t\t\tdist[e.u][e.v] = e.w\n\t\t}\n\t}\n\n\t// k MUST be the outermost loop\n\tfor k := 0; k < n; k++ {\n\t\tfor i := 0; i < n; i++ {\n\t\t\tif dist[i][k] == inf {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tif dist[k][j] != inf && dist[i][k]+dist[k][j] < dist[i][j] {\n\t\t\t\t\tdist[i][j] = dist[i][k] + dist[k][j]\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\thasNeg := false\n\tfor i := 0; i < n; i++ {\n\t\tif dist[i][i] < 0 {\n\t\t\thasNeg = true\n\t\t}\n\t}\n\treturn dist, hasNeg\n}\n\nfunc main() {\n\tedges := []Edge{{0, 2, -2}, {1, 0, 4}, {1, 2, 3}, {2, 3, 2}, {3, 1, -1}}\n\tdist, neg := floydWarshall(4, edges)\n\tfor _, row := range dist {\n\t\tparts := make([]string, len(row))\n\t\tfor j, x := range row {\n\t\t\tparts[j] = strconv.Itoa(x)\n\t\t}\n\t\tfmt.Println(strings.Join(parts, \" \"))\n\t}\n\tif neg {\n\t\tfmt.Println(\"True\")\n\t} else {\n\t\tfmt.Println(\"False\")\n\t}\n}\n",
+    "rust": "const INF: i64 = i64::MAX / 4;\n\n/// Returns (all-pairs distance matrix, has_neg_cycle).\nfn floyd_warshall(n: usize, edges: &[(usize, usize, i64)]) -> (Vec<Vec<i64>>, bool) {\n    let mut dist = vec![vec![INF; n]; n];\n    for i in 0..n {\n        dist[i][i] = 0;\n    }\n    for &(u, v, w) in edges {\n        if w < dist[u][v] {\n            dist[u][v] = w;\n        }\n    }\n\n    // k MUST be the outermost loop\n    for k in 0..n {\n        for i in 0..n {\n            if dist[i][k] == INF {\n                continue;\n            }\n            for j in 0..n {\n                if dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j] {\n                    dist[i][j] = dist[i][k] + dist[k][j];\n                }\n            }\n        }\n    }\n\n    let has_neg_cycle = (0..n).any(|i| dist[i][i] < 0);\n    (dist, has_neg_cycle)\n}\n\nfn main() {\n    let edges = [(0, 2, -2), (1, 0, 4), (1, 2, 3), (2, 3, 2), (3, 1, -1)];\n    let (dist, neg) = floyd_warshall(4, &edges);\n    for row in &dist {\n        let line: Vec<String> = row.iter().map(|x| x.to_string()).collect();\n        println!(\"{}\", line.join(\" \"));\n    }\n    println!(\"{}\", if neg { \"True\" } else { \"False\" });\n}\n"
+  },
+  "langNotes": {
+    "python": "For V around 300–400 in Python, alias `row_i = dist[i]` and `row_k = dist[k]` inside the loops to cut repeated 2D indexing overhead.",
+    "cpp": "Flattening the matrix into a single `vector<long long>(n * n)` or fixed `long long dist[N][N]` improves cache locality and auto-vectorisation.",
+    "java": "Hoisting `long[] di = dist[i], dk = dist[k];` out of the `j` loop avoids repeated bounds and row-pointer lookups.",
+    "javascript": "Never use `Array(n).fill(Array(n).fill(Infinity))`—that shares one row array across all rows; use `Array.from`.",
+    "go": "Skipping `if dist[i][k] == inf` before the inner `j` loop cuts wasted work on sparse graphs and prevents `inf + negative` drift.",
+    "rust": "Using a flat `vec![INF; n * n]` indexed as `i * n + j` avoids double indirection and lets LLVM vectorise the inner `j` loop."
+  },
+  "pitfalls": [
+    "Putting `i` and `j` outside `k` (`for i ... for j ... for k ...`), which only relaxes one intermediate hop instead of full paths and silently returns wrong distances.",
+    "Overwriting `dist[u][v] = w` instead of taking `min(dist[u][v], w)` when the input has multiple parallel edges between the same pair of vertices.",
+    "Forgetting to guard against `INF` before adding `dist[i][k] + dist[k][j]`, causing `INF + (-w) < INF` to create phantom paths between disconnected vertices.",
+    "Not clamping distances in the presence of negative cycles: repeated doubling along a negative cycle can overflow even 64-bit integers after a few dozen vertices.",
+    "Forgetting that undirected graphs require inserting both `(u, v, w)` and `(v, u, w)` into the matrix."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Floyd-Warshall Algorithm",
+      "part": "Full article, including path reconstruction and negative-cycle detection",
+      "url": "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 13.3, Floyd-Warshall algorithm",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Shortest Paths with Non-Negative Edge Weights",
+      "part": "Floyd-Warshall section and comparison with Dijkstra",
+      "url": "https://usaco.guide/gold/shortest-paths",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Floyd-Warshall Visualisation",
+      "part": "Watch the distance matrix update as each k is unlocked",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Floyd.html",
+      "by": "USFCA"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+      "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Shortest Routes II",
+      "url": "https://cses.fi/problemset/task/1672",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Course Schedule IV",
+      "url": "https://leetcode.com/problems/course-schedule-iv/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum Cost to Convert String I",
+      "url": "https://leetcode.com/problems/minimum-cost-to-convert-string-i/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    }
+  ],
+  "related": [
+    "dijkstra",
+    "bellman-ford",
+    "bfs"
+  ]
+}

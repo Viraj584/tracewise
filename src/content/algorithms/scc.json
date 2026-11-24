@@ -1,0 +1,124 @@
+{
+  "id": "scc",
+  "summary": "Partitions a directed graph into maximal groups of mutually reachable vertices in linear time using Kosaraju's two-pass DFS.",
+  "intuition": "If you shrink every strongly connected component into a single super-node, the remaining graph is a DAG. In a DFS on the original graph, the vertex that finishes last is guaranteed to sit inside a source component of that DAG (one with no incoming edges from other components). Flipping every edge reverses the DAG so that source becomes a sink; starting a DFS there on the reversed graph traps the search inside that exact component, peeling components off one by one in topological order.",
+  "whenToUse": [
+    "You need to collapse a directed graph with cycles into a condensation DAG so you can run DP or topological sort on it.",
+    "You are solving 2-SAT (checking satisfiability of 2-CNF Boolean formulas via implication graphs).",
+    "You need to check whether every vertex in a directed graph can reach every other vertex, or count minimal edges to make it strongly connected.",
+    "V + E is up to 10^6 and you need O(V + E) linear time."
+  ],
+  "steps": [
+    "Build both the forward adjacency list adj and the transposed (reversed-edge) adjacency list rev for the directed graph.",
+    "Run DFS over all unvisited vertices in the forward graph, appending each vertex to an order list right as its recursion finishes (post-order).",
+    "Reset the visited array so all vertices are unvisited again.",
+    "Iterate through the order list in reverse (from the latest-finishing vertex to the earliest).",
+    "Whenever you encounter an unvisited vertex u, run a DFS from u on the reversed graph rev; every vertex reached forms one strongly connected component.",
+    "Collect the components in discovery order—they are automatically sorted in topological order of the condensation DAG."
+  ],
+  "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E)",
+    "worst": "O(V + E)",
+    "space": "O(V + E)",
+    "note": "Kosaraju performs two linear DFS passes and stores the reversed graph; Tarjan's algorithm finds the same components in a single DFS pass without building the reversed graph."
+  },
+  "code": {
+    "python": "def kosaraju_scc(n, edges):\n    \"\"\"Returns the strongly connected components in topological order of the condensation DAG.\"\"\"\n    adj = [[] for _ in range(n)]\n    rev = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        rev[v].append(u)\n\n    visited = [False] * n\n    order = []\n\n    def dfs1(u):\n        visited[u] = True\n        for v in adj[u]:\n            if not visited[v]:\n                dfs1(v)\n        order.append(u)  # record post-order finish time\n\n    for i in range(n):\n        if not visited[i]:\n            dfs1(i)\n\n    visited = [False] * n\n    sccs = []\n\n    def dfs2(u, comp):\n        visited[u] = True\n        comp.append(u)\n        for v in rev[u]:\n            if not visited[v]:\n                dfs2(v, comp)\n\n    # Process vertices in reverse finish order on the transposed graph\n    for u in reversed(order):\n        if not visited[u]:\n            comp = []\n            dfs2(u, comp)\n            comp.sort()\n            sccs.append(comp)\n    return sccs\n\nedges = [\n    (0, 1), (1, 2), (2, 0), (2, 3), (3, 4),\n    (4, 3), (1, 5), (4, 5), (5, 6), (6, 5), (6, 7),\n]\nsccs = kosaraju_scc(8, edges)\nprint(len(sccs))\nfor comp in sccs:\n    print(\" \".join(str(v) for v in comp))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> kosarajuSCC(int n, const vector<pair<int, int>>& edges) {\n    vector<vector<int>> adj(n), rev(n);\n    for (auto [u, v] : edges) {\n        adj[u].push_back(v);\n        rev[v].push_back(u);\n    }\n\n    vector<bool> visited(n, false);\n    vector<int> order;\n    order.reserve(n);\n\n    function<void(int)> dfs1 = [&](int u) {\n        visited[u] = true;\n        for (int v : adj[u]) {\n            if (!visited[v]) dfs1(v);\n        }\n        order.push_back(u); // post-order\n    };\n    for (int i = 0; i < n; ++i) {\n        if (!visited[i]) dfs1(i);\n    }\n\n    fill(visited.begin(), visited.end(), false);\n    vector<vector<int>> sccs;\n    function<void(int, vector<int>&)> dfs2 = [&](int u, vector<int>& comp) {\n        visited[u] = true;\n        comp.push_back(u);\n        for (int v : rev[u]) {\n            if (!visited[v]) dfs2(v, comp);\n        }\n    };\n\n    for (int i = n - 1; i >= 0; --i) {\n        int u = order[i];\n        if (!visited[u]) {\n            vector<int> comp;\n            dfs2(u, comp);\n            sort(comp.begin(), comp.end());\n            sccs.push_back(move(comp));\n        }\n    }\n    return sccs;\n}\n\nint main() {\n    vector<pair<int, int>> edges = {\n        {0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4},\n        {4, 3}, {1, 5}, {4, 5}, {5, 6}, {6, 5}, {6, 7}\n    };\n    auto sccs = kosarajuSCC(8, edges);\n    cout << sccs.size() << '\\n';\n    for (const auto& comp : sccs) {\n        for (int i = 0; i < (int)comp.size(); ++i) {\n            cout << (i ? \" \" : \"\") << comp[i];\n        }\n        cout << '\\n';\n    }\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static List<List<Integer>> adj, rev;\n    static boolean[] visited;\n    static List<Integer> order;\n\n    static void dfs1(int u) {\n        visited[u] = true;\n        for (int v : adj.get(u)) {\n            if (!visited[v]) dfs1(v);\n        }\n        order.add(u);\n    }\n\n    static void dfs2(int u, List<Integer> comp) {\n        visited[u] = true;\n        comp.add(u);\n        for (int v : rev.get(u)) {\n            if (!visited[v]) dfs2(v, comp);\n        }\n    }\n\n    static List<List<Integer>> kosarajuSCC(int n, int[][] edges) {\n        adj = new ArrayList<>();\n        rev = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new ArrayList<>());\n            rev.add(new ArrayList<>());\n        }\n        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            rev.get(e[1]).add(e[0]);\n        }\n\n        visited = new boolean[n];\n        order = new ArrayList<>(n);\n        for (int i = 0; i < n; i++) {\n            if (!visited[i]) dfs1(i);\n        }\n\n        Arrays.fill(visited, false);\n        List<List<Integer>> sccs = new ArrayList<>();\n        for (int i = n - 1; i >= 0; i--) {\n            int u = order.get(i);\n            if (!visited[u]) {\n                List<Integer> comp = new ArrayList<>();\n                dfs2(u, comp);\n                Collections.sort(comp);\n                sccs.add(comp);\n            }\n        }\n        return sccs;\n    }\n\n    public static void main(String[] args) {\n        int[][] edges = {\n            {0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4},\n            {4, 3}, {1, 5}, {4, 5}, {5, 6}, {6, 5}, {6, 7}\n        };\n        List<List<Integer>> sccs = kosarajuSCC(8, edges);\n        System.out.println(sccs.size());\n        for (List<Integer> comp : sccs) {\n            StringBuilder sb = new StringBuilder();\n            for (int i = 0; i < comp.size(); i++) {\n                if (i > 0) sb.append(' ');\n                sb.append(comp.get(i));\n            }\n            System.out.println(sb);\n        }\n    }\n}\n",
+    "javascript": "function kosarajuSCC(n, edges) {\n  const adj = Array.from({ length: n }, () => []);\n  const rev = Array.from({ length: n }, () => []);\n  for (const [u, v] of edges) {\n    adj[u].push(v);\n    rev[v].push(u);\n  }\n\n  const visited = new Uint8Array(n);\n  const order = [];\n  function dfs1(u) {\n    visited[u] = 1;\n    for (const v of adj[u]) {\n      if (!visited[v]) dfs1(v);\n    }\n    order.push(u);\n  }\n  for (let i = 0; i < n; i++) {\n    if (!visited[i]) dfs1(i);\n  }\n\n  visited.fill(0);\n  const sccs = [];\n  function dfs2(u, comp) {\n    visited[u] = 1;\n    comp.push(u);\n    for (const v of rev[u]) {\n      if (!visited[v]) dfs2(v, comp);\n    }\n  }\n  for (let i = order.length - 1; i >= 0; i--) {\n    const u = order[i];\n    if (!visited[u]) {\n      const comp = [];\n      dfs2(u, comp);\n      comp.sort((a, b) => a - b);\n      sccs.push(comp);\n    }\n  }\n  return sccs;\n}\n\nconst edges = [\n  [0, 1], [1, 2], [2, 0], [2, 3], [3, 4],\n  [4, 3], [1, 5], [4, 5], [5, 6], [6, 5], [6, 7],\n];\nconst sccs = kosarajuSCC(8, edges);\nconsole.log(sccs.length);\nfor (const comp of sccs) console.log(comp.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc kosarajuSCC(n int, edges [][2]int) [][]int {\n\tadj := make([][]int, n)\n\trev := make([][]int, n)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\trev[e[1]] = append(rev[e[1]], e[0])\n\t}\n\n\tvisited := make([]bool, n)\n\torder := make([]int, 0, n)\n\tvar dfs1 func(int)\n\tdfs1 = func(u int) {\n\t\tvisited[u] = true\n\t\tfor _, v := range adj[u] {\n\t\t\tif !visited[v] {\n\t\t\t\tdfs1(v)\n\t\t\t}\n\t\t}\n\t\torder = append(order, u)\n\t}\n\tfor i := 0; i < n; i++ {\n\t\tif !visited[i] {\n\t\t\tdfs1(i)\n\t\t}\n\t}\n\n\tfor i := range visited {\n\t\tvisited[i] = false\n\t}\n\tvar sccs [][]int\n\tvar dfs2 func(int, *[]int)\n\tdfs2 = func(u int, comp *[]int) {\n\t\tvisited[u] = true\n\t\t*comp = append(*comp, u)\n\t\tfor _, v := range rev[u] {\n\t\t\tif !visited[v] {\n\t\t\t\tdfs2(v, comp)\n\t\t\t}\n\t\t}\n\t}\n\tfor i := len(order) - 1; i >= 0; i-- {\n\t\tu := order[i]\n\t\tif !visited[u] {\n\t\t\tvar comp []int\n\t\t\tdfs2(u, &comp)\n\t\t\tsort.Ints(comp)\n\t\t\tsccs = append(sccs, comp)\n\t\t}\n\t}\n\treturn sccs\n}\n\nfunc main() {\n\tedges := [][2]int{\n\t\t{0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4},\n\t\t{4, 3}, {1, 5}, {4, 5}, {5, 6}, {6, 5}, {6, 7},\n\t}\n\tsccs := kosarajuSCC(8, edges)\n\tfmt.Println(len(sccs))\n\tfor _, comp := range sccs {\n\t\tparts := make([]string, len(comp))\n\t\tfor i, v := range comp {\n\t\t\tparts[i] = strconv.Itoa(v)\n\t\t}\n\t\tfmt.Println(strings.Join(parts, \" \"))\n\t}\n}\n",
+    "rust": "fn dfs1(u: usize, adj: &[Vec<usize>], visited: &mut [bool], order: &mut Vec<usize>) {\n    visited[u] = true;\n    for &v in &adj[u] {\n        if !visited[v] {\n            dfs1(v, adj, visited, order);\n        }\n    }\n    order.push(u);\n}\n\nfn dfs2(u: usize, rev: &[Vec<usize>], visited: &mut [bool], comp: &mut Vec<usize>) {\n    visited[u] = true;\n    comp.push(u);\n    for &v in &rev[u] {\n        if !visited[v] {\n            dfs2(v, rev, visited, comp);\n        }\n    }\n}\n\nfn kosaraju_scc(n: usize, edges: &[(usize, usize)]) -> Vec<Vec<usize>> {\n    let mut adj = vec![Vec::new(); n];\n    let mut rev = vec![Vec::new(); n];\n    for &(u, v) in edges {\n        adj[u].push(v);\n        rev[v].push(u);\n    }\n\n    let mut visited = vec![false; n];\n    let mut order = Vec::with_capacity(n);\n    for i in 0..n {\n        if !visited[i] {\n            dfs1(i, &adj, &mut visited, &mut order);\n        }\n    }\n\n    visited.fill(false);\n    let mut sccs = Vec::new();\n    for &u in order.iter().rev() {\n        if !visited[u] {\n            let mut comp = Vec::new();\n            dfs2(u, &rev, &mut visited, &mut comp);\n            comp.sort_unstable();\n            sccs.push(comp);\n        }\n    }\n    sccs\n}\n\nfn main() {\n    let edges = [\n        (0, 1), (1, 2), (2, 0), (2, 3), (3, 4),\n        (4, 3), (1, 5), (4, 5), (5, 6), (6, 5), (6, 7),\n    ];\n    let sccs = kosaraju_scc(8, &edges);\n    println!(\"{}\", sccs.len());\n    for comp in &sccs {\n        let line: Vec<String> = comp.iter().map(|v| v.to_string()).collect();\n        println!(\"{}\", line.join(\" \"));\n    }\n}\n"
+  },
+  "langNotes": {
+    "python": "Python's default recursion limit is 1000; on graphs with 10^5 vertices, use an explicit stack or raise `sys.setrecursionlimit`.",
+    "cpp": "Recursive lambdas via `std::function` are concise here, though a plain helper function or iterative stack avoids call overhead and stack overflow on deep chains.",
+    "java": "Deep graphs (10^5 chain) can trigger `StackOverflowError` on the default JVM stack size; switch to an explicit `ArrayDeque` stack in competitive programming.",
+    "javascript": "Node's call stack overflows around 10^4 deep recursive frames; use an iterative DFS with an explicit stack for large graphs.",
+    "go": "Go grows goroutine stacks dynamically up to 1 GB by default, so recursive DFS rarely overflows even on 10^5-node paths.",
+    "rust": "Separate free functions (`dfs1`, `dfs2`) avoid Rust's borrow-checker restrictions on self-recursive closures mutating captured slices."
+  },
+  "pitfalls": [
+    "Recording vertices in pre-order (before recursing on neighbours) instead of post-order (after finishing all neighbours), which breaks the topological guarantee.",
+    "Iterating `order` forwards instead of in reverse during the second pass on the transposed graph.",
+    "Running the second DFS on the original graph `adj` instead of the reversed graph `rev`.",
+    "In Tarjan's single-pass variant, updating `low[u] = min(low[u], disc[v])` for a visited neighbour `v` without checking that `v` is currently on the recursion stack (cross edges into already-closed SCCs must be ignored).",
+    "Forgetting to deduplicate parallel edges when building the condensation DAG between component IDs."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Strongly Connected Components and Condensation Graph",
+      "part": "Full Kosaraju proof, implementation, and condensation DAG construction",
+      "url": "https://cp-algorithms.com/graph/strongly-connected-components.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Strongly Connected Components",
+      "part": "Kosaraju vs Tarjan and condensation graph DP",
+      "url": "https://usaco.guide/adv/SCC",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 17.1, Kosaraju's algorithm and 2-SAT",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "watch",
+      "title": "Tarjan's Strongly Connected Component (SCC) Algorithm (UPDATED) | Graph Theory",
+      "part": "Single-pass low-link intuition and stack invariant",
+      "url": "https://www.youtube.com/watch?v=wUgWX0nc4NY",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "read",
+      "title": "Directed Graphs: Kosaraju-Sharir",
+      "part": "Strong connectivity section and proof",
+      "url": "https://algs4.cs.princeton.edu/42digraph/",
+      "by": "Princeton Algorithms"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Flight Routes Check",
+      "url": "https://cses.fi/problemset/task/1682",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Planets and Kingdoms",
+      "url": "https://cses.fi/problemset/task/1683",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Course Schedule II",
+      "url": "https://leetcode.com/problems/course-schedule-ii/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Coin Collector",
+      "url": "https://cses.fi/problemset/task/1686",
+      "site": "CSES",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Maximum Employees to Be Invited to a Meeting",
+      "url": "https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dfs",
+    "topological-sort",
+    "cycle-detection",
+    "bridges-articulation"
+  ]
+}

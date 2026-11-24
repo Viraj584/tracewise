@@ -1,0 +1,110 @@
+{
+  "id": "n-queens",
+  "summary": "Places n chess queens on an n by n board so no two share a row, column, or diagonal using row-by-row backtracking with O(1) conflict checks.",
+  "intuition": "Because no two queens can share a row, every valid board places exactly one queen per row, immediately cutting the search space from C(n^2, n) to at most n! permutations. Every cell (r, c) belongs to one column c, one main diagonal with constant r - c, and one anti-diagonal with constant r + c, so three small boolean arrays (or bitmasks) test whether a placement is safe in O(1) time. Backtracking places a queen in the current row, marks its three lines, recurses to row + 1, and unmarks them on return to prune dead branches immediately.",
+  "whenToUse": [
+    "You must place items on a small grid (n <= 15) subject to row, column, and diagonal exclusion constraints.",
+    "You want to count or enumerate all valid configurations of a constraint-satisfaction problem where partial prefixes can be rejected early.",
+    "Board rules add extra blocked squares (like CSES Chessboard and Queens), which fit cleanly as one extra check inside the loop.",
+    "Bitmask pruning is needed to push n up to ~15–16 in tight time limits."
+  ],
+  "steps": [
+    "Allocate three boolean arrays to track occupied lines: `cols` of size n, `diag1` (for r - c + n - 1) of size 2n - 1, and `diag2` (for r + c) of size 2n - 1.",
+    "Maintain a `placement` array of length n where `placement[r]` stores the column chosen for row r.",
+    "Define `backtrack(row)`: if `row == n`, record a copy of `placement` as a complete solution and return.",
+    "Otherwise iterate `col` from 0 to n - 1 and compute `d1 = row - col + n - 1` and `d2 = row + col`.",
+    "If `cols[col]`, `diag1[d1]`, or `diag2[d2]` is already true, skip this column immediately.",
+    "Otherwise mark all three as true, set `placement[row] = col`, recurse on `row + 1`, and then reset all three flags to false before trying the next column."
+  ],
+  "complexity": {
+    "best": "O(n!)",
+    "average": "O(n!)",
+    "worst": "O(n!)",
+    "space": "O(n)",
+    "note": "Diagonal pruning cuts the actual tree far below n! (for n = 8, only ~2,000 nodes are visited out of 40,320 permutations). Space excludes stored solutions."
+  },
+  "code": {
+    "python": "def solve_n_queens(n):\n    \"\"\"Return all valid queen placements as lists where res[k][row] = col.\"\"\"\n    cols = [False] * n\n    diag1 = [False] * (2 * n - 1)   # indexed by row - col + (n - 1)\n    diag2 = [False] * (2 * n - 1)   # indexed by row + col\n    board = [0] * n\n    solutions = []\n\n    def backtrack(row):\n        if row == n:\n            solutions.append(board.copy())\n            return\n        for col in range(n):\n            d1 = row - col + n - 1\n            d2 = row + col\n            if cols[col] or diag1[d1] or diag2[d2]:\n                continue\n            cols[col] = diag1[d1] = diag2[d2] = True\n            board[row] = col\n            backtrack(row + 1)\n            cols[col] = diag1[d1] = diag2[d2] = False\n\n    backtrack(0)\n    return solutions\n\nsol4 = solve_n_queens(4)\nprint(f\"n=4 count={len(sol4)}\")\nprint(\" \".join(map(str, sol4[0])))\nprint(f\"n=8 count={len(solve_n_queens(8))}\")\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<vector<int>> solveNQueens(int n) {\n    vector<bool> cols(n, false);\n    vector<bool> diag1(2 * n - 1, false); // indexed by row - col + (n - 1)\n    vector<bool> diag2(2 * n - 1, false); // indexed by row + col\n    vector<int> board(n, 0);\n    vector<vector<int>> solutions;\n\n    function<void(int)> backtrack = [&](int row) {\n        if (row == n) {\n            solutions.push_back(board);\n            return;\n        }\n        for (int col = 0; col < n; ++col) {\n            int d1 = row - col + n - 1;\n            int d2 = row + col;\n            if (cols[col] || diag1[d1] || diag2[d2]) continue;\n            cols[col] = diag1[d1] = diag2[d2] = true;\n            board[row] = col;\n            backtrack(row + 1);\n            cols[col] = diag1[d1] = diag2[d2] = false;\n        }\n    };\n\n    backtrack(0);\n    return solutions;\n}\n\nint main() {\n    auto sol4 = solveNQueens(4);\n    cout << \"n=4 count=\" << sol4.size() << '\\n';\n    for (size_t i = 0; i < sol4[0].size(); ++i) {\n        if (i) cout << ' ';\n        cout << sol4[0][i];\n    }\n    cout << '\\n';\n    cout << \"n=8 count=\" << solveNQueens(8).size() << '\\n';\n}\n",
+    "java": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static List<int[]> solveNQueens(int n) {\n        boolean[] cols = new boolean[n];\n        boolean[] diag1 = new boolean[2 * n - 1]; // indexed by row - col + (n - 1)\n        boolean[] diag2 = new boolean[2 * n - 1]; // indexed by row + col\n        int[] board = new int[n];\n        List<int[]> solutions = new ArrayList<>();\n        backtrack(0, n, cols, diag1, diag2, board, solutions);\n        return solutions;\n    }\n\n    static void backtrack(int row, int n, boolean[] cols, boolean[] diag1, boolean[] diag2,\n                          int[] board, List<int[]> solutions) {\n        if (row == n) {\n            solutions.add(board.clone());\n            return;\n        }\n        for (int col = 0; col < n; col++) {\n            int d1 = row - col + n - 1;\n            int d2 = row + col;\n            if (cols[col] || diag1[d1] || diag2[d2]) continue;\n            cols[col] = diag1[d1] = diag2[d2] = true;\n            board[row] = col;\n            backtrack(row + 1, n, cols, diag1, diag2, board, solutions);\n            cols[col] = diag1[d1] = diag2[d2] = false;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<int[]> sol4 = solveNQueens(4);\n        System.out.println(\"n=4 count=\" + sol4.size());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < sol4.get(0).length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(sol4.get(0)[i]);\n        }\n        System.out.println(sb);\n        System.out.println(\"n=8 count=\" + solveNQueens(8).size());\n    }\n}\n",
+    "javascript": "function solveNQueens(n) {\n  const cols = new Array(n).fill(false);\n  const diag1 = new Array(2 * n - 1).fill(false); // indexed by row - col + (n - 1)\n  const diag2 = new Array(2 * n - 1).fill(false); // indexed by row + col\n  const board = new Array(n).fill(0);\n  const solutions = [];\n\n  function backtrack(row) {\n    if (row === n) {\n      solutions.push(board.slice());\n      return;\n    }\n    for (let col = 0; col < n; col++) {\n      const d1 = row - col + n - 1;\n      const d2 = row + col;\n      if (cols[col] || diag1[d1] || diag2[d2]) continue;\n      cols[col] = diag1[d1] = diag2[d2] = true;\n      board[row] = col;\n      backtrack(row + 1);\n      cols[col] = diag1[d1] = diag2[d2] = false;\n    }\n  }\n\n  backtrack(0);\n  return solutions;\n}\n\nconst sol4 = solveNQueens(4);\nconsole.log(`n=4 count=${sol4.length}`);\nconsole.log(sol4[0].join(' '));\nconsole.log(`n=8 count=${solveNQueens(8).length}`);\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc solveNQueens(n int) [][]int {\n\tcols := make([]bool, n)\n\tdiag1 := make([]bool, 2*n-1) // indexed by row - col + (n - 1)\n\tdiag2 := make([]bool, 2*n-1) // indexed by row + col\n\tboard := make([]int, n)\n\tvar solutions [][]int\n\n\tvar backtrack func(int)\n\tbacktrack = func(row int) {\n\t\tif row == n {\n\t\t\tsnap := make([]int, n)\n\t\t\tcopy(snap, board)\n\t\t\tsolutions = append(solutions, snap)\n\t\t\treturn\n\t\t}\n\t\tfor col := 0; col < n; col++ {\n\t\t\td1 := row - col + n - 1\n\t\t\td2 := row + col\n\t\t\tif cols[col] || diag1[d1] || diag2[d2] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tcols[col], diag1[d1], diag2[d2] = true, true, true\n\t\t\tboard[row] = col\n\t\t\tbacktrack(row + 1)\n\t\t\tcols[col], diag1[d1], diag2[d2] = false, false, false\n\t\t}\n\t}\n\n\tbacktrack(0)\n\treturn solutions\n}\n\nfunc main() {\n\tsol4 := solveNQueens(4)\n\tfmt.Printf(\"n=4 count=%d\\n\", len(sol4))\n\tparts := make([]string, len(sol4[0]))\n\tfor i, c := range sol4[0] {\n\t\tparts[i] = strconv.Itoa(c)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n\tfmt.Printf(\"n=8 count=%d\\n\", len(solveNQueens(8)))\n}\n",
+    "rust": "fn backtrack(\n    row: usize,\n    n: usize,\n    cols: &mut [bool],\n    diag1: &mut [bool],\n    diag2: &mut [bool],\n    board: &mut [usize],\n    solutions: &mut Vec<Vec<usize>>,\n) {\n    if row == n {\n        solutions.push(board.to_vec());\n        return;\n    }\n    for col in 0..n {\n        let d1 = row + n - 1 - col; // avoids unsigned underflow for row - col + (n - 1)\n        let d2 = row + col;\n        if cols[col] || diag1[d1] || diag2[d2] {\n            continue;\n        }\n        cols[col] = true;\n        diag1[d1] = true;\n        diag2[d2] = true;\n        board[row] = col;\n        backtrack(row + 1, n, cols, diag1, diag2, board, solutions);\n        cols[col] = false;\n        diag1[d1] = false;\n        diag2[d2] = false;\n    }\n}\n\nfn solve_n_queens(n: usize) -> Vec<Vec<usize>> {\n    let mut cols = vec![false; n];\n    let mut diag1 = vec![false; 2 * n - 1];\n    let mut diag2 = vec![false; 2 * n - 1];\n    let mut board = vec![0; n];\n    let mut solutions = Vec::new();\n    backtrack(0, n, &mut cols, &mut diag1, &mut diag2, &mut board, &mut solutions);\n    solutions\n}\n\nfn main() {\n    let sol4 = solve_n_queens(4);\n    println!(\"n=4 count={}\", sol4.len());\n    let first: Vec<String> = sol4[0].iter().map(|c| c.to_string()).collect();\n    println!(\"{}\", first.join(\" \"));\n    println!(\"n=8 count={}\", solve_n_queens(8).len());\n}\n"
+  },
+  "langNotes": {
+    "python": "For counting solutions up to n = 15 in Python, replacing the three boolean lists with integer bitmasks (`avail = ((1 << n) - 1) & ~(cols | d1 | d2)`) is dramatically faster.",
+    "cpp": "For large n, replace `vector<bool>` with `uint32_t` bitmasks and iterate valid columns via `int bit = avail & -avail` (`__builtin_ctz`).",
+    "java": "`board.clone()` creates a shallow copy of the primitive `int[]` in one call; boolean arrays outperform `HashSet<Integer>` by an order of magnitude.",
+    "javascript": "Using flat boolean arrays (or 32-bit integer bitmasks for n <= 30) avoids creating thousands of `Set` keys during recursion.",
+    "go": "Passing slices by value copies only the 3-word slice header, so mutating `cols`, `diag1`, and `diag2` inside the closure requires no pointers.",
+    "rust": "Compute the main diagonal index as `row + n - 1 - col` instead of `row - col + n - 1` so `usize` subtraction never underflows when `col > row`."
+  },
+  "pitfalls": [
+    "Indexing `diag1` with `row - col` directly without adding the `n - 1` offset, which produces negative indices (causing wrap-around bugs in Python or out-of-bounds panics in Rust/Java/Go).",
+    "Checking diagonal attacks by scanning all previously placed queens in O(n) inside the inner loop instead of O(1) lookup arrays or bitmasks.",
+    "Forgetting to unmark `cols`, `diag1`, and `diag2` after the recursive call returns, which silently drops valid solutions.",
+    "Iterating over all n^2 cells instead of placing one queen per row, blowing up the search tree from O(n!) to O(C(n^2, n))."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 5.3, Backtracking (N-queens and pruning)",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Complete Search with Recursion",
+      "part": "Backtracking section with Chessboard and Queens walkthrough",
+      "url": "https://usaco.guide/bronze/complete-rec",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Data Structure Visualizations",
+      "part": "N-Queens recursive backtracking visualizer",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html",
+      "by": "David Galles"
+    },
+    {
+      "kind": "read",
+      "title": "Eight queens puzzle",
+      "part": "Solution counts, symmetries, and backtracking structure",
+      "url": "https://en.wikipedia.org/wiki/Eight_queens_puzzle",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Chessboard and Queens",
+      "url": "https://cses.fi/problemset/task/1624",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "N-Queens",
+      "url": "https://leetcode.com/problems/n-queens/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "N-Queens II",
+      "url": "https://leetcode.com/problems/n-queens-ii/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Grid Paths",
+      "url": "https://cses.fi/problemset/task/1625",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "subsets-permutations",
+    "sudoku-solver",
+    "dfs",
+    "bitmask-dp"
+  ]
+}

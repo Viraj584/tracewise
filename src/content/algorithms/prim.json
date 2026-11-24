@@ -1,0 +1,116 @@
+{
+  "id": "prim",
+  "summary": "Grows a minimum spanning tree from a single starting vertex by repeatedly adding the cheapest edge connecting the current tree to an unvisited vertex.",
+  "intuition": "Picture the tree as a growing island of visited vertices. Every edge crossing the shore from the island to an unvisited vertex is a candidate bridge, and by the cut property the lightest such bridge is always safe to include. A min-heap tracks those frontier edges so you repeatedly pull the cheapest crossing edge, absorb its outer endpoint, and toss that vertex's outgoing edges onto the frontier—looking almost identical to Dijkstra, except priority is the single edge weight rather than total distance from the start.",
+  "whenToUse": [
+    "You need a minimum spanning tree and the graph is already stored as an adjacency list or dense distance matrix.",
+    "The graph is dense (E is close to V^2), where the array-based O(V^2) version of Prim beats Kruskal's O(E log E) sort and needs no explicit edge list.",
+    "Edge weights can be computed on the fly between pairs of points (such as Euclidean or Manhattan distances on N <= 2000 points) without storing O(V^2) edges.",
+    "You want to grow the tree from a specific root vertex without sorting all edges upfront."
+  ],
+  "steps": [
+    "Build an undirected adjacency list so every edge (u, v, w) appears in both adj[u] and adj[v].",
+    "Mark all vertices unvisited and push (0, start, -1) into a min-heap ordered by edge weight.",
+    "Pop the entry (w, u, parent) with the smallest edge weight; if u is already visited, skip it.",
+    "Mark u visited, add w to the total MST weight, and if parent != -1, record the tree edge (parent, u).",
+    "For each neighbour (v, edgeWeight) of u, if v is still unvisited, push (edgeWeight, v, u) into the min-heap.",
+    "Repeat until the heap empties or V vertices have been added; if fewer than V vertices were visited, the graph is disconnected."
+  ],
+  "complexity": {
+    "best": "O(E log V)",
+    "average": "O(E log V)",
+    "worst": "O(E log V)",
+    "space": "O(V + E)",
+    "note": "With a binary heap. On dense graphs (E ~ V^2), replacing the heap with a linear scan over a `minEdge[V]` array achieves O(V^2) time and O(V) extra space."
+  },
+  "code": {
+    "python": "import heapq\n\ndef prim(n, edges, start=0):\n    \"\"\"Returns (total_weight, mst_edges) using a min-heap from start.\"\"\"\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n\n    visited = [False] * n\n    pq = [(0, start, -1)]  # (edge_weight, vertex, parent)\n    total = 0\n    mst = []\n\n    while pq and len(mst) < n - 1:\n        w, u, parent = heapq.heappop(pq)\n        if visited[u]:\n            continue\n        visited[u] = True\n        total += w\n        if parent != -1:\n            mst.append((parent, u, w))\n        for v, ew in adj[u]:\n            if not visited[v]:\n                heapq.heappush(pq, (ew, v, u))\n    return total, mst\n\nedges = [\n    (0, 1, 4), (0, 2, 3), (1, 2, 1), (1, 3, 2), (2, 3, 7),\n    (3, 4, 5), (4, 5, 6), (2, 4, 8), (3, 5, 9),\n]\nweight, mst = prim(6, edges)\nprint(weight)\nprint(\" \".join(f\"{u}-{v}\" for u, v, _ in mst))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Edge { int u, v, w; };\n\npair<long long, vector<Edge>> prim(int n, const vector<Edge>& edges, int start = 0) {\n    vector<vector<pair<int, int>>> adj(n);\n    for (const auto& e : edges) {\n        adj[e.u].push_back({e.v, e.w});\n        adj[e.v].push_back({e.u, e.w});\n    }\n\n    vector<bool> visited(n, false);\n    using Item = tuple<int, int, int>; // (weight, vertex, parent)\n    priority_queue<Item, vector<Item>, greater<Item>> pq;\n    pq.push({0, start, -1});\n\n    long long total = 0;\n    vector<Edge> mst;\n    while (!pq.empty() && (int)mst.size() < n - 1) {\n        auto [w, u, parent] = pq.top();\n        pq.pop();\n        if (visited[u]) continue;\n        visited[u] = true;\n        total += w;\n        if (parent != -1) mst.push_back({parent, u, w});\n        for (auto [v, ew] : adj[u]) {\n            if (!visited[v]) pq.push({ew, v, u});\n        }\n    }\n    return {total, mst};\n}\n\nint main() {\n    vector<Edge> edges = {\n        {0, 1, 4}, {0, 2, 3}, {1, 2, 1}, {1, 3, 2}, {2, 3, 7},\n        {3, 4, 5}, {4, 5, 6}, {2, 4, 8}, {3, 5, 9}\n    };\n    auto [weight, mst] = prim(6, edges);\n    cout << weight << '\\n';\n    for (int i = 0; i < (int)mst.size(); ++i) {\n        cout << (i ? \" \" : \"\") << mst[i].u << '-' << mst[i].v;\n    }\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Result {\n        long weight;\n        List<int[]> mst;\n        Result(long weight, List<int[]> mst) {\n            this.weight = weight;\n            this.mst = mst;\n        }\n    }\n\n    static Result prim(int n, int[][] edges, int start) {\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n        for (int[] e : edges) {\n            adj.get(e[0]).add(new int[]{e[1], e[2]});\n            adj.get(e[1]).add(new int[]{e[0], e[2]});\n        }\n\n        boolean[] visited = new boolean[n];\n        // Entries are {weight, vertex, parent}\n        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));\n        pq.offer(new int[]{0, start, -1});\n\n        long total = 0;\n        List<int[]> mst = new ArrayList<>();\n        while (!pq.isEmpty() && mst.size() < n - 1) {\n            int[] cur = pq.poll();\n            int w = cur[0], u = cur[1], parent = cur[2];\n            if (visited[u]) continue;\n            visited[u] = true;\n            total += w;\n            if (parent != -1) mst.add(new int[]{parent, u, w});\n            for (int[] nb : adj.get(u)) {\n                if (!visited[nb[0]]) pq.offer(new int[]{nb[1], nb[0], u});\n            }\n        }\n        return new Result(total, mst);\n    }\n\n    public static void main(String[] args) {\n        int[][] edges = {\n            {0, 1, 4}, {0, 2, 3}, {1, 2, 1}, {1, 3, 2}, {2, 3, 7},\n            {3, 4, 5}, {4, 5, 6}, {2, 4, 8}, {3, 5, 9}\n        };\n        Result r = prim(6, edges, 0);\n        System.out.println(r.weight);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < r.mst.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(r.mst.get(i)[0]).append('-').append(r.mst.get(i)[1]);\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class MinHeap {\n  constructor() { this.a = []; }\n  push(x) {\n    const a = this.a;\n    let i = a.push(x) - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (a[p][0] <= a[i][0]) break;\n      [a[p], a[i]] = [a[i], a[p]];\n      i = p;\n    }\n  }\n  pop() {\n    const a = this.a;\n    const top = a[0];\n    const last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      while (true) {\n        let s = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < a.length && a[l][0] < a[s][0]) s = l;\n        if (r < a.length && a[r][0] < a[s][0]) s = r;\n        if (s === i) break;\n        [a[i], a[s]] = [a[s], a[i]];\n        i = s;\n      }\n    }\n    return top;\n  }\n  get size() { return this.a.length; }\n}\n\nfunction prim(n, edges, start = 0) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v, w] of edges) {\n    adj[u].push([v, w]);\n    adj[v].push([u, w]);\n  }\n\n  const visited = new Uint8Array(n);\n  const pq = new MinHeap();\n  pq.push([0, start, -1]); // [weight, vertex, parent]\n  let total = 0;\n  const mst = [];\n\n  while (pq.size && mst.length < n - 1) {\n    const [w, u, parent] = pq.pop();\n    if (visited[u]) continue;\n    visited[u] = 1;\n    total += w;\n    if (parent !== -1) mst.push([parent, u, w]);\n    for (const [v, ew] of adj[u]) {\n      if (!visited[v]) pq.push([ew, v, u]);\n    }\n  }\n  return { total, mst };\n}\n\nconst edges = [\n  [0, 1, 4], [0, 2, 3], [1, 2, 1], [1, 3, 2], [2, 3, 7],\n  [3, 4, 5], [4, 5, 6], [2, 4, 8], [3, 5, 9],\n];\nconst { total, mst } = prim(6, edges);\nconsole.log(total);\nconsole.log(mst.map(([u, v]) => `${u}-${v}`).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype Edge struct{ u, v, w int }\ntype item struct{ w, u, parent int }\ntype minHeap []item\n\nfunc (h minHeap) Len() int           { return len(h) }\nfunc (h minHeap) Less(i, j int) bool { return h[i].w < h[j].w }\nfunc (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *minHeap) Push(x any)        { *h = append(*h, x.(item)) }\nfunc (h *minHeap) Pop() any {\n\told := *h\n\tn := len(old)\n\tx := old[n-1]\n\t*h = old[:n-1]\n\treturn x\n}\n\nfunc prim(n int, edges []Edge, start int) (int, []Edge) {\n\tadj := make([][][2]int, n)\n\tfor _, e := range edges {\n\t\tadj[e.u] = append(adj[e.u], [2]int{e.v, e.w})\n\t\tadj[e.v] = append(adj[e.v], [2]int{e.u, e.w})\n\t}\n\n\tvisited := make([]bool, n)\n\tpq := &minHeap{}\n\theap.Push(pq, item{0, start, -1})\n\ttotal := 0\n\tvar mst []Edge\n\n\tfor pq.Len() > 0 && len(mst) < n-1 {\n\t\tcur := heap.Pop(pq).(item)\n\t\tif visited[cur.u] {\n\t\t\tcontinue\n\t\t}\n\t\tvisited[cur.u] = true\n\t\ttotal += cur.w\n\t\tif cur.parent != -1 {\n\t\t\tmst = append(mst, Edge{cur.parent, cur.u, cur.w})\n\t\t}\n\t\tfor _, nb := range adj[cur.u] {\n\t\t\tif !visited[nb[0]] {\n\t\t\t\theap.Push(pq, item{nb[1], nb[0], cur.u})\n\t\t\t}\n\t\t}\n\t}\n\treturn total, mst\n}\n\nfunc main() {\n\tedges := []Edge{\n\t\t{0, 1, 4}, {0, 2, 3}, {1, 2, 1}, {1, 3, 2}, {2, 3, 7},\n\t\t{3, 4, 5}, {4, 5, 6}, {2, 4, 8}, {3, 5, 9},\n\t}\n\tweight, mst := prim(6, edges, 0)\n\tfmt.Println(weight)\n\tparts := make([]string, len(mst))\n\tfor i, e := range mst {\n\t\tparts[i] = fmt.Sprintf(\"%d-%d\", e.u, e.v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\n\nfn prim(n: usize, edges: &[(usize, usize, i64)], start: usize) -> (i64, Vec<(usize, usize, i64)>) {\n    let mut adj = vec![Vec::new(); n];\n    for &(u, v, w) in edges {\n        adj[u].push((v, w));\n        adj[v].push((u, w));\n    }\n\n    let mut visited = vec![false; n];\n    let mut pq: BinaryHeap<Reverse<(i64, usize, Option<usize>)>> = BinaryHeap::new();\n    pq.push(Reverse((0, start, None)));\n\n    let mut total = 0;\n    let mut mst = Vec::new();\n    while let Some(Reverse((w, u, parent))) = pq.pop() {\n        if visited[u] {\n            continue;\n        }\n        visited[u] = true;\n        total += w;\n        if let Some(p) = parent {\n            mst.push((p, u, w));\n            if mst.len() + 1 == n {\n                break;\n            }\n        }\n        for &(v, ew) in &adj[u] {\n            if !visited[v] {\n                pq.push(Reverse((ew, v, Some(u))));\n            }\n        }\n    }\n    (total, mst)\n}\n\nfn main() {\n    let edges = [\n        (0, 1, 4), (0, 2, 3), (1, 2, 1), (1, 3, 2), (2, 3, 7),\n        (3, 4, 5), (4, 5, 6), (2, 4, 8), (3, 5, 9),\n    ];\n    let (weight, mst) = prim(6, &edges, 0);\n    println!(\"{}\", weight);\n    let line: Vec<String> = mst.iter().map(|&(u, v, _)| format!(\"{}-{}\", u, v)).collect();\n    println!(\"{}\", line.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "For dense point-cloud problems (such as connecting N points in the plane), skip `heapq` and maintain a plain `min_dist` list in O(V^2) time.",
+    "cpp": "Adding a `best[v]` array and only pushing when `ew < best[v]` keeps the priority queue smaller on dense graphs with many parallel or heavier edges.",
+    "java": "`PriorityQueue` has no O(log V) decrease-key operation, so lazy deletion (pushing duplicate entries and skipping already-visited nodes on pop) is the standard idiom.",
+    "javascript": "Using `Uint8Array` for `visited` and a compact binary heap avoids GC pressure on graphs with hundreds of thousands of edges.",
+    "go": "Using `container/heap` cleanly handles sparse graphs; for dense graphs, an O(V^2) slice scan is shorter and much faster.",
+    "rust": "Use `Option<usize>` instead of `-1` for the root's parent and wrap heap keys in `Reverse` to turn `BinaryHeap` into a min-heap."
+  },
+  "pitfalls": [
+    "Marking a vertex `visited` when pushing it into the heap instead of when popping it, which locks in the first edge seen rather than the cheapest edge.",
+    "Adding cumulative path distance `dist[u] + w` like Dijkstra instead of just the single crossing edge weight `w`.",
+    "Running Prim from vertex 0 on a disconnected graph and forgetting to check whether all V vertices were visited (for a minimum spanning forest, loop over all unvisited roots).",
+    "Forgetting to add edges in both directions `u -> v` and `v -> u` in the adjacency list."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Minimum spanning tree — Prim's algorithm",
+      "part": "Both the O(V^2) dense version and the O(E log V) sparse version",
+      "url": "https://cp-algorithms.com/graph/mst_prim.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Minimum Spanning Trees",
+      "part": "Prim's section and when to choose Prim over Kruskal",
+      "url": "https://usaco.guide/gold/mst",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 15.3, Prim's algorithm",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "watch",
+      "title": "Prim's Minimum Spanning Tree Algorithm | Graph Theory",
+      "part": "Lazy heap walkthrough and animated frontier growth",
+      "url": "https://www.youtube.com/watch?v=jsmMtJpPnhU",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Prim's Algorithm Visualisation",
+      "part": "Step through vertex selection and priority updates",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Prim.html",
+      "by": "USFCA"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Min Cost to Connect All Points",
+      "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Road Reparation",
+      "url": "https://cses.fi/problemset/task/1675",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+      "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Swim in Rising Water",
+      "url": "https://leetcode.com/problems/swim-in-rising-water/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "kruskal",
+    "dijkstra",
+    "binary-heap"
+  ]
+}

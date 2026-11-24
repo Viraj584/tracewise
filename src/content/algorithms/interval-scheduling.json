@@ -1,0 +1,115 @@
+{
+  "id": "interval-scheduling",
+  "summary": "Selects the largest possible set of mutually non-overlapping intervals by greedily picking whichever compatible interval finishes earliest.",
+  "intuition": "Every interval you pick blocks the timeline up to its end time, so the best first choice is the one that frees the resource as early as possible. By an exchange argument, if an optimal schedule starts with some other interval, swapping it for the earliest-finishing interval cannot overlap anything that follows and keeps the schedule just as large. Once you commit to that interval, you simply repeat the same choice on the remaining suffix of the timeline.",
+  "whenToUse": [
+    "You are given start and end times [l, r) or [l, r] and asked for the maximum number of non-overlapping intervals.",
+    "You need the minimum number of intervals to delete so that the rest do not overlap (total minus maximum kept).",
+    "You need the minimum number of points (arrows/nails) to pierce every interval.",
+    "All intervals have equal weight (unweighted); if intervals carry arbitrary profits, use weighted interval scheduling with dynamic programming and binary search instead."
+  ],
+  "steps": [
+    "Represent each interval by its start and end time (start, end).",
+    "Sort all intervals in ascending order of their end time, breaking ties by start time.",
+    "Initialize an empty list of chosen intervals and track the end time of the last chosen interval (starting at negative infinity).",
+    "Scan the sorted intervals from first to last.",
+    "Whenever the current interval's start time is at least the last chosen end time (or strictly greater if touching endpoints count as overlapping), append it to the chosen list and update the last chosen end time.",
+    "Return the chosen list; its length is the maximum number of mutually compatible intervals."
+  ],
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)",
+    "note": "Sorting dominates; once intervals are already sorted by end time, the greedy scan is O(n) time and O(1) extra space beyond the output."
+  },
+  "code": {
+    "python": "def max_non_overlapping(intervals):\n    \"\"\"Return a maximum-size subset of non-overlapping [start, end) intervals.\"\"\"\n    # Sort by finish time first so each pick leaves maximum room ahead.\n    ordered = sorted(intervals, key=lambda iv: (iv[1], iv[0]))\n    chosen = []\n    last_end = float('-inf')\n    for start, end in ordered:\n        if start >= last_end:\n            chosen.append((start, end))\n            last_end = end\n    return chosen\n\nintervals = [(1, 4), (3, 5), (0, 6), (5, 7), (3, 8), (5, 9), (6, 10), (8, 11), (12, 16)]\nresult = max_non_overlapping(intervals)\nprint(len(result))\nprint(' '.join(f'{s}-{e}' for s, e in result))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Return a maximum-size subset of non-overlapping [start, end) intervals.\nvector<pair<int, int>> maxNonOverlapping(vector<pair<int, int>> intervals) {\n    // Sort by finish time first so each pick leaves maximum room ahead.\n    sort(intervals.begin(), intervals.end(), [](const auto& a, const auto& b) {\n        return a.second != b.second ? a.second < b.second : a.first < b.first;\n    });\n    vector<pair<int, int>> chosen;\n    int lastEnd = INT_MIN;\n    for (auto [start, end] : intervals) {\n        if (start >= lastEnd) {\n            chosen.push_back({start, end});\n            lastEnd = end;\n        }\n    }\n    return chosen;\n}\n\nint main() {\n    vector<pair<int, int>> intervals = {\n        {1, 4}, {3, 5}, {0, 6}, {5, 7}, {3, 8}, {5, 9}, {6, 10}, {8, 11}, {12, 16}\n    };\n    auto result = maxNonOverlapping(intervals);\n    cout << result.size() << '\\n';\n    for (size_t i = 0; i < result.size(); ++i) {\n        if (i) cout << ' ';\n        cout << result[i].first << '-' << result[i].second;\n    }\n    cout << '\\n';\n}\n",
+    "java": "import java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class Main {\n    // Return a maximum-size subset of non-overlapping [start, end) intervals.\n    static List<int[]> maxNonOverlapping(int[][] intervals) {\n        int[][] ordered = intervals.clone();\n        // Sort by finish time first so each pick leaves maximum room ahead.\n        Arrays.sort(ordered, Comparator.comparingInt((int[] iv) -> iv[1]).thenComparingInt(iv -> iv[0]));\n        List<int[]> chosen = new ArrayList<>();\n        int lastEnd = Integer.MIN_VALUE;\n        for (int[] iv : ordered) {\n            if (iv[0] >= lastEnd) {\n                chosen.add(iv);\n                lastEnd = iv[1];\n            }\n        }\n        return chosen;\n    }\n\n    public static void main(String[] args) {\n        int[][] intervals = {\n            {1, 4}, {3, 5}, {0, 6}, {5, 7}, {3, 8}, {5, 9}, {6, 10}, {8, 11}, {12, 16}\n        };\n        List<int[]> result = maxNonOverlapping(intervals);\n        System.out.println(result.size());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < result.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(result.get(i)[0]).append('-').append(result.get(i)[1]);\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "// Return a maximum-size subset of non-overlapping [start, end) intervals.\nfunction maxNonOverlapping(intervals) {\n  // Sort by finish time first so each pick leaves maximum room ahead.\n  const ordered = [...intervals].sort((a, b) => a[1] - b[1] || a[0] - b[0]);\n  const chosen = [];\n  let lastEnd = -Infinity;\n  for (const [start, end] of ordered) {\n    if (start >= lastEnd) {\n      chosen.push([start, end]);\n      lastEnd = end;\n    }\n  }\n  return chosen;\n}\n\nconst intervals = [[1, 4], [3, 5], [0, 6], [5, 7], [3, 8], [5, 9], [6, 10], [8, 11], [12, 16]];\nconst result = maxNonOverlapping(intervals);\nconsole.log(result.length);\nconsole.log(result.map(([s, e]) => `${s}-${e}`).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"sort\"\n\t\"strings\"\n)\n\ntype Interval struct {\n\tStart int\n\tEnd   int\n}\n\n// maxNonOverlapping returns a maximum-size subset of non-overlapping [Start, End) intervals.\nfunc maxNonOverlapping(intervals []Interval) []Interval {\n\tordered := append([]Interval(nil), intervals...)\n\t// Sort by finish time first so each pick leaves maximum room ahead.\n\tsort.Slice(ordered, func(i, j int) bool {\n\t\tif ordered[i].End != ordered[j].End {\n\t\t\treturn ordered[i].End < ordered[j].End\n\t\t}\n\t\treturn ordered[i].Start < ordered[j].Start\n\t})\n\tvar chosen []Interval\n\tlastEnd := math.MinInt\n\tfor _, iv := range ordered {\n\t\tif iv.Start >= lastEnd {\n\t\t\tchosen = append(chosen, iv)\n\t\t\tlastEnd = iv.End\n\t\t}\n\t}\n\treturn chosen\n}\n\nfunc main() {\n\tintervals := []Interval{\n\t\t{1, 4}, {3, 5}, {0, 6}, {5, 7}, {3, 8}, {5, 9}, {6, 10}, {8, 11}, {12, 16},\n\t}\n\tresult := maxNonOverlapping(intervals)\n\tfmt.Println(len(result))\n\tparts := make([]string, len(result))\n\tfor i, iv := range result {\n\t\tparts[i] = fmt.Sprintf(\"%d-%d\", iv.Start, iv.End)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "/// Return a maximum-size subset of non-overlapping [start, end) intervals.\nfn max_non_overlapping(intervals: &[(i32, i32)]) -> Vec<(i32, i32)> {\n    let mut ordered = intervals.to_vec();\n    // Sort by finish time first so each pick leaves maximum room ahead.\n    ordered.sort_unstable_by_key(|&(start, end)| (end, start));\n    let mut chosen = Vec::new();\n    let mut last_end = i32::MIN;\n    for (start, end) in ordered {\n        if start >= last_end {\n            chosen.push((start, end));\n            last_end = end;\n        }\n    }\n    chosen\n}\n\nfn main() {\n    let intervals = [\n        (1, 4), (3, 5), (0, 6), (5, 7), (3, 8), (5, 9), (6, 10), (8, 11), (12, 16),\n    ];\n    let result = max_non_overlapping(&intervals);\n    println!(\"{}\", result.len());\n    let parts: Vec<String> = result.iter().map(|(s, e)| format!(\"{s}-{e}\")).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "`sorted(intervals, key=lambda iv: (iv[1], iv[0]))` is Timsort and leaves the original list untouched; `float('-inf')` avoids choosing an arbitrary sentinel integer.",
+    "cpp": "`std::sort` takes a strict weak ordering comparator; using `<=` instead of `<` causes undefined behaviour.",
+    "java": "Prefer `Integer.compare(a[1], b[1])` or `Comparator.comparingInt` over `a[1] - b[1]`, which overflows when coordinates span `Integer.MIN_VALUE` and `Integer.MAX_VALUE`.",
+    "javascript": "Always clone with `[...intervals]` before `.sort(...)` if the caller still needs the original order, because `Array.prototype.sort` mutates in place.",
+    "go": "Use `slices.SortFunc` (Go 1.21+) or `sort.Slice`; `math.MinInt` requires Go 1.17+.",
+    "rust": "`sort_unstable_by_key` avoids allocations and is faster than `sort_by_key` when relative order of identical intervals does not matter."
+  },
+  "pitfalls": [
+    "Sorting by start time or shortest duration instead of earliest finish time; both fail on simple counterexamples such as a long interval starting at 0 or a short interval bridging two disjoint ones.",
+    "Mixing up open/half-open vs closed endpoints: `start >= lastEnd` allows touching intervals like [1, 4] and [4, 7], while problems like balloon bursting treat touching endpoints as overlapping (`start > lastEnd`).",
+    "Initialising `lastEnd = 0` when interval coordinates can be negative, which wrongly discards valid intervals starting before 0.",
+    "Applying the unweighted greedy algorithm to weighted interval scheduling, where a low-profit interval that finishes early can block a much more valuable interval."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "USACO Guide: Greedy Algorithms with Sorting",
+      "part": "Interval scheduling section and worked Movie Festival example",
+      "url": "https://usaco.guide/silver/greedy-sorting",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 6.2, Scheduling",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "course",
+      "title": "MIT OCW 6.046J: Design and Analysis of Algorithms",
+      "part": "Lecture notes on greedy algorithms and interval scheduling",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "by": "MIT OpenCourseWare"
+    },
+    {
+      "kind": "read",
+      "title": "Interval scheduling",
+      "part": "Unweighted greedy algorithm and exchange-argument proof",
+      "url": "https://en.wikipedia.org/wiki/Interval_scheduling",
+      "by": "Wikipedia"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Movie Festival",
+      "url": "https://cses.fi/problemset/task/1629",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Non-overlapping Intervals",
+      "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum Number of Arrows to Burst Balloons",
+      "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Maximum Length of Pair Chain",
+      "url": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Movie Festival II",
+      "url": "https://cses.fi/problemset/task/1632",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "huffman-coding",
+    "merge-sort",
+    "binary-search"
+  ]
+}

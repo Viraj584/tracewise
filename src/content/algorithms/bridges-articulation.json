@@ -1,0 +1,111 @@
+{
+  "id": "bridges-articulation",
+  "summary": "Finds all bridges (cut edges) and articulation points (cut vertices) of an undirected graph in a single O(V + E) DFS using discovery times and low-link values.",
+  "intuition": "In a DFS tree of an undirected graph, every non-tree edge is a back-edge jumping up to an ancestor. Track two numbers per vertex: `tin[u]` (when DFS first entered u) and `low[u]` (the earliest `tin` reachable from u's subtree using at most one back-edge). If a child v has `low[v] > tin[u]`, nothing in v's subtree can climb back above u, so edge (u, v) is a bridge; if `low[v] >= tin[u]` for a non-root u, removing u strands v's subtree, making u an articulation point.",
+  "whenToUse": [
+    "You need to find single points of failure in a network—critical links (bridges) or critical routers (articulation points).",
+    "You want to decompose an undirected graph into 2-edge-connected components (bridge-block tree) or biconnected components.",
+    "You need to test whether removing one edge or one vertex increases the number of connected components.",
+    "The graph is large (V + E up to 10^6), where naively deleting each edge/vertex and re-running DFS takes O(E * (V + E)) and times out."
+  ],
+  "steps": [
+    "Build an undirected adjacency list and initialise `tin[v] = -1` (unvisited), `low[v] = 0`, and a global timestamp `timer = 0`.",
+    "For each unvisited vertex r, start `dfs(r, parent = -1)` so disconnected components are also processed.",
+    "Upon entering u, set `tin[u] = low[u] = timer++` and initialise a count of DFS tree `children = 0`.",
+    "For each neighbour v of u, skip `v == parent` (in simple graphs); if v is already visited, update `low[u] = min(low[u], tin[v])` because (u, v) is a back-edge.",
+    "If v is unvisited, increment `children`, recurse `dfs(v, u)`, and update `low[u] = min(low[u], low[v])`.",
+    "After returning from v: if `low[v] > tin[u]`, record (u, v) as a bridge; if `parent != -1` and `low[v] >= tin[u]`, mark u as an articulation point.",
+    "After the loop over neighbours, if `parent == -1` and `children > 1`, mark the DFS root u as an articulation point."
+  ],
+  "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E)",
+    "worst": "O(V + E)",
+    "space": "O(V + E)",
+    "note": "One single DFS visits every vertex once and scans every undirected edge twice."
+  },
+  "code": {
+    "python": "def find_bridges_and_cuts(n, edges):\n    \"\"\"Returns (sorted_bridges, sorted_articulation_points) for a simple undirected graph.\"\"\"\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n\n    tin = [-1] * n\n    low = [0] * n\n    is_cut = [False] * n\n    bridges = []\n    timer = 0\n\n    def dfs(u, parent):\n        nonlocal timer\n        tin[u] = low[u] = timer\n        timer += 1\n        children = 0\n        for v in adj[u]:\n            if v == parent:\n                continue\n            if tin[v] != -1:\n                # Back-edge: use tin[v], not low[v]\n                low[u] = min(low[u], tin[v])\n            else:\n                children += 1\n                dfs(v, u)\n                low[u] = min(low[u], low[v])\n                if low[v] > tin[u]:\n                    bridges.append((min(u, v), max(u, v)))\n                if parent != -1 and low[v] >= tin[u]:\n                    is_cut[u] = True\n        if parent == -1 and children > 1:\n            is_cut[u] = True\n\n    for i in range(n):\n        if tin[i] == -1:\n            dfs(i, -1)\n\n    bridges.sort()\n    cuts = [i for i, flag in enumerate(is_cut) if flag]\n    return bridges, cuts\n\nedges = [(0, 1), (1, 2), (2, 0), (2, 3), (3, 4), (4, 5), (5, 3), (5, 6)]\nbridges, cuts = find_bridges_and_cuts(7, edges)\nprint(\" \".join(f\"{u}-{v}\" for u, v in bridges))\nprint(\" \".join(str(v) for v in cuts))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\npair<vector<pair<int, int>>, vector<int>> findBridgesAndCuts(int n, const vector<pair<int, int>>& edges) {\n    vector<vector<int>> adj(n);\n    for (auto [u, v] : edges) {\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    vector<int> tin(n, -1), low(n, 0);\n    vector<bool> isCut(n, false);\n    vector<pair<int, int>> bridges;\n    int timer = 0;\n\n    function<void(int, int)> dfs = [&](int u, int parent) {\n        tin[u] = low[u] = timer++;\n        int children = 0;\n        for (int v : adj[u]) {\n            if (v == parent) continue;\n            if (tin[v] != -1) {\n                // Back-edge: compare against tin[v]\n                low[u] = min(low[u], tin[v]);\n            } else {\n                children++;\n                dfs(v, u);\n                low[u] = min(low[u], low[v]);\n                if (low[v] > tin[u]) bridges.push_back({min(u, v), max(u, v)});\n                if (parent != -1 && low[v] >= tin[u]) isCut[u] = true;\n            }\n        }\n        if (parent == -1 && children > 1) isCut[u] = true;\n    };\n\n    for (int i = 0; i < n; ++i) {\n        if (tin[i] == -1) dfs(i, -1);\n    }\n    sort(bridges.begin(), bridges.end());\n    vector<int> cuts;\n    for (int i = 0; i < n; ++i) {\n        if (isCut[i]) cuts.push_back(i);\n    }\n    return {bridges, cuts};\n}\n\nint main() {\n    vector<pair<int, int>> edges = {{0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4}, {4, 5}, {5, 3}, {5, 6}};\n    auto [bridges, cuts] = findBridgesAndCuts(7, edges);\n    for (int i = 0; i < (int)bridges.size(); ++i) {\n        cout << (i ? \" \" : \"\") << bridges[i].first << '-' << bridges[i].second;\n    }\n    cout << '\\n';\n    for (int i = 0; i < (int)cuts.size(); ++i) {\n        cout << (i ? \" \" : \"\") << cuts[i];\n    }\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static List<List<Integer>> adj;\n    static int[] tin, low;\n    static boolean[] isCut;\n    static List<int[]> bridges;\n    static int timer;\n\n    static void dfs(int u, int parent) {\n        tin[u] = low[u] = timer++;\n        int children = 0;\n        for (int v : adj.get(u)) {\n            if (v == parent) continue;\n            if (tin[v] != -1) {\n                low[u] = Math.min(low[u], tin[v]);\n            } else {\n                children++;\n                dfs(v, u);\n                low[u] = Math.min(low[u], low[v]);\n                if (low[v] > tin[u]) bridges.add(new int[]{Math.min(u, v), Math.max(u, v)});\n                if (parent != -1 && low[v] >= tin[u]) isCut[u] = true;\n            }\n        }\n        if (parent == -1 && children > 1) isCut[u] = true;\n    }\n\n    public static void main(String[] args) {\n        int n = 7;\n        int[][] edges = {{0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4}, {4, 5}, {5, 3}, {5, 6}};\n        adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            adj.get(e[1]).add(e[0]);\n        }\n\n        tin = new int[n];\n        low = new int[n];\n        isCut = new boolean[n];\n        bridges = new ArrayList<>();\n        Arrays.fill(tin, -1);\n        timer = 0;\n\n        for (int i = 0; i < n; i++) {\n            if (tin[i] == -1) dfs(i, -1);\n        }\n        bridges.sort((a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));\n\n        StringBuilder bOut = new StringBuilder();\n        for (int i = 0; i < bridges.size(); i++) {\n            if (i > 0) bOut.append(' ');\n            bOut.append(bridges.get(i)[0]).append('-').append(bridges.get(i)[1]);\n        }\n        System.out.println(bOut);\n\n        StringBuilder cOut = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (isCut[i]) {\n                if (cOut.length() > 0) cOut.append(' ');\n                cOut.append(i);\n            }\n        }\n        System.out.println(cOut);\n    }\n}\n",
+    "javascript": "function findBridgesAndCuts(n, edges) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v] of edges) {\n    adj[u].push(v);\n    adj[v].push(u);\n  }\n\n  const tin = new Int32Array(n).fill(-1);\n  const low = new Int32Array(n);\n  const isCut = new Uint8Array(n);\n  const bridges = [];\n  let timer = 0;\n\n  function dfs(u, parent) {\n    tin[u] = low[u] = timer++;\n    let children = 0;\n    for (const v of adj[u]) {\n      if (v === parent) continue;\n      if (tin[v] !== -1) {\n        low[u] = Math.min(low[u], tin[v]);\n      } else {\n        children++;\n        dfs(v, u);\n        low[u] = Math.min(low[u], low[v]);\n        if (low[v] > tin[u]) bridges.push([Math.min(u, v), Math.max(u, v)]);\n        if (parent !== -1 && low[v] >= tin[u]) isCut[u] = 1;\n      }\n    }\n    if (parent === -1 && children > 1) isCut[u] = 1;\n  }\n\n  for (let i = 0; i < n; i++) {\n    if (tin[i] === -1) dfs(i, -1);\n  }\n  bridges.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));\n  const cuts = [];\n  for (let i = 0; i < n; i++) if (isCut[i]) cuts.push(i);\n  return { bridges, cuts };\n}\n\nconst edges = [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [5, 3], [5, 6]];\nconst { bridges, cuts } = findBridgesAndCuts(7, edges);\nconsole.log(bridges.map(([u, v]) => `${u}-${v}`).join(' '));\nconsole.log(cuts.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc findBridgesAndCuts(n int, edges [][2]int) ([][2]int, []int) {\n\tadj := make([][]int, n)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tadj[e[1]] = append(adj[e[1]], e[0])\n\t}\n\n\ttin := make([]int, n)\n\tfor i := range tin {\n\t\ttin[i] = -1\n\t}\n\tlow := make([]int, n)\n\tisCut := make([]bool, n)\n\tvar bridges [][2]int\n\ttimer := 0\n\n\tvar dfs func(u, parent int)\n\tdfs = func(u, parent int) {\n\t\ttin[u] = timer\n\t\tlow[u] = timer\n\t\ttimer++\n\t\tchildren := 0\n\t\tfor _, v := range adj[u] {\n\t\t\tif v == parent {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif tin[v] != -1 {\n\t\t\t\tif tin[v] < low[u] {\n\t\t\t\t\tlow[u] = tin[v]\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tchildren++\n\t\t\t\tdfs(v, u)\n\t\t\t\tif low[v] < low[u] {\n\t\t\t\t\tlow[u] = low[v]\n\t\t\t\t}\n\t\t\t\tif low[v] > tin[u] {\n\t\t\t\t\ta, b := u, v\n\t\t\t\t\tif a > b {\n\t\t\t\t\t\ta, b = b, a\n\t\t\t\t\t}\n\t\t\t\t\tbridges = append(bridges, [2]int{a, b})\n\t\t\t\t}\n\t\t\t\tif parent != -1 && low[v] >= tin[u] {\n\t\t\t\t\tisCut[u] = true\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif parent == -1 && children > 1 {\n\t\t\tisCut[u] = true\n\t\t}\n\t}\n\n\tfor i := 0; i < n; i++ {\n\t\tif tin[i] == -1 {\n\t\t\tdfs(i, -1)\n\t\t}\n\t}\n\tsort.Slice(bridges, func(i, j int) bool {\n\t\tif bridges[i][0] != bridges[j][0] {\n\t\t\treturn bridges[i][0] < bridges[j][0]\n\t\t}\n\t\treturn bridges[i][1] < bridges[j][1]\n\t})\n\tvar cuts []int\n\tfor i, flag := range isCut {\n\t\tif flag {\n\t\t\tcuts = append(cuts, i)\n\t\t}\n\t}\n\treturn bridges, cuts\n}\n\nfunc main() {\n\tedges := [][2]int{{0, 1}, {1, 2}, {2, 0}, {2, 3}, {3, 4}, {4, 5}, {5, 3}, {5, 6}}\n\tbridges, cuts := findBridgesAndCuts(7, edges)\n\tbParts := make([]string, len(bridges))\n\tfor i, b := range bridges {\n\t\tbParts[i] = fmt.Sprintf(\"%d-%d\", b[0], b[1])\n\t}\n\tfmt.Println(strings.Join(bParts, \" \"))\n\tcParts := make([]string, len(cuts))\n\tfor i, c := range cuts {\n\t\tcParts[i] = strconv.Itoa(c)\n\t}\n\tfmt.Println(strings.Join(cParts, \" \"))\n}\n",
+    "rust": "struct State {\n    tin: Vec<isize>,\n    low: Vec<isize>,\n    is_cut: Vec<bool>,\n    bridges: Vec<(usize, usize)>,\n    timer: isize,\n}\n\nfn dfs(u: usize, parent: Option<usize>, adj: &[Vec<usize>], st: &mut State) {\n    st.tin[u] = st.timer;\n    st.low[u] = st.timer;\n    st.timer += 1;\n    let mut children = 0;\n\n    for &v in &adj[u] {\n        if Some(v) == parent {\n            continue;\n        }\n        if st.tin[v] != -1 {\n            st.low[u] = st.low[u].min(st.tin[v]);\n        } else {\n            children += 1;\n            dfs(v, Some(u), adj, st);\n            st.low[u] = st.low[u].min(st.low[v]);\n            if st.low[v] > st.tin[u] {\n                st.bridges.push((u.min(v), u.max(v)));\n            }\n            if parent.is_some() && st.low[v] >= st.tin[u] {\n                st.is_cut[u] = true;\n            }\n        }\n    }\n    if parent.is_none() && children > 1 {\n        st.is_cut[u] = true;\n    }\n}\n\nfn find_bridges_and_cuts(n: usize, edges: &[(usize, usize)]) -> (Vec<(usize, usize)>, Vec<usize>) {\n    let mut adj = vec![Vec::new(); n];\n    for &(u, v) in edges {\n        adj[u].push(v);\n        adj[v].push(u);\n    }\n    let mut st = State {\n        tin: vec![-1; n],\n        low: vec![0; n],\n        is_cut: vec![false; n],\n        bridges: Vec::new(),\n        timer: 0,\n    };\n    for i in 0..n {\n        if st.tin[i] == -1 {\n            dfs(i, None, &adj, &mut st);\n        }\n    }\n    st.bridges.sort_unstable();\n    let cuts = st.is_cut.iter().enumerate().filter_map(|(i, &f)| f.then_some(i)).collect();\n    (st.bridges, cuts)\n}\n\nfn main() {\n    let edges = [(0, 1), (1, 2), (2, 0), (2, 3), (3, 4), (4, 5), (5, 3), (5, 6)];\n    let (bridges, cuts) = find_bridges_and_cuts(7, &edges);\n    let b_line: Vec<String> = bridges.iter().map(|&(u, v)| format!(\"{}-{}\", u, v)).collect();\n    println!(\"{}\", b_line.join(\" \"));\n    let c_line: Vec<String> = cuts.iter().map(|c| c.to_string()).collect();\n    println!(\"{}\", c_line.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "Mark `is_cut[u] = True` in a boolean array rather than appending `u` to a list, because a vertex with multiple qualifying children triggers the condition more than once.",
+    "cpp": "In multigraphs with parallel edges, store `(neighbour, edge_id)` in `adj` and skip `edge_id == parent_edge` instead of `v == parent`.",
+    "java": "Use a boolean array `isCut` to deduplicate articulation points cleanly and avoid hashing overhead from a `HashSet<Integer>`.",
+    "javascript": "`Int32Array` for `tin` and `low` stays compact and fast; beware recursion depth on graphs with >10^4 vertices.",
+    "go": "Since Go 1.21 the built-in `min(a, b)` works directly on integers without needing custom helper branches.",
+    "rust": "Grouping mutable DFS arrays into a `State` struct keeps the recursive function signature clean and borrow-checker friendly."
+  },
+  "pitfalls": [
+    "Confusing the two inequalities: bridges require strict `low[v] > tin[u]`, whereas articulation points require `low[v] >= tin[u]` (and a separate `children > 1` rule for the DFS root).",
+    "Checking `v == parent` on a multigraph with parallel edges: a second parallel edge back to `parent` IS a cycle, so skipping all edges to `parent` falsely flags it as a bridge; track the incoming edge ID instead.",
+    "Updating `low[u] = min(low[u], low[v])` on a back-edge instead of `tin[v]`: for articulation points this can pull `low[u]` past an ancestor cut vertex and miss articulation points.",
+    "Recording `u` into a list each time a child satisfies `low[v] >= tin[u]`, producing duplicate articulation points.",
+    "Treating the DFS root as an articulation point whenever its degree is > 1 instead of counting its DFS tree children (a root with 2 neighbours connected by a cycle has only 1 DFS tree child)."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Finding bridges in a graph in O(N + M)",
+      "part": "Full proof of tin/low invariants and handling parallel edges",
+      "url": "https://cp-algorithms.com/graph/bridge-searching.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Finding articulation points in a graph in O(N + M)",
+      "part": "Exact differences from bridge finding, including the root rule",
+      "url": "https://cp-algorithms.com/graph/cutpoints.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "watch",
+      "title": "Bridges and Articulation points Algorithm | Graph Theory",
+      "part": "Step-by-step animated DFS tree trace with low-link values",
+      "url": "https://www.youtube.com/watch?v=aZXi1unBdJA",
+      "by": "WilliamFiset"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Graph Traversal (DFS/BFS)",
+      "part": "Select Cut Vertex & Bridge mode to animate tin/low values",
+      "url": "https://visualgo.net/en/dfsbfs",
+      "by": "VisuAlgo"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Critical Connections in a Network",
+      "url": "https://leetcode.com/problems/critical-connections-in-a-network/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Minimum Number of Days to Disconnect Island",
+      "url": "https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Necessary Roads",
+      "url": "https://cses.fi/problemset/task/2076",
+      "site": "CSES",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Necessary Cities",
+      "url": "https://cses.fi/problemset/task/2077",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dfs",
+    "scc",
+    "cycle-detection"
+  ]
+}

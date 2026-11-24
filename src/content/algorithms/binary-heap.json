@@ -1,0 +1,130 @@
+{
+  "id": "binary-heap",
+  "summary": "Stores elements in an array-backed complete binary tree so the smallest (or largest) element is always at the root and updates take O(log n).",
+  "intuition": "Instead of keeping the whole collection sorted—which costs O(n) per insertion in an array—a binary heap enforces a weaker rule: every parent is smaller than or equal to its children. That partial order pins the global minimum at index 0 while packing the tree tightly into a flat array with no pointers: node i has parent (i - 1) / 2 and children 2i + 1 and 2i + 2. Restoring the invariant after a push or pop only walks along a single root-to-leaf path, so updates cost O(log n).",
+  "whenToUse": [
+    "You repeatedly need the current minimum or maximum element while new items keep arriving (priority queues, task schedulers).",
+    "You need the top-k largest or smallest items from a stream of n elements in O(n log k) time and O(k) space.",
+    "A graph or greedy algorithm repeatedly extracts the cheapest frontier item (Dijkstra's algorithm, Prim's MST, Huffman coding).",
+    "You want to merge k sorted lists or maintain a running median with two opposing heaps."
+  ],
+  "steps": [
+    "Store the complete binary tree in a 0-indexed array a where node i has parent (i - 1) // 2 and children 2i + 1 and 2i + 2.",
+    "To build a heap from an existing array in O(n) time, sift down every internal node from index n // 2 - 1 down to 0.",
+    "To push a value, append it to the end of the array and sift up: while it is smaller than its parent, swap it with its parent.",
+    "To peek at the minimum, return a[0] in O(1) time without modifying the array.",
+    "To pop the minimum, save a[0], move the last element into a[0], shrink the array by one, and sift down from index 0.",
+    "During sift down, compare the current node with its smaller child; if the child is smaller, swap them and continue from the child's index."
+  ],
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)",
+    "note": "Peek is O(1); push and pop are O(log n); bottom-up build (heapify) is O(n) because most nodes sit near the leaves."
+  },
+  "code": {
+    "python": "class MinHeap:\n    def __init__(self, items=()):\n        self.a = list(items)\n        # Bottom-up heapify: O(n) because leaves need zero work\n        for i in range(len(self.a) // 2 - 1, -1, -1):\n            self._sift_down(i)\n\n    def _sift_up(self, i):\n        while i > 0:\n            p = (i - 1) // 2\n            if self.a[i] < self.a[p]:\n                self.a[i], self.a[p] = self.a[p], self.a[i]\n                i = p\n            else:\n                break\n\n    def _sift_down(self, i):\n        n = len(self.a)\n        while 2 * i + 1 < n:\n            left, right = 2 * i + 1, 2 * i + 2\n            smallest = right if right < n and self.a[right] < self.a[left] else left\n            if self.a[smallest] < self.a[i]:\n                self.a[i], self.a[smallest] = self.a[smallest], self.a[i]\n                i = smallest\n            else:\n                break\n\n    def push(self, x):\n        self.a.append(x)\n        self._sift_up(len(self.a) - 1)\n\n    def peek(self):\n        return self.a[0]\n\n    def pop(self):\n        top = self.a[0]\n        last = self.a.pop()\n        if self.a:\n            self.a[0] = last\n            self._sift_down(0)\n        return top\n\nh = MinHeap([9, 4, 7, 1, 8, 3])\nh.push(2)\nprint(h.peek())\nout = [h.pop() for _ in range(len(h.a))]\nprint(\" \".join(map(str, out)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MinHeap {\n    vector<int> a;\n\n    void siftUp(int i) {\n        while (i > 0) {\n            int p = (i - 1) / 2;\n            if (a[i] < a[p]) { swap(a[i], a[p]); i = p; }\n            else break;\n        }\n    }\n\n    void siftDown(int i) {\n        int n = (int)a.size();\n        while (2 * i + 1 < n) {\n            int left = 2 * i + 1, right = 2 * i + 2;\n            int smallest = (right < n && a[right] < a[left]) ? right : left;\n            if (a[smallest] < a[i]) { swap(a[i], a[smallest]); i = smallest; }\n            else break;\n        }\n    }\n\npublic:\n    explicit MinHeap(vector<int> items = {}) : a(move(items)) {\n        // Bottom-up heapify in O(n)\n        for (int i = (int)a.size() / 2 - 1; i >= 0; --i) siftDown(i);\n    }\n\n    void push(int x) {\n        a.push_back(x);\n        siftUp((int)a.size() - 1);\n    }\n\n    int peek() const { return a[0]; }\n    bool empty() const { return a.empty(); }\n\n    int pop() {\n        int top = a[0];\n        a[0] = a.back();\n        a.pop_back();\n        if (!a.empty()) siftDown(0);\n        return top;\n    }\n};\n\nint main() {\n    MinHeap h({9, 4, 7, 1, 8, 3});\n    h.push(2);\n    cout << h.peek() << '\\n';\n    bool first = true;\n    while (!h.empty()) {\n        if (!first) cout << ' ';\n        first = false;\n        cout << h.pop();\n    }\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class MinHeap {\n        private final List<Integer> a = new ArrayList<>();\n\n        MinHeap(int[] items) {\n            for (int x : items) a.add(x);\n            // Bottom-up heapify in O(n)\n            for (int i = a.size() / 2 - 1; i >= 0; i--) siftDown(i);\n        }\n\n        private void siftUp(int i) {\n            while (i > 0) {\n                int p = (i - 1) / 2;\n                if (a.get(i) < a.get(p)) {\n                    Collections.swap(a, i, p);\n                    i = p;\n                } else break;\n            }\n        }\n\n        private void siftDown(int i) {\n            int n = a.size();\n            while (2 * i + 1 < n) {\n                int left = 2 * i + 1, right = 2 * i + 2;\n                int smallest = (right < n && a.get(right) < a.get(left)) ? right : left;\n                if (a.get(smallest) < a.get(i)) {\n                    Collections.swap(a, i, smallest);\n                    i = smallest;\n                } else break;\n            }\n        }\n\n        void push(int x) {\n            a.add(x);\n            siftUp(a.size() - 1);\n        }\n\n        int peek() { return a.get(0); }\n        boolean isEmpty() { return a.isEmpty(); }\n\n        int pop() {\n            int top = a.get(0);\n            int last = a.remove(a.size() - 1);\n            if (!a.isEmpty()) {\n                a.set(0, last);\n                siftDown(0);\n            }\n            return top;\n        }\n    }\n\n    public static void main(String[] args) {\n        MinHeap h = new MinHeap(new int[]{9, 4, 7, 1, 8, 3});\n        h.push(2);\n        System.out.println(h.peek());\n        StringBuilder sb = new StringBuilder();\n        while (!h.isEmpty()) {\n            if (sb.length() > 0) sb.append(' ');\n            sb.append(h.pop());\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class MinHeap {\n  constructor(items = []) {\n    this.a = [...items];\n    // Bottom-up heapify in O(n)\n    for (let i = Math.floor(this.a.length / 2) - 1; i >= 0; i--) this._siftDown(i);\n  }\n\n  _siftUp(i) {\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (this.a[i] < this.a[p]) {\n        [this.a[i], this.a[p]] = [this.a[p], this.a[i]];\n        i = p;\n      } else break;\n    }\n  }\n\n  _siftDown(i) {\n    const n = this.a.length;\n    while (2 * i + 1 < n) {\n      const left = 2 * i + 1, right = 2 * i + 2;\n      const smallest = right < n && this.a[right] < this.a[left] ? right : left;\n      if (this.a[smallest] < this.a[i]) {\n        [this.a[i], this.a[smallest]] = [this.a[smallest], this.a[i]];\n        i = smallest;\n      } else break;\n    }\n  }\n\n  push(x) {\n    this.a.push(x);\n    this._siftUp(this.a.length - 1);\n  }\n\n  peek() { return this.a[0]; }\n\n  pop() {\n    const top = this.a[0];\n    const last = this.a.pop();\n    if (this.a.length) {\n      this.a[0] = last;\n      this._siftDown(0);\n    }\n    return top;\n  }\n}\n\nconst h = new MinHeap([9, 4, 7, 1, 8, 3]);\nh.push(2);\nconsole.log(h.peek());\nconst out = [];\nwhile (h.a.length) out.push(h.pop());\nconsole.log(out.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype MinHeap struct {\n\ta []int\n}\n\nfunc NewMinHeap(items []int) *MinHeap {\n\th := &MinHeap{a: append([]int(nil), items...)}\n\t// Bottom-up heapify in O(n)\n\tfor i := len(h.a)/2 - 1; i >= 0; i-- {\n\t\th.siftDown(i)\n\t}\n\treturn h\n}\n\nfunc (h *MinHeap) siftUp(i int) {\n\tfor i > 0 {\n\t\tp := (i - 1) / 2\n\t\tif h.a[i] < h.a[p] {\n\t\t\th.a[i], h.a[p] = h.a[p], h.a[i]\n\t\t\ti = p\n\t\t} else {\n\t\t\tbreak\n\t\t}\n\t}\n}\n\nfunc (h *MinHeap) siftDown(i int) {\n\tn := len(h.a)\n\tfor 2*i+1 < n {\n\t\tleft, right := 2*i+1, 2*i+2\n\t\tsmallest := left\n\t\tif right < n && h.a[right] < h.a[left] {\n\t\t\tsmallest = right\n\t\t}\n\t\tif h.a[smallest] < h.a[i] {\n\t\t\th.a[i], h.a[smallest] = h.a[smallest], h.a[i]\n\t\t\ti = smallest\n\t\t} else {\n\t\t\tbreak\n\t\t}\n\t}\n}\n\nfunc (h *MinHeap) Push(x int) {\n\th.a = append(h.a, x)\n\th.siftUp(len(h.a) - 1)\n}\n\nfunc (h *MinHeap) Peek() int { return h.a[0] }\n\nfunc (h *MinHeap) Pop() int {\n\ttop := h.a[0]\n\tlast := h.a[len(h.a)-1]\n\th.a = h.a[:len(h.a)-1]\n\tif len(h.a) > 0 {\n\t\th.a[0] = last\n\t\th.siftDown(0)\n\t}\n\treturn top\n}\n\nfunc main() {\n\th := NewMinHeap([]int{9, 4, 7, 1, 8, 3})\n\th.Push(2)\n\tfmt.Println(h.Peek())\n\tvar out []string\n\tfor len(h.a) > 0 {\n\t\tout = append(out, strconv.Itoa(h.Pop()))\n\t}\n\tfmt.Println(strings.Join(out, \" \"))\n}\n",
+    "rust": "struct MinHeap {\n    a: Vec<i32>,\n}\n\nimpl MinHeap {\n    fn from_vec(a: Vec<i32>) -> Self {\n        let mut h = Self { a };\n        // Bottom-up heapify in O(n)\n        for i in (0..h.a.len() / 2).rev() {\n            h.sift_down(i);\n        }\n        h\n    }\n\n    fn sift_up(&mut self, mut i: usize) {\n        while i > 0 {\n            let p = (i - 1) / 2;\n            if self.a[i] < self.a[p] {\n                self.a.swap(i, p);\n                i = p;\n            } else {\n                break;\n            }\n        }\n    }\n\n    fn sift_down(&mut self, mut i: usize) {\n        let n = self.a.len();\n        while 2 * i + 1 < n {\n            let (left, right) = (2 * i + 1, 2 * i + 2);\n            let smallest = if right < n && self.a[right] < self.a[left] { right } else { left };\n            if self.a[smallest] < self.a[i] {\n                self.a.swap(i, smallest);\n                i = smallest;\n            } else {\n                break;\n            }\n        }\n    }\n\n    fn push(&mut self, x: i32) {\n        self.a.push(x);\n        self.sift_up(self.a.len() - 1);\n    }\n\n    fn peek(&self) -> Option<i32> {\n        self.a.first().copied()\n    }\n\n    fn pop(&mut self) -> Option<i32> {\n        if self.a.is_empty() {\n            return None;\n        }\n        let top = self.a[0];\n        let last = self.a.pop().unwrap();\n        if !self.a.is_empty() {\n            self.a[0] = last;\n            self.sift_down(0);\n        }\n        Some(top)\n    }\n}\n\nfn main() {\n    let mut h = MinHeap::from_vec(vec![9, 4, 7, 1, 8, 3]);\n    h.push(2);\n    println!(\"{}\", h.peek().unwrap());\n    let mut out = Vec::new();\n    while let Some(v) = h.pop() {\n        out.push(v.to_string());\n    }\n    println!(\"{}\", out.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "`heapq` provides a min-heap over a plain `list`; negate numbers for a max-heap, and put a tie-breaker counter in tuples when values are incomparable.",
+    "cpp": "`std::priority_queue<int>` is a max-heap by default; pass `greater<int>` with `vector<int>` for a min-heap (`priority_queue<int, vector<int>, greater<int>>`).",
+    "java": "`PriorityQueue<Integer>` is a min-heap by default; pass `Collections.reverseOrder()` for a max-heap, and never mutate an element's priority while it is inside the queue.",
+    "javascript": "There is no built-in heap in the standard library; write a 30-line `MinHeap` class whenever a problem needs a priority queue.",
+    "go": "The `container/heap` package requires implementing `heap.Interface` (`Len`, `Less`, `Swap`, `Push`, `Pop`) on a custom slice type.",
+    "rust": "`std::collections::BinaryHeap` is a max-heap by default; wrap elements in `std::cmp::Reverse` for a min-heap."
+  },
+  "pitfalls": [
+    "Using 1-indexed child formulas (`2*i`, `2*i + 1`) on a 0-indexed array (which should use `2*i + 1`, `2*i + 2` and parent `(i - 1) / 2`).",
+    "Forgetting to check `right < n` before comparing `a[right]` with `a[left]` during sift-down.",
+    "Calling `remove(x)` on a standard binary heap in a loop and assuming it is O(log n) when locating an arbitrary item is O(n); use lazy deletion with a hash map or stale-entry check instead.",
+    "Assuming the underlying heap array is sorted; only the root is guaranteed to be the extreme element.",
+    "Mutating a key already stored in a priority queue without re-sifting, which silently breaks the heap property."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Priority Queues",
+      "part": "Section 2.4, Binary Heaps and Heapify",
+      "url": "https://algs4.cs.princeton.edu/24pq/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "watch",
+      "title": "Lecture 4: Heaps and Heap Sort",
+      "part": "Complete lecture, including the O(n) build-heap proof",
+      "url": "https://www.youtube.com/watch?v=B7hVxCmfPtM",
+      "by": "MIT OpenCourseWare"
+    },
+    {
+      "kind": "do",
+      "title": "VisuAlgo: Binary Heap",
+      "part": "Visualise BuildHeap, Insert, and ExtractMax step by step",
+      "url": "https://visualgo.net/en/heap",
+      "by": "VisuAlgo"
+    },
+    {
+      "kind": "do",
+      "title": "USFCA Binary Heap Visualisation",
+      "part": "Interactive min-heap insert and remove-min animations",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Heap.html",
+      "by": "David Galles (USFCA)"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: Priority Queues",
+      "part": "Silver notes on heaps and greedy scheduling",
+      "url": "https://usaco.guide/silver/greedy-sorting",
+      "by": "USACO Guide"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Last Stone Weight",
+      "url": "https://leetcode.com/problems/last-stone-weight/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Kth Largest Element in a Stream",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Kth Largest Element in an Array",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Top K Frequent Elements",
+      "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Merge k Sorted Lists",
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Find Median from Data Stream",
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "heap-sort",
+    "dijkstra",
+    "prim",
+    "huffman-coding"
+  ]
+}

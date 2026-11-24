@@ -1,0 +1,110 @@
+{
+  "id": "a-star",
+  "summary": "Finds a shortest path between a start and a goal by running Dijkstra guided by an admissible heuristic estimate of the remaining distance.",
+  "intuition": "Dijkstra expands vertices in concentric circles around the start, wasting effort exploring in the opposite direction of the goal. A* replaces the priority g(v) (exact cost from start) with f(v) = g(v) + h(v), where h(v) estimates the remaining distance to the goal. As long as h never overestimates the true remaining cost (admissibility), the first time the goal is popped from the priority queue is still guaranteed to be optimal, while the search beam stays tightly aimed at the target.",
+  "whenToUse": [
+    "You need the shortest path to one specific goal rather than to every vertex in the graph.",
+    "Nodes have coordinates or domain structure that yields a cheap lower bound h(v) (Manhattan, Chebyshev, or Euclidean distance).",
+    "The graph is large—such as a game map, road network, or implicit puzzle state space—and blind Dijkstra explores too many irrelevant states.",
+    "All edge weights are non-negative and you can prove h(v) <= true distance from v to the goal."
+  ],
+  "steps": [
+    "Define an admissible heuristic h(v) that never overestimates the true cost from v to the goal (for a 4-way grid, Manhattan distance |r1 - r2| + |c1 - c2|).",
+    "Set g[start] = 0, g[v] = infinity for all other vertices, and push (h(start), 0, start) into a min-heap ordered by f = g + h.",
+    "Pop the entry with the smallest f-score; if its recorded g exceeds the current best g[u], skip it as a stale entry.",
+    "If u equals the goal, stop immediately and reconstruct the path by following parent pointers back to start.",
+    "For each neighbour v of u with edge weight w, compute tentative = g[u] + w; if tentative < g[v], update g[v], set parent[v] = u, and push (tentative + h(v), tentative, v).",
+    "If the min-heap empties without reaching the goal, no path exists."
+  ],
+  "complexity": {
+    "best": "O(d)",
+    "average": "O(E log V)",
+    "worst": "O(E log V)",
+    "space": "O(V)",
+    "note": "In the worst case (for example h(v) = 0) A* degrades to Dijkstra. With a tight heuristic on a path of length d, it expands far fewer vertices in practice."
+  },
+  "code": {
+    "python": "import heapq\n\nINF = 10**18\n\ndef a_star(grid, start, goal):\n    \"\"\"4-directional A* on a grid of '.' (open) and '#' (wall). Returns (dist, path).\"\"\"\n    rows, cols = len(grid), len(grid[0])\n    h = lambda r, c: abs(r - goal[0]) + abs(c - goal[1])  # admissible Manhattan heuristic\n\n    g = {start: 0}\n    parent = {}\n    # Heap entries are (f_score, g_score, row, col)\n    pq = [(h(*start), 0, start[0], start[1])]\n\n    while pq:\n        _, cur_g, r, c = heapq.heappop(pq)\n        if cur_g > g[(r, c)]:\n            continue  # stale entry superseded by a shorter path\n        if (r, c) == goal:\n            path = []\n            node = goal\n            while node is not None:\n                path.append(node)\n                node = parent.get(node)\n            return cur_g, path[::-1]\n\n        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != '#':\n                ng = cur_g + 1\n                if ng < g.get((nr, nc), INF):\n                    g[(nr, nc)] = ng\n                    parent[(nr, nc)] = (r, c)\n                    heapq.heappush(pq, (ng + h(nr, nc), ng, nr, nc))\n    return -1, []\n\ngrid = [\n    \"...#..\",\n    \".#.#..\",\n    \".#....\",\n    \".####.\",\n    \"#.....\",\n]\ndist, path = a_star(grid, (0, 0), (4, 5))\nprint(dist)\nprint(\" \".join(f\"({r},{c})\" for r, c in path))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nconstexpr int INF = 1e9;\n\n// 4-directional A* on a grid of '.' (open) and '#' (wall). Returns {dist, path}.\npair<int, vector<pair<int, int>>> aStar(const vector<string>& grid, pair<int, int> start, pair<int, int> goal) {\n    int R = (int)grid.size(), C = (int)grid[0].size();\n    auto h = [&](int r, int c) { return abs(r - goal.first) + abs(c - goal.second); };\n\n    vector<vector<int>> g(R, vector<int>(C, INF));\n    vector<vector<pair<int, int>>> parent(R, vector<pair<int, int>>(C, {-1, -1}));\n\n    using State = tuple<int, int, int, int>; // (f, g, r, c)\n    priority_queue<State, vector<State>, greater<State>> pq;\n    g[start.first][start.second] = 0;\n    pq.push({h(start.first, start.second), 0, start.first, start.second});\n\n    const int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};\n    while (!pq.empty()) {\n        auto [f, curG, r, c] = pq.top();\n        pq.pop();\n        if (curG > g[r][c]) continue; // skip stale heap entry\n        if (r == goal.first && c == goal.second) {\n            vector<pair<int, int>> path;\n            for (pair<int, int> cur = goal; cur.first != -1; cur = parent[cur.first][cur.second]) {\n                path.push_back(cur);\n            }\n            reverse(path.begin(), path.end());\n            return {curG, path};\n        }\n        for (int k = 0; k < 4; ++k) {\n            int nr = r + dr[k], nc = c + dc[k];\n            if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] != '#') {\n                int ng = curG + 1;\n                if (ng < g[nr][nc]) {\n                    g[nr][nc] = ng;\n                    parent[nr][nc] = {r, c};\n                    pq.push({ng + h(nr, nc), ng, nr, nc});\n                }\n            }\n        }\n    }\n    return {-1, {}};\n}\n\nint main() {\n    vector<string> grid = {\n        \"...#..\",\n        \".#.#..\",\n        \".#....\",\n        \".####.\",\n        \"#.....\"\n    };\n    auto [dist, path] = aStar(grid, {0, 0}, {4, 5});\n    cout << dist << '\\n';\n    for (int i = 0; i < (int)path.size(); ++i) {\n        cout << (i ? \" \" : \"\") << '(' << path[i].first << ',' << path[i].second << ')';\n    }\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static final int INF = 1_000_000_000;\n\n    static class Result {\n        int dist;\n        List<int[]> path;\n        Result(int dist, List<int[]> path) {\n            this.dist = dist;\n            this.path = path;\n        }\n    }\n\n    static int manhattan(int r, int c, int gr, int gc) {\n        return Math.abs(r - gr) + Math.abs(c - gc);\n    }\n\n    // 4-directional A* search on a grid of '.' (open) and '#' (wall).\n    static Result aStar(String[] grid, int sr, int sc, int gr, int gc) {\n        int R = grid.length, C = grid[0].length();\n        int[][] g = new int[R][C];\n        int[][] pr = new int[R][C];\n        int[][] pc = new int[R][C];\n        for (int i = 0; i < R; i++) {\n            Arrays.fill(g[i], INF);\n            Arrays.fill(pr[i], -1);\n            Arrays.fill(pc[i], -1);\n        }\n\n        // Entries are {f, g, r, c}\n        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));\n        g[sr][sc] = 0;\n        pq.offer(new int[]{manhattan(sr, sc, gr, gc), 0, sr, sc});\n\n        int[] dr = {-1, 1, 0, 0}, dc = {0, 0, -1, 1};\n        while (!pq.isEmpty()) {\n            int[] cur = pq.poll();\n            int curG = cur[1], r = cur[2], c = cur[3];\n            if (curG > g[r][c]) continue;\n            if (r == gr && c == gc) {\n                List<int[]> path = new ArrayList<>();\n                for (int cr = gr, cc = gc; cr != -1; ) {\n                    path.add(new int[]{cr, cc});\n                    int nr = pr[cr][cc], nc = pc[cr][cc];\n                    cr = nr; cc = nc;\n                }\n                Collections.reverse(path);\n                return new Result(curG, path);\n            }\n            for (int k = 0; k < 4; k++) {\n                int nr = r + dr[k], nc = c + dc[k];\n                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr].charAt(nc) != '#') {\n                    int ng = curG + 1;\n                    if (ng < g[nr][nc]) {\n                        g[nr][nc] = ng;\n                        pr[nr][nc] = r;\n                        pc[nr][nc] = c;\n                        pq.offer(new int[]{ng + manhattan(nr, nc, gr, gc), ng, nr, nc});\n                    }\n                }\n            }\n        }\n        return new Result(-1, List.of());\n    }\n\n    public static void main(String[] args) {\n        String[] grid = {\n            \"...#..\",\n            \".#.#..\",\n            \".#....\",\n            \".####.\",\n            \"#.....\"\n        };\n        Result res = aStar(grid, 0, 0, 4, 5);\n        System.out.println(res.dist);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.path.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append('(').append(res.path.get(i)[0]).append(',').append(res.path.get(i)[1]).append(')');\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "// Minimal binary min-heap keyed by item[0] (the f-score).\nclass MinHeap {\n  constructor() { this.a = []; }\n  push(x) {\n    const a = this.a;\n    let i = a.push(x) - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (a[p][0] <= a[i][0]) break;\n      [a[p], a[i]] = [a[i], a[p]];\n      i = p;\n    }\n  }\n  pop() {\n    const a = this.a;\n    const top = a[0];\n    const last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      while (true) {\n        let s = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < a.length && a[l][0] < a[s][0]) s = l;\n        if (r < a.length && a[r][0] < a[s][0]) s = r;\n        if (s === i) break;\n        [a[i], a[s]] = [a[s], a[i]];\n        i = s;\n      }\n    }\n    return top;\n  }\n  get size() { return this.a.length; }\n}\n\nfunction aStar(grid, [sr, sc], [gr, gc]) {\n  const R = grid.length, C = grid[0].length;\n  const h = (r, c) => Math.abs(r - gr) + Math.abs(c - gc);\n  const g = Array.from({ length: R }, () => Array(C).fill(Infinity));\n  const parent = Array.from({ length: R }, () => Array(C).fill(null));\n\n  const pq = new MinHeap();\n  g[sr][sc] = 0;\n  pq.push([h(sr, sc), 0, sr, sc]);\n\n  const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n  while (pq.size) {\n    const [, curG, r, c] = pq.pop();\n    if (curG > g[r][c]) continue;\n    if (r === gr && c === gc) {\n      const path = [];\n      for (let cur = [gr, gc]; cur; cur = parent[cur[0]][cur[1]]) path.push(cur);\n      return { dist: curG, path: path.reverse() };\n    }\n    for (const [dr, dc] of dirs) {\n      const nr = r + dr, nc = c + dc;\n      if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] !== '#') {\n        const ng = curG + 1;\n        if (ng < g[nr][nc]) {\n          g[nr][nc] = ng;\n          parent[nr][nc] = [r, c];\n          pq.push([ng + h(nr, nc), ng, nr, nc]);\n        }\n      }\n    }\n  }\n  return { dist: -1, path: [] };\n}\n\nconst grid = [\n  '...#..',\n  '.#.#..',\n  '.#....',\n  '.####.',\n  '#.....',\n];\nconst { dist, path } = aStar(grid, [0, 0], [4, 5]);\nconsole.log(dist);\nconsole.log(path.map(([r, c]) => `(${r},${c})`).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype state struct{ f, g, r, c int }\ntype minHeap []state\n\nfunc (h minHeap) Len() int           { return len(h) }\nfunc (h minHeap) Less(i, j int) bool { return h[i].f < h[j].f }\nfunc (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *minHeap) Push(x any)        { *h = append(*h, x.(state)) }\nfunc (h *minHeap) Pop() any {\n\told := *h\n\tn := len(old)\n\tx := old[n-1]\n\t*h = old[:n-1]\n\treturn x\n}\n\nfunc abs(x int) int {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n\nfunc aStar(grid []string, sr, sc, gr, gc int) (int, [][2]int) {\n\tconst inf = 1 << 30\n\tR, C := len(grid), len(grid[0])\n\th := func(r, c int) int { return abs(r-gr) + abs(c-gc) }\n\n\tg := make([][]int, R)\n\tparent := make([][][2]int, R)\n\tfor i := 0; i < R; i++ {\n\t\tg[i] = make([]int, C)\n\t\tparent[i] = make([][2]int, C)\n\t\tfor j := 0; j < C; j++ {\n\t\t\tg[i][j] = inf\n\t\t\tparent[i][j] = [2]int{-1, -1}\n\t\t}\n\t}\n\n\tpq := &minHeap{}\n\tg[sr][sc] = 0\n\theap.Push(pq, state{h(sr, sc), 0, sr, sc})\n\tdirs := [4][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}\n\n\tfor pq.Len() > 0 {\n\t\tcur := heap.Pop(pq).(state)\n\t\tif cur.g > g[cur.r][cur.c] {\n\t\t\tcontinue\n\t\t}\n\t\tif cur.r == gr && cur.c == gc {\n\t\t\tvar path [][2]int\n\t\t\tfor r, c := gr, gc; r != -1; {\n\t\t\t\tpath = append(path, [2]int{r, c})\n\t\t\t\tp := parent[r][c]\n\t\t\t\tr, c = p[0], p[1]\n\t\t\t}\n\t\t\tfor i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {\n\t\t\t\tpath[i], path[j] = path[j], path[i]\n\t\t\t}\n\t\t\treturn cur.g, path\n\t\t}\n\t\tfor _, d := range dirs {\n\t\t\tnr, nc := cur.r+d[0], cur.c+d[1]\n\t\t\tif nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] != '#' {\n\t\t\t\tng := cur.g + 1\n\t\t\t\tif ng < g[nr][nc] {\n\t\t\t\t\tg[nr][nc] = ng\n\t\t\t\t\tparent[nr][nc] = [2]int{cur.r, cur.c}\n\t\t\t\t\theap.Push(pq, state{ng + h(nr, nc), ng, nr, nc})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn -1, nil\n}\n\nfunc main() {\n\tgrid := []string{\n\t\t\"...#..\",\n\t\t\".#.#..\",\n\t\t\".#....\",\n\t\t\".####.\",\n\t\t\"#.....\",\n\t}\n\tdist, path := aStar(grid, 0, 0, 4, 5)\n\tfmt.Println(dist)\n\tparts := make([]string, len(path))\n\tfor i, p := range path {\n\t\tparts[i] = fmt.Sprintf(\"(%d,%d)\", p[0], p[1])\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\n\nconst INF: usize = usize::MAX / 4;\n\n/// 4-directional A* on a grid of '.' (open) and '#' (wall). Returns (dist, path).\nfn a_star(grid: &[&str], start: (usize, usize), goal: (usize, usize)) -> (isize, Vec<(usize, usize)>) {\n    let rows = grid.len();\n    let cols = grid[0].len();\n    let bytes: Vec<&[u8]> = grid.iter().map(|s| s.as_bytes()).collect();\n    let h = |r: usize, c: usize| r.abs_diff(goal.0) + c.abs_diff(goal.1);\n\n    let mut g = vec![vec![INF; cols]; rows];\n    let mut parent: Vec<Vec<Option<(usize, usize)>>> = vec![vec![None; cols]; rows];\n    let mut pq: BinaryHeap<Reverse<(usize, usize, usize, usize)>> = BinaryHeap::new();\n\n    g[start.0][start.1] = 0;\n    pq.push(Reverse((h(start.0, start.1), 0, start.0, start.1)));\n\n    let dirs: [(isize, isize); 4] = [(-1, 0), (1, 0), (0, -1), (0, 1)];\n    while let Some(Reverse((_, cur_g, r, c))) = pq.pop() {\n        if cur_g > g[r][c] {\n            continue;\n        }\n        if (r, c) == goal {\n            let mut path = Vec::new();\n            let mut cur = Some(goal);\n            while let Some(node) = cur {\n                path.push(node);\n                cur = parent[node.0][node.1];\n            }\n            path.reverse();\n            return (cur_g as isize, path);\n        }\n        for (dr, dc) in dirs {\n            let nr = r as isize + dr;\n            let nc = c as isize + dc;\n            if nr >= 0 && nr < rows as isize && nc >= 0 && nc < cols as isize {\n                let (nr, nc) = (nr as usize, nc as usize);\n                if bytes[nr][nc] != b'#' {\n                    let ng = cur_g + 1;\n                    if ng < g[nr][nc] {\n                        g[nr][nc] = ng;\n                        parent[nr][nc] = Some((r, c));\n                        pq.push(Reverse((ng + h(nr, nc), ng, nr, nc)));\n                    }\n                }\n            }\n        }\n    }\n    (-1, Vec::new())\n}\n\nfn main() {\n    let grid = [\n        \"...#..\",\n        \".#.#..\",\n        \".#....\",\n        \".####.\",\n        \"#.....\",\n    ];\n    let (dist, path) = a_star(&grid, (0, 0), (4, 5));\n    println!(\"{}\", dist);\n    let line: Vec<String> = path.iter().map(|(r, c)| format!(\"({},{})\", r, c)).collect();\n    println!(\"{}\", line.join(\" \"));\n}\n"
+  },
+  "langNotes": {
+    "python": "`heapq` is a min-heap that compares tuples left-to-right, so placing `(f, g, r, c)` works out of the box—just make sure every element in the tuple is comparable.",
+    "cpp": "Use `priority_queue<State, vector<State>, greater<State>>` because `std::priority_queue` is a max-heap by default.",
+    "java": "`PriorityQueue` is a min-heap by default, but `int[]` has no natural ordering so always pass a `Comparator` (and avoid `a[0] - b[0]` subtraction overflow).",
+    "javascript": "JavaScript has no standard-library priority queue; writing a 25-line binary heap avoids turning A* into O(V^2) via repeated `Array.sort`.",
+    "go": "Implement `heap.Interface` from `container/heap`; `Push` and `Pop` take pointer receivers while `Len`, `Less`, and `Swap` can take value receivers.",
+    "rust": "`BinaryHeap` is a max-heap, so wrap keys in `std::cmp::Reverse` (or implement a custom `Ord`) for a min-heap; `usize::abs_diff` computes Manhattan distance safely without underflow."
+  },
+  "pitfalls": [
+    "Using an inadmissible heuristic (such as Manhattan distance when diagonal moves cost 1 instead of 2), which overestimates the remaining cost and can return a suboptimal path.",
+    "Stopping when the goal is first pushed into the open set instead of when it is popped; a cheaper path to the goal may still be sitting in the heap.",
+    "Putting vertices into a permanent closed set when the heuristic is admissible but inconsistent, which can block a later cheaper path from reopening a vertex.",
+    "Breaking ties on equal f-scores poorly on open grids (preferring larger g—smaller h—breaks flat plateaus and dramatically cuts expanded states).",
+    "Skipping the stale-entry check `if cur_g > g[u]: continue`, which re-expands the same vertex multiple times when lazy deletion is used."
+  ],
+  "learn": [
+    {
+      "kind": "do",
+      "title": "Introduction to the A* Algorithm",
+      "part": "Interactive grid comparisons of BFS, Dijkstra, greedy best-first, and A*",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "by": "Red Blob Games"
+    },
+    {
+      "kind": "read",
+      "title": "Implementation of A*",
+      "part": "Practical tie-breaking, heuristics, and data structure trade-offs",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/implementation.html",
+      "by": "Red Blob Games"
+    },
+    {
+      "kind": "watch",
+      "title": "A* Pathfinding (E01: algorithm explanation)",
+      "part": "Visual whiteboard derivation of g, h, and f scores on a grid",
+      "url": "https://www.youtube.com/watch?v=-L-WgKMFuhE",
+      "by": "Sebastian Lague"
+    },
+    {
+      "kind": "read",
+      "title": "MIT 6.034 / 6.006 Search and Shortest Paths",
+      "part": "Shortest-path foundations and admissible heuristics",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "by": "MIT OCW"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Shortest Path in Binary Matrix",
+      "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Open the Lock",
+      "url": "https://leetcode.com/problems/open-the-lock/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Minimum Knight Moves",
+      "url": "https://leetcode.com/problems/minimum-knight-moves/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Sliding Puzzle",
+      "url": "https://leetcode.com/problems/sliding-puzzle/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "dijkstra",
+    "bfs",
+    "binary-heap"
+  ]
+}

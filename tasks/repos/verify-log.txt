@@ -1,0 +1,2 @@
+renamed kamranahmedse/developer-roadmap → nilbuild/developer-roadmap
+renamed gothinkster/realworld → realworld-apps/realworld

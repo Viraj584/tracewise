@@ -1,0 +1,121 @@
+{
+  "id": "monotonic-stack",
+  "summary": "Maintains a stack in strictly increasing or decreasing order so nearest smaller or greater elements are found in O(n) total time.",
+  "intuition": "When scanning left to right for the next greater element, any older value that is smaller than the current value can never be the answer for anything further right—the current value is both closer and larger, so it completely dominates the older one. Keeping only the undominated candidates on a stack forces the stack to stay sorted (monotonic). Because every element is pushed once and popped at most once, the inner while-loop does O(n) work across the entire array, not O(n^2).",
+  "whenToUse": [
+    "You need the nearest greater or smaller element to the left or right for every index in an array.",
+    "A problem asks for the largest rectangle in a histogram, trapped rainwater, or daily stock spans.",
+    "You need the sum of minimums or maximums across all subarrays by finding each element's left and right domination boundaries.",
+    "Constraints have n up to 10^5–10^6 where checking every pair (O(n^2)) times out."
+  ],
+  "steps": [
+    "Choose the stack order: keep a monotonically decreasing stack to find the next greater element, or an increasing stack to find the next smaller element.",
+    "Store indices on the stack (not raw values) so you can both compare values and compute distances or widths.",
+    "Scan the array from i = 0 to n - 1 with a result array initialised to -1 (or n).",
+    "While the stack is non-empty and the current element a[i] violates monotonicity against a[stack.top()], pop the top index j and record i (or a[i]) as j's answer.",
+    "Push index i onto the stack once all dominated indices have been popped.",
+    "Any indices still on the stack after the scan have no qualifying element to their right (or append a sentinel value like 0 to flush them cleanly, as in histogram area)."
+  ],
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)",
+    "note": "Each index is pushed once and popped at most once, so the nested while-loop runs at most n times in total."
+  },
+  "code": {
+    "python": "def next_greater(a):\n    \"\"\"For each index i, the first value to the right > a[i], or -1.\"\"\"\n    ans = [-1] * len(a)\n    st = []  # stores indices; values a[idx] are monotonically decreasing\n    for i, x in enumerate(a):\n        while st and a[st[-1]] < x:\n            ans[st.pop()] = x\n        st.append(i)\n    return ans\n\ndef largest_rectangle(heights):\n    \"\"\"Largest axis-aligned rectangle in a histogram using an increasing stack.\"\"\"\n    best = 0\n    st = []  # indices with non-decreasing heights\n    for i in range(len(heights) + 1):\n        h = heights[i] if i < len(heights) else 0  # sentinel 0 flushes stack\n        while st and heights[st[-1]] > h:\n            height = heights[st.pop()]\n            width = i if not st else i - st[-1] - 1\n            best = max(best, height * width)\n        st.append(i)\n    return best\n\na = [2, 1, 5, 6, 2, 3]\nprint(\" \".join(map(str, next_greater(a))))\nprint(largest_rectangle(a))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> nextGreater(const vector<int>& a) {\n    int n = (int)a.size();\n    vector<int> ans(n, -1);\n    vector<int> st; // indices with decreasing values\n    for (int i = 0; i < n; ++i) {\n        while (!st.empty() && a[st.back()] < a[i]) {\n            ans[st.back()] = a[i];\n            st.pop_back();\n        }\n        st.push_back(i);\n    }\n    return ans;\n}\n\nint largestRectangle(const vector<int>& heights) {\n    int n = (int)heights.size(), best = 0;\n    vector<int> st; // indices with non-decreasing heights\n    for (int i = 0; i <= n; ++i) {\n        int h = (i < n) ? heights[i] : 0; // sentinel flushes remaining bars\n        while (!st.empty() && heights[st.back()] > h) {\n            int height = heights[st.back()];\n            st.pop_back();\n            int width = st.empty() ? i : i - st.back() - 1;\n            best = max(best, height * width);\n        }\n        st.push_back(i);\n    }\n    return best;\n}\n\nint main() {\n    vector<int> a = {2, 1, 5, 6, 2, 3};\n    auto ng = nextGreater(a);\n    for (size_t i = 0; i < ng.size(); ++i)\n        cout << (i ? \" \" : \"\") << ng[i];\n    cout << '\\n' << largestRectangle(a) << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int[] nextGreater(int[] a) {\n        int n = a.length;\n        int[] ans = new int[n];\n        Arrays.fill(ans, -1);\n        Deque<Integer> st = new ArrayDeque<>(); // indices with decreasing values\n        for (int i = 0; i < n; i++) {\n            while (!st.isEmpty() && a[st.peek()] < a[i]) {\n                ans[st.pop()] = a[i];\n            }\n            st.push(i);\n        }\n        return ans;\n    }\n\n    static int largestRectangle(int[] heights) {\n        int n = heights.length, best = 0;\n        Deque<Integer> st = new ArrayDeque<>(); // indices with non-decreasing heights\n        for (int i = 0; i <= n; i++) {\n            int h = (i < n) ? heights[i] : 0; // sentinel flushes stack\n            while (!st.isEmpty() && heights[st.peek()] > h) {\n                int height = heights[st.pop()];\n                int width = st.isEmpty() ? i : i - st.peek() - 1;\n                best = Math.max(best, height * width);\n            }\n            st.push(i);\n        }\n        return best;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {2, 1, 5, 6, 2, 3};\n        int[] ng = nextGreater(a);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < ng.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(ng[i]);\n        }\n        System.out.println(sb);\n        System.out.println(largestRectangle(a));\n    }\n}\n",
+    "javascript": "function nextGreater(a) {\n  const ans = new Array(a.length).fill(-1);\n  const st = []; // indices with decreasing values\n  for (let i = 0; i < a.length; i++) {\n    while (st.length && a[st[st.length - 1]] < a[i]) {\n      ans[st.pop()] = a[i];\n    }\n    st.push(i);\n  }\n  return ans;\n}\n\nfunction largestRectangle(heights) {\n  let best = 0;\n  const st = []; // indices with non-decreasing heights\n  for (let i = 0; i <= heights.length; i++) {\n    const h = i < heights.length ? heights[i] : 0; // sentinel flushes stack\n    while (st.length && heights[st[st.length - 1]] > h) {\n      const height = heights[st.pop()];\n      const width = st.length === 0 ? i : i - st[st.length - 1] - 1;\n      best = Math.max(best, height * width);\n    }\n    st.push(i);\n  }\n  return best;\n}\n\nconst a = [2, 1, 5, 6, 2, 3];\nconsole.log(nextGreater(a).join(' '));\nconsole.log(largestRectangle(a));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc nextGreater(a []int) []int {\n\tans := make([]int, len(a))\n\tfor i := range ans {\n\t\tans[i] = -1\n\t}\n\tvar st []int // indices with decreasing values\n\tfor i, x := range a {\n\t\tfor len(st) > 0 && a[st[len(st)-1]] < x {\n\t\t\tans[st[len(st)-1]] = x\n\t\t\tst = st[:len(st)-1]\n\t\t}\n\t\tst = append(st, i)\n\t}\n\treturn ans\n}\n\nfunc largestRectangle(heights []int) int {\n\tbest := 0\n\tvar st []int // indices with non-decreasing heights\n\tfor i := 0; i <= len(heights); i++ {\n\t\th := 0\n\t\tif i < len(heights) {\n\t\t\th = heights[i]\n\t\t}\n\t\tfor len(st) > 0 && heights[st[len(st)-1]] > h {\n\t\t\theight := heights[st[len(st)-1]]\n\t\t\tst = st[:len(st)-1]\n\t\t\twidth := i\n\t\t\tif len(st) > 0 {\n\t\t\t\twidth = i - st[len(st)-1] - 1\n\t\t\t}\n\t\t\tif height*width > best {\n\t\t\t\tbest = height * width\n\t\t\t}\n\t\t}\n\t\tst = append(st, i)\n\t}\n\treturn best\n}\n\nfunc main() {\n\ta := []int{2, 1, 5, 6, 2, 3}\n\tng := nextGreater(a)\n\tparts := make([]string, len(ng))\n\tfor i, v := range ng {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n\tfmt.Println(largestRectangle(a))\n}\n",
+    "rust": "fn next_greater(a: &[i32]) -> Vec<i32> {\n    let mut ans = vec![-1; a.len()];\n    let mut st: Vec<usize> = Vec::new(); // indices with decreasing values\n    for (i, &x) in a.iter().enumerate() {\n        while let Some(&top) = st.last() {\n            if a[top] < x {\n                ans[top] = x;\n                st.pop();\n            } else {\n                break;\n            }\n        }\n        st.push(i);\n    }\n    ans\n}\n\nfn largest_rectangle(heights: &[i32]) -> i32 {\n    let mut best = 0;\n    let mut st: Vec<usize> = Vec::new(); // indices with non-decreasing heights\n    for i in 0..=heights.len() {\n        let h = if i < heights.len() { heights[i] } else { 0 }; // sentinel flushes stack\n        while let Some(&top) = st.last() {\n            if heights[top] > h {\n                let height = heights[top];\n                st.pop();\n                let width = match st.last() {\n                    None => i as i32,\n                    Some(&left) => (i - left - 1) as i32,\n                };\n                best = best.max(height * width);\n            } else {\n                break;\n            }\n        }\n        st.push(i);\n    }\n    best\n}\n\nfn main() {\n    let a = [2, 1, 5, 6, 2, 3];\n    let ng = next_greater(&a);\n    let s: Vec<String> = ng.iter().map(|v| v.to_string()).collect();\n    println!(\"{}\", s.join(\" \"));\n    println!(\"{}\", largest_rectangle(&a));\n}\n"
+  },
+  "langNotes": {
+    "python": "A plain `list` with `.append()` and `.pop()` is the fastest stack; avoid `queue.LifoQueue` because of locking overhead.",
+    "cpp": "`std::vector<int>` is faster and simpler than `std::stack<int>` (which wraps `std::deque` by default) and lets you inspect any element if needed.",
+    "java": "Use `ArrayDeque<Integer>` rather than the legacy synchronised `java.util.Stack` class.",
+    "javascript": "Arrays (`push` / `pop` / `at(-1)`) make idiomatic stacks; avoid `shift`/`unshift` which are O(n).",
+    "go": "A slice `st = append(st, x)` and `st = st[:len(st)-1]` is the standard zero-overhead stack idiom.",
+    "rust": "`Vec<usize>` with `push`, `pop`, and `last()` is the standard stack; `while let Some(&top) = st.last()` avoids underflow and bounds checks."
+  },
+  "pitfalls": [
+    "Pushing values onto the stack instead of indices, then realising you cannot compute span lengths or rectangle widths.",
+    "Getting strict (`<`) versus non-strict (`<=`) comparison wrong on duplicates—for sum-of-subarray-minimums, use `<` on one side and `<=` on the other so equal elements are not double-counted.",
+    "Forgetting to flush remaining elements after the main loop (appending a sentinel value like 0 or -infinity avoids duplicating cleanup code).",
+    "Assuming the inner while-loop makes the algorithm O(n^2) and overlooking the amortised O(n) bound."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "USACO Guide: Stacks (Monotonic Stack)",
+      "part": "Gold module: Nearest Smaller Values and Histogram problems",
+      "url": "https://usaco.guide/gold/stacks",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 8.2, Nearest smaller elements",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    },
+    {
+      "kind": "read",
+      "title": "CP-Algorithms: Minimum stack / Minimum queue",
+      "part": "Monotonic queue/stack variants and sliding window minimum",
+      "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "watch",
+      "title": "LARGEST RECTANGLE IN HISTOGRAM - Leetcode 84 - Python",
+      "part": "Visual walkthrough of why the increasing stack tracks exact left/right bounds",
+      "url": "https://www.youtube.com/watch?v=zx5Sw9130L0",
+      "by": "NeetCode"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Next Greater Element I",
+      "url": "https://leetcode.com/problems/next-greater-element-i/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Daily Temperatures",
+      "url": "https://leetcode.com/problems/daily-temperatures/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Nearest Smaller Values",
+      "url": "https://cses.fi/problemset/task/1645",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Sum of Subarray Minimums",
+      "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Largest Rectangle in Histogram",
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Advertisement",
+      "url": "https://cses.fi/problemset/task/1142",
+      "site": "CSES",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "stack",
+    "queue-deque",
+    "sliding-window"
+  ]
+}

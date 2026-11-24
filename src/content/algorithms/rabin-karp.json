@@ -1,0 +1,123 @@
+{
+  "id": "rabin-karp",
+  "summary": "Finds all occurrences of a pattern in a text using a polynomial rolling hash that updates each sliding window's fingerprint in O(1) time.",
+  "intuition": "Comparing a pattern of length m against every window of a text takes O(nm) time if you re-read all m characters each shift. Treat each window as a base-B number modulo a large prime M: sliding the window one character right only removes the leading character's contribution, multiplies by B, and adds the new trailing character, which costs O(1) arithmetic. Most windows have a different hash and are skipped instantly; only when hashes match do you check the actual characters to guard against hash collisions.",
+  "whenToUse": [
+    "You want a simple O(n + m) expected-time substring matcher or need to check many fixed-length patterns at once via a hash set.",
+    "You combine binary search on substring length with rolling hashes (for example, finding the longest duplicate or common substring).",
+    "You need 2D pattern matching on grids by rolling hashes across rows and then down columns.",
+    "For worst-case O(n + m) guarantees against adversarial inputs on a single pattern, prefer KMP or Z-function instead."
+  ],
+  "steps": [
+    "Choose a base B (such as 256) and a large prime modulus M (such as 1,000,000,007) so B * M stays well within 64-bit integer range.",
+    "Precompute `highPow = B^(m - 1) mod M`, the weight of the leftmost character in a window of length m.",
+    "Compute the polynomial hash `patHash` of the pattern and `winHash` of the first m characters of the text.",
+    "For each starting position `i` from 0 to n - m, if `winHash == patHash`, verify that `text[i .. i + m)` equals `pattern` character by character and record `i` if so.",
+    "If `i < n - m`, slide the window one step right: subtract `text[i] * highPow (mod M)`, multiply by B, add `text[i + m]`, and reduce modulo M (adding M before `% M` if subtraction went negative).",
+    "Return all recorded starting indices."
+  ],
+  "complexity": {
+    "best": "O(n + m)",
+    "average": "O(n + m)",
+    "worst": "O(nm)",
+    "space": "O(1)",
+    "note": "Worst case O(nm) occurs if every window collides with the pattern hash; double hashing with two independent moduli or a randomized base makes collisions negligible in practice."
+  },
+  "code": {
+    "python": "def rabin_karp(text, pattern):\n    \"\"\"Return all starting indices where pattern occurs in text.\"\"\"\n    n, m = len(text), len(pattern)\n    if m == 0 or m > n:\n        return []\n    base, mod = 256, 1_000_000_007\n    high = pow(base, m - 1, mod)          # weight of outgoing left character\n\n    pat_h = win_h = 0\n    for i in range(m):\n        pat_h = (pat_h * base + ord(pattern[i])) % mod\n        win_h = (win_h * base + ord(text[i])) % mod\n\n    hits = []\n    for i in range(n - m + 1):\n        if win_h == pat_h and text[i:i + m] == pattern:\n            hits.append(i)\n        if i < n - m:\n            win_h = ((win_h - ord(text[i]) * high) * base + ord(text[i + m])) % mod\n    return hits\n\nprint(\" \".join(map(str, rabin_karp(\"abracadabra\", \"abra\"))))\nprint(\" \".join(map(str, rabin_karp(\"aaaaa\", \"aa\"))))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> rabinKarp(const string& text, const string& pattern) {\n    int n = (int)text.size(), m = (int)pattern.size();\n    if (m == 0 || m > n) return {};\n    const long long BASE = 256, MOD = 1'000'000'007LL;\n\n    long long high = 1;\n    for (int i = 0; i < m - 1; ++i) high = (high * BASE) % MOD;\n\n    long long patH = 0, winH = 0;\n    for (int i = 0; i < m; ++i) {\n        patH = (patH * BASE + (unsigned char)pattern[i]) % MOD;\n        winH = (winH * BASE + (unsigned char)text[i]) % MOD;\n    }\n\n    vector<int> hits;\n    for (int i = 0; i <= n - m; ++i) {\n        if (winH == patH && text.compare(i, m, pattern) == 0) {\n            hits.push_back(i);\n        }\n        if (i < n - m) {\n            winH = (winH - (unsigned char)text[i] * high % MOD + MOD) % MOD;\n            winH = (winH * BASE + (unsigned char)text[i + m]) % MOD;\n        }\n    }\n    return hits;\n}\n\nvoid printHits(const vector<int>& hits) {\n    for (size_t i = 0; i < hits.size(); ++i) {\n        if (i) cout << ' ';\n        cout << hits[i];\n    }\n    cout << '\\n';\n}\n\nint main() {\n    printHits(rabinKarp(\"abracadabra\", \"abra\"));\n    printHits(rabinKarp(\"aaaaa\", \"aa\"));\n}\n",
+    "java": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static List<Integer> rabinKarp(String text, String pattern) {\n        int n = text.length(), m = pattern.length();\n        List<Integer> hits = new ArrayList<>();\n        if (m == 0 || m > n) return hits;\n        final long BASE = 256, MOD = 1_000_000_007L;\n\n        long high = 1;\n        for (int i = 0; i < m - 1; i++) high = (high * BASE) % MOD;\n\n        long patH = 0, winH = 0;\n        for (int i = 0; i < m; i++) {\n            patH = (patH * BASE + pattern.charAt(i)) % MOD;\n            winH = (winH * BASE + text.charAt(i)) % MOD;\n        }\n\n        for (int i = 0; i <= n - m; i++) {\n            if (winH == patH && text.regionMatches(i, pattern, 0, m)) {\n                hits.add(i);\n            }\n            if (i < n - m) {\n                winH = (winH - text.charAt(i) * high % MOD + MOD) % MOD;\n                winH = (winH * BASE + text.charAt(i + m)) % MOD;\n            }\n        }\n        return hits;\n    }\n\n    static void printHits(List<Integer> hits) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < hits.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(hits.get(i));\n        }\n        System.out.println(sb);\n    }\n\n    public static void main(String[] args) {\n        printHits(rabinKarp(\"abracadabra\", \"abra\"));\n        printHits(rabinKarp(\"aaaaa\", \"aa\"));\n    }\n}\n",
+    "javascript": "function rabinKarp(text, pattern) {\n  const n = text.length, m = pattern.length;\n  if (m === 0 || m > n) return [];\n  // BASE * MOD (~2.56e11) stays safely below Number.MAX_SAFE_INTEGER (9e15).\n  const BASE = 256, MOD = 1_000_000_007;\n\n  let high = 1;\n  for (let i = 0; i < m - 1; i++) high = (high * BASE) % MOD;\n\n  let patH = 0, winH = 0;\n  for (let i = 0; i < m; i++) {\n    patH = (patH * BASE + pattern.charCodeAt(i)) % MOD;\n    winH = (winH * BASE + text.charCodeAt(i)) % MOD;\n  }\n\n  const hits = [];\n  for (let i = 0; i <= n - m; i++) {\n    if (winH === patH && text.startsWith(pattern, i)) {\n      hits.push(i);\n    }\n    if (i < n - m) {\n      winH = (winH - (text.charCodeAt(i) * high) % MOD + MOD) % MOD;\n      winH = (winH * BASE + text.charCodeAt(i + m)) % MOD;\n    }\n  }\n  return hits;\n}\n\nconsole.log(rabinKarp('abracadabra', 'abra').join(' '));\nconsole.log(rabinKarp('aaaaa', 'aa').join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc rabinKarp(text, pattern string) []int {\n\tn, m := len(text), len(pattern)\n\tif m == 0 || m > n {\n\t\treturn nil\n\t}\n\tconst base, mod int64 = 256, 1_000_000_007\n\n\tvar high int64 = 1\n\tfor i := 0; i < m-1; i++ {\n\t\thigh = (high * base) % mod\n\t}\n\n\tvar patH, winH int64\n\tfor i := 0; i < m; i++ {\n\t\tpatH = (patH*base + int64(pattern[i])) % mod\n\t\twinH = (winH*base + int64(text[i])) % mod\n\t}\n\n\tvar hits []int\n\tfor i := 0; i <= n-m; i++ {\n\t\tif winH == patH && text[i:i+m] == pattern {\n\t\t\thits = append(hits, i)\n\t\t}\n\t\tif i < n-m {\n\t\t\twinH = (winH - int64(text[i])*high%mod + mod) % mod\n\t\t\twinH = (winH*base + int64(text[i+m])) % mod\n\t\t}\n\t}\n\treturn hits\n}\n\nfunc printHits(hits []int) {\n\tparts := make([]string, len(hits))\n\tfor i, v := range hits {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n\nfunc main() {\n\tprintHits(rabinKarp(\"abracadabra\", \"abra\"))\n\tprintHits(rabinKarp(\"aaaaa\", \"aa\"))\n}\n",
+    "rust": "fn rabin_karp(text: &str, pattern: &str) -> Vec<usize> {\n    let (t, p) = (text.as_bytes(), pattern.as_bytes());\n    let (n, m) = (t.len(), p.len());\n    if m == 0 || m > n {\n        return Vec::new();\n    }\n    const BASE: u64 = 256;\n    const MOD: u64 = 1_000_000_007;\n\n    let mut high = 1u64;\n    for _ in 0..m - 1 {\n        high = (high * BASE) % MOD;\n    }\n\n    let (mut pat_h, mut win_h) = (0u64, 0u64);\n    for i in 0..m {\n        pat_h = (pat_h * BASE + p[i] as u64) % MOD;\n        win_h = (win_h * BASE + t[i] as u64) % MOD;\n    }\n\n    let mut hits = Vec::new();\n    for i in 0..=n - m {\n        if win_h == pat_h && &t[i..i + m] == p {\n            hits.push(i);\n        }\n        if i < n - m {\n            let outgoing = (t[i] as u64 * high) % MOD;\n            win_h = (win_h + MOD - outgoing) % MOD;\n            win_h = (win_h * BASE + t[i + m] as u64) % MOD;\n        }\n    }\n    hits\n}\n\nfn print_hits(hits: &[usize]) {\n    let s: Vec<String> = hits.iter().map(|x| x.to_string()).collect();\n    println!(\"{}\", s.join(\" \"));\n}\n\nfn main() {\n    print_hits(&rabin_karp(\"abracadabra\", \"abra\"));\n    print_hits(&rabin_karp(\"aaaaa\", \"aa\"));\n}\n"
+  },
+  "langNotes": {
+    "python": "Python's `%` always yields a non-negative remainder, so `(win_h - ord(text[i]) * high)` needs no `+ mod` adjustment; `pow(base, m - 1, mod)` computes the highest power directly.",
+    "cpp": "Use `long long` (64-bit) for intermediate products and cast characters to `unsigned char` so non-ASCII bytes are never negative; `text.compare(i, m, pattern)` verifies without allocating a substring.",
+    "java": "`text.regionMatches(i, pattern, 0, m)` verifies a hash match in O(m) without allocating a `substring` object.",
+    "javascript": "Keep `BASE * MOD < Number.MAX_SAFE_INTEGER` (2^53 - 1) or switch to `BigInt`; `text.startsWith(pattern, i)` avoids slicing a temporary string.",
+    "go": "String slicing `text[i:i+m]` is O(1) and shares memory without copying; Go's `%` preserves the sign of the dividend, so always add `mod` after subtraction.",
+    "rust": "Operate on `.as_bytes()` for O(1) indexing and compute `(win_h + MOD - outgoing) % MOD` on `u64` so subtraction never underflows."
+  },
+  "pitfalls": [
+    "Forgetting that `%` in C++, Java, JavaScript, and Go can return negative values after subtracting the outgoing character, causing valid matches to miss unless you add `MOD` first.",
+    "Skipping character-by-character verification (or single-hashing with a fixed known base and modulus in competitive programming), which allows birthday-paradox or adversarial hash collisions to produce false positives.",
+    "Multiplying `winH * BASE` in 32-bit `int` or exceeding `Number.MAX_SAFE_INTEGER` in JavaScript, which silently corrupts the hash.",
+    "Assigning `'a' -> 0` instead of `'a' -> 1` (or ASCII values) in polynomial hashing, which makes `\"a\"`, `\"aa\"`, and `\"aaa\"` all hash to 0."
+  ],
+  "learn": [
+    {
+      "kind": "read",
+      "title": "Rabin-Karp Algorithm for string matching",
+      "part": "Rolling hash formula, implementation, and collision analysis",
+      "url": "https://cp-algorithms.com/string/rabin-karp.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "String Hashing",
+      "part": "Choosing bases and moduli, double hashing, and prefix-hash queries",
+      "url": "https://cp-algorithms.com/string/string-hashing.html",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "USACO Guide: String Hashing",
+      "part": "Gold module with anti-hash tests and worked examples",
+      "url": "https://usaco.guide/gold/hashing",
+      "by": "USACO Guide"
+    },
+    {
+      "kind": "read",
+      "title": "Algorithms, 4th Edition: Substring Search",
+      "part": "Rabin-Karp fingerprint search section",
+      "url": "https://algs4.cs.princeton.edu/53substring/",
+      "by": "Robert Sedgewick & Kevin Wayne"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "part": "Section 26.3, String hashing",
+      "url": "https://cses.fi/book/book.pdf",
+      "by": "Antti Laaksonen"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Find the Index of the First Occurrence in a String",
+      "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Repeated DNA Sequences",
+      "url": "https://leetcode.com/problems/repeated-dna-sequences/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "String Matching",
+      "url": "https://cses.fi/problemset/task/1753",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Repeated String Match",
+      "url": "https://leetcode.com/problems/repeated-string-match/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Longest Duplicate Substring",
+      "url": "https://leetcode.com/problems/longest-duplicate-substring/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    }
+  ],
+  "related": [
+    "kmp",
+    "z-function",
+    "hash-table",
+    "sliding-window"
+  ]
+}

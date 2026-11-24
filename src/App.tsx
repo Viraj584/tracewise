@@ -13,6 +13,9 @@ const RoadmapPage = lazy(() => import('./features/pages/RoadmapPage'))
 const LibraryPage = lazy(() => import('./features/pages/LibraryPage'))
 const CertificationsPage = lazy(() => import('./features/pages/CertificationsPage'))
 const ProjectsPage = lazy(() => import('./features/pages/ProjectsPage'))
+const AlgorithmsPage = lazy(() => import('./features/algorithms/AlgorithmsPage'))
+const AlgorithmPage = lazy(() => import('./features/algorithms/AlgorithmPage'))
+const ReposPage = lazy(() => import('./features/repos/ReposPage'))
 
 // Agent-owned modules are picked up if present.
 const coa = Object.values(import.meta.glob<{ coaRoutes?: RouteObject[] }>('./features/coa/index.ts', { eager: true }))[0]
@@ -37,6 +40,9 @@ const router = createBrowserRouter([
       { path: 'git', element: page(<TrackPage id="git" />) },
       { path: 'hardware', element: page(<TrackPage id="hardware" />) },
       { path: 'dsa', element: page(<TrackPage id="dsa" />) },
+      { path: 'dsa/algorithms', element: page(<AlgorithmsPage />) },
+      { path: 'dsa/algorithms/:id', element: page(<AlgorithmPage />) },
+      { path: 'repos', element: page(<ReposPage />) },
       { path: 'roadmaps', element: page(<RoadmapsPage />) },
       { path: 'roadmaps/:id', element: page(<RoadmapPage />) },
       { path: 'library', element: page(<LibraryPage />) },

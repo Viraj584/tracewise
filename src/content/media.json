@@ -433,6 +433,33 @@
    "note": "Hands-on graphics pipeline course showing how vertex shaders, rasterization, fragment shaders and framebuffers run on a GPU."
   },
   {
+   "kind": "course",
+   "title": "Parallel Computing (CS149, Fall 2022)",
+   "by": "Stanford University",
+   "url": "https://gfxcourses.stanford.edu/cs149/fall22",
+   "level": "advanced",
+   "note": "Connect CUDA thread organization to GPU hardware with the architecture lecture and parallel programming assignments.",
+   "free": true
+  },
+  {
+   "kind": "course",
+   "title": "GPU Puzzles",
+   "by": "Sasha Rush",
+   "url": "https://github.com/srush/GPU-Puzzles",
+   "level": "core",
+   "note": "Solve small CUDA puzzles to practice thread indexing, shared memory and synchronization.",
+   "free": true
+  },
+  {
+   "kind": "course",
+   "title": "OpenACC Overview Course",
+   "by": "NVIDIA",
+   "url": "https://developer.nvidia.com/openacc-overview-course",
+   "level": "core",
+   "note": "Use directives to offload a program to a GPU and profile the cost of moving data.",
+   "free": true
+  },
+  {
    "kind": "video",
    "title": "How do Graphics Cards Work?  Exploring GPU Architecture",
    "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
@@ -1112,6 +1139,36 @@
    "free": true,
    "level": "advanced",
    "note": "Curated operational guides for apk repositories, musl compatibility, OpenRC services and minimal server hardening."
+  },
+  {
+   "kind": "video",
+   "title": "How to Install and Configure Alpine Linux (2027 Edition)",
+   "by": "tony",
+   "url": "https://www.youtube.com/watch?v=NKggFBdee94",
+   "level": "foundation",
+   "note": "Install Alpine, add packages with apk and start an X session on the new system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/NKggFBdee94/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Alpine Linux: Minimal but Mighty",
+   "by": "DJ Ware",
+   "url": "https://www.youtube.com/watch?v=c2KUd4J3w1o",
+   "level": "foundation",
+   "note": "Watch an Alpine installation in a virtual machine and examine the resource use of a minimal system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/c2KUd4J3w1o/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Alpine Linux 3.18",
+   "by": "DJ Ware",
+   "url": "https://www.youtube.com/watch?v=mU3h0UXYxTA",
+   "level": "foundation",
+   "note": "Explore the Alpine 3.18 release to see what a minimal Linux environment provides.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/mU3h0UXYxTA/hqdefault.jpg"
   }
  ],
  "distro:arch": [
@@ -1151,6 +1208,36 @@
    "level": "advanced",
    "note": "Manual Arch installation covering disk layout, encryption, LVM and desktop environment bring-up.",
    "thumb": "https://i.ytimg.com/vi/FxeriGuJKTM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "A friendly guide to Pacman on Arch Linux and Arch-based Distros",
+   "by": "Bread on Penguins",
+   "url": "https://www.youtube.com/watch?v=Napx5_6iBJ4",
+   "level": "core",
+   "note": "Practice using pacman to manage packages on an Arch system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/Napx5_6iBJ4/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Arch Linux in 2026 - The Complete Step-by-Step Guide",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=U8uMmsJQTZM",
+   "level": "foundation",
+   "note": "Follow a complete Arch installation from the live environment through the first boot.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/U8uMmsJQTZM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Arch Linux: Step-by-Step Guide for Beginners",
+   "by": "Ksk Royal",
+   "url": "https://www.youtube.com/watch?v=XYvCh9SF6as",
+   "level": "foundation",
+   "note": "Use this walkthrough during a first Arch installation to check each setup decision.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/XYvCh9SF6as/hqdefault.jpg"
   }
  ],
  "distro:cachyos": [
@@ -1180,6 +1267,36 @@
    "free": true,
    "level": "advanced",
    "note": "Explains CPU governors, I/O schedulers, zram and benchmarking methodology to evaluate CachyOS optimizations objectively."
+  },
+  {
+   "kind": "video",
+   "title": "How to Install CachyOS: Complete Step-by-Step Beginners Guide",
+   "by": "Ksk Royal",
+   "url": "https://www.youtube.com/watch?v=D4M9puOm7dg",
+   "level": "foundation",
+   "note": "Follow the CachyOS installer from the boot medium through desktop setup.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/D4M9puOm7dg/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Installation And First Look Of CachyOS",
+   "by": "DistroTube",
+   "url": "https://www.youtube.com/watch?v=3uITGBByyNI",
+   "level": "foundation",
+   "note": "Explore CachyOS desktop and kernel choices during an installation and first boot.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/3uITGBByyNI/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "CachyOS 2026 Review: Time to Switch?",
+   "by": "LinuxBTW",
+   "url": "https://www.youtube.com/watch?v=yi3RXTjJS9M",
+   "level": "foundation",
+   "note": "Tour CachyOS to see what its desktop offers before switching distributions.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/yi3RXTjJS9M/hqdefault.jpg"
   }
  ],
  "distro:centos-stream": [
@@ -1200,6 +1317,46 @@
    "free": true,
    "level": "advanced",
    "note": "Deep administration manuals for DNF, RPM NEVRA queries, SELinux and kernel tuning that apply directly to CentOS Stream."
+  },
+  {
+   "kind": "video",
+   "title": "What is CentOS Stream?",
+   "by": "Red Hat",
+   "url": "https://www.youtube.com/watch?v=tjBGKXchLlA",
+   "level": "foundation",
+   "note": "Learn where CentOS Stream sits in the Red Hat Enterprise Linux development process.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/tjBGKXchLlA/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "CentOS Stream 10 Installation on Proxmox | Complete Step by Step Virtual Machine Setup",
+   "by": "NLR Crew",
+   "url": "https://www.youtube.com/watch?v=rBa82S3-VJ0",
+   "level": "foundation",
+   "note": "Set up a CentOS Stream 10 guest when you want to try the distribution on Proxmox.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/rBa82S3-VJ0/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "CentOS Installation || CentOS Stream 9 Install || Step by Step Tutorial For Beginners",
+   "by": "ITBrothers",
+   "url": "https://www.youtube.com/watch?v=E4i_kwTTYqU",
+   "level": "foundation",
+   "note": "Follow the CentOS Stream 9 installer during a first server build.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/E4i_kwTTYqU/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "CentOS Stream changes: ROG, Konflux and more",
+   "by": "CentOS",
+   "url": "https://www.youtube.com/watch?v=1yhTvL_rk-I",
+   "level": "core",
+   "note": "Trace changes in the CentOS Stream build process once you understand its relationship to RHEL.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/1yhTvL_rk-I/hqdefault.jpg"
   }
  ],
  "distro:debian": [
@@ -1229,6 +1386,36 @@
    "free": true,
    "level": "advanced",
    "note": "Concise post-install manual covering Debian package states, backports, networking, systemd and system recovery."
+  },
+  {
+   "kind": "video",
+   "title": "Debian 13: Trixie - Minimal Install HowTo",
+   "by": "Linux Renaissance",
+   "url": "https://www.youtube.com/watch?v=3C2nI87CuLg",
+   "level": "foundation",
+   "note": "Build a minimal Debian 13 system before adding your preferred services or desktop.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/3C2nI87CuLg/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Enabling and Using Debian Backports",
+   "by": "JankWare",
+   "url": "https://www.youtube.com/watch?v=80AKmSrtTDI",
+   "level": "core",
+   "note": "Enable Debian Backports when a stable system needs a newer version of a package.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/80AKmSrtTDI/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How To Install Debian-Step By Step.",
+   "by": "Andrea Borman",
+   "url": "https://www.youtube.com/watch?v=tdLZejk_msI",
+   "level": "foundation",
+   "note": "Walk through the Debian installer alongside a first installation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/tdLZejk_msI/hqdefault.jpg"
   }
  ],
  "distro:endeavouros": [
@@ -1258,6 +1445,46 @@
    "free": true,
    "level": "advanced",
    "note": "Reference for configuring power management, firewalls, backup tools and kernel options on an Arch-based desktop."
+  },
+  {
+   "kind": "video",
+   "title": "EndeavourOS Explained: A Linux Distro That Makes Arch Simple",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=jvue_sMOT24",
+   "level": "foundation",
+   "note": "See how EndeavourOS packages the Arch experience for a first desktop installation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/jvue_sMOT24/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to install EndeavourOS in VirtualBox",
+   "by": "CentLinux",
+   "url": "https://www.youtube.com/watch?v=6o9QoTWGp0I",
+   "level": "foundation",
+   "note": "Try EndeavourOS in a VirtualBox guest before installing it on physical hardware.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/6o9QoTWGp0I/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "EndeavourOS Titan Neo (KDE) Review \u2014 Is It Still the Best Arch Distro?",
+   "by": "NCX Tech",
+   "url": "https://www.youtube.com/watch?v=hDv5xqXaMDw",
+   "level": "foundation",
+   "note": "Tour the KDE edition of EndeavourOS Titan Neo before choosing a desktop.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/hDv5xqXaMDw/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "First Installing Steps: Why USE Endeavouros The Best Linux Distro For AVERAGE Users In 2022? (NEW!)",
+   "by": "9to5Linux",
+   "url": "https://www.youtube.com/watch?v=K_gph8Jny6Y",
+   "level": "foundation",
+   "note": "See the first steps of an EndeavourOS installation and how the distribution presents Arch to desktop users.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/K_gph8Jny6Y/hqdefault.jpg"
   }
  ],
  "distro:enterprise-linux": [
@@ -1296,6 +1523,46 @@
    "free": true,
    "level": "core",
    "note": "Official reference for AlmaLinux repositories, errata tracking, migration tooling and enterprise deployment workflows."
+  },
+  {
+   "kind": "video",
+   "title": "Which Rocky Linux ISO Should You Download? Minimal Install + GUI Setup Guide (Step-by-Step)",
+   "by": "TechOps Tutorials",
+   "url": "https://www.youtube.com/watch?v=V5uaNrNMsb4",
+   "level": "foundation",
+   "note": "Compare Rocky Linux installation images before adding a graphical desktop to a minimal install.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/V5uaNrNMsb4/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Red Hat Enterprise Linux 10: What's new?",
+   "by": "Red Hat",
+   "url": "https://www.youtube.com/watch?v=9h8QwwjpR2Q",
+   "level": "foundation",
+   "note": "Review the changes in RHEL 10 before planning a new installation or upgrade.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/9h8QwwjpR2Q/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install AlmaLinux OS: Step-by-Step Guide",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=jN9g_2mNqJ8",
+   "level": "foundation",
+   "note": "Work through the AlmaLinux installer when setting up a first enterprise Linux machine.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/jN9g_2mNqJ8/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Complete Guide to Installing Rocky Linux 9 (Step-by-Step) \u2014 Desktop & Server Tutorial",
+   "by": "Cloud Guru",
+   "url": "https://www.youtube.com/watch?v=yjIlvgqn06E",
+   "level": "foundation",
+   "note": "Follow a Rocky Linux 9 installation with desktop and server setups in mind.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/yjIlvgqn06E/hqdefault.jpg"
   }
  ],
  "distro:fedora": [
@@ -1325,6 +1592,36 @@
    "free": true,
    "level": "foundation",
    "note": "Free Red Hat course introducing RPM, DNF, SELinux, systemd and Red Hat-family concepts directly relevant to Fedora."
+  },
+  {
+   "kind": "video",
+   "title": "Fedora Workstation 44: Complete Installation Tutorial for Beginners",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=kEbnZZW-iG4",
+   "level": "foundation",
+   "note": "Install Fedora Workstation 44 alongside a walkthrough of the installer.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/kEbnZZW-iG4/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How DNF Package Manager Works in Fedora 44 Workstation | Easy DNF Tutorial for Linux Users",
+   "by": "TechSolutionZ",
+   "url": "https://www.youtube.com/watch?v=6HZ3Yzv_qVE",
+   "level": "core",
+   "note": "Practice managing software with DNF on a Fedora Workstation 44 system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/6HZ3Yzv_qVE/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Fedora Silverblue vs Fedora Workstation: Which One Should You Choose?",
+   "by": "Hayes Tutorials ",
+   "url": "https://www.youtube.com/watch?v=o0NlLxZqVuc",
+   "level": "foundation",
+   "note": "Compare Workstation with Silverblue before choosing a Fedora desktop and update model.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/o0NlLxZqVuc/hqdefault.jpg"
   }
  ],
  "distro:fedora-silverblue": [
@@ -1354,6 +1651,36 @@
    "free": true,
    "level": "core",
    "note": "Reference for SELinux, Podman, Flatpak portals and Fedora desktop features shared with Silverblue."
+  },
+  {
+   "kind": "video",
+   "title": "How To Install Packages On Immutable OS Fedora Silverblue",
+   "by": "Liv4IT",
+   "url": "https://www.youtube.com/watch?v=EfEQnRb0o2s",
+   "level": "foundation",
+   "note": "See how adding software works on a Fedora Silverblue system with an immutable base.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/EfEQnRb0o2s/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Toolbox: using Silverblue for development - Debarshi Ray - Flock 2019",
+   "by": "Fedora Project",
+   "url": "https://www.youtube.com/watch?v=BGXs0W6NRBM",
+   "level": "core",
+   "note": "Use Toolbox to put development tools in a container on a Silverblue workstation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/BGXs0W6NRBM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Fedora Silverblue 38 Full Review: This is the Future",
+   "by": "Pat's Cyber Chronicles",
+   "url": "https://www.youtube.com/watch?v=XOct-OuVppU",
+   "level": "foundation",
+   "note": "Explore the Silverblue 38 desktop before trying an image-based Fedora installation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/XOct-OuVppU/hqdefault.jpg"
   }
  ],
  "distro:freebsd": [
@@ -1403,6 +1730,26 @@
    "level": "core",
    "note": "Demonstrates configuring native FreeBSD Jails for lightweight OS-level service isolation.",
    "thumb": "https://i.ytimg.com/vi/T6gYmjtry50/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to install FREEBSD 15.0 (Step-by-Step)",
+   "by": "TECHMIMIC",
+   "url": "https://www.youtube.com/watch?v=JSTFpe70tOo",
+   "level": "foundation",
+   "note": "See how the FreeBSD 15.0 installer takes a new system from boot media to first login.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/JSTFpe70tOo/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "FreeBSD 141 Review | Download, Install & Config | XFCE,KDE,Gnome + Wifi",
+   "by": "RoboNuggie",
+   "url": "https://www.youtube.com/watch?v=AQE8w4fvRoE",
+   "level": "foundation",
+   "note": "Explore desktop choices and Wi-Fi setup after installing FreeBSD.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/AQE8w4fvRoE/hqdefault.jpg"
   }
  ],
  "distro:gentoo": [
@@ -1432,6 +1779,36 @@
    "free": true,
    "level": "expert",
    "note": "Compares distribution kernels with hand-configured sources, initramfs generation and kernel upgrade workflows."
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Gentoo Linux (2026 Edition) | Full Guide",
+   "by": "tony",
+   "url": "https://www.youtube.com/watch?v=OZDyH_vu5QM",
+   "level": "foundation",
+   "note": "Work through a Gentoo installation while following the corresponding Handbook steps.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/OZDyH_vu5QM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Gentoo: A \u2102\ud835\udd60\ud835\udd5e\ud835\udd57\ud835\udd6a Install Guide",
+   "by": "DenshiVideo",
+   "url": "https://www.youtube.com/watch?v=J7W9MItUSGw",
+   "level": "foundation",
+   "note": "Follow a second approach to installing Gentoo when comparing setup choices.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/J7W9MItUSGw/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Setting up Gentoo for binary packages",
+   "by": "LinuxTechGeek",
+   "url": "https://www.youtube.com/watch?v=bG6lteFGcTo",
+   "level": "core",
+   "note": "Configure binary packages on an existing Gentoo system to reduce local compilation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/bG6lteFGcTo/hqdefault.jpg"
   }
  ],
  "distro:kali": [
@@ -1471,6 +1848,36 @@
    "level": "foundation",
    "note": "Focused crash course on Kali navigation, package management, services and basic Bash scripting.",
    "thumb": "https://i.ytimg.com/vi/lZAoFs75_cs/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Kali Linux on VirtualBox (2026) | Complete Step-by-Step Guide",
+   "by": "Ksk Royal",
+   "url": "https://www.youtube.com/watch?v=EvQLXtnb5mE",
+   "level": "foundation",
+   "note": "Create a VirtualBox guest and walk through the Kali Linux installer.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/EvQLXtnb5mE/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Kali Linux Review (XFCE) - Walkthrough of the Desktop & Updates",
+   "by": "SavvyNik",
+   "url": "https://www.youtube.com/watch?v=xcB479XdNZ4",
+   "level": "foundation",
+   "note": "Tour Kali's Xfce desktop and see how to update a fresh installation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/xcB479XdNZ4/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Raspberry Pi Kali Linux Setup with SSH & RDP",
+   "by": "ByteStryke",
+   "url": "https://www.youtube.com/watch?v=j0EJXjilAJI",
+   "level": "core",
+   "note": "Set up Kali on a Raspberry Pi and configure SSH and remote desktop access.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/j0EJXjilAJI/hqdefault.jpg"
   }
  ],
  "distro:linux-mint": [
@@ -1510,6 +1917,26 @@
    "level": "foundation",
    "note": "Step-by-step installation walkthrough from creating bootable media through partitioning and first desktop login.",
    "thumb": "https://i.ytimg.com/vi/PZZz790YnzU/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "12 Things to Do After Installing Linux Mint 22.3 | Essential Setup Guide",
+   "by": "Love Linux Mint",
+   "url": "https://www.youtube.com/watch?v=1gBKFvAjefM",
+   "level": "foundation",
+   "note": "Review common setup choices after the first boot into Linux Mint 22.3.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/1gBKFvAjefM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Delicious Desktop! Linux Mint 21.3 Review | Cinnamon Desktop",
+   "by": "Dad does digital",
+   "url": "https://www.youtube.com/watch?v=y2fNCz87N94",
+   "level": "foundation",
+   "note": "Explore Mint 21.3 through its Cinnamon desktop before trying the release yourself.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/y2fNCz87N94/hqdefault.jpg"
   }
  ],
  "distro:manjaro": [
@@ -1539,6 +1966,26 @@
    "free": true,
    "level": "foundation",
    "note": "Structured beginner lessons on shell usage, filesystems and processes to pair with Manjaro's graphical tooling."
+  },
+  {
+   "kind": "video",
+   "title": "Manjaro Linux Installation Guide for Beginners (Step by Step)",
+   "by": "PulsarTECH",
+   "url": "https://www.youtube.com/watch?v=lqRY8RGPsqg",
+   "level": "foundation",
+   "note": "Walk through a first Manjaro installation from the boot medium to the installed system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/lqRY8RGPsqg/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Manjaro Linux 22 KDE, XFCE e GNOME - Review",
+   "by": "Diolinux",
+   "url": "https://www.youtube.com/watch?v=IJXJZD6c8GA",
+   "level": "foundation",
+   "note": "Compare the KDE, Xfce and GNOME editions of Manjaro 22 before picking an image.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/IJXJZD6c8GA/hqdefault.jpg"
   }
  ],
  "distro:nixos": [
@@ -1627,6 +2074,36 @@
    "free": true,
    "level": "advanced",
    "note": "Documents how to inspect pre/post patch snapshots, reclaim space and rehearse root rollbacks safely."
+  },
+  {
+   "kind": "video",
+   "title": "openSUSE Leap 16.0 Review - Stable, Reliable and Surprisingly Good",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=szqcqDITKzs",
+   "level": "foundation",
+   "note": "Tour Leap 16.0 to see how the stable release works as a desktop system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/szqcqDITKzs/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "openSUSE Conference 2025 - Leap 16.0 Beta",
+   "by": "openSUSE",
+   "url": "https://www.youtube.com/watch?v=L7iarq2r1cM",
+   "level": "foundation",
+   "note": "Hear the openSUSE project's preview of Leap 16 for context on the release transition.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/L7iarq2r1cM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Get Started with openSUSE Leap 15.6: Installation Guide - Part 1 - Step-by-Step!",
+   "by": "The Linux Lighthouse: Your Guide to Linux",
+   "url": "https://www.youtube.com/watch?v=fq0hxOokUr4",
+   "level": "foundation",
+   "note": "Follow the installer for Leap 15.6 when working with the 15.x release series.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/fq0hxOokUr4/hqdefault.jpg"
   }
  ],
  "distro:opensuse-tumbleweed": [
@@ -1656,6 +2133,46 @@
    "free": true,
    "level": "advanced",
    "note": "Explains pre/post zypper snapshots, subvolume exclusions and booting into read-only snapshots for instant rollbacks."
+  },
+  {
+   "kind": "video",
+   "title": "OpenSUSE Tumbleweed made me reconsider rolling release distros!",
+   "by": "The Linux Experiment",
+   "url": "https://www.youtube.com/watch?v=RSaUj_Okbnw",
+   "level": "foundation",
+   "note": "Explore how Tumbleweed's rolling release works in day-to-day desktop use.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/RSaUj_Okbnw/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "OpenSUSE Tumbleweed Gaming Install Guide!",
+   "by": "LinuxNext",
+   "url": "https://www.youtube.com/watch?v=0T02xd9qVmM",
+   "level": "foundation",
+   "note": "Follow a gaming-oriented Tumbleweed installation when setting up a desktop for games.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/0T02xd9qVmM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "openSUSE Tumbleweed: Net Install and First Look",
+   "by": "OldTechBloke",
+   "url": "https://www.youtube.com/watch?v=uuWM4ViAF3M",
+   "level": "foundation",
+   "note": "Use the network installer and inspect the resulting Tumbleweed desktop.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/uuWM4ViAF3M/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "openSUSE Tumbleweed Review: Install, Test & Ranking - Is It The Ultimate Rolling Release?",
+   "by": "BenchForce",
+   "url": "https://www.youtube.com/watch?v=vNwYxfUkLr4",
+   "level": "foundation",
+   "note": "Follow a Tumbleweed installation and compare CPU, memory and disk benchmarks on the test system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/vNwYxfUkLr4/hqdefault.jpg"
   }
  ],
  "distro:parrot": [
@@ -1685,6 +2202,46 @@
    "free": true,
    "level": "foundation",
    "note": "Hands-on legal Linux security challenges to build command-line confidence inside a Parrot OS lab."
+  },
+  {
+   "kind": "video",
+   "title": "A Quick Look At Parrot OS Home Edition",
+   "by": "DistroTube",
+   "url": "https://www.youtube.com/watch?v=Z7WY6CJwA1o",
+   "level": "foundation",
+   "note": "Explore the Parrot Home Edition desktop when choosing an edition for general use.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/Z7WY6CJwA1o/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Parrot OS Review 2026: Is It Worth Using?",
+   "by": "All Things IT",
+   "url": "https://www.youtube.com/watch?v=EkXL2SWAS5g",
+   "level": "foundation",
+   "note": "Tour Parrot OS before deciding whether to try it as a daily desktop.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/EkXL2SWAS5g/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Parrot OS 7.0: Review & Surprising Performance Benchmarks",
+   "by": "BenchForce",
+   "url": "https://www.youtube.com/watch?v=nuas7XbXDRg",
+   "level": "foundation",
+   "note": "See how Parrot OS 7.0 performs in the reviewer's benchmarks.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/nuas7XbXDRg/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Parrot OS Installation Tutorial | Cyber Security Lab Setup | Hindi",
+   "by": "Shesh Chauhan IT Trainer",
+   "url": "https://www.youtube.com/watch?v=1qAhvrZyetw",
+   "level": "foundation",
+   "note": "Follow this Hindi-language walkthrough to install Parrot OS in a practice environment.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/1qAhvrZyetw/hqdefault.jpg"
   }
  ],
  "distro:pop-os": [
@@ -1705,6 +2262,46 @@
    "free": true,
    "level": "foundation",
    "note": "Overview of Pop!_OS workflow features, auto-tiling, recovery partition design and hardware-targeted ISO images."
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Pop OS (Pop!_OS) \u2013 Complete Beginner\u2019s Guide (Step-by-Step Tutorial)",
+   "by": "PulsarTECH",
+   "url": "https://www.youtube.com/watch?v=oz6TjmCEAik",
+   "level": "foundation",
+   "note": "Follow the Pop!_OS installer when setting up your first System76 Linux desktop.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/oz6TjmCEAik/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Pop!_OS 24.04 Full Review | The COSMIC Desktop is Here!",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=IOp7g7BNzRE",
+   "level": "foundation",
+   "note": "Tour the COSMIC desktop that ships with Pop!_OS 24.04.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/IOp7g7BNzRE/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Linux Pop!_OS 22 from Start to Finish + Basic Configurations [2025]",
+   "by": "Digital Scriptorium",
+   "url": "https://www.youtube.com/watch?v=1ekoWV4Li4k",
+   "level": "foundation",
+   "note": "Work through installation and basic configuration on the Pop!_OS 22 series.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/1ekoWV4Li4k/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Review of Pop!_OS 22.04",
+   "by": "DJ Ware",
+   "url": "https://www.youtube.com/watch?v=Flax6riooBg",
+   "level": "foundation",
+   "note": "Explore the Pop!_OS 22.04 desktop when working with that release.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/Flax6riooBg/hqdefault.jpg"
   }
  ],
  "distro:slackware": [
@@ -1734,6 +2331,36 @@
    "free": true,
    "level": "advanced",
    "note": "Repository and HOWTO for reading, auditing and compiling third-party software packages cleanly on Slackware."
+  },
+  {
+   "kind": "video",
+   "title": "Installing Slackware by the way",
+   "by": "Renegade Bit",
+   "url": "https://www.youtube.com/watch?v=ScMx52jlB10",
+   "level": "foundation",
+   "note": "Watch the Slackware installation workflow before trying its text-based setup.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/ScMx52jlB10/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "The Oldest Linux Distro You Can Still Use Today - Slackware",
+   "by": "ZacsTech",
+   "url": "https://www.youtube.com/watch?v=oBB-Fb6l5Ik",
+   "level": "foundation",
+   "note": "Explore Slackware's history and see how the distribution works today.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/oBB-Fb6l5Ik/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Slackware (1993 Edition)",
+   "by": "tony",
+   "url": "https://www.youtube.com/watch?v=vV_lDPFYbVg",
+   "level": "foundation",
+   "note": "Explore the 1993 Slackware installer to compare early Linux setup with a modern installation.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/vV_lDPFYbVg/hqdefault.jpg"
   }
  ],
  "distro:ubuntu": [
@@ -1773,6 +2400,36 @@
    "level": "foundation",
    "note": "Fast guide to spinning up Ubuntu VMs safely so you can rehearse installations, Netplan edits and upgrades.",
    "thumb": "https://i.ytimg.com/vi/wX75Z-4MEoM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Ubuntu 26.04 LTS \u2013 Complete Beginner's Guide",
+   "by": "Learn Linux TV",
+   "url": "https://www.youtube.com/watch?v=8kiykcnT7F4",
+   "level": "foundation",
+   "note": "Install Ubuntu 26.04 LTS using a walkthrough aimed at first-time users.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/8kiykcnT7F4/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Ubuntu 24.04: An Excellent Linux Distro",
+   "by": "ExplainingComputers",
+   "url": "https://www.youtube.com/watch?v=KNK-tmMz618",
+   "level": "foundation",
+   "note": "Tour Ubuntu 24.04 LTS to see what the release offers on the desktop.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/KNK-tmMz618/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Ubuntu \u2014 Step by Step Guide for Beginners",
+   "by": "PulsarTECH",
+   "url": "https://www.youtube.com/watch?v=0q-2RtYIdU0",
+   "level": "foundation",
+   "note": "Follow the Ubuntu installer during a first desktop setup.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/0q-2RtYIdU0/hqdefault.jpg"
   }
  ],
  "distro:void": [
@@ -1802,6 +2459,36 @@
    "free": true,
    "level": "advanced",
    "note": "Useful conceptual reference for desktop plumbing, audio and hardware setup when adapting non-systemd solutions on Void."
+  },
+  {
+   "kind": "video",
+   "title": "How to Install Void Linux (2026 Edition) | Full Guide",
+   "by": "tony",
+   "url": "https://www.youtube.com/watch?v=g0eikiFzows",
+   "level": "foundation",
+   "note": "Follow the Void Linux installer when setting up a first practice system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/g0eikiFzows/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Exploring Void Linux - A Different Kind Of Distro",
+   "by": "DistroTube",
+   "url": "https://www.youtube.com/watch?v=49jhT9SaOcQ",
+   "level": "foundation",
+   "note": "Explore the design choices that distinguish Void from other independent distributions.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/49jhT9SaOcQ/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "I Finally Tried Void Linux... Now I Get It",
+   "by": "piarsquared",
+   "url": "https://www.youtube.com/watch?v=85mx1qdGwa8",
+   "level": "foundation",
+   "note": "Explore a first-time user's experience of running Void as a desktop system.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/85mx1qdGwa8/hqdefault.jpg"
   }
  ],
  "lang:ada": [
@@ -3064,16 +3751,6 @@
    "level": "core",
    "note": "Work through array-based examples when preparing numerical data for plotting.",
    "thumb": "https://i.ytimg.com/vi/kDXv1hxCdoc/hqdefault.jpg"
-  },
-  {
-   "kind": "video",
-   "title": "Usando los m\u00f3dulos en Fortran, paso a paso",
-   "by": "Fernando Garz\u00f3n",
-   "url": "https://www.youtube.com/watch?v=G9v_o5nw8Sg",
-   "free": true,
-   "level": "core",
-   "note": "Follow the module walkthrough when sharing procedures across program units.",
-   "thumb": "https://i.ytimg.com/vi/G9v_o5nw8Sg/hqdefault.jpg"
   }
  ],
  "lang:gleam": [
@@ -5597,6 +6274,26 @@
    "level": "core",
    "note": "Learn how allocator choices enter a Zig program when it needs dynamic storage.",
    "thumb": "https://i.ytimg.com/vi/YTcRv_BNPzA/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Zig Programming Language - Beginner's Guide",
+   "by": "Coding with Tom",
+   "url": "https://www.youtube.com/watch?v=UAS0f42_3uU",
+   "level": "core",
+   "note": "Follow a first Zig programming lesson before moving on to memory management.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/UAS0f42_3uU/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "12. Error Handling in Zig | Zig Programming Language Tutorials",
+   "by": "Adebayo",
+   "url": "https://www.youtube.com/watch?v=Y7jQTujSSQs",
+   "level": "foundation",
+   "note": "Practice handling errors in Zig when a function can return either a value or an error.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/Y7jQTujSSQs/hqdefault.jpg"
   }
  ],
  "roadmap:ai-engineering": [
@@ -5919,6 +6616,36 @@
    "level": "advanced",
    "note": "Conference talk demonstrating LLVM IR, analysis passes, and building program instrumentation tools.",
    "thumb": "https://i.ytimg.com/vi/VKIv_Bkp4pk/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Introduction to Lexical Analyzer",
+   "by": "Neso Academy",
+   "url": "https://www.youtube.com/watch?v=4nx8LEGy9kI",
+   "level": "foundation",
+   "note": "Study how a lexical analyzer turns a character stream into tokens for the parser.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/4nx8LEGy9kI/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Errors and Error Recovery in Lexical Analysis",
+   "by": "Neso Academy",
+   "url": "https://www.youtube.com/watch?v=J8cFZCUdfj8",
+   "level": "core",
+   "note": "Examine lexical errors and recovery once you understand how tokenization works.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/J8cFZCUdfj8/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Compiler Design || Lecture- 2.1 || The Structure of a Compiler: Phases of Compiler (Part-1)",
+   "by": "Madana Mohana R's ICT Channel",
+   "url": "https://www.youtube.com/watch?v=mrmDvojkNHw",
+   "level": "foundation",
+   "note": "Trace the stages a compiler uses to turn source text into a target program.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/mrmDvojkNHw/hqdefault.jpg"
   }
  ],
  "roadmap:cybersecurity-defensive": [
@@ -6105,6 +6832,16 @@
    "level": "foundation",
    "note": "Quick primer on distributed commit logs, topics, partitions, and event streaming architectures.",
    "thumb": "https://i.ytimg.com/vi/uvb00oaa3k8/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Data Engineering Course for Beginners",
+   "by": "freeCodeCamp.org",
+   "url": "https://www.youtube.com/watch?v=PHsC_t0j1dU",
+   "level": "foundation",
+   "note": "Start here for an introduction to the work and tools of a data engineer.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/PHsC_t0j1dU/hqdefault.jpg"
   }
  ],
  "roadmap:data-science": [
@@ -6781,6 +7518,26 @@
    "level": "foundation",
    "note": "Concise refresher on container packaging, the foundation for reproducible ML training and serving environments.",
    "thumb": "https://i.ytimg.com/vi/Gjnup-PuquQ/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "MLOps Zoomcamp 1.1 - Introduction",
+   "by": "DataTalksClub \u2b1b",
+   "url": "https://www.youtube.com/watch?v=s0uaFZSzwfI",
+   "level": "foundation",
+   "note": "Start the Zoomcamp with an overview of how MLOps fits into a machine learning project.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/s0uaFZSzwfI/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Databricks AI Engineering: MLflow Experiment Tracking & Model Registry | Free Edition Tutorial",
+   "by": "AI Runtime",
+   "url": "https://www.youtube.com/watch?v=ZfzcehNxWhg",
+   "level": "core",
+   "note": "Track experiments and register models with MLflow in a Databricks workspace.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/ZfzcehNxWhg/hqdefault.jpg"
   }
  ],
  "roadmap:mobile": [
@@ -6917,6 +7674,26 @@
    "level": "core",
    "note": "Physical-layer-upwards series inspecting Ethernet signaling, Manchester encoding, IP headers, and TCP packets directly.",
    "thumb": "https://i.ytimg.com/vi/XaGXPObx2Gs/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "What is Subnetting? - Subnetting Mastery - Part 1 of 7",
+   "by": "Practical Networking",
+   "url": "https://www.youtube.com/watch?v=BWZ-MHIhqjM",
+   "level": "foundation",
+   "note": "Learn why an IP network is divided into subnets before calculating address ranges.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/BWZ-MHIhqjM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Networking Devices - CompTIA Network+ N10-009 - 1.2",
+   "by": "Professor Messer",
+   "url": "https://www.youtube.com/watch?v=iqjj4ZSPV08",
+   "level": "foundation",
+   "note": "Compare the roles of switches, routers and access points when tracing a network path.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/iqjj4ZSPV08/hqdefault.jpg"
   }
  ],
  "roadmap:os-internals": [
@@ -7053,6 +7830,26 @@
    "level": "foundation",
    "note": "Structured overview of test levels, boundary analysis, bug reporting, and automation fundamentals.",
    "thumb": "https://i.ytimg.com/vi/jydYq7oAtD8/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How to balance Unit, Integration, and E2E tests? (The Pyramid is NOT the answer)",
+   "by": "ivelum",
+   "url": "https://www.youtube.com/watch?v=oSqUybBlgHQ",
+   "level": "core",
+   "note": "Consider how to balance different test types when deciding where a failure should be caught.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/oSqUybBlgHQ/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Debbie O'Brien | End to End testing with Playwright | ViteConf 2023",
+   "by": "ViteConf",
+   "url": "https://www.youtube.com/watch?v=kqJSrSU9DPY",
+   "level": "core",
+   "note": "Follow a Playwright talk on testing user journeys end to end in the browser.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/kqJSrSU9DPY/hqdefault.jpg"
   }
  ],
  "roadmap:quantum-computing": [

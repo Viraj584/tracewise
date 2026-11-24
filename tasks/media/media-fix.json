@@ -1,0 +1,1147 @@
+{
+  "coa:machine-gpu": [
+    {
+      "kind": "course",
+      "title": "Parallel Computing (CS149, Fall 2022)",
+      "by": "Stanford University",
+      "url": "https://gfxcourses.stanford.edu/cs149/fall22",
+      "level": "advanced",
+      "note": "Connect CUDA thread organization to GPU hardware with the architecture lecture and parallel programming assignments.",
+      "free": true
+    },
+    {
+      "kind": "course",
+      "title": "GPU Puzzles",
+      "by": "Sasha Rush",
+      "url": "https://github.com/srush/GPU-Puzzles",
+      "level": "core",
+      "note": "Solve small CUDA puzzles to practice thread indexing, shared memory and synchronization.",
+      "free": true
+    },
+    {
+      "kind": "course",
+      "title": "OpenACC Overview Course",
+      "by": "NVIDIA",
+      "url": "https://developer.nvidia.com/openacc-overview-course",
+      "level": "core",
+      "note": "Use directives to offload a program to a GPU and profile the cost of moving data.",
+      "free": true
+    }
+  ],
+  "distro:alpine": [
+    {
+      "kind": "video",
+      "title": "How to Install and Configure Alpine Linux (2027 Edition)",
+      "by": "tony",
+      "url": "https://www.youtube.com/watch?v=NKggFBdee94",
+      "level": "foundation",
+      "note": "Install Alpine, add packages with apk and start an X session on the new system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Alpine Linux: Minimal but Mighty",
+      "by": "DJ Ware",
+      "url": "https://www.youtube.com/watch?v=c2KUd4J3w1o",
+      "level": "foundation",
+      "note": "Watch an Alpine installation in a virtual machine and examine the resource use of a minimal system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Alpine Linux Xfce: Back after 17 months!",
+      "by": "Adrien Linuxtricks",
+      "url": "https://www.youtube.com/watch?v=dg3UuIl1WWk",
+      "level": "foundation",
+      "note": "See how an Alpine installation with Xfce holds up when the reviewer returns to it.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Alpine Linux 3.18",
+      "by": "DJ Ware",
+      "url": "https://www.youtube.com/watch?v=mU3h0UXYxTA",
+      "level": "foundation",
+      "note": "Explore the Alpine 3.18 release to see what a minimal Linux environment provides.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Did you think Alpine was only terminal? Watch this",
+      "by": "Manuel Cabrera Caballero",
+      "url": "https://www.youtube.com/watch?v=J9dCdavOGzI",
+      "level": "foundation",
+      "note": "Explore Alpine as a graphical desktop when deciding whether to use it beyond the terminal.",
+      "free": true
+    }
+  ],
+  "distro:arch": [
+    {
+      "kind": "video",
+      "title": "How to Install Arch Linux in 2026 - The Complete Step-by-Step Guide",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=U8uMmsJQTZM",
+      "level": "foundation",
+      "note": "Follow a complete Arch installation from the live environment through the first boot.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "A friendly guide to Pacman on Arch Linux and Arch-based Distros",
+      "by": "Bread on Penguins",
+      "url": "https://www.youtube.com/watch?v=Napx5_6iBJ4",
+      "level": "core",
+      "note": "Practice using pacman to manage packages on an Arch system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Arch Package Management | The Definitive Pacman Guide",
+      "by": "tony",
+      "url": "https://www.youtube.com/watch?v=giKJIdhTjzc",
+      "level": "core",
+      "note": "Use this pacman walkthrough after installation to learn the Arch package workflow.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Arch Linux: Step-by-Step Guide for Beginners",
+      "by": "Ksk Royal",
+      "url": "https://www.youtube.com/watch?v=XYvCh9SF6as",
+      "level": "foundation",
+      "note": "Use this walkthrough during a first Arch installation to check each setup decision.",
+      "free": true
+    }
+  ],
+  "distro:cachyos": [
+    {
+      "kind": "video",
+      "title": "How to Install CachyOS: Complete Step-by-Step Beginners Guide",
+      "by": "Ksk Royal",
+      "url": "https://www.youtube.com/watch?v=D4M9puOm7dg",
+      "level": "foundation",
+      "note": "Follow the CachyOS installer from the boot medium through desktop setup.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Installation And First Look Of CachyOS",
+      "by": "DistroTube",
+      "url": "https://www.youtube.com/watch?v=3uITGBByyNI",
+      "level": "foundation",
+      "note": "Explore CachyOS desktop and kernel choices during an installation and first boot.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Which is the best CachyOS desktop? We put 5 different desktops to the test.",
+      "by": "HONDA 街ネット研究部",
+      "url": "https://www.youtube.com/watch?v=5Wp6hY3x7Uw",
+      "level": "foundation",
+      "note": "Compare five desktops on CachyOS before choosing one in the installer.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "CachyOS 2026 Review: Time to Switch?",
+      "by": "LinuxBTW",
+      "url": "https://www.youtube.com/watch?v=yi3RXTjJS9M",
+      "level": "foundation",
+      "note": "Tour CachyOS to see what its desktop offers before switching distributions.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install CachyOS Linux Properly (Complete Step-by-step Guide, Beginner-Friendly)",
+      "by": "Computer Surgeon",
+      "url": "https://www.youtube.com/watch?v=a0lOX7bZHh0",
+      "level": "foundation",
+      "note": "Work through the CachyOS installation screens before setting up a machine of your own.",
+      "free": true
+    }
+  ],
+  "distro:centos-stream": [
+    {
+      "kind": "video",
+      "title": "What is CentOS Stream?",
+      "by": "Red Hat",
+      "url": "https://www.youtube.com/watch?v=tjBGKXchLlA",
+      "level": "foundation",
+      "note": "Learn where CentOS Stream sits in the Red Hat Enterprise Linux development process.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "CentOS Stream 10 Installation on Proxmox | Complete Step by Step Virtual Machine Setup",
+      "by": "NLR Crew",
+      "url": "https://www.youtube.com/watch?v=rBa82S3-VJ0",
+      "level": "foundation",
+      "note": "Set up a CentOS Stream 10 guest when you want to try the distribution on Proxmox.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "CentOS Stream - a preview of RHEL, a solid base for CentOS SIGs",
+      "by": "CentOS",
+      "url": "https://www.youtube.com/watch?v=1P7xYLt7rYk",
+      "level": "core",
+      "note": "Explore how special interest groups build on Stream and how its releases relate to RHEL.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "CentOS Installation || CentOS Stream 9 Install || Step by Step Tutorial For Beginners",
+      "by": "ITBrothers",
+      "url": "https://www.youtube.com/watch?v=E4i_kwTTYqU",
+      "level": "foundation",
+      "note": "Follow the CentOS Stream 9 installer during a first server build.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "CentOS Stream changes: ROG, Konflux and more",
+      "by": "CentOS",
+      "url": "https://www.youtube.com/watch?v=1yhTvL_rk-I",
+      "level": "core",
+      "note": "Trace changes in the CentOS Stream build process once you understand its relationship to RHEL.",
+      "free": true
+    }
+  ],
+  "distro:debian": [
+    {
+      "kind": "video",
+      "title": "Debian 13: Trixie - Minimal Install HowTo",
+      "by": "Linux Renaissance",
+      "url": "https://www.youtube.com/watch?v=3C2nI87CuLg",
+      "level": "foundation",
+      "note": "Build a minimal Debian 13 system before adding your preferred services or desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Enabling and Using Debian Backports",
+      "by": "JankWare",
+      "url": "https://www.youtube.com/watch?v=80AKmSrtTDI",
+      "level": "core",
+      "note": "Enable Debian Backports when a stable system needs a newer version of a package.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Debian 12: Milestone Linux Distro",
+      "by": "ExplainingComputers",
+      "url": "https://www.youtube.com/watch?v=YRaJa-VjLGE",
+      "level": "foundation",
+      "note": "Tour Debian 12 Bookworm to see how the stable release looks and behaves on the desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How To Install Debian-Step By Step.",
+      "by": "Andrea Borman",
+      "url": "https://www.youtube.com/watch?v=tdLZejk_msI",
+      "level": "foundation",
+      "note": "Walk through the Debian installer alongside a first installation.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install LINUX DEBIAN Step by Step (Complete Beginner's Guide)",
+      "by": "Help Desk Soporte TI",
+      "url": "https://www.youtube.com/watch?v=bss5-C5VjHk",
+      "level": "foundation",
+      "note": "Use this beginner walkthrough to check the sequence of a Debian installation.",
+      "free": true
+    }
+  ],
+  "distro:endeavouros": [
+    {
+      "kind": "video",
+      "title": "EndeavourOS Explained: A Linux Distro That Makes Arch Simple",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=jvue_sMOT24",
+      "level": "foundation",
+      "note": "See how EndeavourOS packages the Arch experience for a first desktop installation.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install EndeavourOS 2025 via USB Bootable Rufus - Easy Arch Linux Setup!",
+      "by": "Technology Tutorial",
+      "url": "https://www.youtube.com/watch?v=5cdEn5h9d9k",
+      "level": "foundation",
+      "note": "Create bootable USB media with Rufus and use it to install EndeavourOS.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "EndeavourOS Titan Neo (KDE) Review - Is It Still the Best Arch Distro?",
+      "by": "NCX Tech",
+      "url": "https://www.youtube.com/watch?v=hDv5xqXaMDw",
+      "level": "foundation",
+      "note": "Tour the KDE edition of EndeavourOS Titan Neo before choosing a desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to install EndeavourOS in VirtualBox",
+      "by": "CentLinux",
+      "url": "https://www.youtube.com/watch?v=6o9QoTWGp0I",
+      "level": "foundation",
+      "note": "Try EndeavourOS in a VirtualBox guest before installing it on physical hardware.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "First Installing Steps: Why USE Endeavouros The Best Linux Distro For AVERAGE Users In 2022? (NEW!)",
+      "by": "9to5Linux",
+      "url": "https://www.youtube.com/watch?v=K_gph8Jny6Y",
+      "level": "foundation",
+      "note": "See the first steps of an EndeavourOS installation and how the distribution presents Arch to desktop users.",
+      "free": true
+    }
+  ],
+  "distro:enterprise-linux": [
+    {
+      "kind": "video",
+      "title": "Red Hat Enterprise Linux 10: What's new?",
+      "by": "Red Hat",
+      "url": "https://www.youtube.com/watch?v=9h8QwwjpR2Q",
+      "level": "foundation",
+      "note": "Review the changes in RHEL 10 before planning a new installation or upgrade.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Which Rocky Linux ISO Should You Download? Minimal Install + GUI Setup Guide (Step-by-Step)",
+      "by": "TechOps Tutorials",
+      "url": "https://www.youtube.com/watch?v=V5uaNrNMsb4",
+      "level": "foundation",
+      "note": "Compare Rocky Linux installation images before adding a graphical desktop to a minimal install.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install AlmaLinux OS: Step-by-Step Guide",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=jN9g_2mNqJ8",
+      "level": "foundation",
+      "note": "Work through the AlmaLinux installer when setting up a first enterprise Linux machine.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Complete Guide to Installing Rocky Linux 9 (Step-by-Step) - Desktop & Server Tutorial",
+      "by": "Cloud Guru",
+      "url": "https://www.youtube.com/watch?v=yjIlvgqn06E",
+      "level": "foundation",
+      "note": "Follow a Rocky Linux 9 installation with desktop and server setups in mind.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Linux Out of the Box - Rocky Linux on Ryzen 9 + RX 9060 XT",
+      "by": "NO SIGNAL",
+      "url": "https://www.youtube.com/watch?v=hX24-l-Xbzk",
+      "level": "foundation",
+      "note": "See how Rocky Linux behaves out of the box on a Ryzen system with Radeon graphics.",
+      "free": true
+    }
+  ],
+  "distro:fedora": [
+    {
+      "kind": "video",
+      "title": "Fedora Workstation 44: Complete Installation Tutorial for Beginners",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=kEbnZZW-iG4",
+      "level": "foundation",
+      "note": "Install Fedora Workstation 44 alongside a walkthrough of the installer.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How DNF Package Manager Works in Fedora 44 Workstation | Easy DNF Tutorial for Linux Users",
+      "by": "TechSolutionZ",
+      "url": "https://www.youtube.com/watch?v=6HZ3Yzv_qVE",
+      "level": "core",
+      "note": "Practice managing software with DNF on a Fedora Workstation 44 system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Fedora Silverblue vs Fedora Workstation: Which One Should You Choose?",
+      "by": "Hayes Tutorials",
+      "url": "https://www.youtube.com/watch?v=o0NlLxZqVuc",
+      "level": "foundation",
+      "note": "Compare Workstation with Silverblue before choosing a Fedora desktop and update model.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Fedora 40 y GNOME 46 es de lo MEJOR que he probado ¡me saco el sombrero!",
+      "by": "Computadoras y Sensores",
+      "url": "https://www.youtube.com/watch?v=CivjIZinykw",
+      "level": "foundation",
+      "note": "Tour Fedora 40 in Spanish to see how GNOME 46 fits into the Workstation desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Fedora Workstation 42 - How to Perform a Full Installation",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=Ivt5B5mgXTM",
+      "level": "foundation",
+      "note": "Follow the full setup process when working with Fedora Workstation 42 media.",
+      "free": true
+    }
+  ],
+  "distro:fedora-silverblue": [
+    {
+      "kind": "video",
+      "title": "Fedora Silverblue 40 Installation and Configuration Tutorial",
+      "by": "Eduardo Medina 🐧",
+      "url": "https://www.youtube.com/watch?v=jpErdcQphM0",
+      "level": "foundation",
+      "note": "Install Silverblue 40 and follow the initial configuration on a fresh system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How To Install Packages On Immutable OS Fedora Silverblue",
+      "by": "Liv4IT",
+      "url": "https://www.youtube.com/watch?v=EfEQnRb0o2s",
+      "level": "foundation",
+      "note": "See how adding software works on a Fedora Silverblue system with an immutable base.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Toolbox: using Silverblue for development - Debarshi Ray - Flock 2019",
+      "by": "Fedora Project",
+      "url": "https://www.youtube.com/watch?v=BGXs0W6NRBM",
+      "level": "core",
+      "note": "Use Toolbox to put development tools in a container on a Silverblue workstation.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "I Spent a Full Day Using Fedora Silverblue 43 -Are Immutable Linux Distros Worth It?",
+      "by": "TechSolutionZ",
+      "url": "https://www.youtube.com/watch?v=KnY7dFGewEM",
+      "level": "foundation",
+      "note": "See how Silverblue 43 handles everyday desktop tasks before adopting its update model.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Fedora Silverblue 38 Full Review: This is the Future",
+      "by": "ℙat's ₡yber ₡hronicles",
+      "url": "https://www.youtube.com/watch?v=XOct-OuVppU",
+      "level": "foundation",
+      "note": "Explore the Silverblue 38 desktop before trying an image-based Fedora installation.",
+      "free": true
+    }
+  ],
+  "distro:freebsd": [
+    {
+      "kind": "video",
+      "title": "How to install FREEBSD 15.0 (Step-by-Step)",
+      "by": "TECHMIMIC",
+      "url": "https://www.youtube.com/watch?v=JSTFpe70tOo",
+      "level": "foundation",
+      "note": "See how the FreeBSD 15.0 installer takes a new system from boot media to first login.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "FreeBSD 141 Review | Download, Install & Config | XFCE,KDE,Gnome + Wifi",
+      "by": "RoboNuggie",
+      "url": "https://www.youtube.com/watch?v=AQE8w4fvRoE",
+      "level": "foundation",
+      "note": "Explore desktop choices and Wi-Fi setup after installing FreeBSD.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Step By Step FreeBSD Installation",
+      "by": "RoboNuggie",
+      "url": "https://www.youtube.com/watch?v=VgRlPOkq07o",
+      "level": "foundation",
+      "note": "Follow a FreeBSD installation one screen at a time when setting up a practice system.",
+      "free": true
+    }
+  ],
+  "distro:gentoo": [
+    {
+      "kind": "video",
+      "title": "How to Install Gentoo Linux (2026 Edition) | Full Guide",
+      "by": "tony",
+      "url": "https://www.youtube.com/watch?v=OZDyH_vu5QM",
+      "level": "foundation",
+      "note": "Work through a Gentoo installation while following the corresponding Handbook steps.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Setting up Gentoo for binary packages",
+      "by": "LinuxTechGeek",
+      "url": "https://www.youtube.com/watch?v=bG6lteFGcTo",
+      "level": "core",
+      "note": "Configure binary packages on an existing Gentoo system to reduce local compilation.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Gentoo Portage Use Flag Management",
+      "by": "msjche",
+      "url": "https://www.youtube.com/watch?v=binT9-Knmlo",
+      "level": "core",
+      "note": "Practice managing USE flags in Portage when you need to change how a package is built.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Gentoo: A ℂ𝕠𝕞𝕗𝕪 Install Guide",
+      "by": "DenshiVideo",
+      "url": "https://www.youtube.com/watch?v=J7W9MItUSGw",
+      "level": "foundation",
+      "note": "Follow a second approach to installing Gentoo when comparing setup choices.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "USE flags en GENTOO LINUX (ESPAÑOL)",
+      "by": "hibarioath",
+      "url": "https://www.youtube.com/watch?v=RQqd6KA8kOY",
+      "level": "core",
+      "note": "Learn in Spanish how USE flags control package features on a Gentoo build.",
+      "free": true
+    }
+  ],
+  "distro:kali": [
+    {
+      "kind": "video",
+      "title": "How to Install Kali Linux on VirtualBox (2026) | Complete Step-by-Step Guide",
+      "by": "Ksk Royal",
+      "url": "https://www.youtube.com/watch?v=EvQLXtnb5mE",
+      "level": "foundation",
+      "note": "Create a VirtualBox guest and walk through the Kali Linux installer.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Kali Linux Review (XFCE) - Walkthrough of the Desktop & Updates",
+      "by": "SavvyNik",
+      "url": "https://www.youtube.com/watch?v=xcB479XdNZ4",
+      "level": "foundation",
+      "note": "Tour Kali's Xfce desktop and see how to update a fresh installation.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Raspberry Pi Kali Linux Setup with SSH & RDP",
+      "by": "ByteStryke",
+      "url": "https://www.youtube.com/watch?v=j0EJXjilAJI",
+      "level": "core",
+      "note": "Set up Kali on a Raspberry Pi and configure SSH and remote desktop access.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Step-by-Step: Setting Up Kali Linux on VMware",
+      "by": "TechWise",
+      "url": "https://www.youtube.com/watch?v=OarnZagYBNQ",
+      "level": "foundation",
+      "note": "Follow the Kali Linux setup process when VMware is your hypervisor.",
+      "free": true
+    }
+  ],
+  "distro:linux-mint": [
+    {
+      "kind": "video",
+      "title": "12 Things to Do After Installing Linux Mint 22.3 | Essential Setup Guide",
+      "by": "Love Linux Mint",
+      "url": "https://www.youtube.com/watch?v=1gBKFvAjefM",
+      "level": "foundation",
+      "note": "Review common setup choices after the first boot into Linux Mint 22.3.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Delicious Desktop! Linux Mint 21.3 Review | Cinnamon Desktop",
+      "by": "Dad does digital",
+      "url": "https://www.youtube.com/watch?v=y2fNCz87N94",
+      "level": "foundation",
+      "note": "Explore Mint 21.3 through its Cinnamon desktop before trying the release yourself.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Linux Mint - step-by-step installation guide: download, flash drive, configuration",
+      "by": "WavePC",
+      "url": "https://www.youtube.com/watch?v=0vxuafWdlPU",
+      "level": "foundation",
+      "note": "Prepare a flash drive and follow the Linux Mint installation and initial configuration.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Is Linux Mint STILL the Best Beginner Linux Distro in 2026? Honest Review & Install Guide",
+      "by": "ASK Linux",
+      "url": "https://www.youtube.com/watch?v=RErukcdeAzw",
+      "level": "foundation",
+      "note": "Preview the Mint installer and desktop from the perspective of a first-time user.",
+      "free": true
+    }
+  ],
+  "distro:manjaro": [
+    {
+      "kind": "video",
+      "title": "Manjaro Linux Installation Guide for Beginners (Step by Step)",
+      "by": "PulsarTECH",
+      "url": "https://www.youtube.com/watch?v=lqRY8RGPsqg",
+      "level": "foundation",
+      "note": "Walk through a first Manjaro installation from the boot medium to the installed system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Manjaro Linux 22 KDE, XFCE and GNOME - Review",
+      "by": "Diolinux",
+      "url": "https://www.youtube.com/watch?v=IJXJZD6c8GA",
+      "level": "foundation",
+      "note": "Compare the KDE, Xfce and GNOME editions of Manjaro 22 before picking an image.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Installing \"Manjaro Linux\" (Arch derivative) 2026 - Step-by-step including partitioning!",
+      "by": "Linux Infinite",
+      "url": "https://www.youtube.com/watch?v=nCVtnIPGFrU",
+      "level": "foundation",
+      "note": "See how disk partitioning fits into a Manjaro installation before choosing a layout.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "🆕 MANJARO 26 - Complete Step-by-Step Installation and Configuration 🔥",
+      "by": "Soplos Linux",
+      "url": "https://www.youtube.com/watch?v=4ZYiDeYVcAk",
+      "level": "foundation",
+      "note": "Follow the installation and initial configuration of a Manjaro 26 system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Manjaro Linux - The Best Linux Distribution for Beginners - Review - Installation",
+      "by": "Maxim Efimov",
+      "url": "https://www.youtube.com/watch?v=JlQlK2HjLRk",
+      "level": "foundation",
+      "note": "Preview Manjaro's installer and desktop when evaluating it as a first distribution.",
+      "free": true
+    }
+  ],
+  "distro:opensuse-leap": [
+    {
+      "kind": "video",
+      "title": "openSUSE Leap 16.0 Review - Stable, Reliable and Surprisingly Good",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=szqcqDITKzs",
+      "level": "foundation",
+      "note": "Tour Leap 16.0 to see how the stable release works as a desktop system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "openSUSE Leap 16 Part 2 - Installation #linux #opensuse",
+      "by": "Pinguin TV",
+      "url": "https://www.youtube.com/watch?v=IdIYTOU5Slg",
+      "level": "foundation",
+      "note": "Follow the Leap 16 installation screens when setting up a fresh system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Get Started with openSUSE Leap 15.6: Installation Guide - Part 1 - Step-by-Step!",
+      "by": "The Linux Lighthouse: Your Guide to Linux",
+      "url": "https://www.youtube.com/watch?v=fq0hxOokUr4",
+      "level": "foundation",
+      "note": "Follow the installer for Leap 15.6 when working with the 15.x release series.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "openSUSE Conference 2025 - Leap 16.0 Beta",
+      "by": "openSUSE",
+      "url": "https://www.youtube.com/watch?v=L7iarq2r1cM",
+      "level": "foundation",
+      "note": "Hear the openSUSE project's preview of Leap 16 for context on the release transition.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "openSUSE Leap 15.5 Review - Instalación y primeros pasos de esta excelente distro Linux",
+      "by": "Manuel Cabrera Caballero",
+      "url": "https://www.youtube.com/watch?v=AC0badBehUk",
+      "level": "foundation",
+      "note": "Follow a Spanish-language walk through the installer and first steps in Leap 15.5.",
+      "free": true
+    }
+  ],
+  "distro:opensuse-tumbleweed": [
+    {
+      "kind": "video",
+      "title": "openSUSE Tumbleweed: Net Install and First Look",
+      "by": "OldTechBloke",
+      "url": "https://www.youtube.com/watch?v=uuWM4ViAF3M",
+      "level": "foundation",
+      "note": "Use the network installer and inspect the resulting Tumbleweed desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "OpenSUSE Tumbleweed made me reconsider rolling release distros!",
+      "by": "The Linux Experiment",
+      "url": "https://www.youtube.com/watch?v=RSaUj_Okbnw",
+      "level": "foundation",
+      "note": "Explore how Tumbleweed's rolling release works in day-to-day desktop use.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "openSUSE Tumbleweed Minimal Installation with KDE Plasma, codecs, AMD VA-API HW Accel, ZRAM.",
+      "by": "Marcos Herrera Puentes",
+      "url": "https://www.youtube.com/watch?v=vVHJmi9LUOY",
+      "level": "core",
+      "note": "Build a minimal Tumbleweed KDE desktop with ZRAM and optional AMD video acceleration.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "OpenSUSE Tumbleweed Gaming Install Guide!",
+      "by": "LinuxNext",
+      "url": "https://www.youtube.com/watch?v=0T02xd9qVmM",
+      "level": "foundation",
+      "note": "Follow a gaming-oriented Tumbleweed installation when setting up a desktop for games.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "openSUSE Tumbleweed Review: Install, Test & Ranking - Is It The Ultimate Rolling Release?",
+      "by": "BenchForce",
+      "url": "https://www.youtube.com/watch?v=vNwYxfUkLr4",
+      "level": "foundation",
+      "note": "Follow a Tumbleweed installation and compare CPU, memory and disk benchmarks on the test system.",
+      "free": true
+    }
+  ],
+  "distro:parrot": [
+    {
+      "kind": "video",
+      "title": "A Quick Look At Parrot OS Home Edition",
+      "by": "DistroTube",
+      "url": "https://www.youtube.com/watch?v=Z7WY6CJwA1o",
+      "level": "foundation",
+      "note": "Explore the Parrot Home Edition desktop when choosing an edition for general use.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Parrot OS (Step-by-Step for Beginners) || Parrot Security || Mr.Hackman",
+      "by": "Mr.HackMan",
+      "url": "https://www.youtube.com/watch?v=gc6FMJtfHLo",
+      "level": "foundation",
+      "note": "Follow the Parrot OS installer during a first installation.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Parrot OS 7.0: Review & Surprising Performance Benchmarks",
+      "by": "BenchForce",
+      "url": "https://www.youtube.com/watch?v=nuas7XbXDRg",
+      "level": "foundation",
+      "note": "See how Parrot OS 7.0 performs in the reviewer's benchmarks.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Parrot OS Review 2026: Is It Worth Using?",
+      "by": "All Things IT",
+      "url": "https://www.youtube.com/watch?v=EkXL2SWAS5g",
+      "level": "foundation",
+      "note": "Tour Parrot OS before deciding whether to try it as a daily desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Parrot OS Installation Tutorial | Cyber Security Lab Setup | Hindi",
+      "by": "Shesh Chauhan IT Trainer",
+      "url": "https://www.youtube.com/watch?v=1qAhvrZyetw",
+      "level": "foundation",
+      "note": "Follow this Hindi-language walkthrough to install Parrot OS in a practice environment.",
+      "free": true
+    }
+  ],
+  "distro:pop-os": [
+    {
+      "kind": "video",
+      "title": "Pop!_OS 24.04 Full Review | The COSMIC Desktop is Here!",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=IOp7g7BNzRE",
+      "level": "foundation",
+      "note": "Tour the COSMIC desktop that ships with Pop!_OS 24.04.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Pop OS (Pop!_OS) - Complete Beginner's Guide (Step-by-Step Tutorial)",
+      "by": "PulsarTECH",
+      "url": "https://www.youtube.com/watch?v=oz6TjmCEAik",
+      "level": "foundation",
+      "note": "Follow the Pop!_OS installer when setting up your first System76 Linux desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Linux Pop!_OS 22 from Start to Finish + Basic Configurations [2025]",
+      "by": "Digital Scriptorium",
+      "url": "https://www.youtube.com/watch?v=1ekoWV4Li4k",
+      "level": "foundation",
+      "note": "Work through installation and basic configuration on the Pop!_OS 22 series.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Review of Pop!_OS 22.04",
+      "by": "DJ Ware",
+      "url": "https://www.youtube.com/watch?v=Flax6riooBg",
+      "level": "foundation",
+      "note": "Explore the Pop!_OS 22.04 desktop when working with that release.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Pop!_OS 24.04: Better than my previous distro? In-depth review",
+      "by": "Manuel Cabrera Caballero",
+      "url": "https://www.youtube.com/watch?v=727B3l7249A",
+      "level": "foundation",
+      "note": "See how Pop!_OS 24.04 handles daily desktop use from a reviewer's perspective.",
+      "free": true
+    }
+  ],
+  "distro:slackware": [
+    {
+      "kind": "video",
+      "title": "Installing Slackware by the way",
+      "by": "YouTux Channel",
+      "url": "https://www.youtube.com/watch?v=ScMx52jlB10",
+      "level": "foundation",
+      "note": "Watch the Slackware installation workflow before trying its text-based setup.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install and Compile Packages in Slackware",
+      "by": "Jorge Carnerio Informática",
+      "url": "https://www.youtube.com/watch?v=2U3Ompekigs",
+      "level": "foundation",
+      "note": "Practice installing and compiling packages once you have a working Slackware system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "The distro is LEGENDARY! - Slackware 15 - Review and Benchmarks",
+      "by": "Diolinux",
+      "url": "https://www.youtube.com/watch?v=WUxeFfXcErg",
+      "level": "foundation",
+      "note": "Tour Slackware 15 and examine the benchmarks used in this desktop review.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "The Oldest Linux Distro You Can Still Use Today - Slackware",
+      "by": "ZacsTech",
+      "url": "https://www.youtube.com/watch?v=oBB-Fb6l5Ik",
+      "level": "foundation",
+      "note": "Explore Slackware's history and see how the distribution works today.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Slackware (1993 Edition)",
+      "by": "tony",
+      "url": "https://www.youtube.com/watch?v=vV_lDPFYbVg",
+      "level": "foundation",
+      "note": "Explore the 1993 Slackware installer to compare early Linux setup with a modern installation.",
+      "free": true
+    }
+  ],
+  "distro:ubuntu": [
+    {
+      "kind": "video",
+      "title": "How to Install Ubuntu 26.04 LTS - Complete Beginner's Guide",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=8kiykcnT7F4",
+      "level": "foundation",
+      "note": "Install Ubuntu 26.04 LTS using a walkthrough aimed at first-time users.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Ubuntu 24.04: An Excellent Linux Distro",
+      "by": "ExplainingComputers",
+      "url": "https://www.youtube.com/watch?v=KNK-tmMz618",
+      "level": "foundation",
+      "note": "Tour Ubuntu 24.04 LTS to see what the release offers on the desktop.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Deploy Ubuntu Server 24.04 LTS: Step-by-Step Installation Overview",
+      "by": "Learn Linux TV",
+      "url": "https://www.youtube.com/watch?v=pln-tglFxwg",
+      "level": "foundation",
+      "note": "Work through the Ubuntu Server 24.04 LTS installer when setting up a headless machine.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Ubuntu - Step by Step Guide for Beginners",
+      "by": "PulsarTECH",
+      "url": "https://www.youtube.com/watch?v=0q-2RtYIdU0",
+      "level": "foundation",
+      "note": "Follow the Ubuntu installer during a first desktop setup.",
+      "free": true
+    }
+  ],
+  "distro:void": [
+    {
+      "kind": "video",
+      "title": "How to Install Void Linux (2026 Edition) | Full Guide",
+      "by": "tony",
+      "url": "https://www.youtube.com/watch?v=g0eikiFzows",
+      "level": "foundation",
+      "note": "Follow the Void Linux installer when setting up a first practice system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Exploring Void Linux - A Different Kind Of Distro",
+      "by": "DistroTube",
+      "url": "https://www.youtube.com/watch?v=49jhT9SaOcQ",
+      "level": "foundation",
+      "note": "Explore the design choices that distinguish Void from other independent distributions.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Can Void Linux Save a 15 Year Old Laptop in 2026?",
+      "by": "Antwny",
+      "url": "https://www.youtube.com/watch?v=-T8nASh6QaU",
+      "level": "foundation",
+      "note": "See how Void Linux runs on an older laptop before considering it for aging hardware.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "VOID LINUX | Complete Guide, Step-by-Step Setup, and Final Review",
+      "by": "HAYME TK",
+      "url": "https://www.youtube.com/watch?v=utCES85hicg",
+      "level": "foundation",
+      "note": "Work through Void Linux setup and see the reviewer's assessment of the resulting system.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "I Finally Tried Void Linux... Now I Get It",
+      "by": "piarsquared",
+      "url": "https://www.youtube.com/watch?v=85mx1qdGwa8",
+      "level": "foundation",
+      "note": "Explore a first-time user's experience of running Void as a desktop system.",
+      "free": true
+    }
+  ],
+  "lang:zig": [
+    {
+      "kind": "video",
+      "title": "Zig Programming Language - Beginner's Guide",
+      "by": "Coding with Tom",
+      "url": "https://www.youtube.com/watch?v=UAS0f42_3uU",
+      "level": "core",
+      "note": "Follow a first Zig programming lesson before moving on to memory management.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "12. Error Handling in Zig | Zig Programming Language Tutorials",
+      "by": "Adebayo",
+      "url": "https://www.youtube.com/watch?v=Y7jQTujSSQs",
+      "level": "foundation",
+      "note": "Practice handling errors in Zig when a function can return either a value or an error.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Zig in Depth: Memory Management",
+      "by": "Dude the Builder",
+      "url": "https://www.youtube.com/watch?v=I_ynVBs66Oc",
+      "level": "core",
+      "note": "Study Zig's explicit approach to memory management after writing your first programs.",
+      "free": true
+    }
+  ],
+  "roadmap:compilers": [
+    {
+      "kind": "video",
+      "title": "Compiler Design || Lecture- 2.1 || The Structure of a Compiler: Phases of Compiler (Part-1)",
+      "by": "Madana Mohana R's ICT Channel",
+      "url": "https://www.youtube.com/watch?v=mrmDvojkNHw",
+      "level": "foundation",
+      "note": "Trace the stages a compiler uses to turn source text into a target program.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Lexical Analyzer",
+      "by": "Neso Academy",
+      "url": "https://www.youtube.com/watch?v=4nx8LEGy9kI",
+      "level": "foundation",
+      "note": "Study how a lexical analyzer turns a character stream into tokens for the parser.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Compiler Design || Lecture- 16 || Top-Down Parsing: Recursive-Descent Parser",
+      "by": "Madana Mohana R's ICT Channel",
+      "url": "https://www.youtube.com/watch?v=CWQ3fDqurY0",
+      "level": "core",
+      "note": "Work through recursive-descent parsing after learning how a lexer produces tokens.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Errors and Error Recovery in Lexical Analysis",
+      "by": "Neso Academy",
+      "url": "https://www.youtube.com/watch?v=J8cFZCUdfj8",
+      "level": "core",
+      "note": "Examine lexical errors and recovery once you understand how tokenization works.",
+      "free": true
+    }
+  ],
+  "roadmap:data-engineering": [
+    {
+      "kind": "video",
+      "title": "Data Engineering Course for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=PHsC_t0j1dU",
+      "level": "foundation",
+      "note": "Start here for an introduction to the work and tools of a data engineer.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to Create a Data Warehouse from Scratch: Concepts + Star Schema in Practice",
+      "by": "DATA DT",
+      "url": "https://www.youtube.com/watch?v=XfAvGa5KsIU",
+      "level": "core",
+      "note": "Design a warehouse around a star schema to connect dimensional modeling with a concrete build.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "DE Zoomcamp Week #5 Office Hours",
+      "by": "DataTalksClub ⬛",
+      "url": "https://www.youtube.com/watch?v=Lh93tkpgEg0",
+      "level": "core",
+      "note": "Use the office-hours examples to study incremental warehouse loads and troubleshoot BigQuery jobs.",
+      "free": true
+    }
+  ],
+  "roadmap:mlops": [
+    {
+      "kind": "video",
+      "title": "MLOps Zoomcamp 1.1 - Introduction",
+      "by": "DataTalksClub ⬛",
+      "url": "https://www.youtube.com/watch?v=s0uaFZSzwfI",
+      "level": "foundation",
+      "note": "Start the Zoomcamp with an overview of how MLOps fits into a machine learning project.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Databricks AI Engineering: MLflow Experiment Tracking & Model Registry | Free Edition Tutorial",
+      "by": "AI Runtime",
+      "url": "https://www.youtube.com/watch?v=ZfzcehNxWhg",
+      "level": "core",
+      "note": "Track experiments and register models with MLflow in a Databricks workspace.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Isabel Zimmerman - Practical MLOps for better models | PyData Global 2022",
+      "by": "PyData",
+      "url": "https://www.youtube.com/watch?v=we2hoIyLGXI",
+      "level": "foundation",
+      "note": "Explore practical MLOps techniques after training a model that you need to maintain.",
+      "free": true
+    }
+  ],
+  "roadmap:networking": [
+    {
+      "kind": "video",
+      "title": "Networking Devices - CompTIA Network+ N10-009 - 1.2",
+      "by": "Professor Messer",
+      "url": "https://www.youtube.com/watch?v=iqjj4ZSPV08",
+      "level": "foundation",
+      "note": "Compare the roles of switches, routers and access points when tracing a network path.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "What is Subnetting? - Subnetting Mastery - Part 1 of 7",
+      "by": "Practical Networking",
+      "url": "https://www.youtube.com/watch?v=BWZ-MHIhqjM",
+      "level": "foundation",
+      "note": "Learn why an IP network is divided into subnets before calculating address ranges.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Supernetting, IP Aggregation, and IP Summarization -- Subnetting Mastery",
+      "by": "Practical Networking",
+      "url": "https://www.youtube.com/watch?v=Q4MArJTbUwk",
+      "level": "core",
+      "note": "Combine networks into summarized prefixes after mastering basic subnetting.",
+      "free": true
+    }
+  ],
+  "roadmap:qa-testing": [
+    {
+      "kind": "video",
+      "title": "Backend Testing Explained - Unit, Integration & E2E Tests | Full Stack Development #47",
+      "by": "SimpleTech",
+      "url": "https://www.youtube.com/watch?v=QL0p7H94OM4",
+      "level": "foundation",
+      "note": "Distinguish unit, integration and end-to-end tests when planning coverage for a backend.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "Debbie O'Brien | End to End testing with Playwright | ViteConf 2023",
+      "by": "ViteConf",
+      "url": "https://www.youtube.com/watch?v=kqJSrSU9DPY",
+      "level": "core",
+      "note": "Follow a Playwright talk on testing user journeys end to end in the browser.",
+      "free": true
+    },
+    {
+      "kind": "video",
+      "title": "How to balance Unit, Integration, and E2E tests? (The Pyramid is NOT the answer)",
+      "by": "ivelum",
+      "url": "https://www.youtube.com/watch?v=oSqUybBlgHQ",
+      "level": "core",
+      "note": "Consider how to balance different test types when deciding where a failure should be caught.",
+      "free": true
+    }
+  ]
+}

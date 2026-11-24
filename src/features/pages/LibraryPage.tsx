@@ -17,7 +17,10 @@ export default function LibraryPage() {
     books.forEach((b) => b.topics.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)))
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
   }, [])
-  const list = topic === 'all' ? books : books.filter((b) => b.topics.includes(topic))
+  const order = { foundation: 0, core: 1, advanced: 2, expert: 3 }
+  const list = (topic === 'all' ? books : books.filter((b) => b.topics.includes(topic))).toSorted(
+    (a, b) => order[a.level] - order[b.level] || a.title.localeCompare(b.title),
+  )
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">

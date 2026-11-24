@@ -17,10 +17,26 @@ export default function HomePage() {
         </p>
       </section>
 
-      <div className="hidden md:block">
-        <Board />
+      {/* Phones pan the board sideways at a readable scale instead of shrinking it to fit. */}
+      <div className="relative -mx-4 md:mx-0">
+        <div className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:overflow-visible [&::-webkit-scrollbar]:hidden">
+          <div className="min-w-[880px] px-4 md:min-w-0 md:px-0">
+            <Board />
+          </div>
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-mask md:hidden" />
       </div>
-      <Netlist />
+      <p className="mt-2 flex items-center gap-2 font-mono text-[12px] text-silk-dim md:hidden">
+        <span aria-hidden>⟷</span> Swipe sideways to follow the traces. Tap a chip to open it.
+      </p>
+      <details className="group mt-6 md:hidden [&_summary::-webkit-details-marker]:hidden">
+        <summary className="cursor-pointer list-none py-2 text-[15px] text-copper-bright">
+          <span className="inline-block transition-transform group-open:rotate-90">›</span> Every subject as a list
+        </summary>
+        <div className="mt-2">
+          <Netlist />
+        </div>
+      </details>
       <Recent />
     </div>
   )

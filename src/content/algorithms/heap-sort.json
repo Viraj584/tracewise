@@ -1,86 +1,92 @@
 {
   "id": "heap-sort",
-  "summary": "Sorts an array in place by repeatedly moving the root of a shrinking max-heap to its final position.",
-  "intuition": "A heap gives each parent a simple promise: neither child is larger. Following parent links carries that promise to the root, which must hold the overall maximum. Park that maximum at the far end and repair just the path disturbed by its replacement.",
+  "summary": "Sorts an array in place in guaranteed O(n log n) time by building a max-heap bottom-up and repeatedly swapping the root maximum into the growing sorted suffix.",
+  "intuition": "View the array as a complete binary tree where node i has children at 2i + 1 and 2i + 2, with no pointers required. In a max-heap every parent dominates both children, which guarantees the overall maximum sits at index 0. First build the heap bottom-up in linear time because half the elements are leaves and most internal nodes only sift down a step or two. Then repeatedly swap the root into the last active slot, shrink the heap by one, and sift the displaced leaf back down to restore the heap property.",
   "whenToUse": [
-    "The input supports indexed swaps and auxiliary storage is tight.",
-    "You need a worst-case O(n log n) sort even on adversarial input.",
-    "Keys may change relative order on ties without affecting the result."
+    "You need a guaranteed O(n log n) worst-case sort for n ≤ 10^6 with strict O(1) auxiliary memory.",
+    "Adversarial inputs could degrade naive quicksort to O(n²), such as in introsort's depth-limit fallback.",
+    "Stability is not required and elements live in a contiguous random-access array.",
+    "You only need the top k elements and want to stop after k extractions in O(n + k log n) time."
   ],
   "steps": [
-    "Treat the array as a complete tree with children at 2i+1 and 2i+2.",
-    "Starting at the last internal node and walking backwards, sift each parent down. Swap with its larger child until the parent dominates both.",
-    "Swap the root with the last item in the heap and exclude that last position from further repairs.",
-    "Sift the new root down within the reduced heap. Repeat until the heap has only one item."
+    "Treat indices 0 through n − 1 as a complete binary tree where node i has left child 2i + 1 and right child 2i + 2.",
+    "Write a sift-down routine on an active prefix [0, end): while the current node has a child inside end, pick the larger of its children.",
+    "If the current node is already at least as large as its larger child, stop; otherwise swap them and continue sifting from that child's index.",
+    "Build the initial max-heap bottom-up by calling sift-down on every internal node from floor(n / 2) − 1 down to 0.",
+    "For end running from n − 1 down to 1, swap a[0] with a[end] so the maximum moves into its final sorted position.",
+    "Call sift-down from index 0 on the shortened prefix [0, end) to restore the max-heap invariant, and stop once end reaches 1."
   ],
   "complexity": {
-    "best": "O(n) on equal keys",
+    "best": "O(n) when all keys are equal, O(n log n) for distinct keys",
     "average": "O(n log n)",
     "worst": "O(n log n)",
     "space": "O(1)",
-    "note": "Bottom-up heap construction costs O(n) because most nodes are near the leaves. Each subsequent root repair travels at most the height of the remaining heap."
+    "note": "Floyd's bottom-up heapify costs O(n) total work. Each of the n − 1 extractions sifts down at most O(log n) levels. Not stable and less cache-friendly than quicksort or mergesort."
   },
   "code": {
-    "python": "def heap_sort(a):\n    def sift(root, end):\n        while 2 * root + 1 < end:\n            child = 2 * root + 1\n            if child + 1 < end and a[child] < a[child + 1]:\n                child += 1\n            if a[root] >= a[child]:\n                break\n            a[root], a[child] = a[child], a[root]\n            root = child\n    for root in reversed(range(len(a) // 2)):\n        sift(root, len(a))\n    for end in range(len(a) - 1, 0, -1):\n        a[0], a[end] = a[end], a[0]\n        sift(0, end)  # sorted suffix starts at end\n\na = [3, 8, 2, 5, 1]\nheap_sort(a)\nprint(*a)",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nvoid heapSort(vector<int>& a) {\n    make_heap(a.begin(), a.end());\n    // pop_heap moves the largest into the last slot and repairs the prefix.\n    for (auto end = a.end(); end != a.begin(); --end) pop_heap(a.begin(), end);\n}\nint main() {\n    vector<int> a{3, 8, 2, 5, 1};\n    heapSort(a);\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
-    "javascript": "function heapSort(a) {\n  function sift(root, end) {\n    while (2 * root + 1 < end) {\n      let child = 2 * root + 1;\n      if (child + 1 < end && a[child + 1] > a[child]) child++;\n      if (a[root] >= a[child]) break;\n      [a[root], a[child]] = [a[child], a[root]];\n      root = child;\n    }\n  }\n  for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) sift(i, a.length);\n  for (let end = a.length - 1; end > 0; end--) {\n    [a[0], a[end]] = [a[end], a[0]];\n    sift(0, end); // exclude the sorted suffix\n  }\n}\nconst a = [3, 8, 2, 5, 1];\nheapSort(a);\nconsole.log(a.join(' '));",
-    "java": "public class Main {\n    static void sift(int[] a, int root, int end) {\n        while (root < end / 2) {\n            int child = 2 * root + 1;\n            if (child + 1 < end && a[child + 1] > a[child])\n                child++;\n            if (a[root] >= a[child])\n                break;\n            int x = a[root];\n            a[root] = a[child];\n            a[child] = x;\n            root = child;\n        }\n    }\n    static void sort(int[] a) {\n        for (int i = a.length / 2 - 1; i >= 0; i--) sift(a, i, a.length);\n        for (int end = a.length - 1; end > 0; end--) {\n            int x = a[0];\n            a[0] = a[end];\n            a[end] = x;\n            sift(a, 0, end); // end now belongs to the sorted suffix\n        }\n    }\n    public static void main(String[] args) {\n        int[] a = {3, 8, 2, 5, 1};\n        sort(a);\n        for (int i = 0; i < a.length; i++) System.out.print((i == 0 ? \"\" : \" \") + a[i]);\n        System.out.println();\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\nfunc sift(a []int, root int) {\n    for root<len(a)/2 {\n        child:=2*root+1\n        if child+1<len(a) && a[child+1]>a[child] { child++ }\n        if a[root]>=a[child] { break }\n        a[root],a[child]=a[child],a[root]\n        root=child\n    }\n}\nfunc heapSort(a []int) {\n    for i:=len(a)/2-1;i>=0;i-- { sift(a,i) }\n    for end:=len(a)-1;end>0;end-- {\n        a[0],a[end]=a[end],a[0]\n        sift(a[:end],0) // exclude the maximum just placed\n    }\n}\nfunc main() {\n    a:=[]int{3,8,2,5,1}\n    heapSort(a)\n    for i,x:=range a { if i>0 { fmt.Print(\" \") }; fmt.Print(x) }\n    fmt.Println()\n}",
-    "rust": "fn sift(a: &mut [i32], mut root: usize) {\n    while root < a.len()/2 {\n        let mut child = 2*root+1;\n        if child+1 < a.len() && a[child+1] > a[child] { child += 1; }\n        if a[root] >= a[child] { break; }\n        a.swap(root, child);\n        root = child;\n    }\n}\nfn heap_sort(a: &mut [i32]) {\n    for i in (0..a.len()/2).rev() { sift(a, i); }\n    for end in (1..a.len()).rev() {\n        a.swap(0, end);\n        sift(&mut a[..end], 0); // sorted suffix is out of reach\n    }\n}\nfn main() {\n    let mut a = [3,8,2,5,1];\n    heap_sort(&mut a);\n    println!(\"{}\", a.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+    "python": "def sift_down(a, root, end):\n    \"\"\"Restore max-heap invariant on a[0:end] starting from root.\"\"\"\n    while 2 * root + 1 < end:\n        child = 2 * root + 1\n        if child + 1 < end and a[child + 1] > a[child]:\n            child += 1  # pick the larger child\n        if a[root] >= a[child]:\n            break\n        a[root], a[child] = a[child], a[root]\n        root = child\n\ndef heap_sort(a):\n    n = len(a)\n    # Bottom-up heapify: nodes >= n // 2 are already single-node leaves.\n    for root in range(n // 2 - 1, -1, -1):\n        sift_down(a, root, n)\n    # Repeatedly park the max at a[end] and repair the shrinking prefix.\n    for end in range(n - 1, 0, -1):\n        a[0], a[end] = a[end], a[0]\n        sift_down(a, 0, end)\n\na = [19, 4, 27, 4, -3, 15, 8, 42, 1]\nheap_sort(a)\nprint(*a)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Restore max-heap invariant on a[0..end-1] starting from root.\nvoid siftDown(vector<int>& a, int root, int end) {\n    while (2 * root + 1 < end) {\n        int child = 2 * root + 1;\n        if (child + 1 < end && a[child + 1] > a[child]) ++child; // larger child\n        if (a[root] >= a[child]) break;\n        swap(a[root], a[child]);\n        root = child;\n    }\n}\n\nvoid heapSort(vector<int>& a) {\n    int n = (int)a.size();\n    // Bottom-up heapify in O(n): leaves start at index n / 2.\n    for (int root = n / 2 - 1; root >= 0; --root) siftDown(a, root, n);\n    // Move the root max to the sorted suffix [end..n-1] and repair [0..end-1].\n    for (int end = n - 1; end > 0; --end) {\n        swap(a[0], a[end]);\n        siftDown(a, 0, end);\n    }\n}\n\nint main() {\n    vector<int> a = {19, 4, 27, 4, -3, 15, 8, 42, 1};\n    heapSort(a);\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
+    "java": "public class Main {\n    // Restore max-heap invariant on a[0..end-1] starting from root.\n    static void siftDown(int[] a, int root, int end) {\n        while (root < end / 2) {\n            int child = 2 * root + 1;\n            if (child + 1 < end && a[child + 1] > a[child]) child++; // larger child\n            if (a[root] >= a[child]) break;\n            int tmp = a[root];\n            a[root] = a[child];\n            a[child] = tmp;\n            root = child;\n        }\n    }\n\n    static void heapSort(int[] a) {\n        int n = a.length;\n        // Bottom-up heapify in O(n).\n        for (int root = n / 2 - 1; root >= 0; root--) siftDown(a, root, n);\n        // Repeatedly extract the root maximum into the sorted suffix.\n        for (int end = n - 1; end > 0; end--) {\n            int tmp = a[0];\n            a[0] = a[end];\n            a[end] = tmp;\n            siftDown(a, 0, end);\n        }\n    }\n\n    public static void main(String[] args) {\n        int[] a = {19, 4, 27, 4, -3, 15, 8, 42, 1};\n        heapSort(a);\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < a.length; i++) {\n            if (i > 0) out.append(' ');\n            out.append(a[i]);\n        }\n        System.out.println(out);\n    }\n}\n",
+    "javascript": "// Restore max-heap invariant on a[0..end-1] starting from root.\nfunction siftDown(a, root, end) {\n  while (2 * root + 1 < end) {\n    let child = 2 * root + 1;\n    if (child + 1 < end && a[child + 1] > a[child]) child++; // larger child\n    if (a[root] >= a[child]) break;\n    [a[root], a[child]] = [a[child], a[root]];\n    root = child;\n  }\n}\n\nfunction heapSort(a) {\n  const n = a.length;\n  // Bottom-up heapify in O(n): indices >= Math.floor(n / 2) are leaves.\n  for (let root = Math.floor(n / 2) - 1; root >= 0; root--) {\n    siftDown(a, root, n);\n  }\n  // Move the root max into the sorted suffix and repair the prefix.\n  for (let end = n - 1; end > 0; end--) {\n    [a[0], a[end]] = [a[end], a[0]];\n    siftDown(a, 0, end);\n  }\n}\n\nconst a = [19, 4, 27, 4, -3, 15, 8, 42, 1];\nheapSort(a);\nconsole.log(a.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// siftDown restores the max-heap invariant on slice a starting at root.\nfunc siftDown(a []int, root int) {\n\tfor root < len(a)/2 {\n\t\tchild := 2*root + 1\n\t\tif child+1 < len(a) && a[child+1] > a[child] {\n\t\t\tchild++ // pick the larger child\n\t\t}\n\t\tif a[root] >= a[child] {\n\t\t\tbreak\n\t\t}\n\t\ta[root], a[child] = a[child], a[root]\n\t\troot = child\n\t}\n}\n\nfunc heapSort(a []int) {\n\t// Bottom-up heapify in O(n).\n\tfor root := len(a)/2 - 1; root >= 0; root-- {\n\t\tsiftDown(a, root)\n\t}\n\t// Swap max to the end and shrink the active heap slice.\n\tfor end := len(a) - 1; end > 0; end-- {\n\t\ta[0], a[end] = a[end], a[0]\n\t\tsiftDown(a[:end], 0)\n\t}\n}\n\nfunc main() {\n\ta := []int{19, 4, 27, 4, -3, 15, 8, 42, 1}\n\theapSort(a)\n\tparts := make([]string, len(a))\n\tfor i, x := range a {\n\t\tparts[i] = strconv.Itoa(x)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "/// Restore the max-heap invariant on `a` starting at `root`.\nfn sift_down(a: &mut [i32], mut root: usize) {\n    while root < a.len() / 2 {\n        let mut child = 2 * root + 1;\n        if child + 1 < a.len() && a[child + 1] > a[child] {\n            child += 1; // pick the larger child\n        }\n        if a[root] >= a[child] {\n            break;\n        }\n        a.swap(root, child);\n        root = child;\n    }\n}\n\nfn heap_sort(a: &mut [i32]) {\n    // Bottom-up heapify in O(n): reversing avoids underflow on empty slices.\n    for root in (0..a.len() / 2).rev() {\n        sift_down(a, root);\n    }\n    // Park each root max at `end` and repair the active prefix `a[..end]`.\n    for end in (1..a.len()).rev() {\n        a.swap(0, end);\n        sift_down(&mut a[..end], 0);\n    }\n}\n\nfn main() {\n    let mut a = [19, 4, 27, 4, -3, 15, 8, 42, 1];\n    heap_sort(&mut a);\n    let out: Vec<String> = a.iter().map(i32::to_string).collect();\n    println!(\"{}\", out.join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "heapq uses a min-heap by default. This in-place ascending sort needs a max-heap.",
-    "cpp": "pop_heap leaves the extracted item in the vector, exactly where heapsort wants it.",
-    "java": "Test root < end/2 before computing the child index to avoid overflow.",
-    "javascript": "Ordinary arithmetic preserves indices beyond the signed 32-bit shift range.",
-    "go": "Passing a[:end] to sift makes the active heap boundary explicit.",
-    "rust": "Reversing the range avoids subtracting one from an empty slice length."
+    "python": "`heapq` implements a min-heap, so an in-place ascending heapsort needs a custom max-heap `sift_down`.",
+    "cpp": "`std::make_heap` + `std::sort_heap` in `<algorithm>` implement this exact in-place max-heap sort, and `std::sort` falls back to it in introsort.",
+    "java": "Testing `root < end / 2` before computing `2 * root + 1` prevents integer overflow on huge arrays.",
+    "javascript": "No built-in heap exists; implement `siftDown` directly or use `Array.prototype.sort((a, b) => a - b)` for general sorting.",
+    "go": "Passing the subslice `a[:end]` into `siftDown` keeps the active heap boundary explicit without an extra parameter.",
+    "rust": "Using `(0..a.len() / 2).rev()` avoids `usize` underflow when `a.len() < 2`, and `BinaryHeap::into_sorted_vec` offers the stdlib equivalent."
   },
   "pitfalls": [
-    "Swapping with the smaller child leaves a larger child above the repaired path.",
-    "Repairing the full array after extraction pulls the sorted maximum back into the heap.",
-    "Building from the root downward assumes child subtrees are heaps before repairing them."
+    "Swapping with the left child without checking if the right child is larger breaks the max-heap invariant immediately.",
+    "Passing `a.length` instead of the shrinking `end` to `siftDown` pulls already-sorted maxima back into the heap.",
+    "Sifting top-down from index 0 during build assumes child subtrees are already heaps; always build bottom-up from `n / 2 - 1` down to 0.",
+    "Indexing the right child `2 * root + 2` without checking `child + 1 < end` reads past the active heap boundary.",
+    "Assuming heapsort preserves the relative order of equal keys; long-distance swaps make heapsort unstable."
   ],
   "related": [
     "binary-heap",
     "quick-sort",
+    "merge-sort",
     "selection-sort"
   ],
   "learn": [
     {
+      "kind": "watch",
+      "title": "Lecture 4: Heaps and Heap Sort",
+      "by": "MIT OpenCourseWare",
+      "part": "Watch the bottom-up build_max_heap O(n) analysis and the sortdown loop",
+      "url": "https://www.youtube.com/watch?v=B7hVxCmfPtM"
+    },
+    {
       "kind": "read",
       "title": "Priority queues",
       "by": "Princeton Algorithms",
-      "part": "Study sink-based heap construction and the sortdown trace under Heapsort.",
+      "part": "Section on Heapsort: sink-based heap construction and the sortdown trace",
       "url": "https://algs4.cs.princeton.edu/24pq/"
     },
     {
       "kind": "do",
       "title": "Binary heap",
       "by": "VisuAlgo",
-      "part": "Use Build Heap followed by Extract Max and track the replacement root.",
+      "part": "Run Create (O(N)) followed by repeated ExtractMax to watch the tree shrink",
       "url": "https://visualgo.net/en/heap"
     },
     {
       "kind": "read",
       "title": "Heap.java",
       "by": "Princeton Algorithms",
-      "part": "Match the decreasing heap size in sort to the bound passed to sink.",
+      "part": "Read `sort` and `sink` to see how 1-based indexing simplifies child arithmetic",
       "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/Heap.java"
     },
     {
       "kind": "do",
       "title": "Data structure visualizations",
       "by": "David Galles, USFCA",
-      "part": "Select Heap Sort and watch the active tree lose one leaf per extraction.",
+      "part": "Open Heap Sort and step through build-heap and each root-to-end swap",
       "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
-    },
-    {
-      "kind": "watch",
-      "title": "Lecture 4: Heaps and Heap Sort",
-      "by": "MIT OpenCourseWare",
-      "part": "Follow the bottom-up build and the repair after moving the maximum to the end.",
-      "url": "https://www.youtube.com/watch?v=B7hVxCmfPtM"
     }
   ],
   "practice": [
@@ -106,6 +112,18 @@
       "title": "Sort an Array",
       "difficulty": "medium",
       "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Top K Frequent Elements",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Merge k Sorted Lists",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
       "site": "LeetCode"
     }
   ]

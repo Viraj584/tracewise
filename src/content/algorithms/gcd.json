@@ -1,80 +1,84 @@
 {
   "id": "gcd",
-  "summary": "Computes the greatest common divisor of two nonnegative integers by repeatedly taking remainders.",
-  "intuition": "Cut a 48-unit strip into pieces of length 18. Two pieces fit, leaving 12 units. Any length that tiles both original strips must tile the leftover piece, and any length that tiles 18 and 12 can rebuild 48. The pair shrinks while its common divisors stay the same.",
+  "summary": "Finds the greatest common divisor of two integers in logarithmic steps by repeatedly replacing the pair with the divisor and remainder, and extends to compute Bézout coefficients and LCM.",
+  "intuition": "Any integer that divides both a and b must also divide the remainder a mod b, because the remainder is just a minus a whole multiple of b. Conversely, any divisor of b and a mod b rebuilds a and therefore divides both original numbers. That means replacing (a, b) with (b, a mod b) leaves the entire set of common divisors untouched while shrinking the numbers rapidly. Because every two remainder steps at least halve the larger operand, even 64-bit inputs finish in under a hundred iterations.",
   "whenToUse": [
-    "Reduce a fraction or express a ratio in lowest terms.",
-    "Test whether a step size or period divides several measurements by folding gcd across them.",
-    "Check coprimality before computing a modular inverse or combining number-theoretic constraints."
+    "Reducing fractions, ratios, or grid step vectors (dx, dy) to canonical lowest terms.",
+    "Checking coprimality (gcd == 1) before taking a modular inverse or combining congruences.",
+    "Folding gcd across n ≤ 10^5 array elements in O(n + log M) time, or computing safe LCM via a / gcd(a, b) * b.",
+    "Solving linear Diophantine equations ax + by = c with the Extended Euclidean algorithm for inputs up to 10^18."
   ],
   "steps": [
-    "Start with the pair (48,18). The second number is the current divisor.",
-    "Replace (a,b) by (b,a modulo b) using both old values.",
-    "The successive pairs are (18,12), (12,6) and (6,0). Each positive remainder is smaller than the previous divisor.",
-    "Stop before dividing by zero and return the first number. The same rule gives gcd(a,0)=a, including the convention gcd(0,0)=0."
+    "Normalise negative inputs to their absolute values if signed integers are allowed, since gcd is defined as nonnegative.",
+    "While the second value b is nonzero, compute the remainder r = a mod b and replace (a, b) with (b, r).",
+    "When b reaches zero, stop before dividing by zero and return a as the greatest common divisor (with gcd(0, 0) = 0).",
+    "To compute the least common multiple without intermediate overflow, return 0 if either operand is zero; otherwise return (a / gcd(a, b)) * b.",
+    "For the Extended Euclidean algorithm, track coefficients (x, y) alongside each remainder so a·x + b·y = g holds at termination, solving Bézout's identity."
   ],
   "complexity": {
     "best": "O(1)",
-    "worst": "O(log(min(a,b)+2))",
-    "space": "O(1)",
-    "note": "Counts word-size remainder operations. Consecutive Fibonacci numbers require the most steps for their size."
+    "average": "O(log(min(a, b)))",
+    "worst": "O(log(min(a, b)))",
+    "space": "O(1) iterative, O(log(min(a, b))) recursive",
+    "note": "Consecutive Fibonacci numbers trigger the maximum number of remainder steps (Lamé's theorem: at most ~5× the number of decimal digits of the smaller operand)."
   },
   "code": {
-    "python": "def gcd(a, b):\n    while b:\n        a, b = b, a % b  # evaluate with the old pair\n    return a\n\nprint(gcd(48, 18), gcd(18, 0))",
-    "cpp": "#include <iostream>\nunsigned gcd(unsigned a, unsigned b) {\n    while (b) {\n        unsigned remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a; // last nonzero divisor\n}\nint main() { std::cout << gcd(48,18) << ' ' << gcd(18,0) << '\\n'; }",
-    "java": "public class Main {\n    static long gcd(long a, long b) {\n        while (b != 0) {\n            long remainder = a % b; // save before overwriting a\n            a = b;\n            b = remainder;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(gcd(48,18) + \" \" + gcd(18,0));\n    }\n}",
-    "javascript": "function gcd(a, b) {\n  while (b !== 0n) {\n    [a, b] = [b, a % b]; // both expressions use the old pair\n  }\n  return a;\n}\nconsole.log(gcd(48n,18n).toString(), gcd(18n,0n).toString());",
-    "go": "package main\nimport \"fmt\"\nfunc gcd(a,b uint64) uint64 {\n    for b!=0 {\n        a,b=b,a%b // simultaneous assignment\n    }\n    return a\n}\nfunc main() { fmt.Println(gcd(48,18),gcd(18,0)) }",
-    "rust": "fn gcd(mut a: u64, mut b: u64) -> u64 {\n    while b != 0 {\n        (a,b) = (b,a%b); // preserve both old values\n    }\n    a\n}\nfn main() { println!(\"{} {}\",gcd(48,18),gcd(18,0)); }"
+    "python": "import math\n\ndef gcd(a, b):\n    \"\"\"Iterative Euclidean GCD for integers.\"\"\"\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b  # evaluate both sides with the old pair\n    return a\n\ndef lcm(a, b):\n    \"\"\"Overflow-safe LCM: divide by gcd before multiplying.\"\"\"\n    if a == 0 or b == 0:\n        return 0\n    return abs(a) // gcd(a, b) * abs(b)\n\ndef ext_gcd(a, b):\n    \"\"\"Returns (g, x, y) such that a*x + b*y == g == gcd(a, b).\"\"\"\n    old_r, r = a, b\n    old_x, x = 1, 0\n    old_y, y = 0, 1\n    while r != 0:\n        q = old_r // r\n        old_r, r = r, old_r - q * r\n        old_x, x = x, old_x - q * x\n        old_y, y = y, old_y - q * y\n    return old_r, old_x, old_y\n\narr = [48, 18, 30, 42, 12, 24]\narr_gcd = 0\nfor v in arr:\n    arr_gcd = gcd(arr_gcd, v)\n\ng, x, y = ext_gcd(240, 46)\nprint(gcd(1071, 462), gcd(18, 0), arr_gcd)\nprint(lcm(12, 18), lcm(0, 7))\nprint(g, x, y, 240 * x + 46 * y)\nprint(math.gcd(*arr))  # standard-library version\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Iterative Euclidean GCD.\nlong long gcdVal(long long a, long long b) {\n    a = llabs(a);\n    b = llabs(b);\n    while (b != 0) {\n        long long r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\n// Overflow-safe LCM: divide before multiplying.\nlong long lcmVal(long long a, long long b) {\n    if (a == 0 || b == 0) return 0;\n    return llabs(a) / gcdVal(a, b) * llabs(b);\n}\n\n// Returns {g, x, y} satisfying a*x + b*y = g.\ntuple<long long, long long, long long> extGcd(long long a, long long b) {\n    long long oldR = a, r = b;\n    long long oldX = 1, x = 0;\n    long long oldY = 0, y = 1;\n    while (r != 0) {\n        long long q = oldR / r;\n        long long nextR = oldR - q * r; oldR = r; r = nextR;\n        long long nextX = oldX - q * x; oldX = x; x = nextX;\n        long long nextY = oldY - q * y; oldY = y; y = nextY;\n    }\n    return {oldR, oldX, oldY};\n}\n\nint main() {\n    vector<long long> arr = {48, 18, 30, 42, 12, 24};\n    long long arrGcd = 0;\n    for (long long v : arr) arrGcd = gcdVal(arrGcd, v);\n\n    auto [g, x, y] = extGcd(240, 46);\n    cout << gcdVal(1071, 462) << ' ' << gcdVal(18, 0) << ' ' << arrGcd << '\\n';\n    cout << lcmVal(12, 18) << ' ' << lcmVal(0, 7) << '\\n';\n    cout << g << ' ' << x << ' ' << y << ' ' << (240 * x + 46 * y) << '\\n';\n    long long stdGcd = 0;\n    for (long long v : arr) stdGcd = std::gcd(stdGcd, v); // C++17 <numeric>\n    cout << stdGcd << '\\n';\n}\n",
+    "java": "public class Main {\n    // Iterative Euclidean GCD.\n    static long gcd(long a, long b) {\n        a = Math.abs(a);\n        b = Math.abs(b);\n        while (b != 0) {\n            long r = a % b;\n            a = b;\n            b = r;\n        }\n        return a;\n    }\n\n    // Overflow-safe LCM: divide before multiplying.\n    static long lcm(long a, long b) {\n        if (a == 0 || b == 0) return 0;\n        return Math.abs(a) / gcd(a, b) * Math.abs(b);\n    }\n\n    // Returns {g, x, y} satisfying a*x + b*y = g.\n    static long[] extGcd(long a, long b) {\n        long oldR = a, r = b;\n        long oldX = 1, x = 0;\n        long oldY = 0, y = 1;\n        while (r != 0) {\n            long q = oldR / r;\n            long nextR = oldR - q * r; oldR = r; r = nextR;\n            long nextX = oldX - q * x; oldX = x; x = nextX;\n            long nextY = oldY - q * y; oldY = y; y = nextY;\n        }\n        return new long[]{oldR, oldX, oldY};\n    }\n\n    public static void main(String[] args) {\n        long[] arr = {48, 18, 30, 42, 12, 24};\n        long arrGcd = 0;\n        for (long v : arr) arrGcd = gcd(arrGcd, v);\n\n        long[] res = extGcd(240, 46);\n        long g = res[0], x = res[1], y = res[2];\n        System.out.println(gcd(1071, 462) + \" \" + gcd(18, 0) + \" \" + arrGcd);\n        System.out.println(lcm(12, 18) + \" \" + lcm(0, 7));\n        System.out.println(g + \" \" + x + \" \" + y + \" \" + (240 * x + 46 * y));\n        System.out.println(arrGcd); // BigInteger.gcd exists for arbitrary-precision integers\n    }\n}\n",
+    "javascript": "// Iterative Euclidean GCD on BigInt (safe for 64-bit+ integers).\nfunction gcd(a, b) {\n  a = a < 0n ? -a : a;\n  b = b < 0n ? -b : b;\n  while (b !== 0n) {\n    [a, b] = [b, a % b]; // both sides evaluate with the old pair\n  }\n  return a;\n}\n\n// Overflow-safe LCM: divide before multiplying.\nfunction lcm(a, b) {\n  if (a === 0n || b === 0n) return 0n;\n  const absA = a < 0n ? -a : a;\n  const absB = b < 0n ? -b : b;\n  return (absA / gcd(absA, absB)) * absB;\n}\n\n// Returns [g, x, y] satisfying a*x + b*y = g.\nfunction extGcd(a, b) {\n  let oldR = a, r = b;\n  let oldX = 1n, x = 0n;\n  let oldY = 0n, y = 1n;\n  while (r !== 0n) {\n    const q = oldR / r;\n    [oldR, r] = [r, oldR - q * r];\n    [oldX, x] = [x, oldX - q * x];\n    [oldY, y] = [y, oldY - q * y];\n  }\n  return [oldR, oldX, oldY];\n}\n\nconst arr = [48n, 18n, 30n, 42n, 12n, 24n];\nconst arrGcd = arr.reduce((acc, v) => gcd(acc, v), 0n);\nconst [g, x, y] = extGcd(240n, 46n);\nconsole.log(`${gcd(1071n, 462n)} ${gcd(18n, 0n)} ${arrGcd}`);\nconsole.log(`${lcm(12n, 18n)} ${lcm(0n, 7n)}`);\nconsole.log(`${g} ${x} ${y} ${240n * x + 46n * y}`);\nconsole.log(`${arrGcd}`); // no built-in Math.gcd in JavaScript\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc abs64(x int64) int64 {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n\n// gcd returns the nonnegative greatest common divisor of a and b.\nfunc gcd(a, b int64) int64 {\n\ta, b = abs64(a), abs64(b)\n\tfor b != 0 {\n\t\ta, b = b, a%b // simultaneous assignment preserves old values\n\t}\n\treturn a\n}\n\n// lcm divides by gcd before multiplying to avoid intermediate overflow.\nfunc lcm(a, b int64) int64 {\n\tif a == 0 || b == 0 {\n\t\treturn 0\n\t}\n\treturn abs64(a) / gcd(a, b) * abs64(b)\n}\n\n// extGcd returns (g, x, y) satisfying a*x + b*y = g.\nfunc extGcd(a, b int64) (int64, int64, int64) {\n\toldR, r := a, b\n\toldX, x := int64(1), int64(0)\n\toldY, y := int64(0), int64(1)\n\tfor r != 0 {\n\t\tq := oldR / r\n\t\toldR, r = r, oldR-q*r\n\t\toldX, x = x, oldX-q*x\n\t\toldY, y = y, oldY-q*y\n\t}\n\treturn oldR, oldX, oldY\n}\n\nfunc main() {\n\tarr := []int64{48, 18, 30, 42, 12, 24}\n\tvar arrGcd int64\n\tfor _, v := range arr {\n\t\tarrGcd = gcd(arrGcd, v)\n\t}\n\tg, x, y := extGcd(240, 46)\n\tfmt.Println(gcd(1071, 462), gcd(18, 0), arrGcd)\n\tfmt.Println(lcm(12, 18), lcm(0, 7))\n\tfmt.Println(g, x, y, 240*x+46*y)\n\tfmt.Println(arrGcd) // math/big.Int.GCD handles arbitrary precision\n}\n",
+    "rust": "/// Iterative Euclidean GCD returning a nonnegative i64.\nfn gcd(mut a: i64, mut b: i64) -> i64 {\n    a = a.abs();\n    b = b.abs();\n    while b != 0 {\n        (a, b) = (b, a % b); // simultaneous assignment keeps old values\n    }\n    a\n}\n\n/// Overflow-safe LCM: divide by gcd before multiplying.\nfn lcm(a: i64, b: i64) -> i64 {\n    if a == 0 || b == 0 {\n        return 0;\n    }\n    a.abs() / gcd(a, b) * b.abs()\n}\n\n/// Returns (g, x, y) satisfying a * x + b * y == g.\nfn ext_gcd(a: i64, b: i64) -> (i64, i64, i64) {\n    let (mut old_r, mut r) = (a, b);\n    let (mut old_x, mut x) = (1i64, 0i64);\n    let (mut old_y, mut y) = (0i64, 1i64);\n    while r != 0 {\n        let q = old_r / r;\n        (old_r, r) = (r, old_r - q * r);\n        (old_x, x) = (x, old_x - q * x);\n        (old_y, y) = (y, old_y - q * y);\n    }\n    (old_r, old_x, old_y)\n}\n\nfn main() {\n    let arr = [48i64, 18, 30, 42, 12, 24];\n    let arr_gcd = arr.iter().fold(0i64, |acc, &v| gcd(acc, v));\n    let (g, x, y) = ext_gcd(240, 46);\n    println!(\"{} {} {}\", gcd(1071, 462), gcd(18, 0), arr_gcd);\n    println!(\"{} {}\", lcm(12, 18), lcm(0, 7));\n    println!(\"{} {} {} {}\", g, x, y, 240 * x + 46 * y);\n    println!(\"{}\", arr_gcd); // std has no built-in gcd; num-integer provides one\n}\n"
   },
   "langNotes": {
-    "python": "math.gcd also normalizes signed arguments.",
-    "cpp": "C++17 provides std::gcd in <numeric>.",
-    "java": "BigInteger.gcd handles integers wider than long.",
-    "javascript": "Keep both operands BigInt. Mixing Number and BigInt in a remainder throws.",
-    "go": "Multiple assignment expresses a Euclidean step without a temporary.",
-    "rust": "u64 states the nonnegative input contract in the signature."
+    "python": "`math.gcd` and `math.lcm` (Python 3.9+) accept any number of arguments and normalise signs automatically.",
+    "cpp": "C++17 provides `std::gcd` and `std::lcm` in `<numeric>`, though Extended Euclid must still be written by hand.",
+    "java": "`BigInteger.gcd` handles arbitrary-precision integers, while primitive `long` requires writing the 4-line loop.",
+    "javascript": "Use `BigInt` when inputs exceed 2^53 - 1; mixing `Number` and `BigInt` in `%` throws a `TypeError`.",
+    "go": "`math/big.Int.GCD` computes both GCD and Bézout coefficients for big integers; primitive `int64` uses a tiny loop.",
+    "rust": "The standard library intentionally omits `gcd`; writing it inline takes 4 lines, or use `unsigned_abs` when handling `i64::MIN`."
   },
   "pitfalls": [
-    "Taking a % b before testing b fails on the terminating step.",
-    "Sequentially assigning a=b then b=a%b discards the original dividend.",
-    "For signed inputs normalize signs carefully. The absolute value of the most negative signed word may require unsigned storage.",
-    "To form an LCM, handle zero first and divide by gcd before multiplying to reduce intermediate overflow."
+    "Computing `a * b / gcd(a, b)` for LCM overflows 64-bit integers before dividing; always divide first: `a / gcd(a, b) * b`.",
+    "Forgetting to handle `lcm(0, 0)` divides by `gcd(0, 0) = 0` and crashes.",
+    "Overwriting `a = b` before computing `b = a % b` loses the original dividend and returns `b` immediately.",
+    "Passing negative integers without taking absolute values can return a negative GCD in C++, Java, Go, JS, and Rust.",
+    "Checking `a % b` before confirming `b != 0` triggers a division-by-zero fault on the terminating step."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "GCD - Euclidean Algorithm (Method 1)",
       "url": "https://www.youtube.com/watch?v=yHwneN6zJmU",
-      "part": "Track the divisor and remainder down to the final nonzero row.",
+      "part": "Full video: follow the repeated division steps down to the last nonzero remainder",
       "by": "Neso Academy"
     },
     {
       "kind": "read",
       "title": "Euclidean algorithm",
       "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html",
-      "part": "Follow the proof that common divisors survive a remainder step, then read the Fibonacci worst case.",
+      "part": "Read the correctness proof, Lamé's Fibonacci worst case, and the binary GCD optimisation",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Extended Euclidean algorithm",
+      "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
+      "part": "Trace both the recursive and iterative coefficient updates for a·x + b·y = gcd(a, b)",
       "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "url": "https://cses.fi/book/book.pdf",
-      "part": "In Number theory, trace Euclid's algorithm under Greatest common divisor and derive the LCM formula.",
+      "part": "Chapter 21 (Number theory): Euclid's algorithm, LCM, and Diophantine equations",
       "by": "Antti Laaksonen"
-    },
-    {
-      "kind": "read",
-      "title": "Extended Euclidean algorithm",
-      "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
-      "part": "Follow how each remainder step also updates coefficients of the original pair.",
-      "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Integer math functions",
       "url": "https://docs.python.org/3/library/math.html#math.gcd",
-      "part": "Check the zero and multiple-argument conventions of math.gcd.",
+      "part": "Check the edge-case contracts for `math.gcd` and `math.lcm` with zeros and multiple arguments",
       "by": "Python documentation"
     }
   ],
@@ -86,14 +90,14 @@
       "difficulty": "easy"
     },
     {
-      "title": "X of a Kind in a Deck of Cards",
-      "url": "https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/",
+      "title": "Greatest Common Divisor of Strings",
+      "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/",
       "site": "LeetCode",
       "difficulty": "easy"
     },
     {
-      "title": "Greatest Common Divisor of Strings",
-      "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/",
+      "title": "X of a Kind in a Deck of Cards",
+      "url": "https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/",
       "site": "LeetCode",
       "difficulty": "easy"
     },
@@ -102,10 +106,23 @@
       "url": "https://leetcode.com/problems/water-and-jug-problem/",
       "site": "LeetCode",
       "difficulty": "medium"
+    },
+    {
+      "title": "Common Divisors",
+      "url": "https://cses.fi/problemset/task/1081",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Check If It Is a Good Array",
+      "url": "https://leetcode.com/problems/check-if-it-is-a-good-array/",
+      "site": "LeetCode",
+      "difficulty": "hard"
     }
   ],
   "related": [
     "modular-inverse",
-    "sieve"
+    "sieve",
+    "fast-power"
   ]
 }

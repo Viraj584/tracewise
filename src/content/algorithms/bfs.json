@@ -1,74 +1,86 @@
 {
   "id": "bfs",
-  "summary": "Find the fewest edges from a source to each reachable vertex by visiting the graph one layer at a time.",
-  "intuition": "Picture a notice spreading to every neighbour in one minute. Everyone reached in minute two hears it before anyone they inform in minute three. A first-in, first-out queue preserves that order, so the first arrival gives the shortest distance.",
+  "summary": "Finds shortest path distances and routes from a source in an unweighted graph by expanding vertices in concentric distance layers.",
+  "intuition": "Imagine dropping a stone into a pond and watching the ripple cross edges one hop per second. Every vertex at distance d is reached before any vertex at distance d + 1, so the queue always contains at most two adjacent distance layers. Because vertices are visited in non-decreasing distance order, the very first time you discover a vertex is guaranteed to be along a shortest path. Recording which vertex discovered it gives you a shortest-path tree for free.",
   "whenToUse": [
-    "Every move costs one turn and you need the minimum number of turns.",
-    "A maze or puzzle has states whose neighbours can be generated on demand.",
-    "Several sources start simultaneously and you need the distance to the nearest one."
+    "Every edge or state transition has unit cost (weight 1) and you need the minimum number of moves.",
+    "The graph or implicit state space has V + E ≤ 10^6, where linear O(V + E) traversal fits comfortably in time.",
+    "Multiple sources start at distance 0 simultaneously (multi-source BFS, such as nearest exit or rotting spread).",
+    "You need to reconstruct an actual shortest path on a grid, maze, or unweighted network."
   ],
   "steps": [
-    "Write −1 next to every vertex, then label the source 0 and enqueue it.",
-    "Remove the front vertex u and inspect its outgoing neighbours.",
-    "For each unlabelled neighbour v, record distance[u] + 1 before putting v at the back.",
-    "Continue until the queue is empty. In the example both 1 and 2 lead to 3, which receives distance 2 only once.",
-    "Read off the labels. Vertex 4 keeps −1 because no edge leads to it."
+    "Initialize dist[v] = -1 and parent[v] = -1 for every vertex, then set dist[source] = 0 and push source into a FIFO queue.",
+    "While the queue is not empty, pop the front vertex u.",
+    "For each neighbour v in the adjacency list of u, check whether dist[v] is still -1.",
+    "If v is unvisited, set dist[v] = dist[u] + 1, record parent[v] = u, and push v to the back of the queue immediately.",
+    "After the queue empties, any vertex still holding dist[v] = -1 is unreachable from the source.",
+    "To reconstruct a shortest path to a reachable target, follow parent pointers backward from target to source and reverse the collected vertices."
   ],
   "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E)",
     "worst": "O(V + E)",
     "space": "O(V)",
-    "note": "With adjacency lists, each reached vertex enters the queue once. Initialising the result touches all V vertices."
+    "note": "Each vertex is enqueued at most once and each adjacency entry is inspected once (twice for undirected edges). On a matrix graph, scanning rows raises time to O(V^2)."
   },
   "code": {
-    "python": "from collections import deque\n\ndef distances(graph, source):\n    dist = [-1] * len(graph)\n    dist[source] = 0\n    queue = deque([source])\n    while queue:\n        u = queue.popleft()\n        for v in graph[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1  # Claim the vertex before enqueueing.\n                queue.append(v)\n    return dist\n\nprint(*distances([[1, 2], [3], [3], [], []], 0))\n",
-    "cpp": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nvector<int> distances(const vector<vector<int>>& graph, int source) {\n    vector<int> dist(graph.size(), -1);\n    queue<int> pending;\n    dist[source] = 0;\n    pending.push(source);\n    while (!pending.empty()) {\n        int u = pending.front();\n        pending.pop();\n        for (int v : graph[u]) {\n            if (dist[v] != -1) continue;\n            dist[v] = dist[u] + 1;\n            pending.push(v);\n        }\n    }\n    return dist;\n}\n\nint main() {\n    auto d = distances({{1, 2}, {3}, {3}, {}, {}}, 0);\n    for (int x : d) cout << x << ' ';\n    cout << '\\n';\n}\n",
-    "java": "import java.util.*;\n\npublic class Main {\n    static int[] distances(int[][] graph, int source) {\n        int[] dist = new int[graph.length];\n        Arrays.fill(dist, -1);\n        ArrayDeque<Integer> queue = new ArrayDeque<>();\n        dist[source] = 0;\n        queue.addLast(source);\n        while (!queue.isEmpty()) {\n            int u = queue.removeFirst();\n            for (int v : graph[u]) {\n                if (dist[v] != -1) continue;\n                dist[v] = dist[u] + 1;\n                queue.addLast(v);\n            }\n        }\n        return dist;\n    }\n    public static void main(String[] args) {\n        int[][] graph = {{1, 2}, {3}, {3}, {}, {}};\n        for (int x : distances(graph, 0)) System.out.print(x + \" \");\n        System.out.println();\n    }\n}\n",
-    "javascript": "function distances(graph, source) {\n  const dist = Array(graph.length).fill(-1);\n  const queue = [source];\n  dist[source] = 0;\n  for (let head = 0; head < queue.length; head++) {\n    const u = queue[head];\n    for (const v of graph[u]) {\n      if (dist[v] !== -1) continue;\n      dist[v] = dist[u] + 1;\n      queue.push(v);\n    }\n  }\n  return dist;\n}\n\nconsole.log(distances([[1, 2], [3], [3], [], []], 0).join(' '));\n",
-    "go": "package main\n\nimport \"fmt\"\n\nfunc distances(graph [][]int, source int) []int {\n    dist := make([]int, len(graph))\n    for i := range dist { dist[i] = -1 }\n    queue := []int{source}\n    dist[source] = 0\n    for head := 0; head < len(queue); head++ {\n        u := queue[head]\n        for _, v := range graph[u] {\n            if dist[v] != -1 { continue }\n            dist[v] = dist[u] + 1\n            queue = append(queue, v)\n        }\n    }\n    return dist\n}\n\nfunc main() {\n    for _, x := range distances([][]int{{1, 2}, {3}, {3}, {}, {}}, 0) {\n        fmt.Print(x, \" \")\n    }\n    fmt.Println()\n}\n",
-    "rust": "use std::collections::VecDeque;\n\nfn distances(graph: &[Vec<usize>], source: usize) -> Vec<i32> {\n    let mut dist = vec![-1; graph.len()];\n    let mut queue = VecDeque::from([source]);\n    dist[source] = 0;\n    while let Some(u) = queue.pop_front() {\n        for &v in &graph[u] {\n            if dist[v] == -1 {\n                dist[v] = dist[u] + 1;\n                queue.push_back(v);\n            }\n        }\n    }\n    dist\n}\n\nfn main() {\n    let graph = [vec![1, 2], vec![3], vec![3], vec![], vec![]];\n    for x in distances(&graph, 0) { print!(\"{} \", x); }\n    println!();\n}\n"
+    "python": "from collections import deque\n\ndef bfs(graph, source):\n    n = len(graph)\n    dist = [-1] * n\n    parent = [-1] * n\n    dist[source] = 0\n    q = deque([source])\n    while q:\n        u = q.popleft()\n        for v in graph[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1  # mark on discovery so v is queued once\n                parent[v] = u\n                q.append(v)\n    return dist, parent\n\ndef reconstruct_path(parent, target):\n    path = []\n    cur = target\n    while cur != -1:\n        path.append(cur)\n        cur = parent[cur]\n    return path[::-1]\n\n# 8-vertex undirected graph; vertex 7 is isolated.\ngraph = [\n    [1, 2],\n    [0, 3],\n    [0, 4],\n    [1, 4, 5],\n    [2, 3, 6],\n    [3, 6],\n    [4, 5],\n    [],\n]\ndist, parent = bfs(graph, 0)\nprint(*dist)\nprint(*reconstruct_path(parent, 6))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\npair<vector<int>, vector<int>> bfs(const vector<vector<int>>& graph, int source) {\n    int n = (int)graph.size();\n    vector<int> dist(n, -1), parent(n, -1);\n    queue<int> q;\n    dist[source] = 0;\n    q.push(source);\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        for (int v : graph[u]) {\n            if (dist[v] != -1) continue;\n            dist[v] = dist[u] + 1; // mark on discovery to avoid duplicate pushes\n            parent[v] = u;\n            q.push(v);\n        }\n    }\n    return {dist, parent};\n}\n\nvector<int> reconstructPath(const vector<int>& parent, int target) {\n    vector<int> path;\n    for (int cur = target; cur != -1; cur = parent[cur]) path.push_back(cur);\n    reverse(path.begin(), path.end());\n    return path;\n}\n\nint main() {\n    vector<vector<int>> graph = {\n        {1, 2}, {0, 3}, {0, 4}, {1, 4, 5},\n        {2, 3, 6}, {3, 6}, {4, 5}, {}\n    };\n    auto [dist, parent] = bfs(graph, 0);\n    for (size_t i = 0; i < dist.size(); ++i)\n        cout << (i ? \" \" : \"\") << dist[i];\n    cout << '\\n';\n    auto path = reconstructPath(parent, 6);\n    for (size_t i = 0; i < path.size(); ++i)\n        cout << (i ? \" \" : \"\") << path[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int[][] bfs(int[][] graph, int source) {\n        int n = graph.length;\n        int[] dist = new int[n];\n        int[] parent = new int[n];\n        Arrays.fill(dist, -1);\n        Arrays.fill(parent, -1);\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        dist[source] = 0;\n        q.addLast(source);\n        while (!q.isEmpty()) {\n            int u = q.removeFirst();\n            for (int v : graph[u]) {\n                if (dist[v] != -1) continue;\n                dist[v] = dist[u] + 1; // mark on enqueue so v enters once\n                parent[v] = u;\n                q.addLast(v);\n            }\n        }\n        return new int[][] {dist, parent};\n    }\n\n    static List<Integer> reconstructPath(int[] parent, int target) {\n        List<Integer> path = new ArrayList<>();\n        for (int cur = target; cur != -1; cur = parent[cur]) path.add(cur);\n        Collections.reverse(path);\n        return path;\n    }\n\n    public static void main(String[] args) {\n        int[][] graph = {\n            {1, 2}, {0, 3}, {0, 4}, {1, 4, 5},\n            {2, 3, 6}, {3, 6}, {4, 5}, {}\n        };\n        int[][] res = bfs(graph, 0);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res[0].length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(res[0][i]);\n        }\n        System.out.println(sb);\n        List<Integer> path = reconstructPath(res[1], 6);\n        sb.setLength(0);\n        for (int i = 0; i < path.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(path.get(i));\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "function bfs(graph, source) {\n  const n = graph.length;\n  const dist = new Array(n).fill(-1);\n  const parent = new Array(n).fill(-1);\n  const q = [source];\n  dist[source] = 0;\n  for (let head = 0; head < q.length; head++) {\n    const u = q[head];\n    for (const v of graph[u]) {\n      if (dist[v] !== -1) continue;\n      dist[v] = dist[u] + 1; // mark on discovery to avoid duplicate pushes\n      parent[v] = u;\n      q.push(v);\n    }\n  }\n  return { dist, parent };\n}\n\nfunction reconstructPath(parent, target) {\n  const path = [];\n  for (let cur = target; cur !== -1; cur = parent[cur]) path.push(cur);\n  return path.reverse();\n}\n\nconst graph = [\n  [1, 2], [0, 3], [0, 4], [1, 4, 5],\n  [2, 3, 6], [3, 6], [4, 5], []\n];\nconst { dist, parent } = bfs(graph, 0);\nconsole.log(dist.join(' '));\nconsole.log(reconstructPath(parent, 6).join(' '));\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc bfs(graph [][]int, source int) ([]int, []int) {\n\tn := len(graph)\n\tdist := make([]int, n)\n\tparent := make([]int, n)\n\tfor i := range dist {\n\t\tdist[i] = -1\n\t\tparent[i] = -1\n\t}\n\tdist[source] = 0\n\tq := []int{source}\n\tfor head := 0; head < len(q); head++ {\n\t\tu := q[head]\n\t\tfor _, v := range graph[u] {\n\t\t\tif dist[v] != -1 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdist[v] = dist[u] + 1 // mark on discovery so v enters once\n\t\t\tparent[v] = u\n\t\t\tq = append(q, v)\n\t\t}\n\t}\n\treturn dist, parent\n}\n\nfunc reconstructPath(parent []int, target int) []int {\n\tvar path []int\n\tfor cur := target; cur != -1; cur = parent[cur] {\n\t\tpath = append(path, cur)\n\t}\n\tfor i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {\n\t\tpath[i], path[j] = path[j], path[i]\n\t}\n\treturn path\n}\n\nfunc printSlice(a []int) {\n\tfor i, x := range a {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(x)\n\t}\n\tfmt.Println()\n}\n\nfunc main() {\n\tgraph := [][]int{\n\t\t{1, 2}, {0, 3}, {0, 4}, {1, 4, 5},\n\t\t{2, 3, 6}, {3, 6}, {4, 5}, {},\n\t}\n\tdist, parent := bfs(graph, 0)\n\tprintSlice(dist)\n\tprintSlice(reconstructPath(parent, 6))\n}\n",
+    "rust": "use std::collections::VecDeque;\n\nfn bfs(graph: &[Vec<usize>], source: usize) -> (Vec<i32>, Vec<Option<usize>>) {\n    let n = graph.len();\n    let mut dist = vec![-1; n];\n    let mut parent = vec![None; n];\n    let mut q = VecDeque::from([source]);\n    dist[source] = 0;\n    while let Some(u) = q.pop_front() {\n        for &v in &graph[u] {\n            if dist[v] == -1 {\n                dist[v] = dist[u] + 1; // mark on discovery so v enters once\n                parent[v] = Some(u);\n                q.push_back(v);\n            }\n        }\n    }\n    (dist, parent)\n}\n\nfn reconstruct_path(parent: &[Option<usize>], target: usize) -> Vec<usize> {\n    let mut path = Vec::new();\n    let mut cur = Some(target);\n    while let Some(u) = cur {\n        path.push(u);\n        cur = parent[u];\n    }\n    path.reverse();\n    path\n}\n\nfn main() {\n    let graph = [\n        vec![1, 2], vec![0, 3], vec![0, 4], vec![1, 4, 5],\n        vec![2, 3, 6], vec![3, 6], vec![4, 5], vec![],\n    ];\n    let (dist, parent) = bfs(&graph, 0);\n    println!(\"{}\", dist.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n    let path = reconstruct_path(&parent, 6);\n    println!(\"{}\", path.iter().map(usize::to_string).collect::<Vec<_>>().join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "deque.popleft() removes the oldest vertex in constant time.",
-    "cpp": "Read queue.front() before pop(), which returns void.",
-    "java": "ArrayDeque.addLast and removeFirst make the FIFO order explicit.",
-    "javascript": "Advance a head index to avoid shifting the remaining entries.",
-    "go": "Check len(queue) each iteration because append can extend the queue.",
-    "rust": "VecDeque::pop_front returns None when the queue is exhausted."
+    "python": "Always use `collections.deque.popleft()` instead of `list.pop(0)`, which is O(n) and turns BFS quadratic.",
+    "cpp": "`std::queue::front()` reads without removing and `pop()` returns `void`; keep them paired.",
+    "java": "Prefer `ArrayDeque` over `LinkedList` for queues—it has lower memory overhead and better cache locality.",
+    "javascript": "Advance an integer `head` cursor over an array rather than calling `shift()`, which re-indexes the whole queue.",
+    "go": "Loop with `head < len(q)` rather than `range q`, because `range` evaluates the slice length only once at loop entry.",
+    "rust": "`VecDeque::pop_front` gives O(1) FIFO removal, and `Option<usize>` cleanly encodes a missing parent without signed casts."
   },
   "pitfalls": [
-    "Marking on dequeue allows both parents of vertex 3 to enqueue it.",
-    "Using 0 as the unseen marker lets a back edge rediscover the source.",
-    "Counting hops on a weighted graph can favour one expensive edge over two cheap ones.",
-    "For a shortest route, save the predecessor on first discovery. A later neighbour might be farther away."
+    "Marking vertices visited on dequeue instead of enqueue lets multiple parents push the same vertex, blowing up queue size on dense or grid graphs.",
+    "Using 0 as both the unvisited sentinel and the source distance causes back edges to rediscover the source.",
+    "Applying BFS to a graph with varying edge weights returns the fewest edges, not the cheapest path—use Dijkstra or 0-1 BFS instead.",
+    "Reconstructing a path to an unreachable target without checking `dist[target] != -1` returns a bogus one-vertex path.",
+    "Using `list.pop(0)` or `Array.shift()` makes each pop O(V), quietly turning O(V + E) BFS into O(V^2)."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Breadth-first search",
       "by": "CP-Algorithms",
-      "part": "Trace the queue in the implementation, then use the parent array to recover a path.",
+      "part": "Read the queue implementation, complexity proof, and parent-array path restoration.",
       "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
     },
     {
       "kind": "watch",
       "title": "Breadth First Search Algorithm | Shortest Path | Graph Theory",
       "by": "WilliamFiset",
-      "part": "Follow the layer expansion and pause before the path is reconstructed.",
+      "part": "Watch the layer-by-layer trace and the shortest-path reconstruction walkthrough.",
       "url": "https://www.youtube.com/watch?v=oDqjPvD54Ss"
     },
     {
       "kind": "read",
       "title": "Undirected graphs",
       "by": "Princeton Algorithms",
-      "part": "Read the breadth-first search proposition and trace BreadthFirstPaths from a single source.",
+      "part": "Read the Breadth-first search section and trace `BreadthFirstPaths`.",
       "url": "https://algs4.cs.princeton.edu/41graph/"
     },
     {
       "kind": "do",
       "title": "Graph traversal",
       "by": "VisuAlgo",
-      "part": "Run BFS from two different sources on the same graph and compare the discovery edges.",
+      "part": "Run BFS from two different sources on the same graph and compare the resulting shortest-path trees.",
       "url": "https://visualgo.net/en/dfsbfs"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "by": "Antti Laaksonen",
+      "part": "Section 12.2, Breadth-first search.",
+      "url": "https://cses.fi/book/book.pdf"
     }
   ],
   "practice": [
@@ -77,6 +89,12 @@
       "url": "https://cses.fi/problemset/task/1192",
       "site": "CSES",
       "difficulty": "easy"
+    },
+    {
+      "title": "Rotting Oranges",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "site": "LeetCode",
+      "difficulty": "medium"
     },
     {
       "title": "Message Route",
@@ -91,6 +109,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "Word Ladder",
+      "url": "https://leetcode.com/problems/word-ladder/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
       "title": "Monsters",
       "url": "https://cses.fi/problemset/task/1194",
       "site": "CSES",
@@ -100,6 +124,7 @@
   "related": [
     "dfs",
     "bipartite-check",
-    "dijkstra"
+    "dijkstra",
+    "queue-deque"
   ]
 }

@@ -1,84 +1,95 @@
 {
   "id": "bipartite-check",
-  "summary": "Assign two colours to the vertices of an undirected graph so every edge crosses between colours, or detect a conflict.",
-  "intuition": "Seat one person on team zero. Every neighbour must join team one, and their neighbours must return to team zero. If two routes force opposite assignments on the same person, following them around exposes an odd cycle.",
+  "summary": "Tests whether an undirected graph can be 2-coloured with no same-colour edge, returning a valid partition or reporting an odd-cycle conflict.",
+  "intuition": "Pick any uncoloured vertex and place it in team 0; every neighbour is immediately forced into team 1, and every neighbour of theirs is forced back into team 0. Because colours alternate with every step, the parity of the BFS layer determines every vertex's team inside a connected component. If an edge connects two vertices that ended up with the same colour, their two paths back to a common ancestor form an odd-length cycle, proving no 2-colouring can exist. Repeating from every unvisited vertex covers disconnected graphs completely.",
   "whenToUse": [
-    "Pairs of people must be separated into two teams.",
-    "You need to determine whether an undirected graph contains an odd cycle.",
-    "An input lists conflicts across several disconnected groups, including isolated vertices."
+    "Items or people with pairwise conflict constraints must be split into two conflict-free groups.",
+    "You need to test whether an undirected graph contains any odd-length cycle in O(V + E) time (V + E ≤ 10^6).",
+    "A problem asks for a maximum matching or minimum vertex cover and you first need to verify the graph is bipartite.",
+    "Variables take binary values with equality/inequality constraints (`x_u != x_v`) across disconnected components."
   ],
   "steps": [
-    "Give every vertex the marker −1 for unassigned.",
-    "Choose an unassigned vertex, give it colour 0 and enqueue it.",
-    "For each edge out of the front vertex, assign an uncoloured neighbour the opposite colour and enqueue it.",
-    "If an edge joins equal colours, return false immediately. In the example the separate triangle fails even though the first component passes.",
-    "Restart the queue at each remaining uncoloured vertex and return true once every component passes."
+    "Initialize colour[v] = -1 for every vertex to mark it unvisited.",
+    "Iterate over every vertex root from 0 to V - 1; skip any vertex that already has a colour.",
+    "Assign colour[root] = 0 and push root into a FIFO queue to start a BFS on its connected component.",
+    "Pop the front vertex u and examine each neighbour v in its adjacency list.",
+    "If v is uncoloured, assign colour[v] = 1 - colour[u] and enqueue v; if colour[v] == colour[u], abort and report that the graph is not bipartite.",
+    "If every component finishes with no conflict, return the colour array as a valid bipartition."
   ],
   "complexity": {
+    "best": "O(1)",
+    "average": "O(V + E)",
     "worst": "O(V + E)",
     "space": "O(V)",
-    "note": "The adjacency lists contain both directions of every constraint. Each vertex receives a colour once."
+    "note": "Best case returns early on the first conflicting edge; worst case inspects every vertex once and every undirected edge twice."
   },
   "code": {
-    "python": "from collections import deque\n\ndef bipartite(graph):\n    colour = [-1] * len(graph)\n    for root in range(len(graph)):\n        if colour[root] != -1:\n            continue\n        colour[root] = 0\n        queue = deque([root])\n        while queue:\n            u = queue.popleft()\n            for v in graph[u]:\n                if colour[v] == -1:\n                    colour[v] = 1 - colour[u]\n                    queue.append(v)\n                elif colour[v] == colour[u]:\n                    return False\n    return True\n\nprint(bipartite([[1], [0], [3, 4], [2, 4], [2, 3]]))",
-    "cpp": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nbool bipartite(const vector<vector<int>>& g) {\n    vector<int> colour(g.size(), -1);\n    for (size_t root = 0; root < g.size(); ++root) {\n        if (colour[root] != -1) continue;\n        queue<int> q;\n        q.push(root);\n        colour[root] = 0;\n        while (!q.empty()) {\n            int u = q.front();\n            q.pop();\n            for (int v : g[u]) {\n                if (colour[v] == colour[u]) return false;\n                if (colour[v] != -1) continue;\n                colour[v] = 1 - colour[u];\n                q.push(v);\n            }\n        }\n    }\n    return true;\n}\nint main() {\n    cout << (bipartite({{1},{0},{3,4},{2,4},{2,3}}) ? \"True\" : \"False\") << '\\n';\n}",
-    "java": "import java.util.*;\npublic class Main {\n    static boolean bipartite(int[][] g) {\n        int[] colour = new int[g.length];\n        Arrays.fill(colour, -1);\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        for (int root = 0; root < g.length; root++) {\n            if (colour[root] != -1) continue;\n            colour[root] = 0;\n            q.add(root);\n            while (!q.isEmpty()) {\n                int u = q.remove();\n                for (int v : g[u]) {\n                    if (colour[v] == colour[u]) return false;\n                    if (colour[v] != -1) continue;\n                    colour[v] = 1 - colour[u];\n                    q.add(v);\n                }\n            }\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        int[][] g = {{1},{0},{3,4},{2,4},{2,3}};\n        System.out.println(bipartite(g) ? \"True\" : \"False\");\n    }\n}",
-    "javascript": "function bipartite(g) {\n  const colour = Array(g.length).fill(-1);\n  for (let root = 0; root < g.length; root++) {\n    if (colour[root] !== -1) continue;\n    const queue = [root];\n    colour[root] = 0;\n    for (let i = 0; i < queue.length; i++) {\n      const u = queue[i];\n      for (const v of g[u]) {\n        if (colour[v] === colour[u]) return false;\n        if (colour[v] !== -1) continue;\n        colour[v] = 1 - colour[u];\n        queue.push(v);\n      }\n    }\n  }\n  return true;\n}\nconsole.log(bipartite([[1],[0],[3,4],[2,4],[2,3]]) ? 'True' : 'False');",
-    "go": "package main\nimport \"fmt\"\n\nfunc bipartite(g [][]int) bool {\n    colour := make([]int, len(g))\n    for i := range colour { colour[i] = -1 }\n    for root := range g {\n        if colour[root] != -1 { continue }\n        colour[root] = 0\n        q := []int{root}\n        for i := 0; i < len(q); i++ {\n            u := q[i]\n            for _, v := range g[u] {\n                if colour[v] == colour[u] { return false }\n                if colour[v] != -1 { continue }\n                colour[v] = 1 - colour[u]\n                q = append(q, v)\n            }\n        }\n    }\n    return true\n}\nfunc main() {\n    if bipartite([][]int{{1},{0},{3,4},{2,4},{2,3}}) {\n        fmt.Println(\"True\")\n    } else {\n        fmt.Println(\"False\")\n    }\n}",
-    "rust": "use std::collections::VecDeque;\n\nfn bipartite(g: &[Vec<usize>]) -> bool {\n    let mut colour = vec![-1; g.len()];\n    for root in 0..g.len() {\n        if colour[root] != -1 { continue; }\n        colour[root] = 0;\n        let mut q = VecDeque::from([root]);\n        while let Some(u) = q.pop_front() {\n            for &v in &g[u] {\n                if colour[v] == colour[u] { return false; }\n                if colour[v] != -1 { continue; }\n                colour[v] = 1 - colour[u];\n                q.push_back(v);\n            }\n        }\n    }\n    true\n}\nfn main() {\n    let g = [vec![1],vec![0],vec![3,4],vec![2,4],vec![2,3]];\n    println!(\"{}\", if bipartite(&g) { \"True\" } else { \"False\" });\n}"
+    "python": "from collections import deque\n\ndef bipartite_colouring(graph):\n    \"\"\"Return a 2-colouring list if graph is bipartite, else None.\"\"\"\n    n = len(graph)\n    colour = [-1] * n\n    for root in range(n):\n        if colour[root] != -1:\n            continue\n        colour[root] = 0\n        q = deque([root])\n        while q:\n            u = q.popleft()\n            for v in graph[u]:\n                if colour[v] == -1:\n                    colour[v] = 1 - colour[u]  # opposite team\n                    q.append(v)\n                elif colour[v] == colour[u]:\n                    return None                # odd cycle detected\n    return colour\n\n# Graph 1: 4-cycle (0-1-2-3-0) plus separate edge (4-5) -> bipartite\ng1 = [[1, 3], [0, 2], [1, 3], [0, 2], [5], [4]]\n# Graph 2: edge (0-1) plus odd 5-cycle (2-3-4-5-6-2) -> not bipartite\ng2 = [[1], [0], [3, 6], [2, 4], [3, 5], [4, 6], [5, 2]]\n\nc1 = bipartite_colouring(g1)\nprint(\"True\", *c1) if c1 is not None else print(\"False\")\nc2 = bipartite_colouring(g2)\nprint(\"True\", *c2) if c2 is not None else print(\"False\")\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Returns a valid 0/1 colouring, or an empty vector if an odd cycle exists.\nvector<int> bipartiteColouring(const vector<vector<int>>& g) {\n    int n = (int)g.size();\n    vector<int> colour(n, -1);\n    for (int root = 0; root < n; ++root) {\n        if (colour[root] != -1) continue;\n        queue<int> q;\n        colour[root] = 0;\n        q.push(root);\n        while (!q.empty()) {\n            int u = q.front();\n            q.pop();\n            for (int v : g[u]) {\n                if (colour[v] == colour[u]) return {}; // odd cycle conflict\n                if (colour[v] != -1) continue;\n                colour[v] = 1 - colour[u];\n                q.push(v);\n            }\n        }\n    }\n    return colour;\n}\n\nint main() {\n    vector<vector<int>> g1 = {{1, 3}, {0, 2}, {1, 3}, {0, 2}, {5}, {4}};\n    vector<vector<int>> g2 = {{1}, {0}, {3, 6}, {2, 4}, {3, 5}, {4, 6}, {5, 2}};\n    for (const auto& g : {g1, g2}) {\n        auto c = bipartiteColouring(g);\n        if (c.empty()) {\n            cout << \"False\\n\";\n        } else {\n            cout << \"True\";\n            for (int x : c) cout << ' ' << x;\n            cout << '\\n';\n        }\n    }\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int[] bipartiteColouring(int[][] g) {\n        int n = g.length;\n        int[] colour = new int[n];\n        Arrays.fill(colour, -1);\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        for (int root = 0; root < n; root++) {\n            if (colour[root] != -1) continue;\n            colour[root] = 0;\n            q.addLast(root);\n            while (!q.isEmpty()) {\n                int u = q.removeFirst();\n                for (int v : g[u]) {\n                    if (colour[v] == colour[u]) return null; // odd cycle\n                    if (colour[v] != -1) continue;\n                    colour[v] = 1 - colour[u];\n                    q.addLast(v);\n                }\n            }\n        }\n        return colour;\n    }\n\n    static void show(int[] c) {\n        if (c == null) {\n            System.out.println(\"False\");\n            return;\n        }\n        StringBuilder sb = new StringBuilder(\"True\");\n        for (int x : c) sb.append(' ').append(x);\n        System.out.println(sb);\n    }\n\n    public static void main(String[] args) {\n        int[][] g1 = {{1, 3}, {0, 2}, {1, 3}, {0, 2}, {5}, {4}};\n        int[][] g2 = {{1}, {0}, {3, 6}, {2, 4}, {3, 5}, {4, 6}, {5, 2}};\n        show(bipartiteColouring(g1));\n        show(bipartiteColouring(g2));\n    }\n}\n",
+    "javascript": "function bipartiteColouring(g) {\n  const colour = new Array(g.length).fill(-1);\n  for (let root = 0; root < g.length; root++) {\n    if (colour[root] !== -1) continue;\n    colour[root] = 0;\n    const q = [root];\n    for (let head = 0; head < q.length; head++) {\n      const u = q[head];\n      for (const v of g[u]) {\n        if (colour[v] === colour[u]) return null; // odd cycle conflict\n        if (colour[v] !== -1) continue;\n        colour[v] = 1 - colour[u];\n        q.push(v);\n      }\n    }\n  }\n  return colour;\n}\n\nconst g1 = [[1, 3], [0, 2], [1, 3], [0, 2], [5], [4]];\nconst g2 = [[1], [0], [3, 6], [2, 4], [3, 5], [4, 6], [5, 2]];\nfor (const g of [g1, g2]) {\n  const c = bipartiteColouring(g);\n  console.log(c ? 'True ' + c.join(' ') : 'False');\n}\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc bipartiteColouring(g [][]int) ([]int, bool) {\n\tcolour := make([]int, len(g))\n\tfor i := range colour {\n\t\tcolour[i] = -1\n\t}\n\tfor root := range g {\n\t\tif colour[root] != -1 {\n\t\t\tcontinue\n\t\t}\n\t\tcolour[root] = 0\n\t\tq := []int{root}\n\t\tfor head := 0; head < len(q); head++ {\n\t\t\tu := q[head]\n\t\t\tfor _, v := range g[u] {\n\t\t\t\tif colour[v] == colour[u] {\n\t\t\t\t\treturn nil, false // odd cycle conflict\n\t\t\t\t}\n\t\t\t\tif colour[v] != -1 {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tcolour[v] = 1 - colour[u]\n\t\t\t\tq = append(q, v)\n\t\t\t}\n\t\t}\n\t}\n\treturn colour, true\n}\n\nfunc show(g [][]int) {\n\tc, ok := bipartiteColouring(g)\n\tif !ok {\n\t\tfmt.Println(\"False\")\n\t\treturn\n\t}\n\tfmt.Print(\"True\")\n\tfor _, x := range c {\n\t\tfmt.Print(\" \", x)\n\t}\n\tfmt.Println()\n}\n\nfunc main() {\n\tg1 := [][]int{{1, 3}, {0, 2}, {1, 3}, {0, 2}, {5}, {4}}\n\tg2 := [][]int{{1}, {0}, {3, 6}, {2, 4}, {3, 5}, {4, 6}, {5, 2}}\n\tshow(g1)\n\tshow(g2)\n}\n",
+    "rust": "use std::collections::VecDeque;\n\nfn bipartite_colouring(g: &[Vec<usize>]) -> Option<Vec<i8>> {\n    let mut colour = vec![-1i8; g.len()];\n    for root in 0..g.len() {\n        if colour[root] != -1 {\n            continue;\n        }\n        colour[root] = 0;\n        let mut q = VecDeque::from([root]);\n        while let Some(u) = q.pop_front() {\n            for &v in &g[u] {\n                if colour[v] == colour[u] {\n                    return None; // odd cycle conflict\n                }\n                if colour[v] != -1 {\n                    continue;\n                }\n                colour[v] = 1 - colour[u];\n                q.push_back(v);\n            }\n        }\n    }\n    Some(colour)\n}\n\nfn show(g: &[Vec<usize>]) {\n    match bipartite_colouring(g) {\n        None => println!(\"False\"),\n        Some(c) => {\n            let vals: Vec<String> = c.iter().map(i8::to_string).collect();\n            println!(\"True {}\", vals.join(\" \"));\n        }\n    }\n}\n\nfn main() {\n    let g1 = [vec![1, 3], vec![0, 2], vec![1, 3], vec![0, 2], vec![5], vec![4]];\n    let g2 = [vec![1], vec![0], vec![3, 6], vec![2, 4], vec![3, 5], vec![4, 6], vec![5, 2]];\n    show(&g1);\n    show(&g2);\n}\n"
   },
   "langNotes": {
-    "python": "Use a signed marker for unseen since bool alone represents only two states.",
-    "cpp": "queue<int> holds vertices while a separate vector<int> holds their colours.",
-    "java": "Arrays.fill sets the unseen marker because Java zero-initialises arrays.",
-    "javascript": "Test colour explicitly because team zero is falsy.",
-    "go": "Use a growing head index because a range over q fixes its initial length.",
-    "rust": "Use usize for the vertex and a signed integer for the colour sentinel."
+    "python": "Return `None` rather than `[]` on failure so an empty graph still distinguishes success from conflict.",
+    "cpp": "Return `optional<vector<int>>` in production if empty graphs are valid input; `colour[v] = colour[u] ^ 1` is an idiomatic toggle.",
+    "java": "Arrays default to 0, so `Arrays.fill(colour, -1)` is mandatory before starting the component loop.",
+    "javascript": "Compare `colour[v] === -1` explicitly—colour `0` is falsy, so `!colour[v]` is a classic bug.",
+    "go": "Returning `([]int, bool)` is the idiomatic Go way to pair a partition with a validity flag.",
+    "rust": "`Option<Vec<i8>>` encodes failure cleanly in the type system while keeping the colour array compact."
   },
   "pitfalls": [
-    "Starting at vertex 0 only misses the odd cycle in the example.",
-    "Rejecting every already-coloured neighbour incorrectly rejects the return edge to a parent.",
-    "A self-loop immediately conflicts with its own endpoint. An even cycle can be coloured consistently.",
-    "For a one-way list of dislike pairs, add both adjacency entries before propagating colours."
+    "Running BFS only from vertex 0 misses odd cycles hiding in disconnected components.",
+    "Checking `if colour[v] != -1: return False` rejects valid edges back to parents or opposite-colour neighbours.",
+    "Adding conflict pairs `(u, v)` in only one direction turns an undirected constraint into a directed one and can hide conflicts.",
+    "Treating colour `0` as unvisited (or testing truthiness in Python/JavaScript) confuses uncoloured vertices with team 0.",
+    "Ignoring self-loops `u -> u` or handling them with `if v == u: continue` misses an immediate 1-cycle obstruction."
   ],
   "learn": [
-    {
-      "kind": "watch",
-      "title": "Is Graph Bipartite? - Leetcode 785 - Python",
-      "by": "NeetCodeIO",
-      "part": "Follow the two-colour assignment across disconnected components and spot the first conflicting edge.",
-      "url": "https://www.youtube.com/watch?v=mev55LTubBY"
-    },
     {
       "kind": "read",
       "title": "Bipartite graph check",
       "by": "CP-Algorithms",
-      "part": "Follow the side array through every component and examine the equality check on an already assigned neighbour.",
+      "part": "Read the BFS 2-colouring algorithm and the proof connecting bipartiteness to odd cycles.",
       "url": "https://cp-algorithms.com/graph/bipartite-check.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Is Graph Bipartite? - Leetcode 785 - Python",
+      "by": "NeetCodeIO",
+      "part": "Watch the BFS colouring trace across disconnected components and conflict detection.",
+      "url": "https://www.youtube.com/watch?v=mev55LTubBY"
     },
     {
       "kind": "read",
       "title": "Undirected graphs",
       "by": "Princeton Algorithms",
-      "part": "Find the two-colourability discussion and follow Bipartite.java to see how an odd cycle certifies failure.",
+      "part": "Read the two-colourability section and inspect `Bipartite.java`.",
       "url": "https://algs4.cs.princeton.edu/41graph/"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer’s Handbook",
       "by": "Antti Laaksonen",
-      "part": "Read the bipartiteness test in the graph traversal chapter and draw the odd-cycle obstruction.",
+      "part": "Section 12.3, Bipartiteness check in the graph traversal chapter.",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "do",
       "title": "Graph traversal",
       "by": "VisuAlgo",
-      "part": "Run the bipartite check on a triangle, then replace it with a square and compare the colours.",
+      "part": "Run the bipartite check on an odd cycle, then on an even cycle, and compare the colour assignments.",
       "url": "https://visualgo.net/en/dfsbfs"
     }
   ],
   "practice": [
+    {
+      "title": "A Bug's Life",
+      "url": "https://www.spoj.com/problems/BUGLIFE/",
+      "site": "SPOJ",
+      "difficulty": "easy"
+    },
     {
       "title": "Is Graph Bipartite?",
       "url": "https://leetcode.com/problems/is-graph-bipartite/",
@@ -98,6 +109,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "NP-Hard Problem",
+      "url": "https://codeforces.com/problemset/problem/687/A",
+      "site": "Codeforces",
+      "difficulty": "medium"
+    },
+    {
       "title": "Divide Nodes Into the Maximum Number of Groups",
       "url": "https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/",
       "site": "LeetCode",
@@ -107,6 +124,7 @@
   "related": [
     "bfs",
     "dfs",
-    "cycle-detection"
+    "cycle-detection",
+    "union-find"
   ]
 }

@@ -20,3 +20,14 @@ You write one JSON file per algorithm at `src/content/algorithms/<id>.json`, mat
 It compiles and runs your Python, JavaScript and C++ and requires identical output. Java, Go and Rust are not compiled here, so be careful with them.
 
 No installs, no git writes, no scripts that generate text from templates. Write only your own `<id>.json` files and `tasks/reports/<task-id>.md`. Do not stop to ask questions.
+
+## Deepening pass (task ids algo-deep-*)
+The listed files were written quickly and are correct but thin. Rewrite each one IN PLACE to the binary-search.json standard:
+- `code`: the standard textbook implementation a learner should memorise (Dijkstra with a binary heap and stale-entry skip, not the O(V²) matrix scan; KMP with the prefix function; segment tree with build/update/query; etc.), with comments on the subtle lines, and a meaningful example of 5–10 elements that exercises the interesting case. Use each language's idiomatic library pieces (heapq, priority_queue, PriorityQueue, container/heap, BinaryHeap). Same output in all six.
+- `steps`: describe the algorithm in general terms, not the example's numbers.
+- `intuition`: 3–4 sentences of real insight.
+- `whenToUse`: include the constraint hints (n ≤ 10^5 → O(n log n), etc.).
+- `learn`: keep the verified links, make sure there is at least one good YouTube video, and that every `part` says exactly what to read or watch.
+- `practice`: 5–7 problems easiest first.
+- `pitfalls`: 4–5 concrete bugs.
+Run the gate after each file.

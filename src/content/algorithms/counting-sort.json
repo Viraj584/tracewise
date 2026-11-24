@@ -1,85 +1,86 @@
 {
   "id": "counting-sort",
-  "summary": "Sorts integers in a narrow interval by counting occurrences and visiting the possible keys in order.",
-  "intuition": "If exam scores range from 0 to 100, a tally beside each score already describes the sorted scores. Shifting the smallest key to bucket zero gives the same trick for negative values. For records with payloads, cumulative tallies tell you exactly where each group should start.",
+  "summary": "Stably sorts records with integer keys in a bounded range in O(n + k) linear time using frequency counts and cumulative prefix sums.",
+  "intuition": "Comparison sorts cannot beat O(n log n) because each comparison reveals at most one bit of order, but integer keys from a small interval carry their exact rank directly. Count how many items have each key (shifted by the minimum so negative keys map to index 0), then turn those counts into prefix sums so `count[key]` records the ending position of that key's block in the sorted output. Walking the original array from right to left and placing each item at `--count[key]` puts every record into its exact slot while preserving the relative order of equal keys. That stability is what makes counting sort the engine inside radix sort.",
   "whenToUse": [
-    "The span k = maximum − minimum + 1 fits in memory and is comparable to n.",
-    "The keys are discrete integers, or labels with a known order and a dense encoding.",
-    "You need sorted scalar keys or a stable distribution step for sorting records by digits."
+    "Keys are integers in a narrow span k = max - min + 1 ≤ 10^6 where O(n + k) beats O(n log n) comparison sorting.",
+    "You need a stable linear-time pass over records with payloads (for example, as the digit pass inside LSD radix sort or suffix array construction).",
+    "Input values are small bounded scores, ages, ASCII/byte values (k = 256), or coordinate-compressed ranks.",
+    "You want to break the O(n log n) comparison lower bound when n is large (n ≤ 10^6) and k = O(n)."
   ],
   "steps": [
-    "Return an empty result for an empty input. Otherwise find the minimum and maximum.",
-    "Allocate one zero counter per possible key and increment bucket x − minimum for each x.",
-    "Visit the buckets in increasing order. For each count, emit that many copies of minimum + bucket index.",
-    "For [3, −1, 3, 0], the buckets for −1 through 3 hold [1, 1, 0, 0, 2]. Reading them gives [−1, 0, 3, 3].",
-    "For records, turn counts into starting offsets with an exclusive prefix sum. Scan records left to right, placing each at its key's next offset and advancing that offset."
+    "If the input is empty, return an empty array; otherwise scan once to find the minimum key lo and maximum key hi.",
+    "Allocate a zero-initialized count array of length k = hi - lo + 1 and increment count[item.key - lo] for every item.",
+    "Convert count into an inclusive prefix-sum array by setting count[i] += count[i - 1] for i from 1 to k - 1, so count[b] holds the number of items with shifted key <= b.",
+    "Allocate an output array of length n and iterate through the input array from right to left (index n - 1 down to 0).",
+    "For each item, compute its bucket b = item.key - lo, decrement count[b] by 1, and place the item at output[count[b]].",
+    "Because equal keys are placed from the back of their block moving leftward as we scan right to left, their original order is preserved."
   ],
   "complexity": {
+    "best": "O(n + k)",
+    "average": "O(n + k)",
     "worst": "O(n + k)",
-    "space": "O(k) counters plus O(n) returned output",
-    "note": "A pair of keys a billion units apart would require a billion counters even when n is two."
+    "space": "O(n + k)",
+    "note": "Here k = max - min + 1 is the key range. Counting sort is stable, non-comparative, and out-of-place; it is impractical when k >> n."
   },
   "code": {
-    "python": "def counting_sort(values):\n    if not values:\n        return []\n    low = min(values)\n    counts = [0] * (max(values) - low + 1)\n    for x in values:\n        counts[x - low] += 1  # translate the minimum to zero\n    return [low + i for i, count in enumerate(counts) for _ in range(count)]\n\nprint(*counting_sort([3, -1, 3, 0]))",
-    "javascript": "function countingSort(values) {\n  if (!values.length) return [];\n  let low = values[0], high = low;\n  for (const x of values) {\n    low = Math.min(low, x);\n    high = Math.max(high, x);\n  }\n  const counts = Array(high - low + 1).fill(0);\n  for (const x of values) counts[x - low]++;\n  const sorted = [];\n  counts.forEach((count, i) => {\n    for (let j = 0; j < count; j++) sorted.push(low + i);\n  });\n  return sorted;\n}\nconsole.log(countingSort([3, -1, 3, 0]).join(' '));",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nvector<int> countingSort(const vector<int>& a) {\n    if (a.empty())\n        return {};\n    auto [lo, hi] = minmax_element(a.begin(), a.end());\n    long long low = *lo;  // widen before subtracting\n    vector<size_t> counts(*hi - low + 1);\n    for (int x : a) ++counts[x - low];\n    vector<int> result;\n    for (size_t i = 0; i < counts.size(); ++i)\n        result.insert(result.end(), counts[i], int(low + static_cast<long long>(i)));\n    return result;\n}\nint main() {\n    auto a = countingSort({3, -1, 3, 0});\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static int[] countingSort(int[] a) {\n        if (a.length == 0)\n            return new int[0];\n        int low = Arrays.stream(a).min().getAsInt();\n        int high = Arrays.stream(a).max().getAsInt();\n        int[] counts = new int[Math.toIntExact((long) high - low + 1)];\n        for (int x : a) counts[x - low]++;\n        int[] result = new int[a.length];\n        int pos = 0;\n        for (int i = 0; i < counts.length; i++)\n            for (int j = 0; j < counts[i]; j++) result[pos++] = low + i;\n        return result;\n    }\n    public static void main(String[] args) {\n        int[] a = countingSort(new int[] {3, -1, 3, 0});\n        for (int i = 0; i < a.length; i++) System.out.print((i == 0 ? \"\" : \" \") + a[i]);\n        System.out.println();\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\nfunc countingSort(a []int) []int {\n    if len(a)==0 { return nil }\n    low,high:=a[0],a[0]\n    for _,x:=range a {\n        if x<low { low=x }\n        if x>high { high=x }\n    }\n    counts:=make([]int,high-low+1) // assumes a narrow key span\n    for _,x:=range a { counts[x-low]++ }\n    result:=make([]int,0,len(a))\n    for i,count:=range counts {\n        for j:=0;j<count;j++ { result=append(result,low+i) }\n    }\n    return result\n}\nfunc main() {\n    for i,x:=range countingSort([]int{3,-1,3,0}) {\n        if i>0 { fmt.Print(\" \") }; fmt.Print(x)\n    }\n    fmt.Println()\n}",
-    "rust": "fn counting_sort(a: &[i32]) -> Vec<i32> {\n    if a.is_empty() { return Vec::new(); }\n    let low = i64::from(*a.iter().min().unwrap());\n    let high = i64::from(*a.iter().max().unwrap());\n    let mut counts = vec![0usize; (high-low+1) as usize];\n    for &x in a { counts[(i64::from(x)-low) as usize] += 1; }\n    let mut out = Vec::with_capacity(a.len());\n    for (i, count) in counts.into_iter().enumerate() {\n        for _ in 0..count { out.push((low+i as i64) as i32); }\n    }\n    out\n}\nfn main() {\n    let a = counting_sort(&[3,-1,3,0]);\n    println!(\"{}\", a.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+    "python": "def counting_sort(items):\n    \"\"\"Stable counting sort on (key, label) pairs supporting negative keys.\"\"\"\n    if not items:\n        return []\n    lo = min(k for k, _ in items)\n    hi = max(k for k, _ in items)\n    k = hi - lo + 1\n\n    count = [0] * k\n    for key, _ in items:\n        count[key - lo] += 1\n    for i in range(1, k):\n        count[i] += count[i - 1]  # prefix sum: end position of each key block\n\n    out = [None] * len(items)\n    # Scan right-to-left so equal keys keep their original order (stability).\n    for item in reversed(items):\n        bucket = item[0] - lo\n        count[bucket] -= 1\n        out[count[bucket]] = item\n    return out\n\nitems = [(3, 'a'), (-1, 'b'), (2, 'c'), (3, 'd'), (0, 'e'), (-1, 'f'), (2, 'g'), (1, 'h')]\nprint(' '.join(f'{k}:{v}' for k, v in counting_sort(items)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Item {\n    int key;\n    char label;\n};\n\nvector<Item> countingSort(const vector<Item>& items) {\n    if (items.empty()) return {};\n    int lo = items[0].key, hi = items[0].key;\n    for (const auto& it : items) {\n        lo = min(lo, it.key);\n        hi = max(hi, it.key);\n    }\n    int k = hi - lo + 1;\n    vector<int> count(k, 0);\n    for (const auto& it : items) count[it.key - lo]++;\n    for (int i = 1; i < k; ++i) count[i] += count[i - 1];\n\n    vector<Item> out(items.size());\n    // Right-to-left placement keeps equal keys in their original order.\n    for (int i = (int)items.size() - 1; i >= 0; --i) {\n        int b = items[i].key - lo;\n        out[--count[b]] = items[i];\n    }\n    return out;\n}\n\nint main() {\n    vector<Item> items = {\n        {3, 'a'}, {-1, 'b'}, {2, 'c'}, {3, 'd'},\n        {0, 'e'}, {-1, 'f'}, {2, 'g'}, {1, 'h'}\n    };\n    auto sorted = countingSort(items);\n    for (size_t i = 0; i < sorted.size(); ++i)\n        cout << (i ? \" \" : \"\") << sorted[i].key << ':' << sorted[i].label;\n    cout << '\\n';\n}\n",
+    "java": "public class Main {\n    static class Item {\n        int key;\n        char label;\n        Item(int key, char label) { this.key = key; this.label = label; }\n    }\n\n    static Item[] countingSort(Item[] items) {\n        if (items.length == 0) return new Item[0];\n        int lo = items[0].key, hi = items[0].key;\n        for (Item it : items) {\n            if (it.key < lo) lo = it.key;\n            if (it.key > hi) hi = it.key;\n        }\n        int k = hi - lo + 1;\n        int[] count = new int[k];\n        for (Item it : items) count[it.key - lo]++;\n        for (int i = 1; i < k; i++) count[i] += count[i - 1];\n\n        Item[] out = new Item[items.length];\n        // Right-to-left scatter guarantees stability for equal keys.\n        for (int i = items.length - 1; i >= 0; i--) {\n            int b = items[i].key - lo;\n            out[--count[b]] = items[i];\n        }\n        return out;\n    }\n\n    public static void main(String[] args) {\n        Item[] items = {\n            new Item(3, 'a'), new Item(-1, 'b'), new Item(2, 'c'), new Item(3, 'd'),\n            new Item(0, 'e'), new Item(-1, 'f'), new Item(2, 'g'), new Item(1, 'h')\n        };\n        Item[] sorted = countingSort(items);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < sorted.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(sorted[i].key).append(':').append(sorted[i].label);\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "function countingSort(items) {\n  if (items.length === 0) return [];\n  let lo = items[0][0], hi = items[0][0];\n  for (const [key] of items) {\n    if (key < lo) lo = key;\n    if (key > hi) hi = key;\n  }\n  const k = hi - lo + 1;\n  const count = new Int32Array(k);\n  for (const [key] of items) count[key - lo]++;\n  for (let i = 1; i < k; i++) count[i] += count[i - 1];\n\n  const out = new Array(items.length);\n  // Traverse backward to keep equal keys in their original order.\n  for (let i = items.length - 1; i >= 0; i--) {\n    const b = items[i][0] - lo;\n    out[--count[b]] = items[i];\n  }\n  return out;\n}\n\nconst items = [\n  [3, 'a'], [-1, 'b'], [2, 'c'], [3, 'd'],\n  [0, 'e'], [-1, 'f'], [2, 'g'], [1, 'h']\n];\nconsole.log(countingSort(items).map(([k, v]) => `${k}:${v}`).join(' '));\n",
+    "go": "package main\n\nimport \"fmt\"\n\ntype Item struct {\n\tkey   int\n\tlabel byte\n}\n\nfunc countingSort(items []Item) []Item {\n\tif len(items) == 0 {\n\t\treturn nil\n\t}\n\tlo, hi := items[0].key, items[0].key\n\tfor _, it := range items {\n\t\tif it.key < lo {\n\t\t\tlo = it.key\n\t\t}\n\t\tif it.key > hi {\n\t\t\thi = it.key\n\t\t}\n\t}\n\tk := hi - lo + 1\n\tcount := make([]int, k)\n\tfor _, it := range items {\n\t\tcount[it.key-lo]++\n\t}\n\tfor i := 1; i < k; i++ {\n\t\tcount[i] += count[i-1]\n\t}\n\n\tout := make([]Item, len(items))\n\t// Reverse pass preserves relative order of equal keys.\n\tfor i := len(items) - 1; i >= 0; i-- {\n\t\tb := items[i].key - lo\n\t\tcount[b]--\n\t\tout[count[b]] = items[i]\n\t}\n\treturn out\n}\n\nfunc main() {\n\titems := []Item{\n\t\t{3, 'a'}, {-1, 'b'}, {2, 'c'}, {3, 'd'},\n\t\t{0, 'e'}, {-1, 'f'}, {2, 'g'}, {1, 'h'},\n\t}\n\tsorted := countingSort(items)\n\tfor i, it := range sorted {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Printf(\"%d:%c\", it.key, it.label)\n\t}\n\tfmt.Println()\n}\n",
+    "rust": "#[derive(Clone, Copy)]\nstruct Item {\n    key: i32,\n    label: char,\n}\n\nfn counting_sort(items: &[Item]) -> Vec<Item> {\n    if items.is_empty() {\n        return Vec::new();\n    }\n    let lo = items.iter().map(|it| it.key).min().unwrap();\n    let hi = items.iter().map(|it| it.key).max().unwrap();\n    let k = (hi - lo + 1) as usize;\n    let mut count = vec![0usize; k];\n    for it in items {\n        count[(it.key - lo) as usize] += 1;\n    }\n    for i in 1..k {\n        count[i] += count[i - 1];\n    }\n\n    let mut out = vec![items[0]; items.len()];\n    // Iterating in reverse keeps equal keys in their original order.\n    for &it in items.iter().rev() {\n        let b = (it.key - lo) as usize;\n        count[b] -= 1;\n        out[count[b]] = it;\n    }\n    out\n}\n\nfn main() {\n    let items = [\n        Item { key: 3, label: 'a' }, Item { key: -1, label: 'b' },\n        Item { key: 2, label: 'c' }, Item { key: 3, label: 'd' },\n        Item { key: 0, label: 'e' }, Item { key: -1, label: 'f' },\n        Item { key: 2, label: 'g' }, Item { key: 1, label: 'h' },\n    ];\n    let sorted = counting_sort(&items);\n    let parts: Vec<String> = sorted.iter().map(|it| format!(\"{}:{}\", it.key, it.label)).collect();\n    println!(\"{}\", parts.join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "Negative list indices access buckets from the end. Always subtract the minimum.",
-    "cpp": "minmax_element returns iterators, so dereference before computing the key span.",
-    "java": "Widen before subtraction and check that the bucket count fits an array length.",
-    "javascript": "fill(0) initializes all counters. Adding one to an uninitialized slot gives NaN.",
-    "go": "make zero-initializes counters. Check the key span before allocating for external data.",
-    "rust": "Subtract in a signed wide type before converting the bucket index to usize."
+    "python": "Always subtract `lo` before indexing `count`; negative indices wrap silently in Python instead of raising an error.",
+    "cpp": "Widen `hi - lo + 1` to `long long` if keys can span near `INT_MIN` and `INT_MAX` so the range calculation never overflows.",
+    "java": "For scalar keys without payloads, frequency reconstruction avoids the output array, but prefix-sum scatter is mandatory for stability.",
+    "javascript": "`Int32Array(k)` is zero-initialized and much faster than a boxed `Array(k).fill(0)` for large counts.",
+    "go": "`make([]int, k)` zero-initializes the bucket slice automatically; verify `k` is bounded before allocating on untrusted input.",
+    "rust": "Compute `(it.key - lo) as usize` (or widen to `i64` first for full `i32` ranges) to map signed keys safely to slice indices."
   },
   "pitfalls": [
-    "Allocating maximum − minimum buckets drops the maximum key.",
-    "Choosing this for sparse 64-bit identifiers can exhaust memory on tiny inputs.",
-    "Reconstructing just the keys discards payloads. Use offsets and scatter whole records when identity matters."
-  ],
-  "related": [
-    "radix-sort",
-    "prefix-sums",
-    "merge-sort"
+    "Scanning left-to-right with inclusive prefix sums and decrementing `count[b]` reverses equal keys and breaks stability.",
+    "Allocating `hi - lo` buckets instead of `hi - lo + 1` causes an out-of-bounds write on the maximum key.",
+    "Using counting sort when keys are sparse 32-bit or 64-bit IDs (e.g. `[0, 10^9]`) tries to allocate gigabytes for two elements.",
+    "Forgetting to shift by `lo` crashes or silently wraps on negative keys.",
+    "Rebuilding only the integer keys from frequencies drops attached payloads and cannot be used inside radix sort."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "In chapter 3, contrast counting sort's frequency array with the comparison lower bound.",
+      "part": "Chapter 3, Sorting: Counting sort and why it beats the O(n log n) comparison bound.",
       "url": "https://cses.fi/book/book.pdf"
-    },
-    {
-      "kind": "do",
-      "title": "Sorting",
-      "by": "VisuAlgo",
-      "part": "Select Counting Sort and watch the counters for repeated keys.",
-      "url": "https://visualgo.net/en/sorting"
-    },
-    {
-      "kind": "read",
-      "title": "String sorts",
-      "by": "Princeton Algorithms",
-      "part": "Study key-indexed counting, especially how cumulative counts become placement offsets.",
-      "url": "https://algs4.cs.princeton.edu/51radix/"
-    },
-    {
-      "kind": "do",
-      "title": "Data structure visualizations",
-      "by": "David Galles, USFCA",
-      "part": "Open Counting Sort and follow one repeated value into the output array.",
-      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
     },
     {
       "kind": "watch",
       "title": "Lecture 7: Counting Sort, Radix Sort, Lower Bounds for Sorting",
       "by": "MIT OpenCourseWare",
-      "part": "Watch the counting-sort placement argument and track where two equal keys land.",
+      "part": "Watch the counting-sort prefix-sum placement proof and stability trace.",
       "url": "https://www.youtube.com/watch?v=Nz1KZXbghj8"
+    },
+    {
+      "kind": "read",
+      "title": "String sorts",
+      "by": "Princeton Algorithms",
+      "part": "Read Key-indexed counting, tracing how cumulative frequencies turn into exact output offsets.",
+      "url": "https://algs4.cs.princeton.edu/51radix/"
+    },
+    {
+      "kind": "do",
+      "title": "Sorting",
+      "by": "VisuAlgo",
+      "part": "Select Counting Sort and step through the prefix-sum and right-to-left placement phases.",
+      "url": "https://visualgo.net/en/sorting"
+    },
+    {
+      "kind": "do",
+      "title": "Data structure visualizations",
+      "by": "David Galles, USFCA",
+      "part": "Open Counting Sort and follow how repeated keys keep their original order.",
+      "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
     }
   ],
   "practice": [
@@ -106,6 +107,23 @@
       "difficulty": "medium",
       "url": "https://leetcode.com/problems/sort-colors/",
       "site": "LeetCode"
+    },
+    {
+      "title": "H-Index",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/h-index/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Sort an Array",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "site": "LeetCode"
     }
+  ],
+  "related": [
+    "radix-sort",
+    "prefix-sums",
+    "merge-sort"
   ]
 }

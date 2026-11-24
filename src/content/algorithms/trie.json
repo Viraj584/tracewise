@@ -1,86 +1,85 @@
 {
   "id": "trie",
-  "summary": "Shares one path among strings with the same prefix and marks exactly where each stored word ends.",
-  "intuition": "Write car and cart one letter per edge. Both searches arrive at the same r node, but stopping there answers two different questions: a path proves a prefix exists, while a terminal mark proves a complete word exists. Adding cart after car needs just one new edge.",
+  "summary": "Stores strings as root-to-node character paths that share common prefixes, supporting O(L) insert, exact lookup, and prefix queries.",
+  "intuition": "Imagine laying out words like \"app\", \"apple\", and \"apply\" as paths down a tree with one character per edge. All three share the exact same a → p → p path before branching at 'l', so checking whether any word starts with \"ap\" takes just two steps regardless of whether the dictionary holds ten words or ten million. A terminal flag on each node separates a complete stored word from a mere prefix — \"app\" is marked terminal even though it still has a child edge 'l'. Adding a small pass counter to every visited node also answers how many stored words share any prefix in O(L) time.",
   "whenToUse": [
-    "Many strings share prefixes and you repeatedly ask whether a prefix or word occurs.",
-    "An autocomplete traversal should start at the prefix node and enumerate only its descendants.",
-    "A dictionary scan must recognize complete words as successive characters arrive."
+    "You need fast exact word lookup, prefix matching, autocomplete, or prefix counting where total characters across all words S ≤ 10^6.",
+    "You are scanning a text or grid (such as Word Search II) and want to prune dead prefixes immediately instead of hashing every substring.",
+    "You need bitwise maximum-XOR queries over integers (a binary trie of depth 30–60 finds the best XOR partner in O(log maxVal)).",
+    "You need lexicographically ordered dictionary traversal without sorting, or a foundation for Aho-Corasick multi-pattern matching."
   ],
   "steps": [
-    "Create a root representing the empty prefix. Each node owns a child map and a terminal flag.",
-    "To insert a word, walk its characters from the root. Create a child whenever the next edge is absent.",
-    "Mark the final node terminal, even if its path already existed. Reinserting the same word leaves membership unchanged.",
-    "To query, follow the same edges without creating any. A missing edge immediately fails.",
-    "Insert car and cart, then query ca. The path exists but its node is unmarked. Querying car reaches a marked node even though it has a child."
+    "Create a root node representing the empty prefix; each node stores a map (or fixed-size array) of child edges, a boolean terminal flag isEnd, and a prefix counter passCount.",
+    "To insert a word, start at the root and walk its characters one by one, creating a new child node whenever the edge for the current character does not exist.",
+    "Increment passCount on each traversed child node, and set isEnd = true on the node reached after the last character.",
+    "To locate a string s, walk its characters from the root following existing edges without creating any new nodes; if any character edge is missing, return null/absent.",
+    "Exact search returns true only if locating the word succeeds and the final node has isEnd == true; prefix search returns true whenever locating the prefix succeeds; prefix counting returns the final node's passCount (or 0 if absent)."
   ],
   "complexity": {
-    "worst": "O(L) per insert or lookup for a fixed alphabet",
-    "space": "O(S) nodes and edges",
-    "note": "L is key length and S is the sum of inserted lengths. Sparse child maps store existing edges. Dense arrays trade alphabet-sized storage at every node for direct indexing. Examples use ASCII keys."
+    "best": "O(1) on an immediate missing character",
+    "average": "O(L) per insert or query",
+    "worst": "O(L) per insert or query (for fixed alphabet)",
+    "space": "O(S) with hash maps, O(S · Σ) with fixed child arrays",
+    "note": "L is the query string length, S is the total length of all inserted strings, and Σ is the alphabet size. Fixed arrays of size 26 are faster for lowercase English letters; hash maps save memory on sparse or Unicode alphabets."
   },
   "code": {
-    "python": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.terminal = False\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            if ch not in node.children:\n                node.children[ch] = Trie()\n            node = node.children[ch]\n        node.terminal = True\n\n    def has(self, word, prefix=False):\n        node = self\n        for ch in word:\n            node = node.children.get(ch)\n            if node is None:\n                return False\n        return prefix or node.terminal\n\nt = Trie()\nfor word in ['car', 'cart']:\n    t.insert(word)\nprint(t.has('ca', prefix=True), t.has('ca'), t.has('car'))",
-    "javascript": "class Trie {\n  children = new Map();\n  terminal = false;\n  insert(word) {\n    let node = this;\n    for (const ch of word) {\n      if (!node.children.has(ch)) node.children.set(ch, new Trie());\n      node = node.children.get(ch);\n    }\n    node.terminal = true;\n  }\n  has(word, prefix = false) {\n    let node = this;\n    for (const ch of word) {\n      node = node.children.get(ch);\n      if (!node) return false;\n    }\n    return prefix || node.terminal;\n  }\n}\nconst t = new Trie();\nt.insert('car');\nt.insert('cart');\nconsole.log([t.has('ca', true), t.has('ca'), t.has('car')].map(b => b ? 'True' : 'False').join(' '));",
-    "cpp": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nstruct Trie {\n    map<char, Trie> children;\n    bool terminal = false;\n    void insert(const string& word) {\n        Trie* node = this;\n        for (char c : word) node = &node->children[c];\n        node->terminal = true;\n    }\n    bool has(const string& word, bool prefix = false) const {\n        auto node = this;\n        for (char c : word) {\n            auto it = node->children.find(c);  // lookup must not insert\n            if (it == node->children.end())\n                return false;\n            node = &it->second;\n        }\n        return prefix || node->terminal;\n    }\n};\nint main() {\n    Trie t;\n    t.insert(\"car\");\n    t.insert(\"cart\");\n    auto show = [](bool b) { return b ? \"True\" : \"False\"; };\n    cout << show(t.has(\"ca\", true)) << ' ' << show(t.has(\"ca\")) << ' ' << show(t.has(\"car\"))\n         << '\\n';\n}\n",
-    "java": "import java.util.HashMap;\npublic class Main {\n    static class Trie {\n        HashMap<Character, Trie> children = new HashMap<>();\n        boolean terminal;\n        void insert(String word) {\n            Trie node = this;\n            for (char c : word.toCharArray())\n                node = node.children.computeIfAbsent(c, k -> new Trie());\n            node.terminal = true;\n        }\n        boolean has(String word, boolean prefix) {\n            Trie node = this;\n            for (char c : word.toCharArray()) {\n                node = node.children.get(c);\n                if (node == null)\n                    return false;\n            }\n            return prefix || node.terminal;\n        }\n    }\n    static String show(boolean b) {\n        return b ? \"True\" : \"False\";\n    }\n    public static void main(String[] args) {\n        Trie t = new Trie();\n        t.insert(\"car\");\n        t.insert(\"cart\");\n        System.out.println(show(t.has(\"ca\", true)) + \" \" + show(t.has(\"ca\", false)) + \" \"\n            + show(t.has(\"car\", false)));\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\ntype Trie struct { children map[rune]*Trie; terminal bool }\nfunc (t *Trie) Insert(word string) {\n    for _,c:=range word {\n        if t.children==nil { t.children=make(map[rune]*Trie) }\n        if t.children[c]==nil { t.children[c]=new(Trie) }\n        t=t.children[c]\n    }\n    t.terminal=true\n}\nfunc (t *Trie) Has(word string,prefix bool) bool {\n    for _,c:=range word {\n        t=t.children[c]\n        if t==nil { return false }\n    }\n    return prefix || t.terminal\n}\nfunc show(b bool) string { if b { return \"True\" }; return \"False\" }\nfunc main() {\n    var t Trie\n    t.Insert(\"car\"); t.Insert(\"cart\")\n    fmt.Println(show(t.Has(\"ca\",true)),show(t.Has(\"ca\",false)),show(t.Has(\"car\",false)))\n}",
-    "rust": "use std::collections::HashMap;\n#[derive(Default)]\nstruct Trie { children: HashMap<char, Trie>, terminal: bool }\nimpl Trie {\n    fn insert(&mut self, word: &str) {\n        let mut node = self;\n        for c in word.chars() { node = node.children.entry(c).or_default(); }\n        node.terminal = true;\n    }\n    fn has(&self, word: &str, prefix: bool) -> bool {\n        let mut node = self;\n        for c in word.chars() {\n            match node.children.get(&c) {\n                Some(next) => node = next,\n                None => return false,\n            }\n        }\n        prefix || node.terminal\n    }\n}\nfn main() {\n    let mut t = Trie::default();\n    t.insert(\"car\"); t.insert(\"cart\");\n    let show = |b| if b {\"True\"} else {\"False\"};\n    println!(\"{} {} {}\", show(t.has(\"ca\",true)), show(t.has(\"ca\",false)), show(t.has(\"car\",false)));\n}"
+    "python": "class TrieNode:\n    __slots__ = (\"children\", \"is_end\", \"pass_count\")\n\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n        self.pass_count = 0\n\nclass Trie:\n    \"\"\"Prefix tree supporting insert, exact search, prefix test, and prefix counts.\"\"\"\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            if ch not in node.children:\n                node.children[ch] = TrieNode()\n            node = node.children[ch]\n            node.pass_count += 1\n        node.is_end = True\n\n    def _find(self, text):\n        node = self.root\n        for ch in text:\n            node = node.children.get(ch)\n            if node is None:\n                return None\n        return node\n\n    def search(self, word):\n        node = self._find(word)\n        return node is not None and node.is_end\n\n    def starts_with(self, prefix):\n        return self._find(prefix) is not None\n\n    def count_prefix(self, prefix):\n        node = self._find(prefix)\n        return node.pass_count if node is not None else 0\n\ntrie = Trie()\nfor w in [\"app\", \"apple\", \"apply\", \"apt\", \"bat\", \"batch\"]:\n    trie.insert(w)\nprint(trie.search(\"app\"), trie.search(\"ap\"), trie.starts_with(\"ap\"), trie.starts_with(\"cat\"))\nprint(trie.count_prefix(\"app\"), trie.count_prefix(\"ba\"), trie.count_prefix(\"z\"))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Prefix tree supporting insert, exact search, prefix test, and prefix counts.\nstruct Trie {\n    struct Node {\n        unordered_map<char, unique_ptr<Node>> children;\n        bool isEnd = false;\n        int passCount = 0;\n    };\n\n    Node root;\n\n    void insert(const string& word) {\n        Node* node = &root;\n        for (char ch : word) {\n            auto& next = node->children[ch];\n            if (!next) next = make_unique<Node>();\n            node = next.get();\n            node->passCount++;\n        }\n        node->isEnd = true;\n    }\n\n    const Node* findNode(const string& text) const {\n        const Node* node = &root;\n        for (char ch : text) {\n            auto it = node->children.find(ch); // find() never inserts missing keys\n            if (it == node->children.end()) return nullptr;\n            node = it->second.get();\n        }\n        return node;\n    }\n\n    bool search(const string& word) const {\n        const Node* node = findNode(word);\n        return node != nullptr && node->isEnd;\n    }\n\n    bool startsWith(const string& prefix) const {\n        return findNode(prefix) != nullptr;\n    }\n\n    int countPrefix(const string& prefix) const {\n        const Node* node = findNode(prefix);\n        return node ? node->passCount : 0;\n    }\n};\n\nint main() {\n    Trie trie;\n    for (const string& w : {\"app\", \"apple\", \"apply\", \"apt\", \"bat\", \"batch\"})\n        trie.insert(w);\n    auto show = [](bool b) { return b ? \"True\" : \"False\"; };\n    cout << show(trie.search(\"app\")) << ' ' << show(trie.search(\"ap\")) << ' '\n         << show(trie.startsWith(\"ap\")) << ' ' << show(trie.startsWith(\"cat\")) << '\\n';\n    cout << trie.countPrefix(\"app\") << ' ' << trie.countPrefix(\"ba\") << ' '\n         << trie.countPrefix(\"z\") << '\\n';\n}\n",
+    "java": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    // Prefix tree supporting insert, exact search, prefix test, and prefix counts.\n    static class Trie {\n        static class Node {\n            Map<Character, Node> children = new HashMap<>();\n            boolean isEnd;\n            int passCount;\n        }\n\n        final Node root = new Node();\n\n        void insert(String word) {\n            Node node = root;\n            for (int i = 0; i < word.length(); i++) {\n                char ch = word.charAt(i);\n                node = node.children.computeIfAbsent(ch, k -> new Node());\n                node.passCount++;\n            }\n            node.isEnd = true;\n        }\n\n        private Node findNode(String text) {\n            Node node = root;\n            for (int i = 0; i < text.length(); i++) {\n                node = node.children.get(text.charAt(i));\n                if (node == null) return null;\n            }\n            return node;\n        }\n\n        boolean search(String word) {\n            Node node = findNode(word);\n            return node != null && node.isEnd;\n        }\n\n        boolean startsWith(String prefix) {\n            return findNode(prefix) != null;\n        }\n\n        int countPrefix(String prefix) {\n            Node node = findNode(prefix);\n            return node != null ? node.passCount : 0;\n        }\n    }\n\n    static String show(boolean b) { return b ? \"True\" : \"False\"; }\n\n    public static void main(String[] args) {\n        Trie trie = new Trie();\n        for (String w : new String[] {\"app\", \"apple\", \"apply\", \"apt\", \"bat\", \"batch\"})\n            trie.insert(w);\n        System.out.println(show(trie.search(\"app\")) + \" \" + show(trie.search(\"ap\")) + \" \"\n            + show(trie.startsWith(\"ap\")) + \" \" + show(trie.startsWith(\"cat\")));\n        System.out.println(trie.countPrefix(\"app\") + \" \" + trie.countPrefix(\"ba\") + \" \"\n            + trie.countPrefix(\"z\"));\n    }\n}\n",
+    "javascript": "// Prefix tree supporting insert, exact search, prefix test, and prefix counts.\nclass TrieNode {\n  constructor() {\n    this.children = new Map();\n    this.isEnd = false;\n    this.passCount = 0;\n  }\n}\n\nclass Trie {\n  constructor() {\n    this.root = new TrieNode();\n  }\n\n  insert(word) {\n    let node = this.root;\n    for (const ch of word) {\n      if (!node.children.has(ch)) node.children.set(ch, new TrieNode());\n      node = node.children.get(ch);\n      node.passCount++;\n    }\n    node.isEnd = true;\n  }\n\n  _find(text) {\n    let node = this.root;\n    for (const ch of text) {\n      node = node.children.get(ch);\n      if (!node) return null;\n    }\n    return node;\n  }\n\n  search(word) {\n    const node = this._find(word);\n    return node !== null && node.isEnd;\n  }\n\n  startsWith(prefix) {\n    return this._find(prefix) !== null;\n  }\n\n  countPrefix(prefix) {\n    const node = this._find(prefix);\n    return node ? node.passCount : 0;\n  }\n}\n\nconst trie = new Trie();\nfor (const w of ['app', 'apple', 'apply', 'apt', 'bat', 'batch']) trie.insert(w);\nconst show = (b) => (b ? 'True' : 'False');\nconsole.log(show(trie.search('app')), show(trie.search('ap')), show(trie.startsWith('ap')), show(trie.startsWith('cat')));\nconsole.log(trie.countPrefix('app'), trie.countPrefix('ba'), trie.countPrefix('z'));\n",
+    "go": "package main\n\nimport \"fmt\"\n\ntype trieNode struct {\n\tchildren  map[rune]*trieNode\n\tisEnd     bool\n\tpassCount int\n}\n\n// Trie supports O(L) insert, exact search, prefix test, and prefix counts.\ntype Trie struct {\n\troot *trieNode\n}\n\nfunc NewTrie() *Trie {\n\treturn &Trie{root: &trieNode{}}\n}\n\nfunc (t *Trie) Insert(word string) {\n\tnode := t.root\n\tfor _, ch := range word {\n\t\tif node.children == nil {\n\t\t\tnode.children = make(map[rune]*trieNode)\n\t\t}\n\t\tnext := node.children[ch]\n\t\tif next == nil {\n\t\t\tnext = &trieNode{}\n\t\t\tnode.children[ch] = next\n\t\t}\n\t\tnode = next\n\t\tnode.passCount++\n\t}\n\tnode.isEnd = true\n}\n\nfunc (t *Trie) find(text string) *trieNode {\n\tnode := t.root\n\tfor _, ch := range text {\n\t\tnode = node.children[ch]\n\t\tif node == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn node\n}\n\nfunc (t *Trie) Search(word string) bool {\n\tnode := t.find(word)\n\treturn node != nil && node.isEnd\n}\n\nfunc (t *Trie) StartsWith(prefix string) bool {\n\treturn t.find(prefix) != nil\n}\n\nfunc (t *Trie) CountPrefix(prefix string) int {\n\tnode := t.find(prefix)\n\tif node == nil {\n\t\treturn 0\n\t}\n\treturn node.passCount\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\ttrie := NewTrie()\n\tfor _, w := range []string{\"app\", \"apple\", \"apply\", \"apt\", \"bat\", \"batch\"} {\n\t\ttrie.Insert(w)\n\t}\n\tfmt.Println(show(trie.Search(\"app\")), show(trie.Search(\"ap\")), show(trie.StartsWith(\"ap\")), show(trie.StartsWith(\"cat\")))\n\tfmt.Println(trie.CountPrefix(\"app\"), trie.CountPrefix(\"ba\"), trie.CountPrefix(\"z\"))\n}\n",
+    "rust": "use std::collections::HashMap;\n\n#[derive(Default)]\nstruct TrieNode {\n    children: HashMap<char, TrieNode>,\n    is_end: bool,\n    pass_count: usize,\n}\n\n/// Prefix tree supporting insert, exact search, prefix test, and prefix counts.\n#[derive(Default)]\nstruct Trie {\n    root: TrieNode,\n}\n\nimpl Trie {\n    fn insert(&mut self, word: &str) {\n        let mut node = &mut self.root;\n        for ch in word.chars() {\n            node = node.children.entry(ch).or_default();\n            node.pass_count += 1;\n        }\n        node.is_end = true;\n    }\n\n    fn find(&self, text: &str) -> Option<&TrieNode> {\n        let mut node = &self.root;\n        for ch in text.chars() {\n            node = node.children.get(&ch)?;\n        }\n        Some(node)\n    }\n\n    fn search(&self, word: &str) -> bool {\n        self.find(word).is_some_and(|n| n.is_end)\n    }\n\n    fn starts_with(&self, prefix: &str) -> bool {\n        self.find(prefix).is_some()\n    }\n\n    fn count_prefix(&self, prefix: &str) -> usize {\n        self.find(prefix).map_or(0, |n| n.pass_count)\n    }\n}\n\nfn main() {\n    let mut trie = Trie::default();\n    for w in [\"app\", \"apple\", \"apply\", \"apt\", \"bat\", \"batch\"] {\n        trie.insert(w);\n    }\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    println!(\n        \"{} {} {} {}\",\n        show(trie.search(\"app\")),\n        show(trie.search(\"ap\")),\n        show(trie.starts_with(\"ap\")),\n        show(trie.starts_with(\"cat\"))\n    );\n    println!(\n        \"{} {} {}\",\n        trie.count_prefix(\"app\"),\n        trie.count_prefix(\"ba\"),\n        trie.count_prefix(\"z\")\n    );\n}\n"
   },
   "langNotes": {
-    "python": "dict.get lets a failed search leave the trie untouched.",
-    "cpp": "map::operator[] creates a child during insertion. Use find for a read-only query.",
-    "java": "computeIfAbsent creates one child only when its edge is missing.",
-    "javascript": "Map lets each character serve directly as an edge label.",
-    "go": "Reads from a nil map work, but writes require make first.",
-    "rust": "entry(c).or_default() yields a mutable reference to the existing or newly inserted child."
+    "python": "`__slots__` shrinks per-node memory significantly; for small ASCII alphabets in contests, a flat list of `[0] * 26` rows indexed by integer node IDs is even faster.",
+    "cpp": "In competitive programming, store nodes in a flat `vector<array<int, 26>>` pool instead of heap-allocated pointers for cache locality and speed; always use `find()` instead of `operator[]` in lookups.",
+    "java": "For lowercase English words (`'a'..'z'`), `Node[] children = new Node[26]` eliminates `Character` boxing and `HashMap` overhead.",
+    "javascript": "`Map` avoids prototype-key collisions (like `'constructor'` or `'toString'`) that break plain-object `{}` tries.",
+    "go": "Reading from a `nil` map safely returns `nil`, so `children` can be lazily allocated only when a node gains its first child.",
+    "rust": "`entry(ch).or_default()` cleanly inserts or returns a mutable reference in one lookup, and `?` short-circuits `find` on missing edges."
   },
   "pitfalls": [
-    "Testing whether the last node is a leaf rejects car after cart has been inserted.",
-    "Marking every visited node terminal makes ca appear as a complete word.",
-    "Deleting a word by dropping its whole terminal node also deletes longer words beneath it.",
-    "Mixing byte-based insertions with character-based lookups breaks multibyte keys."
-  ],
-  "related": [
-    "aho-corasick",
-    "tree-traversal",
-    "hash-table"
+    "Testing whether the final node is a leaf (has no children) instead of checking `isEnd` falsely rejects `\"app\"` as soon as `\"apple\"` is inserted.",
+    "Using `operator[]` on a C++ `map`/`unordered_map` inside `search` or `startsWith` silently creates empty child nodes for missing characters.",
+    "Deleting a word by removing its terminal node deletes all longer words sharing that prefix; clear `isEnd` and prune only unreferenced nodes.",
+    "Using plain JS objects `{}` as child maps breaks when a dictionary contains keys like `\"constructor\"` or `\"__proto__\"`; use `Map` or `Object.create(null)`.",
+    "Allocating a fixed `26`-slot array per node when keys span full ASCII or Unicode causes out-of-bounds indexing or huge memory waste."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Tries",
       "by": "Princeton Algorithms",
-      "part": "Study the trie diagrams for she and shells, then inspect prefix matches.",
+      "part": "Read R-way trie structure, search hit/miss cases, and longest-prefix matching",
       "url": "https://algs4.cs.princeton.edu/52trie/"
+    },
+    {
+      "kind": "watch",
+      "title": "Implement Trie (Prefix Tree) - Leetcode 208",
+      "by": "NeetCode",
+      "part": "Follow the visual node diagram comparing `search` vs `startsWith` on shared prefixes",
+      "url": "https://www.youtube.com/watch?v=oobqoCJlHA0"
     },
     {
       "kind": "do",
       "title": "Trie visualization",
       "by": "David Galles, USFCA",
-      "part": "Insert car and cart, then delete car and inspect the surviving path.",
+      "part": "Insert \"app\", \"apple\", and \"apt\", then delete \"app\" and observe which nodes survive",
       "url": "https://www.cs.usfca.edu/~galles/visualization/Trie.html"
     },
     {
       "kind": "read",
       "title": "TrieSET.java",
       "by": "Princeton Algorithms",
-      "part": "Compare the final-node tests in contains and keysWithPrefix.",
+      "part": "Read `contains`, `keysWithPrefix`, and `longestPrefixOf` to see how trie DFS enumerates matches",
       "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/TrieSET.java"
     },
     {
       "kind": "read",
       "title": "Aho-Corasick algorithm",
       "by": "CP-Algorithms",
-      "part": "Stop after Construction of the trie. Trace shared edges before adding suffix links.",
+      "part": "Read Construction of the trie to see the compact array-indexed trie representation used in contests",
       "url": "https://cp-algorithms.com/string/aho_corasick.html"
-    },
-    {
-      "kind": "watch",
-      "title": "Implement Trie (Prefix Tree) - Leetcode 208",
-      "by": "NeetCode",
-      "part": "Compare the search and startsWith return conditions after the final character.",
-      "url": "https://www.youtube.com/watch?v=oobqoCJlHA0"
     }
   ],
   "practice": [
@@ -109,10 +108,22 @@
       "site": "LeetCode"
     },
     {
+      "title": "Search Suggestions System",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/search-suggestions-system/",
+      "site": "LeetCode"
+    },
+    {
       "title": "Word Search II",
       "difficulty": "hard",
       "url": "https://leetcode.com/problems/word-search-ii/",
       "site": "LeetCode"
     }
+  ],
+  "related": [
+    "aho-corasick",
+    "tree-traversal",
+    "hash-table",
+    "suffix-array"
   ]
 }

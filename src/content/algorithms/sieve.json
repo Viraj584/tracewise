@@ -1,80 +1,85 @@
 {
   "id": "sieve",
-  "summary": "Builds a primality table for every integer through a limit by crossing off multiples of each surviving prime.",
-  "intuition": "Write 2 through 30 on paper and cross out multiples of 2, then of 3. When you reach 5, the products 5×2, 5×3 and 5×4 are already gone, so begin at 25. Every composite has a factor at most its square root, which tells you when the crossing-out work is finished.",
+  "summary": "Finds every prime number up to a limit n in O(n log log n) time by iteratively crossing out multiples of each surviving prime.",
+  "intuition": "Checking numbers one by one with trial division repeats the same divisibility tests thousands of times. Instead, flip the question around: list every integer from 2 to n as potentially prime, and whenever you reach an unmarked number p, strike out all of its multiples. You can start striking at p² because any smaller multiple k·p (with k < p) already had a smaller prime factor and was crossed out earlier. Once p² exceeds n, every composite number up to n has lost at least one factor, so every remaining mark is guaranteed prime.",
   "whenToUse": [
-    "Many primality queries share a manageable upper bound.",
-    "You need a list or count of all primes in a bounded interval starting at two.",
-    "Repeated trial division up to the square root for each candidate is too slow, and a flag per integer fits in memory."
+    "You need all primes up to n where n ≤ 10^7 (O(n log log n) runs in a fraction of a second and fits in a few megabytes).",
+    "You must answer up to 10^6–10^7 primality queries in O(1) after a single preprocessing pass.",
+    "You need fast prime factorisation of many numbers up to 10^7 (modify the sieve to store each number's smallest prime factor).",
+    "You need primes inside a narrow high range [L, R] with R ≤ 10^12 and R - L ≤ 10^6 (sieve base primes up to √R, then run a segmented sieve)."
   ],
   "steps": [
-    "Allocate flags for indices 0 through n inclusive. Mark zero and one composite when present.",
-    "Scan candidates p from two while p² ≤ n. Skip any candidate already crossed out.",
-    "For a surviving p, cross out p², p²+p and subsequent multiples through n.",
-    "Scan the remaining flags to list primes. For n=20, the last prime is 19 and 20 itself is crossed out."
+    "Allocate a boolean table is_prime of size n + 1 initialized to true, then mark indices 0 and 1 as false when present.",
+    "Iterate p starting from 2 while p * p <= n (written p <= n / p in fixed-width integer languages to avoid overflow).",
+    "If is_prime[p] is already false, skip p because all of its multiples were already crossed out by its prime factors.",
+    "Otherwise, mark every multiple j = p * p, p * p + p, p * p + 2p, ... up to n as false.",
+    "After the outer loop finishes, is_prime[x] answers primality in O(1) for every 0 <= x <= n, and scanning indices 2..n collects all primes."
   ],
   "complexity": {
+    "best": "O(n log log n)",
+    "average": "O(n log log n)",
     "worst": "O(n log log n)",
     "space": "O(n)",
-    "note": "The marking work sums n/p over primes p. Afterwards a primality lookup costs O(1)."
+    "note": "Total markings equal Σ (n / p) over primes p ≤ √n, which grows as n ln(ln n). After construction, primality checks take O(1). A bitset or odd-only table cuts memory by 8×–16×."
   },
   "code": {
-    "python": "from math import isqrt\n\ndef primes(n):\n    flag = bytearray([1]) * (n+1)\n    flag[0] = 0\n    if n >= 1:\n        flag[1] = 0\n    for p in range(2, isqrt(n)+1):\n        if flag[p]:\n            for j in range(p*p, n+1, p):\n                flag[j] = 0\n    return [i for i, keep in enumerate(flag) if keep]\n\nprint(*primes(20))",
-    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nvector<int> primes(int n) {\n    vector<bool> flag(size_t(n)+1,true);\n    flag[0]=false;\n    if (n>=1) flag[1]=false;\n    for (int p=2;p<=n/p;++p)\n        if (flag[p])\n            for (long long j=1LL*p*p;j<=n;j+=p) flag[j]=false;\n    vector<int> out;\n    for (size_t i=2;i<flag.size();++i) if (flag[i]) out.push_back(i);\n    return out;\n}\nint main() {\n    auto a=primes(20);\n    for (size_t i=0;i<a.size();++i) cout << (i?\" \":\"\") << a[i];\n    cout << '\\n';\n}",
-    "java": "import java.util.*;\npublic class Main {\n    static List<Integer> primes(int n) {\n        boolean[] crossed = new boolean[n+1];\n        for (int p=2;p<=n/p;p++)\n            if (!crossed[p])\n                for (long j=(long)p*p;j<=n;j+=p) crossed[(int)j]=true;\n        var out=new ArrayList<Integer>();\n        for (int i=2;i<=n;i++) if (!crossed[i]) out.add(i);\n        return out;\n    }\n    public static void main(String[] args) {\n        var line=new StringJoiner(\" \");\n        for (int p : primes(20)) line.add(Integer.toString(p));\n        System.out.println(line);\n    }\n}",
-    "javascript": "function primes(n) {\n  const crossed = new Uint8Array(n+1);\n  for (let p=2; p*p<=n; p++) {\n    if (crossed[p]) continue;\n    for (let j=p*p; j<=n; j+=p) crossed[j]=1; // smaller multiples are covered\n  }\n  const out=[];\n  for (let i=2;i<=n;i++) if (!crossed[i]) out.push(i);\n  return out;\n}\nconsole.log(primes(20).join(' '));",
-    "go": "package main\nimport \"fmt\"\nfunc primes(n int) []int {\n    crossed:=make([]bool,n+1)\n    for p:=2;p<=n/p;p++ {\n        if crossed[p] { continue }\n        for j:=p*p;j<=n;j+=p { crossed[j]=true }\n    }\n    var out []int\n    for i:=2;i<=n;i++ { if !crossed[i] { out=append(out,i) } }\n    return out\n}\nfunc main() {\n    for i,p:=range primes(20) { if i>0 { fmt.Print(\" \") }; fmt.Print(p) }\n    fmt.Println()\n}",
-    "rust": "fn primes(n: usize) -> Vec<usize> {\n    let mut crossed=vec![false;n+1];\n    let mut p=2;\n    while p<=n/p {\n        if !crossed[p] {\n            for j in (p*p..=n).step_by(p) { crossed[j]=true; }\n        }\n        p+=1;\n    }\n    (2..=n).filter(|&i| !crossed[i]).collect()\n}\nfn main() {\n    let a=primes(20);\n    println!(\"{}\",a.iter().map(usize::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+    "python": "from math import isqrt\n\ndef sieve(n):\n    \"\"\"Return boolean table is_prime[0..n] marking primes up to n.\"\"\"\n    is_prime = bytearray([1]) * (n + 1)\n    is_prime[0] = 0\n    if n >= 1:\n        is_prime[1] = 0\n    for p in range(2, isqrt(n) + 1):\n        if is_prime[p]:\n            for j in range(p * p, n + 1, p):  # smaller multiples are already crossed out\n                is_prime[j] = 0\n    return is_prime\n\ntable30 = sieve(30)\nprimes30 = [i for i, ok in enumerate(table30) if ok]\nprint(*primes30)  # 2 3 5 7 11 13 17 19 23 29\nprint(bool(table30[25]), bool(table30[29]), sum(sieve(100)))  # False True 25\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Return boolean table isPrime[0..n] marking primes up to n.\nvector<bool> sieve(int n) {\n    vector<bool> isPrime(n + 1, true);\n    isPrime[0] = false;\n    if (n >= 1) isPrime[1] = false;\n    for (int p = 2; p <= n / p; ++p) {\n        if (isPrime[p]) {\n            for (long long j = 1LL * p * p; j <= n; j += p) // smaller multiples already crossed out\n                isPrime[(size_t)j] = false;\n        }\n    }\n    return isPrime;\n}\n\nint main() {\n    auto table30 = sieve(30);\n    bool first = true;\n    for (int i = 2; i <= 30; ++i) {\n        if (table30[i]) {\n            cout << (first ? \"\" : \" \") << i;\n            first = false;\n        }\n    }\n    cout << '\\n'; // 2 3 5 7 11 13 17 19 23 29\n    auto table100 = sieve(100);\n    int count100 = (int)count(table100.begin(), table100.end(), true);\n    cout << (table30[25] ? \"True\" : \"False\") << ' '\n         << (table30[29] ? \"True\" : \"False\") << ' ' << count100 << '\\n'; // False True 25\n}\n",
+    "java": "import java.util.Arrays;\nimport java.util.StringJoiner;\n\npublic class Main {\n    // Return boolean table isPrime[0..n] marking primes up to n.\n    static boolean[] sieve(int n) {\n        boolean[] isPrime = new boolean[n + 1];\n        if (n >= 2) Arrays.fill(isPrime, 2, n + 1, true);\n        for (int p = 2; p <= n / p; p++) {\n            if (isPrime[p]) {\n                for (long j = (long) p * p; j <= n; j += p) // smaller multiples already crossed out\n                    isPrime[(int) j] = false;\n            }\n        }\n        return isPrime;\n    }\n\n    public static void main(String[] args) {\n        boolean[] table30 = sieve(30);\n        StringJoiner sj = new StringJoiner(\" \");\n        for (int i = 2; i <= 30; i++)\n            if (table30[i]) sj.add(Integer.toString(i));\n        System.out.println(sj); // 2 3 5 7 11 13 17 19 23 29\n\n        boolean[] table100 = sieve(100);\n        int count100 = 0;\n        for (boolean ok : table100) if (ok) count100++;\n        System.out.println((table30[25] ? \"True\" : \"False\") + \" \"\n            + (table30[29] ? \"True\" : \"False\") + \" \" + count100); // False True 25\n    }\n}\n",
+    "javascript": "// Return Uint8Array table isPrime[0..n] marking primes (1) up to n.\nfunction sieve(n) {\n  const isPrime = new Uint8Array(n + 1);\n  if (n >= 2) isPrime.fill(1, 2);\n  for (let p = 2; p * p <= n; p++) {\n    if (isPrime[p]) {\n      for (let j = p * p; j <= n; j += p) // smaller multiples already crossed out\n        isPrime[j] = 0;\n    }\n  }\n  return isPrime;\n}\n\nconst table30 = sieve(30);\nconst primes30 = [];\nfor (let i = 2; i <= 30; i++) if (table30[i]) primes30.push(i);\nconsole.log(primes30.join(' ')); // 2 3 5 7 11 13 17 19 23 29\n\nconst table100 = sieve(100);\nlet count100 = 0;\nfor (const ok of table100) count100 += ok;\nconsole.log(table30[25] ? 'True' : 'False', table30[29] ? 'True' : 'False', count100); // False True 25\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// sieve returns a boolean table isPrime[0..n] marking primes up to n.\nfunc sieve(n int) []bool {\n\tisPrime := make([]bool, n+1)\n\tfor i := 2; i <= n; i++ {\n\t\tisPrime[i] = true\n\t}\n\tfor p := 2; p <= n/p; p++ {\n\t\tif isPrime[p] {\n\t\t\tfor j := p * p; j <= n; j += p { // smaller multiples already crossed out\n\t\t\t\tisPrime[j] = false\n\t\t\t}\n\t\t}\n\t}\n\treturn isPrime\n}\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\ttable30 := sieve(30)\n\tfirst := true\n\tfor i := 2; i <= 30; i++ {\n\t\tif table30[i] {\n\t\t\tif !first {\n\t\t\t\tfmt.Print(\" \")\n\t\t\t}\n\t\t\tfmt.Print(i)\n\t\t\tfirst = false\n\t\t}\n\t}\n\tfmt.Println() // 2 3 5 7 11 13 17 19 23 29\n\n\ttable100 := sieve(100)\n\tcount100 := 0\n\tfor _, ok := range table100 {\n\t\tif ok {\n\t\t\tcount100++\n\t\t}\n\t}\n\tfmt.Println(show(table30[25]), show(table30[29]), count100) // False True 25\n}\n",
+    "rust": "/// Return boolean table is_prime[0..=n] marking primes up to n.\nfn sieve(n: usize) -> Vec<bool> {\n    let mut is_prime = vec![true; n + 1];\n    is_prime[0] = false;\n    if n >= 1 {\n        is_prime[1] = false;\n    }\n    let mut p = 2;\n    while p <= n / p {\n        if is_prime[p] {\n            for j in (p * p..=n).step_by(p) { // smaller multiples already crossed out\n                is_prime[j] = false;\n            }\n        }\n        p += 1;\n    }\n    is_prime\n}\n\nfn main() {\n    let table30 = sieve(30);\n    let primes30: Vec<String> = (2..=30)\n        .filter(|&i| table30[i])\n        .map(|i| i.to_string())\n        .collect();\n    println!(\"{}\", primes30.join(\" \")); // 2 3 5 7 11 13 17 19 23 29\n\n    let count100 = sieve(100).into_iter().filter(|&ok| ok).count();\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    println!(\"{} {} {}\", show(table30[25]), show(table30[29]), count100); // False True 25\n}\n"
   },
   "langNotes": {
-    "python": "math.isqrt computes the exact inclusive square-root bound.",
-    "cpp": "vector<bool> packs flags, and a widened marking index protects p*p and the final increment.",
-    "java": "A zero-initialized boolean array naturally represents crossed-out candidates as true.",
-    "javascript": "Uint8Array allocates one byte per flag and initializes it to zero.",
-    "go": "n/p checks the square-root bound without forming a product.",
-    "rust": "step_by(p) visits only multiples of the active prime."
+    "python": "`bytearray` uses 1 byte per entry and supports fast slice assignment (`is_prime[p*p:n+1:p] = bytearray(len(range(p*p, n+1, p)))`) for 10× speedups.",
+    "cpp": "`vector<bool>` packs 8 flags per byte for better cache use, and `1LL * p * p` prevents 32-bit overflow when `n` approaches `INT_MAX`.",
+    "java": "`Arrays.fill(isPrime, 2, n + 1, true)` handles `n < 2` safely when guarded; `BitSet` cuts memory by 8× for large limits.",
+    "javascript": "`Uint8Array` avoids boxed JS arrays and initializes to zero in a single contiguous buffer.",
+    "go": "Checking `p <= n/p` avoids multiplying `p*p` until `p` is known to be within `sqrt(n)`.",
+    "rust": "`(p * p..=n).step_by(p)` compiles to a tight index loop with no extra modulo or division."
   },
   "pitfalls": [
-    "Starting at p crosses out the prime itself.",
-    "Using p² < n leaves a prime square such as 49 unmarked when it equals the upper bound.",
-    "Count Primes asks for primes strictly below n. An inclusive table needs a different final bound.",
-    "A table up to the right endpoint of a narrow interval near 10¹² is too large. Sieve a segment with base primes through its square root."
+    "Starting the inner loop at `p` instead of `p * p` (or `2 * p`) marks every prime itself as composite.",
+    "Writing `p * p < n` instead of `p * p <= n` misses prime squares like `25` or `49` when `n` equals a prime square.",
+    "Computing `p * p` in 32-bit signed integers overflows once `p > 46340`, turning `j` negative and causing out-of-bounds access.",
+    "Confusing strict `< n` (as in LeetCode's Count Primes) with inclusive `<= n` creates off-by-one answers whenever `n` itself is prime.",
+    "Allocating a sieve array directly up to `R = 10^12` exhausts memory; use a segmented sieve over `[L, R]` with base primes up to `√R` instead."
   ],
   "learn": [
     {
-      "kind": "watch",
-      "title": "Sieve of Eratosthenes | Journey into cryptography | Computer Science | Khan Academy",
-      "url": "https://www.youtube.com/watch?v=klcIklsWzrY",
-      "part": "Cross out multiples alongside the animation and identify why the next surviving candidate is prime.",
-      "by": "Khan Academy Labs"
-    },
-    {
       "kind": "read",
       "title": "Sieve of Eratosthenes",
-      "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html",
-      "part": "Trace the implementation starting at i², then read the segmented sieve for a long interval.",
-      "by": "CP-Algorithms"
+      "by": "CP-Algorithms",
+      "part": "Read the basic sieve, complexity proof, odd-only optimization, and the Segmented Sieve section",
+      "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Sieve of Eratosthenes | Journey into cryptography | Computer Science | Khan Academy",
+      "by": "Khan Academy Labs",
+      "part": "Watch the visual crossing-out walkthrough and why starting at p² never misses a composite",
+      "url": "https://www.youtube.com/watch?v=klcIklsWzrY"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
-      "url": "https://cses.fi/book/book.pdf",
-      "part": "In Number theory, study prime sieving and how a smallest-prime-factor table supports factorization.",
-      "by": "Antti Laaksonen"
+      "by": "Antti Laaksonen",
+      "part": "Chapter 21.1, Primes and factors — study both the sieve and storing smallest prime factors for O(log x) factorization",
+      "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "read",
       "title": "Linear Sieve",
-      "url": "https://cp-algorithms.com/algebra/prime-sieve-linear.html",
-      "part": "Compare which prime marks each composite and what the least-prime-factor array stores.",
-      "by": "CP-Algorithms"
+      "by": "CP-Algorithms",
+      "part": "Read how the linear O(n) sieve visits each composite once via its smallest prime factor",
+      "url": "https://cp-algorithms.com/algebra/prime-sieve-linear.html"
     },
     {
       "kind": "do",
       "title": "Sieve of Eratosthenes",
-      "url": "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes",
-      "part": "Step through the animated table and note the first multiple crossed out in each color.",
-      "by": "Wikipedia"
+      "by": "Wikipedia",
+      "part": "Trace the animated 120-grid and verify that crossing out stops after p = 7 (since 11² = 121 > 120)",
+      "url": "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes"
     }
   ],
   "practice": [
@@ -85,9 +90,21 @@
       "difficulty": "easy"
     },
     {
+      "title": "Almost Prime",
+      "url": "https://codeforces.com/problemset/problem/26/A",
+      "site": "Codeforces",
+      "difficulty": "easy"
+    },
+    {
       "title": "Count Primes",
       "url": "https://leetcode.com/problems/count-primes/",
       "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "T-primes",
+      "url": "https://codeforces.com/problemset/problem/230/B",
+      "site": "Codeforces",
       "difficulty": "medium"
     },
     {
@@ -105,6 +122,7 @@
   ],
   "related": [
     "gcd",
+    "fast-power",
     "modular-inverse"
   ]
 }

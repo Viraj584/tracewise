@@ -1,86 +1,85 @@
 {
   "id": "segment-tree",
-  "summary": "Maintains aggregates over array intervals while point assignments change the underlying values.",
-  "intuition": "Write the minimum of each adjacent pair above it, then repeat until one value describes the whole array. Changing a leaf invalidates just its ancestors. To answer an interval query, take the largest complete blocks that fit inside it and combine their answers.",
+  "summary": "Stores associative summaries of nested array intervals in a binary tree so point updates and range queries both run in O(log n) time.",
+  "intuition": "A prefix-sum array answers range sums in O(1) but breaks the moment elements change or the operation has no inverse, such as range minimum. A segment tree fixes both problems by storing the answer for the whole array at the root, splitting it in half at every node down to single-element leaves. Changing one leaf only touches the O(log n) ancestors on its path to the root. Any query interval can be assembled from at most O(log n) precomputed node intervals without ever scanning the leaves inside them.",
   "whenToUse": [
-    "Assignments and interval minima alternate on an array with up to hundreds of thousands of items.",
-    "The summary combines associatively, such as minimum, maximum, sum or matrix multiplication.",
-    "Prefix subtraction cannot isolate the requested answer, as with a range minimum."
+    "You have interleaved point updates and range queries with n, q ≤ 2 × 10^5, requiring O(log n) per operation.",
+    "The range operation is associative (min, max, sum, gcd, matrix product, max subarray sum) and lacks an inverse for Fenwick trees.",
+    "You need binary search directly on the tree ('walk on segment tree') to find the first index where a prefix aggregate meets a threshold in O(log n).",
+    "You anticipate extending the structure with lazy propagation for range updates later."
   ],
   "steps": [
-    "Round the leaf count up to a power of two and store leaves starting at that offset. Pad spare leaves with the identity for minimum.",
-    "Fill each internal node from the minimum of its two children, working backwards to the root.",
-    "For [l,r), move both endpoints into the leaf layer. If l is a right child, include it and increment l.",
-    "If r is odd, decrement r and include that node. Move both endpoints up one level and repeat until they meet.",
-    "For a point assignment, replace its leaf and recompute every ancestor. On [7,2,5,4,9], the minimum on [1,4) changes from 2 to 4 after assigning 8 at index 1."
+    "Allocate a 1-indexed array of size 4n to store the binary tree, where node 1 represents the whole inclusive interval [0, n - 1] and node v has children 2v and 2v + 1.",
+    "To build, recurse down to leaves where start == end and copy a[start]; on the way back up, set each internal node to the combination (here, minimum) of its two children.",
+    "To perform a point update at index idx with value val, walk from the root down the child whose interval contains idx until reaching the leaf, overwrite it, and recompute every ancestor on the return path.",
+    "To query an inclusive range [ql, qr], compare the node's interval [start, end] with [ql, qr]: return the identity element (+∞ for min) if disjoint, or return tree[node] immediately if [start, end] lies completely inside [ql, qr].",
+    "When the node's interval only partially overlaps [ql, qr], split at mid = (start + end) / 2, query both children, and combine their returned answers."
   ],
   "complexity": {
-    "worst": "O(log n) per query or assignment",
-    "space": "O(n)",
-    "note": "Bottom-up construction costs O(n). Each query includes at most two boundary blocks per level. Ordered, noncommutative aggregates require separate left and right accumulators."
+    "best": "O(1) when query covers the root",
+    "average": "O(log n) per query or update",
+    "worst": "O(n) build, O(log n) per query or update",
+    "space": "O(n) (4n tree slots)",
+    "note": "Each query visits at most four nodes per tree level. An iterative bottom-up segment tree uses only 2n slots and has a smaller constant factor, while this recursive form extends cleanly to lazy propagation."
   },
   "code": {
-    "python": "class RangeMin:\n    def __init__(self, a):\n        self.base = 1\n        while self.base < len(a):\n            self.base *= 2\n        self.t = [float('inf')] * (2 * self.base)\n        self.t[self.base:self.base + len(a)] = a\n        for i in reversed(range(1, self.base)):\n            self.t[i] = min(self.t[2*i], self.t[2*i+1])\n\n    def assign(self, i, x):\n        i += self.base\n        self.t[i] = x\n        while i > 1:\n            i //= 2\n            self.t[i] = min(self.t[2*i], self.t[2*i+1])\n\n    def query(self, l, r):\n        l, r = l + self.base, r + self.base\n        answer = float('inf')\n        while l < r:\n            if l % 2:\n                answer = min(answer, self.t[l])\n                l += 1\n            if r % 2:\n                r -= 1\n                answer = min(answer, self.t[r])\n            l, r = l // 2, r // 2\n        return answer\n\nt = RangeMin([7, 2, 5, 4, 9])\nbefore = t.query(1, 4)\nt.assign(1, 8)\nprint(before, t.query(1, 4))",
-    "cpp": "#include <algorithm>\n#include <climits>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct RangeMin {\n    size_t base = 1;\n    vector<int> t;\n    RangeMin(const vector<int>& a) {\n        while (base < a.size()) base *= 2;\n        t.assign(2 * base, INT_MAX);\n        copy(a.begin(), a.end(), t.begin() + base);\n        for (size_t i = base - 1; i > 0; --i) pull(i);\n    }\n    void pull(size_t i) { t[i] = min(t[2 * i], t[2 * i + 1]); }\n    void assign(size_t i, int x) {\n        i += base;\n        t[i] = x;\n        while (i > 1) {\n            i /= 2;\n            pull(i);\n        }\n    }\n    int query(size_t l, size_t r) const {\n        int ans = INT_MAX;\n        for (l += base, r += base; l < r; l /= 2, r /= 2) {\n            if (l % 2)\n                ans = min(ans, t[l++]);\n            if (r % 2)\n                ans = min(ans, t[--r]);\n        }\n        return ans;\n    }\n};\nint main() {\n    RangeMin t({7, 2, 5, 4, 9});\n    int before = t.query(1, 4);\n    t.assign(1, 8);\n    cout << before << ' ' << t.query(1, 4) << '\\n';\n}\n",
-    "javascript": "class RangeMin {\n  constructor(a) {\n    this.base = 1;\n    while (this.base < a.length) this.base *= 2;\n    this.t = Array(2 * this.base).fill(Infinity);\n    a.forEach((x,i) => { this.t[this.base+i] = x; });\n    for (let i = this.base-1; i > 0; i--) this.pull(i);\n  }\n  pull(i) { this.t[i] = Math.min(this.t[2*i], this.t[2*i+1]); }\n  assign(i, x) {\n    i += this.base;\n    this.t[i] = x;\n    while (i > 1) { i = Math.floor(i/2); this.pull(i); }\n  }\n  query(l, r) {\n    let ans = Infinity;\n    l += this.base; r += this.base;\n    while (l < r) {\n      if (l % 2) ans = Math.min(ans, this.t[l++]);\n      if (r % 2) ans = Math.min(ans, this.t[--r]);\n      l = Math.floor(l/2); r = Math.floor(r/2);\n    }\n    return ans;\n  }\n}\nconst t = new RangeMin([7,2,5,4,9]);\nconst before = t.query(1,4);\nt.assign(1,8);\nconsole.log(before, t.query(1,4));",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static class RangeMin {\n        int base = 1;\n        int[] t;\n        RangeMin(int[] a) {\n            while (base < a.length) base *= 2;\n            t = new int[2 * base];\n            Arrays.fill(t, Integer.MAX_VALUE);\n            System.arraycopy(a, 0, t, base, a.length);\n            for (int i = base - 1; i > 0; i--) pull(i);\n        }\n        void pull(int i) {\n            t[i] = Math.min(t[2 * i], t[2 * i + 1]);\n        }\n        void assign(int i, int x) {\n            i += base;\n            t[i] = x;\n            while (i > 1) {\n                i /= 2;\n                pull(i);\n            }\n        }\n        int query(int l, int r) {\n            int ans = Integer.MAX_VALUE;\n            for (l += base, r += base; l < r; l /= 2, r /= 2) {\n                if (l % 2 == 1)\n                    ans = Math.min(ans, t[l++]);\n                if (r % 2 == 1)\n                    ans = Math.min(ans, t[--r]);\n            }\n            return ans;\n        }\n    }\n    public static void main(String[] args) {\n        RangeMin t = new RangeMin(new int[] {7, 2, 5, 4, 9});\n        int before = t.query(1, 4);\n        t.assign(1, 8);\n        System.out.println(before + \" \" + t.query(1, 4));\n    }\n}\n",
-    "go": "package main\nimport (\"fmt\"; \"math\")\ntype RangeMin struct { base int; t []int }\nfunc build(a []int) RangeMin {\n    base:=1\n    for base<len(a) { base*=2 }\n    t:=make([]int,2*base)\n    for i:=range t { t[i]=math.MaxInt }\n    copy(t[base:],a)\n    for i:=base-1;i>0;i-- { t[i]=min(t[2*i],t[2*i+1]) }\n    return RangeMin{base,t}\n}\nfunc (s RangeMin) assign(i,x int) {\n    i+=s.base; s.t[i]=x\n    for i>1 { i/=2; s.t[i]=min(s.t[2*i],s.t[2*i+1]) }\n}\nfunc (s RangeMin) query(l,r int) int {\n    ans:=math.MaxInt\n    l+=s.base; r+=s.base\n    for l<r {\n        if l%2==1 { ans=min(ans,s.t[l]); l++ }\n        if r%2==1 { r--; ans=min(ans,s.t[r]) }\n        l/=2; r/=2\n    }\n    return ans\n}\nfunc main() {\n    t:=build([]int{7,2,5,4,9})\n    before:=t.query(1,4)\n    t.assign(1,8)\n    fmt.Println(before,t.query(1,4))\n}",
-    "rust": "struct RangeMin { base: usize, t: Vec<i32> }\nimpl RangeMin {\n    fn new(a: &[i32]) -> Self {\n        let base = a.len().next_power_of_two();\n        let mut t = vec![i32::MAX;2*base];\n        t[base..base+a.len()].copy_from_slice(a);\n        for i in (1..base).rev() { t[i] = t[2*i].min(t[2*i+1]); }\n        Self { base, t }\n    }\n    fn assign(&mut self, pos: usize, x: i32) {\n        let mut i = pos+self.base;\n        self.t[i] = x;\n        while i>1 {\n            i /= 2;\n            self.t[i] = self.t[2*i].min(self.t[2*i+1]);\n        }\n    }\n    fn query(&self, l: usize, r: usize) -> i32 {\n        let (mut l,mut r) = (l+self.base,r+self.base);\n        let mut ans = i32::MAX;\n        while l<r {\n            if l%2==1 { ans=ans.min(self.t[l]); l+=1; }\n            if r%2==1 { r-=1; ans=ans.min(self.t[r]); }\n            l/=2; r/=2;\n        }\n        ans\n    }\n}\nfn main() {\n    let mut t = RangeMin::new(&[7,2,5,4,9]);\n    let before = t.query(1,4);\n    t.assign(1,8);\n    println!(\"{} {}\", before,t.query(1,4));\n}"
+    "python": "class SegmentTree:\n    \"\"\"Recursive range-minimum segment tree over inclusive intervals [l, r].\"\"\"\n    def __init__(self, a):\n        self.n = len(a)\n        self.tree = [float('inf')] * (4 * self.n)\n        if self.n:\n            self._build(a, 1, 0, self.n - 1)\n\n    def _build(self, a, node, start, end):\n        if start == end:\n            self.tree[node] = a[start]\n            return\n        mid = (start + end) // 2\n        self._build(a, 2 * node, start, mid)\n        self._build(a, 2 * node + 1, mid + 1, end)\n        self.tree[node] = min(self.tree[2 * node], self.tree[2 * node + 1])\n\n    def update(self, idx, val):\n        self._update(1, 0, self.n - 1, idx, val)\n\n    def _update(self, node, start, end, idx, val):\n        if start == end:\n            self.tree[node] = val\n            return\n        mid = (start + end) // 2\n        if idx <= mid:\n            self._update(2 * node, start, mid, idx, val)\n        else:\n            self._update(2 * node + 1, mid + 1, end, idx, val)\n        self.tree[node] = min(self.tree[2 * node], self.tree[2 * node + 1])\n\n    def query(self, ql, qr):\n        return self._query(1, 0, self.n - 1, ql, qr)\n\n    def _query(self, node, start, end, ql, qr):\n        if qr < start or end < ql:          # completely outside\n            return float('inf')\n        if ql <= start and end <= qr:       # completely inside\n            return self.tree[node]\n        mid = (start + end) // 2\n        left = self._query(2 * node, start, mid, ql, qr)\n        right = self._query(2 * node + 1, mid + 1, end, ql, qr)\n        return min(left, right)\n\nst = SegmentTree([5, 8, 6, 3, 2, 7, 2, 6])\na1, a2 = st.query(0, 3), st.query(2, 6)\nst.update(4, 9)\na3, a4 = st.query(2, 5), st.query(2, 6)\nst.update(6, 4)\na5 = st.query(0, 7)\nprint(a1, a2, a3, a4, a5)  # 3 2 3 2 3\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Recursive range-minimum segment tree over inclusive intervals [l, r].\nstruct SegmentTree {\n    int n;\n    vector<int> tree;\n\n    explicit SegmentTree(const vector<int>& a) : n((int)a.size()), tree(4 * max(1, n), INT_MAX) {\n        if (n > 0) build(a, 1, 0, n - 1);\n    }\n\n    void build(const vector<int>& a, int node, int start, int end) {\n        if (start == end) {\n            tree[node] = a[start];\n            return;\n        }\n        int mid = start + (end - start) / 2;\n        build(a, 2 * node, start, mid);\n        build(a, 2 * node + 1, mid + 1, end);\n        tree[node] = min(tree[2 * node], tree[2 * node + 1]);\n    }\n\n    void update(int idx, int val) { update(1, 0, n - 1, idx, val); }\n\n    void update(int node, int start, int end, int idx, int val) {\n        if (start == end) {\n            tree[node] = val;\n            return;\n        }\n        int mid = start + (end - start) / 2;\n        if (idx <= mid) update(2 * node, start, mid, idx, val);\n        else update(2 * node + 1, mid + 1, end, idx, val);\n        tree[node] = min(tree[2 * node], tree[2 * node + 1]);\n    }\n\n    int query(int ql, int qr) const { return query(1, 0, n - 1, ql, qr); }\n\n    int query(int node, int start, int end, int ql, int qr) const {\n        if (qr < start || end < ql) return INT_MAX;     // completely outside\n        if (ql <= start && end <= qr) return tree[node]; // completely inside\n        int mid = start + (end - start) / 2;\n        return min(query(2 * node, start, mid, ql, qr),\n                   query(2 * node + 1, mid + 1, end, ql, qr));\n    }\n};\n\nint main() {\n    SegmentTree st({5, 8, 6, 3, 2, 7, 2, 6});\n    int a1 = st.query(0, 3), a2 = st.query(2, 6);\n    st.update(4, 9);\n    int a3 = st.query(2, 5), a4 = st.query(2, 6);\n    st.update(6, 4);\n    int a5 = st.query(0, 7);\n    cout << a1 << ' ' << a2 << ' ' << a3 << ' ' << a4 << ' ' << a5 << '\\n'; // 3 2 3 2 3\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    // Recursive range-minimum segment tree over inclusive intervals [l, r].\n    static class SegmentTree {\n        int n;\n        int[] tree;\n\n        SegmentTree(int[] a) {\n            this.n = a.length;\n            this.tree = new int[4 * Math.max(1, n)];\n            Arrays.fill(tree, Integer.MAX_VALUE);\n            if (n > 0) build(a, 1, 0, n - 1);\n        }\n\n        void build(int[] a, int node, int start, int end) {\n            if (start == end) {\n                tree[node] = a[start];\n                return;\n            }\n            int mid = start + (end - start) / 2;\n            build(a, 2 * node, start, mid);\n            build(a, 2 * node + 1, mid + 1, end);\n            tree[node] = Math.min(tree[2 * node], tree[2 * node + 1]);\n        }\n\n        void update(int idx, int val) {\n            update(1, 0, n - 1, idx, val);\n        }\n\n        void update(int node, int start, int end, int idx, int val) {\n            if (start == end) {\n                tree[node] = val;\n                return;\n            }\n            int mid = start + (end - start) / 2;\n            if (idx <= mid) update(2 * node, start, mid, idx, val);\n            else update(2 * node + 1, mid + 1, end, idx, val);\n            tree[node] = Math.min(tree[2 * node], tree[2 * node + 1]);\n        }\n\n        int query(int ql, int qr) {\n            return query(1, 0, n - 1, ql, qr);\n        }\n\n        int query(int node, int start, int end, int ql, int qr) {\n            if (qr < start || end < ql) return Integer.MAX_VALUE; // completely outside\n            if (ql <= start && end <= qr) return tree[node];      // completely inside\n            int mid = start + (end - start) / 2;\n            return Math.min(query(2 * node, start, mid, ql, qr),\n                            query(2 * node + 1, mid + 1, end, ql, qr));\n        }\n    }\n\n    public static void main(String[] args) {\n        SegmentTree st = new SegmentTree(new int[] {5, 8, 6, 3, 2, 7, 2, 6});\n        int a1 = st.query(0, 3), a2 = st.query(2, 6);\n        st.update(4, 9);\n        int a3 = st.query(2, 5), a4 = st.query(2, 6);\n        st.update(6, 4);\n        int a5 = st.query(0, 7);\n        System.out.println(a1 + \" \" + a2 + \" \" + a3 + \" \" + a4 + \" \" + a5); // 3 2 3 2 3\n    }\n}\n",
+    "javascript": "// Recursive range-minimum segment tree over inclusive intervals [l, r].\nclass SegmentTree {\n  constructor(a) {\n    this.n = a.length;\n    this.tree = new Array(4 * Math.max(1, this.n)).fill(Infinity);\n    if (this.n > 0) this._build(a, 1, 0, this.n - 1);\n  }\n\n  _build(a, node, start, end) {\n    if (start === end) {\n      this.tree[node] = a[start];\n      return;\n    }\n    const mid = (start + end) >>> 1;\n    this._build(a, 2 * node, start, mid);\n    this._build(a, 2 * node + 1, mid + 1, end);\n    this.tree[node] = Math.min(this.tree[2 * node], this.tree[2 * node + 1]);\n  }\n\n  update(idx, val) {\n    this._update(1, 0, this.n - 1, idx, val);\n  }\n\n  _update(node, start, end, idx, val) {\n    if (start === end) {\n      this.tree[node] = val;\n      return;\n    }\n    const mid = (start + end) >>> 1;\n    if (idx <= mid) this._update(2 * node, start, mid, idx, val);\n    else this._update(2 * node + 1, mid + 1, end, idx, val);\n    this.tree[node] = Math.min(this.tree[2 * node], this.tree[2 * node + 1]);\n  }\n\n  query(ql, qr) {\n    return this._query(1, 0, this.n - 1, ql, qr);\n  }\n\n  _query(node, start, end, ql, qr) {\n    if (qr < start || end < ql) return Infinity;       // completely outside\n    if (ql <= start && end <= qr) return this.tree[node]; // completely inside\n    const mid = (start + end) >>> 1;\n    return Math.min(\n      this._query(2 * node, start, mid, ql, qr),\n      this._query(2 * node + 1, mid + 1, end, ql, qr)\n    );\n  }\n}\n\nconst st = new SegmentTree([5, 8, 6, 3, 2, 7, 2, 6]);\nconst a1 = st.query(0, 3), a2 = st.query(2, 6);\nst.update(4, 9);\nconst a3 = st.query(2, 5), a4 = st.query(2, 6);\nst.update(6, 4);\nconst a5 = st.query(0, 7);\nconsole.log(a1, a2, a3, a4, a5); // 3 2 3 2 3\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\n// SegmentTree supports O(log n) point updates and inclusive range-minimum queries.\ntype SegmentTree struct {\n\tn    int\n\ttree []int\n}\n\nfunc NewSegmentTree(a []int) *SegmentTree {\n\tst := &SegmentTree{\n\t\tn:    len(a),\n\t\ttree: make([]int, 4*max(1, len(a))),\n\t}\n\tfor i := range st.tree {\n\t\tst.tree[i] = math.MaxInt\n\t}\n\tif st.n > 0 {\n\t\tst.build(a, 1, 0, st.n-1)\n\t}\n\treturn st\n}\n\nfunc (st *SegmentTree) build(a []int, node, start, end int) {\n\tif start == end {\n\t\tst.tree[node] = a[start]\n\t\treturn\n\t}\n\tmid := start + (end-start)/2\n\tst.build(a, 2*node, start, mid)\n\tst.build(a, 2*node+1, mid+1, end)\n\tst.tree[node] = min(st.tree[2*node], st.tree[2*node+1])\n}\n\nfunc (st *SegmentTree) Update(idx, val int) {\n\tst.update(1, 0, st.n-1, idx, val)\n}\n\nfunc (st *SegmentTree) update(node, start, end, idx, val int) {\n\tif start == end {\n\t\tst.tree[node] = val\n\t\treturn\n\t}\n\tmid := start + (end-start)/2\n\tif idx <= mid {\n\t\tst.update(2*node, start, mid, idx, val)\n\t} else {\n\t\tst.update(2*node+1, mid+1, end, idx, val)\n\t}\n\tst.tree[node] = min(st.tree[2*node], st.tree[2*node+1])\n}\n\nfunc (st *SegmentTree) Query(ql, qr int) int {\n\treturn st.query(1, 0, st.n-1, ql, qr)\n}\n\nfunc (st *SegmentTree) query(node, start, end, ql, qr int) int {\n\tif qr < start || end < ql { // completely outside\n\t\treturn math.MaxInt\n\t}\n\tif ql <= start && end <= qr { // completely inside\n\t\treturn st.tree[node]\n\t}\n\tmid := start + (end-start)/2\n\treturn min(st.query(2*node, start, mid, ql, qr),\n\t\tst.query(2*node+1, mid+1, end, ql, qr))\n}\n\nfunc main() {\n\tst := NewSegmentTree([]int{5, 8, 6, 3, 2, 7, 2, 6})\n\ta1, a2 := st.Query(0, 3), st.Query(2, 6)\n\tst.Update(4, 9)\n\ta3, a4 := st.Query(2, 5), st.Query(2, 6)\n\tst.Update(6, 4)\n\ta5 := st.Query(0, 7)\n\tfmt.Println(a1, a2, a3, a4, a5) // 3 2 3 2 3\n}\n",
+    "rust": "/// Recursive range-minimum segment tree over inclusive intervals [l, r].\nstruct SegmentTree {\n    n: usize,\n    tree: Vec<i32>,\n}\n\nimpl SegmentTree {\n    fn new(a: &[i32]) -> Self {\n        let n = a.len();\n        let mut st = Self {\n            n,\n            tree: vec![i32::MAX; 4 * n.max(1)],\n        };\n        if n > 0 {\n            st.build(a, 1, 0, n - 1);\n        }\n        st\n    }\n\n    fn build(&mut self, a: &[i32], node: usize, start: usize, end: usize) {\n        if start == end {\n            self.tree[node] = a[start];\n            return;\n        }\n        let mid = start + (end - start) / 2;\n        self.build(a, 2 * node, start, mid);\n        self.build(a, 2 * node + 1, mid + 1, end);\n        self.tree[node] = self.tree[2 * node].min(self.tree[2 * node + 1]);\n    }\n\n    fn update(&mut self, idx: usize, val: i32) {\n        self.update_rec(1, 0, self.n - 1, idx, val);\n    }\n\n    fn update_rec(&mut self, node: usize, start: usize, end: usize, idx: usize, val: i32) {\n        if start == end {\n            self.tree[node] = val;\n            return;\n        }\n        let mid = start + (end - start) / 2;\n        if idx <= mid {\n            self.update_rec(2 * node, start, mid, idx, val);\n        } else {\n            self.update_rec(2 * node + 1, mid + 1, end, idx, val);\n        }\n        self.tree[node] = self.tree[2 * node].min(self.tree[2 * node + 1]);\n    }\n\n    fn query(&self, ql: usize, qr: usize) -> i32 {\n        self.query_rec(1, 0, self.n - 1, ql, qr)\n    }\n\n    fn query_rec(&self, node: usize, start: usize, end: usize, ql: usize, qr: usize) -> i32 {\n        if qr < start || end < ql { // completely outside\n            return i32::MAX;\n        }\n        if ql <= start && end <= qr { // completely inside\n            return self.tree[node];\n        }\n        let mid = start + (end - start) / 2;\n        let left = self.query_rec(2 * node, start, mid, ql, qr);\n        let right = self.query_rec(2 * node + 1, mid + 1, end, ql, qr);\n        left.min(right)\n    }\n}\n\nfn main() {\n    let mut st = SegmentTree::new(&[5, 8, 6, 3, 2, 7, 2, 6]);\n    let (a1, a2) = (st.query(0, 3), st.query(2, 6));\n    st.update(4, 9);\n    let (a3, a4) = (st.query(2, 5), st.query(2, 6));\n    st.update(6, 4);\n    let a5 = st.query(0, 7);\n    println!(\"{} {} {} {} {}\", a1, a2, a3, a4, a5); // 3 2 3 2 3\n}\n"
   },
   "langNotes": {
-    "python": "float('inf') compares above every integer and is the empty minimum.",
-    "cpp": "INT_MAX is a valid identity even when a real leaf also contains INT_MAX.",
-    "java": "Arrays.fill installs the minimum identity before copying leaves.",
-    "javascript": "Math.floor(i/2) avoids signed 32-bit coercion in parent-index arithmetic.",
-    "go": "The built-in min used here requires Go 1.21 or newer.",
-    "rust": "next_power_of_two supplies the leaf capacity and copy_from_slice fills only the real leaves."
+    "python": "For n = 2×10^5 in Python, recursive calls have noticeable overhead; switch to an iterative bottom-up array of size 2n when time limits are tight.",
+    "cpp": "Use `4 * n` for recursive trees and `INT_MAX` / `LLONG_MAX` as the identity; AtCoder Library provides a generic iterative `atcoder::segtree`.",
+    "java": "Allocate `new int[4 * n]` as a flat primitive array rather than Node objects to avoid GC and pointer-chasing overhead.",
+    "javascript": "Using `Int32Array` or `Float64Array` for `this.tree` improves memory locality when n is large.",
+    "go": "The built-in `min` and `max` require Go 1.21+; pass `*SegmentTree` so methods share the struct without copying its header.",
+    "rust": "Using `usize` bounds is clean because `mid + 1` is only queried when `start < end`, preventing underflow."
   },
   "pitfalls": [
-    "Padding a min tree with zero invents a minimum on positive inputs.",
-    "Consuming t[r] before decrementing r includes an item beyond the exclusive boundary.",
-    "Changing a leaf without repairing ancestors leaves stale answers for full blocks.",
-    "Using the same accumulator order for sums and string concatenation can silently reverse right-hand blocks."
-  ],
-  "related": [
-    "fenwick-tree",
-    "sparse-table",
-    "prefix-sums"
+    "Allocating `2 * n` instead of `4 * n` for a 1-indexed recursive segment tree causes out-of-bounds writes when n is not a power of two.",
+    "Returning `0` instead of the operation's identity (`+∞` for min, `-∞` for max) on disjoint intervals corrupts answers on positive or negative data.",
+    "Forgetting to pull `tree[node] = combine(tree[2*node], tree[2*node+1])` after the recursive `update` call leaves ancestor nodes stale.",
+    "Mixing 1-indexed problem queries with 0-indexed array bounds shifts every update and query off by one.",
+    "Combining non-commutative nodes (such as maximum subarray sum or matrix products) in right-then-left order produces wrong results."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Segment Tree",
       "by": "CP-Algorithms",
-      "part": "Read Structure and Construction, then adapt the sum queries and point updates to minimum.",
+      "part": "Read Structure, Implementation (build, query, update), and Lazy Propagation for range updates",
       "url": "https://cp-algorithms.com/data_structures/segment_tree.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Segment Tree (Implementation)",
+      "by": "Errichto Hard Algorithms",
+      "part": "Follow the tree construction and range-query walkthrough before tackling the CSES problems",
+      "url": "https://www.youtube.com/watch?v=2FShdqn-Oz8"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "In chapter 9 trace the iterative segment tree range query from leaves to parents.",
+      "part": "Chapter 9.3, Segment tree — compare the compact iterative 2n variant with recursive trees",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "do",
       "title": "Segment tree",
       "by": "VisuAlgo",
-      "part": "Build a minimum tree, query a nonaligned interval, then update a leaf inside it.",
+      "part": "Build a minimum tree, trace which nodes a non-aligned query visits, then update a leaf inside it",
       "url": "https://visualgo.net/en/segmenttree"
     },
     {
       "kind": "read",
       "title": "Segtree",
       "by": "AtCoder Library",
-      "part": "Read set and prod(l,r), including the identity returned for prod(l,l).",
+      "part": "Read the monoid interface (`op`, `e`, `set`, `prod`, and `max_right` tree walk)",
       "url": "https://atcoder.github.io/ac-library/production/document_en/segtree.html"
-    },
-    {
-      "kind": "watch",
-      "title": "Segment Tree (Implementation)",
-      "by": "Errichto Hard Algorithms",
-      "part": "Follow the initial tree implementation before moving to the CSES applications.",
-      "url": "https://www.youtube.com/watch?v=2FShdqn-Oz8"
     }
   ],
   "practice": [
@@ -91,10 +90,22 @@
       "site": "CSES"
     },
     {
+      "title": "Dynamic Range Sum Queries",
+      "difficulty": "easy",
+      "url": "https://cses.fi/problemset/task/1648",
+      "site": "CSES"
+    },
+    {
       "title": "Dynamic Range Minimum Queries",
       "difficulty": "medium",
       "url": "https://cses.fi/problemset/task/1649",
       "site": "CSES"
+    },
+    {
+      "title": "Range Sum Query - Mutable",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+      "site": "LeetCode"
     },
     {
       "title": "Hotel Queries",
@@ -108,5 +119,11 @@
       "url": "https://cses.fi/problemset/task/1190/",
       "site": "CSES"
     }
+  ],
+  "related": [
+    "fenwick-tree",
+    "sparse-table",
+    "prefix-sums",
+    "sqrt-decomposition"
   ]
 }

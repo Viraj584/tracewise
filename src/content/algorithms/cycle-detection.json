@@ -1,73 +1,79 @@
 {
   "id": "cycle-detection",
-  "summary": "Detect a directed cycle by checking whether a depth-first search returns to a vertex whose call is still active.",
-  "intuition": "Keep the current chain of calls on the board. An arrow back into that chain closes a loop because the chain itself gives a path back to the arrow's tail. An arrow into a finished branch is harmless, as in a diamond where two paths meet at the same sink.",
+  "summary": "Detects and reconstructs a cycle in a directed graph in O(V + E) time using 3-colour DFS to distinguish active ancestors from finished subtrees.",
+  "intuition": "A single visited flag is not enough in a directed graph: in a diamond `0 -> 1 -> 3` and `0 -> 2 -> 3`, reaching `3` a second time is completely acyclic. Instead, colour every vertex white (unvisited), gray (currently on the active recursion stack), or black (completely explored). An edge from the current vertex `u` to a gray vertex `v` is a back edge to an ancestor whose call has not returned, so following parent pointers from `u` back up to `v` traces a closed directed cycle. Edges into black vertices lead only to already-cleared subtrees and can be skipped safely.",
   "whenToUse": [
-    "Dependencies point from one task to another and a circular chain would block scheduling.",
-    "A graph has multiple components and you need to detect a cycle anywhere.",
-    "You may later need a witness cycle, which the active path and a parent array can recover."
+    "You must verify whether a dependency graph (courses, build targets, spreadsheets, package locks) has a circular dependency in O(V + E) time (V + E ≤ 10^6).",
+    "The problem asks you to output an actual witness cycle, not just a yes/no answer.",
+    "You need to classify vertices as eventually safe (cannot reach a cycle) versus trapped in or leading to cycles.",
+    "For undirected graphs, the simpler parent-skip DFS (or Union-Find) suffices; directed graphs require 3-colour DFS or Kahn's in-degree algorithm."
   ],
   "steps": [
-    "Label all vertices unseen and start DFS at the first unseen vertex.",
-    "Mark the current vertex active before examining any outgoing edge.",
-    "An edge to an active vertex proves a cycle. Otherwise recurse into unseen neighbours and propagate any positive result.",
-    "After the last neighbour, label the vertex finished and return false from this call.",
-    "Repeat from remaining unseen vertices. In the example, the path 0, 1, 2 closes at 1."
+    "Initialize colour[v] = 0 (white) and parent[v] = -1 for every vertex v.",
+    "Loop over every vertex u from 0 to V - 1; if colour[u] == 0, launch a DFS from u so disconnected components are checked.",
+    "On entering u, mark colour[u] = 1 (gray) to record that u is on the active recursion stack.",
+    "For each outgoing neighbour v of u: if colour[v] == 1, a back edge u -> v has closed a cycle—record start = v and end = u and unwind.",
+    "If colour[v] == 0, set parent[v] = u and recurse on v; stop immediately if the recursive call finds a cycle.",
+    "After inspecting all neighbours of u without finding a cycle, mark colour[u] = 2 (black) and return.",
+    "When a cycle is found, walk parent pointers from end back to start, reverse the list, and append start at the end to print the closed cycle."
   ],
   "complexity": {
+    "best": "O(1)",
+    "average": "O(V + E)",
     "worst": "O(V + E)",
     "space": "O(V)",
-    "note": "Each directed adjacency entry is inspected at most once. A long directed path can occupy the entire call stack."
+    "note": "Each vertex transitions 0 → 1 → 2 at most once and each directed edge is inspected at most once. Very deep chains (V > 10^4) need an iterative DFS or higher recursion limit."
   },
   "code": {
-    "python": "def has_cycle(graph):\n    state = [0] * len(graph)\n    def visit(u):\n        state[u] = 1  # Active until every outgoing edge has been checked.\n        for v in graph[u]:\n            if state[v] == 1 or (state[v] == 0 and visit(v)):\n                return True\n        state[u] = 2\n        return False\n    return any(state[u] == 0 and visit(u) for u in range(len(graph)))\n\nprint(has_cycle([[1], [2], [1], []]))",
-    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nbool visit(const vector<vector<int>>& g, int u, vector<int>& state) {\n    state[u] = 1;\n    for (int v : g[u]) {\n        if (state[v] == 1) return true;\n        if (state[v] == 0 && visit(g, v, state)) return true;\n    }\n    state[u] = 2;\n    return false;\n}\nbool hasCycle(const vector<vector<int>>& g) {\n    vector<int> state(g.size());\n    for (int u = 0; u < (int)g.size(); ++u)\n        if (!state[u] && visit(g, u, state)) return true;\n    return false;\n}\nint main() {\n    cout << (hasCycle({{1},{2},{1},{}}) ? \"True\" : \"False\") << '\\n';\n}",
-    "java": "public class Main {\n    static boolean visit(int[][] g, int u, int[] state) {\n        state[u] = 1;\n        for (int v : g[u]) {\n            if (state[v] == 1) return true;\n            if (state[v] == 0 && visit(g, v, state)) return true;\n        }\n        state[u] = 2;\n        return false;\n    }\n    static boolean hasCycle(int[][] g) {\n        int[] state = new int[g.length];\n        for (int u = 0; u < g.length; u++)\n            if (state[u] == 0 && visit(g, u, state)) return true;\n        return false;\n    }\n    public static void main(String[] args) {\n        int[][] g = {{1},{2},{1},{}};\n        System.out.println(hasCycle(g) ? \"True\" : \"False\");\n    }\n}",
-    "javascript": "function hasCycle(g) {\n  const state = new Uint8Array(g.length);\n  function visit(u) {\n    state[u] = 1;\n    for (const v of g[u]) {\n      if (state[v] === 1 || (state[v] === 0 && visit(v))) return true;\n    }\n    state[u] = 2;\n    return false;\n  }\n  return g.some((_, u) => state[u] === 0 && visit(u));\n}\nconsole.log(hasCycle([[1],[2],[1],[]]) ? 'True' : 'False');",
-    "go": "package main\nimport \"fmt\"\n\nfunc visit(g [][]int, u int, state []byte) bool {\n    state[u] = 1\n    for _, v := range g[u] {\n        if state[v] == 1 || (state[v] == 0 && visit(g, v, state)) {\n            return true\n        }\n    }\n    state[u] = 2\n    return false\n}\nfunc hasCycle(g [][]int) bool {\n    state := make([]byte, len(g))\n    for u := range g {\n        if state[u] == 0 && visit(g, u, state) { return true }\n    }\n    return false\n}\nfunc main() {\n    if hasCycle([][]int{{1},{2},{1},{}}) {\n        fmt.Println(\"True\")\n    } else {\n        fmt.Println(\"False\")\n    }\n}",
-    "rust": "fn visit(g: &[Vec<usize>], u: usize, state: &mut [u8]) -> bool {\n    state[u] = 1;\n    for &v in &g[u] {\n        if state[v] == 1 || (state[v] == 0 && visit(g, v, state)) {\n            return true;\n        }\n    }\n    state[u] = 2;\n    false\n}\nfn has_cycle(g: &[Vec<usize>]) -> bool {\n    let mut state = vec![0; g.len()];\n    (0..g.len()).any(|u| state[u] == 0 && visit(g, u, &mut state))\n}\nfn main() {\n    let g = [vec![1],vec![2],vec![1],vec![]];\n    println!(\"{}\", if has_cycle(&g) { \"True\" } else { \"False\" });\n}"
+    "python": "def find_cycle(graph):\n    \"\"\"Return a closed directed cycle [v, ..., v], or None if the graph is a DAG.\"\"\"\n    n = len(graph)\n    colour = [0] * n   # 0 = white (unvisited), 1 = gray (on stack), 2 = black (done)\n    parent = [-1] * n\n    cycle_start = cycle_end = -1\n\n    def dfs(u):\n        nonlocal cycle_start, cycle_end\n        colour[u] = 1\n        for v in graph[u]:\n            if colour[v] == 1:          # back edge to an active ancestor\n                cycle_start, cycle_end = v, u\n                return True\n            if colour[v] == 0:\n                parent[v] = u\n                if dfs(v):\n                    return True\n        colour[u] = 2\n        return False\n\n    for u in range(n):\n        if colour[u] == 0 and dfs(u):\n            break\n\n    if cycle_start == -1:\n        return None\n    cycle = [cycle_start]\n    cur = cycle_end\n    while cur != cycle_start:\n        cycle.append(cur)\n        cur = parent[cur]\n    cycle.append(cycle_start)\n    cycle.reverse()\n    return cycle\n\n# Graph 1: DAG with a diamond (0->1->3 and 0->2->3) -> no cycle\ndag = [[1, 2], [3], [3], [4], [5], []]\n# Graph 2: diamond component plus a 3-cycle (3->4->5->3)\ncyclic = [[1, 2], [2], [], [4], [5], [3]]\n\nfor g in (dag, cyclic):\n    cyc = find_cycle(g)\n    print(\"True\", *cyc) if cyc is not None else print(\"False\")\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> findCycle(const vector<vector<int>>& g) {\n    int n = (int)g.size();\n    vector<int> colour(n, 0), parent(n, -1); // 0=white, 1=gray, 2=black\n    int start = -1, finish = -1;\n\n    function<bool(int)> dfs = [&](int u) -> bool {\n        colour[u] = 1;\n        for (int v : g[u]) {\n            if (colour[v] == 1) { // back edge to active stack\n                start = v;\n                finish = u;\n                return true;\n            }\n            if (colour[v] == 0) {\n                parent[v] = u;\n                if (dfs(v)) return true;\n            }\n        }\n        colour[u] = 2;\n        return false;\n    };\n\n    for (int u = 0; u < n; ++u)\n        if (colour[u] == 0 && dfs(u)) break;\n\n    if (start == -1) return {};\n    vector<int> cycle = {start};\n    for (int cur = finish; cur != start; cur = parent[cur]) cycle.push_back(cur);\n    cycle.push_back(start);\n    reverse(cycle.begin(), cycle.end());\n    return cycle;\n}\n\nint main() {\n    vector<vector<int>> dag = {{1, 2}, {3}, {3}, {4}, {5}, {}};\n    vector<vector<int>> cyclic = {{1, 2}, {2}, {}, {4}, {5}, {3}};\n    for (const auto& g : {dag, cyclic}) {\n        auto cyc = findCycle(g);\n        if (cyc.empty()) {\n            cout << \"False\\n\";\n        } else {\n            cout << \"True\";\n            for (int v : cyc) cout << ' ' << v;\n            cout << '\\n';\n        }\n    }\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int start, finish;\n\n    static boolean dfs(int[][] g, int u, int[] colour, int[] parent) {\n        colour[u] = 1; // gray: on active recursion stack\n        for (int v : g[u]) {\n            if (colour[v] == 1) {\n                start = v;\n                finish = u;\n                return true;\n            }\n            if (colour[v] == 0) {\n                parent[v] = u;\n                if (dfs(g, v, colour, parent)) return true;\n            }\n        }\n        colour[u] = 2; // black: finished\n        return false;\n    }\n\n    static List<Integer> findCycle(int[][] g) {\n        int n = g.length;\n        int[] colour = new int[n];\n        int[] parent = new int[n];\n        Arrays.fill(parent, -1);\n        start = -1;\n        finish = -1;\n        for (int u = 0; u < n; u++) {\n            if (colour[u] == 0 && dfs(g, u, colour, parent)) break;\n        }\n        if (start == -1) return null;\n        List<Integer> cycle = new ArrayList<>();\n        cycle.add(start);\n        for (int cur = finish; cur != start; cur = parent[cur]) cycle.add(cur);\n        cycle.add(start);\n        Collections.reverse(cycle);\n        return cycle;\n    }\n\n    public static void main(String[] args) {\n        int[][] dag = {{1, 2}, {3}, {3}, {4}, {5}, {}};\n        int[][] cyclic = {{1, 2}, {2}, {}, {4}, {5}, {3}};\n        for (int[][] g : new int[][][] {dag, cyclic}) {\n            List<Integer> cyc = findCycle(g);\n            if (cyc == null) {\n                System.out.println(\"False\");\n            } else {\n                StringBuilder sb = new StringBuilder(\"True\");\n                for (int v : cyc) sb.append(' ').append(v);\n                System.out.println(sb);\n            }\n        }\n    }\n}\n",
+    "javascript": "function findCycle(g) {\n  const n = g.length;\n  const colour = new Uint8Array(n); // 0=white, 1=gray, 2=black\n  const parent = new Int32Array(n).fill(-1);\n  let start = -1, finish = -1;\n\n  function dfs(u) {\n    colour[u] = 1;\n    for (const v of g[u]) {\n      if (colour[v] === 1) { // back edge to active ancestor\n        start = v;\n        finish = u;\n        return true;\n      }\n      if (colour[v] === 0) {\n        parent[v] = u;\n        if (dfs(v)) return true;\n      }\n    }\n    colour[u] = 2;\n    return false;\n  }\n\n  for (let u = 0; u < n; u++) {\n    if (colour[u] === 0 && dfs(u)) break;\n  }\n  if (start === -1) return null;\n  const cycle = [start];\n  for (let cur = finish; cur !== start; cur = parent[cur]) cycle.push(cur);\n  cycle.push(start);\n  return cycle.reverse();\n}\n\nconst dag = [[1, 2], [3], [3], [4], [5], []];\nconst cyclic = [[1, 2], [2], [], [4], [5], [3]];\nfor (const g of [dag, cyclic]) {\n  const cyc = findCycle(g);\n  console.log(cyc ? 'True ' + cyc.join(' ') : 'False');\n}\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc findCycle(g [][]int) []int {\n\tn := len(g)\n\tcolour := make([]byte, n) // 0=white, 1=gray, 2=black\n\tparent := make([]int, n)\n\tfor i := range parent {\n\t\tparent[i] = -1\n\t}\n\tstart, finish := -1, -1\n\n\tvar dfs func(int) bool\n\tdfs = func(u int) bool {\n\t\tcolour[u] = 1\n\t\tfor _, v := range g[u] {\n\t\t\tif colour[v] == 1 { // back edge to active ancestor\n\t\t\t\tstart, finish = v, u\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif colour[v] == 0 {\n\t\t\t\tparent[v] = u\n\t\t\t\tif dfs(v) {\n\t\t\t\t\treturn true\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tcolour[u] = 2\n\t\treturn false\n\t}\n\n\tfor u := 0; u < n; u++ {\n\t\tif colour[u] == 0 && dfs(u) {\n\t\t\tbreak\n\t\t}\n\t}\n\tif start == -1 {\n\t\treturn nil\n\t}\n\tcycle := []int{start}\n\tfor cur := finish; cur != start; cur = parent[cur] {\n\t\tcycle = append(cycle, cur)\n\t}\n\tcycle = append(cycle, start)\n\tfor i, j := 0, len(cycle)-1; i < j; i, j = i+1, j-1 {\n\t\tcycle[i], cycle[j] = cycle[j], cycle[i]\n\t}\n\treturn cycle\n}\n\nfunc main() {\n\tdag := [][]int{{1, 2}, {3}, {3}, {4}, {5}, {}}\n\tcyclic := [][]int{{1, 2}, {2}, {}, {4}, {5}, {3}}\n\tfor _, g := range [][][]int{dag, cyclic} {\n\t\tcyc := findCycle(g)\n\t\tif cyc == nil {\n\t\t\tfmt.Println(\"False\")\n\t\t} else {\n\t\t\tfmt.Print(\"True\")\n\t\t\tfor _, v := range cyc {\n\t\t\t\tfmt.Print(\" \", v)\n\t\t\t}\n\t\t\tfmt.Println()\n\t\t}\n\t}\n}\n",
+    "rust": "fn dfs(\n    g: &[Vec<usize>],\n    u: usize,\n    colour: &mut [u8],\n    parent: &mut [Option<usize>],\n    found: &mut Option<(usize, usize)>,\n) -> bool {\n    colour[u] = 1; // gray: on active stack\n    for &v in &g[u] {\n        if colour[v] == 1 {\n            *found = Some((v, u));\n            return true;\n        }\n        if colour[v] == 0 {\n            parent[v] = Some(u);\n            if dfs(g, v, colour, parent, found) {\n                return true;\n            }\n        }\n    }\n    colour[u] = 2; // black: finished\n    false\n}\n\nfn find_cycle(g: &[Vec<usize>]) -> Option<Vec<usize>> {\n    let n = g.len();\n    let mut colour = vec![0u8; n];\n    let mut parent = vec![None; n];\n    let mut found = None;\n    for u in 0..n {\n        if colour[u] == 0 && dfs(g, u, &mut colour, &mut parent, &mut found) {\n            break;\n        }\n    }\n    let (start, finish) = found?;\n    let mut cycle = vec![start];\n    let mut cur = finish;\n    while cur != start {\n        cycle.push(cur);\n        cur = parent[cur].unwrap();\n    }\n    cycle.push(start);\n    cycle.reverse();\n    Some(cycle)\n}\n\nfn main() {\n    let dag = [vec![1, 2], vec![3], vec![3], vec![4], vec![5], vec![]];\n    let cyclic = [vec![1, 2], vec![2], vec![], vec![4], vec![5], vec![3]];\n    for g in [&dag, &cyclic] {\n        match find_cycle(g) {\n            None => println!(\"False\"),\n            Some(cyc) => {\n                let s: Vec<String> = cyc.iter().map(usize::to_string).collect();\n                println!(\"True {}\", s.join(\" \"));\n            }\n        }\n    }\n}\n"
   },
   "langNotes": {
-    "python": "any short-circuits as soon as one DFS tree finds a back edge.",
-    "cpp": "Share the state vector across recursive calls and across roots.",
-    "java": "For deep chains, use explicit frames storing the vertex and next neighbour index.",
-    "javascript": "Uint8Array starts at zero and holds all three state values.",
-    "go": "A byte slice records all three colours without allocating separate sets.",
-    "rust": "Iterator::any permits a closure that mutably captures the shared state."
+    "python": "For graphs with >1,000-node chains, use an iterative stack storing `(u, next_edge_index)` or raise `sys.setrecursionlimit`.",
+    "cpp": "Use a plain recursive function or `auto dfs = [&](auto&& self, int u)` instead of `std::function` in hot loops to avoid type-erasure overhead.",
+    "java": "JVM default stacks overflow around 10^4 deep recursion; switch to an explicit stack of `(u, iterIndex)` for large graphs.",
+    "javascript": "`Uint8Array` and `Int32Array` keep colour and parent storage compact and zero-initialized.",
+    "go": "Declaring `var dfs func(int) bool` before assigning the closure lets it call itself recursively while capturing shared state.",
+    "rust": "Using a free helper function instead of a recursive closure avoids borrow-checker friction with self-referential `FnMut` captures."
   },
   "pitfalls": [
-    "A single visited flag reports a false cycle on the second path through a diamond.",
-    "Marking a vertex finished after its first neighbour can hide a back edge through a later neighbour.",
-    "Skipping the parent in a directed graph misses the two-edge cycle u → v → u.",
-    "For an undirected graph, skip the incoming edge when scanning back. With parallel edges, identify that edge by ID."
+    "Using a single boolean `visited` array falsely flags diamond DAGs (`0 -> 1 -> 3`, `0 -> 2 -> 3`) as cyclic.",
+    "Applying the undirected `if v == parent[u]: continue` rule to a directed graph misses genuine 2-cycles `u -> v -> u`.",
+    "In an undirected graph with parallel edges between `u` and `v`, skipping by parent vertex instead of incoming edge ID hides the 2-edge multigraph cycle.",
+    "Running DFS from only vertex 0 misses cycles in unreachable components.",
+    "Forgetting to mark `colour[u] = 2` on exit leaves finished vertices gray, causing false cycle reports in later DFS calls."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Checking a graph for acyclicity",
       "by": "CP-Algorithms",
-      "part": "Trace the directed implementation's gray edge and follow the parent pointers used to recover the cycle.",
+      "part": "Read the 3-colour directed cycle detector and parent-pointer cycle reconstruction.",
       "url": "https://cp-algorithms.com/graph/finding-cycle.html"
     },
     {
       "kind": "read",
       "title": "Directed graphs",
       "by": "Princeton Algorithms",
-      "part": "Inspect DirectedCycle and distinguish marked vertices from those on the recursion stack.",
+      "part": "Study `DirectedCycle.java` and contrast `marked[]` with `onStack[]`.",
       "url": "https://algs4.cs.princeton.edu/42digraph/"
     },
     {
       "kind": "do",
       "title": "Graph traversal",
       "by": "VisuAlgo",
-      "part": "Trace DFS on a directed cycle and inspect the back-edge classification.",
+      "part": "Run DFS on a directed graph with a cycle and observe tree, forward, cross, and back edges.",
       "url": "https://visualgo.net/en/dfsbfs"
     },
     {
       "kind": "watch",
       "title": "Topological Sort | Kahn's Algorithm | Graph Theory",
       "by": "WilliamFiset",
-      "part": "Compare the DFS back-edge test with counting how many vertices leave the indegree queue.",
+      "part": "Compare DFS back-edge detection with Kahn's in-degree algorithm for spotting cycles in DAGs.",
       "url": "https://www.youtube.com/watch?v=cIBFEhD77b4"
     }
   ],
@@ -79,9 +85,9 @@
       "difficulty": "medium"
     },
     {
-      "title": "Round Trip II",
-      "url": "https://cses.fi/problemset/task/1678",
-      "site": "CSES",
+      "title": "Course Schedule II",
+      "url": "https://leetcode.com/problems/course-schedule-ii/",
+      "site": "LeetCode",
       "difficulty": "medium"
     },
     {
@@ -91,15 +97,28 @@
       "difficulty": "medium"
     },
     {
+      "title": "Round Trip II",
+      "url": "https://cses.fi/problemset/task/1678",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
       "title": "Find Eventual Safe States",
       "url": "https://leetcode.com/problems/find-eventual-safe-states/",
       "site": "LeetCode",
       "difficulty": "medium"
+    },
+    {
+      "title": "Longest Cycle in a Graph",
+      "url": "https://leetcode.com/problems/longest-cycle-in-a-graph/",
+      "site": "LeetCode",
+      "difficulty": "hard"
     }
   ],
   "related": [
     "dfs",
     "topological-sort",
-    "scc"
+    "scc",
+    "bipartite-check"
   ]
 }

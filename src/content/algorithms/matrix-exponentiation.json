@@ -1,80 +1,97 @@
 {
   "id": "matrix-exponentiation",
-  "summary": "Applies a fixed linear transition many times by repeatedly squaring its matrix representation.",
-  "intuition": "Keep two counters holding consecutive Fibonacci numbers. One tick writes their sum into the first counter and moves the old first counter into the second. A matrix records this tick, and multiplying two copies makes a two-tick instruction. Squaring again gives four ticks, so you can jump ahead by any binary combination.",
+  "summary": "Computes the n-th power of a d × d transition matrix in O(d³ log n) time via binary squaring, solving linear recurrences and fixed-length graph walk counts for huge n up to 10^18.",
+  "intuition": "Whenever a DP state of size d advances one step via fixed linear combinations of the previous state, that entire transition can be written as a single d × d matrix M multiplying a state vector v. Stepping forward n times means computing M^n · v, and because matrix multiplication is associative, you do not have to multiply one step at a time. Just like scalar fast exponentiation, repeatedly squaring M builds M^2, M^4, M^8, …, so combining the powers matching the set bits of n leaps a trillion steps in about forty matrix multiplications.",
   "whenToUse": [
-    "A fixed-size linear recurrence has constant coefficients and a very large target index.",
-    "You need counts of walks of exactly k edges in a small graph.",
-    "The state dimension is small enough for cubic multiplication, while iterating through every time step is too costly."
+    "A linear recurrence (Fibonacci, Tribonacci, domino tiling, DP with small state count d ≤ 100) has a huge step count n ≤ 10^18.",
+    "Counting the number of walks of exact length k (k ≤ 10^18) between vertices in a small directed graph (d ≤ 100) via A^k.",
+    "Shortest path of exact length k edges by replacing (+, ×) with the tropical (min, +) semiring inside the exact same matrix-power loop.",
+    "Answering many queries for different exponents n on the same matrix by precomputing M^(2^j) and doing O(d² log n) matrix-vector products."
   ],
   "steps": [
-    "Choose the column state [F(i+1),F(i)]. Its initial value is [1,0] and the matrix rows [1,1] and [1,0] implement one step.",
-    "Initialize the answer matrix to the identity, which represents zero steps.",
-    "For each binary digit of n from low to high, multiply the answer by the current matrix if that digit is one.",
-    "Square the current matrix using row-by-column products and discard the used digit. Store each product in a fresh matrix.",
-    "Apply the result to [1,0]. Its lower-left entry is F(n), so at n=10 the example prints 55."
+    "Formulate the recurrence or graph transition as a d-element state vector and build the d × d transition matrix M so that v_{t+1} = M · v_t.",
+    "Write a general d × d matrix multiplication function that allocates a fresh zero-filled output matrix and reduces each dot product modulo MOD.",
+    "Initialise the accumulator matrix `res` to the d × d identity matrix (ones on the main diagonal, zeros elsewhere), representing M^0.",
+    "While exponent `exp > 0`, if the lowest bit of `exp` is 1, replace `res` with `matMul(res, base)`.",
+    "Square `base = matMul(base, base)` and shift `exp` right by 1 bit.",
+    "When `exp` reaches 0, apply `res` to the initial state vector (or read entry `res[u][v]` directly for length-k graph walks from u to v)."
   ],
   "complexity": {
-    "worst": "O(d³ log(n+1))",
+    "best": "O(d³ log n)",
+    "average": "O(d³ log n)",
+    "worst": "O(d³ log n)",
     "space": "O(d²)",
-    "note": "d is the number of state components, fixed at two in the programs. All entries are reduced modulo 1,000,000,007."
+    "note": "d is the matrix dimension. For d ≤ 100 and n ≤ 10^18, d³ log₂(n) ≈ 6 × 10^7 operations, easily passing in under a second in compiled languages."
   },
   "code": {
-    "python": "MOD = 1_000_000_007\n\ndef multiply(a, b):\n    return [[sum(a[i][k]*b[k][j] for k in range(2)) % MOD\n             for j in range(2)] for i in range(2)]\n\ndef fibonacci(n):\n    result = [[1, 0], [0, 1]]\n    step = [[1, 1], [1, 0]]\n    while n:\n        if n % 2:\n            result = multiply(result, step)\n        step = multiply(step, step)\n        n //= 2\n    return result[1][0]  # second component after applying to [1,0]\n\nprint(fibonacci(10))",
-    "cpp": "#include <array>\n#include <iostream>\nusing Matrix=std::array<std::array<long long,2>,2>;\nMatrix multiply(const Matrix& a,const Matrix& b) {\n    Matrix c{};\n    for (int i=0;i<2;++i)\n        for (int j=0;j<2;++j)\n            for (int k=0;k<2;++k)\n                c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007;\n    return c;\n}\nlong long fibonacci(unsigned long long n) {\n    Matrix result{{{1,0},{0,1}}}, step{{{1,1},{1,0}}};\n    while (n) {\n        if (n%2) result=multiply(result,step);\n        step=multiply(step,step);\n        n/=2;\n    }\n    return result[1][0]; // apply to [1,0]\n}\nint main() { std::cout << fibonacci(10) << '\\n'; }",
-    "java": "public class Main {\n    static long[][] multiply(long[][] a,long[][] b) {\n        long[][] c=new long[2][2];\n        for (int i=0;i<2;i++)\n            for (int j=0;j<2;j++)\n                for (int k=0;k<2;k++)\n                    c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007;\n        return c;\n    }\n    static long fibonacci(long n) {\n        long[][] result={{1,0},{0,1}}, step={{1,1},{1,0}};\n        while (n>0) {\n            if (n%2==1) result=multiply(result,step);\n            step=multiply(step,step);\n            n/=2;\n        }\n        return result[1][0]; // apply to initial column\n    }\n    public static void main(String[] args) { System.out.println(fibonacci(10)); }\n}",
-    "javascript": "function multiply(a,b) {\n  const c=[[0n,0n],[0n,0n]];\n  for (let i=0;i<2;i++)\n    for (let j=0;j<2;j++)\n      for (let k=0;k<2;k++)\n        c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007n;\n  return c;\n}\nfunction fibonacci(n) {\n  let result=[[1n,0n],[0n,1n]], step=[[1n,1n],[1n,0n]];\n  while (n>0n) {\n    if (n%2n) result=multiply(result,step);\n    step=multiply(step,step);\n    n/=2n;\n  }\n  return result[1][0]; // apply to [1,0]\n}\nconsole.log(String(fibonacci(10n)));",
-    "go": "package main\nimport \"fmt\"\ntype matrix [2][2]int64\nfunc multiply(a,b matrix) (c matrix) {\n    for i:=range c {\n        for j:=range c[i] {\n            for k:=range b { c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1000000007 }\n        }\n    }\n    return c\n}\nfunc fibonacci(n uint64) int64 {\n    result,step:=matrix{{1,0},{0,1}},matrix{{1,1},{1,0}}\n    for n>0 {\n        if n%2==1 { result=multiply(result,step) }\n        step=multiply(step,step)\n        n/=2\n    }\n    return result[1][0] // apply to initial column\n}\nfunc main() { fmt.Println(fibonacci(10)) }",
-    "rust": "type Matrix = [[u64;2];2];\nfn multiply(a: Matrix,b: Matrix) -> Matrix {\n    let mut c=[[0;2];2];\n    for i in 0..2 {\n        for j in 0..2 {\n            for k in 0..2 { c[i][j]=(c[i][j]+a[i][k]*b[k][j])%1_000_000_007; }\n        }\n    }\n    c\n}\nfn fibonacci(mut n: u64) -> u64 {\n    let mut result=[[1,0],[0,1]];\n    let mut step=[[1,1],[1,0]];\n    while n>0 {\n        if n%2==1 { result=multiply(result,step); }\n        step=multiply(step,step);\n        n/=2;\n    }\n    result[1][0] // second component of transformed [1,0]\n}\nfn main() { println!(\"{}\",fibonacci(10)); }"
+    "python": "MOD = 1_000_000_007\n\ndef mat_mul(a, b, mod=MOD):\n    \"\"\"Multiply two d x d matrices modulo mod.\"\"\"\n    d = len(a)\n    c = [[0] * d for _ in range(d)]\n    for i in range(d):\n        for k in range(d):\n            if a[i][k] == 0:  # skip zero entries for sparse speedups\n                continue\n            aik = a[i][k]\n            for j in range(d):\n                c[i][j] = (c[i][j] + aik * b[k][j]) % mod\n    return c\n\ndef mat_pow(base, exp, mod=MOD):\n    \"\"\"Raise square matrix base to non-negative integer exp modulo mod.\"\"\"\n    d = len(base)\n    res = [[1 if i == j else 0 for j in range(d)] for i in range(d)]  # identity\n    cur = [row[:] for row in base]\n    while exp > 0:\n        if exp & 1:\n            res = mat_mul(res, cur, mod)\n        cur = mat_mul(cur, cur, mod)\n        exp >>= 1\n    return res\n\n# 1) F(10^12) mod (10^9 + 7) via 2x2 Fibonacci transition matrix.\nfib_m = mat_pow([[1, 1], [1, 0]], 10**12)\nprint(fib_m[1][0])\n\n# 2) Length-10 walks on K_3 (3x3 adjacency matrix without self-loops).\nadj = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]\nwalks = mat_pow(adj, 10)\nprint(walks[0][0], walks[0][2])\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nusing Matrix = vector<vector<long long>>;\nconstexpr long long MOD = 1'000'000'007LL;\n\n// Multiply two d x d matrices modulo MOD.\nMatrix matMul(const Matrix& a, const Matrix& b) {\n    int d = (int)a.size();\n    Matrix c(d, vector<long long>(d, 0));\n    for (int i = 0; i < d; ++i) {\n        for (int k = 0; k < d; ++k) {\n            if (a[i][k] == 0) continue; // cache-friendly i-k-j order + sparse skip\n            for (int j = 0; j < d; ++j) {\n                c[i][j] = (c[i][j] + a[i][k] * b[k][j]) % MOD;\n            }\n        }\n    }\n    return c;\n}\n\n// Binary exponentiation on a square matrix.\nMatrix matPow(Matrix base, unsigned long long exp) {\n    int d = (int)base.size();\n    Matrix res(d, vector<long long>(d, 0));\n    for (int i = 0; i < d; ++i) res[i][i] = 1; // identity matrix\n    while (exp > 0) {\n        if (exp & 1ULL) res = matMul(res, base);\n        base = matMul(base, base);\n        exp >>= 1;\n    }\n    return res;\n}\n\nint main() {\n    // 1) F(10^12) mod (10^9 + 7)\n    Matrix fibM = matPow({{1, 1}, {1, 0}}, 1'000'000'000'000ULL);\n    cout << fibM[1][0] << '\\n';\n\n    // 2) Length-10 walks on 3-vertex graph without self-loops\n    Matrix adj = {{0, 1, 1}, {1, 0, 1}, {1, 1, 0}};\n    Matrix walks = matPow(adj, 10);\n    cout << walks[0][0] << ' ' << walks[0][2] << '\\n';\n}\n",
+    "java": "public class Main {\n    static final long MOD = 1_000_000_007L;\n\n    // Multiply two d x d matrices modulo MOD in cache-friendly i-k-j order.\n    static long[][] matMul(long[][] a, long[][] b) {\n        int d = a.length;\n        long[][] c = new long[d][d];\n        for (int i = 0; i < d; i++) {\n            for (int k = 0; k < d; k++) {\n                if (a[i][k] == 0) continue;\n                for (int j = 0; j < d; j++) {\n                    c[i][j] = (c[i][j] + a[i][k] * b[k][j]) % MOD;\n                }\n            }\n        }\n        return c;\n    }\n\n    static long[][] matPow(long[][] base, long exp) {\n        int d = base.length;\n        long[][] res = new long[d][d];\n        for (int i = 0; i < d; i++) res[i][i] = 1; // identity matrix\n        long[][] cur = base;\n        while (exp > 0) {\n            if ((exp & 1L) != 0) res = matMul(res, cur);\n            cur = matMul(cur, cur);\n            exp >>>= 1;\n        }\n        return res;\n    }\n\n    public static void main(String[] args) {\n        long[][] fibM = matPow(new long[][]{{1, 1}, {1, 0}}, 1_000_000_000_000L);\n        System.out.println(fibM[1][0]);\n\n        long[][] adj = {{0, 1, 1}, {1, 0, 1}, {1, 1, 0}};\n        long[][] walks = matPow(adj, 10);\n        System.out.println(walks[0][0] + \" \" + walks[0][2]);\n    }\n}\n",
+    "javascript": "const MOD = 1_000_000_007n;\n\n// Multiply two d x d BigInt matrices modulo MOD.\nfunction matMul(a, b) {\n  const d = a.length;\n  const c = Array.from({ length: d }, () => new Array(d).fill(0n));\n  for (let i = 0; i < d; i++) {\n    for (let k = 0; k < d; k++) {\n      if (a[i][k] === 0n) continue;\n      const aik = a[i][k];\n      for (let j = 0; j < d; j++) {\n        c[i][j] = (c[i][j] + aik * b[k][j]) % MOD;\n      }\n    }\n  }\n  return c;\n}\n\nfunction matPow(base, exp) {\n  const d = base.length;\n  let res = Array.from({ length: d }, (_, i) =>\n    Array.from({ length: d }, (_, j) => (i === j ? 1n : 0n))\n  );\n  let cur = base.map((row) => row.slice());\n  while (exp > 0n) {\n    if (exp & 1n) res = matMul(res, cur);\n    cur = matMul(cur, cur);\n    exp >>= 1n;\n  }\n  return res;\n}\n\nconst fibM = matPow([[1n, 1n], [1n, 0n]], 1_000_000_000_000n);\nconsole.log(fibM[1][0].toString());\n\nconst adj = [[0n, 1n, 1n], [1n, 0n, 1n], [1n, 1n, 0n]];\nconst walks = matPow(adj, 10n);\nconsole.log(walks[0][0].toString(), walks[0][2].toString());\n",
+    "go": "package main\n\nimport \"fmt\"\n\nconst mod int64 = 1_000_000_007\n\ntype Matrix [][]int64\n\nfunc matMul(a, b Matrix) Matrix {\n\td := len(a)\n\tc := make(Matrix, d)\n\tfor i := range c {\n\t\tc[i] = make([]int64, d)\n\t}\n\tfor i := 0; i < d; i++ {\n\t\tfor k := 0; k < d; k++ {\n\t\t\tif a[i][k] == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor j := 0; j < d; j++ {\n\t\t\t\tc[i][j] = (c[i][j] + a[i][k]*b[k][j]) % mod\n\t\t\t}\n\t\t}\n\t}\n\treturn c\n}\n\nfunc matPow(base Matrix, exp uint64) Matrix {\n\td := len(base)\n\tres := make(Matrix, d)\n\tfor i := range res {\n\t\tres[i] = make([]int64, d)\n\t\tres[i][i] = 1 // identity matrix\n\t}\n\tcur := base\n\tfor exp > 0 {\n\t\tif exp&1 == 1 {\n\t\t\tres = matMul(res, cur)\n\t\t}\n\t\tcur = matMul(cur, cur)\n\t\texp >>= 1\n\t}\n\treturn res\n}\n\nfunc main() {\n\tfibM := matPow(Matrix{{1, 1}, {1, 0}}, 1_000_000_000_000)\n\tfmt.Println(fibM[1][0])\n\n\tadj := Matrix{{0, 1, 1}, {1, 0, 1}, {1, 1, 0}}\n\twalks := matPow(adj, 10)\n\tfmt.Println(walks[0][0], walks[0][2])\n}\n",
+    "rust": "const MOD: u64 = 1_000_000_007;\n\nfn mat_mul(a: &[Vec<u64>], b: &[Vec<u64>]) -> Vec<Vec<u64>> {\n    let d = a.len();\n    let mut c = vec![vec![0u64; d]; d];\n    for i in 0..d {\n        for k in 0..d {\n            if a[i][k] == 0 {\n                continue; // skip zeros and keep inner j-loop contiguous\n            }\n            for j in 0..d {\n                c[i][j] = (c[i][j] + a[i][k] * b[k][j]) % MOD;\n            }\n        }\n    }\n    c\n}\n\nfn mat_pow(mut base: Vec<Vec<u64>>, mut exp: u64) -> Vec<Vec<u64>> {\n    let d = base.len();\n    let mut res = vec![vec![0u64; d]; d];\n    for i in 0..d {\n        res[i][i] = 1; // identity matrix\n    }\n    while exp > 0 {\n        if exp & 1 == 1 {\n            res = mat_mul(&res, &base);\n        }\n        base = mat_mul(&base, &base);\n        exp >>= 1;\n    }\n    res\n}\n\nfn main() {\n    let fib_m = mat_pow(vec![vec![1, 1], vec![1, 0]], 1_000_000_000_000);\n    println!(\"{}\", fib_m[1][0]);\n\n    let adj = vec![vec![0, 1, 1], vec![1, 0, 1], vec![1, 1, 0]];\n    let walks = mat_pow(adj, 10);\n    println!(\"{} {}\", walks[0][0], walks[0][2]);\n}\n"
   },
   "langNotes": {
-    "python": "Construct each row independently to avoid aliased nested lists.",
-    "cpp": "Value-initialize the output array so every dot product starts at zero.",
-    "java": "Use long entries so multiplication occurs in 64 bits before the remainder.",
-    "javascript": "BigInt preserves products of two residues near one billion.",
-    "go": "Fixed arrays pass by value, so multiply can safely square a matrix.",
-    "rust": "Small fixed arrays of u64 implement Copy, making multiply(step,step) straightforward."
+    "python": "Looping in `i-k-j` order with `if a[i][k] == 0: continue` speeds up sparse transition matrices dramatically.",
+    "cpp": "For `MOD = 10^9 + 7`, `(c[i][j] + a[i][k] * b[k][j]) % MOD` fits safely in signed `long long` (~10^18 < 9.2 × 10^18); use `__int128` if `MOD` exceeds ~3 × 10^9.",
+    "java": "Always use `long[][]` so `a[i][k] * b[k][j]` executes in 64-bit arithmetic before taking `% MOD`.",
+    "javascript": "Products of two `10^9`-scale residues exceed `Number.MAX_SAFE_INTEGER` (~9 × 10^15); always use `BigInt` for modular matrix exponentiation.",
+    "go": "For fixed small `d` (such as 2×2 or 4×4), value arrays `[2][2]int64` stay on the stack and avoid heap allocations.",
+    "rust": "Taking `&[Vec<u64>]` in `mat_mul` lets `mat_mul(&base, &base)` borrow the same matrix twice without cloning."
   },
   "pitfalls": [
-    "Elementwise squaring never composes two state transitions. Each entry needs an entire row-column dot product.",
-    "Writing into an operand while squaring corrupts later dot products.",
-    "Switching the initial state to [F(1),F(2)] without changing the matrix and output index shifts the sequence.",
-    "An adjacency-matrix power counts walks with repeated vertices allowed. Its exponent is the exact number of edges."
+    "Initialising `res` to an all-zero matrix instead of the identity matrix makes every power evaluate to zero.",
+    "Multiplying into one of the input matrices in place overwrites entries still needed by later dot products.",
+    "Multiplying two residues around `10^9` in 32-bit ints (or JavaScript `Number`) overflows before `% MOD` can run.",
+    "Transposing the transition matrix (swapping rows and columns) silently flips transitions in asymmetric recurrences or directed graphs.",
+    "Being off by one on the exponent (`M^n` vs `M^(n - 1)`) when matching the initial base-case vector `[F(1), F(0)]` vs `[F(2), F(1)]`."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Matrix Exponentiation + Fibonacci in log(N)",
       "url": "https://www.youtube.com/watch?v=eMXNWcbw75E",
-      "part": "Build the Fibonacci state vector and follow the jump from one transition to its power.",
+      "part": "First 20 minutes: constructing transition matrices for linear recurrences and graph walks",
       "by": "Errichto Algorithms"
     },
     {
       "kind": "read",
       "title": "Binary Exponentiation",
       "url": "https://cp-algorithms.com/algebra/binary-exp.html",
-      "part": "Study the Fibonacci and fixed-length graph path applications of powering.",
+      "part": "Applications section: Fibonacci numbers and fixed-length paths via associative binary powering",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Number of paths of fixed length",
+      "url": "https://cp-algorithms.com/graph/fixed_length_paths.html",
+      "part": "Compare standard `(+, ×)` matrix multiplication for walk counts with `(min, +)` for shortest paths",
       "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "url": "https://cses.fi/book/book.pdf",
-      "part": "In Matrices, work through linear recurrences and then count paths in a graph with an adjacency matrix.",
+      "part": "Chapter 23 (Matrices): Linear recurrences, graphs and matrices",
       "by": "Antti Laaksonen"
-    },
-    {
-      "kind": "read",
-      "title": "Number of paths of fixed length",
-      "url": "https://cp-algorithms.com/graph/fixed_length_paths.html",
-      "part": "Compare ordinary matrix multiplication for counting walks with the min-plus product for shortest walks.",
-      "by": "CP-Algorithms"
     }
   ],
   "practice": [
     {
+      "title": "Knight Dialer",
+      "url": "https://leetcode.com/problems/knight-dialer/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
       "title": "Fibonacci Numbers",
       "url": "https://cses.fi/problemset/task/1722/",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Throwing Dice",
+      "url": "https://cses.fi/problemset/task/1096",
       "site": "CSES",
       "difficulty": "medium"
     },
@@ -99,6 +116,7 @@
   ],
   "related": [
     "fast-power",
-    "fibonacci-dp"
+    "fibonacci-dp",
+    "floyd-warshall"
   ]
 }

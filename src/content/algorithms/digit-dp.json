@@ -1,73 +1,79 @@
 {
   "id": "digit-dp",
-  "summary": "Counts integers up to a decimal bound by grouping prefixes with identical legal continuations.",
-  "intuition": "For a bound of 25, a prefix of 1 leaves all ten final digits available, while a prefix of 2 allows only 0 through 5. If the question asks for even digit sum, two prefixes with the same parity and the same freedom have exactly the same future choices. Count them together and extend the group once.",
+  "summary": "Counts integers in a huge range [L, R] satisfying a digit-level property by building numbers one digit at a time with memoization over prefix states.",
+  "intuition": "When a problem asks how many integers between 1 and 10^18 have no two adjacent equal digits, looping over every number is out of the question—yet the number itself has at most 19 digits. Build the integer from most significant digit to least significant digit, tracking only three things: the current digit index `pos`, whether the prefix still matches the upper bound (`tight`), and the minimal property state needed to validate future digits (such as the previous digit, plus whether a non-zero digit has started so leading zeros are ignored). Once `tight` becomes false, every suffix from `pos` onward can pick any digit 0–9 and depends solely on `(pos, state)`, so memoizing those subproblems collapses 10^18 numbers into a few hundred states. Range queries `[L, R]` reduce cleanly to `count(R) - count(L - 1)`.",
   "whenToUse": [
-    "An interval is too wide to enumerate but each endpoint has few digits.",
-    "A property depends on a small running state such as the last digit, digit mask or sum modulo k.",
-    "You can turn an inclusive range into F(R) minus F(L−1), defining F on negative bounds as zero."
+    "A problem asks to count (or sum) integers in `[L, R]` with huge bounds like `R ≤ 10^18` (or even a 10^4-digit string), ruling out O(R) iteration.",
+    "The condition depends on decimal or binary digits: no adjacent equal digits, digit sum modulo k, forbidden digits, or distinct digits.",
+    "The running digit property compresses into a small state space `S` so `O(D · S · 10)` fits well under 10^7 operations.",
+    "An inclusive range `[L, R]` can be answered via prefix subtraction `F(R) - F(L - 1)`."
   ],
   "steps": [
-    "Write the nonnegative upper bound as decimal digits and allow shorter numbers to start with zeros.",
-    "Start with one empty prefix whose sum is even and which still matches the bound.",
-    "For each group, try every digit up to the bound digit if tight, or up to nine if already smaller.",
-    "Accumulate its count into a fresh table indexed by the new parity and whether the prefix still matches.",
-    "Add both even-parity groups after the last digit. From 0 through 25 the answer is 13, including zero."
+    "Reduce the inclusive range query `[L, R]` to `countUpTo(R) - countUpTo(L - 1)`, defining `countUpTo(n) = 0` for `n < 0`.",
+    "Convert the upper bound `n` into its array of decimal digits of length D, and allocate a memo table indexed by `(pos, state)` initialized to -1.",
+    "Define recursive `dfs(pos, prev, tight)` where `prev = 10` encodes that only leading zeros have been placed so far (number not yet started).",
+    "At base case `pos == D`, return 1 because the completed digit sequence satisfies all constraints.",
+    "If `!tight` and `memo[pos][prev]` is already computed, return the cached count immediately.",
+    "Try each digit `d` from `0` up to `digits[pos]` (if `tight`) or `9` (if not `tight`), skipping `d == prev` when already started; pass `nextPrev = 10` if still placing leading zeros (`prev == 10 && d == 0`), else `d`, and `nextTight = tight && (d == limit)`.",
+    "Sum the recursive results, store the sum in `memo[pos][prev]` whenever `!tight`, and return it."
   ],
   "complexity": {
-    "worst": "O(10D)",
-    "space": "O(1) auxiliary",
-    "note": "D is the number of digits. Four counters per layer suffice for parity. Use at most 18 decimal digits for the fixed-width examples."
+    "best": "O(D · S · 10)",
+    "average": "O(D · S · 10)",
+    "worst": "O(D · S · 10)",
+    "space": "O(D · S)",
+    "note": "D is the number of digits (≤ 19 for 64-bit integers) and S is the number of property states (11 here: digits 0–9 plus 'not started')."
   },
   "code": {
-    "python": "def count_even(bound):\n    dp = [[0, 0], [1, 0]]  # dp[tight][parity]\n    for ch in bound:\n        cap = int(ch)\n        nxt = [[0, 0], [0, 0]]\n        for tight in (0, 1):\n            for parity in (0, 1):\n                for d in range((cap if tight else 9) + 1):\n                    nxt[tight and d == cap][(parity+d)%2] += dp[tight][parity]\n        dp = nxt\n    return dp[0][0] + dp[1][0]\n\nprint(count_even(\"25\"))",
-    "cpp": "#include <array>\n#include <iostream>\n#include <string>\nusing namespace std;\nlong long countEven(const string& bound) {\n    using Layer = array<array<long long,2>,2>;\n    Layer dp{};\n    dp[1][0] = 1; // empty prefix matches\n    for (char ch : bound) {\n        int cap = ch-'0';\n        Layer next{};\n        for (int t=0; t<2; ++t)\n            for (int p=0; p<2; ++p)\n                for (int d=0; d<=(t ? cap : 9); ++d)\n                    next[t && d==cap][(p+d)%2] += dp[t][p];\n        dp = next;\n    }\n    return dp[0][0]+dp[1][0];\n}\nint main() { cout << countEven(\"25\") << '\\n'; }",
-    "java": "public class Main {\n    static long countEven(String bound) {\n        long[][] dp = {{0,0},{1,0}}; // tight, parity\n        for (int i=0; i<bound.length(); i++) {\n            int cap = bound.charAt(i)-'0';\n            long[][] next = new long[2][2];\n            for (int t=0; t<2; t++)\n                for (int p=0; p<2; p++)\n                    for (int d=0; d<=(t==1 ? cap : 9); d++)\n                        next[t==1 && d==cap ? 1 : 0][(p+d)%2] += dp[t][p];\n            dp = next;\n        }\n        return dp[0][0]+dp[1][0];\n    }\n    public static void main(String[] args) { System.out.println(countEven(\"25\")); }\n}",
-    "javascript": "function countEven(bound) {\n  let dp = [[0n,0n],[1n,0n]]; // tight, parity\n  for (const ch of bound) {\n    const cap = Number(ch);\n    const next = [[0n,0n],[0n,0n]];\n    for (let t=0; t<2; t++)\n      for (let p=0; p<2; p++)\n        for (let d=0; d<=(t ? cap : 9); d++)\n          next[Number(t===1 && d===cap)][(p+d)%2] += dp[t][p];\n    dp = next;\n  }\n  return dp[0][0]+dp[1][0];\n}\nconsole.log(countEven(\"25\").toString());",
-    "go": "package main\nimport \"fmt\"\nfunc countEven(bound string) int64 {\n    var dp [2][2]int64\n    dp[1][0] = 1 // tight and even\n    for _, ch := range bound {\n        capDigit := int(ch-'0')\n        var next [2][2]int64\n        for t,row := range dp {\n            limit := 9\n            if t==1 { limit = capDigit }\n            for p,count := range row {\n                for d:=0; d<=limit; d++ {\n                    tight := 0\n                    if t==1 && d==capDigit { tight=1 }\n                    next[tight][(p+d)%2] += count\n                }\n            }\n        }\n        dp=next\n    }\n    return dp[0][0]+dp[1][0]\n}\nfunc main() { fmt.Println(countEven(\"25\")) }",
-    "rust": "fn count_even(bound: &str) -> u64 {\n    let mut dp = [[0u64,0],[1,0]]; // tight, parity\n    for ch in bound.bytes() {\n        let cap = (ch-b'0') as usize;\n        let mut next = [[0;2];2];\n        for (t,row) in dp.iter().enumerate() {\n            let limit = if t==1 { cap } else { 9 };\n            for (p,&count) in row.iter().enumerate() {\n                for d in 0..=limit {\n                    next[(t==1 && d==cap) as usize][(p+d)%2] += count;\n                }\n            }\n        }\n        dp = next;\n    }\n    dp[0][0]+dp[1][0]\n}\nfn main() { println!(\"{}\",count_even(\"25\")); }"
+    "python": "from functools import lru_cache\n\ndef count_no_adjacent_equal(n):\n    \"\"\"Count integers in [0, n] with no two adjacent equal decimal digits.\"\"\"\n    if n < 0:\n        return 0\n    digits = [int(ch) for ch in str(n)]\n\n    @lru_cache(maxsize=None)\n    def dfs(pos, prev, tight):\n        # prev == 10 means only leading zeros have been placed so far.\n        if pos == len(digits):\n            return 1\n        limit = digits[pos] if tight else 9\n        total = 0\n        for d in range(limit + 1):\n            if prev != 10 and d == prev:\n                continue\n            nxt_prev = 10 if (prev == 10 and d == 0) else d\n            total += dfs(pos + 1, nxt_prev, tight and d == limit)\n        return total\n\n    return dfs(0, 10, True)\n\ndef count_range(lo, hi):\n    return count_no_adjacent_equal(hi) - count_no_adjacent_equal(lo - 1)\n\nfor lo, hi in [(0, 25), (100, 500), (1, 10**12)]:\n    print(count_range(lo, hi))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Count integers in [0, n] with no two adjacent equal decimal digits.\nlong long countUpTo(long long n) {\n    if (n < 0) return 0;\n    string s = to_string(n);\n    int D = (int)s.size();\n    // Cache only non-tight states; prev == 10 denotes leading-zero state.\n    vector<array<long long, 11>> memo(D);\n    for (auto& row : memo) row.fill(-1);\n\n    function<long long(int, int, bool)> dfs = [&](int pos, int prev, bool tight) -> long long {\n        if (pos == D) return 1;\n        if (!tight && memo[pos][prev] != -1) return memo[pos][prev];\n        int limit = tight ? (s[pos] - '0') : 9;\n        long long total = 0;\n        for (int d = 0; d <= limit; ++d) {\n            if (prev != 10 && d == prev) continue;\n            int nxtPrev = (prev == 10 && d == 0) ? 10 : d;\n            total += dfs(pos + 1, nxtPrev, tight && (d == limit));\n        }\n        if (!tight) memo[pos][prev] = total;\n        return total;\n    };\n    return dfs(0, 10, true);\n}\n\nlong long countRange(long long lo, long long hi) {\n    return countUpTo(hi) - countUpTo(lo - 1);\n}\n\nint main() {\n    cout << countRange(0, 25) << '\\n';\n    cout << countRange(100, 500) << '\\n';\n    cout << countRange(1, 1000000000000LL) << '\\n';\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    static String digits;\n    static long[][] memo;\n\n    static long dfs(int pos, int prev, boolean tight) {\n        // prev == 10 represents only leading zeros placed so far.\n        if (pos == digits.length()) return 1;\n        if (!tight && memo[pos][prev] != -1) return memo[pos][prev];\n        int limit = tight ? (digits.charAt(pos) - '0') : 9;\n        long total = 0;\n        for (int d = 0; d <= limit; d++) {\n            if (prev != 10 && d == prev) continue;\n            int nxtPrev = (prev == 10 && d == 0) ? 10 : d;\n            total += dfs(pos + 1, nxtPrev, tight && (d == limit));\n        }\n        if (!tight) memo[pos][prev] = total;\n        return total;\n    }\n\n    static long countUpTo(long n) {\n        if (n < 0) return 0;\n        digits = Long.toString(n);\n        memo = new long[digits.length()][11];\n        for (long[] row : memo) Arrays.fill(row, -1);\n        return dfs(0, 10, true);\n    }\n\n    static long countRange(long lo, long hi) {\n        return countUpTo(hi) - countUpTo(lo - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countRange(0, 25));\n        System.out.println(countRange(100, 500));\n        System.out.println(countRange(1, 1_000_000_000_000L));\n    }\n}\n",
+    "javascript": "function countUpTo(n) {\n  if (n < 0n) return 0n;\n  const digits = n.toString().split('').map(Number);\n  const D = digits.length;\n  // Memoize non-tight states; prev === 10 means still in leading zeros.\n  const memo = Array.from({ length: D }, () => new Array(11).fill(-1n));\n\n  function dfs(pos, prev, tight) {\n    if (pos === D) return 1n;\n    if (!tight && memo[pos][prev] !== -1n) return memo[pos][prev];\n    const limit = tight ? digits[pos] : 9;\n    let total = 0n;\n    for (let d = 0; d <= limit; d++) {\n      if (prev !== 10 && d === prev) continue;\n      const nxtPrev = (prev === 10 && d === 0) ? 10 : d;\n      total += dfs(pos + 1, nxtPrev, tight && d === limit);\n    }\n    if (!tight) memo[pos][prev] = total;\n    return total;\n  }\n  return dfs(0, 10, true);\n}\n\nconst countRange = (lo, hi) => countUpTo(hi) - countUpTo(lo - 1n);\n\nfor (const [lo, hi] of [[0n, 25n], [100n, 500n], [1n, 1000000000000n]]) {\n  console.log(countRange(lo, hi).toString());\n}\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc countUpTo(n int64) int64 {\n\tif n < 0 {\n\t\treturn 0\n\t}\n\ts := strconv.FormatInt(n, 10)\n\tD := len(s)\n\tmemo := make([][11]int64, D)\n\tfor i := range memo {\n\t\tfor j := range memo[i] {\n\t\t\tmemo[i][j] = -1\n\t\t}\n\t}\n\n\tvar dfs func(pos, prev int, tight bool) int64\n\tdfs = func(pos, prev int, tight bool) int64 {\n\t\t// prev == 10 indicates only leading zeros have been placed.\n\t\tif pos == D {\n\t\t\treturn 1\n\t\t}\n\t\tif !tight && memo[pos][prev] != -1 {\n\t\t\treturn memo[pos][prev]\n\t\t}\n\t\tlimit := 9\n\t\tif tight {\n\t\t\tlimit = int(s[pos] - '0')\n\t\t}\n\t\tvar total int64\n\t\tfor d := 0; d <= limit; d++ {\n\t\t\tif prev != 10 && d == prev {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tnxtPrev := d\n\t\t\tif prev == 10 && d == 0 {\n\t\t\t\tnxtPrev = 10\n\t\t\t}\n\t\t\ttotal += dfs(pos+1, nxtPrev, tight && d == limit)\n\t\t}\n\t\tif !tight {\n\t\t\tmemo[pos][prev] = total\n\t\t}\n\t\treturn total\n\t}\n\treturn dfs(0, 10, true)\n}\n\nfunc countRange(lo, hi int64) int64 {\n\treturn countUpTo(hi) - countUpTo(lo-1)\n}\n\nfunc main() {\n\tfmt.Println(countRange(0, 25))\n\tfmt.Println(countRange(100, 500))\n\tfmt.Println(countRange(1, 1000000000000))\n}\n",
+    "rust": "fn dfs(digits: &[u8], pos: usize, prev: usize, tight: bool, memo: &mut [[i64; 11]]) -> i64 {\n    // prev == 10 means only leading zeros have been placed so far.\n    if pos == digits.len() {\n        return 1;\n    }\n    if !tight && memo[pos][prev] != -1 {\n        return memo[pos][prev];\n    }\n    let limit = if tight { (digits[pos] - b'0') as usize } else { 9 };\n    let mut total = 0i64;\n    for d in 0..=limit {\n        if prev != 10 && d == prev {\n            continue;\n        }\n        let nxt_prev = if prev == 10 && d == 0 { 10 } else { d };\n        total += dfs(digits, pos + 1, nxt_prev, tight && d == limit, memo);\n    }\n    if !tight {\n        memo[pos][prev] = total;\n    }\n    total\n}\n\nfn count_up_to(n: i64) -> i64 {\n    if n < 0 {\n        return 0;\n    }\n    let s = n.to_string();\n    let mut memo = vec![[-1i64; 11]; s.len()];\n    dfs(s.as_bytes(), 0, 10, true, &mut memo)\n}\n\nfn count_range(lo: i64, hi: i64) -> i64 {\n    count_up_to(hi) - count_up_to(lo - 1)\n}\n\nfn main() {\n    println!(\"{}\", count_range(0, 25));\n    println!(\"{}\", count_range(100, 500));\n    println!(\"{}\", count_range(1, 1_000_000_000_000));\n}\n"
   },
   "langNotes": {
-    "python": "Allocate distinct inner lists so changing one tight group leaves the other alone.",
-    "cpp": "Value-initializing Layer with braces clears all four counters.",
-    "java": "Use long for counts even when every index fits in int.",
-    "javascript": "BigInt stores exact counts beyond Number.MAX_SAFE_INTEGER.",
-    "go": "Array assignment copies the completed layer by value.",
-    "rust": "bytes() is appropriate for a string of ASCII decimal digits."
+    "python": "`@functools.lru_cache` (or `@cache`) memoizes `(pos, prev, tight)` cleanly; remember to define it inside `count_up_to` so the cache resets per bound.",
+    "cpp": "Memoizing only when `!tight` lets you reuse the same cache across multiple queries of identical length or keep the table 2D.",
+    "java": "Reset `memo` on every `countUpTo` call when `digits` changes length, or index by remaining digits `D - pos` to share across calls.",
+    "javascript": "Use `BigInt` for counts and bounds up to 10^18 because `Number` loses integer precision above 2^53 - 1.",
+    "go": "Fixed-size inner arrays `[][11]int64` stay contiguous in memory instead of allocating a slice per digit position.",
+    "rust": "Use `i64` (not `u64`) for the memo table when using `-1` as the uncomputed sentinel, or `Option<u64>` to preserve full unsigned range."
   },
   "pitfalls": [
-    "A smaller prefix stays smaller even if its next digit equals the current bound digit.",
-    "Updating the current layer in place can extend a prefix multiple times at the same position.",
-    "Padding changes adjacency and digit-frequency properties. Track whether a significant digit has appeared for those variants.",
-    "Subtract the all-zero path when the problem asks only for positive integers."
+    "Treating leading zeros as real digits rejects valid numbers like `7` (padded as `007`) on adjacent-digit or digit-frequency rules.",
+    "Memoizing tight states into a table that omits the `tight` flag leaks bound-specific counts into unconstrained branches.",
+    "Forgetting to guard `countUpTo(lo - 1)` when `lo == 0` passes `-1` to string conversion and breaks digit parsing.",
+    "Reusing a global memo table indexed by `pos` (from the left) across `countUpTo(hi)` and `countUpTo(lo - 1)` mixes numbers with different digit lengths.",
+    "Checking `d == digits[pos]` without `tight` turns an already-free prefix back into a tight prefix."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Digit DP",
       "url": "https://usaco.guide/gold/digit-dp",
-      "part": "Study the bound flag and leading zeros in the Odometer example.",
+      "part": "Read the Gold module on tight flags, leading zeros, and the Odometer / Counting Numbers walkthroughs.",
       "by": "USACO Guide"
     },
     {
       "kind": "watch",
       "title": "S - Digit Sum | Atcoder Educational DP Contest",
       "url": "https://www.youtube.com/watch?v=gxDvyfo-pN8",
-      "part": "Follow the transition from parity to digit sum modulo D.",
+      "part": "Watch the top-down memoized digit DP state design and tight-bound transition.",
       "by": "Nachiket Kanore"
     },
     {
       "kind": "read",
       "title": "Introduction to Dynamic Programming",
       "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",
-      "part": "Read bottom-up dynamic programming and compare storing all prefixes with retaining two layers.",
+      "part": "Read the sections on top-down memoization versus bottom-up tabulation.",
       "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Introduction to DP",
       "url": "https://usaco.guide/gold/intro-dp",
-      "part": "Use the state and transition discussion to justify why tightness belongs in the state.",
+      "part": "Review how to formalize minimal states and verify overlapping subproblems.",
       "by": "USACO Guide"
     }
   ],
@@ -85,6 +91,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "Number of Digit One",
+      "url": "https://leetcode.com/problems/number-of-digit-one/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
       "title": "Numbers At Most N Given Digit Set",
       "url": "https://leetcode.com/problems/numbers-at-most-n-given-digit-set/",
       "site": "LeetCode",
@@ -93,6 +105,12 @@
     {
       "title": "Count Special Integers",
       "url": "https://leetcode.com/problems/count-special-integers/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Count of Integers",
+      "url": "https://leetcode.com/problems/count-of-integers/",
       "site": "LeetCode",
       "difficulty": "hard"
     }

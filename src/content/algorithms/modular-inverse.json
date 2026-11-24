@@ -1,81 +1,86 @@
 {
   "id": "modular-inverse",
-  "summary": "Finds the residue that multiplies a number to one modulo m whenever the number and m are coprime.",
-  "intuition": "On a clock with eleven positions, four steps of size three land at one. Finding that step count means solving 3x + 11y = 1. Euclid's algorithm can keep the coefficients as it finds the gcd, so it either produces x or explains why reaching one is impossible.",
+  "summary": "Finds the modular multiplicative inverse x satisfying a·x ≡ 1 (mod m) in O(log m) time via the Extended Euclidean algorithm for any coprime modulus, or via Fermat's Little Theorem when m is prime.",
+  "intuition": "Ordinary division breaks under modular arithmetic because taking remainders discards the quotient, so to compute (b / a) mod m you instead multiply b by the unique residue x satisfying a·x ≡ 1 (mod m). Finding x is equivalent to finding integers x and y with a·x + m·y = 1, which exists if and only if gcd(a, m) == 1. The Extended Euclidean algorithm tracks the coefficient of a during every remainder step and either returns x or proves no inverse exists—even when m is composite. Whenever m is a prime p (like 10^9 + 7), Fermat's Little Theorem gives an even shorter formula: a^(p − 1) ≡ 1 (mod p), so a^(−1) ≡ a^(p − 2) (mod p) via binary exponentiation.",
   "whenToUse": [
-    "A congruence ax ≡ b needs division by a with gcd(a,m)=1.",
-    "Binomial coefficients modulo a prime need inverse factorials for denominators below that prime.",
-    "The modulus may be composite, so a prime-only exponent formula cannot be assumed."
+    "Evaluating fractions, probabilities, or binomial coefficients nCr = n! / (k!(n − k)!) modulo a prime p such as 10^9 + 7 or 998244353.",
+    "Precomputing factorials and inverse factorials for n ≤ 10^6 in O(n + log p) time (one inverse of n!, then walking backwards via invFact[i − 1] = invFact[i] · i mod p).",
+    "Solving linear congruences a·x ≡ b (mod m) when m may be composite, where Extended Euclid is required because Fermat's Little Theorem does not apply.",
+    "Removing elements from a sliding product or polynomial hash modulo m."
   ],
   "steps": [
-    "For m>1, reduce a into [0,m). Begin with remainders m and a, whose coefficients of a are zero and one.",
-    "Compute the Euclidean quotient q. Replace the remainders by the second remainder and the first minus q times the second.",
-    "Apply the same update to the coefficient pair. Each remainder remains congruent to its coefficient times a modulo m.",
-    "When the second remainder reaches zero, the first is the gcd. If it exceeds one, return the absence marker −1.",
-    "Otherwise normalize the first coefficient into [0,m). For 3 modulo 11 this gives 4. For 6 modulo 9 the gcd is 3 so no inverse exists."
+    "To compute the inverse of a modulo any integer m > 1 via Extended Euclid, first normalise a into [0, m) using Euclidean remainder ((a % m) + m) % m.",
+    "Initialise remainders (old_r, r) = (m, a_norm) and corresponding coefficients of a as (old_x, x) = (0, 1).",
+    "While r != 0, let q = old_r / r and simultaneously update (old_r, r) = (r, old_r − q · r) and (old_x, x) = (x, old_x − q · x).",
+    "When r reaches 0, old_r equals gcd(a, m); if old_r != 1 then no inverse exists, so return an error sentinel (−1 or None).",
+    "Otherwise normalise old_x into [0, m) and return it as a^(−1) mod m.",
+    "When the modulus p is known to be prime and a mod p != 0, compute a^(p − 2) mod p directly with iterative binary exponentiation in O(log p) time."
   ],
   "complexity": {
+    "best": "O(1)",
+    "average": "O(log m)",
     "worst": "O(log m)",
-    "space": "O(1) words",
-    "note": "The examples use m from 2 through 2³¹−1 and signed 64-bit intermediates or arbitrary precision."
+    "space": "O(1)",
+    "note": "Extended Euclid works for any modulus m > 1 with gcd(a, m) == 1; Fermat's method requires m to be prime and a not divisible by m."
   },
   "code": {
-    "python": "def inverse(a, m):\n    r, s = m, a % m\n    x, y = 0, 1  # coefficients of a\n    while s:\n        q = r // s\n        r, s = s, r - q*s\n        x, y = y, x - q*y\n    return x % m if r == 1 else -1\n\nprint(inverse(3, 11), inverse(6, 9))",
-    "cpp": "#include <iostream>\nlong long inverse(long long a, long long m) {\n    long long r=m, s=(a%m+m)%m, x=0, y=1;\n    while (s) {\n        long long q=r/s, nextR=r-q*s, nextX=x-q*y;\n        r=s; s=nextR;\n        x=y; y=nextX; // keep coefficient updates in sync\n    }\n    return r==1 ? (x%m+m)%m : -1;\n}\nint main() { std::cout << inverse(3,11) << ' ' << inverse(6,9) << '\\n'; }",
-    "java": "public class Main {\n    static long inverse(long a, long m) {\n        long r=m, s=Math.floorMod(a,m), x=0, y=1;\n        while (s!=0) {\n            long q=r/s, nextR=r-q*s, nextX=x-q*y;\n            r=s; s=nextR;\n            x=y; y=nextX; // coefficients of a\n        }\n        return r==1 ? Math.floorMod(x,m) : -1;\n    }\n    public static void main(String[] args) {\n        System.out.println(inverse(3,11)+\" \"+inverse(6,9));\n    }\n}",
-    "javascript": "function inverse(a,m) {\n  let r=m, s=(a%m+m)%m, x=0n, y=1n;\n  while (s) {\n    const q=r/s;\n    [r,s]=[s,r-q*s];\n    [x,y]=[y,x-q*y]; // same row operation on coefficients\n  }\n  return r===1n ? (x%m+m)%m : -1n;\n}\nconsole.log(String(inverse(3n,11n)),String(inverse(6n,9n)));",
-    "go": "package main\nimport \"fmt\"\nfunc inverse(a,m int64) int64 {\n    r,s:=m,(a%m+m)%m\n    x,y:=int64(0),int64(1)\n    for s!=0 {\n        q:=r/s\n        r,s=s,r-q*s\n        x,y=y,x-q*y // preserve each remainder's coefficient\n    }\n    if r!=1 { return -1 }\n    return (x%m+m)%m\n}\nfunc main() { fmt.Println(inverse(3,11),inverse(6,9)) }",
-    "rust": "fn inverse(a: i64, m: i64) -> Option<i64> {\n    let (mut r,mut s)=(m,a.rem_euclid(m));\n    let (mut x,mut y)=(0,1);\n    while s!=0 {\n        let q=r/s;\n        (r,s)=(s,r-q*s);\n        (x,y)=(y,x-q*y); // update matching coefficients\n    }\n    (r==1).then(|| x.rem_euclid(m))\n}\nfn main() {\n    println!(\"{} {}\",inverse(3,11).unwrap_or(-1),inverse(6,9).unwrap_or(-1));\n}"
+    "python": "def mod_inv_euclid(a, m):\n    \"\"\"Return x in [0, m) with a*x == 1 (mod m), or -1 if gcd(a, m) != 1.\"\"\"\n    old_r, r = m, a % m\n    old_x, x = 0, 1  # invariant: old_r == old_x * a (mod m)\n    while r:\n        q = old_r // r\n        old_r, r = r, old_r - q * r\n        old_x, x = x, old_x - q * x\n    return old_x % m if old_r == 1 else -1\n\ndef mod_inv_fermat(a, p):\n    \"\"\"Return a^(p-2) mod p for prime p and a % p != 0.\"\"\"\n    a %= p\n    if a == 0:\n        return -1\n    res, base, exp = 1, a, p - 2\n    while exp > 0:\n        if exp & 1:\n            res = (res * base) % p\n        base = (base * base) % p\n        exp >>= 1\n    return res\n\nMOD = 1_000_000_007\nprint(mod_inv_euclid(3, 11), mod_inv_euclid(6, 9), mod_inv_euclid(7, 26), mod_inv_euclid(-3, 11))\nprint(mod_inv_fermat(5, MOD), mod_inv_euclid(5, MOD))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Extended Euclid: works for any modulus m > 1; returns -1 if gcd(a, m) != 1.\nlong long modInvEuclid(long long a, long long m) {\n    long long oldR = m, r = (a % m + m) % m;\n    long long oldX = 0, x = 1; // invariant: oldR == oldX * a (mod m)\n    while (r != 0) {\n        long long q = oldR / r;\n        long long nextR = oldR - q * r; oldR = r; r = nextR;\n        long long nextX = oldX - q * x; oldX = x; x = nextX;\n    }\n    return oldR == 1 ? (oldX % m + m) % m : -1;\n}\n\n// Fermat's Little Theorem: returns a^(p-2) mod p for prime p.\nlong long modInvFermat(long long a, long long p) {\n    long long base = (a % p + p) % p;\n    if (base == 0) return -1;\n    long long res = 1, exp = p - 2;\n    while (exp > 0) {\n        if (exp & 1) res = (res * base) % p;\n        base = (base * base) % p;\n        exp >>= 1;\n    }\n    return res;\n}\n\nint main() {\n    constexpr long long MOD = 1'000'000'007LL;\n    cout << modInvEuclid(3, 11) << ' ' << modInvEuclid(6, 9) << ' '\n         << modInvEuclid(7, 26) << ' ' << modInvEuclid(-3, 11) << '\\n';\n    cout << modInvFermat(5, MOD) << ' ' << modInvEuclid(5, MOD) << '\\n';\n}\n",
+    "java": "public class Main {\n    // Extended Euclid: works for any modulus m > 1; returns -1 if gcd(a, m) != 1.\n    static long modInvEuclid(long a, long m) {\n        long oldR = m, r = Math.floorMod(a, m);\n        long oldX = 0, x = 1; // invariant: oldR == oldX * a (mod m)\n        while (r != 0) {\n            long q = oldR / r;\n            long nextR = oldR - q * r; oldR = r; r = nextR;\n            long nextX = oldX - q * x; oldX = x; x = nextX;\n        }\n        return oldR == 1 ? Math.floorMod(oldX, m) : -1;\n    }\n\n    // Fermat's Little Theorem: returns a^(p-2) mod p for prime p.\n    static long modInvFermat(long a, long p) {\n        long base = Math.floorMod(a, p);\n        if (base == 0) return -1;\n        long res = 1, exp = p - 2;\n        while (exp > 0) {\n            if ((exp & 1L) != 0) res = (res * base) % p;\n            base = (base * base) % p;\n            exp >>>= 1;\n        }\n        return res;\n    }\n\n    public static void main(String[] args) {\n        long MOD = 1_000_000_007L;\n        System.out.println(modInvEuclid(3, 11) + \" \" + modInvEuclid(6, 9) + \" \"\n                + modInvEuclid(7, 26) + \" \" + modInvEuclid(-3, 11));\n        System.out.println(modInvFermat(5, MOD) + \" \" + modInvEuclid(5, MOD));\n    }\n}\n",
+    "javascript": "// Extended Euclid on BigInt: works for any modulus m > 1.\nfunction modInvEuclid(a, m) {\n  let oldR = m, r = ((a % m) + m) % m;\n  let oldX = 0n, x = 1n; // invariant: oldR == oldX * a (mod m)\n  while (r !== 0n) {\n    const q = oldR / r;\n    [oldR, r] = [r, oldR - q * r];\n    [oldX, x] = [x, oldX - q * x];\n  }\n  return oldR === 1n ? ((oldX % m) + m) % m : -1n;\n}\n\n// Fermat's Little Theorem: returns a^(p-2) mod p for prime p.\nfunction modInvFermat(a, p) {\n  let base = ((a % p) + p) % p;\n  if (base === 0n) return -1n;\n  let res = 1n, exp = p - 2n;\n  while (exp > 0n) {\n    if (exp & 1n) res = (res * base) % p;\n    base = (base * base) % p;\n    exp >>= 1n;\n  }\n  return res;\n}\n\nconst MOD = 1_000_000_007n;\nconsole.log(`${modInvEuclid(3n, 11n)} ${modInvEuclid(6n, 9n)} ${modInvEuclid(7n, 26n)} ${modInvEuclid(-3n, 11n)}`);\nconsole.log(`${modInvFermat(5n, MOD)} ${modInvEuclid(5n, MOD)}`);\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// modInvEuclid returns x in [0, m) with a*x == 1 (mod m), or -1 if none exists.\nfunc modInvEuclid(a, m int64) int64 {\n\toldR, r := m, (a%m+m)%m\n\toldX, x := int64(0), int64(1)\n\tfor r != 0 {\n\t\tq := oldR / r\n\t\toldR, r = r, oldR-q*r\n\t\toldX, x = x, oldX-q*x\n\t}\n\tif oldR != 1 {\n\t\treturn -1\n\t}\n\treturn (oldX%m + m) % m\n}\n\n// modInvFermat returns a^(p-2) mod p for prime p.\nfunc modInvFermat(a, p int64) int64 {\n\tbase := (a%p + p) % p\n\tif base == 0 {\n\t\treturn -1\n\t}\n\tres, exp := int64(1), p-2\n\tfor exp > 0 {\n\t\tif exp&1 == 1 {\n\t\t\tres = (res * base) % p\n\t\t}\n\t\tbase = (base * base) % p\n\t\texp >>= 1\n\t}\n\treturn res\n}\n\nfunc main() {\n\tconst mod int64 = 1_000_000_007\n\tfmt.Println(modInvEuclid(3, 11), modInvEuclid(6, 9), modInvEuclid(7, 26), modInvEuclid(-3, 11))\n\tfmt.Println(modInvFermat(5, mod), modInvEuclid(5, mod))\n}\n",
+    "rust": "/// Extended Euclid: returns Some(x) in [0, m) with a * x == 1 (mod m), or None.\nfn mod_inv_euclid(a: i64, m: i64) -> Option<i64> {\n    let (mut old_r, mut r) = (m, a.rem_euclid(m));\n    let (mut old_x, mut x) = (0i64, 1i64);\n    while r != 0 {\n        let q = old_r / r;\n        (old_r, r) = (r, old_r - q * r);\n        (old_x, x) = (x, old_x - q * x);\n    }\n    (old_r == 1).then(|| old_x.rem_euclid(m))\n}\n\n/// Fermat's Little Theorem: returns Some(a^(p-2) mod p) for prime p.\nfn mod_inv_fermat(a: i64, p: i64) -> Option<i64> {\n    let mut base = a.rem_euclid(p);\n    if base == 0 {\n        return None;\n    }\n    let (mut res, mut exp) = (1i64, p - 2);\n    while exp > 0 {\n        if exp & 1 == 1 {\n            res = (res * base) % p;\n        }\n        base = (base * base) % p;\n        exp >>= 1;\n    }\n    Some(res)\n}\n\nfn main() {\n    const MOD: i64 = 1_000_000_007;\n    let show = |o: Option<i64>| o.unwrap_or(-1);\n    println!(\n        \"{} {} {} {}\",\n        show(mod_inv_euclid(3, 11)),\n        show(mod_inv_euclid(6, 9)),\n        show(mod_inv_euclid(7, 26)),\n        show(mod_inv_euclid(-3, 11))\n    );\n    println!(\"{} {}\", show(mod_inv_fermat(5, MOD)), show(mod_inv_euclid(5, MOD)));\n}\n"
   },
   "langNotes": {
-    "python": "pow(a,-1,m) returns the inverse or raises ValueError for noncoprime inputs.",
-    "cpp": "Signed remainder may be negative. Normalize before returning the coefficient.",
-    "java": "Math.floorMod normalizes a negative coefficient with a positive modulus.",
-    "javascript": "BigInt division gives the Euclidean quotient for the normalized nonnegative remainders.",
-    "go": "math/big.Int.ModInverse returns nil when the inverse is absent.",
-    "rust": "Option separates failure from a valid residue and rem_euclid normalizes the result."
+    "python": "Since Python 3.8, `pow(a, -1, m)` computes the modular inverse for any coprime modulus (and raises `ValueError` if none exists).",
+    "cpp": "`%` preserves the sign of the dividend, so always normalise negative Bézout coefficients with `(oldX % m + m) % m`.",
+    "java": "`Math.floorMod(x, m)` normalises negative residues cleanly, and `BigInteger.modInverse` handles arbitrary-precision moduli.",
+    "javascript": "Use `BigInt` for `10^9 + 7` moduli because squaring a 10^9-scale `Number` loses low bits past 2^53 − 1.",
+    "go": "`math/big.Int.ModInverse` returns `nil` when `a` and `m` are not coprime; primitive `int64` uses `(x%m + m) % m`.",
+    "rust": "`i64::rem_euclid(m)` normalises negative inputs and coefficients into `[0, m)`, and `Option<i64>` enforces checking non-coprime failure."
   },
   "pitfalls": [
-    "Using a^(m−2) for composite m can fail even when a has an inverse.",
-    "Returning the coefficient associated with the zero remainder discards the Bézout coefficient you need.",
-    "Ordinary integer division of two residues truncates before modular reduction.",
-    "If factorial n! contains the modulus as a factor, its inverse does not exist. Inverse-factorial lookup needs a valid input range."
+    "Applying Fermat's formula `a^(m - 2) mod m` when `m` is composite silently returns a wrong number even when `gcd(a, m) == 1`.",
+    "Forgetting to normalise negative `old_x` via `(old_x % m + m) % m` returns a negative residue in C++, Java, JavaScript, Go, and Rust.",
+    "Multiplying two `10^9`-scale residues in 32-bit `int` (or JS `Number`) overflows before `% p` can reduce the product.",
+    "Forgetting that `0` (or any multiple of `m`) has no modular inverse; `pow(0, p - 2, p)` returns `0`, which is NOT an inverse.",
+    "Computing `(a % m) / (b % m)` with ordinary integer division truncates the quotient instead of dividing in modular arithmetic."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Lecture 10: Modular Arithmetic",
       "url": "https://www.youtube.com/watch?v=wkmDtvO222A",
-      "part": "Follow the use of Bézout coefficients to explain division by a residue coprime to the modulus.",
+      "part": "Watch the Bézout-coefficient proof showing why modular division works precisely when gcd(a, m) == 1",
       "by": "MIT OpenCourseWare"
     },
     {
       "kind": "read",
       "title": "Modular Multiplicative Inverse",
       "url": "https://cp-algorithms.com/algebra/module-inverse.html",
-      "part": "Compare extended Euclid with the prime-modulus exponent formula and check their preconditions.",
+      "part": "Read Extended Euclid, Fermat's Little Theorem, and the O(n) precomputation of all inverses 1..n mod p",
       "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Extended Euclidean Algorithm",
       "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
-      "part": "Trace the iterative coefficient invariants through one division.",
+      "part": "Trace the iterative loop invariant linking each remainder to its Bézout coefficient",
+      "by": "CP-Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Binomial Coefficients",
+      "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html",
+      "part": "Prime-modulus section: precomputing factorials and inverse factorials for O(1) nCr queries",
       "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "url": "https://cses.fi/book/book.pdf",
-      "part": "In Number theory, read Modular inverse and use it to replace division in modular arithmetic.",
+      "part": "Chapter 21 (Number theory): Modular arithmetic and Fermat's/Euler's theorems",
       "by": "Antti Laaksonen"
-    },
-    {
-      "kind": "read",
-      "title": "Binomial Coefficients",
-      "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html",
-      "part": "Read the prime modulus case and derive the inverse-factorial lookup for k and n−k.",
-      "by": "CP-Algorithms"
     }
   ],
   "practice": [
@@ -102,10 +107,17 @@
       "url": "https://cses.fi/problemset/task/1716/",
       "site": "CSES",
       "difficulty": "medium"
+    },
+    {
+      "title": "Fancy Sequence",
+      "url": "https://leetcode.com/problems/fancy-sequence/",
+      "site": "LeetCode",
+      "difficulty": "hard"
     }
   ],
   "related": [
     "gcd",
-    "fast-power"
+    "fast-power",
+    "sieve"
   ]
 }

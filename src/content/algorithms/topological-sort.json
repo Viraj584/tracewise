@@ -1,73 +1,77 @@
 {
   "id": "topological-sort",
-  "summary": "Order the vertices of a directed acyclic graph so that each prerequisite comes before every task that depends on it.",
-  "intuition": "Count the promises each task is waiting on. A task with zero promises outstanding can run immediately, and completing it settles one promise for each successor. If work remains when the ready queue empties, following unmet dependencies backward eventually revisits a task.",
+  "summary": "Linearly orders the vertices of a directed acyclic graph (DAG) so every directed edge u → v places u before v, or detects a cycle.",
+  "intuition": "Count how many prerequisites each task is still waiting on — its in-degree. Any task with in-degree zero is immediately ready to run, and once you schedule it you can remove its outgoing edges, lowering the in-degree of each dependent task by one. Whenever a dependent task hits zero, it becomes ready and joins the queue. If the queue runs dry before every vertex has been scheduled, the remaining vertices all wait on one another, proving the graph contains a directed cycle.",
   "whenToUse": [
-    "Prerequisites must precede dependents in a build or course schedule.",
-    "A recurrence on a directed acyclic graph needs all incoming contributions before processing a vertex.",
-    "You need either a valid order or a clear signal that a dependency cycle makes it impossible."
+    "You must schedule tasks, courses, or build targets respecting directed prerequisite constraints for V, E ≤ 2 × 10^5 in O(V + E) time.",
+    "You want to run dynamic programming on a DAG (longest path, shortest path, path counting) in an order where all incoming edges are finalized before visiting a node.",
+    "You need both a valid linear ordering and exact cycle detection in a single pass.",
+    "You need the lexicographically smallest valid ordering (swap Kahn's FIFO queue for a min-heap, costing O((V + E) log V))."
   ],
   "steps": [
-    "Draw each edge from prerequisite to dependent and count incoming edges at every vertex.",
-    "Queue every zero-indegree vertex, including isolated ones.",
-    "Remove the front vertex and append it to the answer. Subtract one from each successor's remaining count.",
-    "Enqueue each successor exactly when its count falls to zero. In the example 2 waits for both 0 and 1.",
-    "If the output contains fewer vertices than the input, report a cycle. Otherwise return the order."
+    "Build an adjacency list for all directed edges u → v (prerequisite u to dependent v) and compute the incoming edge count indegree[v] for every vertex.",
+    "Seed a FIFO queue with every vertex u whose indegree[u] == 0, including isolated vertices with no edges.",
+    "While the queue is non-empty, pop the front vertex u and append u to the output list.",
+    "For each outgoing neighbor v of u, decrement indegree[v] by 1; if indegree[v] reaches 0, push v onto the back of the queue.",
+    "When the queue becomes empty, compare the output length to the total vertex count V: if they match, return the topological ordering; otherwise report that a cycle exists."
   ],
   "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E)",
     "worst": "O(V + E)",
-    "space": "O(V)",
-    "note": "A FIFO queue allows any valid order. Choosing the smallest ready vertex with a heap adds a logarithmic cost per vertex."
+    "space": "O(V + E)",
+    "note": "Each vertex enters and leaves the queue at most once, and each edge decrements an in-degree once. Replacing the FIFO queue with a priority queue yields the lexicographically smallest order in O((V + E) log V)."
   },
   "code": {
-    "python": "from collections import deque\n\ndef order(graph):\n    degree = [0] * len(graph)\n    for edges in graph:\n        for v in edges:\n            degree[v] += 1\n    ready = deque(u for u, d in enumerate(degree) if d == 0)\n    result = []\n    while ready:\n        u = ready.popleft()\n        result.append(u)\n        for v in graph[u]:\n            degree[v] -= 1\n            if degree[v] == 0:\n                ready.append(v)\n    if len(result) != len(graph):\n        raise ValueError(\"cycle\")\n    return result\n\nprint(*order([[2], [2], [3], []]))",
-    "cpp": "#include <iostream>\n#include <queue>\n#include <stdexcept>\n#include <vector>\nusing namespace std;\n\nvector<int> order(const vector<vector<int>>& g) {\n    vector<int> degree(g.size()), result;\n    for (const auto& edges : g)\n        for (int v : edges) ++degree[v];\n    queue<int> ready;\n    for (int u = 0; u < (int)g.size(); ++u)\n        if (!degree[u]) ready.push(u);\n    while (!ready.empty()) {\n        int u = ready.front();\n        ready.pop();\n        result.push_back(u);\n        for (int v : g[u])\n            if (--degree[v] == 0) ready.push(v);\n    }\n    if (result.size() != g.size()) throw invalid_argument(\"cycle\");\n    return result;\n}\nint main() {\n    for (int u : order({{2},{2},{3},{}})) cout << u << ' ';\n    cout << '\\n';\n}",
-    "java": "import java.util.*;\npublic class Main {\n    static List<Integer> order(int[][] g) {\n        int[] degree = new int[g.length];\n        for (int[] edges : g)\n            for (int v : edges) degree[v]++;\n        ArrayDeque<Integer> ready = new ArrayDeque<>();\n        for (int u = 0; u < g.length; u++)\n            if (degree[u] == 0) ready.add(u);\n        List<Integer> result = new ArrayList<>();\n        while (!ready.isEmpty()) {\n            int u = ready.remove();\n            result.add(u);\n            for (int v : g[u])\n                if (--degree[v] == 0) ready.add(v);\n        }\n        if (result.size() != g.length) throw new IllegalArgumentException(\"cycle\");\n        return result;\n    }\n    public static void main(String[] args) {\n        int[][] g = {{2},{2},{3},{}};\n        for (int u : order(g)) System.out.print(u + \" \");\n        System.out.println();\n    }\n}",
-    "javascript": "function order(g) {\n  const degree = Array(g.length).fill(0);\n  for (const edges of g)\n    for (const v of edges) degree[v]++;\n  const ready = [];\n  degree.forEach((d, u) => { if (d === 0) ready.push(u); });\n  // Consumed entries form the answer, so keep them in the array.\n  for (let i = 0; i < ready.length; i++) {\n    for (const v of g[ready[i]])\n      if (--degree[v] === 0) ready.push(v);\n  }\n  if (ready.length !== g.length) throw new Error('cycle');\n  return ready;\n}\nconsole.log(order([[2],[2],[3],[]]).join(' '));",
-    "go": "package main\nimport \"fmt\"\n\nfunc order(g [][]int) ([]int, bool) {\n    degree := make([]int, len(g))\n    for _, edges := range g {\n        for _, v := range edges { degree[v]++ }\n    }\n    ready := []int{}\n    for u, d := range degree {\n        if d == 0 { ready = append(ready, u) }\n    }\n    for i := 0; i < len(ready); i++ {\n        for _, v := range g[ready[i]] {\n            degree[v]--\n            if degree[v] == 0 { ready = append(ready, v) }\n        }\n    }\n    if len(ready) != len(g) { return nil, false }\n    return ready, true\n}\nfunc main() {\n    result, ok := order([][]int{{2},{2},{3},{}})\n    if ok {\n        for _, u := range result { fmt.Print(u, \" \") }\n        fmt.Println()\n    }\n}",
-    "rust": "fn order(g: &[Vec<usize>]) -> Option<Vec<usize>> {\n    let mut degree = vec![0usize; g.len()];\n    for edges in g {\n        for &v in edges { degree[v] += 1; }\n    }\n    let mut ready: Vec<_> = (0..g.len()).filter(|&u| degree[u] == 0).collect();\n    let mut i = 0;\n    while i < ready.len() {\n        for &v in &g[ready[i]] {\n            degree[v] -= 1;\n            if degree[v] == 0 { ready.push(v); }\n        }\n        i += 1;\n    }\n    (ready.len() == g.len()).then_some(ready)\n}\nfn main() {\n    let g = [vec![2],vec![2],vec![3],vec![]];\n    for u in order(&g).expect(\"cycle\") { print!(\"{} \", u); }\n    println!();\n}"
+    "python": "from collections import deque\n\ndef topological_sort(n, edges):\n    \"\"\"Return a topological ordering via Kahn's algorithm, or None if a cycle exists.\"\"\"\n    adj = [[] for _ in range(n)]\n    indegree = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indegree[v] += 1\n\n    ready = deque(u for u in range(n) if indegree[u] == 0)\n    order = []\n    while ready:\n        u = ready.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indegree[v] -= 1\n            if indegree[v] == 0:  # all prerequisites of v are now satisfied\n                ready.append(v)\n    return order if len(order) == n else None\n\ndag = topological_sort(6, [(5, 2), (5, 0), (4, 0), (4, 1), (2, 3), (3, 1)])\ncyclic = topological_sort(3, [(0, 1), (1, 2), (2, 0)])\nprint(*dag)                             # 4 5 2 0 3 1\nprint(\"cycle\" if cyclic is None else cyclic)  # cycle\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Return a topological ordering via Kahn's algorithm, or empty if a cycle exists.\noptional<vector<int>> topologicalSort(int n, const vector<pair<int, int>>& edges) {\n    vector<vector<int>> adj(n);\n    vector<int> indegree(n, 0);\n    for (auto [u, v] : edges) {\n        adj[u].push_back(v);\n        indegree[v]++;\n    }\n\n    queue<int> ready;\n    for (int u = 0; u < n; ++u)\n        if (indegree[u] == 0) ready.push(u);\n\n    vector<int> order;\n    order.reserve(n);\n    while (!ready.empty()) {\n        int u = ready.front();\n        ready.pop();\n        order.push_back(u);\n        for (int v : adj[u]) {\n            if (--indegree[v] == 0) // all prerequisites of v are now satisfied\n                ready.push(v);\n        }\n    }\n    if ((int)order.size() != n) return nullopt;\n    return order;\n}\n\nint main() {\n    auto dag = topologicalSort(6, {{5, 2}, {5, 0}, {4, 0}, {4, 1}, {2, 3}, {3, 1}});\n    auto cyclic = topologicalSort(3, {{0, 1}, {1, 2}, {2, 0}});\n    if (dag) {\n        for (size_t i = 0; i < dag->size(); ++i)\n            cout << (i ? \" \" : \"\") << (*dag)[i];\n        cout << '\\n'; // 4 5 2 0 3 1\n    }\n    cout << (cyclic ? \"ok\" : \"cycle\") << '\\n'; // cycle\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    // Return a topological ordering via Kahn's algorithm, or null if a cycle exists.\n    static List<Integer> topologicalSort(int n, int[][] edges) {\n        List<List<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n        int[] indegree = new int[n];\n        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            indegree[e[1]]++;\n        }\n\n        Deque<Integer> ready = new ArrayDeque<>();\n        for (int u = 0; u < n; u++)\n            if (indegree[u] == 0) ready.addLast(u);\n\n        List<Integer> order = new ArrayList<>(n);\n        while (!ready.isEmpty()) {\n            int u = ready.removeFirst();\n            order.add(u);\n            for (int v : adj.get(u)) {\n                if (--indegree[v] == 0) // all prerequisites of v are now satisfied\n                    ready.addLast(v);\n            }\n        }\n        return order.size() == n ? order : null;\n    }\n\n    public static void main(String[] args) {\n        List<Integer> dag = topologicalSort(6, new int[][] {{5, 2}, {5, 0}, {4, 0}, {4, 1}, {2, 3}, {3, 1}});\n        List<Integer> cyclic = topologicalSort(3, new int[][] {{0, 1}, {1, 2}, {2, 0}});\n        for (int i = 0; i < dag.size(); i++)\n            System.out.print((i == 0 ? \"\" : \" \") + dag.get(i));\n        System.out.println(); // 4 5 2 0 3 1\n        System.out.println(cyclic == null ? \"cycle\" : \"ok\"); // cycle\n    }\n}\n",
+    "javascript": "// Return a topological ordering via Kahn's algorithm, or null if a cycle exists.\nfunction topologicalSort(n, edges) {\n  const adj = Array.from({ length: n }, () => []);\n  const indegree = new Int32Array(n);\n  for (const [u, v] of edges) {\n    adj[u].push(v);\n    indegree[v]++;\n  }\n\n  const order = []; // head-index queue doubles as the output ordering\n  for (let u = 0; u < n; u++) {\n    if (indegree[u] === 0) order.push(u);\n  }\n  for (let head = 0; head < order.length; head++) {\n    const u = order[head];\n    for (const v of adj[u]) {\n      if (--indegree[v] === 0) // all prerequisites of v are now satisfied\n        order.push(v);\n    }\n  }\n  return order.length === n ? order : null;\n}\n\nconst dag = topologicalSort(6, [[5, 2], [5, 0], [4, 0], [4, 1], [2, 3], [3, 1]]);\nconst cyclic = topologicalSort(3, [[0, 1], [1, 2], [2, 0]]);\nconsole.log(dag.join(' '));          // 4 5 2 0 3 1\nconsole.log(cyclic === null ? 'cycle' : cyclic.join(' ')); // cycle\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// topologicalSort returns a topological order via Kahn's algorithm and false if a cycle exists.\nfunc topologicalSort(n int, edges [][2]int) ([]int, bool) {\n\tadj := make([][]int, n)\n\tindegree := make([]int, n)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tindegree[e[1]]++\n\t}\n\n\torder := make([]int, 0, n) // head-index queue doubles as the output ordering\n\tfor u, d := range indegree {\n\t\tif d == 0 {\n\t\t\torder = append(order, u)\n\t\t}\n\t}\n\tfor head := 0; head < len(order); head++ {\n\t\tu := order[head]\n\t\tfor _, v := range adj[u] {\n\t\t\tindegree[v]--\n\t\t\tif indegree[v] == 0 { // all prerequisites of v are now satisfied\n\t\t\t\torder = append(order, v)\n\t\t\t}\n\t\t}\n\t}\n\tif len(order) != n {\n\t\treturn nil, false\n\t}\n\treturn order, true\n}\n\nfunc main() {\n\tdag, ok := topologicalSort(6, [][2]int{{5, 2}, {5, 0}, {4, 0}, {4, 1}, {2, 3}, {3, 1}})\n\tif ok {\n\t\tfor i, u := range dag {\n\t\t\tif i > 0 {\n\t\t\t\tfmt.Print(\" \")\n\t\t\t}\n\t\t\tfmt.Print(u)\n\t\t}\n\t\tfmt.Println() // 4 5 2 0 3 1\n\t}\n\t_, okCyclic := topologicalSort(3, [][2]int{{0, 1}, {1, 2}, {2, 0}})\n\tif !okCyclic {\n\t\tfmt.Println(\"cycle\") // cycle\n\t}\n}\n",
+    "rust": "use std::collections::VecDeque;\n\n/// Return a topological ordering via Kahn's algorithm, or None if a cycle exists.\nfn topological_sort(n: usize, edges: &[(usize, usize)]) -> Option<Vec<usize>> {\n    let mut adj = vec![Vec::new(); n];\n    let mut indegree = vec![0usize; n];\n    for &(u, v) in edges {\n        adj[u].push(v);\n        indegree[v] += 1;\n    }\n\n    let mut ready: VecDeque<usize> = (0..n).filter(|&u| indegree[u] == 0).collect();\n    let mut order = Vec::with_capacity(n);\n    while let Some(u) = ready.pop_front() {\n        order.push(u);\n        for &v in &adj[u] {\n            indegree[v] -= 1;\n            if indegree[v] == 0 { // all prerequisites of v are now satisfied\n                ready.push_back(v);\n            }\n        }\n    }\n    (order.len() == n).then_some(order)\n}\n\nfn main() {\n    let dag = topological_sort(6, &[(5, 2), (5, 0), (4, 0), (4, 1), (2, 3), (3, 1)]).unwrap();\n    let cyclic = topological_sort(3, &[(0, 1), (1, 2), (2, 0)]);\n    let out: Vec<String> = dag.iter().map(usize::to_string).collect();\n    println!(\"{}\", out.join(\" \")); // 4 5 2 0 3 1\n    println!(\"{}\", if cyclic.is_none() { \"cycle\" } else { \"ok\" }); // cycle\n}\n"
   },
   "langNotes": {
-    "python": "Use enumerate on the indegrees so isolated zero-degree vertices are included.",
-    "cpp": "Predecrement tests the remaining indegree after removing the current edge.",
-    "java": "ArrayDeque returns ready vertices in insertion order with add and remove.",
-    "javascript": "The head-index queue doubles as the finished order.",
-    "go": "Return a separate success flag so an empty DAG has a valid empty order.",
-    "rust": "Option<Vec<usize>> distinguishes a valid empty order from a cycle."
+    "python": "Python's `graphlib.TopologicalSorter` (3.9+) handles topological sorting and cycle detection out of the box; use `heapq` instead of `deque` for lexicographically smallest order.",
+    "cpp": "`std::optional<vector<int>>` cleanly separates an empty DAG from a cyclic graph; use `priority_queue<int, vector<int>, greater<int>>` for lexicographically smallest order.",
+    "java": "Use `ArrayDeque` for O(1) FIFO operations, or `PriorityQueue` when tie-breaking by smallest vertex ID is required.",
+    "javascript": "Avoid `Array.shift()` (which is O(n)); advancing a `head` index over `order` keeps the entire queue O(V) with zero extra memory.",
+    "go": "Returning `([]int, bool)` distinguishes a valid empty DAG (`[]int{}, true`) from a cyclic graph (`nil, false`).",
+    "rust": "`Option<Vec<usize>>` with `VecDeque` makes cycle handling explicit; use `BinaryHeap<Reverse<usize>>` for lexicographically smallest order."
   },
   "pitfalls": [
-    "Reversing every prerequisite pair yields an order for the opposite relation.",
-    "Enqueueing a successor on the first removed edge can schedule it while another parent remains.",
-    "Returning a partial order silently drops a cycle and tasks blocked downstream of it.",
-    "Two simultaneous zero-indegree vertices can be emitted in either order. Test each edge's relative positions."
+    "Adding edges in reverse (`dependent → prerequisite` instead of `prerequisite → dependent`) produces the reverse schedule; always double-check input pair conventions (LeetCode Course Schedule lists `[course, prereq]`).",
+    "Pushing a neighbor `v` into the queue on the first removed incoming edge instead of waiting until `indegree[v] == 0` schedules `v` before all of its prerequisites finish.",
+    "Forgetting to verify `order.length == n` silently returns a partial vertex list when a cycle exists instead of reporting the cycle.",
+    "Building the graph only from vertices that appear in `edges` drops isolated vertices that have zero in-degree and zero out-degree.",
+    "Assuming the output is unique when multiple vertices have in-degree zero simultaneously; validate against the edge relation or specify a min-heap tie-breaker."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Topological Sort | Kahn's Algorithm | Graph Theory",
       "by": "WilliamFiset",
-      "part": "Pause after each removal and update the indegrees before resuming.",
+      "part": "Watch the full Kahn's algorithm trace with in-degrees and cycle detection",
       "url": "https://www.youtube.com/watch?v=cIBFEhD77b4"
     },
     {
       "kind": "read",
       "title": "Topological Sorting",
       "by": "CP-Algorithms",
-      "part": "Compare Kahn's order with the reversed DFS exit order and check why each edge points forward.",
+      "part": "Compare DFS reversed post-order with Kahn's algorithm and check why every edge points forward",
       "url": "https://cp-algorithms.com/graph/topological-sort.html"
     },
     {
       "kind": "read",
       "title": "Directed graphs",
       "by": "Princeton Algorithms",
-      "part": "Read precedence-constrained scheduling and the DAG characterisation of topological order.",
+      "part": "Read Precedence-Constrained Scheduling and the proof that a digraph has a topological order iff it is a DAG",
       "url": "https://algs4.cs.princeton.edu/42digraph/"
     },
     {
       "kind": "do",
       "title": "Graph traversal",
       "by": "VisuAlgo",
-      "part": "Run topological sort on a DAG with two sources and track when their common successor becomes available.",
+      "part": "Run Topological Sort (both Kahn's and DFS modes) on a DAG with multiple sources and a diamond merge",
       "url": "https://visualgo.net/en/dfsbfs"
     }
   ],
@@ -91,14 +95,27 @@
       "difficulty": "medium"
     },
     {
+      "title": "Find Eventual Safe States",
+      "url": "https://leetcode.com/problems/find-eventual-safe-states/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
       "title": "Longest Flight Route",
       "url": "https://cses.fi/problemset/task/1680",
+      "site": "CSES",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Game Routes",
+      "url": "https://cses.fi/problemset/task/1681",
       "site": "CSES",
       "difficulty": "hard"
     }
   ],
   "related": [
     "dfs",
+    "bfs",
     "cycle-detection",
     "scc"
   ]

@@ -1,77 +1,88 @@
 {
   "id": "kadane",
-  "summary": "Find the largest sum of any nonempty contiguous stretch in one pass, retaining only an ending sum and a global best.",
-  "intuition": "When the right end moves to x, a segment ending there either starts at x or extends one that ended immediately before it. Among those older segments, only the largest sum can help. A negative ending sum makes every extension worse than starting over.",
+  "summary": "Finds the maximum sum of any nonempty contiguous subarray—and its start and end indices—in a single linear pass using constant memory.",
+  "intuition": "As you scan left to right, ask one question at every index i: what is the best subarray that ends right here at a[i]? Either it extends the best subarray ending at i − 1, or it discards that history and starts fresh at a[i]. Because any negative prefix sum strictly lowers every future extension, resetting whenever the running sum drops below zero is provably optimal. Recording the highest ending sum seen anywhere along the scan—and remembering where each fresh run began—gives both the maximum sum and its exact bounds in one pass.",
   "whenToUse": [
-    "The answer is a contiguous interval of unrestricted positive length.",
-    "Values can be negative, so extending the interval may decrease its score.",
-    "A stream must be processed in one pass and only the best sum is required."
+    "You need the maximum (or minimum, by negating values) sum of a nonempty contiguous subarray with mixed positive and negative numbers.",
+    "Constraints up to n ≤ 10^6 require O(n) time and O(1) memory, or values arrive as a one-pass stream.",
+    "A 2D maximum-sum submatrix problem (R, C ≤ 500) compresses row pairs into 1D column sums and runs Kadane in O(R² C).",
+    "A problem reduces to maximum subarray after transforming inputs, such as stock price deltas or +1/−1 flip gains."
   ],
   "steps": [
-    "For a nonempty input, initialise both ending and best to the first value.",
-    "For each later x, choose the larger of x alone and ending + x.",
-    "Update best with the new ending sum, even when the next value might erase that gain.",
-    "On [−5, 4, −1, 3, −8] the ending sums are −5, 4, 3, 6, −2. Return 6 for the middle stretch [4, −1, 3]."
+    "Require a nonempty array and initialise both the current ending sum and the global best sum to the first element.",
+    "Set the current subarray start index, best start index, and best end index all to zero.",
+    "For each subsequent index i from 1 to n − 1, compare extending the previous subarray (ending + a[i]) against starting fresh at a[i].",
+    "If starting fresh is strictly better (ending < 0), set ending = a[i] and move the current start index to i; otherwise add a[i] to ending.",
+    "Whenever ending exceeds the global best sum, update best = ending and record bestStart = curStart and bestEnd = i.",
+    "After scanning the last element, return best together with [bestStart, bestEnd]."
   ],
   "complexity": {
     "best": "O(n)",
+    "average": "O(n)",
     "worst": "O(n)",
     "space": "O(1)",
-    "note": "Each element affects the answer and is inspected once. The input is required to contain at least one value."
+    "note": "Every element is read once. Use 64-bit accumulators when n · max(|a[i]|) can exceed 2^31 − 1."
   },
   "code": {
-    "python": "def max_subarray(values):\n    items = iter(values)\n    ending = best = next(items)\n    for x in items:\n        ending = max(x, ending + x)\n        best = max(best, ending)\n    return best\n\nprint(max_subarray([-5, 4, -1, 3, -8]))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nlong long maxSubarray(const vector<long long>& values) {\n    long long ending = values.front(), best = ending;\n    for (size_t i = 1; i < values.size(); ++i) {\n        ending = max(values[i], ending + values[i]);\n        best = max(best, ending);\n    }\n    return best;\n}\nint main() {\n    cout << maxSubarray({-5, 4, -1, 3, -8}) << '\\n';\n}",
-    "java": "public class Main {\n    static long maxSubarray(int[] values) {\n        long ending = values[0], best = ending;\n        for (int i = 1; i < values.length; i++) {\n            ending = Math.max(values[i], ending + values[i]);\n            best = Math.max(best, ending);\n        }\n        return best;\n    }\n    public static void main(String[] args) {\n        System.out.println(maxSubarray(new int[]{-5, 4, -1, 3, -8}));\n    }\n}",
-    "javascript": "function maxSubarray(values) {\n  let ending = values[0], best = ending;\n  for (let i = 1; i < values.length; i++) {\n    const x = values[i];\n    ending = Math.max(x, ending + x);\n    best = Math.max(best, ending);\n  }\n  return best;\n}\nconsole.log(maxSubarray([-5, 4, -1, 3, -8]));",
-    "go": "package main\nimport \"fmt\"\n\nfunc maxSubarray(values []int64) int64 {\n    ending, best := values[0], values[0]\n    for _, x := range values[1:] {\n        // Drop the old prefix only if it would reduce the new sum.\n        if ending < 0 { ending = 0 }\n        ending += x\n        if ending > best { best = ending }\n    }\n    return best\n}\nfunc main() {\n    fmt.Println(maxSubarray([]int64{-5, 4, -1, 3, -8}))\n}",
-    "rust": "fn max_subarray(values: &[i64]) -> i64 {\n    let mut ending = values[0];\n    let mut best = ending;\n    for &x in &values[1..] {\n        ending = x.max(ending + x);\n        best = best.max(ending);\n    }\n    best\n}\nfn main() {\n    println!(\"{}\", max_subarray(&[-5, 4, -1, 3, -8]));\n}"
+    "python": "def kadane(a):\n    \"\"\"Return (best_sum, start, end) for the maximum nonempty subarray.\"\"\"\n    ending = best = a[0]\n    cur_start = best_start = best_end = 0\n    for i in range(1, len(a)):\n        if ending < 0:  # a negative prefix can only hurt future extensions\n            ending = a[i]\n            cur_start = i\n        else:\n            ending += a[i]\n        if ending > best:\n            best = ending\n            best_start, best_end = cur_start, i\n    return best, best_start, best_end\n\nprint(*kadane([-2, 1, -3, 4, -1, 2, 1, -5, 4]))\nprint(*kadane([-8, -3, -6, -2, -5]))  # all-negative case\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Returns {bestSum, start, end} (inclusive) for a nonempty array.\ntuple<long long, int, int> kadane(const vector<long long>& a) {\n    long long ending = a[0], best = a[0];\n    int curStart = 0, bestStart = 0, bestEnd = 0;\n    for (int i = 1; i < (int)a.size(); ++i) {\n        if (ending < 0) { // drop negative prefix and start fresh at i\n            ending = a[i];\n            curStart = i;\n        } else {\n            ending += a[i];\n        }\n        if (ending > best) {\n            best = ending;\n            bestStart = curStart;\n            bestEnd = i;\n        }\n    }\n    return {best, bestStart, bestEnd};\n}\n\nint main() {\n    auto [s1, l1, r1] = kadane({-2, 1, -3, 4, -1, 2, 1, -5, 4});\n    auto [s2, l2, r2] = kadane({-8, -3, -6, -2, -5}); // all-negative case\n    cout << s1 << ' ' << l1 << ' ' << r1 << '\\n';\n    cout << s2 << ' ' << l2 << ' ' << r2 << '\\n';\n}\n",
+    "java": "public class Main {\n    // Returns {bestSum, start, end} (inclusive) for a nonempty array.\n    static long[] kadane(long[] a) {\n        long ending = a[0], best = a[0];\n        int curStart = 0, bestStart = 0, bestEnd = 0;\n        for (int i = 1; i < a.length; i++) {\n            if (ending < 0) { // discard negative prefix\n                ending = a[i];\n                curStart = i;\n            } else {\n                ending += a[i];\n            }\n            if (ending > best) {\n                best = ending;\n                bestStart = curStart;\n                bestEnd = i;\n            }\n        }\n        return new long[]{best, bestStart, bestEnd};\n    }\n\n    public static void main(String[] args) {\n        long[] r1 = kadane(new long[]{-2, 1, -3, 4, -1, 2, 1, -5, 4});\n        long[] r2 = kadane(new long[]{-8, -3, -6, -2, -5}); // all-negative case\n        System.out.println(r1[0] + \" \" + r1[1] + \" \" + r1[2]);\n        System.out.println(r2[0] + \" \" + r2[1] + \" \" + r2[2]);\n    }\n}\n",
+    "javascript": "// Returns [bestSum, start, end] (inclusive) for a nonempty array.\nfunction kadane(a) {\n  let ending = a[0], best = a[0];\n  let curStart = 0, bestStart = 0, bestEnd = 0;\n  for (let i = 1; i < a.length; i++) {\n    if (ending < 0) { // discard negative prefix\n      ending = a[i];\n      curStart = i;\n    } else {\n      ending += a[i];\n    }\n    if (ending > best) {\n      best = ending;\n      bestStart = curStart;\n      bestEnd = i;\n    }\n  }\n  return [best, bestStart, bestEnd];\n}\n\nconsole.log(kadane([-2, 1, -3, 4, -1, 2, 1, -5, 4]).join(' '));\nconsole.log(kadane([-8, -3, -6, -2, -5]).join(' ')); // all-negative case\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// kadane returns (bestSum, start, end) for a nonempty slice.\nfunc kadane(a []int64) (int64, int, int) {\n\tending, best := a[0], a[0]\n\tcurStart, bestStart, bestEnd := 0, 0, 0\n\tfor i := 1; i < len(a); i++ {\n\t\tif ending < 0 { // drop negative prefix and start fresh\n\t\t\tending = a[i]\n\t\t\tcurStart = i\n\t\t} else {\n\t\t\tending += a[i]\n\t\t}\n\t\tif ending > best {\n\t\t\tbest = ending\n\t\t\tbestStart, bestEnd = curStart, i\n\t\t}\n\t}\n\treturn best, bestStart, bestEnd\n}\n\nfunc main() {\n\ts1, l1, r1 := kadane([]int64{-2, 1, -3, 4, -1, 2, 1, -5, 4})\n\ts2, l2, r2 := kadane([]int64{-8, -3, -6, -2, -5}) // all-negative case\n\tfmt.Println(s1, l1, r1)\n\tfmt.Println(s2, l2, r2)\n}\n",
+    "rust": "/// Returns (best_sum, start, end) (inclusive) for a nonempty slice.\nfn kadane(a: &[i64]) -> (i64, usize, usize) {\n    let (mut ending, mut best) = (a[0], a[0]);\n    let (mut cur_start, mut best_start, mut best_end) = (0, 0, 0);\n    for (i, &x) in a.iter().enumerate().skip(1) {\n        if ending < 0 { // drop negative prefix and restart at i\n            ending = x;\n            cur_start = i;\n        } else {\n            ending += x;\n        }\n        if ending > best {\n            best = ending;\n            best_start = cur_start;\n            best_end = i;\n        }\n    }\n    (best, best_start, best_end)\n}\n\nfn main() {\n    let (s1, l1, r1) = kadane(&[-2, 1, -3, 4, -1, 2, 1, -5, 4]);\n    let (s2, l2, r2) = kadane(&[-8, -3, -6, -2, -5]); // all-negative case\n    println!(\"{} {} {}\", s1, l1, r1);\n    println!(\"{} {} {}\", s2, l2, r2);\n}\n"
   },
   "langNotes": {
-    "python": "An iterator avoids making a copy of values[1:].",
-    "cpp": "Choose a sum type wide enough for an entire positive run.",
-    "java": "A long accumulator promotes the addition before Math.max compares it.",
-    "javascript": "Use an index loop to avoid copying the remainder with slice.",
-    "go": "Slicing values[1:] shares the backing array.",
-    "rust": "Borrowing the tail slice avoids moving or cloning elements."
+    "python": "Index loops or `enumerate` avoid slicing `a[1:]`, which would allocate an O(n) copy.",
+    "cpp": "Use `long long` for `ending` and `best` because 10^5 elements of magnitude 10^9 easily overflow 32-bit `int`.",
+    "java": "Keep `ending` and `best` as `long` even when the input array is `int[]` so sums never wrap silently.",
+    "javascript": "Avoid `a.slice(1)` inside loops; use an index loop and switch to `BigInt` if sums exceed 2^53 − 1.",
+    "go": "Slicing `a[1:]` shares backing memory, though an index loop makes tracking `curStart` and `bestEnd` cleaner.",
+    "rust": "`a.iter().enumerate().skip(1)` preserves the original index `i` while avoiding bounds checks."
   },
   "pitfalls": [
-    "Initialising best to zero returns an illegal empty segment on [−4, −2].",
-    "Returning ending loses earlier winners whenever the best interval stops before the last element.",
-    "Resetting after every negative element discards the 4 before −1 in the example.",
-    "For a maximum length constraint, a formerly best prefix can expire. Two scalar states no longer suffice."
+    "Initialising `best = 0` returns 0 on an all-negative array instead of the largest (least negative) single element.",
+    "Returning `ending` instead of `best` loses the winning subarray whenever it ends before the last element.",
+    "Resetting whenever `a[i] < 0` breaks subarrays that dip slightly before recovering to a higher sum (such as `[4, -1, 2, 1]`).",
+    "Forgetting to update `curStart = i` on reset produces a bogus left endpoint when reconstructing the subarray.",
+    "Applying plain Kadane to a bounded-length subarray (`length ≤ k`) fails because old prefixes expire; use prefix sums with a monotonic deque instead."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Search the subarray with the maximum/minimum sum",
       "by": "CP-Algorithms",
-      "part": "Compare Algorithm 1's smallest prefix sum with Algorithm 2's decision to discard a negative prefix.",
+      "part": "Read both Algorithm 1 (minimum prefix sum) and Algorithm 2 (Kadane with index tracking)",
       "url": "https://cp-algorithms.com/others/maximum_average_segment.html"
     },
     {
       "kind": "watch",
       "title": "Maximum Subarray - Amazon Coding Interview Question - Leetcode 53 - Python",
       "by": "NeetCode",
-      "part": "Trace the running sum and identify the moment a new candidate left endpoint is chosen.",
+      "part": "Watch the linear-time walkthrough showing why negative prefixes are discarded",
       "url": "https://www.youtube.com/watch?v=5WZl3MMT0Eg"
     },
     {
       "kind": "read",
-      "title": "Competitive Programmer’s Handbook",
+      "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "In Maximum subarray sum, compare the three running times and adapt the linear version for a required nonempty interval.",
+      "part": "Section 2.4 (Maximum subarray sum): compare O(n³), O(n²), and O(n) Kadane solutions",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "read",
       "title": "More on prefix sums",
       "by": "USACO Guide",
-      "part": "Work through Maximum Subarray Sum using the smallest earlier prefix and relate it to the ending sum.",
+      "part": "Read the Maximum Subarray Sum section and connect prefix-min subtraction to Kadane's state",
       "url": "https://usaco.guide/silver/more-prefix-sums"
     }
   ],
   "practice": [
+    {
+      "title": "Best Time to Buy and Sell Stock",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
     {
       "title": "Maximum Subarray",
       "url": "https://leetcode.com/problems/maximum-subarray/",
@@ -82,6 +93,12 @@
       "title": "Maximum Subarray Sum",
       "url": "https://cses.fi/problemset/task/1643",
       "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Maximum Product Subarray",
+      "url": "https://leetcode.com/problems/maximum-product-subarray/",
+      "site": "LeetCode",
       "difficulty": "medium"
     },
     {
@@ -100,6 +117,7 @@
   "related": [
     "prefix-sums",
     "fibonacci-dp",
-    "sliding-window"
+    "sliding-window",
+    "queue-deque"
   ]
 }

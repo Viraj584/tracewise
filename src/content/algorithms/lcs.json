@@ -1,79 +1,97 @@
 {
   "id": "lcs",
-  "summary": "Recover a longest sequence of symbols that appears in two inputs in the same order, allowing gaps in either input.",
-  "intuition": "Line up the last symbols of two prefixes. When they match, you can save that symbol and solve the smaller diagonal problem. When they differ, at least one last symbol is unused, so the better of dropping the left or the right one preserves an optimum.",
+  "summary": "Finds both the length and an actual longest subsequence shared by two sequences in the same relative order using a two-dimensional DP table and traceback.",
+  "intuition": "Compare the last characters of two prefixes a[0..i) and b[0..j). If they match, they can both extend the longest common subsequence of the remaining prefixes a[0..i−1) and b[0..j−1), adding one to the diagonal entry. If they differ, at least one of the two trailing characters cannot appear in the optimal alignment, so the answer is simply the better of dropping the last character of a (looking up) or dropping the last character of b (looking left). Walking backward from the bottom-right cell along the choices that produced each value reconstructs an optimal subsequence in linear time.",
   "whenToUse": [
-    "Two sequences must be aligned in order and matching positions need not be consecutive.",
-    "You need a witness such as shared lines in two revisions or shared events in two traces.",
-    "The product of the two lengths is small enough for a full table and backtracking."
+    "You need the longest order-preserving alignment between two sequences where gaps are allowed (unlike longest common substring).",
+    "Constraints around m, n ≤ 3000–5000 (m · n ≤ 10^7) fit O(mn) time and O(mn) space for full reconstruction.",
+    "You only need the length and m, n ≤ 10^4, letting you compress space to O(min(m, n)) with two rolling rows.",
+    "Diff tools (Myers/LCS), shortest common supersequence, minimum insertions/deletions to transform one string into another, or DNA alignment."
   ],
   "steps": [
-    "Let d[i][j] be the LCS length of prefixes of lengths i and j. Give the empty row and column length zero.",
-    "Fill rows left to right. On equal final symbols use one plus the diagonal, otherwise use the larger of the upper and left cells.",
-    "Start at the bottom right. For a match, save the symbol and move diagonally. Otherwise move to the neighbour that retained the larger length, preferring up on a tie.",
-    "Stop at the top or left edge and reverse the saved symbols. For ABCD and BACD this tie rule recovers ACD."
+    "Allocate a 2D table dp of size (m + 1) × (n + 1) where dp[i][j] stores the LCS length of prefixes a[0..i) and b[0..j), initialised to 0 along row 0 and column 0.",
+    "Iterate i from 1 to m and j from 1 to n in row-major order so dp[i − 1][j − 1], dp[i − 1][j], and dp[i][j − 1] are already known.",
+    "If a[i − 1] == b[j − 1], set dp[i][j] = dp[i − 1][j − 1] + 1; otherwise set dp[i][j] = max(dp[i − 1][j], dp[i][j − 1]).",
+    "After filling the table, dp[m][n] is the length of the longest common subsequence.",
+    "To reconstruct one LCS, start at (i = m, j = n) while both i > 0 and j > 0: on a match a[i − 1] == b[j − 1], emit that symbol and step diagonally to (i − 1, j − 1).",
+    "On a mismatch, step to whichever neighbour (i − 1, j) or (i, j − 1) holds the larger value, then reverse the collected symbols when the loop ends."
   ],
   "complexity": {
-    "worst": "O(mn + m + n)",
-    "space": "O((m + 1)(n + 1))",
-    "note": "The full table supports reconstruction. For length alone keep two rows, with the shorter input across columns. Programs use ASCII strings."
+    "best": "O(mn)",
+    "average": "O(mn)",
+    "worst": "O(mn)",
+    "space": "O(mn) for reconstruction, O(min(m, n)) for length only",
+    "note": "Traceback takes O(m + n) time. Hirschberg's divide-and-conquer algorithm recovers the subsequence itself in O(min(m, n)) space while staying O(mn) time."
   },
   "code": {
-    "python": "def lcs(a, b):\n    d = [[0] * (len(b)+1) for _ in range(len(a)+1)]\n    for i, x in enumerate(a, 1):\n        for j, y in enumerate(b, 1):\n            d[i][j] = d[i-1][j-1]+1 if x == y else max(d[i-1][j], d[i][j-1])\n    i, j = len(a), len(b)\n    answer = []\n    while i and j:\n        if a[i-1] == b[j-1]:\n            answer.append(a[i-1])\n            i -= 1\n            j -= 1\n        elif d[i-1][j] >= d[i][j-1]:\n            i -= 1\n        else:\n            j -= 1\n    return ''.join(reversed(answer))\n\nprint(lcs('ABCD', 'BACD'))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstring lcs(const string& a, const string& b) {\n    int m = a.size(), n = b.size();\n    vector<vector<int>> d(m+1, vector<int>(n+1));\n    for (int i = 1; i <= m; ++i)\n        for (int j = 1; j <= n; ++j)\n            d[i][j] = a[i-1] == b[j-1] ? d[i-1][j-1]+1 : max(d[i-1][j], d[i][j-1]);\n    string answer;\n    while (m && n) {\n        if (a[m-1] == b[n-1]) {\n            answer += a[m-1];\n            --m;\n            --n;\n        } else if (d[m-1][n] >= d[m][n-1]) --m;\n        else --n;\n    }\n    reverse(answer.begin(), answer.end());\n    return answer;\n}\nint main() { cout << lcs(\"ABCD\", \"BACD\") << '\\n'; }",
-    "java": "public class Main {\n    static String lcs(String a, String b) {\n        int m = a.length(), n = b.length();\n        int[][] d = new int[m+1][n+1];\n        for (int i = 1; i <= m; i++)\n            for (int j = 1; j <= n; j++)\n                d[i][j] = a.charAt(i-1) == b.charAt(j-1) ? d[i-1][j-1]+1\n                          : Math.max(d[i-1][j], d[i][j-1]);\n        StringBuilder answer = new StringBuilder();\n        while (m > 0 && n > 0) {\n            if (a.charAt(m-1) == b.charAt(n-1)) {\n                answer.append(a.charAt(m-1));\n                m--;\n                n--;\n            } else if (d[m-1][n] >= d[m][n-1]) m--;\n            else n--;\n        }\n        return answer.reverse().toString();\n    }\n    public static void main(String[] args) {\n        System.out.println(lcs(\"ABCD\", \"BACD\"));\n    }\n}",
-    "javascript": "function lcs(a, b) {\n  let i = a.length, j = b.length;\n  const d = Array.from({length: i+1}, () => Array(j+1).fill(0));\n  for (let r = 1; r <= i; r++)\n    for (let c = 1; c <= j; c++)\n      d[r][c] = a[r-1] === b[c-1] ? d[r-1][c-1]+1 : Math.max(d[r-1][c], d[r][c-1]);\n  const answer = [];\n  while (i && j) {\n    if (a[i-1] === b[j-1]) {\n      answer.push(a[i-1]);\n      i--;\n      j--;\n    } else if (d[i-1][j] >= d[i][j-1]) i--;\n    else j--;\n  }\n  return answer.reverse().join('');\n}\nconsole.log(lcs('ABCD', 'BACD'));",
-    "go": "package main\nimport \"fmt\"\n\nfunc lcs(a, b string) string {\n    m, n := len(a), len(b)\n    d := make([][]int, m+1)\n    for i := range d { d[i] = make([]int, n+1) }\n    for i := 1; i <= m; i++ {\n        for j := 1; j <= n; j++ {\n            if a[i-1] == b[j-1] { d[i][j] = d[i-1][j-1]+1\n            } else if d[i-1][j] >= d[i][j-1] { d[i][j] = d[i-1][j]\n            } else { d[i][j] = d[i][j-1] }\n        }\n    }\n    answer := make([]byte, d[m][n])\n    for m > 0 && n > 0 {\n        if a[m-1] == b[n-1] {\n            answer[d[m][n]-1] = a[m-1]\n            m--\n            n--\n        } else if d[m-1][n] >= d[m][n-1] { m--\n        } else { n-- }\n    }\n    return string(answer)\n}\nfunc main() { fmt.Println(lcs(\"ABCD\", \"BACD\")) }",
-    "rust": "fn lcs(a: &[u8], b: &[u8]) -> String {\n    let (mut i, mut j) = (a.len(), b.len());\n    let mut d = vec![vec![0; j+1]; i+1];\n    for r in 1..=i {\n        for c in 1..=j {\n            d[r][c] = if a[r-1] == b[c-1] { d[r-1][c-1]+1 }\n                      else { d[r-1][c].max(d[r][c-1]) };\n        }\n    }\n    let mut answer = Vec::new();\n    while i > 0 && j > 0 {\n        if a[i-1] == b[j-1] {\n            answer.push(a[i-1]);\n            i -= 1;\n            j -= 1;\n        } else if d[i-1][j] >= d[i][j-1] { i -= 1; }\n        else { j -= 1; }\n    }\n    answer.reverse();\n    String::from_utf8(answer).expect(\"ASCII input\")\n}\nfn main() { println!(\"{}\", lcs(b\"ABCD\", b\"BACD\")); }"
+    "python": "def lcs(a, b):\n    \"\"\"Return one longest common subsequence of strings a and b.\"\"\"\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i, x in enumerate(a, 1):\n        for j, y in enumerate(b, 1):\n            if x == y:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = dp[i - 1][j] if dp[i - 1][j] >= dp[i][j - 1] else dp[i][j - 1]\n\n    # Backtrack from (m, n) to recover the subsequence in reverse.\n    i, j = m, n\n    out = []\n    while i > 0 and j > 0:\n        if a[i - 1] == b[j - 1]:\n            out.append(a[i - 1])\n            i -= 1\n            j -= 1\n        elif dp[i - 1][j] >= dp[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n    return ''.join(reversed(out))\n\nfor s1, s2 in [('AGGTAB', 'GXTXAYB'), ('XMJYAUZ', 'MZJAWXU')]:\n    sub = lcs(s1, s2)\n    print(len(sub), sub)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Return one longest common subsequence of a and b.\nstring lcs(const string& a, const string& b) {\n    int m = (int)a.size(), n = (int)b.size();\n    vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));\n    for (int i = 1; i <= m; ++i) {\n        for (int j = 1; j <= n; ++j) {\n            if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;\n            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);\n        }\n    }\n    // Backtrack from (m, n) and reverse at the end.\n    string out;\n    int i = m, j = n;\n    while (i > 0 && j > 0) {\n        if (a[i - 1] == b[j - 1]) {\n            out.push_back(a[i - 1]);\n            --i;\n            --j;\n        } else if (dp[i - 1][j] >= dp[i][j - 1]) {\n            --i;\n        } else {\n            --j;\n        }\n    }\n    reverse(out.begin(), out.end());\n    return out;\n}\n\nint main() {\n    for (auto [s1, s2] : vector<pair<string, string>>{{\"AGGTAB\", \"GXTXAYB\"}, {\"XMJYAUZ\", \"MZJAWXU\"}}) {\n        string sub = lcs(s1, s2);\n        cout << sub.size() << ' ' << sub << '\\n';\n    }\n}\n",
+    "java": "public class Main {\n    // Return one longest common subsequence of a and b.\n    static String lcs(String a, String b) {\n        int m = a.length(), n = b.length();\n        int[][] dp = new int[m + 1][n + 1];\n        for (int i = 1; i <= m; i++) {\n            for (int j = 1; j <= n; j++) {\n                if (a.charAt(i - 1) == b.charAt(j - 1)) {\n                    dp[i][j] = dp[i - 1][j - 1] + 1;\n                } else {\n                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n                }\n            }\n        }\n        // Backtrack from (m, n) and reverse the collected characters.\n        StringBuilder out = new StringBuilder();\n        int i = m, j = n;\n        while (i > 0 && j > 0) {\n            if (a.charAt(i - 1) == b.charAt(j - 1)) {\n                out.append(a.charAt(i - 1));\n                i--;\n                j--;\n            } else if (dp[i - 1][j] >= dp[i][j - 1]) {\n                i--;\n            } else {\n                j--;\n            }\n        }\n        return out.reverse().toString();\n    }\n\n    public static void main(String[] args) {\n        String[][] pairs = {{\"AGGTAB\", \"GXTXAYB\"}, {\"XMJYAUZ\", \"MZJAWXU\"}};\n        for (String[] p : pairs) {\n            String sub = lcs(p[0], p[1]);\n            System.out.println(sub.length() + \" \" + sub);\n        }\n    }\n}\n",
+    "javascript": "// Return one longest common subsequence of strings a and b.\nfunction lcs(a, b) {\n  const m = a.length, n = b.length;\n  const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1] + 1;\n      } else {\n        dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];\n      }\n    }\n  }\n  // Backtrack from (m, n) to reconstruct the subsequence.\n  const out = [];\n  let i = m, j = n;\n  while (i > 0 && j > 0) {\n    if (a[i - 1] === b[j - 1]) {\n      out.push(a[i - 1]);\n      i--;\n      j--;\n    } else if (dp[i - 1][j] >= dp[i][j - 1]) {\n      i--;\n    } else {\n      j--;\n    }\n  }\n  return out.reverse().join('');\n}\n\nfor (const [s1, s2] of [['AGGTAB', 'GXTXAYB'], ['XMJYAUZ', 'MZJAWXU']]) {\n  const sub = lcs(s1, s2);\n  console.log(sub.length, sub);\n}\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// lcs returns one longest common subsequence of ASCII strings a and b.\nfunc lcs(a, b string) string {\n\tm, n := len(a), len(b)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif a[i-1] == b[j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j-1] + 1\n\t\t\t} else if dp[i-1][j] >= dp[i][j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j]\n\t\t\t} else {\n\t\t\t\tdp[i][j] = dp[i][j-1]\n\t\t\t}\n\t\t}\n\t}\n\t// Fill the byte slice from back to front during traceback.\n\tout := make([]byte, dp[m][n])\n\ti, j, pos := m, n, dp[m][n]\n\tfor i > 0 && j > 0 {\n\t\tif a[i-1] == b[j-1] {\n\t\t\tpos--\n\t\t\tout[pos] = a[i-1]\n\t\t\ti--\n\t\t\tj--\n\t\t} else if dp[i-1][j] >= dp[i][j-1] {\n\t\t\ti--\n\t\t} else {\n\t\t\tj--\n\t\t}\n\t}\n\treturn string(out)\n}\n\nfunc main() {\n\tfor _, pair := range [][2]string{{\"AGGTAB\", \"GXTXAYB\"}, {\"XMJYAUZ\", \"MZJAWXU\"}} {\n\t\tsub := lcs(pair[0], pair[1])\n\t\tfmt.Println(len(sub), sub)\n\t}\n}\n",
+    "rust": "/// Return one longest common subsequence of ASCII byte slices `a` and `b`.\nfn lcs(a: &[u8], b: &[u8]) -> String {\n    let (m, n) = (a.len(), b.len());\n    let mut dp = vec![vec![0usize; n + 1]; m + 1];\n    for i in 1..=m {\n        for j in 1..=n {\n            dp[i][j] = if a[i - 1] == b[j - 1] {\n                dp[i - 1][j - 1] + 1\n            } else {\n                dp[i - 1][j].max(dp[i][j - 1])\n            };\n        }\n    }\n    // Backtrack from (m, n) and reverse the matched bytes.\n    let mut out = Vec::with_capacity(dp[m][n]);\n    let (mut i, mut j) = (m, n);\n    while i > 0 && j > 0 {\n        if a[i - 1] == b[j - 1] {\n            out.push(a[i - 1]);\n            i -= 1;\n            j -= 1;\n        } else if dp[i - 1][j] >= dp[i][j - 1] {\n            i -= 1;\n        } else {\n            j -= 1;\n        }\n    }\n    out.reverse();\n    String::from_utf8(out).expect(\"ASCII input\")\n}\n\nfn main() {\n    for (s1, s2) in [(b\"AGGTAB\".as_slice(), b\"GXTXAYB\".as_slice()), (b\"XMJYAUZ\", b\"MZJAWXU\")] {\n        let sub = lcs(s1, s2);\n        println!(\"{} {}\", sub.len(), sub);\n    }\n}\n"
   },
   "langNotes": {
-    "python": "Use a comprehension to allocate independent rows.",
-    "cpp": "Append during traceback and reverse once to avoid repeated front insertion.",
-    "java": "StringBuilder.reverse efficiently flips the matched characters after traceback.",
-    "javascript": "Array.from allocates a fresh row each time, avoiding shared-row aliasing.",
-    "go": "The current LCS length gives the final write index when filling a byte slice backwards.",
-    "rust": "Byte slices permit indexing ASCII. Tokenise Unicode input into the desired symbol units first."
+    "python": "Always build the table with a list comprehension (`[[0] * (n + 1) for _ in range(m + 1)]`), never `[[0] * (n + 1)] * (m + 1)`.",
+    "cpp": "Flatten `dp` to a 1D `vector<int>((m + 1) * (n + 1))` when `m, n ≈ 3000` for better cache locality.",
+    "java": "`StringBuilder.reverse()` avoids quadratic front-insertion during traceback.",
+    "javascript": "`Int32Array` rows reduce memory and GC overhead compared to boxed JS arrays.",
+    "go": "Convert inputs to `[]rune` instead of indexing `string` bytes when working with multi-byte Unicode text.",
+    "rust": "Use `&[u8]` for ASCII or `Vec<char>` for Unicode so indexing is O(1)."
   },
   "pitfalls": [
-    "Setting a mismatch cell to zero computes a longest common substring recurrence.",
-    "Comparing a[i] and b[j] forgets that i and j count prefix lengths.",
-    "Taking a diagonal step on a mismatch can discard a symbol still needed elsewhere.",
-    "Different tie rules can yield BCD instead of ACD. Check subsequence validity and optimal length."
+    "Setting `dp[i][j] = 0` on a mismatch computes the longest common *substring* (contiguous) instead of subsequence.",
+    "Comparing `a[i] == b[j]` instead of `a[i - 1] == b[j - 1]` causes an off-by-one bug because row `i` represents prefix length `i`.",
+    "Taking a diagonal step on a mismatch during traceback skips a character that might still match earlier in the other string.",
+    "Keeping the full `(m + 1) × (n + 1)` table when `m, n = 20,000` and only the length is needed can exceed memory limits; roll two rows instead.",
+    "Assuming the LCS is unique; different tie-breaking rules (`dp[i-1][j] >= dp[i][j-1]` vs `>`) can recover different equally long valid answers."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Longest Common Subsequence - Dynamic Programming - Leetcode 1143",
       "by": "NeetCode",
-      "part": "Trace how matching and mismatching characters change the direction of a table dependency.",
+      "part": "Full video: trace the 2D grid transitions for matching vs mismatching characters",
       "url": "https://www.youtube.com/watch?v=Ua0GhsJSlWM"
     },
     {
       "kind": "read",
       "title": "LCS",
       "by": "AtCoder Educational DP Contest",
-      "part": "Use the sample pairs to practise recovering one optimal string from the length table.",
+      "part": "Problem statement and samples: practise reconstructing an actual LCS string from the DP table",
       "url": "https://atcoder.jp/contests/dp/tasks/dp_f"
     },
     {
       "kind": "read",
       "title": "Longest Common Subsequence",
       "by": "NeetCode",
-      "part": "Compare the two-dimensional table with the space-optimised length-only recurrence.",
+      "part": "Compare the top-down memoised, 2D tabulated, and 2-row space-optimised implementations",
       "url": "https://neetcode.io/solutions/longest-common-subsequence"
     },
     {
       "kind": "watch",
       "title": "Dynamic Programming III: Parenthesization, Edit Distance, Knapsack",
       "by": "MIT OpenCourseWare",
-      "part": "In the edit-distance segment, compare the two-prefix alignment grid with the grid used for LCS.",
+      "part": "Edit-distance section: compare the two-prefix alignment grid directly with LCS",
       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
     }
   ],
   "practice": [
     {
+      "title": "Is Subsequence",
+      "url": "https://leetcode.com/problems/is-subsequence/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
       "title": "Longest Common Subsequence",
       "url": "https://leetcode.com/problems/longest-common-subsequence/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Delete Operation for Two Strings",
+      "url": "https://leetcode.com/problems/delete-operation-for-two-strings/",
       "site": "LeetCode",
       "difficulty": "medium"
     },
@@ -99,6 +117,7 @@
   "related": [
     "edit-distance",
     "lis",
-    "fibonacci-dp"
+    "fibonacci-dp",
+    "matrix-chain"
   ]
 }

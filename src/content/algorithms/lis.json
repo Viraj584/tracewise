@@ -1,78 +1,88 @@
 {
   "id": "lis",
-  "summary": "Find the length of a longest strictly increasing subsequence by keeping the smallest achievable tail for each length.",
-  "intuition": "Between two increasing subsequences of equal length, the one ending lower can accept every future value the higher one can. Keep only that smallest tail for each length. These tails increase with length, so one binary search locates the only entry a new value can improve.",
+  "summary": "Finds both the length and an actual longest strictly increasing subsequence in O(n log n) time by maintaining the smallest possible tail for every subsequence length and binary-searching each new element.",
+  "intuition": "Among all increasing subsequences of the same length k, the one ending with the smallest value is strictly best because any future element that can extend a higher tail can also extend the smaller one. Keep an array `tails` where `tails[k]` is the minimum ending value of any increasing subsequence of length k + 1. Because `tails` is always strictly sorted, a single binary search (`lower_bound`) finds the unique slot that the next element can either improve or extend. Although `tails` itself is not guaranteed to be a valid subsequence in input order, storing the index behind each tail and a predecessor pointer for every element reconstructs a true optimal subsequence in linear time.",
   "whenToUse": [
-    "Elements can be skipped but the original order must be preserved.",
-    "You need the longest chain with strictly increasing values, and quadratic comparisons are too costly.",
-    "Pairs can be ordered by one coordinate and reduced to a chain in the other, with careful tie handling."
+    "Constraints up to n ≤ 2 × 10^5 require O(n log n) rather than the naive O(n²) DP.",
+    "You need the longest strictly increasing (use `lower_bound`) or non-decreasing (use `upper_bound`) subsequence.",
+    "2D nesting problems (envelopes, boxes) that reduce to LIS by sorting one coordinate ascending and breaking ties with the second coordinate descending.",
+    "Minimum number of non-increasing subsequences needed to partition an array (equal to the LIS length by Dilworth's theorem)."
   ],
   "steps": [
-    "Start with an empty tails array, where tails[k] represents a subsequence of length k + 1.",
-    "For each x, find the first tail greater than or equal to x. Every earlier tail is small enough to precede x.",
-    "Replace that tail with x, or append x if all tails are smaller.",
-    "On [3, 5, 2, 2, 4], the two 2s both occupy slot zero, and 4 replaces 5. The answer is the number of slots, 2.",
-    "To return an actual subsequence, also record the predecessor index for each element and the ending index for each length."
+    "Maintain three arrays: `tails` (smallest tail value for each length), `tailIdx` (input index of each tail), and `prev` (predecessor index in the input for each element, initialised to −1).",
+    "For each input index i and value x = a[i], binary-search `tails` for the first position `pos` with `tails[pos] >= x` (`lower_bound`).",
+    "If `pos > 0`, record `prev[i] = tailIdx[pos − 1]`, linking x to the best subsequence of length `pos` that ended before i.",
+    "If `pos == len(tails)`, append x to `tails` and i to `tailIdx`; otherwise overwrite `tails[pos] = x` and `tailIdx[pos] = i`.",
+    "After processing all elements, `len(tails)` is the exact length of the longest strictly increasing subsequence.",
+    "To reconstruct an actual subsequence, start at `k = tailIdx[len(tails) − 1]`, follow `k = prev[k]` until −1, and reverse the collected elements."
   ],
   "complexity": {
-    "best": "O(n) when the tails array stays bounded",
+    "best": "O(n) when the sequence is non-increasing",
+    "average": "O(n log n)",
     "worst": "O(n log n)",
-    "space": "O(L)",
-    "note": "L is the LIS length. Each element takes O(log(L + 1)) comparisons."
+    "space": "O(n) with reconstruction, O(L) for length only",
+    "note": "L is the LIS length. Each element performs one binary search of cost O(log(L + 1))."
   },
   "code": {
-    "python": "from bisect import bisect_left\n\ndef lis_length(values):\n    tails = []\n    for x in values:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n\nprint(lis_length([3, 5, 2, 2, 4]))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nsize_t lisLength(const vector<int>& values) {\n    vector<int> tails;\n    for (int x : values) {\n        auto it = lower_bound(tails.begin(), tails.end(), x);\n        if (it == tails.end()) tails.push_back(x);\n        else *it = x;\n    }\n    return tails.size();\n}\nint main() {\n    cout << lisLength({3, 5, 2, 2, 4}) << '\\n';\n}",
-    "java": "import java.util.ArrayList;\npublic class Main {\n    static int lisLength(int[] values) {\n        ArrayList<Integer> tails = new ArrayList<>();\n        for (int x : values) {\n            int lo = 0, hi = tails.size();\n            while (lo < hi) {\n                int mid = lo + (hi-lo)/2;\n                if (tails.get(mid) < x) lo = mid + 1;\n                else hi = mid;\n            }\n            if (lo == tails.size()) tails.add(x);\n            else tails.set(lo, x);\n        }\n        return tails.size();\n    }\n    public static void main(String[] args) {\n        System.out.println(lisLength(new int[]{3,5,2,2,4}));\n    }\n}",
-    "javascript": "function lisLength(values) {\n  const tails = [];\n  for (const x of values) {\n    let lo = 0, hi = tails.length;\n    while (lo < hi) {\n      const mid = lo + Math.floor((hi - lo) / 2);\n      if (tails[mid] < x) lo = mid + 1;\n      else hi = mid;\n    }\n    tails[lo] = x; // Writing at length appends one new tail.\n  }\n  return tails.length;\n}\nconsole.log(lisLength([3,5,2,2,4]));",
-    "go": "package main\nimport (\n    \"fmt\"\n    \"sort\"\n)\n\nfunc lisLength(values []int) int {\n    tails := []int{}\n    for _, x := range values {\n        i := sort.SearchInts(tails, x)\n        if i == len(tails) {\n            tails = append(tails, x)\n        } else {\n            tails[i] = x\n        }\n    }\n    return len(tails)\n}\nfunc main() {\n    fmt.Println(lisLength([]int{3,5,2,2,4}))\n}",
-    "rust": "fn lis_length(values: &[i32]) -> usize {\n    let mut tails = Vec::new();\n    for &x in values {\n        let i = tails.partition_point(|&tail| tail < x);\n        if i == tails.len() {\n            tails.push(x);\n        } else {\n            tails[i] = x;\n        }\n    }\n    tails.len()\n}\nfn main() {\n    println!(\"{}\", lis_length(&[3,5,2,2,4]));\n}"
+    "python": "from bisect import bisect_left\n\ndef lis(a):\n    \"\"\"Return one longest strictly increasing subsequence in O(n log n).\"\"\"\n    if not a:\n        return []\n    tails = []               # tails[k] = smallest ending value of length k + 1\n    tail_idx = []            # input index corresponding to tails[k]\n    prev = [-1] * len(a)     # predecessor index for reconstruction\n\n    for i, x in enumerate(a):\n        pos = bisect_left(tails, x)  # use bisect_right for non-decreasing\n        if pos > 0:\n            prev[i] = tail_idx[pos - 1]\n        if pos == len(tails):\n            tails.append(x)\n            tail_idx.append(i)\n        else:\n            tails[pos] = x\n            tail_idx[pos] = i\n\n    # Reconstruct by walking prev links from the final tail index.\n    seq = []\n    k = tail_idx[-1]\n    while k != -1:\n        seq.append(a[k])\n        k = prev[k]\n    seq.reverse()\n    return seq\n\n# Note: final tails is [1, 3, 7, 18] (invalid order), while reconstruction gives [2, 3, 7, 18].\nseq = lis([10, 9, 2, 5, 3, 7, 101, 18, 1])\nprint(len(seq))\nprint(*seq)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Return one longest strictly increasing subsequence in O(n log n).\nvector<int> lis(const vector<int>& a) {\n    if (a.empty()) return {};\n    vector<int> tails;             // smallest tail for each length\n    vector<int> tailIdx;           // input index of each tail\n    vector<int> prev(a.size(), -1);\n\n    for (int i = 0; i < (int)a.size(); ++i) {\n        // Use upper_bound instead of lower_bound for non-decreasing subsequences.\n        int pos = (int)(lower_bound(tails.begin(), tails.end(), a[i]) - tails.begin());\n        if (pos > 0) prev[i] = tailIdx[pos - 1];\n        if (pos == (int)tails.size()) {\n            tails.push_back(a[i]);\n            tailIdx.push_back(i);\n        } else {\n            tails[pos] = a[i];\n            tailIdx[pos] = i;\n        }\n    }\n    vector<int> seq;\n    for (int k = tailIdx.back(); k != -1; k = prev[k]) seq.push_back(a[k]);\n    reverse(seq.begin(), seq.end());\n    return seq;\n}\n\nint main() {\n    auto seq = lis({10, 9, 2, 5, 3, 7, 101, 18, 1});\n    cout << seq.size() << '\\n';\n    for (size_t i = 0; i < seq.size(); ++i) cout << (i ? \" \" : \"\") << seq[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    // Return one longest strictly increasing subsequence in O(n log n).\n    static List<Integer> lis(int[] a) {\n        if (a.length == 0) return Collections.emptyList();\n        int[] tails = new int[a.length];\n        int[] tailIdx = new int[a.length];\n        int[] prev = new int[a.length];\n        Arrays.fill(prev, -1);\n        int len = 0;\n\n        for (int i = 0; i < a.length; i++) {\n            int lo = 0, hi = len;\n            while (lo < hi) { // lower_bound on tails[0..len)\n                int mid = lo + (hi - lo) / 2;\n                if (tails[mid] < a[i]) lo = mid + 1;\n                else hi = mid;\n            }\n            if (lo > 0) prev[i] = tailIdx[lo - 1];\n            tails[lo] = a[i];\n            tailIdx[lo] = i;\n            if (lo == len) len++;\n        }\n        List<Integer> seq = new ArrayList<>();\n        for (int k = tailIdx[len - 1]; k != -1; k = prev[k]) seq.add(a[k]);\n        Collections.reverse(seq);\n        return seq;\n    }\n\n    public static void main(String[] args) {\n        List<Integer> seq = lis(new int[]{10, 9, 2, 5, 3, 7, 101, 18, 1});\n        System.out.println(seq.size());\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < seq.size(); i++) {\n            if (i > 0) out.append(' ');\n            out.append(seq.get(i));\n        }\n        System.out.println(out);\n    }\n}\n",
+    "javascript": "// Return one longest strictly increasing subsequence in O(n log n).\nfunction lis(a) {\n  if (a.length === 0) return [];\n  const tails = [];\n  const tailIdx = [];\n  const prev = new Int32Array(a.length).fill(-1);\n\n  for (let i = 0; i < a.length; i++) {\n    const x = a[i];\n    let lo = 0, hi = tails.length;\n    while (lo < hi) { // lower_bound: first index with tails[mid] >= x\n      const mid = (lo + hi) >>> 1;\n      if (tails[mid] < x) lo = mid + 1;\n      else hi = mid;\n    }\n    if (lo > 0) prev[i] = tailIdx[lo - 1];\n    tails[lo] = x;\n    tailIdx[lo] = i;\n  }\n  const seq = [];\n  for (let k = tailIdx[tailIdx.length - 1]; k !== -1; k = prev[k]) seq.push(a[k]);\n  return seq.reverse();\n}\n\nconst seq = lis([10, 9, 2, 5, 3, 7, 101, 18, 1]);\nconsole.log(seq.length);\nconsole.log(seq.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// lis returns one longest strictly increasing subsequence in O(n log n).\nfunc lis(a []int) []int {\n\tif len(a) == 0 {\n\t\treturn nil\n\t}\n\ttails := make([]int, 0, len(a))\n\ttailIdx := make([]int, 0, len(a))\n\tprev := make([]int, len(a))\n\tfor i := range prev {\n\t\tprev[i] = -1\n\t}\n\n\tfor i, x := range a {\n\t\tpos := sort.SearchInts(tails, x) // first index with tails[pos] >= x\n\t\tif pos > 0 {\n\t\t\tprev[i] = tailIdx[pos-1]\n\t\t}\n\t\tif pos == len(tails) {\n\t\t\ttails = append(tails, x)\n\t\t\ttailIdx = append(tailIdx, i)\n\t\t} else {\n\t\t\ttails[pos] = x\n\t\t\ttailIdx[pos] = i\n\t\t}\n\t}\n\tvar seq []int\n\tfor k := tailIdx[len(tailIdx)-1]; k != -1; k = prev[k] {\n\t\tseq = append(seq, a[k])\n\t}\n\tfor l, r := 0, len(seq)-1; l < r; l, r = l+1, r-1 {\n\t\tseq[l], seq[r] = seq[r], seq[l]\n\t}\n\treturn seq\n}\n\nfunc main() {\n\tseq := lis([]int{10, 9, 2, 5, 3, 7, 101, 18, 1})\n\tfmt.Println(len(seq))\n\tparts := make([]string, len(seq))\n\tfor i, v := range seq {\n\t\tparts[i] = strconv.Itoa(v)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "/// Return one longest strictly increasing subsequence in O(n log n).\nfn lis(a: &[i32]) -> Vec<i32> {\n    if a.is_empty() {\n        return Vec::new();\n    }\n    let mut tails: Vec<i32> = Vec::new();\n    let mut tail_idx: Vec<usize> = Vec::new();\n    let mut prev: Vec<Option<usize>> = vec![None; a.len()];\n\n    for (i, &x) in a.iter().enumerate() {\n        // partition_point finds the first index with tails[pos] >= x.\n        let pos = tails.partition_point(|&t| t < x);\n        if pos > 0 {\n            prev[i] = Some(tail_idx[pos - 1]);\n        }\n        if pos == tails.len() {\n            tails.push(x);\n            tail_idx.push(i);\n        } else {\n            tails[pos] = x;\n            tail_idx[pos] = i;\n        }\n    }\n    let mut seq = Vec::with_capacity(tails.len());\n    let mut cur = tail_idx.last().copied();\n    while let Some(k) = cur {\n        seq.push(a[k]);\n        cur = prev[k];\n    }\n    seq.reverse();\n    seq\n}\n\nfn main() {\n    let seq = lis(&[10, 9, 2, 5, 3, 7, 101, 18, 1]);\n    println!(\"{}\", seq.len());\n    let out: Vec<String> = seq.iter().map(i32::to_string).collect();\n    println!(\"{}\", out.join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "bisect_left finds the replacement index. insort would shift and retain dominated tails.",
-    "cpp": "lower_bound on a vector locates the first tail >= x in logarithmic time.",
-    "java": "ArrayList.set overwrites a tail, while add(index, x) shifts later entries.",
-    "javascript": "Assigning at tails.length appends without introducing a gap.",
-    "go": "sort.SearchInts returns len(tails) when every entry is smaller.",
-    "rust": "partition_point counts the leading entries strictly below x."
+    "python": "Use `bisect_left` for strictly increasing and `bisect_right` for non-decreasing; never use `insort` (which shifts and grows the list).",
+    "cpp": "`std::lower_bound` implements strictly increasing LIS and `std::upper_bound` implements non-decreasing LIS.",
+    "java": "Using primitive `int[] tails` with an explicit `len` avoids `Integer` boxing overhead from `ArrayList<Integer>`.",
+    "javascript": "There is no built-in binary search; write a 5-line `lower_bound` loop and keep `prev` in an `Int32Array`.",
+    "go": "`sort.SearchInts(tails, x)` returns the exact `lower_bound` index (including `len(tails)` when `x` is a new maximum).",
+    "rust": "`tails.partition_point(|&t| t < x)` gives `lower_bound`; change `<` to `<=` for non-decreasing subsequences."
   },
   "pitfalls": [
-    "Using the first tail strictly greater than x lets equal values extend the length.",
-    "The final tails need not occur in input order. For [3, 5, 1], tails is [1, 5] although 1 comes last.",
-    "Sorting the original sequence destroys the order constraint.",
-    "For nested pairs that must strictly increase in both coordinates, equal first coordinates need descending second-coordinate order before LIS."
+    "Returning the `tails` array itself as the subsequence: a small late element overwrites `tails[0]` out of input order, so you must backtrack via `prev` pointers.",
+    "Using `upper_bound` (`<=`) instead of `lower_bound` (`<`) for strictly increasing subsequences allows equal values to lengthen the answer.",
+    "Writing the O(n²) DP when n ≤ 2 × 10^5 causes time-limit exceeded; always reach for the O(n log n) tails method at that scale.",
+    "Sorting the input array before running LIS destroys the original index-order constraint.",
+    "In 2D nesting problems (such as Russian Doll Envelopes), sorting equal widths with heights ascending lets two same-width envelopes chain together; sort equal widths by height *descending*."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Longest increasing subsequence",
       "by": "CP-Algorithms",
-      "part": "Start with the quadratic ending-at-i recurrence and compare the minimum-last-value formulation and reconstruction.",
+      "part": "Read the O(n²) DP first, then the O(n log n) minimum-tail reformulation and predecessor reconstruction",
       "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html"
     },
     {
       "kind": "read",
       "title": "Longest Increasing Subsequence",
       "by": "USACO Guide",
-      "part": "Trace the binary-search solution and its definition of the minimum ending element for each length.",
+      "part": "Gold module: trace the binary-search invariant and the difference between strict and non-decreasing variants",
       "url": "https://usaco.guide/gold/lis"
     },
     {
       "kind": "watch",
       "title": "Longest Increasing Subsequence - Dynamic Programming - Leetcode 300",
       "by": "NeetCode",
-      "part": "Trace the quadratic DP to see what information the faster tails representation compresses.",
+      "part": "Full video: build intuition from the O(n²) recurrence before compressing it to binary search",
       "url": "https://www.youtube.com/watch?v=cjWnW0hdF1Y"
     },
     {
       "kind": "read",
-      "title": "Competitive Programmer’s Handbook",
+      "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "In Longest increasing subsequence, work through the ending-at-index example before implementing binary search.",
+      "part": "Chapter 7 (Longest increasing subsequence): work through the DP formulation and O(n log n) speedup",
       "url": "https://cses.fi/book/book.pdf"
     }
   ],
   "practice": [
+    {
+      "title": "Longest Continuous Increasing Subsequence",
+      "url": "https://leetcode.com/problems/longest-continuous-increasing-subsequence/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
     {
       "title": "Longest Increasing Subsequence",
       "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
@@ -92,6 +102,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "Longest String Chain",
+      "url": "https://leetcode.com/problems/longest-string-chain/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
       "title": "Russian Doll Envelopes",
       "url": "https://leetcode.com/problems/russian-doll-envelopes/",
       "site": "LeetCode",
@@ -101,6 +117,7 @@
   "related": [
     "binary-search",
     "lcs",
-    "fibonacci-dp"
+    "fibonacci-dp",
+    "segment-tree"
   ]
 }

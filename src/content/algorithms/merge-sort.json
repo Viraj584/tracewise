@@ -1,82 +1,86 @@
 {
   "id": "merge-sort",
-  "summary": "Sorts by splitting a sequence in half and merging the sorted halves in one forward scan.",
-  "intuition": "Lay two sorted piles of cards face up. The smallest remaining card must be on top of one pile, so comparing the two exposed cards settles the next output position. Recursion supplies those sorted piles, starting with single cards.",
+  "summary": "Sorts an array stably in guaranteed O(n log n) time by recursively splitting half-open ranges and merging sorted halves through a single reusable auxiliary buffer.",
+  "intuition": "Place two already-sorted stacks of cards face up: the smallest remaining card across both stacks must be sitting right on top of one of them, so one comparison settles the next output slot. Recursion produces those sorted stacks effortlessly by halving the array until every piece has length one and is trivially sorted. Taking from the left half whenever two keys tie keeps equal elements in their original input order, making the sort stable. Pre-allocating a single auxiliary buffer of size n once up front avoids allocating fresh arrays at every recursive call while keeping the merge loop simple and fast.",
   "whenToUse": [
-    "Equal keys must retain their input order, as when sorting transactions from the same day.",
-    "You need a worst-case comparison bound and have room for a temporary array.",
-    "A problem counts pairs crossing a midpoint, or the data already arrives as sorted runs."
+    "Constraints up to n ≤ 10^6 where you need guaranteed O(n log n) worst-case time without quicksort's O(n²) adversarial risk.",
+    "Stability matters: equal keys must preserve their original relative order (such as multi-key sorting).",
+    "Divide-and-conquer counting problems—inversions, reverse pairs, and smaller-elements-to-the-right—piggyback directly on the merge step.",
+    "Sorting linked lists in O(n log n) time and O(1) extra space, or external sorting of data larger than RAM via k-way merge."
   ],
   "steps": [
-    "Split the input at its midpoint. Return immediately for zero or one element.",
-    "Recursively sort each half, keeping its original left or right identity.",
-    "Start one cursor at the first item of each half. Write the smaller current item to the output and advance only its cursor.",
-    "On a tie take the left item first. If either cursor reaches the end, copy the rest of the other half.",
-    "For [4, 1, 4, 2], merge [1, 4] with [2, 4]. The first 4 in the result comes from the left half."
+    "Allocate a single auxiliary array `aux` of the same length as the input `a` and call the recursive helper on the half-open range `[0, n)`.",
+    "In `sortRange(lo, hi)`, return immediately if `hi - lo <= 1` because a zero- or one-element slice is already sorted.",
+    "Compute the midpoint `mid = lo + (hi - lo) / 2` and recursively sort `[lo, mid)` and `[mid, hi)`.",
+    "Merge the two sorted halves into `aux[lo..hi)` using two cursors `i = lo` and `j = mid`: while both cursors are in bounds, copy `a[i]` if `a[i] <= a[j]` (preserving stability on ties), otherwise copy `a[j]`.",
+    "Copy whichever remaining tail of `[i, mid)` or `[j, hi)` was not exhausted into `aux`.",
+    "Copy the merged segment `aux[lo..hi)` back into `a[lo..hi)`."
   ],
   "complexity": {
     "best": "O(n log n)",
     "average": "O(n log n)",
     "worst": "O(n log n)",
     "space": "O(n)",
-    "note": "Each level copies n items. Temporary halves along one recursion path form a geometric sum, and the stack has logarithmic depth."
+    "note": "Stable comparison sort. Pre-allocating one auxiliary buffer guarantees strictly O(n) extra space plus O(log n) recursion stack frames."
   },
   "code": {
-    "python": "def merge_sort(a):\n    if len(a) < 2:\n        return a[:]\n    mid = len(a) // 2\n    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])\n    out = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:  # earlier input wins a tie\n            out.append(left[i])\n            i += 1\n        else:\n            out.append(right[j])\n            j += 1\n    return out + left[i:] + right[j:]\n\nprint(*merge_sort([4, 1, 4, 2]))\n",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<int> mergeSort(vector<int> a) {\n    if (a.size() < 2)\n        return a;\n    auto mid = a.begin() + a.size() / 2;\n    auto left = mergeSort(vector<int>(a.begin(), mid));\n    auto right = mergeSort(vector<int>(mid, a.end()));\n    // merge takes from the first range on ties.\n    merge(left.begin(), left.end(), right.begin(), right.end(), a.begin());\n    return a;\n}\n\nint main() {\n    auto a = mergeSort({4, 1, 4, 2});\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
-    "javascript": "function mergeSort(a) {\n  if (a.length < 2) return a.slice();\n  const mid = Math.floor(a.length / 2);\n  const left = mergeSort(a.slice(0, mid)), right = mergeSort(a.slice(mid));\n  const out = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    // Take the earlier run first when keys tie.\n    out.push(left[i] <= right[j] ? left[i++] : right[j++]);\n  }\n  return out.concat(left.slice(i), right.slice(j));\n}\nconsole.log(mergeSort([4, 1, 4, 2]).join(' '));",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static void sort(int[] a) {\n        if (a.length < 2)\n            return;\n        int mid = a.length / 2;\n        int[] l = Arrays.copyOfRange(a, 0, mid);\n        int[] r = Arrays.copyOfRange(a, mid, a.length);\n        sort(l);\n        sort(r);\n        int i = 0, j = 0;\n        for (int k = 0; k < a.length; k++) {\n            // The right run may be exhausted.\n            a[k] = j == r.length || (i < l.length && l[i] <= r[j]) ? l[i++] : r[j++];\n        }\n    }\n    public static void main(String[] args) {\n        int[] a = {4, 1, 4, 2};\n        sort(a);\n        for (int i = 0; i < a.length; i++) System.out.print((i == 0 ? \"\" : \" \") + a[i]);\n        System.out.println();\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\n\nfunc sortRun(a []int) []int {\n    if len(a) < 2 { return a }\n    mid := len(a)/2\n    left, right := sortRun(a[:mid]), sortRun(a[mid:])\n    out := make([]int, 0, len(a))\n    for len(left) > 0 && len(right) > 0 {\n        if left[0] <= right[0] { // take left on ties\n            out = append(out, left[0])\n            left = left[1:]\n        } else {\n            out = append(out, right[0])\n            right = right[1:]\n        }\n    }\n    out = append(out, left...)\n    return append(out, right...)\n}\nfunc main() {\n    for i, x := range sortRun([]int{4,1,4,2}) {\n        if i > 0 { fmt.Print(\" \") }\n        fmt.Print(x)\n    }\n    fmt.Println()\n}",
-    "rust": "fn merge_sort(a: &mut [i32]) {\n    if a.len() < 2 { return; }\n    let mid = a.len() / 2;\n    let (left, right) = a.split_at_mut(mid);\n    merge_sort(left);\n    merge_sort(right);\n    let mut out = Vec::with_capacity(left.len() + right.len());\n    let (mut i, mut j) = (0, 0);\n    while i < left.len() && j < right.len() {\n        if left[i] <= right[j] { // stable tie\n            out.push(left[i]);\n            i += 1;\n        } else {\n            out.push(right[j]);\n            j += 1;\n        }\n    }\n    out.extend_from_slice(&left[i..]);\n    out.extend_from_slice(&right[j..]);\n    a.copy_from_slice(&out);\n}\nfn main() {\n    let mut a = [4, 1, 4, 2];\n    merge_sort(&mut a);\n    println!(\"{}\", a.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+    "python": "def merge_sort(a):\n    \"\"\"Stable top-down merge sort using one shared auxiliary buffer.\"\"\"\n    aux = [0] * len(a)\n\n    def sort_range(lo, hi):\n        if hi - lo <= 1:\n            return\n        mid = (lo + hi) // 2\n        sort_range(lo, mid)\n        sort_range(mid, hi)\n        # Merge sorted halves [lo, mid) and [mid, hi) into aux.\n        i, j, k = lo, mid, lo\n        while i < mid and j < hi:\n            if a[i] <= a[j]:  # <= preserves stability on equal keys\n                aux[k] = a[i]\n                i += 1\n            else:\n                aux[k] = a[j]\n                j += 1\n            k += 1\n        while i < mid:\n            aux[k] = a[i]; i += 1; k += 1\n        while j < hi:\n            aux[k] = a[j]; j += 1; k += 1\n        a[lo:hi] = aux[lo:hi]\n\n    sort_range(0, len(a))\n\na = [38, -4, 27, 43, 3, 9, 82, 10, 3]\nmerge_sort(a)\nprint(*a)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid mergeSortRange(vector<int>& a, vector<int>& aux, int lo, int hi) {\n    if (hi - lo <= 1) return;\n    int mid = lo + (hi - lo) / 2;\n    mergeSortRange(a, aux, lo, mid);\n    mergeSortRange(a, aux, mid, hi);\n\n    // Merge sorted halves [lo, mid) and [mid, hi) stably into aux.\n    int i = lo, j = mid, k = lo;\n    while (i < mid && j < hi) {\n        if (a[i] <= a[j]) aux[k++] = a[i++]; // <= keeps left element first on ties\n        else aux[k++] = a[j++];\n    }\n    while (i < mid) aux[k++] = a[i++];\n    while (j < hi) aux[k++] = a[j++];\n    copy(aux.begin() + lo, aux.begin() + hi, a.begin() + lo);\n}\n\nvoid mergeSort(vector<int>& a) {\n    vector<int> aux(a.size());\n    mergeSortRange(a, aux, 0, (int)a.size());\n}\n\nint main() {\n    vector<int> a = {38, -4, 27, 43, 3, 9, 82, 10, 3};\n    mergeSort(a);\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
+    "java": "public class Main {\n    static void sortRange(int[] a, int[] aux, int lo, int hi) {\n        if (hi - lo <= 1) return;\n        int mid = lo + (hi - lo) / 2;\n        sortRange(a, aux, lo, mid);\n        sortRange(a, aux, mid, hi);\n\n        // Merge [lo, mid) and [mid, hi) into aux; <= preserves stability.\n        int i = lo, j = mid, k = lo;\n        while (i < mid && j < hi) {\n            if (a[i] <= a[j]) aux[k++] = a[i++];\n            else aux[k++] = a[j++];\n        }\n        while (i < mid) aux[k++] = a[i++];\n        while (j < hi) aux[k++] = a[j++];\n        System.arraycopy(aux, lo, a, lo, hi - lo);\n    }\n\n    static void mergeSort(int[] a) {\n        sortRange(a, new int[a.length], 0, a.length);\n    }\n\n    public static void main(String[] args) {\n        int[] a = {38, -4, 27, 43, 3, 9, 82, 10, 3};\n        mergeSort(a);\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < a.length; i++) {\n            if (i > 0) out.append(' ');\n            out.append(a[i]);\n        }\n        System.out.println(out);\n    }\n}\n",
+    "javascript": "function sortRange(a, aux, lo, hi) {\n  if (hi - lo <= 1) return;\n  const mid = (lo + hi) >>> 1;\n  sortRange(a, aux, lo, mid);\n  sortRange(a, aux, mid, hi);\n\n  // Merge [lo, mid) and [mid, hi) into aux; <= keeps ties in input order.\n  let i = lo, j = mid, k = lo;\n  while (i < mid && j < hi) {\n    aux[k++] = a[i] <= a[j] ? a[i++] : a[j++];\n  }\n  while (i < mid) aux[k++] = a[i++];\n  while (j < hi) aux[k++] = a[j++];\n  for (let p = lo; p < hi; p++) a[p] = aux[p];\n}\n\nfunction mergeSort(a) {\n  const aux = new Array(a.length);\n  sortRange(a, aux, 0, a.length);\n}\n\nconst a = [38, -4, 27, 43, 3, 9, 82, 10, 3];\nmergeSort(a);\nconsole.log(a.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc sortRange(a, aux []int, lo, hi int) {\n\tif hi-lo <= 1 {\n\t\treturn\n\t}\n\tmid := lo + (hi-lo)/2\n\tsortRange(a, aux, lo, mid)\n\tsortRange(a, aux, mid, hi)\n\n\t// Merge [lo, mid) and [mid, hi) into aux; <= preserves stability.\n\ti, j, k := lo, mid, lo\n\tfor i < mid && j < hi {\n\t\tif a[i] <= a[j] {\n\t\t\taux[k] = a[i]\n\t\t\ti++\n\t\t} else {\n\t\t\taux[k] = a[j]\n\t\t\tj++\n\t\t}\n\t\tk++\n\t}\n\tfor i < mid {\n\t\taux[k] = a[i]\n\t\ti++\n\t\tk++\n\t}\n\tfor j < hi {\n\t\taux[k] = a[j]\n\t\tj++\n\t\tk++\n\t}\n\tcopy(a[lo:hi], aux[lo:hi])\n}\n\nfunc mergeSort(a []int) {\n\taux := make([]int, len(a))\n\tsortRange(a, aux, 0, len(a))\n}\n\nfunc main() {\n\ta := []int{38, -4, 27, 43, 3, 9, 82, 10, 3}\n\tmergeSort(a)\n\tparts := make([]string, len(a))\n\tfor i, x := range a {\n\t\tparts[i] = strconv.Itoa(x)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "fn sort_range(a: &mut [i32], aux: &mut [i32], lo: usize, hi: usize) {\n    if hi - lo <= 1 {\n        return;\n    }\n    let mid = lo + (hi - lo) / 2;\n    sort_range(a, aux, lo, mid);\n    sort_range(a, aux, mid, hi);\n\n    // Merge [lo, mid) and [mid, hi) into aux; <= preserves stability.\n    let (mut i, mut j, mut k) = (lo, mid, lo);\n    while i < mid && j < hi {\n        if a[i] <= a[j] {\n            aux[k] = a[i];\n            i += 1;\n        } else {\n            aux[k] = a[j];\n            j += 1;\n        }\n        k += 1;\n    }\n    while i < mid {\n        aux[k] = a[i];\n        i += 1;\n        k += 1;\n    }\n    while j < hi {\n        aux[k] = a[j];\n        j += 1;\n        k += 1;\n    }\n    a[lo..hi].copy_from_slice(&aux[lo..hi]);\n}\n\nfn merge_sort(a: &mut [i32]) {\n    let mut aux = vec![0i32; a.len()];\n    sort_range(a, &mut aux, 0, a.len());\n}\n\nfn main() {\n    let mut a = [38, -4, 27, 43, 3, 9, 82, 10, 3];\n    merge_sort(&mut a);\n    let out: Vec<String> = a.iter().map(i32::to_string).collect();\n    println!(\"{}\", out.join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "Advance integer cursors. Repeated pop(0) shifts the remaining list.",
-    "cpp": "std::merge needs an output range large enough for both inputs.",
-    "java": "Arrays.copyOfRange excludes its end index.",
-    "javascript": "slice copies the run and leaves the original array intact.",
-    "go": "Slicing advances a cursor without copying the remaining run.",
-    "rust": "split_at_mut yields two disjoint writable halves."
+    "python": "Python's built-in `sorted()` / `list.sort()` uses Timsort (a hybrid of merge sort and insertion sort) which is stable and O(n log n).",
+    "cpp": "`std::stable_sort` implements a merge sort variant, and `std::inplace_merge` merges two adjacent sorted ranges in place.",
+    "java": "`Arrays.sort(Object[])` uses Timsort (stable merge-based sort), while `Arrays.sort(int[])` uses dual-pivot quicksort.",
+    "javascript": "Since ES2019 `Array.prototype.sort` is guaranteed stable (Timsort in V8), though you must still supply `(a, b) => a - b` for numbers.",
+    "go": "`slices.SortStableFunc` (Go 1.21+) or `sort.SliceStable` provides the standard-library stable sort.",
+    "rust": "`slice::sort` is a stable driftsort/Timsort-family algorithm; use `slice::sort_unstable` when stability is not needed."
   },
   "pitfalls": [
-    "Choosing the right item on equality reverses the order of tied records across runs.",
-    "Reading either head after that half is exhausted loses the tail or indexes past the end.",
-    "Writing into an overlapping input range can overwrite the next unread item."
+    "Comparing with `<` instead of `<=` takes from the right half on equal keys and destroys stability.",
+    "Allocating a fresh buffer of size `n` inside every merge call causes heavy allocation churn or O(n²) space if done carelessly.",
+    "Mixing inclusive `[lo, hi]` and half-open `[lo, hi)` bounds causes infinite recursion when `hi == lo + 1`.",
+    "Forgetting to drain whichever half still has leftover elements drops the largest items of each merge.",
+    "Writing merged output directly back into `a[lo..hi)` without an auxiliary buffer overwrites unread items in the left half."
   ],
   "learn": [
+    {
+      "kind": "watch",
+      "title": "2.7.2.  Merge Sort Algorithm",
+      "by": "Abdul Bari",
+      "part": "Full video: trace the recursive divide tree and the two-cursor merge procedure",
+      "url": "https://www.youtube.com/watch?v=mB5HXBb_HY8"
+    },
     {
       "kind": "read",
       "title": "Mergesort",
       "by": "Princeton Algorithms",
-      "part": "Trace the merge diagram, then follow the top-down call tree.",
+      "part": "Read the single-auxiliary-array top-down implementation, bottom-up variant, and stability proof",
       "url": "https://algs4.cs.princeton.edu/22mergesort/"
     },
     {
       "kind": "do",
       "title": "Sorting",
       "by": "VisuAlgo",
-      "part": "Choose Merge Sort and step through the final merge with duplicate keys.",
+      "part": "Select Merge Sort on a custom input with duplicates to watch stability during the final merge",
       "url": "https://visualgo.net/en/sorting"
     },
     {
       "kind": "read",
       "title": "Merge.java",
       "by": "Princeton Algorithms",
-      "part": "Inspect merge's exhausted-run checks and the comparison used for ties.",
+      "part": "Inspect how the pre-allocated `aux[]` array and the `<=` tie-breaker work in practice",
       "url": "https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/Merge.java"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "Read the merge sort example in chapter 3 and count the items processed at each level.",
+      "part": "Chapter 3 (Sorting): Merge sort recurrence and why O(n log n) is optimal for comparison sorts",
       "url": "https://cses.fi/book/book.pdf"
-    },
-    {
-      "kind": "watch",
-      "title": "2.7.2.  Merge Sort Algorithm",
-      "by": "Abdul Bari",
-      "part": "Trace the recursive split and the merge of two sorted subarrays.",
-      "url": "https://www.youtube.com/watch?v=mB5HXBb_HY8"
     }
   ],
   "practice": [
@@ -93,10 +97,22 @@
       "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
     },
     {
+      "title": "Sort List",
+      "site": "LeetCode",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/sort-list/"
+    },
+    {
       "title": "Sort an Array",
       "site": "LeetCode",
       "difficulty": "medium",
       "url": "https://leetcode.com/problems/sort-an-array/"
+    },
+    {
+      "title": "Count of Smaller Numbers After Self",
+      "site": "LeetCode",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/"
     },
     {
       "title": "Reverse Pairs",
@@ -108,6 +124,7 @@
   "related": [
     "insertion-sort",
     "quick-sort",
+    "heap-sort",
     "linked-list"
   ]
 }

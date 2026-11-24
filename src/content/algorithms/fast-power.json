@@ -1,73 +1,78 @@
 {
   "id": "fast-power",
-  "summary": "Raises a base to a nonnegative integer power using one squaring per binary digit of the exponent.",
-  "intuition": "Thirteen copies of a factor can be grouped into batches of eight, four and one. Squaring builds batches of size 1, 2, 4 and 8, and the bits of 13 tell you which ones to keep. Reducing every product modulo m preserves the final residue while keeping the batches small.",
+  "summary": "Computes base^exp mod m in O(log exp) multiplications by decomposing the exponent into binary bits and repeatedly squaring the base.",
+  "intuition": "Write the exponent in binary: `13 = 8 + 4 + 1 = 2^3 + 2^2 + 2^0`, so `a^13 = a^8 · a^4 · a^1`. Repeatedly squaring `a` produces `a^1, a^2, a^4, a^8, ...` in one multiplication per bit, and whenever the lowest bit of the remaining exponent is `1`, you fold the current power into `result`. Reducing modulo `m` after every multiplication keeps intermediate numbers below `m^2`, letting you compute `2^(10^18) mod (10^9 + 7)` in just 60 loop iterations. The exact same doubling pattern works for any associative operation with an identity—matrices, permutations, or polynomials.",
   "whenToUse": [
-    "An exponent can be as large as 10¹⁸, ruling out one multiply per unit.",
-    "The requested output is a power modulo a positive integer.",
-    "A repeated associative operation has an identity, as with matrix products or permutation composition."
+    "Exponents reach `e ≤ 10^18` (or higher), where O(e) repeated multiplication is completely infeasible while O(log e) takes ~60 steps.",
+    "You need modular powers `a^b mod m` or modular inverses `a^(p - 2) mod p` via Fermat's Little Theorem for prime `p` (such as `10^9 + 7` or `998244353`).",
+    "You are computing combinatorics (`nCr mod p`), Miller-Rabin primality tests, or RSA modular exponentiation.",
+    "You want to raise a matrix or linear recurrence transition to the n-th power in O(k^3 log n) time."
   ],
   "steps": [
-    "Start the accumulator at 1 modulo m and reduce the base. The accumulator times base raised to the remaining exponent represents the desired residue.",
-    "When the exponent is odd, multiply the accumulator by the current base modulo m to consume one factor.",
-    "Square the base modulo m and halve the exponent with integer division. This preserves the invariant.",
-    "When the exponent reaches zero, return the accumulator. For 3¹³ modulo 17 the selected powers are 3, 13 and 16, giving 12."
+    "Initialize result = 1 % mod (not literal 1, so mod = 1 returns 0) and normalize base = ((base % mod) + mod) % mod.",
+    "While exp > 0, check the lowest bit of exp with (exp & 1).",
+    "If the lowest bit is 1, multiply result = (result * base) % mod to include the current power of two.",
+    "Square the base modulo mod: base = (base * base) % mod.",
+    "Shift exp right by one bit (exp >>= 1) to move to the next binary digit.",
+    "When exp reaches 0, return result; for a prime modulus p and a not divisible by p, modPow(a, p - 2, p) yields the modular inverse of a."
   ],
   "complexity": {
     "best": "O(1)",
-    "worst": "O(log(e+1))",
-    "space": "O(1) words",
-    "note": "Counts modular multiplications. The fixed-width demos accept nonnegative bases, nonnegative exponents and moduli from 1 through 2³¹−1 so products fit in 64 bits."
+    "average": "O(log e)",
+    "worst": "O(log e)",
+    "space": "O(1)",
+    "note": "Counts modular multiplications; at most 2 · floor(log2(e)) + 1 multiplications. Fixed 64-bit signed arithmetic is overflow-safe up to mod <= 3 × 10^9 (since mod^2 < 2^63); larger moduli require 128-bit multiplication."
   },
   "code": {
-    "python": "def power(base, exponent, modulus):\n    result = 1 % modulus\n    base %= modulus\n    while exponent:\n        if exponent % 2:\n            result = result * base % modulus\n        base = base * base % modulus\n        exponent //= 2  # consume the low bit\n    return result\n\nprint(power(3, 13, 17), power(3, 0, 17))",
-    "cpp": "#include <iostream>\nlong long power(long long base, long long exponent, long long modulus) {\n    long long result=1%modulus;\n    base%=modulus;\n    while (exponent) {\n        if (exponent%2) result=result*base%modulus;\n        base=base*base%modulus;\n        exponent/=2; // consume the low bit\n    }\n    return result;\n}\nint main() { std::cout << power(3,13,17) << ' ' << power(3,0,17) << '\\n'; }",
-    "java": "public class Main {\n    static long power(long base, long exponent, long modulus) {\n        long result=1%modulus;\n        base%=modulus;\n        while (exponent>0) {\n            if (exponent%2==1) result=result*base%modulus;\n            base=base*base%modulus;\n            exponent/=2; // next binary digit\n        }\n        return result;\n    }\n    public static void main(String[] args) {\n        System.out.println(power(3,13,17)+\" \"+power(3,0,17));\n    }\n}",
-    "javascript": "function power(base, exponent, modulus) {\n  let result=1n%modulus;\n  base%=modulus;\n  while (exponent>0n) {\n    if (exponent%2n) result=result*base%modulus;\n    base=base*base%modulus;\n    exponent/=2n; // BigInt division discards the low bit\n  }\n  return result;\n}\nconsole.log(String(power(3n,13n,17n)),String(power(3n,0n,17n)));",
-    "go": "package main\nimport \"fmt\"\nfunc power(base,exponent,modulus int64) int64 {\n    result:=int64(1)%modulus\n    base%=modulus\n    for exponent>0 {\n        if exponent%2==1 { result=result*base%modulus }\n        base=base*base%modulus\n        exponent/=2 // next bit\n    }\n    return result\n}\nfunc main() { fmt.Println(power(3,13,17),power(3,0,17)) }",
-    "rust": "fn power(mut base: u64, mut exponent: u64, modulus: u64) -> u64 {\n    let mut result=1%modulus;\n    base%=modulus;\n    while exponent>0 {\n        if exponent%2==1 { result=result*base%modulus; }\n        base=base*base%modulus;\n        exponent/=2; // next bit\n    }\n    result\n}\nfn main() { println!(\"{} {}\",power(3,13,17),power(3,0,17)); }"
+    "python": "def mod_pow(base, exp, mod):\n    \"\"\"Iterative binary exponentiation: computes (base ** exp) % mod in O(log exp).\"\"\"\n    result = 1 % mod  # handles mod == 1 when exp == 0\n    base %= mod\n    while exp > 0:\n        if exp & 1:\n            result = (result * base) % mod\n        base = (base * base) % mod\n        exp >>= 1\n    return result\n\nMOD = 1_000_000_007\nprint(mod_pow(3, 13, 17))\nprint(mod_pow(2, 10**18, MOD))\nprint(mod_pow(7, 0, 1))\ninv3 = mod_pow(3, MOD - 2, MOD)  # Fermat's Little Theorem: 3^-1 mod MOD\nprint(inv3, (3 * inv3) % MOD)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Iterative binary exponentiation for mod <= 3e9 (products fit in int64).\nlong long modPow(long long base, long long exp, long long mod) {\n    long long result = 1 % mod; // handles mod == 1\n    base = ((base % mod) + mod) % mod;\n    while (exp > 0) {\n        if (exp & 1) result = (result * base) % mod;\n        base = (base * base) % mod;\n        exp >>= 1;\n    }\n    return result;\n}\n\nint main() {\n    const long long MOD = 1'000'000'007LL;\n    cout << modPow(3, 13, 17) << '\\n';\n    cout << modPow(2, 1'000'000'000'000'000'000LL, MOD) << '\\n';\n    cout << modPow(7, 0, 1) << '\\n';\n    long long inv3 = modPow(3, MOD - 2, MOD); // Fermat's Little Theorem\n    cout << inv3 << ' ' << (3 * inv3) % MOD << '\\n';\n}\n",
+    "java": "public class Main {\n    static long modPow(long base, long exp, long mod) {\n        long result = 1 % mod; // handles mod == 1\n        base = ((base % mod) + mod) % mod;\n        while (exp > 0) {\n            if ((exp & 1L) == 1L) result = (result * base) % mod;\n            base = (base * base) % mod;\n            exp >>= 1;\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        final long MOD = 1_000_000_007L;\n        System.out.println(modPow(3, 13, 17));\n        System.out.println(modPow(2, 1_000_000_000_000_000_000L, MOD));\n        System.out.println(modPow(7, 0, 1));\n        long inv3 = modPow(3, MOD - 2, MOD); // modular inverse via Fermat\n        System.out.println(inv3 + \" \" + (3 * inv3) % MOD);\n    }\n}\n",
+    "javascript": "function modPow(base, exp, mod) {\n  // Use BigInt so products mod (10^9 + 7) never lose 53-bit float precision.\n  let result = 1n % mod;\n  base = ((base % mod) + mod) % mod;\n  while (exp > 0n) {\n    if (exp & 1n) result = (result * base) % mod;\n    base = (base * base) % mod;\n    exp >>= 1n;\n  }\n  return result;\n}\n\nconst MOD = 1_000_000_007n;\nconsole.log(modPow(3n, 13n, 17n).toString());\nconsole.log(modPow(2n, 1_000_000_000_000_000_000n, MOD).toString());\nconsole.log(modPow(7n, 0n, 1n).toString());\nconst inv3 = modPow(3n, MOD - 2n, MOD);\nconsole.log(inv3.toString(), ((3n * inv3) % MOD).toString());\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc modPow(base, exp, mod int64) int64 {\n\tresult := int64(1) % mod // handles mod == 1\n\tbase = ((base % mod) + mod) % mod\n\tfor exp > 0 {\n\t\tif exp&1 == 1 {\n\t\t\tresult = (result * base) % mod\n\t\t}\n\t\tbase = (base * base) % mod\n\t\texp >>= 1\n\t}\n\treturn result\n}\n\nfunc main() {\n\tconst MOD int64 = 1_000_000_007\n\tfmt.Println(modPow(3, 13, 17))\n\tfmt.Println(modPow(2, 1_000_000_000_000_000_000, MOD))\n\tfmt.Println(modPow(7, 0, 1))\n\tinv3 := modPow(3, MOD-2, MOD) // modular inverse for prime MOD\n\tfmt.Println(inv3, (3*inv3)%MOD)\n}\n",
+    "rust": "fn mod_pow(mut base: u64, mut exp: u64, modulus: u64) -> u64 {\n    let mut result = 1 % modulus; // handles modulus == 1\n    base %= modulus;\n    while exp > 0 {\n        if exp & 1 == 1 {\n            result = ((result as u128 * base as u128) % modulus as u128) as u64;\n        }\n        base = ((base as u128 * base as u128) % modulus as u128) as u64;\n        exp >>= 1;\n    }\n    result\n}\n\nfn main() {\n    const MOD: u64 = 1_000_000_007;\n    println!(\"{}\", mod_pow(3, 13, 17));\n    println!(\"{}\", mod_pow(2, 1_000_000_000_000_000_000, MOD));\n    println!(\"{}\", mod_pow(7, 0, 1));\n    let inv3 = mod_pow(3, MOD - 2, MOD);\n    println!(\"{} {}\", inv3, (3 * inv3) % MOD);\n}\n"
   },
   "langNotes": {
-    "python": "pow(base, exponent, modulus) is the built-in modular form.",
-    "cpp": "std::pow uses floating point. Integer modular multiplication preserves exact residues.",
-    "java": "BigInteger.modPow supports moduli larger than the teaching implementation.",
-    "javascript": "BigInt avoids the 32-bit coercion of Number bitwise operators.",
-    "go": "math/big.Int.Exp supports modular powers with arbitrary precision.",
-    "rust": "For a full-width u64 modulus widen each product to u128 before reducing."
+    "python": "Built-in `pow(base, exp, mod)` runs in C using binary exponentiation and also computes modular inverses via `pow(a, -1, mod)`.",
+    "cpp": "Never use `std::pow` for integer powers (it returns `double` and loses precision above 2^53); cast products to `__int128` if `mod > 3e9`.",
+    "java": "`BigInteger.modPow` handles arbitrary-precision moduli (such as 2048-bit RSA) out of the box.",
+    "javascript": "Always use `BigInt` for modular multiplication: `(10^9 + 7)^2` exceeds `Number.MAX_SAFE_INTEGER` (~9 × 10^15) and silently rounds.",
+    "go": "`math/big.Int.Exp(base, exp, mod)` provides arbitrary-precision modular exponentiation in the standard library.",
+    "rust": "Widening each product to `u128` makes `mod_pow` completely overflow-safe for every possible `u64` modulus."
   },
   "pitfalls": [
-    "Squaring before consuming an odd bit uses the wrong batch.",
-    "Initializing to literal one returns the wrong residue for exponent zero and modulus one.",
-    "Taking a remainder after a fixed-width product has overflowed cannot recover the true residue.",
-    "Negative exponents require an inverse and a coprimality check."
+    "Squaring `base` before checking `if exp & 1` multiplies `result` by `base^2` instead of `base`, shifting every exponent bit.",
+    "Multiplying `(a * b) % MOD` with JavaScript `Number` or 32-bit `int` overflows when `MOD = 10^9 + 7` because `MOD^2 ≈ 10^18`.",
+    "Initializing `result = 1` instead of `1 % mod` returns `1` instead of `0` when `exp == 0` and `mod == 1`.",
+    "Reducing an exponent modulo `p` instead of `p - 1` (Fermat's Little Theorem) when computing tower powers `a^(b^c) mod p`.",
+    "Using `std::pow` or `Math.pow` on large integers introduces floating-point rounding errors well before 10^18."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Binary Exponentiation",
       "url": "https://cp-algorithms.com/algebra/binary-exp.html",
-      "part": "Trace the binary expansion of 13 and the iterative implementation for modular products.",
+      "part": "Read the recursive and iterative derivations plus applications to modular inverses and matrix powers.",
       "by": "CP-Algorithms"
-    },
-    {
-      "kind": "read",
-      "title": "Competitive Programmer's Handbook",
-      "url": "https://cses.fi/book/book.pdf",
-      "part": "In Number theory, work through modular exponentiation and the odd/even recurrence.",
-      "by": "Antti Laaksonen"
     },
     {
       "kind": "watch",
       "title": "Binary Exponentiation",
       "url": "https://www.youtube.com/watch?v=L-Wzglnm4dM",
-      "part": "Trace the squaring loop and check which iterations update the answer.",
+      "part": "Watch the bit-by-bit squaring trace and common overflow pitfalls.",
       "by": "Errichto Algorithms"
+    },
+    {
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "url": "https://cses.fi/book/book.pdf",
+      "part": "Section 21.2, Modular arithmetic and modular exponentiation.",
+      "by": "Antti Laaksonen"
     },
     {
       "kind": "read",
       "title": "Built-in pow",
       "url": "https://docs.python.org/3/library/functions.html#pow",
-      "part": "Read the three-argument form and its conditions for a negative exponent.",
+      "part": "Read the three-argument `pow(base, exp, mod)` contract including negative exponents for modular inverses.",
       "by": "Python documentation"
     }
   ],
@@ -91,6 +96,18 @@
       "difficulty": "medium"
     },
     {
+      "title": "Count Good Numbers",
+      "url": "https://leetcode.com/problems/count-good-numbers/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Super Pow",
+      "url": "https://leetcode.com/problems/super-pow/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
       "title": "Exponentiation II",
       "url": "https://cses.fi/problemset/task/1712/",
       "site": "CSES",
@@ -99,6 +116,7 @@
   ],
   "related": [
     "modular-inverse",
-    "matrix-exponentiation"
+    "matrix-exponentiation",
+    "gcd"
   ]
 }

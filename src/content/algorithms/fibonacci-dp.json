@@ -1,72 +1,78 @@
 {
   "id": "fibonacci-dp",
-  "summary": "Compute a recurrence once per distinct input, either caching answers on demand or building them in dependency order.",
-  "intuition": "Draw the calls for F(5) and notice that F(3) appears underneath both F(4) and F(5). They ask the same question, so one answer can serve both branches. Memoisation stores that answer when first requested, while tabulation starts at the leaves and works upward.",
+  "summary": "Turns exponential recursion into linear time by computing each overlapping subproblem once, either caching on demand (memoisation) or filling in dependency order (tabulation).",
+  "intuition": "Draw the recursion tree for a naive Fibonacci call and you immediately see identical subtrees repeated exponentially many times. Dynamic programming collapses that tree into a directed acyclic graph where each distinct state is solved once and reused by every caller that needs it. Memoisation walks top-down from the target and caches results as they return, whereas tabulation starts from the base cases and sweeps forward in topological order. Whenever each state only reads a fixed window of earlier states, you can discard the table and keep just a few rolling variables.",
   "whenToUse": [
-    "A recursive solution asks for the same state through different choices.",
-    "The dependencies shrink toward known base cases, so recursive caching terminates.",
-    "A recurrence depends only on a short window of earlier values, making rolling tabulation possible."
+    "A recursive brute force visits the same state repeatedly along different branches (overlapping subproblems).",
+    "The optimal answer for a state can be assembled purely from optimal answers to smaller states (optimal substructure).",
+    "Constraints around n ≤ 10^6 allow O(n) tabulation; if n ≤ 10^18 with a linear recurrence, switch to matrix exponentiation.",
+    "Each transition only looks back a constant number of steps, letting you compress O(n) space down to O(1)."
   ],
   "steps": [
-    "Define F(0) = 0 and F(1) = 1 for nonnegative n.",
-    "For memoisation, check for a saved F(k) before expanding F(k−1) and F(k−2), then save their sum.",
-    "For tabulation, start with the pair (0, 1). Each update replaces the pair with (second, first + second).",
-    "After n updates the first register holds F(n). For n = 7 both methods print 13, so the pair of results is 13 13."
+    "Identify the state parameter and the base cases whose answers are known directly without recursion.",
+    "Write the recurrence expressing a general state in terms of strictly smaller states so the dependency graph is acyclic.",
+    "For top-down memoisation, check a shared cache before recursing; on a miss, compute the recurrence, store the result, and return it.",
+    "For bottom-up tabulation, allocate a table indexed by state, seed the base cases, and fill entries in an order where every dependency is already computed.",
+    "If each transition only references the last k entries, replace the full table with k rolling variables updated simultaneously each step.",
+    "Choose a wide enough integer type (64-bit or big integers) because additive recurrences grow exponentially fast."
   ],
   "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
     "worst": "O(n)",
-    "space": "O(n) memoised, O(1) rolling",
-    "note": "Counts arithmetic operations and stored numbers. Examples use 0 ≤ n ≤ 78 so intermediate integers fit signed 64-bit storage and the returned value is exact in JavaScript."
+    "space": "O(n) memoised or tabulated, O(1) rolling",
+    "note": "Counts arithmetic operations on word-size integers. With O(1) rolling variables, F(n) fits signed 64-bit integers up to n = 92 and exact IEEE-754 doubles up to n = 78."
   },
   "code": {
-    "python": "from functools import cache\n\n@cache\ndef memo(n):\n    if n < 2:\n        return n\n    return memo(n - 1) + memo(n - 2)\n\ndef rolling(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint(memo(7), rolling(7))",
-    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nlong long memo(int n, vector<long long>& saved) {\n    if (n < 2) return n;\n    if (saved[n] < 0) saved[n] = memo(n-1, saved) + memo(n-2, saved);\n    return saved[n];\n}\nlong long rolling(int n) {\n    long long a = 0, b = 1;\n    while (n-- > 0) {\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    return a;\n}\nint main() {\n    int n = 7;\n    vector<long long> saved(n+1, -1);\n    cout << memo(n, saved) << ' ' << rolling(n) << '\\n';\n}",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static long memo(int n, long[] saved) {\n        if (n < 2) return n;\n        if (saved[n] < 0) saved[n] = memo(n-1, saved) + memo(n-2, saved);\n        return saved[n];\n    }\n    static long rolling(int n) {\n        long a = 0, b = 1;\n        for (int i = 0; i < n; i++) {\n            long next = a + b;\n            a = b;\n            b = next;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        int n = 7;\n        long[] saved = new long[n+1];\n        Arrays.fill(saved, -1);\n        System.out.println(memo(n, saved) + \" \" + rolling(n));\n    }\n}",
-    "javascript": "function memo(n, saved = new Map()) {\n  if (n < 2) return n;\n  if (!saved.has(n)) saved.set(n, memo(n-1, saved) + memo(n-2, saved));\n  return saved.get(n);\n}\nfunction rolling(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}\nconsole.log(memo(7), rolling(7));",
-    "go": "package main\nimport \"fmt\"\n\nfunc memo(n int, saved map[int]int64) int64 {\n    if n < 2 { return int64(n) }\n    if v, ok := saved[n]; ok { return v }\n    saved[n] = memo(n-1, saved) + memo(n-2, saved)\n    return saved[n]\n}\nfunc rolling(n int) int64 {\n    var a, b int64 = 0, 1\n    for i := 0; i < n; i++ { a, b = b, a+b }\n    return a\n}\nfunc main() {\n    fmt.Println(memo(7, make(map[int]int64)), rolling(7))\n}",
-    "rust": "fn memo(n: usize, saved: &mut [Option<u64>]) -> u64 {\n    if n < 2 { return n as u64; }\n    if let Some(v) = saved[n] { return v; }\n    let v = memo(n-1, saved) + memo(n-2, saved);\n    saved[n] = Some(v);\n    v\n}\nfn rolling(n: usize) -> u64 {\n    let (mut a, mut b) = (0, 1);\n    for _ in 0..n { (a, b) = (b, a+b); }\n    a\n}\nfn main() {\n    let n = 7;\n    println!(\"{} {}\", memo(n, &mut vec![None; n+1]), rolling(n));\n}"
+    "python": "from functools import cache\n\n@cache\ndef fib_memo(n):\n    \"\"\"Top-down memoisation: caches each F(k) on first call.\"\"\"\n    if n < 2:\n        return n\n    return fib_memo(n - 1) + fib_memo(n - 2)\n\ndef fib_tab(n):\n    \"\"\"Bottom-up tabulation: fills dp[0..n] in dependency order.\"\"\"\n    if n < 2:\n        return n\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]\n\ndef fib_rolling(n):\n    \"\"\"Space-optimised tabulation keeping only the last two states.\"\"\"\n    prev, curr = 0, 1\n    for _ in range(n):\n        prev, curr = curr, prev + curr  # simultaneous update\n    return prev\n\ntests = [0, 1, 7, 10, 30, 50]\nprint(*[fib_memo(n) for n in tests])\nprint(*[fib_tab(n) for n in tests])\nprint(*[fib_rolling(n) for n in tests])\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Top-down memoisation using -1 as the uncomputed sentinel.\nlong long fibMemo(int n, vector<long long>& memo) {\n    if (n < 2) return n;\n    if (memo[n] != -1) return memo[n];\n    return memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);\n}\n\n// Bottom-up tabulation filling dp[0..n] iteratively.\nlong long fibTab(int n) {\n    if (n < 2) return n;\n    vector<long long> dp(n + 1, 0);\n    dp[1] = 1;\n    for (int i = 2; i <= n; ++i) dp[i] = dp[i - 1] + dp[i - 2];\n    return dp[n];\n}\n\n// Space-optimised rolling tabulation in O(1) auxiliary memory.\nlong long fibRolling(int n) {\n    long long prev = 0, curr = 1;\n    for (int i = 0; i < n; ++i) {\n        long long next = prev + curr;\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}\n\nint main() {\n    vector<int> tests = {0, 1, 7, 10, 30, 50};\n    vector<long long> memo(51, -1);\n    auto printRow = [&](auto fn) {\n        for (size_t i = 0; i < tests.size(); ++i) {\n            if (i) cout << ' ';\n            cout << fn(tests[i]);\n        }\n        cout << '\\n';\n    };\n    printRow([&](int n) { return fibMemo(n, memo); });\n    printRow(fibTab);\n    printRow(fibRolling);\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    // Top-down memoisation using -1 as the uncomputed sentinel.\n    static long fibMemo(int n, long[] memo) {\n        if (n < 2) return n;\n        if (memo[n] != -1) return memo[n];\n        memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);\n        return memo[n];\n    }\n\n    // Bottom-up tabulation filling dp[0..n] iteratively.\n    static long fibTab(int n) {\n        if (n < 2) return n;\n        long[] dp = new long[n + 1];\n        dp[1] = 1;\n        for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];\n        return dp[n];\n    }\n\n    // Space-optimised rolling tabulation in O(1) auxiliary memory.\n    static long fibRolling(int n) {\n        long prev = 0, curr = 1;\n        for (int i = 0; i < n; i++) {\n            long next = prev + curr;\n            prev = curr;\n            curr = next;\n        }\n        return prev;\n    }\n\n    public static void main(String[] args) {\n        int[] tests = {0, 1, 7, 10, 30, 50};\n        long[] memo = new long[51];\n        Arrays.fill(memo, -1);\n        StringBuilder r1 = new StringBuilder(), r2 = new StringBuilder(), r3 = new StringBuilder();\n        for (int i = 0; i < tests.length; i++) {\n            if (i > 0) { r1.append(' '); r2.append(' '); r3.append(' '); }\n            r1.append(fibMemo(tests[i], memo));\n            r2.append(fibTab(tests[i]));\n            r3.append(fibRolling(tests[i]));\n        }\n        System.out.println(r1);\n        System.out.println(r2);\n        System.out.println(r3);\n    }\n}\n",
+    "javascript": "// Top-down memoisation with a shared Map.\nfunction fibMemo(n, memo = new Map()) {\n  if (n < 2) return n;\n  if (!memo.has(n)) memo.set(n, fibMemo(n - 1, memo) + fibMemo(n - 2, memo));\n  return memo.get(n);\n}\n\n// Bottom-up tabulation filling dp[0..n] iteratively.\nfunction fibTab(n) {\n  if (n < 2) return n;\n  const dp = new Array(n + 1).fill(0);\n  dp[1] = 1;\n  for (let i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];\n  return dp[n];\n}\n\n// Space-optimised rolling tabulation in O(1) auxiliary memory.\nfunction fibRolling(n) {\n  let prev = 0, curr = 1;\n  for (let i = 0; i < n; i++) [prev, curr] = [curr, prev + curr];\n  return prev;\n}\n\nconst tests = [0, 1, 7, 10, 30, 50];\nconst sharedMemo = new Map();\nconsole.log(tests.map((n) => fibMemo(n, sharedMemo)).join(' '));\nconsole.log(tests.map(fibTab).join(' '));\nconsole.log(tests.map(fibRolling).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// fibMemo computes F(n) top-down, reusing cached results in memo.\nfunc fibMemo(n int, memo []int64) int64 {\n\tif n < 2 {\n\t\treturn int64(n)\n\t}\n\tif memo[n] != -1 {\n\t\treturn memo[n]\n\t}\n\tmemo[n] = fibMemo(n-1, memo) + fibMemo(n-2, memo)\n\treturn memo[n]\n}\n\n// fibTab fills dp[0..n] bottom-up in dependency order.\nfunc fibTab(n int) int64 {\n\tif n < 2 {\n\t\treturn int64(n)\n\t}\n\tdp := make([]int64, n+1)\n\tdp[1] = 1\n\tfor i := 2; i <= n; i++ {\n\t\tdp[i] = dp[i-1] + dp[i-2]\n\t}\n\treturn dp[n]\n}\n\n// fibRolling keeps only the previous two Fibonacci values.\nfunc fibRolling(n int) int64 {\n\tvar prev, curr int64 = 0, 1\n\tfor i := 0; i < n; i++ {\n\t\tprev, curr = curr, prev+curr\n\t}\n\treturn prev\n}\n\nfunc formatRow(vals []int64) string {\n\tparts := make([]string, len(vals))\n\tfor i, v := range vals {\n\t\tparts[i] = strconv.FormatInt(v, 10)\n\t}\n\treturn strings.Join(parts, \" \")\n}\n\nfunc main() {\n\ttests := []int{0, 1, 7, 10, 30, 50}\n\tmemo := make([]int64, 51)\n\tfor i := range memo {\n\t\tmemo[i] = -1\n\t}\n\tr1, r2, r3 := make([]int64, len(tests)), make([]int64, len(tests)), make([]int64, len(tests))\n\tfor i, n := range tests {\n\t\tr1[i] = fibMemo(n, memo)\n\t\tr2[i] = fibTab(n)\n\t\tr3[i] = fibRolling(n)\n\t}\n\tfmt.Println(formatRow(r1))\n\tfmt.Println(formatRow(r2))\n\tfmt.Println(formatRow(r3))\n}\n",
+    "rust": "/// Top-down memoisation with Option<u64> distinguishing uncomputed entries.\nfn fib_memo(n: usize, memo: &mut [Option<u64>]) -> u64 {\n    if n < 2 {\n        return n as u64;\n    }\n    if let Some(val) = memo[n] {\n        return val;\n    }\n    let val = fib_memo(n - 1, memo) + fib_memo(n - 2, memo);\n    memo[n] = Some(val);\n    val\n}\n\n/// Bottom-up tabulation filling dp[0..=n] iteratively.\nfn fib_tab(n: usize) -> u64 {\n    if n < 2 {\n        return n as u64;\n    }\n    let mut dp = vec![0u64; n + 1];\n    dp[1] = 1;\n    for i in 2..=n {\n        dp[i] = dp[i - 1] + dp[i - 2];\n    }\n    dp[n]\n}\n\n/// Space-optimised rolling tabulation in O(1) auxiliary memory.\nfn fib_rolling(n: usize) -> u64 {\n    let (mut prev, mut curr) = (0u64, 1u64);\n    for _ in 0..n {\n        (prev, curr) = (curr, prev + curr);\n    }\n    prev\n}\n\nfn join_u64(vals: &[u64]) -> String {\n    vals.iter().map(u64::to_string).collect::<Vec<_>>().join(\" \")\n}\n\nfn main() {\n    let tests = [0usize, 1, 7, 10, 30, 50];\n    let mut memo = vec![None; 51];\n    let r1: Vec<u64> = tests.iter().map(|&n| fib_memo(n, &mut memo)).collect();\n    let r2: Vec<u64> = tests.iter().map(|&n| fib_tab(n)).collect();\n    let r3: Vec<u64> = tests.iter().map(|&n| fib_rolling(n)).collect();\n    println!(\"{}\", join_u64(&r1));\n    println!(\"{}\", join_u64(&r2));\n    println!(\"{}\", join_u64(&r3));\n}\n"
   },
   "langNotes": {
-    "python": "functools.cache keeps entries between calls to the decorated function.",
-    "cpp": "A vector indexed by n avoids hashing dense integer keys.",
-    "java": "long extends the range beyond int, though Fibonacci still overflows at larger indices.",
-    "javascript": "Use BigInt registers for exact larger Fibonacci values.",
-    "go": "The comma-ok map lookup separates a missing entry from a saved zero.",
-    "rust": "Option<u64> represents a missing answer without reserving a numeric value."
+    "python": "`functools.cache` memoises automatically, but Python's default recursion limit (~1000) still caps deep top-down chains.",
+    "cpp": "Prefer a `std::vector<long long>` indexed by state over `unordered_map` whenever states are dense integers.",
+    "java": "Use `long` (64-bit) instead of `int`, which overflows at F(47); switch to `BigInteger` beyond F(92).",
+    "javascript": "`Number` loses integer precision above 2^53 - 1 (past F(78)); switch to `BigInt` for larger indices.",
+    "go": "Multiple assignment `prev, curr = curr, prev+curr` updates both rolling registers without a temporary variable.",
+    "rust": "`Option<u64>` cleanly separates an uncomputed slot from a valid cached value of zero."
   },
   "pitfalls": [
-    "Passing a fresh cache into each child restores the exponential recursion tree.",
-    "Changing a before computing a + b uses the new value twice.",
-    "Returning the second register after n iterations gives F(n+1).",
-    "A memo table saves repeated work but still permits a call stack of depth n."
+    "Creating a fresh cache inside each recursive call silently reverts memoisation back to O(2^n) time.",
+    "Using 32-bit integers overflows at F(47) = 2,971,215,073 without raising an error in C++, Java, or Go.",
+    "Deep top-down memoisation can blow the call stack for n around 10^5 even when the cache makes time O(n); use bottom-up tabulation instead.",
+    "Updating `prev = curr` before computing `prev + curr` doubles `curr` instead of adding the old `prev`.",
+    "Returning `curr` instead of `prev` after n rolling iterations returns F(n + 1), which breaks F(0) = 0."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Lecture 19: Dynamic Programming I: Fibonacci, Shortest Paths",
       "by": "MIT OpenCourseWare",
-      "part": "Follow the repeated Fibonacci calls through memoisation and the bottom-up translation.",
+      "part": "First 25 minutes: trace the repeated Fibonacci subtrees through memoisation and bottom-up topological order",
       "url": "https://www.youtube.com/watch?v=OQ5jsbhAv_M"
     },
     {
       "kind": "read",
       "title": "Introduction to Dynamic Programming",
       "by": "CP-Algorithms",
-      "part": "Compare the array-backed memoised Fibonacci example with the constant-space bottom-up version.",
+      "part": "Read the memoisation vs tabulation comparison and the state-transition checklist",
       "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
     },
     {
       "kind": "read",
       "title": "Fibonacci Numbers",
       "by": "CP-Algorithms",
-      "part": "Check the two initial conditions and compare linear evaluation with fast doubling.",
+      "part": "Review the recurrence properties and compare linear DP with O(log n) fast doubling",
       "url": "https://cp-algorithms.com/algebra/fibonacci-numbers.html"
     },
     {
       "kind": "read",
-      "title": "Competitive Programmer’s Handbook",
+      "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "In the dynamic programming chapter, translate the recursive coin recurrence into an iterative table using the same dependency rule.",
+      "part": "Chapter 7 (Dynamic programming): first two sections on memoisation vs iterative table building",
       "url": "https://cses.fi/book/book.pdf"
     }
   ],
@@ -84,10 +90,22 @@
       "difficulty": "easy"
     },
     {
+      "title": "Min Cost Climbing Stairs",
+      "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+      "site": "LeetCode",
+      "difficulty": "easy"
+    },
+    {
       "title": "N-th Tribonacci Number",
       "url": "https://leetcode.com/problems/n-th-tribonacci-number/",
       "site": "LeetCode",
       "difficulty": "easy"
+    },
+    {
+      "title": "House Robber",
+      "url": "https://leetcode.com/problems/house-robber/",
+      "site": "LeetCode",
+      "difficulty": "medium"
     },
     {
       "title": "Dice Combinations",
@@ -99,6 +117,7 @@
   "related": [
     "coin-change",
     "kadane",
-    "lcs"
+    "lcs",
+    "matrix-exponentiation"
   ]
 }

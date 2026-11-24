@@ -1,74 +1,78 @@
 {
   "id": "sparse-table",
-  "summary": "Precomputes answers for power-of-two intervals so any static range minimum takes two lookups.",
-  "intuition": "Suppose you know the minimum in every window of four elements. A six-element query can be covered by the four at its left end and the four at its right end. The middle two elements appear twice, but taking a minimum twice leaves it unchanged. Keeping windows of every power-of-two width makes the same trick work for any length.",
+  "summary": "Precomputes answers for every power-of-two interval so static idempotent range queries (min, max, gcd) take O(1) time.",
+  "intuition": "Any non-empty range [l, r] can be covered by just two overlapping intervals of length 2^k, where 2^k is the largest power of two not exceeding the range length: one starting at l and one ending at r. For an idempotent operation like min, max, gcd, or bitwise AND, counting the overlapping middle elements twice does not change the answer at all. That means we only need to precompute answers for power-of-two lengths 1, 2, 4, 8, ... — just O(log n) rows — and each row is built in O(n) by combining pairs from the row below. Every subsequent query reduces to two array lookups.",
   "whenToUse": [
-    "The array is fixed and many queries ask for a minimum, maximum, gcd or bitwise AND.",
-    "An associative operation also satisfies f(x,x)=x, allowing overlapping answers to be combined.",
-    "You can spend O(n log n) memory and preprocessing to reduce each query to constant time."
+    "The array is static (no updates after preprocessing) and you have up to q ≤ 10^6–10^7 range queries requiring O(1) each.",
+    "The query operation is associative and idempotent: min, max, gcd, bitwise AND, or bitwise OR.",
+    "You have n ≤ 5 × 10^5 and can afford O(n log n) build time and O(n log n) memory.",
+    "You need O(1) Lowest Common Ancestor (LCA) queries via Euler tour + RMQ, or O(1) longest common prefix queries over an LCP array."
   ],
   "steps": [
-    "Store the input as level zero. Level k will hold answers for windows of length 2ᵏ at each valid start.",
-    "To double the width, combine two adjacent windows of the previous level. Stop when the width exceeds n.",
-    "For a nonempty half-open query [l,r), choose the largest power w=2ᵏ no greater than r−l.",
-    "Take the minimum of level k at l and at r−w. These windows touch or overlap and cover the entire query.",
-    "On [8,6,7,2,9,4], query [1,6) combines [1,5) and [2,6). Both cover the 2 and the returned minimum is 2."
+    "Precompute an integer floor-log2 table lg[1..n] with lg[1] = 0 and lg[i] = lg[floor(i / 2)] + 1 for every i from 2 to n.",
+    "Copy the input array into row 0 of the table, where st[k][i] will store the aggregate over the interval [i, i + 2^k - 1] of length 2^k.",
+    "For each level k from 1 up to lg[n], compute st[k][i] = combine(st[k - 1][i], st[k - 1][i + 2^(k - 1)]) for every start index i with i + 2^k <= n.",
+    "To answer an inclusive range query [l, r], look up k = lg[r - l + 1], the largest exponent with 2^k <= r - l + 1.",
+    "Return combine(st[k][l], st[k][r - 2^k + 1]); the two intervals overlap or touch and together cover [l, r] exactly."
   ],
   "complexity": {
+    "best": "O(1) per query",
+    "average": "O(1) per query",
     "worst": "O(n log n) build, O(1) query",
     "space": "O(n log n)",
-    "note": "Use an integer bit-length operation or precomputed floor-log table for the query level. Point updates can invalidate windows throughout the table."
+    "note": "Non-idempotent associative operations (like range sum) can still be answered in O(log n) by decomposing [l, r] into disjoint power-of-two jumps, though prefix sums are simpler for static sums."
   },
   "code": {
-    "python": "def build(a):\n    levels = [list(a)]\n    half = 1\n    while 2*half <= len(a):\n        prev = levels[-1]\n        levels.append([min(prev[i], prev[i+half])\n                       for i in range(len(a)-2*half+1)])\n        half *= 2\n    return levels\n\ndef minimum(levels, left, right):\n    k = (right-left).bit_length()-1\n    return min(levels[k][left], levels[k][right-(1<<k)])\n\ntable = build([8, 6, 7, 2, 9, 4])\nprint(minimum(table, 1, 6), minimum(table, 0, 1))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct Table {\n    vector<vector<int>> levels;\n    vector<int> logs;\n    Table(vector<int> a) : levels{a}, logs(a.size()+1) {\n        int n=a.size();\n        for (int i=2;i<=n;++i) logs[i]=1+logs[i/2];\n        for (int h=1;h<=n/2;h*=2) {\n            vector<int> row(n-2*h+1);\n            auto& prev=levels.back();\n            for (int i=0;i<int(row.size());++i) row[i]=min(prev[i],prev[i+h]);\n            levels.push_back(row);\n        }\n    }\n    int minimum(int l,int r) const {\n        int k=logs[r-l]; // intervals may overlap\n        return min(levels[k][l],levels[k][r-(1<<k)]);\n    }\n};\nint main() {\n    Table t({8,6,7,2,9,4});\n    cout << t.minimum(1,6) << ' ' << t.minimum(0,1) << '\\n';\n}",
-    "java": "import java.util.*;\npublic class Main {\n    static class Table {\n        List<int[]> levels=new ArrayList<>();\n        Table(int[] a) {\n            levels.add(a.clone());\n            for (int h=1;h<=a.length/2;h*=2) {\n                int[] prev=levels.get(levels.size()-1), row=new int[a.length-2*h+1];\n                for (int i=0;i<row.length;i++) row[i]=Math.min(prev[i],prev[i+h]);\n                levels.add(row);\n            }\n        }\n        int minimum(int l,int r) {\n            int k=31-Integer.numberOfLeadingZeros(r-l);\n            int[] row=levels.get(k);\n            return Math.min(row[l],row[r-(1<<k)]); // right endpoint is exclusive\n        }\n    }\n    public static void main(String[] args) {\n        var t=new Table(new int[]{8,6,7,2,9,4});\n        System.out.println(t.minimum(1,6)+\" \"+t.minimum(0,1));\n    }\n}",
-    "javascript": "function build(a) {\n  const levels=[a.slice()];\n  for (let h=1;2*h<=a.length;h*=2) {\n    const prev=levels.at(-1), row=[];\n    for (let i=0;i+2*h<=a.length;i++) row.push(Math.min(prev[i],prev[i+h]));\n    levels.push(row);\n  }\n  return levels;\n}\nfunction minimum(levels,l,r) {\n  const k=31-Math.clz32(r-l); // nonempty range\n  return Math.min(levels[k][l],levels[k][r-2**k]);\n}\nconst t=build([8,6,7,2,9,4]);\nconsole.log(minimum(t,1,6),minimum(t,0,1));",
-    "go": "package main\nimport (\"fmt\"; \"math/bits\")\ntype table [][]int\nfunc build(a []int) table {\n    levels:=table{append([]int(nil),a...)}\n    for h:=1;h<=len(a)/2;h*=2 {\n        prev:=levels[len(levels)-1]\n        row:=make([]int,len(a)-2*h+1)\n        for i:=range row { row[i]=min(prev[i],prev[i+h]) }\n        levels=append(levels,row)\n    }\n    return levels\n}\nfunc (t table) minimum(l,r int) int {\n    k:=bits.Len(uint(r-l))-1\n    return min(t[k][l],t[k][r-(1<<k)]) // exclusive r\n}\nfunc main() {\n    t:=build([]int{8,6,7,2,9,4})\n    fmt.Println(t.minimum(1,6),t.minimum(0,1))\n}",
-    "rust": "fn build(a: &[i32]) -> Vec<Vec<i32>> {\n    let mut levels=vec![a.to_vec()];\n    let mut h=1;\n    while h<=a.len()/2 {\n        let prev=levels.last().unwrap();\n        let row=(0..=a.len()-2*h).map(|i| prev[i].min(prev[i+h])).collect();\n        levels.push(row);\n        h*=2;\n    }\n    levels\n}\nfn minimum(t: &[Vec<i32>],l: usize,r: usize) -> i32 {\n    let k=(r-l).ilog2() as usize; // nonempty range\n    t[k][l].min(t[k][r-(1<<k)])\n}\nfn main() {\n    let t=build(&[8,6,7,2,9,4]);\n    println!(\"{} {}\",minimum(&t,1,6),minimum(&t,0,1));\n}"
+    "python": "class SparseTable:\n    \"\"\"Static Range Minimum Query table with O(n log n) build and O(1) query.\"\"\"\n    def __init__(self, a):\n        n = len(a)\n        self.lg = [0] * (n + 1)\n        for i in range(2, n + 1):\n            self.lg[i] = self.lg[i // 2] + 1\n        self.st = [list(a)]\n        k = 1\n        while (1 << k) <= n:\n            prev = self.st[k - 1]\n            half = 1 << (k - 1)\n            limit = n - (1 << k) + 1\n            self.st.append([min(prev[i], prev[i + half]) for i in range(limit)])\n            k += 1\n\n    def query(self, l, r):\n        \"\"\"Minimum on inclusive interval [l, r].\"\"\"\n        k = self.lg[r - l + 1]\n        # Two overlapping intervals of length 2^k cover [l, r] exactly.\n        return min(self.st[k][l], self.st[k][r - (1 << k) + 1])\n\nst = SparseTable([7, 2, 3, 0, 5, 10, 3, 12, 18])\nqueries = [(0, 0), (0, 2), (1, 4), (4, 7), (5, 8), (0, 8)]\nprint(*(st.query(l, r) for l, r in queries))  # 7 2 0 3 3 0\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Static Range Minimum Query table with O(n log n) build and O(1) query.\nstruct SparseTable {\n    vector<int> lg;\n    vector<vector<int>> st;\n\n    explicit SparseTable(const vector<int>& a) {\n        int n = (int)a.size();\n        lg.assign(n + 1, 0);\n        for (int i = 2; i <= n; ++i) lg[i] = lg[i / 2] + 1;\n        st.push_back(a);\n        for (int k = 1; (1 << k) <= n; ++k) {\n            int half = 1 << (k - 1);\n            int limit = n - (1 << k) + 1;\n            vector<int> row(limit);\n            for (int i = 0; i < limit; ++i)\n                row[i] = min(st[k - 1][i], st[k - 1][i + half]);\n            st.push_back(move(row));\n        }\n    }\n\n    // Minimum on inclusive interval [l, r].\n    int query(int l, int r) const {\n        int k = lg[r - l + 1];\n        // Two overlapping intervals of length 2^k cover [l, r] exactly.\n        return min(st[k][l], st[k][r - (1 << k) + 1]);\n    }\n};\n\nint main() {\n    SparseTable st({7, 2, 3, 0, 5, 10, 3, 12, 18});\n    vector<pair<int, int>> queries = {{0, 0}, {0, 2}, {1, 4}, {4, 7}, {5, 8}, {0, 8}};\n    for (size_t i = 0; i < queries.size(); ++i)\n        cout << (i ? \" \" : \"\") << st.query(queries[i].first, queries[i].second);\n    cout << '\\n'; // 7 2 0 3 3 0\n}\n",
+    "java": "public class Main {\n    // Static Range Minimum Query table with O(n log n) build and O(1) query.\n    static class SparseTable {\n        int[] lg;\n        int[][] st;\n\n        SparseTable(int[] a) {\n            int n = a.length;\n            lg = new int[n + 1];\n            for (int i = 2; i <= n; i++) lg[i] = lg[i / 2] + 1;\n            int levels = lg[n] + 1;\n            st = new int[levels][];\n            st[0] = a.clone();\n            for (int k = 1; k < levels; k++) {\n                int half = 1 << (k - 1);\n                int limit = n - (1 << k) + 1;\n                st[k] = new int[limit];\n                for (int i = 0; i < limit; i++)\n                    st[k][i] = Math.min(st[k - 1][i], st[k - 1][i + half]);\n            }\n        }\n\n        // Minimum on inclusive interval [l, r].\n        int query(int l, int r) {\n            int k = lg[r - l + 1];\n            // Two overlapping intervals of length 2^k cover [l, r] exactly.\n            return Math.min(st[k][l], st[k][r - (1 << k) + 1]);\n        }\n    }\n\n    public static void main(String[] args) {\n        SparseTable st = new SparseTable(new int[] {7, 2, 3, 0, 5, 10, 3, 12, 18});\n        int[][] queries = {{0, 0}, {0, 2}, {1, 4}, {4, 7}, {5, 8}, {0, 8}};\n        for (int i = 0; i < queries.length; i++)\n            System.out.print((i == 0 ? \"\" : \" \") + st.query(queries[i][0], queries[i][1]));\n        System.out.println(); // 7 2 0 3 3 0\n    }\n}\n",
+    "javascript": "// Static Range Minimum Query table with O(n log n) build and O(1) query.\nclass SparseTable {\n  constructor(a) {\n    const n = a.length;\n    this.lg = new Int32Array(n + 1);\n    for (let i = 2; i <= n; i++) this.lg[i] = this.lg[i >> 1] + 1;\n    this.st = [a.slice()];\n    for (let k = 1; (1 << k) <= n; k++) {\n      const prev = this.st[k - 1];\n      const half = 1 << (k - 1);\n      const limit = n - (1 << k) + 1;\n      const row = new Array(limit);\n      for (let i = 0; i < limit; i++) row[i] = Math.min(prev[i], prev[i + half]);\n      this.st.push(row);\n    }\n  }\n\n  // Minimum on inclusive interval [l, r].\n  query(l, r) {\n    const k = this.lg[r - l + 1];\n    // Two overlapping intervals of length 2^k cover [l, r] exactly.\n    return Math.min(this.st[k][l], this.st[k][r - (1 << k) + 1]);\n  }\n}\n\nconst st = new SparseTable([7, 2, 3, 0, 5, 10, 3, 12, 18]);\nconst queries = [[0, 0], [0, 2], [1, 4], [4, 7], [5, 8], [0, 8]];\nconsole.log(queries.map(([l, r]) => st.query(l, r)).join(' ')); // 7 2 0 3 3 0\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// SparseTable answers static inclusive range-minimum queries in O(1).\ntype SparseTable struct {\n\tlg []int\n\tst [][]int\n}\n\nfunc NewSparseTable(a []int) *SparseTable {\n\tn := len(a)\n\tlg := make([]int, n+1)\n\tfor i := 2; i <= n; i++ {\n\t\tlg[i] = lg[i/2] + 1\n\t}\n\tst := [][]int{append([]int(nil), a...)}\n\tfor k := 1; (1 << k) <= n; k++ {\n\t\tprev := st[k-1]\n\t\thalf := 1 << (k - 1)\n\t\tlimit := n - (1 << k) + 1\n\t\trow := make([]int, limit)\n\t\tfor i := 0; i < limit; i++ {\n\t\t\trow[i] = min(prev[i], prev[i+half])\n\t\t}\n\t\tst = append(st, row)\n\t}\n\treturn &SparseTable{lg: lg, st: st}\n}\n\n// Query returns the minimum on inclusive interval [l, r].\nfunc (s *SparseTable) Query(l, r int) int {\n\tk := s.lg[r-l+1]\n\t// Two overlapping intervals of length 2^k cover [l, r] exactly.\n\treturn min(s.st[k][l], s.st[k][r-(1<<k)+1])\n}\n\nfunc main() {\n\tst := NewSparseTable([]int{7, 2, 3, 0, 5, 10, 3, 12, 18})\n\tqueries := [][2]int{{0, 0}, {0, 2}, {1, 4}, {4, 7}, {5, 8}, {0, 8}}\n\tfor i, q := range queries {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(st.Query(q[0], q[1]))\n\t}\n\tfmt.Println() // 7 2 0 3 3 0\n}\n",
+    "rust": "/// Static Range Minimum Query table with O(n log n) build and O(1) query.\nstruct SparseTable {\n    lg: Vec<usize>,\n    st: Vec<Vec<i32>>,\n}\n\nimpl SparseTable {\n    fn new(a: &[i32]) -> Self {\n        let n = a.len();\n        let mut lg = vec![0usize; n + 1];\n        for i in 2..=n {\n            lg[i] = lg[i / 2] + 1;\n        }\n        let mut st = vec![a.to_vec()];\n        let mut k = 1;\n        while (1usize << k) <= n {\n            let half = 1usize << (k - 1);\n            let limit = n - (1usize << k) + 1;\n            let prev = &st[k - 1];\n            let row = (0..limit).map(|i| prev[i].min(prev[i + half])).collect();\n            st.push(row);\n            k += 1;\n        }\n        Self { lg, st }\n    }\n\n    /// Minimum on inclusive interval [l, r].\n    fn query(&self, l: usize, r: usize) -> i32 {\n        let k = self.lg[r - l + 1];\n        // Two overlapping intervals of length 2^k cover [l, r] exactly.\n        self.st[k][l].min(self.st[k][r + 1 - (1usize << k)])\n    }\n}\n\nfn main() {\n    let st = SparseTable::new(&[7, 2, 3, 0, 5, 10, 3, 12, 18]);\n    let queries = [(0, 0), (0, 2), (1, 4), (4, 7), (5, 8), (0, 8)];\n    let out: Vec<String> = queries\n        .iter()\n        .map(|&(l, r)| st.query(l, r).to_string())\n        .collect();\n    println!(\"{}\", out.join(\" \")); // 7 2 0 3 3 0\n}\n"
   },
   "langNotes": {
-    "python": "int.bit_length gives the level exactly for every positive length.",
-    "cpp": "A precomputed logs vector gives portable constant-time floor logs in C++17.",
-    "java": "numberOfLeadingZeros acts on the positive range length.",
-    "javascript": "Math.clz32 counts leading zeros of a 32-bit unsigned length. Use exponentiation to form the width without signed shifts.",
-    "go": "bits.Len accepts uint and returns one more than floor(log₂) for a positive value.",
-    "rust": "usize::ilog2 requires a positive length, so enforce l < r at the caller."
+    "python": "`(r - l + 1).bit_length() - 1` computes `k` in O(1) without storing a `lg` table.",
+    "cpp": "In C++20, `std::bit_width(unsigned(r - l + 1)) - 1` replaces the `lg` table; put `k` as the outer dimension `st[k][i]` for cache locality during build.",
+    "java": "`31 - Integer.numberOfLeadingZeros(r - l + 1)` computes `floor(log2)` directly without extra memory.",
+    "javascript": "`31 - Math.clz32(r - l + 1)` works for 32-bit array lengths without floating-point `Math.log2`.",
+    "go": "`bits.Len(uint(r-l+1)) - 1` from `math/bits` avoids allocating the `lg` slice.",
+    "rust": "Write `r + 1 - (1 << k)` instead of `r - (1 << k) + 1` so `usize` subtraction never underflows when `r < 1 << k`; `(r - l + 1).ilog2()` also replaces `lg`."
   },
   "pitfalls": [
-    "Overlapping sums count shared elements twice. Use disjoint intervals or a prefix difference for sums.",
-    "For an inclusive [l,r] input, convert the endpoint once before computing length and second start.",
-    "Using i+width<n during preprocessing drops the last legal window.",
-    "Changing the original values after construction can leave higher levels stale."
+    "Using the O(1) overlapping query for a non-idempotent operation like range sum or XOR counts the overlapping elements twice.",
+    "Writing `i + (1 << k) < n` instead of `<= n` during build omits the final valid window at the right edge of the array.",
+    "Writing `r - (1 << k)` instead of `r - (1 << k) + 1` on inclusive intervals `[l, r]` shifts the right window off by one and can underflow unsigned indices.",
+    "Using floating-point `Math.log2` / `std::log2` risks precision errors near powers of two; prefer integer bit-length intrinsics or a precomputed `lg` table.",
+    "Storing `st[i][k]` instead of `st[k][i]` hurts cache locality during construction because each level reads strided memory."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Sparse Table",
-      "url": "https://cp-algorithms.com/data_structures/sparse-table.html",
-      "part": "Draw the two half-width windows in preprocessing, then trace the overlapping RMQ query.",
-      "by": "CP-Algorithms"
+      "by": "CP-Algorithms",
+      "part": "Read the table recurrence, O(1) idempotent RMQ proof, and O(log n) non-idempotent range sum query",
+      "url": "https://cp-algorithms.com/data_structures/sparse-table.html"
     },
     {
       "kind": "watch",
       "title": "Sparse Table Data Structure",
-      "url": "https://www.youtube.com/watch?v=uUatD9AudXo",
-      "part": "Watch the range minimum example and the explanation of idempotence.",
-      "by": "WilliamFiset"
+      "by": "WilliamFiset",
+      "part": "Watch the range-minimum table construction and the visual explanation of why overlapping works for idempotent ops",
+      "url": "https://www.youtube.com/watch?v=uUatD9AudXo"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
-      "url": "https://cses.fi/book/book.pdf",
-      "part": "In Range queries, trace the power-of-two minimum table and compare it with prefix sums.",
-      "by": "Antti Laaksonen"
+      "by": "Antti Laaksonen",
+      "part": "Chapter 9.1, Static array queries — compare sparse tables for RMQ with prefix sums",
+      "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "watch",
       "title": "Sparse Table Data Structure | Source Code",
-      "url": "https://www.youtube.com/watch?v=ESRJgwbwzf4",
-      "part": "Follow the table dimensions, the floor-log calculation and the two query lookups.",
-      "by": "WilliamFiset"
+      "by": "WilliamFiset",
+      "part": "Follow the table dimensions, floor-log computation, and index-tracking variant",
+      "url": "https://www.youtube.com/watch?v=ESRJgwbwzf4"
     }
   ],
   "practice": [
@@ -91,6 +95,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "R2D2 and Droid Army",
+      "url": "https://codeforces.com/problemset/problem/514/D",
+      "site": "Codeforces",
+      "difficulty": "medium"
+    },
+    {
       "title": "CGCDSSQ",
       "url": "https://codeforces.com/problemset/problem/475/D",
       "site": "Codeforces",
@@ -100,6 +110,7 @@
   "related": [
     "segment-tree",
     "prefix-sums",
+    "lca-binary-lifting",
     "suffix-array"
   ]
 }

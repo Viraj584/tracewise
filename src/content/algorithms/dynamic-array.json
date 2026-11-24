@@ -1,84 +1,88 @@
 {
   "id": "dynamic-array",
-  "summary": "Maintains an indexable sequence whose backing array grows geometrically as new items arrive.",
-  "intuition": "Keep two numbers on the board: how many seats are occupied and how many seats exist. Appending uses the first empty seat until the row fills, then everyone moves to a row twice as large. The long run of cheap appends before each move pays for copying the old row.",
+  "summary": "Maintains a contiguous, indexable sequence that grows by doubling when full and shrinks by half at quarter capacity for O(1) amortized push and pop.",
+  "intuition": "A fixed-size array gives O(1) random access and superb CPU cache locality, but cannot grow past its allocated buffer. A dynamic array separates logical `size` from allocated `capacity`: pushing writes into the next spare slot in O(1) until the buffer fills, then allocates a buffer twice as large and copies elements over. Because doubling forces `n` cheap pushes before the next `2n` resize, the total copies across `n` pushes sum to `1 + 2 + 4 + ... < 2n`, averaging under 2 copies per push. To avoid thrashing when pushing and popping at a boundary, shrinking waits until `size` drops to one quarter of `capacity` before halving.",
   "whenToUse": [
-    "You need constant-time access by numeric index and do not know the final length.",
-    "Most insertions and removals happen at the back of the sequence.",
-    "A rare linear-time growth operation is acceptable, and contiguous storage helps scans."
+    "You need O(1) indexed reads/writes and cache-friendly sequential scans on a collection whose final length is unknown (up to n ≤ 10^7).",
+    "Most mutations are appends and removals at the back (stacks, adjacency lists, buffers).",
+    "Occasional O(n) reallocation pauses are acceptable, or you can pre-reserve capacity when an upper bound is known.",
+    "Avoid when you frequently insert or erase at the front or middle—use a deque, balanced BST, or linked list instead."
   ],
   "steps": [
-    "Start with length zero and one slot of capacity. Live elements occupy indices below length.",
-    "Before appending, compare length with capacity. If they match, allocate twice the capacity and copy the live prefix.",
-    "Write the new element at index length and increase length by one.",
-    "Append 7, 4 and 9. The capacities after the three writes are 1, 2 and 4, while the final live prefix contains just three elements.",
-    "For indexed reads, check against logical length. An allocated but unused slot represents no element."
+    "Allocate a backing buffer with initial capacity 1 and set logical size = 0.",
+    "For get(i) and set(i, value), verify 0 <= i < size, then read or write buffer[i] directly in O(1).",
+    "For push(value), if size == capacity, allocate a new buffer of length 2 * capacity, copy the existing size elements, and swap buffers.",
+    "Write value at buffer[size] and increment size by 1.",
+    "For pop(), verify size > 0, decrement size, save buffer[size], and optionally clear the vacated slot.",
+    "If size > 0 and size * 4 <= capacity (with capacity > 1), shrink the buffer to capacity / 2 so memory stays O(n) while keeping O(1) amortized cost."
   ],
   "complexity": {
-    "best": "O(1) append",
-    "average": "O(1) amortized append",
-    "worst": "O(n) resizing append",
+    "best": "O(1) push/pop/get",
+    "average": "O(1) amortized push/pop",
+    "worst": "O(n) resizing push or pop",
     "space": "O(n)",
-    "note": "Across n appends, the numbers of elements copied form 1 + 2 + 4 + … < 2n. This bound covers every append sequence. Indexed reads take O(1), and middle insertion shifts a suffix."
+    "note": "Halving only at <= 25% occupancy guarantees at least capacity/4 operations between any grow and shrink, keeping both push and pop O(1) amortized even under adversarial push/pop alternation."
   },
   "code": {
-    "python": "class DynamicArray:\n    def __init__(self):\n        self.buffer = [None]\n        self.size = 0\n\n    def append(self, value):\n        if self.size == len(self.buffer):\n            larger = [None] * (2 * self.size)\n            larger[:self.size] = self.buffer\n            self.buffer = larger\n        self.buffer[self.size] = value\n        self.size += 1\n\na = DynamicArray()\nfor value in [7, 4, 9]:\n    a.append(value)\nprint(a.size, len(a.buffer), a.buffer[2])",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct DynamicArray {\n    vector<int> buffer = vector<int>(1);\n    size_t size = 0;\n    void append(int value) {\n        if (size == buffer.size()) {\n            vector<int> larger(2 * size);\n            copy(buffer.begin(), buffer.end(), larger.begin());\n            buffer.swap(larger);\n        }\n        buffer[size++] = value;\n    }\n};\nint main() {\n    DynamicArray a;\n    for (int x : {7, 4, 9}) a.append(x);\n    cout << a.size << ' ' << a.buffer.size() << ' ' << a.buffer[2] << '\\n';\n}\n",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static class DynamicArray {\n        int[] buffer = new int[1];\n        int size;\n        void append(int value) {\n            if (size == buffer.length)\n                buffer = Arrays.copyOf(buffer, 2 * size);\n            buffer[size++] = value;\n        }\n    }\n    public static void main(String[] args) {\n        DynamicArray a = new DynamicArray();\n        for (int x : new int[] {7, 4, 9}) a.append(x);\n        System.out.println(a.size + \" \" + a.buffer.length + \" \" + a.buffer[2]);\n    }\n}\n",
-    "javascript": "class DynamicArray {\n  buffer = Array(1);\n  size = 0;\n  append(value) {\n    if (this.size === this.buffer.length) {\n      const larger = Array(2 * this.size);\n      for (let i = 0; i < this.size; i++) larger[i] = this.buffer[i];\n      this.buffer = larger;\n    }\n    this.buffer[this.size++] = value;\n  }\n}\nconst a = new DynamicArray();\nfor (const x of [7, 4, 9]) a.append(x);\nconsole.log(a.size, a.buffer.length, a.buffer[2]);",
-    "go": "package main\nimport \"fmt\"\ntype DynamicArray struct {\n    buffer []int\n    size int\n}\nfunc (a *DynamicArray) Append(x int) {\n    if a.size==len(a.buffer) {\n        capacity:=2*a.size\n        if capacity==0 { capacity=1 }\n        larger:=make([]int,capacity)\n        copy(larger,a.buffer)\n        a.buffer=larger\n    }\n    a.buffer[a.size]=x\n    a.size++\n}\nfunc main() {\n    var a DynamicArray\n    for _,x:=range []int{7,4,9} { a.Append(x) }\n    fmt.Println(a.size,len(a.buffer),a.buffer[2])\n}",
-    "rust": "struct DynamicArray {\n    buffer: Vec<i32>,\n    size: usize,\n}\nimpl DynamicArray {\n    fn append(&mut self, x: i32) {\n        if self.size == self.buffer.len() {\n            let mut larger = vec![0; 2*self.size];\n            larger[..self.size].copy_from_slice(&self.buffer);\n            self.buffer = larger;\n        }\n        self.buffer[self.size] = x;\n        self.size += 1;\n    }\n}\nfn main() {\n    let mut a = DynamicArray { buffer: vec![0], size: 0 };\n    for &x in &[7,4,9] { a.append(x); }\n    println!(\"{} {} {}\", a.size, a.buffer.len(), a.buffer[2]);\n}"
+    "python": "class DynamicArray:\n    def __init__(self):\n        self._buf = [None]\n        self.size = 0\n\n    @property\n    def capacity(self):\n        return len(self._buf)\n\n    def _resize(self, new_cap):\n        nxt = [None] * new_cap\n        for i in range(self.size):\n            nxt[i] = self._buf[i]\n        self._buf = nxt\n\n    def push(self, value):\n        if self.size == self.capacity:\n            self._resize(2 * self.capacity)\n        self._buf[self.size] = value\n        self.size += 1\n\n    def pop(self):\n        if self.size == 0:\n            raise IndexError(\"pop from empty DynamicArray\")\n        self.size -= 1\n        val = self._buf[self.size]\n        self._buf[self.size] = None  # release reference for GC\n        # Shrink at 1/4 full (not 1/2) to prevent O(n) boundary thrashing.\n        if self.size > 0 and self.size * 4 <= self.capacity and self.capacity > 1:\n            self._resize(self.capacity // 2)\n        return val\n\n    def get(self, i):\n        if not (0 <= i < self.size):\n            raise IndexError(i)\n        return self._buf[i]\n\n    def set(self, i, value):\n        if not (0 <= i < self.size):\n            raise IndexError(i)\n        self._buf[i] = value\n\na = DynamicArray()\nfor x in [10, 20, 30, 40, 50, 60, 70, 80, 90]:\n    a.push(x)\na.set(2, 99)\nprint(a.size, a.capacity, a.get(2), a.get(8))\nfor _ in range(5):\n    a.pop()\nprint(a.size, a.capacity)\nprint(*(a.get(i) for i in range(a.size)))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass DynamicArray {\n    int* buf;\n    size_t sz = 0, cap = 1;\n\n    void resize(size_t newCap) {\n        int* nxt = new int[newCap];\n        for (size_t i = 0; i < sz; ++i) nxt[i] = buf[i];\n        delete[] buf;\n        buf = nxt;\n        cap = newCap;\n    }\n\npublic:\n    DynamicArray() : buf(new int[1]) {}\n    ~DynamicArray() { delete[] buf; }\n    DynamicArray(const DynamicArray&) = delete;\n    DynamicArray& operator=(const DynamicArray&) = delete;\n\n    size_t size() const { return sz; }\n    size_t capacity() const { return cap; }\n\n    void push(int value) {\n        if (sz == cap) resize(2 * cap);\n        buf[sz++] = value;\n    }\n\n    int pop() {\n        if (sz == 0) throw out_of_range(\"empty\");\n        int val = buf[--sz];\n        // Halve only at 1/4 occupancy to prevent push/pop thrashing.\n        if (sz > 0 && sz * 4 <= cap && cap > 1) resize(cap / 2);\n        return val;\n    }\n\n    int get(size_t i) const {\n        if (i >= sz) throw out_of_range(\"index\");\n        return buf[i];\n    }\n\n    void set(size_t i, int value) {\n        if (i >= sz) throw out_of_range(\"index\");\n        buf[i] = value;\n    }\n};\n\nint main() {\n    DynamicArray a;\n    for (int x : {10, 20, 30, 40, 50, 60, 70, 80, 90}) a.push(x);\n    a.set(2, 99);\n    cout << a.size() << ' ' << a.capacity() << ' ' << a.get(2) << ' ' << a.get(8) << '\\n';\n    for (int i = 0; i < 5; ++i) a.pop();\n    cout << a.size() << ' ' << a.capacity() << '\\n';\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a.get(i);\n    cout << '\\n';\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    static class DynamicArray {\n        private int[] buf = new int[1];\n        private int size = 0;\n\n        int size() { return size; }\n        int capacity() { return buf.length; }\n\n        void push(int value) {\n            if (size == buf.length) buf = Arrays.copyOf(buf, 2 * buf.length);\n            buf[size++] = value;\n        }\n\n        int pop() {\n            if (size == 0) throw new IndexOutOfBoundsException();\n            int val = buf[--size];\n            // Shrink at <= 25% occupancy to keep amortized O(1) cost.\n            if (size > 0 && size * 4 <= buf.length && buf.length > 1) {\n                buf = Arrays.copyOf(buf, buf.length / 2);\n            }\n            return val;\n        }\n\n        int get(int i) {\n            if (i < 0 || i >= size) throw new IndexOutOfBoundsException();\n            return buf[i];\n        }\n\n        void set(int i, int value) {\n            if (i < 0 || i >= size) throw new IndexOutOfBoundsException();\n            buf[i] = value;\n        }\n    }\n\n    public static void main(String[] args) {\n        DynamicArray a = new DynamicArray();\n        for (int x : new int[] {10, 20, 30, 40, 50, 60, 70, 80, 90}) a.push(x);\n        a.set(2, 99);\n        System.out.println(a.size() + \" \" + a.capacity() + \" \" + a.get(2) + \" \" + a.get(8));\n        for (int i = 0; i < 5; i++) a.pop();\n        System.out.println(a.size() + \" \" + a.capacity());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < a.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a.get(i));\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "javascript": "class DynamicArray {\n  constructor() {\n    this.buf = new Array(1);\n    this.size = 0;\n  }\n  get capacity() { return this.buf.length; }\n  #resize(newCap) {\n    const nxt = new Array(newCap);\n    for (let i = 0; i < this.size; i++) nxt[i] = this.buf[i];\n    this.buf = nxt;\n  }\n  push(value) {\n    if (this.size === this.capacity) this.#resize(2 * this.capacity);\n    this.buf[this.size++] = value;\n  }\n  pop() {\n    if (this.size === 0) throw new RangeError('empty');\n    const val = this.buf[--this.size];\n    this.buf[this.size] = undefined;\n    // Halve only at 1/4 full to avoid thrashing on push/pop.\n    if (this.size > 0 && this.size * 4 <= this.capacity && this.capacity > 1) {\n      this.#resize(this.capacity >> 1);\n    }\n    return val;\n  }\n  get(i) {\n    if (i < 0 || i >= this.size) throw new RangeError(i);\n    return this.buf[i];\n  }\n  set(i, value) {\n    if (i < 0 || i >= this.size) throw new RangeError(i);\n    this.buf[i] = value;\n  }\n}\n\nconst a = new DynamicArray();\nfor (const x of [10, 20, 30, 40, 50, 60, 70, 80, 90]) a.push(x);\na.set(2, 99);\nconsole.log(a.size, a.capacity, a.get(2), a.get(8));\nfor (let i = 0; i < 5; i++) a.pop();\nconsole.log(a.size, a.capacity);\nconst out = [];\nfor (let i = 0; i < a.size; i++) out.push(a.get(i));\nconsole.log(out.join(' '));\n",
+    "go": "package main\n\nimport \"fmt\"\n\ntype DynamicArray struct {\n\tbuf  []int\n\tsize int\n}\n\nfunc NewDynamicArray() *DynamicArray {\n\treturn &DynamicArray{buf: make([]int, 1)}\n}\n\nfunc (a *DynamicArray) resize(newCap int) {\n\tnxt := make([]int, newCap)\n\tcopy(nxt, a.buf[:a.size])\n\ta.buf = nxt\n}\n\nfunc (a *DynamicArray) Push(x int) {\n\tif a.size == len(a.buf) {\n\t\ta.resize(2 * len(a.buf))\n\t}\n\ta.buf[a.size] = x\n\ta.size++\n}\n\nfunc (a *DynamicArray) Pop() int {\n\tif a.size == 0 {\n\t\tpanic(\"pop from empty DynamicArray\")\n\t}\n\ta.size--\n\tval := a.buf[a.size]\n\t// Shrink only at <= 1/4 capacity to keep O(1) amortized cost.\n\tif a.size > 0 && a.size*4 <= len(a.buf) && len(a.buf) > 1 {\n\t\ta.resize(len(a.buf) / 2)\n\t}\n\treturn val\n}\n\nfunc (a *DynamicArray) Get(i int) int {\n\tif i < 0 || i >= a.size {\n\t\tpanic(\"index out of range\")\n\t}\n\treturn a.buf[i]\n}\n\nfunc (a *DynamicArray) Set(i, x int) {\n\tif i < 0 || i >= a.size {\n\t\tpanic(\"index out of range\")\n\t}\n\ta.buf[i] = x\n}\n\nfunc main() {\n\ta := NewDynamicArray()\n\tfor _, x := range []int{10, 20, 30, 40, 50, 60, 70, 80, 90} {\n\t\ta.Push(x)\n\t}\n\ta.Set(2, 99)\n\tfmt.Println(a.size, len(a.buf), a.Get(2), a.Get(8))\n\tfor i := 0; i < 5; i++ {\n\t\ta.Pop()\n\t}\n\tfmt.Println(a.size, len(a.buf))\n\tfor i := 0; i < a.size; i++ {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(a.Get(i))\n\t}\n\tfmt.Println()\n}\n",
+    "rust": "struct DynamicArray {\n    buf: Box<[i32]>,\n    size: usize,\n}\n\nimpl DynamicArray {\n    fn new() -> Self {\n        Self { buf: vec![0; 1].into_boxed_slice(), size: 0 }\n    }\n    fn capacity(&self) -> usize { self.buf.len() }\n\n    fn resize(&mut self, new_cap: usize) {\n        let mut nxt = vec![0; new_cap].into_boxed_slice();\n        nxt[..self.size].copy_from_slice(&self.buf[..self.size]);\n        self.buf = nxt;\n    }\n\n    fn push(&mut self, x: i32) {\n        if self.size == self.buf.len() {\n            self.resize(2 * self.buf.len());\n        }\n        self.buf[self.size] = x;\n        self.size += 1;\n    }\n\n    fn pop(&mut self) -> i32 {\n        assert!(self.size > 0, \"pop from empty DynamicArray\");\n        self.size -= 1;\n        let val = self.buf[self.size];\n        // Halve only at 1/4 capacity to prevent push/pop thrashing.\n        if self.size > 0 && self.size * 4 <= self.buf.len() && self.buf.len() > 1 {\n            self.resize(self.buf.len() / 2);\n        }\n        val\n    }\n\n    fn get(&self, i: usize) -> i32 {\n        assert!(i < self.size);\n        self.buf[i]\n    }\n\n    fn set(&mut self, i: usize, x: i32) {\n        assert!(i < self.size);\n        self.buf[i] = x;\n    }\n}\n\nfn main() {\n    let mut a = DynamicArray::new();\n    for x in [10, 20, 30, 40, 50, 60, 70, 80, 90] {\n        a.push(x);\n    }\n    a.set(2, 99);\n    println!(\"{} {} {} {}\", a.size, a.capacity(), a.get(2), a.get(8));\n    for _ in 0..5 {\n        a.pop();\n    }\n    println!(\"{} {}\", a.size, a.capacity());\n    let elems: Vec<String> = (0..a.size).map(|i| a.get(i).to_string()).collect();\n    println!(\"{}\", elems.join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "A list already grows on append. Explicit slots here make spare capacity visible.",
-    "cpp": "vector::reserve creates capacity but leaves size unchanged. Indexing reserved-only slots is invalid.",
-    "java": "ArrayList handles growth for objects. Arrays.copyOf illustrates the backing-array move for primitive ints.",
-    "javascript": "Array.length can include empty slots. Keep a separate live count for this exercise.",
-    "go": "Built-in append can replace the backing array. Assign its returned slice.",
-    "rust": "Vec::with_capacity leaves len at zero. Use push to initialize elements."
+    "python": "Built-in `list` is already a C-level dynamic array that overallocates geometrically (~1.125×) and shrinks automatically on large deletions.",
+    "cpp": "`std::vector` is the standard dynamic array; call `reserve(n)` when the size is known to eliminate intermediate reallocations and iterator invalidation.",
+    "java": "`ArrayList<T>` grows by ~1.5× (`old + (old >> 1)`) for object references; it never shrinks automatically unless you call `trimToSize()`.",
+    "javascript": "JS `Array` objects resize dynamically behind the scenes; use typed arrays (`Int32Array`) when you need raw contiguous numeric storage.",
+    "go": "Slices wrap `(ptr, len, cap)` around an array; always assign the slice returned by `append` because growth allocates a new backing array.",
+    "rust": "`Vec<T>` is the standard dynamic array; use `Vec::with_capacity(n)` to preallocate and `shrink_to_fit()` if you need to reclaim memory after popping."
   },
   "pitfalls": [
-    "Doubling a zero-slot buffer leaves it empty. Bootstrap with at least one slot.",
-    "Growing by one slot each time copies a quadratic total of elements.",
-    "Returning a pointer into the backing store across an append can leave it referring to obsolete storage.",
-    "Shrinking whenever there is one free slot makes alternating append and pop repeatedly copy the buffer."
-  ],
-  "related": [
-    "linked-list",
-    "stack",
-    "binary-heap"
+    "Halving capacity as soon as `size == capacity / 2` causes O(n) thrashing when alternating `push` and `pop` right at a power-of-two boundary.",
+    "Growing by a constant step (such as `capacity + 10`) instead of a geometric factor turns `n` appends into O(n^2) total copying.",
+    "Holding raw pointers, references, or iterators into a dynamic array across a `push` leaves dangling references once the backing buffer reallocates.",
+    "Forgetting to null out popped slots in garbage-collected languages (Python, Java, JS) leaks memory by keeping popped objects reachable.",
+    "Checking bounds against `capacity` instead of logical `size` exposes uninitialized or stale popped values."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "ArrayStack",
       "by": "Pat Morin",
-      "part": "In section 2.1, follow resize and sum the costs of successive doublings.",
+      "part": "Section 2.1 of Open Data Structures: read `resize()` and the amortized doubling/halving proof.",
       "url": "https://opendatastructures.org/ods-java/2_1_ArrayStack_Fast_Stack_O.html"
     },
     {
       "kind": "watch",
       "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
       "by": "freeCodeCamp.org",
-      "part": "Start at 27:40 for the dynamic array code and compare size with capacity.",
+      "part": "Start at 27:40 for the dynamic array implementation, capacity doubling, and amortized analysis.",
       "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
     },
     {
       "kind": "read",
       "title": "Go slices: usage and internals",
       "by": "Go project",
-      "part": "Read the slice internals and growth examples, tracing len and cap separately.",
+      "part": "Read Slice internals and Growing slices to see how length, capacity, and backing arrays interact.",
       "url": "https://go.dev/blog/slices-intro"
     },
     {
       "kind": "read",
       "title": "Vec",
       "by": "Rust standard library",
-      "part": "Read Capacity and reallocation, then compare with_capacity, len and push.",
+      "part": "Read the Capacity and reallocation section comparing `len`, `capacity`, and `with_capacity`.",
       "url": "https://doc.rust-lang.org/std/vec/struct.Vec.html"
     }
   ],
   "practice": [
+    {
+      "title": "Build Array from Permutation",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/build-array-from-permutation/",
+      "site": "LeetCode"
+    },
     {
       "title": "Concatenation of Array",
       "difficulty": "easy",
@@ -98,10 +102,22 @@
       "site": "LeetCode"
     },
     {
+      "title": "Design Browser History",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/design-browser-history/",
+      "site": "LeetCode"
+    },
+    {
       "title": "Insert Delete GetRandom O(1)",
       "difficulty": "medium",
       "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
       "site": "LeetCode"
     }
+  ],
+  "related": [
+    "linked-list",
+    "stack",
+    "queue-deque",
+    "binary-heap"
   ]
 }

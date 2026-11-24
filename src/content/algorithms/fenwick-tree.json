@@ -1,78 +1,78 @@
 {
   "id": "fenwick-tree",
-  "summary": "Maintains prefix sums under point additions by storing one carefully chosen partial sum at each index.",
-  "intuition": "Number the slots from one and look at the lowest set bit of each index. At 6 (binary 110), the low bit is 2, so slot 6 covers positions 5 and 6. To sum the first six positions, take that block and then the four-position block ending at 4.",
+  "summary": "Supports point updates, prefix/range sums, and order-statistic prefix search in O(log n) time using a single compact 1-indexed array.",
+  "intuition": "Write each 1-based index `i` in binary and isolate its lowest set bit `lowbit(i) = i & -i`: slot `bit[i]` stores the sum of the block of length `lowbit(i)` ending at `i`. For example, `6 = 110_2` has `lowbit(6) = 2`, so `bit[6]` covers `[5..6]`, and subtracting `lowbit` jumps to `4 = 100_2` covering `[1..4]`, partitioning any prefix into at most `log2(n)` disjoint blocks. Adding `lowbit(i)` climbs to every larger block that contains position `i`, updating all affected sums in `O(log n)` steps. Better still, because blocks are power-of-two aligned, walking powers of two from largest to smallest performs a binary search for the first prefix `>= target` in a single `O(log n)` pass.",
   "whenToUse": [
-    "Point additions and range-sum queries alternate, making a rebuilt prefix array too expensive.",
-    "Counts of compressed integer ranks change as you scan a sequence and need the number below a threshold.",
-    "You have an invertible prefix aggregate such as addition and want one array of n partial results."
+    "You have interleaved point updates and range-sum (or XOR) queries with n, q ≤ 2 × 10^5, where O((n + q) log n) beats O(n · q).",
+    "You need an online frequency table supporting inversion counting, rank queries, or k-th order statistic via BIT binary lifting.",
+    "You want range-add + point-query (store a difference array in the BIT) with ~15 lines of code and much smaller constant factors than a segment tree.",
+    "Only use for invertible aggregates (sum, XOR); for range min/max under updates, reach for a segment tree instead."
   ],
   "steps": [
-    "Allocate n+1 zero slots. Expose zero-based positions and prefix(end) as the sum of the first end items.",
-    "For an addition at position p, start at i = p+1. Add the delta to slot i, then add lowbit(i) to i until it exceeds n.",
-    "To query prefix(end), start at i = end. Accumulate slot i and subtract lowbit(i) until i is zero.",
-    "Compute the sum on [l,r) by subtracting prefix(l) from prefix(r). For an assignment compute new − old first.",
-    "Starting with [2,1,4,3], the sum on [1,4) is 8. Add 5 to position 2 and that query becomes 13."
+    "Allocate a 1-indexed array bit[0..n] initialized to 0 (slot 0 is unused).",
+    "To build in O(n) from an initial array a[0..n-1], copy a[i - 1] into bit[i], then for each i from 1 to n propagate bit[i] into its immediate parent p = i + (i & -i) whenever p <= n.",
+    "To add delta at 0-based index pos, start at i = pos + 1; while i <= n, add delta to bit[i] and advance i += i & -i.",
+    "To compute prefixSum(count) (sum of the first count elements a[0..count-1]), start at i = count; while i > 0, add bit[i] to total and step i -= i & -i.",
+    "Compute an inclusive range sum [l, r] as prefixSum(r + 1) - prefixSum(l).",
+    "For nonnegative values, find lowerBound(target) (smallest 0-based index whose prefix sum is >= target) by starting at pos = 0 and testing descending powers of two `step`: whenever pos + step <= n and bit[pos + step] < target, subtract bit[pos + step] from target and advance pos += step."
   ],
   "complexity": {
-    "worst": "O(log n) per update or prefix query",
+    "best": "O(1)",
+    "average": "O(log n) update / query / lowerBound",
+    "worst": "O(log n) per operation; O(n) linear build",
     "space": "O(n)",
-    "note": "The example initializes by n additions in O(n log n). A linear build pushes each completed block to its next covering block once."
+    "note": "Uses half the memory of a segment tree (just n + 1 words) and is typically 2–4× faster in practice due to simple bit arithmetic and tight loops."
   },
   "code": {
-    "python": "class Fenwick:\n    def __init__(self, n):\n        self.bit = [0] * (n + 1)\n\n    def add(self, pos, delta):\n        i = pos + 1\n        while i < len(self.bit):\n            self.bit[i] += delta\n            i += i & -i\n\n    def prefix(self, end):\n        total = 0\n        while end:\n            total += self.bit[end]\n            end -= end & -end\n        return total\n\nf = Fenwick(4)\nfor i, x in enumerate([2, 1, 4, 3]):\n    f.add(i, x)\nbefore = f.prefix(4) - f.prefix(1)\nf.add(2, 5)\nprint(before, f.prefix(4) - f.prefix(1))",
-    "javascript": "class Fenwick {\n  constructor(n) { this.bit = Array(n + 1).fill(0); }\n  add(pos, delta) {\n    for (let i = pos + 1; i < this.bit.length; i += i & -i) this.bit[i] += delta;\n  }\n  prefix(end) {\n    let sum = 0;\n    for (let i = end; i > 0; i -= i & -i) sum += this.bit[i];\n    return sum;\n  }\n}\nconst f = new Fenwick(4);\n[2,1,4,3].forEach((x,i) => f.add(i,x));\nconst before = f.prefix(4) - f.prefix(1);\nf.add(2,5);\nconsole.log(before, f.prefix(4) - f.prefix(1));",
-    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nstruct Fenwick {\n    vector<long long> bit;\n    explicit Fenwick(size_t n) : bit(n + 1) {}\n    void add(size_t pos, long long delta) {\n        for (size_t i = pos + 1; i < bit.size(); i += i & -i) bit[i] += delta;\n    }\n    long long prefix(size_t end) const {\n        long long sum = 0;\n        for (size_t i = end; i; i -= i & -i) sum += bit[i];\n        return sum;\n    }\n};\nint main() {\n    Fenwick f(4);\n    int a[] = {2, 1, 4, 3};\n    for (int i = 0; i < 4; i++) f.add(i, a[i]);\n    auto before = f.prefix(4) - f.prefix(1);\n    f.add(2, 5);\n    cout << before << ' ' << f.prefix(4) - f.prefix(1) << '\\n';\n}\n",
-    "java": "public class Main {\n    static class Fenwick {\n        long[] bit;\n        Fenwick(int n) {\n            bit = new long[n + 1];\n        }\n        void add(int p, long delta) {\n            for (long i = (long) p + 1; i < bit.length; i += i & -i) bit[(int) i] += delta;\n        }\n        long prefix(int end) {\n            long sum = 0;\n            for (int i = end; i > 0; i -= i & -i) sum += bit[i];\n            return sum;\n        }\n    }\n    public static void main(String[] args) {\n        Fenwick f = new Fenwick(4);\n        int[] a = {2, 1, 4, 3};\n        for (int i = 0; i < a.length; i++) f.add(i, a[i]);\n        long before = f.prefix(4) - f.prefix(1);\n        f.add(2, 5);\n        System.out.println(before + \" \" + (f.prefix(4) - f.prefix(1)));\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\ntype Fenwick []int64\nfunc (f Fenwick) add(pos int,delta int64) {\n    for i:=pos+1;i<len(f);i+=i & -i { f[i]+=delta }\n}\nfunc (f Fenwick) prefix(end int) int64 {\n    var sum int64\n    for i:=end;i>0;i-=i & -i { sum+=f[i] }\n    return sum\n}\nfunc main() {\n    f:=make(Fenwick,5) // four positions and slot zero\n    for i,x:=range []int64{2,1,4,3} { f.add(i,x) }\n    before:=f.prefix(4)-f.prefix(1)\n    f.add(2,5)\n    fmt.Println(before,f.prefix(4)-f.prefix(1))\n}",
-    "rust": "struct Fenwick(Vec<i64>);\nimpl Fenwick {\n    fn add(&mut self, pos: usize, delta: i64) {\n        let mut i = pos+1;\n        while i < self.0.len() {\n            self.0[i] += delta;\n            i += i & i.wrapping_neg();\n        }\n    }\n    fn prefix(&self, mut end: usize) -> i64 {\n        let mut sum = 0;\n        while end != 0 {\n            sum += self.0[end];\n            end &= end-1; // clear lowest set bit\n        }\n        sum\n    }\n}\nfn main() {\n    let mut f = Fenwick(vec![0;5]);\n    for (i,&x) in [2,1,4,3].iter().enumerate() { f.add(i,x); }\n    let before = f.prefix(4)-f.prefix(1);\n    f.add(2,5);\n    println!(\"{} {}\", before,f.prefix(4)-f.prefix(1));\n}"
+    "python": "class FenwickTree:\n    def __init__(self, arr):\n        self.n = len(arr)\n        self.bit = [0] * (self.n + 1)\n        # O(n) linear build: push each finished block to its immediate parent.\n        for i, x in enumerate(arr, 1):\n            self.bit[i] += x\n            parent = i + (i & -i)\n            if parent <= self.n:\n                self.bit[parent] += self.bit[i]\n\n    def add(self, pos, delta):\n        i = pos + 1\n        while i <= self.n:\n            self.bit[i] += delta\n            i += i & -i\n\n    def prefix_sum(self, count):\n        \"\"\"Sum of the first `count` elements: a[0..count-1].\"\"\"\n        total = 0\n        i = count\n        while i > 0:\n            total += self.bit[i]\n            i -= i & -i\n        return total\n\n    def range_sum(self, l, r):\n        \"\"\"Inclusive sum a[l..r].\"\"\"\n        return self.prefix_sum(r + 1) - self.prefix_sum(l)\n\n    def lower_bound(self, target):\n        \"\"\"Smallest 0-based index with prefix sum >= target (requires nonnegative values).\"\"\"\n        pos = 0\n        step = 1 << (self.n.bit_length() - 1) if self.n > 0 else 0\n        while step > 0:\n            nxt = pos + step\n            if nxt <= self.n and self.bit[nxt] < target:\n                target -= self.bit[nxt]\n                pos = nxt\n            step >>= 1\n        return pos\n\nbit = FenwickTree([3, 2, 1, 6, 5, 4, 2, 7])\nprint(bit.range_sum(1, 5), bit.lower_bound(15))\nbit.add(2, 5)\nprint(bit.range_sum(1, 5), bit.lower_bound(15))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct FenwickTree {\n    int n;\n    vector<long long> bit;\n\n    explicit FenwickTree(const vector<long long>& arr) : n((int)arr.size()), bit(n + 1, 0) {\n        // O(n) linear build: propagate each slot to its parent once.\n        for (int i = 1; i <= n; ++i) {\n            bit[i] += arr[i - 1];\n            int parent = i + (i & -i);\n            if (parent <= n) bit[parent] += bit[i];\n        }\n    }\n\n    void add(int pos, long long delta) {\n        for (int i = pos + 1; i <= n; i += i & -i) bit[i] += delta;\n    }\n\n    // Sum of the first `count` elements: a[0..count-1].\n    long long prefixSum(int count) const {\n        long long total = 0;\n        for (int i = count; i > 0; i -= i & -i) total += bit[i];\n        return total;\n    }\n\n    long long rangeSum(int l, int r) const {\n        return prefixSum(r + 1) - prefixSum(l);\n    }\n\n    // Smallest 0-based index with prefix sum >= target (nonnegative values).\n    int lowerBound(long long target) const {\n        int pos = 0;\n        int step = 1;\n        while ((step << 1) <= n) step <<= 1;\n        for (; step > 0; step >>= 1) {\n            int nxt = pos + step;\n            if (nxt <= n && bit[nxt] < target) {\n                target -= bit[nxt];\n                pos = nxt;\n            }\n        }\n        return pos;\n    }\n};\n\nint main() {\n    FenwickTree bit({3, 2, 1, 6, 5, 4, 2, 7});\n    cout << bit.rangeSum(1, 5) << ' ' << bit.lowerBound(15) << '\\n';\n    bit.add(2, 5);\n    cout << bit.rangeSum(1, 5) << ' ' << bit.lowerBound(15) << '\\n';\n}\n",
+    "java": "public class Main {\n    static class FenwickTree {\n        final int n;\n        final long[] bit;\n\n        FenwickTree(long[] arr) {\n            this.n = arr.length;\n            this.bit = new long[n + 1];\n            // O(n) linear build.\n            for (int i = 1; i <= n; i++) {\n                bit[i] += arr[i - 1];\n                int parent = i + (i & -i);\n                if (parent <= n) bit[parent] += bit[i];\n            }\n        }\n\n        void add(int pos, long delta) {\n            for (int i = pos + 1; i <= n; i += i & -i) bit[i] += delta;\n        }\n\n        long prefixSum(int count) {\n            long total = 0;\n            for (int i = count; i > 0; i -= i & -i) total += bit[i];\n            return total;\n        }\n\n        long rangeSum(int l, int r) {\n            return prefixSum(r + 1) - prefixSum(l);\n        }\n\n        int lowerBound(long target) {\n            int pos = 0;\n            int step = Integer.highestOneBit(n);\n            for (; step > 0; step >>= 1) {\n                int nxt = pos + step;\n                if (nxt <= n && bit[nxt] < target) {\n                    target -= bit[nxt];\n                    pos = nxt;\n                }\n            }\n            return pos;\n        }\n    }\n\n    public static void main(String[] args) {\n        FenwickTree bit = new FenwickTree(new long[] {3, 2, 1, 6, 5, 4, 2, 7});\n        System.out.println(bit.rangeSum(1, 5) + \" \" + bit.lowerBound(15));\n        bit.add(2, 5);\n        System.out.println(bit.rangeSum(1, 5) + \" \" + bit.lowerBound(15));\n    }\n}\n",
+    "javascript": "class FenwickTree {\n  constructor(arr) {\n    this.n = arr.length;\n    this.bit = new Array(this.n + 1).fill(0);\n    // O(n) linear build.\n    for (let i = 1; i <= this.n; i++) {\n      this.bit[i] += arr[i - 1];\n      const parent = i + (i & -i);\n      if (parent <= this.n) this.bit[parent] += this.bit[i];\n    }\n  }\n  add(pos, delta) {\n    for (let i = pos + 1; i <= this.n; i += i & -i) this.bit[i] += delta;\n  }\n  prefixSum(count) {\n    let total = 0;\n    for (let i = count; i > 0; i -= i & -i) total += this.bit[i];\n    return total;\n  }\n  rangeSum(l, r) {\n    return this.prefixSum(r + 1) - this.prefixSum(l);\n  }\n  lowerBound(target) {\n    let pos = 0, step = 1;\n    while ((step << 1) <= this.n) step <<= 1;\n    for (; step > 0; step >>= 1) {\n      const nxt = pos + step;\n      if (nxt <= this.n && this.bit[nxt] < target) {\n        target -= this.bit[nxt];\n        pos = nxt;\n      }\n    }\n    return pos;\n  }\n}\n\nconst bit = new FenwickTree([3, 2, 1, 6, 5, 4, 2, 7]);\nconsole.log(bit.rangeSum(1, 5), bit.lowerBound(15));\nbit.add(2, 5);\nconsole.log(bit.rangeSum(1, 5), bit.lowerBound(15));\n",
+    "go": "package main\n\nimport \"fmt\"\n\ntype FenwickTree struct {\n\tn   int\n\tbit []int64\n}\n\nfunc NewFenwickTree(arr []int64) *FenwickTree {\n\tn := len(arr)\n\tbit := make([]int64, n+1)\n\t// O(n) linear build.\n\tfor i := 1; i <= n; i++ {\n\t\tbit[i] += arr[i-1]\n\t\tif parent := i + (i & -i); parent <= n {\n\t\t\tbit[parent] += bit[i]\n\t\t}\n\t}\n\treturn &FenwickTree{n: n, bit: bit}\n}\n\nfunc (f *FenwickTree) Add(pos int, delta int64) {\n\tfor i := pos + 1; i <= f.n; i += i & -i {\n\t\tf.bit[i] += delta\n\t}\n}\n\nfunc (f *FenwickTree) PrefixSum(count int) int64 {\n\tvar total int64\n\tfor i := count; i > 0; i -= i & -i {\n\t\ttotal += f.bit[i]\n\t}\n\treturn total\n}\n\nfunc (f *FenwickTree) RangeSum(l, r int) int64 {\n\treturn f.PrefixSum(r+1) - f.PrefixSum(l)\n}\n\nfunc (f *FenwickTree) LowerBound(target int64) int {\n\tpos := 0\n\tstep := 1\n\tfor (step << 1) <= f.n {\n\t\tstep <<= 1\n\t}\n\tfor ; step > 0; step >>= 1 {\n\t\tnxt := pos + step\n\t\tif nxt <= f.n && f.bit[nxt] < target {\n\t\t\ttarget -= f.bit[nxt]\n\t\t\tpos = nxt\n\t\t}\n\t}\n\treturn pos\n}\n\nfunc main() {\n\tbit := NewFenwickTree([]int64{3, 2, 1, 6, 5, 4, 2, 7})\n\tfmt.Println(bit.RangeSum(1, 5), bit.LowerBound(15))\n\tbit.Add(2, 5)\n\tfmt.Println(bit.RangeSum(1, 5), bit.LowerBound(15))\n}\n",
+    "rust": "struct FenwickTree {\n    n: usize,\n    bit: Vec<i64>,\n}\n\nimpl FenwickTree {\n    fn from_slice(arr: &[i64]) -> Self {\n        let n = arr.len();\n        let mut bit = vec![0i64; n + 1];\n        // O(n) linear build.\n        for i in 1..=n {\n            bit[i] += arr[i - 1];\n            let parent = i + (i & i.wrapping_neg());\n            if parent <= n {\n                bit[parent] += bit[i];\n            }\n        }\n        Self { n, bit }\n    }\n\n    fn add(&mut self, pos: usize, delta: i64) {\n        let mut i = pos + 1;\n        while i <= self.n {\n            self.bit[i] += delta;\n            i += i & i.wrapping_neg();\n        }\n    }\n\n    fn prefix_sum(&self, mut count: usize) -> i64 {\n        let mut total = 0;\n        while count > 0 {\n            total += self.bit[count];\n            count -= count & count.wrapping_neg();\n        }\n        total\n    }\n\n    fn range_sum(&self, l: usize, r: usize) -> i64 {\n        self.prefix_sum(r + 1) - self.prefix_sum(l)\n    }\n\n    fn lower_bound(&self, mut target: i64) -> usize {\n        let mut pos = 0;\n        let mut step = if self.n > 0 { 1usize << (usize::BITS - 1 - self.n.leading_zeros()) } else { 0 };\n        while step > 0 {\n            let nxt = pos + step;\n            if nxt <= self.n && self.bit[nxt] < target {\n                target -= self.bit[nxt];\n                pos = nxt;\n            }\n            step >>= 1;\n        }\n        pos\n    }\n}\n\nfn main() {\n    let mut bit = FenwickTree::from_slice(&[3, 2, 1, 6, 5, 4, 2, 7]);\n    println!(\"{} {}\", bit.range_sum(1, 5), bit.lower_bound(15));\n    bit.add(2, 5);\n    println!(\"{} {}\", bit.range_sum(1, 5), bit.lower_bound(15));\n}\n"
   },
   "langNotes": {
-    "python": "i & -i isolates the lowest set bit of a positive integer.",
-    "cpp": "Use a wide aggregate type even when a single element fits in int.",
-    "java": "A long update cursor avoids signed int overflow when jumping beyond the last valid slot.",
-    "javascript": "Bitwise operators use signed 32-bit operands. Keep n below 2³¹ and sums within Number's safe integer range.",
-    "go": "A named slice type can have methods and shares its backing array on update.",
-    "rust": "wrapping_neg gives the unsigned two's-complement negation for the low-bit calculation."
+    "python": "`i & -i` works identically on arbitrary-precision Python ints; use `n.bit_length()` to find the top power-of-two step for `lower_bound`.",
+    "cpp": "Store `long long` in `bit` even for 32-bit inputs because prefix sums easily exceed `INT_MAX`.",
+    "java": "`Integer.highestOneBit(n)` computes the starting binary-lifting step in one intrinsic instruction.",
+    "javascript": "Bitwise operators coerce to signed 32-bit ints (fine for array indices up to 2^30); use `BigInt` if prefix sums can exceed 2^53 - 1.",
+    "go": "Keep `bit` as a struct field or named slice type; signed `int` supports `i & -i` directly without casts.",
+    "rust": "Unsigned `usize` cannot be negated with `-i`; use `i & i.wrapping_neg()` (or `i &= i - 1` for clearing the low bit in `prefix_sum`)."
   },
   "pitfalls": [
-    "Starting an update at internal zero never advances because lowbit(0) is zero.",
-    "Passing a replacement value directly to add double-counts the old value.",
-    "Subtracting prefix(l−1) in this half-open API includes an extra item and breaks l = 0.",
-    "Subtracting two prefix minima cannot recover an interval minimum. The subtraction trick relies on an inverse."
-  ],
-  "related": [
-    "prefix-sums",
-    "segment-tree",
-    "binary-search"
+    "Passing internal index `0` to `add` loops forever because `0 + (0 & -0) == 0`—always keep the internal BIT 1-indexed.",
+    "Calling `add(pos, newVal)` instead of `add(pos, newVal - oldVal)` when performing a point assignment adds onto the old value instead of replacing it.",
+    "Calling `lowerBound` when the underlying array contains negative values breaks monotonicity of prefix sums and returns wrong indices.",
+    "Using a Fenwick tree for range minimum/maximum queries with updates—`prefix(r) - prefix(l)` relies on an inverse operation, which `min` and `max` lack.",
+    "Mixing 0-based and 1-based endpoints in `rangeSum(l, r)` causes off-by-one errors or crashes at `l = 0`."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Fenwick Tree",
       "by": "CP-Algorithms",
-      "part": "Work through One-based indexing approach and then Linear construction.",
+      "part": "Read One-based indexing, Linear construction, and Finding lower bound on prefix sums.",
       "url": "https://cp-algorithms.com/data_structures/fenwick.html"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "Trace the binary indexed tree diagrams in chapter 9, Range queries.",
+      "part": "Section 9.2, Binary indexed tree, with the block-coverage diagrams.",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "do",
       "title": "Binary Indexed Tree",
       "by": "VisuAlgo",
-      "part": "Compare the highlighted nodes for a point update and a prefix query at the same position.",
+      "part": "Step through a point update and a range query side by side to see the opposite low-bit jumps.",
       "url": "https://visualgo.net/en/fenwicktree"
     },
     {
       "kind": "watch",
       "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
       "by": "freeCodeCamp.org",
-      "part": "Watch the Fenwick tree range query and point update sections and derive the two opposite low-bit jumps.",
+      "part": "Watch the Fenwick Tree chapter covering O(n) construction, point updates, and range queries.",
       "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
     }
   ],
@@ -84,9 +84,21 @@
       "site": "AtCoder"
     },
     {
+      "title": "Inversion Count (INVCNT)",
+      "difficulty": "medium",
+      "url": "https://www.spoj.com/problems/INVCNT/",
+      "site": "SPOJ"
+    },
+    {
       "title": "Dynamic Range Sum Queries",
       "difficulty": "medium",
       "url": "https://cses.fi/problemset/task/1648",
+      "site": "CSES"
+    },
+    {
+      "title": "Range Update Queries",
+      "difficulty": "medium",
+      "url": "https://cses.fi/problemset/task/1651",
       "site": "CSES"
     },
     {
@@ -101,5 +113,10 @@
       "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
       "site": "LeetCode"
     }
+  ],
+  "related": [
+    "prefix-sums",
+    "segment-tree",
+    "binary-search"
   ]
 }

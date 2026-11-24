@@ -32,7 +32,7 @@ export function LinkRow({ l }: { l: GuideLink }) {
         <K.icon aria-hidden className="mt-0.5 size-4 shrink-0 text-copper" />
         <span className="min-w-0">
           <span className="font-semibold text-silk group-hover:text-copper-bright">{l.title}</span>
-          {l.part && <span className="text-silk"> · {l.part}</span>}
+          {l.part && <span className="text-silk"> · <Rich text={l.part} /></span>}
           <span className="block text-[13.5px] text-silk-dim">
             {K.label} · {l.by ? `${l.by} · ` : ''}
             {hostOf(l.url)}

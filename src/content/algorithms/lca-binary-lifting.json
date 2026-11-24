@@ -1,87 +1,92 @@
 {
   "id": "lca-binary-lifting",
-  "summary": "Precomputes jumps to power-of-two ancestors so repeated lowest-common-ancestor queries take logarithmic time.",
-  "intuition": "If a node knows its fourth ancestor, asking that ancestor for its own fourth ancestor gives an eight-edge jump. First lift the deeper of two nodes until both stand at the same depth. Then lift them together as far as possible while keeping them distinct, leaving the shared parent exactly one step above.",
+  "summary": "Precomputes power-of-two ancestor pointers on a rooted tree in O(n log n) time to answer lowest common ancestor, k-th ancestor, and tree-distance queries in O(log n) time.",
+  "intuition": "Walking up a skewed tree one parent at a time costs O(n) per query, so instead precompute jumps of lengths 1, 2, 4, 8, … for every node. Because a jump of 2^j edges is simply two consecutive jumps of 2^(j − 1), the entire jump table fills in O(n log n) time. To find the lowest common ancestor of u and v, first lift the deeper node by the binary bits of their depth difference until both sit at the same level. If they have not yet met, try power-of-two jumps from largest to smallest and leap both nodes whenever their destinations still differ, stopping directly beneath their LCA.",
   "whenToUse": [
-    "Many ancestry or distance queries target the same static rooted tree.",
-    "The tree may be a long chain, making repeated parent-by-parent walks too expensive.",
-    "You also need kth-ancestor queries and can afford O(n log n) preprocessing and storage."
+    "Static rooted trees with n, q ≤ 2 × 10^5 needing O(log n) LCA, k-th ancestor, or unweighted path-distance queries.",
+    "Path-aggregate queries on trees (such as max/min/sum edge weight between u and v) by storing aggregates alongside each 2^j jump.",
+    "Trees that can degenerate into chains of depth O(n), making naive parent-pointer walks O(nq).",
+    "Difference-array path updates on trees (add +1 at u and v, −1 at lca and parent(lca), then accumulate via DFS)."
   ],
   "steps": [
-    "Root the tree, record every node's depth and immediate parent, and make the root its own parent. The examples take a parent array ordered with parents before children.",
-    "Set row zero of the table to those parents. Build row j by taking two consecutive jumps from row j−1.",
-    "For a query, swap endpoints if necessary so a is deeper. Write their depth difference in binary and apply one jump to a for every set bit.",
-    "If the endpoints now coincide, return that vertex. It was already an ancestor of the deeper endpoint.",
-    "Otherwise try jumps from largest to smallest. Whenever the proposed ancestors differ, jump both endpoints. Finally return either endpoint's immediate parent.",
-    "With parents [0,0,0,1,1,2,3], the LCA of 6 and 4 is 1, the LCA of 6 and 5 is 0, and the LCA of 3 and 6 is 3."
+    "Build an adjacency list from the undirected edges and run an iterative BFS or DFS from the chosen root to compute every node's depth and immediate parent, setting the root's parent to itself.",
+    "Choose the table height LOG so that 2^(LOG − 1) ≥ n, and set up[0][v] = parent[v] for all vertices v.",
+    "For each power j from 1 to LOG − 1 and each vertex v, compute up[j][v] = up[j − 1][up[j − 1][v]].",
+    "To answer kth_ancestor(v, k), return −1 if k > depth[v]; otherwise for each set bit j of k, replace v with up[j][v].",
+    "To answer lca(u, v), swap if needed so u is deeper, lift u by depth[u] − depth[v] using the binary bits of the gap, and return u if u == v.",
+    "Otherwise loop j from LOG − 1 down to 0: whenever up[j][u] != up[j][v], lift both u and v; finally return up[0][u], and compute tree distance as depth[u] + depth[v] − 2 · depth[lca(u, v)]."
   ],
   "complexity": {
-    "worst": "O(log n) per query",
+    "best": "O(log n) per query",
+    "average": "O(log n) per query",
+    "worst": "O(log n) per query, O(n log n) preprocessing",
     "space": "O(n log n)",
-    "note": "Preprocessing needs O(n log n) time for a nonempty tree. Given the LCA w, an unweighted path length is depth[a] + depth[b] − 2 × depth[w]."
+    "note": "BFS/DFS rooting handles arbitrary vertex numbering and avoids recursion-stack overflow on deep chains."
   },
   "code": {
-    "python": "class Ancestors:\n    def __init__(self, parent):\n        self.depth = [0] * len(parent)\n        for v in range(1, len(parent)):  # parent precedes child\n            self.depth[v] = self.depth[parent[v]] + 1\n        self.up = [parent[:]]\n        for _ in range(1, len(parent).bit_length()):\n            prev = self.up[-1]\n            self.up.append([prev[p] for p in prev])\n\n    def lca(self, a, b):\n        if self.depth[a] < self.depth[b]:\n            a, b = b, a\n        gap = self.depth[a] - self.depth[b]\n        for j, row in enumerate(self.up):\n            if (gap >> j) & 1:\n                a = row[a]\n        if a == b:\n            return a\n        for row in reversed(self.up):\n            if row[a] != row[b]:\n                a, b = row[a], row[b]\n        return self.up[0][a]\n\nt = Ancestors([0, 0, 0, 1, 1, 2, 3])\nprint(t.lca(6, 4), t.lca(6, 5), t.lca(3, 6))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nstruct Ancestors {\n    vector<int> depth;\n    vector<vector<int>> up;\n    Ancestors(vector<int> p) : depth(p.size()), up{p} {\n        for (size_t v = 1; v < p.size(); ++v) depth[v] = depth[p[v]] + 1;\n        for (size_t span = p.size(); span > 1; span /= 2) {\n            auto row = up.back();\n            for (int& x : row) x = up.back()[x];\n            up.push_back(row);\n        }\n    }\n    int lca(int a, int b) const {\n        if (depth[a] < depth[b])\n            swap(a, b);\n        int gap = depth[a] - depth[b];\n        for (const auto& row : up) {\n            if (gap % 2)\n                a = row[a];\n            gap /= 2;\n        }\n        if (a == b)\n            return a;\n        for (auto it = up.rbegin(); it != up.rend(); ++it) {\n            const auto& row = *it;\n            if (row[a] != row[b]) {\n                a = row[a];\n                b = row[b];\n            }\n        }\n        return up[0][a];\n    }\n};\nint main() {\n    Ancestors t({0, 0, 0, 1, 1, 2, 3});\n    cout << t.lca(6, 4) << ' ' << t.lca(6, 5) << ' ' << t.lca(3, 6) << '\\n';\n}\n",
-    "javascript": "class Ancestors {\n  constructor(parent) {\n    this.depth = Array(parent.length).fill(0);\n    for (let v = 1; v < parent.length; v++) this.depth[v] = this.depth[parent[v]] + 1;\n    this.up = [parent.slice()];\n    for (let jump = 2; jump <= parent.length; jump *= 2) {\n      const prev = this.up.at(-1);\n      this.up.push(prev.map(p => prev[p]));\n    }\n  }\n  lca(a, b) {\n    if (this.depth[a] < this.depth[b]) [a,b] = [b,a];\n    let gap = this.depth[a] - this.depth[b];\n    for (const row of this.up) {\n      if (gap % 2) a = row[a];\n      gap = Math.floor(gap / 2);\n    }\n    if (a === b) return a;\n    for (let j = this.up.length - 1; j >= 0; j--) {\n      const row = this.up[j];\n      if (row[a] !== row[b]) [a,b] = [row[a],row[b]];\n    }\n    return this.up[0][a];\n  }\n}\nconst t = new Ancestors([0,0,0,1,1,2,3]);\nconsole.log(t.lca(6,4), t.lca(6,5), t.lca(3,6));",
-    "java": "public class Main {\n    static class Ancestors {\n        int[] depth;\n        int[][] up;\n        Ancestors(int[] p) {\n            depth = new int[p.length];\n            for (int v = 1; v < p.length; v++) depth[v] = depth[p[v]] + 1;\n            up = new int[32 - Integer.numberOfLeadingZeros(p.length)][];\n            up[0] = p.clone();\n            for (int j = 1; j < up.length; j++) {\n                int[] prev = up[j - 1];\n                up[j] = new int[p.length];\n                for (int v = 0; v < p.length; v++) up[j][v] = prev[prev[v]];\n            }\n        }\n        int lca(int a, int b) {\n            if (depth[a] < depth[b]) {\n                int tmp = a;\n                a = b;\n                b = tmp;\n            }\n            int gap = depth[a] - depth[b];\n            for (int[] row : up) {\n                if ((gap & 1) != 0)\n                    a = row[a];\n                gap >>= 1;\n            }\n            if (a == b)\n                return a;\n            for (int j = up.length - 1; j >= 0; j--) {\n                int[] row = up[j];\n                if (row[a] != row[b]) {\n                    a = row[a];\n                    b = row[b];\n                }\n            }\n            return up[0][a];\n        }\n    }\n    public static void main(String[] args) {\n        Ancestors t = new Ancestors(new int[] {0, 0, 0, 1, 1, 2, 3});\n        System.out.println(t.lca(6, 4) + \" \" + t.lca(6, 5) + \" \" + t.lca(3, 6));\n    }\n}\n",
-    "go": "package main\nimport (\"fmt\"; \"math/bits\")\ntype Ancestors struct { depth []int; up [][]int }\nfunc build(p []int) Ancestors {\n    depth:=make([]int,len(p))\n    for v:=1;v<len(p);v++ { depth[v]=depth[p[v]]+1 }\n    up:=make([][]int,bits.Len(uint(len(p))))\n    up[0]=append([]int(nil),p...)\n    for j:=1;j<len(up);j++ {\n        prev:=up[j-1]\n        up[j]=make([]int,len(p))\n        for v,x:=range prev { up[j][v]=prev[x] }\n    }\n    return Ancestors{depth,up}\n}\nfunc (t Ancestors) lca(a,b int) int {\n    if t.depth[a]<t.depth[b] { a,b=b,a }\n    gap:=t.depth[a]-t.depth[b]\n    for _,row:=range t.up {\n        if gap&1!=0 { a=row[a] }\n        gap>>=1\n    }\n    if a==b { return a }\n    for j:=len(t.up)-1;j>=0;j-- {\n        row:=t.up[j]\n        if row[a]!=row[b] { a,b=row[a],row[b] }\n    }\n    return t.up[0][a]\n}\nfunc main() {\n    t:=build([]int{0,0,0,1,1,2,3})\n    fmt.Println(t.lca(6,4),t.lca(6,5),t.lca(3,6))\n}",
-    "rust": "struct Ancestors { depth: Vec<usize>, up: Vec<Vec<usize>> }\nimpl Ancestors {\n    fn new(p: Vec<usize>) -> Self {\n        let n = p.len();\n        let mut depth = vec![0;n];\n        for v in 1..n { depth[v] = depth[p[v]]+1; }\n        let mut up = vec![p];\n        let mut span = n;\n        while span>1 {\n            let prev = up.last().unwrap();\n            let row = prev.iter().map(|&x| prev[x]).collect();\n            up.push(row);\n            span /= 2;\n        }\n        Self {depth,up}\n    }\n    fn lca(&self, mut a: usize, mut b: usize) -> usize {\n        if self.depth[a]<self.depth[b] { std::mem::swap(&mut a,&mut b); }\n        let mut gap = self.depth[a]-self.depth[b];\n        for row in &self.up {\n            if gap%2==1 { a=row[a]; }\n            gap /= 2;\n        }\n        if a==b { return a; }\n        for row in self.up.iter().rev() {\n            if row[a]!=row[b] { a=row[a]; b=row[b]; }\n        }\n        self.up[0][a]\n    }\n}\nfn main() {\n    let t = Ancestors::new(vec![0,0,0,1,1,2,3]);\n    println!(\"{} {} {}\", t.lca(6,4),t.lca(6,5),t.lca(3,6));\n}"
+    "python": "from collections import deque\n\nclass BinaryLifting:\n    def __init__(self, n, edges, root=0):\n        adj = [[] for _ in range(n)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        self.log = 1\n        while (1 << self.log) <= n:\n            self.log += 1\n\n        self.depth = [0] * n\n        self.up = [[0] * n for _ in range(self.log)]\n\n        # Iterative BFS roots the tree safely even on a 10^5-deep chain.\n        q = deque([(root, root)])\n        self.up[0][root] = root\n        while q:\n            u, p = q.popleft()\n            for v in adj[u]:\n                if v == p:\n                    continue\n                self.depth[v] = self.depth[u] + 1\n                self.up[0][v] = u\n                q.append((v, u))\n\n        for j in range(1, self.log):\n            prev = self.up[j - 1]\n            self.up[j] = [prev[prev[v]] for v in range(n)]\n\n    def kth_ancestor(self, v, k):\n        if k > self.depth[v]:\n            return -1\n        for j in range(self.log):\n            if (k >> j) & 1:\n                v = self.up[j][v]\n        return v\n\n    def lca(self, u, v):\n        if self.depth[u] < self.depth[v]:\n            u, v = v, u\n        u = self.kth_ancestor(u, self.depth[u] - self.depth[v])\n        if u == v:\n            return u\n        # Jump from largest power of two down so we stop right below the LCA.\n        for j in range(self.log - 1, -1, -1):\n            if self.up[j][u] != self.up[j][v]:\n                u = self.up[j][u]\n                v = self.up[j][v]\n        return self.up[0][u]\n\n    def distance(self, u, v):\n        w = self.lca(u, v)\n        return self.depth[u] + self.depth[v] - 2 * self.depth[w]\n\nedges = [(0, 2), (3, 6), (1, 4), (0, 1), (6, 8), (2, 5), (1, 3), (4, 7)]\nbl = BinaryLifting(9, edges, root=0)\nprint(bl.lca(8, 7), bl.lca(8, 5), bl.lca(3, 8))\nprint(bl.kth_ancestor(8, 3), bl.kth_ancestor(8, 5))\nprint(bl.distance(8, 5), bl.distance(8, 7))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct BinaryLifting {\n    int log = 1;\n    vector<int> depth;\n    vector<vector<int>> up;\n\n    BinaryLifting(int n, const vector<pair<int, int>>& edges, int root = 0) : depth(n, 0) {\n        vector<vector<int>> adj(n);\n        for (auto [u, v] : edges) {\n            adj[u].push_back(v);\n            adj[v].push_back(u);\n        }\n        while ((1 << log) <= n) ++log;\n        up.assign(log, vector<int>(n, root));\n\n        // Iterative BFS roots the tree without risking stack overflow.\n        queue<pair<int, int>> q;\n        q.push({root, root});\n        up[0][root] = root;\n        while (!q.empty()) {\n            auto [u, p] = q.front();\n            q.pop();\n            for (int v : adj[u]) {\n                if (v == p) continue;\n                depth[v] = depth[u] + 1;\n                up[0][v] = u;\n                q.push({v, u});\n            }\n        }\n        for (int j = 1; j < log; ++j) {\n            for (int v = 0; v < n; ++v) up[j][v] = up[j - 1][up[j - 1][v]];\n        }\n    }\n\n    int kthAncestor(int v, int k) const {\n        if (k > depth[v]) return -1;\n        for (int j = 0; j < log; ++j) {\n            if ((k >> j) & 1) v = up[j][v];\n        }\n        return v;\n    }\n\n    int lca(int u, int v) const {\n        if (depth[u] < depth[v]) swap(u, v);\n        u = kthAncestor(u, depth[u] - depth[v]);\n        if (u == v) return u;\n        // Descend from the largest jump so u and v stop directly below their LCA.\n        for (int j = log - 1; j >= 0; --j) {\n            if (up[j][u] != up[j][v]) {\n                u = up[j][u];\n                v = up[j][v];\n            }\n        }\n        return up[0][u];\n    }\n\n    int distance(int u, int v) const {\n        int w = lca(u, v);\n        return depth[u] + depth[v] - 2 * depth[w];\n    }\n};\n\nint main() {\n    vector<pair<int, int>> edges = {{0, 2}, {3, 6}, {1, 4}, {0, 1}, {6, 8}, {2, 5}, {1, 3}, {4, 7}};\n    BinaryLifting bl(9, edges, 0);\n    cout << bl.lca(8, 7) << ' ' << bl.lca(8, 5) << ' ' << bl.lca(3, 8) << '\\n';\n    cout << bl.kthAncestor(8, 3) << ' ' << bl.kthAncestor(8, 5) << '\\n';\n    cout << bl.distance(8, 5) << ' ' << bl.distance(8, 7) << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class BinaryLifting {\n        int log = 1;\n        int[] depth;\n        int[][] up;\n\n        BinaryLifting(int n, int[][] edges, int root) {\n            List<List<Integer>> adj = new ArrayList<>();\n            for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n            for (int[] e : edges) {\n                adj.get(e[0]).add(e[1]);\n                adj.get(e[1]).add(e[0]);\n            }\n            while ((1 << log) <= n) log++;\n            depth = new int[n];\n            up = new int[log][n];\n\n            // Iterative BFS roots the tree safely on arbitrary edge orders.\n            ArrayDeque<int[]> q = new ArrayDeque<>();\n            q.add(new int[]{root, root});\n            up[0][root] = root;\n            while (!q.isEmpty()) {\n                int[] cur = q.poll();\n                int u = cur[0], p = cur[1];\n                for (int v : adj.get(u)) {\n                    if (v == p) continue;\n                    depth[v] = depth[u] + 1;\n                    up[0][v] = u;\n                    q.add(new int[]{v, u});\n                }\n            }\n            for (int j = 1; j < log; j++) {\n                for (int v = 0; v < n; v++) up[j][v] = up[j - 1][up[j - 1][v]];\n            }\n        }\n\n        int kthAncestor(int v, int k) {\n            if (k > depth[v]) return -1;\n            for (int j = 0; j < log; j++) {\n                if (((k >> j) & 1) != 0) v = up[j][v];\n            }\n            return v;\n        }\n\n        int lca(int u, int v) {\n            if (depth[u] < depth[v]) { int t = u; u = v; v = t; }\n            u = kthAncestor(u, depth[u] - depth[v]);\n            if (u == v) return u;\n            for (int j = log - 1; j >= 0; j--) {\n                if (up[j][u] != up[j][v]) {\n                    u = up[j][u];\n                    v = up[j][v];\n                }\n            }\n            return up[0][u];\n        }\n\n        int distance(int u, int v) {\n            int w = lca(u, v);\n            return depth[u] + depth[v] - 2 * depth[w];\n        }\n    }\n\n    public static void main(String[] args) {\n        int[][] edges = {{0, 2}, {3, 6}, {1, 4}, {0, 1}, {6, 8}, {2, 5}, {1, 3}, {4, 7}};\n        BinaryLifting bl = new BinaryLifting(9, edges, 0);\n        System.out.println(bl.lca(8, 7) + \" \" + bl.lca(8, 5) + \" \" + bl.lca(3, 8));\n        System.out.println(bl.kthAncestor(8, 3) + \" \" + bl.kthAncestor(8, 5));\n        System.out.println(bl.distance(8, 5) + \" \" + bl.distance(8, 7));\n    }\n}\n",
+    "javascript": "class BinaryLifting {\n  constructor(n, edges, root = 0) {\n    const adj = Array.from({ length: n }, () => []);\n    for (const [u, v] of edges) {\n      adj[u].push(v);\n      adj[v].push(u);\n    }\n    this.log = 1;\n    while ((1 << this.log) <= n) this.log++;\n    this.depth = new Int32Array(n);\n    this.up = Array.from({ length: this.log }, () => new Int32Array(n));\n\n    // Iterative BFS with a head pointer avoids O(n) Array.shift().\n    const queue = [[root, root]];\n    this.up[0][root] = root;\n    for (let head = 0; head < queue.length; head++) {\n      const [u, p] = queue[head];\n      for (const v of adj[u]) {\n        if (v === p) continue;\n        this.depth[v] = this.depth[u] + 1;\n        this.up[0][v] = u;\n        queue.push([v, u]);\n      }\n    }\n    for (let j = 1; j < this.log; j++) {\n      const prev = this.up[j - 1], cur = this.up[j];\n      for (let v = 0; v < n; v++) cur[v] = prev[prev[v]];\n    }\n  }\n\n  kthAncestor(v, k) {\n    if (k > this.depth[v]) return -1;\n    for (let j = 0; j < this.log; j++) {\n      if ((k >> j) & 1) v = this.up[j][v];\n    }\n    return v;\n  }\n\n  lca(u, v) {\n    if (this.depth[u] < this.depth[v]) [u, v] = [v, u];\n    u = this.kthAncestor(u, this.depth[u] - this.depth[v]);\n    if (u === v) return u;\n    for (let j = this.log - 1; j >= 0; j--) {\n      if (this.up[j][u] !== this.up[j][v]) {\n        u = this.up[j][u];\n        v = this.up[j][v];\n      }\n    }\n    return this.up[0][u];\n  }\n\n  distance(u, v) {\n    const w = this.lca(u, v);\n    return this.depth[u] + this.depth[v] - 2 * this.depth[w];\n  }\n}\n\nconst edges = [[0, 2], [3, 6], [1, 4], [0, 1], [6, 8], [2, 5], [1, 3], [4, 7]];\nconst bl = new BinaryLifting(9, edges, 0);\nconsole.log(bl.lca(8, 7), bl.lca(8, 5), bl.lca(3, 8));\nconsole.log(bl.kthAncestor(8, 3), bl.kthAncestor(8, 5));\nconsole.log(bl.distance(8, 5), bl.distance(8, 7));\n",
+    "go": "package main\n\nimport \"fmt\"\n\ntype BinaryLifting struct {\n\tlog   int\n\tdepth []int\n\tup    [][]int\n}\n\nfunc newBinaryLifting(n int, edges [][2]int, root int) *BinaryLifting {\n\tadj := make([][]int, n)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tadj[e[1]] = append(adj[e[1]], e[0])\n\t}\n\tlog := 1\n\tfor (1 << log) <= n {\n\t\tlog++\n\t}\n\tdepth := make([]int, n)\n\tup := make([][]int, log)\n\tfor j := range up {\n\t\tup[j] = make([]int, n)\n\t}\n\n\t// Iterative BFS roots the tree safely on arbitrary edge lists.\n\tqueue := [][2]int{{root, root}}\n\tup[0][root] = root\n\tfor head := 0; head < len(queue); head++ {\n\t\tu, p := queue[head][0], queue[head][1]\n\t\tfor _, v := range adj[u] {\n\t\t\tif v == p {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdepth[v] = depth[u] + 1\n\t\t\tup[0][v] = u\n\t\t\tqueue = append(queue, [2]int{v, u})\n\t\t}\n\t}\n\tfor j := 1; j < log; j++ {\n\t\tfor v := 0; v < n; v++ {\n\t\t\tup[j][v] = up[j-1][up[j-1][v]]\n\t\t}\n\t}\n\treturn &BinaryLifting{log: log, depth: depth, up: up}\n}\n\nfunc (bl *BinaryLifting) kthAncestor(v, k int) int {\n\tif k > bl.depth[v] {\n\t\treturn -1\n\t}\n\tfor j := 0; j < bl.log; j++ {\n\t\tif (k>>j)&1 != 0 {\n\t\t\tv = bl.up[j][v]\n\t\t}\n\t}\n\treturn v\n}\n\nfunc (bl *BinaryLifting) lca(u, v int) int {\n\tif bl.depth[u] < bl.depth[v] {\n\t\tu, v = v, u\n\t}\n\tu = bl.kthAncestor(u, bl.depth[u]-bl.depth[v])\n\tif u == v {\n\t\treturn u\n\t}\n\tfor j := bl.log - 1; j >= 0; j-- {\n\t\tif bl.up[j][u] != bl.up[j][v] {\n\t\t\tu = bl.up[j][u]\n\t\t\tv = bl.up[j][v]\n\t\t}\n\t}\n\treturn bl.up[0][u]\n}\n\nfunc (bl *BinaryLifting) distance(u, v int) int {\n\tw := bl.lca(u, v)\n\treturn bl.depth[u] + bl.depth[v] - 2*bl.depth[w]\n}\n\nfunc main() {\n\tedges := [][2]int{{0, 2}, {3, 6}, {1, 4}, {0, 1}, {6, 8}, {2, 5}, {1, 3}, {4, 7}}\n\tbl := newBinaryLifting(9, edges, 0)\n\tfmt.Println(bl.lca(8, 7), bl.lca(8, 5), bl.lca(3, 8))\n\tfmt.Println(bl.kthAncestor(8, 3), bl.kthAncestor(8, 5))\n\tfmt.Println(bl.distance(8, 5), bl.distance(8, 7))\n}\n",
+    "rust": "use std::collections::VecDeque;\n\nstruct BinaryLifting {\n    log: usize,\n    depth: Vec<usize>,\n    up: Vec<Vec<usize>>,\n}\n\nimpl BinaryLifting {\n    fn new(n: usize, edges: &[(usize, usize)], root: usize) -> Self {\n        let mut adj = vec![Vec::new(); n];\n        for &(u, v) in edges {\n            adj[u].push(v);\n            adj[v].push(u);\n        }\n        let mut log = 1usize;\n        while (1usize << log) <= n {\n            log += 1;\n        }\n        let mut depth = vec![0usize; n];\n        let mut up = vec![vec![root; n]; log];\n\n        // Iterative BFS roots the tree without hitting recursion limits.\n        let mut q = VecDeque::from([(root, root)]);\n        up[0][root] = root;\n        while let Some((u, p)) = q.pop_front() {\n            for &v in &adj[u] {\n                if v == p {\n                    continue;\n                }\n                depth[v] = depth[u] + 1;\n                up[0][v] = u;\n                q.push_back((v, u));\n            }\n        }\n        for j in 1..log {\n            for v in 0..n {\n                up[j][v] = up[j - 1][up[j - 1][v]];\n            }\n        }\n        Self { log, depth, up }\n    }\n\n    fn kth_ancestor(&self, mut v: usize, k: usize) -> Option<usize> {\n        if k > self.depth[v] {\n            return None;\n        }\n        for j in 0..self.log {\n            if (k >> j) & 1 != 0 {\n                v = self.up[j][v];\n            }\n        }\n        Some(v)\n    }\n\n    fn lca(&self, mut u: usize, mut v: usize) -> usize {\n        if self.depth[u] < self.depth[v] {\n            std::mem::swap(&mut u, &mut v);\n        }\n        u = self.kth_ancestor(u, self.depth[u] - self.depth[v]).unwrap();\n        if u == v {\n            return u;\n        }\n        for j in (0..self.log).rev() {\n            if self.up[j][u] != self.up[j][v] {\n                u = self.up[j][u];\n                v = self.up[j][v];\n            }\n        }\n        self.up[0][u]\n    }\n\n    fn distance(&self, u: usize, v: usize) -> usize {\n        let w = self.lca(u, v);\n        self.depth[u] + self.depth[v] - 2 * self.depth[w]\n    }\n}\n\nfn main() {\n    let edges = [(0, 2), (3, 6), (1, 4), (0, 1), (6, 8), (2, 5), (1, 3), (4, 7)];\n    let bl = BinaryLifting::new(9, &edges, 0);\n    let fmt_opt = |o: Option<usize>| o.map_or(-1, |x| x as isize);\n    println!(\"{} {} {}\", bl.lca(8, 7), bl.lca(8, 5), bl.lca(3, 8));\n    println!(\"{} {}\", fmt_opt(bl.kth_ancestor(8, 3)), fmt_opt(bl.kth_ancestor(8, 5)));\n    println!(\"{} {}\", bl.distance(8, 5), bl.distance(8, 7));\n}\n"
   },
   "langNotes": {
-    "python": "bit_length gives a sufficient number of rows even for a single root.",
-    "cpp": "Build the next vector from an independent copy. Appending to up can invalidate references into it.",
-    "java": "Integer.numberOfLeadingZeros gives the table height without floating-point logarithms.",
-    "javascript": "Avoid reversing the table in place during queries. Iterate row indices downward.",
-    "go": "bits.Len takes uint. Allocate each jump row independently.",
-    "rust": "The initial parent Vec moves directly into the table and later rows borrow the previous one to build their values."
+    "python": "Prefer iterative BFS/DFS over recursive DFS because a 10^5-node chain exceeds Python's default recursion limit.",
+    "cpp": "Laying out `up[j][v]` (power first, vertex second) keeps each preprocessing pass sequential in cache.",
+    "java": "Use `ArrayDeque` for the rooting BFS and avoid recursion on trees deeper than ~10^4 nodes.",
+    "javascript": "`Int32Array` cuts memory for the jump table in half and keeps lookups fast; use an index pointer instead of `Array.shift()`.",
+    "go": "Pre-allocating `up[j]` slices of length `n` avoids repeated reallocations during table construction.",
+    "rust": "Returning `Option<usize>` from `kth_ancestor` cleanly separates jumping past the root from valid vertex IDs."
   },
   "pitfalls": [
-    "Using −1 as a root parent without a guard causes invalid reads or Python negative indexing.",
-    "Skipping the equality check after depth alignment returns the parent of the correct ancestor.",
-    "Jumping when candidate ancestors are equal can overshoot the lowest common ancestor.",
-    "Computing depths in vertex-ID order requires parents to precede children. For arbitrary edge lists first traverse from the root."
+    "Looping `j` upward (`0..log`) instead of downward (`log-1..0`) in the simultaneous lift breaks binary greedy decomposition and misses the LCA.",
+    "Jumping when `up[j][u] == up[j][v]` can leap past the lowest common ancestor to a higher common ancestor.",
+    "Forgetting the `if (u == v) return u` check after equalising depths returns the parent of the actual LCA whenever one node is an ancestor of the other.",
+    "Storing `-1` as the root's parent without guarding `up[j - 1][v] == -1` triggers out-of-bounds reads (or silent wrap-around in Python); setting `up[0][root] = root` avoids this.",
+    "Computing depths by iterating vertex IDs `1..n-1` fails on arbitrary edge lists where a child's ID is smaller than its parent's; always root with BFS or DFS."
   ],
   "related": [
     "tree-traversal",
     "sparse-table",
-    "tree-dp"
+    "tree-dp",
+    "dfs"
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Lowest Common Ancestor — Binary Lifting",
       "by": "CP-Algorithms",
-      "part": "Derive the doubled ancestor recurrence and compare the timestamp-based query with lifting to equal depth.",
+      "part": "Read the jump-table recurrence and compare depth-alignment lifting with Euler-tour `tin`/`tout` ancestry checks",
       "url": "https://cp-algorithms.com/graph/lca_binary_lifting.html"
     },
     {
       "kind": "read",
       "title": "Binary Jumping",
       "by": "USACO Guide",
-      "part": "Trace a kth-ancestor query by the set bits in its jump distance.",
+      "part": "Platinum module: trace `k`-th ancestor jumps and LCA plus path-aggregate extensions",
       "url": "https://usaco.guide/plat/binary-jump"
+    },
+    {
+      "kind": "watch",
+      "title": "2. Lowest Common Ancestor (LCA) in O(log N) | Binary Lifting",
+      "part": "Full video: follow the depth-alignment step and the top-down simultaneous jump loop",
+      "url": "https://www.youtube.com/watch?v=f6BW-SeSqyM",
+      "by": "Yash Poonia"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "Find Lowest common ancestor, Method 1, and follow how nodes 5 and 8 reach their shared ancestor.",
+      "part": "Chapter 18 (Tree queries): Finding ancestors and Lowest common ancestor Method 1",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "read",
       "title": "Euler Tour Technique",
       "by": "USACO Guide",
-      "part": "Use the Tour Walkthrough to distinguish subtree entry intervals from ancestor jump pointers.",
+      "part": "Read the Tour Walkthrough to see how subtree intervals complement binary lifting",
       "url": "https://usaco.guide/gold/tree-euler"
-    },
-    {
-      "kind": "watch",
-      "title": "2. Lowest Common Ancestor (LCA) in O(log N) | Binary Lifting",
-      "part": "Trace the equal-depth step and then the descending simultaneous jumps.",
-      "url": "https://www.youtube.com/watch?v=f6BW-SeSqyM",
-      "by": "Yash Poonia"
     }
   ],
   "practice": [
@@ -90,6 +95,12 @@
       "difficulty": "easy",
       "url": "https://cses.fi/problemset/task/1687",
       "site": "CSES"
+    },
+    {
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "difficulty": "medium",
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "site": "LeetCode"
     },
     {
       "title": "Company Queries II",
@@ -108,6 +119,12 @@
       "difficulty": "hard",
       "url": "https://leetcode.com/problems/kth-ancestor-of-a-tree-node/",
       "site": "LeetCode"
+    },
+    {
+      "title": "Counting Paths",
+      "difficulty": "hard",
+      "url": "https://cses.fi/problemset/task/1136",
+      "site": "CSES"
     }
   ]
 }

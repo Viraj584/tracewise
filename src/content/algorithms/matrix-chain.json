@@ -1,73 +1,78 @@
 {
   "id": "matrix-chain",
-  "summary": "Choose where to parenthesise a fixed chain of compatible matrices to minimise the number of scalar multiplications.",
-  "intuition": "However you group a consecutive run of matrices, its output shape is fixed by the two outer dimensions. Imagine choosing the very last multiplication first. Once you pick that split, the two shorter chains can be optimised independently because their internal grouping cannot change the cost of joining them.",
+  "summary": "Minimises the cost of parenthesising a chain of compatible matrices—and illustrates general interval DP—by trying every final split point on subintervals of increasing length.",
+  "intuition": "Matrix multiplication is associative, so the final product matrix has the exact same outer dimensions no matter how you insert parentheses, yet the number of scalar multiplications can differ by orders of magnitude. Think backwards from the very last multiplication that combines the chain [i..j]: it must split the chain at some boundary k into [i..k] and [k + 1..j]. Once k is fixed, the final merge cost depends only on the three outer dimensions p[i], p[k + 1], and p[j + 1], leaving the two shorter intervals completely independent subproblems. Solving intervals in order of increasing length ensures both halves are already optimal whenever you test a split.",
   "whenToUse": [
-    "A chain must keep its order but adjacent groups can be combined in different orders.",
-    "The objective is scalar multiplication count under ordinary dense multiplication.",
-    "An interval's final merge cost depends on its endpoints and split, and the two resulting subintervals have independent optimal solutions."
+    "You merge adjacent items or combine a fixed-order sequence where grouping order changes total cost, with n ≤ 500 fitting O(n³) time and O(n²) space.",
+    "Classic interval DP problems: matrix chain multiplication, polygon triangulation, merging slimes/stones, optimal binary search trees, and bursting balloons.",
+    "The final step on an interval [i, j] splits it at some k ∈ [i, j) into two independent subintervals whose optimal costs add cleanly.",
+    "You also need to reconstruct the optimal grouping tree (parenthesisation) by storing the winning split k for each interval."
   ],
   "steps": [
-    "Write the dimensions as p[0..n], so matrix i has p[i] rows and p[i+1] columns. Set the cost of each single matrix to zero.",
-    "Consider inclusive intervals [i,j] in increasing number of matrices, starting at two.",
-    "For each final split after k with i ≤ k < j, add the two stored costs and p[i] × p[k+1] × p[j+1]. Keep the minimum.",
-    "For dimensions [10, 30, 5, 60], (AB)C costs 1,500 + 3,000, while A(BC) costs 9,000 + 18,000.",
-    "Return the cost for the full interval. Recording the winning k per interval also lets you reconstruct its parentheses."
+    "Encode n matrices as a dimension array p of length n + 1 where matrix i (0-indexed) has p[i] rows and p[i + 1] columns.",
+    "Allocate two n × n tables: `dp[i][j]` for the minimum cost of multiplying matrices i through j (0 on the diagonal i == j) and `split[i][j]` for the optimal split index.",
+    "Iterate over interval length `len` from 2 up to n so every strictly shorter subinterval is already solved.",
+    "For each start index i from 0 to n − len, set j = i + len − 1 and initialise `dp[i][j] = infinity`.",
+    "Test every split k from i to j − 1 with candidate cost `dp[i][k] + dp[k + 1][j] + p[i] · p[k + 1] · p[j + 1]`, updating `dp[i][j]` and `split[i][j]` whenever a split improves the best cost.",
+    "Read the minimum cost from `dp[0][n − 1]` and recursively format the optimal parenthesisation by splitting `[i, j]` at `split[i][j]`."
   ],
   "complexity": {
+    "best": "O(n³)",
+    "average": "O(n³)",
     "worst": "O(n³)",
     "space": "O(n²)",
-    "note": "n counts matrices, one fewer than the number of dimensions. The programs accept one or more matrices of positive dimensions and assume all candidate costs fit their numeric type."
+    "note": "n = len(p) − 1 is the number of matrices. Hu-Shing's specialised polygon-triangulation algorithm solves matrix chain specifically in O(n log n), but O(n³) interval DP generalises to arbitrary merge costs."
   },
   "code": {
-    "python": "def chain_cost(p):\n    n = len(p) - 1\n    cost = [[0] * n for _ in range(n)]\n    for length in range(2, n+1):\n        for i in range(n-length+1):\n            j = i + length - 1\n            cost[i][j] = min(cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1]\n                             for k in range(i, j))\n    return cost[0][n-1]\n\nprint(chain_cost([10, 30, 5, 60]))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <limits>\n#include <vector>\nusing namespace std;\n\nlong long chainCost(const vector<long long>& p) {\n    int n = p.size()-1;\n    vector<vector<long long>> cost(n, vector<long long>(n));\n    for (int len = 2; len <= n; ++len) {\n        for (int i = 0; i+len <= n; ++i) {\n            int j = i+len-1;\n            cost[i][j] = numeric_limits<long long>::max();\n            for (int k = i; k < j; ++k) {\n                auto total = cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1];\n                cost[i][j] = min(cost[i][j], total);\n            }\n        }\n    }\n    return cost[0][n-1];\n}\nint main() { cout << chainCost({10,30,5,60}) << '\\n'; }",
-    "java": "public class Main {\n    static long chainCost(long[] p) {\n        int n = p.length-1;\n        long[][] cost = new long[n][n];\n        for (int len = 2; len <= n; len++) {\n            for (int i = 0; i+len <= n; i++) {\n                int j = i+len-1;\n                cost[i][j] = Long.MAX_VALUE;\n                for (int k = i; k < j; k++) {\n                    long total = cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1];\n                    cost[i][j] = Math.min(cost[i][j], total);\n                }\n            }\n        }\n        return cost[0][n-1];\n    }\n    public static void main(String[] args) {\n        System.out.println(chainCost(new long[]{10,30,5,60}));\n    }\n}",
-    "javascript": "function chainCost(p) {\n  const n = p.length - 1;\n  const cost = Array.from({length: n}, () => Array(n).fill(0));\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i + len <= n; i++) {\n      const j = i + len - 1;\n      cost[i][j] = Infinity;\n      for (let k = i; k < j; k++) {\n        const merge = p[i] * p[k+1] * p[j+1];\n        cost[i][j] = Math.min(cost[i][j], cost[i][k] + cost[k+1][j] + merge);\n      }\n    }\n  }\n  return cost[0][n-1];\n}\nconsole.log(chainCost([10,30,5,60]));",
-    "go": "package main\nimport \"fmt\"\n\nfunc chainCost(p []int64) int64 {\n    n := len(p)-1\n    cost := make([][]int64, n)\n    for i := range cost { cost[i] = make([]int64, n) }\n    for length := 2; length <= n; length++ {\n        for i := 0; i+length <= n; i++ {\n            j := i+length-1\n            for k := i; k < j; k++ {\n                total := cost[i][k]+cost[k+1][j]+p[i]*p[k+1]*p[j+1]\n                if k == i || total < cost[i][j] { cost[i][j] = total }\n            }\n        }\n    }\n    return cost[0][n-1]\n}\nfunc main() { fmt.Println(chainCost([]int64{10,30,5,60})) }",
-    "rust": "fn chain_cost(p: &[u64]) -> u64 {\n    let n = p.len()-1;\n    let mut cost = vec![vec![0; n]; n];\n    for len in 2..=n {\n        for i in 0..=n-len {\n            let j = i+len-1;\n            let best = (i..j).map(|k| {\n                cost[i][k] + cost[k+1][j] + p[i]*p[k+1]*p[j+1]\n            }).min().expect(\"at least two matrices\");\n            cost[i][j] = best;\n        }\n    }\n    cost[0][n-1]\n}\nfn main() { println!(\"{}\", chain_cost(&[10,30,5,60])); }"
+    "python": "def matrix_chain(p):\n    \"\"\"Return (min_multiplications, optimal_parenthesisation) for dimensions p[0..n].\"\"\"\n    n = len(p) - 1\n    dp = [[0] * n for _ in range(n)]\n    split = [[0] * n for _ in range(n)]\n\n    # Fill intervals by increasing length so subintervals are ready.\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            best = float('inf')\n            best_k = i\n            for k in range(i, j):\n                cost = dp[i][k] + dp[k + 1][j] + p[i] * p[k + 1] * p[j + 1]\n                if cost < best:\n                    best = cost\n                    best_k = k\n            dp[i][j] = best\n            split[i][j] = best_k\n\n    def build(i, j):\n        if i == j:\n            return f'A{i + 1}'\n        k = split[i][j]\n        return f'({build(i, k)}{build(k + 1, j)})'\n\n    return dp[0][n - 1], build(0, n - 1)\n\nfor dims in ([30, 35, 15, 5, 10, 20, 25], [10, 30, 5, 60]):\n    cost, expr = matrix_chain(dims)\n    print(cost, expr)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring buildParens(const vector<vector<int>>& split, int i, int j) {\n    if (i == j) return \"A\" + to_string(i + 1);\n    int k = split[i][j];\n    return \"(\" + buildParens(split, i, k) + buildParens(split, k + 1, j) + \")\";\n}\n\n// Returns {minMultiplications, optimalParenthesisation} for dimensions p[0..n].\npair<long long, string> matrixChain(const vector<long long>& p) {\n    int n = (int)p.size() - 1;\n    vector<vector<long long>> dp(n, vector<long long>(n, 0));\n    vector<vector<int>> split(n, vector<int>(n, 0));\n\n    // Iterate by increasing interval length so shorter subproblems exist.\n    for (int len = 2; len <= n; ++len) {\n        for (int i = 0; i + len <= n; ++i) {\n            int j = i + len - 1;\n            dp[i][j] = LLONG_MAX;\n            for (int k = i; k < j; ++k) {\n                long long cost = dp[i][k] + dp[k + 1][j] + p[i] * p[k + 1] * p[j + 1];\n                if (cost < dp[i][j]) {\n                    dp[i][j] = cost;\n                    split[i][j] = k;\n                }\n            }\n        }\n    }\n    return {dp[0][n - 1], buildParens(split, 0, n - 1)};\n}\n\nint main() {\n    for (const auto& dims : vector<vector<long long>>{{30, 35, 15, 5, 10, 20, 25}, {10, 30, 5, 60}}) {\n        auto [cost, expr] = matrixChain(dims);\n        cout << cost << ' ' << expr << '\\n';\n    }\n}\n",
+    "java": "public class Main {\n    static String buildParens(int[][] split, int i, int j) {\n        if (i == j) return \"A\" + (i + 1);\n        int k = split[i][j];\n        return \"(\" + buildParens(split, i, k) + buildParens(split, k + 1, j) + \")\";\n    }\n\n    static void solve(long[] p) {\n        int n = p.length - 1;\n        long[][] dp = new long[n][n];\n        int[][] split = new int[n][n];\n\n        // Fill by increasing interval length.\n        for (int len = 2; len <= n; len++) {\n            for (int i = 0; i + len <= n; i++) {\n                int j = i + len - 1;\n                dp[i][j] = Long.MAX_VALUE;\n                for (int k = i; k < j; k++) {\n                    long cost = dp[i][k] + dp[k + 1][j] + p[i] * p[k + 1] * p[j + 1];\n                    if (cost < dp[i][j]) {\n                        dp[i][j] = cost;\n                        split[i][j] = k;\n                    }\n                }\n            }\n        }\n        System.out.println(dp[0][n - 1] + \" \" + buildParens(split, 0, n - 1));\n    }\n\n    public static void main(String[] args) {\n        solve(new long[]{30, 35, 15, 5, 10, 20, 25});\n        solve(new long[]{10, 30, 5, 60});\n    }\n}\n",
+    "javascript": "function buildParens(split, i, j) {\n  if (i === j) return `A${i + 1}`;\n  const k = split[i][j];\n  return `(${buildParens(split, i, k)}${buildParens(split, k + 1, j)})`;\n}\n\n// Returns [minMultiplications, optimalParenthesisation] for dimensions p[0..n].\nfunction matrixChain(p) {\n  const n = p.length - 1;\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n  const split = Array.from({ length: n }, () => new Int32Array(n));\n\n  // Fill by increasing interval length so shorter subproblems are solved.\n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i + len <= n; i++) {\n      const j = i + len - 1;\n      dp[i][j] = Infinity;\n      for (let k = i; k < j; k++) {\n        const cost = dp[i][k] + dp[k + 1][j] + p[i] * p[k + 1] * p[j + 1];\n        if (cost < dp[i][j]) {\n          dp[i][j] = cost;\n          split[i][j] = k;\n        }\n      }\n    }\n  }\n  return [dp[0][n - 1], buildParens(split, 0, n - 1)];\n}\n\nfor (const dims of [[30, 35, 15, 5, 10, 20, 25], [10, 30, 5, 60]]) {\n  const [cost, expr] = matrixChain(dims);\n  console.log(cost, expr);\n}\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"strconv\"\n)\n\nfunc buildParens(split [][]int, i, j int) string {\n\tif i == j {\n\t\treturn \"A\" + strconv.Itoa(i+1)\n\t}\n\tk := split[i][j]\n\treturn \"(\" + buildParens(split, i, k) + buildParens(split, k+1, j) + \")\"\n}\n\n// matrixChain returns the minimum scalar multiplications and optimal parenthesisation.\nfunc matrixChain(p []int64) (int64, string) {\n\tn := len(p) - 1\n\tdp := make([][]int64, n)\n\tsplit := make([][]int, n)\n\tfor i := range dp {\n\t\tdp[i] = make([]int64, n)\n\t\tsplit[i] = make([]int, n)\n\t}\n\tfor length := 2; length <= n; length++ {\n\t\tfor i := 0; i+length <= n; i++ {\n\t\t\tj := i + length - 1\n\t\t\tdp[i][j] = math.MaxInt64\n\t\t\tfor k := i; k < j; k++ {\n\t\t\t\tcost := dp[i][k] + dp[k+1][j] + p[i]*p[k+1]*p[j+1]\n\t\t\t\tif cost < dp[i][j] {\n\t\t\t\t\tdp[i][j] = cost\n\t\t\t\t\tsplit[i][j] = k\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[0][n-1], buildParens(split, 0, n-1)\n}\n\nfunc main() {\n\tfor _, dims := range [][]int64{{30, 35, 15, 5, 10, 20, 25}, {10, 30, 5, 60}} {\n\t\tcost, expr := matrixChain(dims)\n\t\tfmt.Println(cost, expr)\n\t}\n}\n",
+    "rust": "fn build_parens(split: &[Vec<usize>], i: usize, j: usize) -> String {\n    if i == j {\n        return format!(\"A{}\", i + 1);\n    }\n    let k = split[i][j];\n    format!(\"({}{})\", build_parens(split, i, k), build_parens(split, k + 1, j))\n}\n\n/// Returns (min_multiplications, optimal_parenthesisation) for dimensions `p[0..=n]`.\nfn matrix_chain(p: &[u64]) -> (u64, String) {\n    let n = p.len() - 1;\n    let mut dp = vec![vec![0u64; n]; n];\n    let mut split = vec![vec![0usize; n]; n];\n\n    // Solve strictly shorter intervals before longer ones.\n    for len in 2..=n {\n        for i in 0..=n - len {\n            let j = i + len - 1;\n            dp[i][j] = u64::MAX;\n            for k in i..j {\n                let cost = dp[i][k] + dp[k + 1][j] + p[i] * p[k + 1] * p[j + 1];\n                if cost < dp[i][j] {\n                    dp[i][j] = cost;\n                    split[i][j] = k;\n                }\n            }\n        }\n    }\n    (dp[0][n - 1], build_parens(&split, 0, n - 1))\n}\n\nfn main() {\n    for dims in [&[30, 35, 15, 5, 10, 20, 25][..], &[10, 30, 5, 60][..]] {\n        let (cost, expr) = matrix_chain(dims);\n        println!(\"{} {}\", cost, expr);\n    }\n}\n"
   },
   "langNotes": {
-    "python": "min over a generator inspects all splits without allocating a list.",
-    "cpp": "Store the dimensions themselves as long long to widen the first multiplication.",
-    "java": "Multiplying three int dimensions would overflow before assignment to a long.",
-    "javascript": "Number needs every candidate cost to fit the exact integer range.",
-    "go": "Initialise the minimum on the first split so a zero-filled cell cannot beat every positive cost.",
-    "rust": "An exclusive i..j range enumerates exactly the legal last splits."
+    "python": "For small `n`, `@functools.cache` on top-down `solve(i, j)` avoids worrying about loop order; bottom-up is faster for `n ≈ 500`.",
+    "cpp": "Store `p` as `vector<long long>` so `p[i] * p[k + 1] * p[j + 1]` widens to 64 bits before multiplying.",
+    "java": "Make `p` a `long[]` (not `int[]`), otherwise three `int` dimensions overflow before assignment to `long`.",
+    "javascript": "Switch `dp` and `p` to `BigInt` if dimension products can exceed `Number.MAX_SAFE_INTEGER` (9 × 10^15).",
+    "go": "Use `math.MaxInt64` as the initial sentinel (and never add directly to it without checking).",
+    "rust": "The half-open range `i..j` enumerates every legal split point cleanly with zero off-by-one arithmetic."
   },
   "pitfalls": [
-    "Counting p.length as the number of matrices reads past the last dimension.",
-    "Using p[k] for the shared dimension confuses the split matrix with its column dimension.",
-    "Filling by left endpoint alone can read a longer right subproblem before computing it.",
-    "Choosing the cheapest immediate product ignores the dimensions and cost of later products."
+    "Iterating `i` from `0..n` and `j` from `i..n` reads `dp[k + 1][j]` before it has been computed; iterate by increasing interval length `len` (or `i` descending, `j` ascending).",
+    "Using `p[k]` instead of `p[k + 1]` for the shared inner dimension confuses matrix `k`'s row count with its column count.",
+    "Setting `n = len(p)` instead of `len(p) - 1` reads past the end of the dimension array.",
+    "Multiplying three 32-bit dimensions overflows silently before storing into a 64-bit cost table.",
+    "Greedily multiplying the cheapest adjacent pair first fails because a slightly costlier local product can eliminate a huge shared dimension for every later step."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "4.3 Matrix Chain Multiplication - Dynamic Programming",
       "by": "Abdul Bari",
-      "part": "Work the competing parenthesisations before following the diagonal-by-diagonal table fill.",
+      "part": "Full video: trace the competing parenthesisations and the diagonal-by-diagonal cost and split tables",
       "url": "https://www.youtube.com/watch?v=prx1psByp7U"
     },
     {
       "kind": "watch",
       "title": "DP III: Parenthesization, Edit Distance, Knapsack",
       "by": "MIT OpenCourseWare",
-      "part": "Use the parenthesization segment to derive the guess for the last multiplication and count subproblems.",
+      "part": "First third (Parenthesization): derive the last-multiplication guess and O(n³) subproblem analysis",
       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
     },
     {
       "kind": "read",
       "title": "Range DP",
       "by": "USACO Guide",
-      "part": "Trace the split in Slimes and replace its interval-sum merge cost with the three-dimension product.",
+      "part": "Gold module: compare the interval-DP template on Slimes and general range-splitting recurrences",
       "url": "https://usaco.guide/gold/dp-ranges"
     },
     {
       "kind": "read",
       "title": "Educational DP Contest: Slimes",
       "by": "AtCoder",
-      "part": "Use the first sample to draw each possible last merge and identify its two untouched subintervals.",
+      "part": "Work through Sample 1 by drawing all possible last merges and comparing the two subintervals",
       "url": "https://atcoder.jp/contests/dp/tasks/dp_n"
     }
   ],
@@ -91,8 +96,20 @@
       "difficulty": "medium"
     },
     {
+      "title": "Minimum Cost to Cut a Stick",
+      "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
       "title": "Burst Balloons",
       "url": "https://leetcode.com/problems/burst-balloons/",
+      "site": "LeetCode",
+      "difficulty": "hard"
+    },
+    {
+      "title": "Strange Printer",
+      "url": "https://leetcode.com/problems/strange-printer/",
       "site": "LeetCode",
       "difficulty": "hard"
     }
@@ -100,6 +117,7 @@
   "related": [
     "lcs",
     "knapsack-01",
-    "bitmask-dp"
+    "bitmask-dp",
+    "fibonacci-dp"
   ]
 }

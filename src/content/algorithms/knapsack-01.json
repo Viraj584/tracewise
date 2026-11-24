@@ -1,77 +1,100 @@
 {
   "id": "knapsack-01",
-  "summary": "Choose a subset of items of maximum total value under a weight limit, with each item available at most once.",
-  "intuition": "Place the current item beside a table built from earlier items. At capacity c, you can keep the old answer or reserve the item's weight and use the old answer for the remaining space. Reading capacities from large to small keeps that smaller cell on the previous item's row even when both rows share one array.",
+  "summary": "Maximises total value from indivisible items under a weight budget—with each item used at most once—using an O(nW) dynamic programming table or a single reverse-scanned O(W) row.",
+  "intuition": "Ranking items by value-per-weight fails when items cannot be split because taking one high-ratio item can leave awkward leftover capacity. Instead, consider items one by one and record the best value achievable for every capacity from 0 to W: for item i you either skip it (keeping the previous row's answer) or take it (adding its value to the previous row's best at capacity c − w_i). When you only need the maximum value, you can overwrite a single 1D array in place by scanning capacity from W down to w_i so cell c − w_i still holds the previous item's value and each item is counted at most once.",
   "whenToUse": [
-    "Each object has one integer weight and a value, and splitting an object is forbidden.",
-    "The total weight may be below capacity and selecting nothing is allowed.",
-    "Capacity W is small enough for O(nW) updates even though enumerating 2ⁿ subsets is impractical."
+    "Each item has an integer weight and value and can be chosen either 0 or 1 times (indivisible choices).",
+    "The product n · W is at most ~10^7–10^8 (for example n ≤ 1000, W ≤ 10^5), making O(nW) fast while 2^n is impossible.",
+    "Subset-sum, equal-partition, and target-sum problems reduce directly to 0/1 knapsack.",
+    "When W ≤ 10^9 is huge but the sum of all item values V ≤ 10^5, invert the DP to store minimum weight for each value."
   ],
   "steps": [
-    "Set best[c] to zero for every capacity from 0 through W, representing the empty selection.",
-    "Take the next item of weight w and value v. Scan capacity c from W down to w inclusive.",
-    "At each c, compare best[c] with v + best[c − w]. Keep the larger value.",
-    "For items (2, 3), (3, 4), (4, 5) and limit 5, the second item combines with the first for value 7.",
-    "Read best[W] after processing all items. To recover the chosen objects, retain decisions by item as well as capacity."
+    "For the O(W)-space value-only form, allocate an array dp[0..W] filled with zeros (representing the empty selection).",
+    "For each item (w, v), iterate capacity c downward from W to w inclusive.",
+    "Update dp[c] = max(dp[c], dp[c − w] + v); iterating downward guarantees dp[c − w] has not yet included the current item.",
+    "After processing all items, dp[W] holds the maximum total value achievable within capacity W.",
+    "To also recover which items were chosen, keep the full 2D table dp[0..n][0..W] where row i considers the first i items.",
+    "Backtrack from (i = n, c = W): whenever dp[i][c] != dp[i − 1][c], record item i − 1 and subtract its weight from c before decrementing i."
   ],
   "complexity": {
+    "best": "O(nW)",
+    "average": "O(nW)",
     "worst": "O(nW)",
-    "space": "O(W)",
-    "note": "Weights and capacity are nonnegative integers. Time is pseudopolynomial in capacity. Values and their sums must fit the chosen numeric type."
+    "space": "O(W) for max value, O(nW) for item reconstruction",
+    "note": "Pseudopolynomial in capacity W (exponential in the bit-length of W). Assumes nonnegative integer weights."
   },
   "code": {
-    "python": "def knapsack(items, limit):\n    best = [0] * (limit + 1)\n    for weight, value in items:\n        # Smaller capacities still describe earlier items.\n        for c in range(limit, weight - 1, -1):\n            best[c] = max(best[c], best[c - weight] + value)\n    return best[limit]\n\nprint(knapsack([(2, 3), (3, 4), (4, 5)], 5))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nlong long knapsack(const vector<pair<int,int>>& items, int limit) {\n    vector<long long> best(limit+1);\n    for (auto [weight, value] : items)\n        for (int c = limit; c >= weight; --c)\n            best[c] = max(best[c], best[c-weight] + value);\n    return best[limit];\n}\nint main() {\n    cout << knapsack({{2,3},{3,4},{4,5}}, 5) << '\\n';\n}",
-    "java": "public class Main {\n    static long knapsack(int[][] items, int limit) {\n        long[] best = new long[limit+1];\n        for (int[] item : items) {\n            int weight = item[0], value = item[1];\n            for (int c = limit; c >= weight; c--)\n                best[c] = Math.max(best[c], best[c-weight] + value);\n        }\n        return best[limit];\n    }\n    public static void main(String[] args) {\n        int[][] items = {{2,3},{3,4},{4,5}};\n        System.out.println(knapsack(items, 5));\n    }\n}",
-    "javascript": "function knapsack(items, limit) {\n  const best = Array(limit + 1).fill(0);\n  for (const [weight, value] of items) {\n    for (let c = limit; c >= weight; c--) {\n      best[c] = Math.max(best[c], best[c-weight] + value);\n    }\n  }\n  return best[limit];\n}\nconsole.log(knapsack([[2,3],[3,4],[4,5]], 5));",
-    "go": "package main\nimport \"fmt\"\n\ntype Item struct { weight, value int }\n\nfunc knapsack(items []Item, limit int) int {\n    best := make([]int, limit+1)\n    for _, item := range items {\n        for c := limit; c >= item.weight; c-- {\n            take := best[c-item.weight] + item.value\n            if take > best[c] { best[c] = take }\n        }\n    }\n    return best[limit]\n}\nfunc main() {\n    fmt.Println(knapsack([]Item{{2,3},{3,4},{4,5}}, 5))\n}",
-    "rust": "fn knapsack(items: &[(usize, i64)], limit: usize) -> i64 {\n    let mut best = vec![0; limit+1];\n    for &(weight, value) in items {\n        for c in (weight..=limit).rev() {\n            best[c] = best[c].max(best[c-weight] + value);\n        }\n    }\n    best[limit]\n}\nfn main() {\n    println!(\"{}\", knapsack(&[(2,3),(3,4),(4,5)], 5));\n}"
+    "python": "def knapsack_value(items, capacity):\n    \"\"\"O(W)-space 0/1 knapsack returning maximum total value.\"\"\"\n    dp = [0] * (capacity + 1)\n    for w, v in items:\n        # Reverse scan keeps dp[c - w] on the previous item's layer.\n        for c in range(capacity, w - 1, -1):\n            cand = dp[c - w] + v\n            if cand > dp[c]:\n                dp[c] = cand\n    return dp[capacity]\n\ndef knapsack_reconstruct(items, capacity):\n    \"\"\"O(nW)-space 0/1 knapsack returning (max_value, chosen_indices).\"\"\"\n    n = len(items)\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n    for i, (w, v) in enumerate(items, 1):\n        for c in range(capacity + 1):\n            dp[i][c] = dp[i - 1][c]\n            if c >= w and dp[i - 1][c - w] + v > dp[i][c]:\n                dp[i][c] = dp[i - 1][c - w] + v\n    chosen = []\n    c = capacity\n    for i in range(n, 0, -1):\n        if dp[i][c] != dp[i - 1][c]:\n            chosen.append(i - 1)\n            c -= items[i - 1][0]\n    chosen.reverse()\n    return dp[n][capacity], chosen\n\n# Greedy by value/weight picks item 0 (7,15) and stalls at 21; DP finds 22 via items 1 and 2.\nitems = [(7, 15), (5, 10), (6, 12), (4, 6), (3, 5), (2, 3)]\ncap = 11\nval, picked = knapsack_reconstruct(items, cap)\nprint(knapsack_value(items, cap), val)\nprint(*picked)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// O(W)-space 0/1 knapsack returning maximum total value.\nlong long knapsackValue(const vector<pair<int, int>>& items, int capacity) {\n    vector<long long> dp(capacity + 1, 0);\n    for (auto [w, v] : items) {\n        // Reverse scan ensures each item is used at most once.\n        for (int c = capacity; c >= w; --c) {\n            dp[c] = max(dp[c], dp[c - w] + v);\n        }\n    }\n    return dp[capacity];\n}\n\n// O(nW)-space 0/1 knapsack returning {maxValue, chosenIndices}.\npair<long long, vector<int>> knapsackReconstruct(const vector<pair<int, int>>& items, int capacity) {\n    int n = (int)items.size();\n    vector<vector<long long>> dp(n + 1, vector<long long>(capacity + 1, 0));\n    for (int i = 1; i <= n; ++i) {\n        auto [w, v] = items[i - 1];\n        for (int c = 0; c <= capacity; ++c) {\n            dp[i][c] = dp[i - 1][c];\n            if (c >= w) dp[i][c] = max(dp[i][c], dp[i - 1][c - w] + v);\n        }\n    }\n    vector<int> chosen;\n    int c = capacity;\n    for (int i = n; i >= 1; --i) {\n        if (dp[i][c] != dp[i - 1][c]) {\n            chosen.push_back(i - 1);\n            c -= items[i - 1].first;\n        }\n    }\n    reverse(chosen.begin(), chosen.end());\n    return {dp[n][capacity], chosen};\n}\n\nint main() {\n    // Greedy picks (7,15) first and gets 21; DP chooses items 1 and 2 for 22.\n    vector<pair<int, int>> items = {{7, 15}, {5, 10}, {6, 12}, {4, 6}, {3, 5}, {2, 3}};\n    int cap = 11;\n    auto [val, picked] = knapsackReconstruct(items, cap);\n    cout << knapsackValue(items, cap) << ' ' << val << '\\n';\n    for (size_t i = 0; i < picked.size(); ++i) cout << (i ? \" \" : \"\") << picked[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    // O(W)-space 0/1 knapsack returning maximum total value.\n    static long knapsackValue(int[][] items, int capacity) {\n        long[] dp = new long[capacity + 1];\n        for (int[] item : items) {\n            int w = item[0], v = item[1];\n            // Reverse scan keeps dp[c - w] on the previous item's layer.\n            for (int c = capacity; c >= w; c--) {\n                dp[c] = Math.max(dp[c], dp[c - w] + v);\n            }\n        }\n        return dp[capacity];\n    }\n\n    // O(nW)-space 0/1 knapsack filling chosen item indices.\n    static long knapsackReconstruct(int[][] items, int capacity, List<Integer> chosen) {\n        int n = items.length;\n        long[][] dp = new long[n + 1][capacity + 1];\n        for (int i = 1; i <= n; i++) {\n            int w = items[i - 1][0], v = items[i - 1][1];\n            for (int c = 0; c <= capacity; c++) {\n                dp[i][c] = dp[i - 1][c];\n                if (c >= w) dp[i][c] = Math.max(dp[i][c], dp[i - 1][c - w] + v);\n            }\n        }\n        int c = capacity;\n        for (int i = n; i >= 1; i--) {\n            if (dp[i][c] != dp[i - 1][c]) {\n                chosen.add(i - 1);\n                c -= items[i - 1][0];\n            }\n        }\n        Collections.reverse(chosen);\n        return dp[n][capacity];\n    }\n\n    public static void main(String[] args) {\n        int[][] items = {{7, 15}, {5, 10}, {6, 12}, {4, 6}, {3, 5}, {2, 3}};\n        int cap = 11;\n        List<Integer> picked = new ArrayList<>();\n        long val = knapsackReconstruct(items, cap, picked);\n        System.out.println(knapsackValue(items, cap) + \" \" + val);\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < picked.size(); i++) {\n            if (i > 0) out.append(' ');\n            out.append(picked.get(i));\n        }\n        System.out.println(out);\n    }\n}\n",
+    "javascript": "// O(W)-space 0/1 knapsack returning maximum total value.\nfunction knapsackValue(items, capacity) {\n  const dp = new Array(capacity + 1).fill(0);\n  for (const [w, v] of items) {\n    // Reverse scan guarantees each item is used at most once.\n    for (let c = capacity; c >= w; c--) {\n      const cand = dp[c - w] + v;\n      if (cand > dp[c]) dp[c] = cand;\n    }\n  }\n  return dp[capacity];\n}\n\n// O(nW)-space 0/1 knapsack returning [maxValue, chosenIndices].\nfunction knapsackReconstruct(items, capacity) {\n  const n = items.length;\n  const dp = Array.from({ length: n + 1 }, () => new Array(capacity + 1).fill(0));\n  for (let i = 1; i <= n; i++) {\n    const [w, v] = items[i - 1];\n    for (let c = 0; c <= capacity; c++) {\n      dp[i][c] = dp[i - 1][c];\n      if (c >= w && dp[i - 1][c - w] + v > dp[i][c]) {\n        dp[i][c] = dp[i - 1][c - w] + v;\n      }\n    }\n  }\n  const chosen = [];\n  let c = capacity;\n  for (let i = n; i >= 1; i--) {\n    if (dp[i][c] !== dp[i - 1][c]) {\n      chosen.push(i - 1);\n      c -= items[i - 1][0];\n    }\n  }\n  chosen.reverse();\n  return [dp[n][capacity], chosen];\n}\n\nconst items = [[7, 15], [5, 10], [6, 12], [4, 6], [3, 5], [2, 3]];\nconst cap = 11;\nconst [val, picked] = knapsackReconstruct(items, cap);\nconsole.log(knapsackValue(items, cap), val);\nconsole.log(picked.join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype Item struct{ weight, value int }\n\n// knapsackValue solves 0/1 knapsack in O(W) space.\nfunc knapsackValue(items []Item, capacity int) int64 {\n\tdp := make([]int64, capacity+1)\n\tfor _, it := range items {\n\t\t// Reverse scan ensures each item is considered at most once.\n\t\tfor c := capacity; c >= it.weight; c-- {\n\t\t\tif cand := dp[c-it.weight] + int64(it.value); cand > dp[c] {\n\t\t\t\tdp[c] = cand\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[capacity]\n}\n\n// knapsackReconstruct solves 0/1 knapsack and returns the chosen item indices.\nfunc knapsackReconstruct(items []Item, capacity int) (int64, []int) {\n\tn := len(items)\n\tdp := make([][]int64, n+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int64, capacity+1)\n\t}\n\tfor i := 1; i <= n; i++ {\n\t\tw, v := items[i-1].weight, int64(items[i-1].value)\n\t\tfor c := 0; c <= capacity; c++ {\n\t\t\tdp[i][c] = dp[i-1][c]\n\t\t\tif c >= w && dp[i-1][c-w]+v > dp[i][c] {\n\t\t\t\tdp[i][c] = dp[i-1][c-w] + v\n\t\t\t}\n\t\t}\n\t}\n\tvar chosen []int\n\tc := capacity\n\tfor i := n; i >= 1; i-- {\n\t\tif dp[i][c] != dp[i-1][c] {\n\t\t\tchosen = append(chosen, i-1)\n\t\t\tc -= items[i-1].weight\n\t\t}\n\t}\n\tfor l, r := 0, len(chosen)-1; l < r; l, r = l+1, r-1 {\n\t\tchosen[l], chosen[r] = chosen[r], chosen[l]\n\t}\n\treturn dp[n][capacity], chosen\n}\n\nfunc main() {\n\titems := []Item{{7, 15}, {5, 10}, {6, 12}, {4, 6}, {3, 5}, {2, 3}}\n\tcapLimit := 11\n\tval, picked := knapsackReconstruct(items, capLimit)\n\tfmt.Println(knapsackValue(items, capLimit), val)\n\tparts := make([]string, len(picked))\n\tfor i, idx := range picked {\n\t\tparts[i] = strconv.Itoa(idx)\n\t}\n\tfmt.Println(strings.Join(parts, \" \"))\n}\n",
+    "rust": "/// O(W)-space 0/1 knapsack returning the maximum total value.\nfn knapsack_value(items: &[(usize, i64)], capacity: usize) -> i64 {\n    let mut dp = vec![0i64; capacity + 1];\n    for &(w, v) in items {\n        // Reverse scan keeps dp[c - w] on the previous item's layer.\n        for c in (w..=capacity).rev() {\n            dp[c] = dp[c].max(dp[c - w] + v);\n        }\n    }\n    dp[capacity]\n}\n\n/// O(nW)-space 0/1 knapsack returning (max_value, chosen_indices).\nfn knapsack_reconstruct(items: &[(usize, i64)], capacity: usize) -> (i64, Vec<usize>) {\n    let n = items.len();\n    let mut dp = vec![vec![0i64; capacity + 1]; n + 1];\n    for i in 1..=n {\n        let (w, v) = items[i - 1];\n        for c in 0..=capacity {\n            dp[i][c] = dp[i - 1][c];\n            if c >= w {\n                dp[i][c] = dp[i][c].max(dp[i - 1][c - w] + v);\n            }\n        }\n    }\n    let mut chosen = Vec::new();\n    let mut c = capacity;\n    for i in (1..=n).rev() {\n        if dp[i][c] != dp[i - 1][c] {\n            chosen.push(i - 1);\n            c -= items[i - 1].0;\n        }\n    }\n    chosen.reverse();\n    (dp[n][capacity], chosen)\n}\n\nfn main() {\n    let items = [(7, 15), (5, 10), (6, 12), (4, 6), (3, 5), (2, 3)];\n    let cap = 11;\n    let (val, picked) = knapsack_reconstruct(&items, cap);\n    println!(\"{} {}\", knapsack_value(&items, cap), val);\n    let out: Vec<String> = picked.iter().map(usize::to_string).collect();\n    println!(\"{}\", out.join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "range(limit, weight - 1, -1) includes the exact-fit capacity.",
-    "cpp": "A signed capacity counter terminates safely even for weight zero.",
-    "java": "Use long[] when total value can exceed Integer.MAX_VALUE.",
-    "javascript": "Destructure item pairs to keep weights separate from values.",
-    "go": "A struct with named fields makes the meaning of both integers explicit.",
-    "rust": "An inclusive reversed range avoids decrementing a usize below zero."
+    "python": "`range(capacity, w - 1, -1)` includes `c == w`; using `[[0]*(W+1)]*(n+1)` would alias every row.",
+    "cpp": "Use a signed `int` for the reverse loop counter `c` because an unsigned loop `c >= 0` wraps around when `w == 0`.",
+    "java": "Store DP totals in `long[]` when values can sum past `Integer.MAX_VALUE` (2.1 × 10^9).",
+    "javascript": "Allocate 2D rows with `Array.from({ length: n + 1 }, () => ...)` rather than `.fill(new Array(...))`.",
+    "go": "A named `Item` struct avoids mixing up weight and value indices in nested loops.",
+    "rust": "Iterating `(w..=capacity).rev()` avoids `usize` underflow even when `w == 0` or `w > capacity`."
   },
   "pitfalls": [
-    "Scanning upward allows one (2, 3) item to fill capacity 4 twice.",
-    "Starting the update only when c > w skips the exact-fit case.",
-    "Zero-initialising every capacity is correct for an at-most limit. Exact fill needs unreachable markers.",
-    "Ranking items by value per unit weight can discard the best indivisible combination."
+    "Scanning capacity upward (`c = w..W`) in the 1D array silently turns 0/1 knapsack into unbounded knapsack, reusing the same item multiple times.",
+    "Writing `c > w` instead of `c >= w` skips items that fit the exact capacity.",
+    "Ranking items by value/weight ratio works for fractional knapsack, not 0/1 indivisible items.",
+    "Initialising every `dp[c]` to `0` models 'weight at most W'; if the problem requires exact weight W, initialise `dp[1..W]` to `-infinity`.",
+    "Forgetting to check `w <= capacity` before indexing causes out-of-bounds errors when an item is heavier than the knapsack."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Knapsack Problem",
       "by": "CP-Algorithms",
-      "part": "Read the 0-1 transition and the invariant immediately before the update of f[j].",
+      "part": "Read the 0-1 knapsack formulation, the reverse-loop invariant, and the bounded-knapsack binary-splitting extension",
       "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
     },
     {
       "kind": "watch",
       "title": "4.5 0/1 Knapsack - Two Methods - Dynamic Programming",
       "by": "Abdul Bari",
-      "part": "Follow the inclusion and exclusion choices, then trace the same choices in the table.",
+      "part": "Full video: follow the include/exclude decision tree and the 2D table construction plus traceback",
       "url": "https://www.youtube.com/watch?v=nLmhmB6NzcM"
     },
     {
       "kind": "watch",
       "title": "DP III: Parenthesization, Edit Distance, Knapsack",
       "by": "MIT OpenCourseWare",
-      "part": "Use the knapsack segment at the end to distinguish polynomial input length from numeric capacity.",
+      "part": "Knapsack section (final third): why O(nW) is pseudopolynomial rather than polynomial in input size",
       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
     },
     {
       "kind": "read",
-      "title": "Competitive Programmer’s Handbook",
+      "title": "Competitive Programmer's Handbook",
       "by": "Antti Laaksonen",
-      "part": "Read the knapsack section on possible subset sums and trace the descending one-row optimisation.",
+      "part": "Chapter 7 (Knapsack problems): subset-sum DP and the 1D reverse-scan space reduction",
       "url": "https://cses.fi/book/book.pdf"
     }
   ],
   "practice": [
+    {
+      "title": "Partition Equal Subset Sum",
+      "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Target Sum",
+      "url": "https://leetcode.com/problems/target-sum/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Ones and Zeroes",
+      "url": "https://leetcode.com/problems/ones-and-zeroes/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
     {
       "title": "Knapsack 1",
       "url": "https://atcoder.jp/contests/dp/tasks/dp_d",
@@ -85,12 +108,6 @@
       "difficulty": "medium"
     },
     {
-      "title": "Partition Equal Subset Sum",
-      "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
-      "site": "LeetCode",
-      "difficulty": "medium"
-    },
-    {
       "title": "Knapsack 2",
       "url": "https://atcoder.jp/contests/dp/tasks/dp_e",
       "site": "AtCoder",
@@ -100,6 +117,7 @@
   "related": [
     "coin-change",
     "bitmask-dp",
-    "fibonacci-dp"
+    "fibonacci-dp",
+    "matrix-chain"
   ]
 }

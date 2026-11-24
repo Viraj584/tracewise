@@ -1,74 +1,79 @@
 {
   "id": "sqrt-decomposition",
-  "summary": "Divides indices into blocks to balance local scans with block work, or to order offline queries in Mo's algorithm.",
-  "intuition": "With blocks of B elements, a range sum needs at most two partial blocks and about n/B whole-block totals. Choosing B near √n balances those costs. Distinct counts are harder to combine because the same value can appear in two blocks. Mo's algorithm instead keeps one frequency table and orders the queries so nearby windows share most of their work.",
+  "summary": "Splits an array or query set into blocks of size √n so online range queries run in O(√n) and offline Mo's queries run in O((n + q)√n).",
+  "intuition": "Splitting an array of length n into blocks of size B ≈ √n lets an online query visit at most 2B boundary elements plus n/B precomputed whole-block summaries, balancing both parts at O(√n). Some queries — like counting distinct values in a range — cannot be merged easily across blocks, so Mo's algorithm applies the same √n idea to the queries instead. Group offline queries by which block of size √n contains their left endpoint, and sort within each block by the right endpoint. Moving a single sliding window [curL, curR) through that order makes the left pointer move at most √n per query and the right pointer sweep across the array at most once per block.",
   "whenToUse": [
-    "Range aggregates have cheap block summaries or cheap point updates to one block.",
-    "All queries are known in advance, and adding or removing one endpoint is easier than merging summaries.",
-    "For roughly n queries, O(n√n) endpoint moves fit the budget while rescanning every range does not."
+    "All range queries are known offline on a static array with n, q ≤ 2 × 10^5, and O((n + q)√n) fits the time limit.",
+    "Extending or shrinking a window by one element is O(1) (distinct count, frequency-squared sums, mode tricks), whereas merging two segment-tree halves is hard or impossible.",
+    "You need quick-to-code online point/range updates and range queries where O(√n) per operation is fast enough (n, q ≤ 10^5).",
+    "You need heavy-light or frequency thresholding (elements appearing > √n times vs ≤ √n times) to split a problem into two cheap cases."
   ],
   "steps": [
-    "For an online range sum, store each block's sum. Scan partial ends, add whole blocks, and update one block by the difference on assignment.",
-    "For the offline distinct-count example, attach an original index to each half-open query [l,r). Sort by floor(l/B), then by r within each group.",
-    "Start with an empty window [0,0). Expand toward both requested ends before shrinking so each removal targets an active element.",
-    "On addition, a frequency moving from zero to one creates a distinct value. On removal, a frequency moving from one to zero deletes one.",
-    "Store the current distinct count at the original query index. For [1,2,1,3,2], windows [1,4), [0,3), [3,5) contain 3, 2 and 2 distinct values."
+    "Choose block size B = max(1, floor(√n)) and attach each half-open query [l, r) to its original index so answers can be restored in input order.",
+    "Sort the query indices by left block b = floor(l / B); within each block, sort by r ascending on even blocks and r descending on odd blocks (the serpentine order cuts right-pointer movement roughly in half).",
+    "Initialize an empty active window [curL, curR) = [0, 0), a frequency table filled with zeros, and the running distinct count to zero.",
+    "For each query [l, r) in sorted order, expand the window before shrinking it: decrement curL while curL > l adding each newly entered index, then increment curR while curR < r adding each newly entered index.",
+    "Shrink the window to match [l, r): increment curL while curL < l removing each departed index, then decrement curR while curR > r removing each departed index.",
+    "On adding index i, increment distinct if freq[a[i]] transitions from 0 to 1; on removing index i, decrement distinct if freq[a[i]] transitions from 1 to 0. Record distinct at ans[originalIndex]."
   ],
   "complexity": {
-    "worst": "O(q log q + qB + n⌈n/B⌉) offline",
-    "space": "O(q + U)",
-    "note": "The example uses dense values in [0,U), constant-time endpoint updates and B≈√n. Online block sums instead take O(n) build, O(B+n/B) query and O(1) point assignment with the original values stored."
+    "best": "O(q log q + n)",
+    "average": "O(q log q + (n + q)√n)",
+    "worst": "O(q log q + qB + n⌈n / B⌉)",
+    "space": "O(n + q + U)",
+    "note": "With B ≈ n / √q (or √n when n ≈ q) and O(1) add/remove, Mo's algorithm performs O((n + q)√n) pointer steps. U is the value universe size after coordinate compression. Online block decomposition takes O(n) build and O(√n) query."
   },
   "code": {
-    "python": "from math import isqrt\n\ndef distinct(a, queries):\n    block = max(1, isqrt(len(a)))\n    order = sorted(range(len(queries)), key=lambda j: (queries[j][0]//block, queries[j][1]))\n    freq = [0] * (max(a, default=-1)+1)\n    ans = [0] * len(queries)\n    left = right = kinds = 0\n    def change(i, delta):\n        nonlocal kinds\n        x = a[i]\n        kinds -= freq[x] > 0\n        freq[x] += delta\n        kinds += freq[x] > 0\n    for j in order:\n        l, r = queries[j]\n        while left > l:\n            left -= 1\n            change(left, 1)\n        while right < r:\n            change(right, 1)\n            right += 1\n        while left < l:\n            change(left, -1)\n            left += 1\n        while right > r:\n            right -= 1\n            change(right, -1)\n        ans[j] = kinds  # restore input order\n    return ans\n\nprint(*distinct([1,2,1,3,2], [(1,4),(0,3),(3,5)]))",
-    "cpp": "#include <algorithm>\n#include <cmath>\n#include <iostream>\n#include <numeric>\n#include <vector>\nusing namespace std;\nvector<int> distinct(const vector<int>& a,const vector<pair<int,int>>& q) {\n    int block=max(1,int(sqrt(a.size()))), largest=0;\n    for (int x:a) largest=max(largest,x);\n    vector<int> freq(largest+1), order(q.size()), ans(q.size());\n    iota(order.begin(),order.end(),0);\n    auto key=[&](int j){return pair{q[j].first/block,q[j].second};};\n    sort(order.begin(),order.end(),[&](int i,int j){return key(i)<key(j);});\n    int left=0,right=0,kinds=0;\n    auto change=[&](int i,int d){\n        int& f=freq[a[i]];\n        kinds-=f>0; f+=d; kinds+=f>0;\n    };\n    for (int j:order) {\n        auto [l,r]=q[j];\n        while (left>l) change(--left,1);\n        while (right<r) change(right++,1);\n        while (left<l) change(left++,-1);\n        while (right>r) change(--right,-1);\n        ans[j]=kinds; // original order\n    }\n    return ans;\n}\nint main() {\n    auto ans=distinct({1,2,1,3,2},{{1,4},{0,3},{3,5}});\n    for (size_t i=0;i<ans.size();++i) cout << (i?\" \":\"\") << ans[i];\n    cout << '\\n';\n}",
-    "java": "import java.util.*;\npublic class Main {\n    static int[] distinct(int[] a,int[][] q) {\n        int block=Math.max(1,(int)Math.sqrt(a.length));\n        Integer[] order=new Integer[q.length];\n        for (int j=0;j<q.length;j++) order[j]=j;\n        Arrays.sort(order,Comparator.<Integer>comparingInt(j->q[j][0]/block)\n                                    .thenComparingInt(j->q[j][1]));\n        class Window {\n            int kinds;\n            int[] freq=new int[Arrays.stream(a).max().orElse(0)+1];\n            void change(int i,int d) {\n                int x=a[i];\n                if (freq[x]>0) kinds--;\n                freq[x]+=d;\n                if (freq[x]>0) kinds++;\n            }\n        }\n        var window=new Window();\n        int left=0,right=0;\n        int[] ans=new int[q.length];\n        for (int j:order) {\n            int l=q[j][0],r=q[j][1];\n            while (left>l) window.change(--left,1);\n            while (right<r) window.change(right++,1);\n            while (left<l) window.change(left++,-1);\n            while (right>r) window.change(--right,-1);\n            ans[j]=window.kinds; // original order\n        }\n        return ans;\n    }\n    public static void main(String[] args) {\n        var line=new StringJoiner(\" \");\n        for (int x:distinct(new int[]{1,2,1,3,2},new int[][]{{1,4},{0,3},{3,5}}))\n            line.add(Integer.toString(x));\n        System.out.println(line);\n    }\n}",
-    "javascript": "function distinct(a,q) {\n  const block=Math.max(1,Math.floor(Math.sqrt(a.length)));\n  const order=q.map((_,i)=>i);\n  order.sort((i,j)=>Math.floor(q[i][0]/block)-Math.floor(q[j][0]/block) || q[i][1]-q[j][1]);\n  const freq=Array(a.reduce((m,x)=>Math.max(m,x),0)+1).fill(0);\n  const ans=Array(q.length);\n  let left=0,right=0,kinds=0;\n  function change(i,d) {\n    const x=a[i];\n    kinds-=Number(freq[x]>0);\n    freq[x]+=d;\n    kinds+=Number(freq[x]>0);\n  }\n  for (const j of order) {\n    const [l,r]=q[j];\n    while (left>l) change(--left,1);\n    while (right<r) change(right++,1);\n    while (left<l) change(left++,-1);\n    while (right>r) change(--right,-1);\n    ans[j]=kinds; // restore input order\n  }\n  return ans;\n}\nconsole.log(distinct([1,2,1,3,2],[[1,4],[0,3],[3,5]]).join(' '));",
-    "go": "package main\nimport (\"fmt\"; \"math\"; \"sort\")\nfunc distinct(a []int,q [][2]int) []int {\n    block:=max(1,int(math.Sqrt(float64(len(a)))))\n    order,ans:=make([]int,len(q)),make([]int,len(q))\n    for i:=range order { order[i]=i }\n    sort.Slice(order,func(i,j int) bool {\n        x,y:=q[order[i]],q[order[j]]\n        if x[0]/block!=y[0]/block { return x[0]/block<y[0]/block }\n        return x[1]<y[1]\n    })\n    largest:=0\n    for _,x:=range a { largest=max(largest,x) }\n    freq:=make([]int,largest+1)\n    left,right,kinds:=0,0,0\n    change:=func(i,d int) {\n        x:=a[i]\n        if freq[x]>0 { kinds-- }\n        freq[x]+=d\n        if freq[x]>0 { kinds++ }\n    }\n    for _,j:=range order {\n        l,r:=q[j][0],q[j][1]\n        for left>l { left--; change(left,1) }\n        for right<r { change(right,1); right++ }\n        for left<l { change(left,-1); left++ }\n        for right>r { right--; change(right,-1) }\n        ans[j]=kinds // original order\n    }\n    return ans\n}\nfunc main() {\n    for i,x:=range distinct([]int{1,2,1,3,2},[][2]int{{1,4},{0,3},{3,5}}) {\n        if i>0 { fmt.Print(\" \") }; fmt.Print(x)\n    }\n    fmt.Println()\n}",
-    "rust": "fn distinct(a: &[usize],q: &[(usize,usize)]) -> Vec<usize> {\n    let block=((a.len() as f64).sqrt() as usize).max(1);\n    let mut order: Vec<_>=(0..q.len()).collect();\n    order.sort_unstable_by_key(|&j| (q[j].0/block,q[j].1));\n    let mut freq=vec![0i32;a.iter().copied().max().unwrap_or(0)+1];\n    let mut ans=vec![0;q.len()];\n    let (mut left,mut right,mut kinds)=(0,0,0usize);\n    let mut change=|i:usize,d:i32,kinds:&mut usize| {\n        let f=&mut freq[a[i]];\n        *kinds-=(*f>0) as usize;\n        *f+=d;\n        *kinds+=(*f>0) as usize;\n    };\n    for j in order {\n        let (l,r)=q[j];\n        while left>l { left-=1; change(left,1,&mut kinds); }\n        while right<r { change(right,1,&mut kinds); right+=1; }\n        while left<l { change(left,-1,&mut kinds); left+=1; }\n        while right>r { right-=1; change(right,-1,&mut kinds); }\n        ans[j]=kinds; // restore input order\n    }\n    ans\n}\nfn main() {\n    let ans=distinct(&[1,2,1,3,2],&[(1,4),(0,3),(3,5)]);\n    println!(\"{}\",ans.iter().map(usize::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+    "python": "from math import isqrt\n\ndef mos_distinct(a, queries):\n    \"\"\"Offline distinct-value counts on half-open intervals [l, r) via Mo's algorithm.\"\"\"\n    n, q = len(a), len(queries)\n    block = max(1, isqrt(n))\n    # Serpentine order: alternate r direction per block to halve right-pointer travel.\n    order = sorted(\n        range(q),\n        key=lambda j: (queries[j][0] // block,\n                       queries[j][1] if (queries[j][0] // block) % 2 == 0 else -queries[j][1]),\n    )\n    freq = [0] * (max(a, default=0) + 1)\n    ans = [0] * q\n    cur_l = cur_r = distinct = 0\n\n    def add(idx):\n        nonlocal distinct\n        x = a[idx]\n        if freq[x] == 0:\n            distinct += 1\n        freq[x] += 1\n\n    def remove(idx):\n        nonlocal distinct\n        x = a[idx]\n        freq[x] -= 1\n        if freq[x] == 0:\n            distinct -= 1\n\n    for j in order:\n        l, r = queries[j]\n        # Always expand before shrinking so cur_l never overtakes cur_r.\n        while cur_l > l:\n            cur_l -= 1\n            add(cur_l)\n        while cur_r < r:\n            add(cur_r)\n            cur_r += 1\n        while cur_l < l:\n            remove(cur_l)\n            cur_l += 1\n        while cur_r > r:\n            cur_r -= 1\n            remove(cur_r)\n        ans[j] = distinct  # store at original query index\n    return ans\n\na = [1, 2, 1, 3, 2, 4, 1, 3, 5]\nqueries = [(1, 4), (0, 3), (3, 6), (2, 3), (0, 9), (4, 8)]\nprint(*mos_distinct(a, queries))  # 3 2 3 1 5 4\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Offline distinct-value counts on half-open intervals [l, r) via Mo's algorithm.\nvector<int> mosDistinct(const vector<int>& a, const vector<pair<int, int>>& queries) {\n    int n = (int)a.size(), q = (int)queries.size();\n    int block = max(1, (int)sqrt(n));\n    vector<int> order(q), ans(q);\n    iota(order.begin(), order.end(), 0);\n    // Serpentine order: alternate r direction per block to halve right-pointer travel.\n    sort(order.begin(), order.end(), [&](int i, int j) {\n        int bi = queries[i].first / block, bj = queries[j].first / block;\n        if (bi != bj) return bi < bj;\n        return (bi & 1) ? (queries[i].second > queries[j].second)\n                        : (queries[i].second < queries[j].second);\n    });\n\n    int maxVal = a.empty() ? 0 : *max_element(a.begin(), a.end());\n    vector<int> freq(maxVal + 1, 0);\n    int curL = 0, curR = 0, distinct = 0;\n    auto add = [&](int idx) { if (freq[a[idx]]++ == 0) ++distinct; };\n    auto remove = [&](int idx) { if (--freq[a[idx]] == 0) --distinct; };\n\n    for (int j : order) {\n        auto [l, r] = queries[j];\n        // Always expand before shrinking so curL never overtakes curR.\n        while (curL > l) add(--curL);\n        while (curR < r) add(curR++);\n        while (curL < l) remove(curL++);\n        while (curR > r) remove(--curR);\n        ans[j] = distinct; // store at original query index\n    }\n    return ans;\n}\n\nint main() {\n    vector<int> a = {1, 2, 1, 3, 2, 4, 1, 3, 5};\n    vector<pair<int, int>> queries = {{1, 4}, {0, 3}, {3, 6}, {2, 3}, {0, 9}, {4, 8}};\n    auto ans = mosDistinct(a, queries);\n    for (size_t i = 0; i < ans.size(); ++i)\n        cout << (i ? \" \" : \"\") << ans[i];\n    cout << '\\n'; // 3 2 3 1 5 4\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    // Offline distinct-value counts on half-open intervals [l, r) via Mo's algorithm.\n    static int[] mosDistinct(int[] a, int[][] queries) {\n        int n = a.length, q = queries.length;\n        int block = Math.max(1, (int) Math.sqrt(n));\n        Integer[] order = new Integer[q];\n        for (int j = 0; j < q; j++) order[j] = j;\n        // Serpentine order: alternate r direction per block to halve right-pointer travel.\n        Arrays.sort(order, (i, j) -> {\n            int bi = queries[i][0] / block, bj = queries[j][0] / block;\n            if (bi != bj) return Integer.compare(bi, bj);\n            return (bi & 1) == 1\n                ? Integer.compare(queries[j][1], queries[i][1])\n                : Integer.compare(queries[i][1], queries[j][1]);\n        });\n\n        int maxVal = 0;\n        for (int x : a) maxVal = Math.max(maxVal, x);\n        int[] freq = new int[maxVal + 1];\n        int[] ans = new int[q];\n        int curL = 0, curR = 0, distinct = 0;\n\n        for (int j : order) {\n            int l = queries[j][0], r = queries[j][1];\n            // Always expand before shrinking so curL never overtakes curR.\n            while (curL > l) { if (freq[a[--curL]]++ == 0) distinct++; }\n            while (curR < r) { if (freq[a[curR++]]++ == 0) distinct++; }\n            while (curL < l) { if (--freq[a[curL++]] == 0) distinct--; }\n            while (curR > r) { if (--freq[a[--curR]] == 0) distinct--; }\n            ans[j] = distinct; // store at original query index\n        }\n        return ans;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1, 2, 1, 3, 2, 4, 1, 3, 5};\n        int[][] queries = {{1, 4}, {0, 3}, {3, 6}, {2, 3}, {0, 9}, {4, 8}};\n        int[] ans = mosDistinct(a, queries);\n        for (int i = 0; i < ans.length; i++)\n            System.out.print((i == 0 ? \"\" : \" \") + ans[i]);\n        System.out.println(); // 3 2 3 1 5 4\n    }\n}\n",
+    "javascript": "// Offline distinct-value counts on half-open intervals [l, r) via Mo's algorithm.\nfunction mosDistinct(a, queries) {\n  const n = a.length, q = queries.length;\n  const block = Math.max(1, Math.floor(Math.sqrt(n)));\n  const order = Array.from({ length: q }, (_, i) => i);\n  // Serpentine order: alternate r direction per block to halve right-pointer travel.\n  order.sort((i, j) => {\n    const bi = Math.floor(queries[i][0] / block);\n    const bj = Math.floor(queries[j][0] / block);\n    if (bi !== bj) return bi - bj;\n    return (bi & 1) ? queries[j][1] - queries[i][1] : queries[i][1] - queries[j][1];\n  });\n\n  let maxVal = 0;\n  for (const x of a) if (x > maxVal) maxVal = x;\n  const freq = new Int32Array(maxVal + 1);\n  const ans = new Array(q);\n  let curL = 0, curR = 0, distinct = 0;\n\n  const add = (idx) => { if (freq[a[idx]]++ === 0) distinct++; };\n  const remove = (idx) => { if (--freq[a[idx]] === 0) distinct--; };\n\n  for (const j of order) {\n    const [l, r] = queries[j];\n    // Always expand before shrinking so curL never overtakes curR.\n    while (curL > l) add(--curL);\n    while (curR < r) add(curR++);\n    while (curL < l) remove(curL++);\n    while (curR > r) remove(--curR);\n    ans[j] = distinct; // store at original query index\n  }\n  return ans;\n}\n\nconst a = [1, 2, 1, 3, 2, 4, 1, 3, 5];\nconst queries = [[1, 4], [0, 3], [3, 6], [2, 3], [0, 9], [4, 8]];\nconsole.log(mosDistinct(a, queries).join(' ')); // 3 2 3 1 5 4\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"sort\"\n)\n\n// mosDistinct answers offline distinct-value counts on half-open [l, r) via Mo's algorithm.\nfunc mosDistinct(a []int, queries [][2]int) []int {\n\tn, q := len(a), len(queries)\n\tblock := max(1, int(math.Sqrt(float64(n))))\n\torder := make([]int, q)\n\tfor i := range order {\n\t\torder[i] = i\n\t}\n\t// Serpentine order: alternate r direction per block to halve right-pointer travel.\n\tsort.Slice(order, func(i, j int) bool {\n\t\tx, y := queries[order[i]], queries[order[j]]\n\t\tbx, by := x[0]/block, y[0]/block\n\t\tif bx != by {\n\t\t\treturn bx < by\n\t\t}\n\t\tif bx%2 == 1 {\n\t\t\treturn x[1] > y[1]\n\t\t}\n\t\treturn x[1] < y[1]\n\t})\n\n\tmaxVal := 0\n\tfor _, x := range a {\n\t\tmaxVal = max(maxVal, x)\n\t}\n\tfreq := make([]int, maxVal+1)\n\tans := make([]int, q)\n\tcurL, curR, distinct := 0, 0, 0\n\tadd := func(idx int) {\n\t\tif freq[a[idx]] == 0 {\n\t\t\tdistinct++\n\t\t}\n\t\tfreq[a[idx]]++\n\t}\n\tremove := func(idx int) {\n\t\tfreq[a[idx]]--\n\t\tif freq[a[idx]] == 0 {\n\t\t\tdistinct--\n\t\t}\n\t}\n\n\tfor _, j := range order {\n\t\tl, r := queries[j][0], queries[j][1]\n\t\t// Always expand before shrinking so curL never overtakes curR.\n\t\tfor curL > l {\n\t\t\tcurL--\n\t\t\tadd(curL)\n\t\t}\n\t\tfor curR < r {\n\t\t\tadd(curR)\n\t\t\tcurR++\n\t\t}\n\t\tfor curL < l {\n\t\t\tremove(curL)\n\t\t\tcurL++\n\t\t}\n\t\tfor curR > r {\n\t\t\tcurR--\n\t\t\tremove(curR)\n\t\t}\n\t\tans[j] = distinct // store at original query index\n\t}\n\treturn ans\n}\n\nfunc main() {\n\ta := []int{1, 2, 1, 3, 2, 4, 1, 3, 5}\n\tqueries := [][2]int{{1, 4}, {0, 3}, {3, 6}, {2, 3}, {0, 9}, {4, 8}}\n\tans := mosDistinct(a, queries)\n\tfor i, x := range ans {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(x)\n\t}\n\tfmt.Println() // 3 2 3 1 5 4\n}\n",
+    "rust": "/// Offline distinct-value counts on half-open intervals [l, r) via Mo's algorithm.\nfn mos_distinct(a: &[usize], queries: &[(usize, usize)]) -> Vec<usize> {\n    let block = ((a.len() as f64).sqrt() as usize).max(1);\n    let mut order: Vec<usize> = (0..queries.len()).collect();\n    // Serpentine order: alternate r direction per block to halve right-pointer travel.\n    order.sort_unstable_by_key(|&j| {\n        let (l, r) = queries[j];\n        let b = l / block;\n        (b, if b % 2 == 0 { r as isize } else { -(r as isize) })\n    });\n\n    let max_val = a.iter().copied().max().unwrap_or(0);\n    let mut freq = vec![0usize; max_val + 1];\n    let mut ans = vec![0usize; queries.len()];\n    let (mut cur_l, mut cur_r, mut distinct) = (0usize, 0usize, 0usize);\n\n    for j in order {\n        let (l, r) = queries[j];\n        // Always expand before shrinking so cur_l never overtakes cur_r.\n        while cur_l > l {\n            cur_l -= 1;\n            let x = a[cur_l];\n            if freq[x] == 0 { distinct += 1; }\n            freq[x] += 1;\n        }\n        while cur_r < r {\n            let x = a[cur_r];\n            if freq[x] == 0 { distinct += 1; }\n            freq[x] += 1;\n            cur_r += 1;\n        }\n        while cur_l < l {\n            let x = a[cur_l];\n            freq[x] -= 1;\n            if freq[x] == 0 { distinct -= 1; }\n            cur_l += 1;\n        }\n        while cur_r > r {\n            cur_r -= 1;\n            let x = a[cur_r];\n            freq[x] -= 1;\n            if freq[x] == 0 { distinct -= 1; }\n        }\n        ans[j] = distinct; // store at original query index\n    }\n    ans\n}\n\nfn main() {\n    let a = [1, 2, 1, 3, 2, 4, 1, 3, 5];\n    let queries = [(1, 4), (0, 3), (3, 6), (2, 3), (0, 9), (4, 8)];\n    let ans = mos_distinct(&a, &queries);\n    let out: Vec<String> = ans.iter().map(usize::to_string).collect();\n    println!(\"{}\", out.join(\" \")); // 3 2 3 1 5 4\n}\n"
   },
   "langNotes": {
-    "python": "nonlocal lets the update helper adjust the window's distinct count.",
-    "cpp": "A reference to the frequency slot lets each endpoint move update a single counter.",
-    "java": "A local class groups mutable window state without boxing the frequencies.",
-    "javascript": "Sort query indices with a numeric comparator and retain the original query array.",
-    "go": "sort.Slice compares positions in the order slice, so dereference the query IDs first.",
-    "rust": "Pass the distinct count to the mutable closure so it is available when recording each answer."
+    "python": "For large `n, q = 10^5` in Python, inline `add`/`remove` inside the query loop to avoid ~10^7 function-call overheads.",
+    "cpp": "For tight time limits, coordinate-compress values into `[0, n)` and consider Hilbert-curve ordering for even fewer cache misses than serpentine blocks.",
+    "java": "Store queries in parallel `int[]` arrays or a tiny record/class and keep `freq` as a primitive `int[]` instead of `HashMap<Integer, Integer>`.",
+    "javascript": "`Int32Array` for `freq` avoids dynamic object hashing during tight pointer loops.",
+    "go": "In `sort.Slice`, remember that `i` and `j` are indices into `order`, so look up `queries[order[i]]` rather than `queries[i]`.",
+    "rust": "Half-open `[l, r)` lets `cur_l` and `cur_r` stay `usize` starting at `0`, avoiding signed-index conversions."
   },
   "pitfalls": [
-    "Emitting answers in processing order permutes the user's queries.",
-    "Shrinking first when the old and new windows are disjoint can remove values that were never added.",
-    "A frequency table indexed by raw negative or billion-sized values needs coordinate compression first.",
-    "Classic Mo ordering assumes static data. Intervening updates change the meaning of a previously computed window."
+    "Printing answers in Mo's sorted execution order instead of writing `ans[originalIdx]` scrambles the caller's query responses.",
+    "Shrinking the window before expanding it when consecutive queries are disjoint lets `curL > curR` and removes elements that were never added, corrupting `freq`.",
+    "Indexing `freq[a[i]]` directly when values are negative or up to 10^9 blows up memory; coordinate-compress `a` into `[0, n)` first.",
+    "Using a `HashMap` instead of an array for `freq` adds a large constant factor that often causes Time Limit Exceeded on O(n√n) constraints.",
+    "Applying plain Mo's algorithm to a problem with interleaved point updates without adding a time dimension (Mo's with updates, O(n^(5/3))) gives wrong answers."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Sqrt Decomposition",
-      "url": "https://cp-algorithms.com/data_structures/sqrt_decomposition.html",
-      "part": "Trace the complete-block and tail sums, then follow the four pointer moves in Mo's algorithm.",
-      "by": "CP-Algorithms"
+      "by": "CP-Algorithms",
+      "part": "Read both online block decomposition and the Mo's algorithm section, including the serpentine odd-even comparator trick",
+      "url": "https://cp-algorithms.com/data_structures/sqrt_decomposition.html"
     },
     {
       "kind": "read",
       "title": "Square Root Decomposition",
-      "url": "https://usaco.guide/plat/sqrt",
-      "part": "Compare blocking array indices with reordering queries by their left blocks.",
-      "by": "USACO Guide"
+      "by": "USACO Guide",
+      "part": "Compare online block blocking, batching updates, and Mo's offline query ordering",
+      "url": "https://usaco.guide/plat/sqrt"
     },
     {
       "kind": "watch",
       "title": "Square Root Decomposition, Mo's Algorithm",
-      "url": "https://www.youtube.com/watch?v=BJhzd_VG61k",
-      "part": "Follow the cost balance for block size and the ordering of offline queries.",
-      "by": "Errichto Hard Algorithms"
+      "by": "Errichto Hard Algorithms",
+      "part": "Watch the √n trade-off derivation and why sorting queries by (l / B, r) bounds total pointer movement",
+      "url": "https://www.youtube.com/watch?v=BJhzd_VG61k"
     },
     {
       "kind": "watch",
       "title": "Mo's Algorithm: DQUERY from SPOJ",
-      "url": "https://www.youtube.com/watch?v=hqaRYgsLpUI",
-      "part": "Trace when a frequency change alters the number of distinct elements.",
-      "by": "Gaurav Sen"
+      "by": "Gaurav Sen",
+      "part": "Trace step by step how adding and removing one endpoint maintains the distinct count in O(1)",
+      "url": "https://www.youtube.com/watch?v=hqaRYgsLpUI"
     }
   ],
   "practice": [
@@ -91,6 +96,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "Little Elephant and Array",
+      "url": "https://codeforces.com/problemset/problem/220/B",
+      "site": "Codeforces",
+      "difficulty": "medium"
+    },
+    {
       "title": "Powerful array",
       "url": "https://codeforces.com/problemset/problem/86/D",
       "site": "Codeforces",
@@ -100,6 +111,7 @@
   "related": [
     "prefix-sums",
     "fenwick-tree",
+    "segment-tree",
     "sparse-table"
   ]
 }

@@ -1,80 +1,85 @@
 {
   "id": "dijkstra",
-  "summary": "Compute shortest distances from one source in a nonnegatively weighted graph by settling the cheapest tentative vertex first.",
-  "intuition": "Each tentative distance is the price of a route you already know. To beat the cheapest unsettled price, another route would first have to leave the settled region at an equal or greater price, then somehow get cheaper. Nonnegative edges rule that out, so the cheapest vertex can be finalised.",
+  "summary": "Computes single-source shortest paths in a graph with nonnegative edge weights in O((V + E) log V) time using a binary min-heap and lazy stale-entry skipping.",
+  "intuition": "Every distance stored in `dist[v]` is the length of the best known route to `v` so far. Always settle the unsettled vertex `u` with the smallest tentative distance: any other route to `u` would first have to leave the settled region at distance >= `dist[u]` and then cross more edges, and because every edge weight is nonnegative it can never get shorter. Rather than supporting expensive decrease-key updates inside a heap, push a new `(newDist, v)` pair whenever a shorter path is found and discard outdated heap pops whose distance exceeds `dist[u]`. Tracking `parent[v]` on every successful relaxation builds a full shortest-path tree.",
   "whenToUse": [
-    "Roads or delays have different nonnegative costs and many destinations share one source.",
-    "The graph is dense or already stored as a matrix, making a linear scan for the next vertex practical.",
-    "For sparse adjacency lists, the same settling rule with a min-heap avoids scanning all vertices on each round."
+    "Edge weights are nonnegative (w >= 0, including zero-weight edges) and you need shortest distances or paths from one source (or multiple sources initialized to 0).",
+    "Graphs are sparse with V, E ≤ 2 × 10^5, where binary-heap Dijkstra runs in O((V + E) log V) instead of O(V^2).",
+    "State-space shortest paths where edges carry costs, latencies, or bottlenecks (e.g., Dijkstra on `(node, coupons_left)` states).",
+    "Do not use if any edge has a negative weight—use Bellman-Ford or SPFA instead; if all weights are 1, plain BFS is faster."
   ],
   "steps": [
-    "Set the source price to zero and mark other distances unknown. In the matrix, −1 denotes a missing edge and 0 is a valid weight.",
-    "Among unsettled vertices with known distances, choose the vertex u with the smallest price. Stop if none remains.",
-    "Settle u and inspect its row. For each edge of weight w, replace dist[v] when dist[u] + w is cheaper or v has no price yet.",
-    "Repeat the selection. The direct price 7 for vertex 1 falls to 3 after settling vertex 2 at price 1.",
-    "Return the distances in vertex order, leaving unreachable entries at −1."
+    "Initialize dist[v] = INF and parent[v] = -1 for every vertex, set dist[source] = 0, and push (0, source) onto a min-heap keyed by distance.",
+    "While the heap is not empty, pop the pair (d, u) with the smallest distance d.",
+    "If d > dist[u], this heap entry is stale (a shorter path to u was already settled), so discard it and continue.",
+    "Otherwise u is settled: for each outgoing edge (v, w) from u, compute cand = d + w.",
+    "If cand < dist[v], update dist[v] = cand, set parent[v] = u, and push (cand, v) onto the min-heap.",
+    "After the heap empties, dist holds exact shortest distances (INF for unreachable vertices), and walking parent pointers from a reachable target back to source recovers a shortest path."
   ],
   "complexity": {
-    "worst": "O(V²)",
-    "space": "O(V)",
-    "note": "Auxiliary space excludes the V × V input matrix. With adjacency lists and a binary heap, lazy insertion takes O((V + E) log(V + E)) time."
+    "best": "O((V + E) log V)",
+    "average": "O((V + E) log V)",
+    "worst": "O((V + E) log V)",
+    "space": "O(V + E)",
+    "note": "Lazy insertion pushes at most E entries into the heap, so log(E) = O(log V) on simple graphs. On very dense graphs (E ≈ V^2), the O(V^2) linear-scan variant avoids the log factor."
   },
   "code": {
-    "python": "def distances(weight, source):\n    n = len(weight)\n    dist, settled = [-1] * n, [False] * n\n    dist[source] = 0\n    for _ in range(n):\n        u = min((i for i in range(n) if not settled[i] and dist[i] >= 0),\n                key=dist.__getitem__, default=None)\n        if u is None:\n            break\n        settled[u] = True\n        for v, w in enumerate(weight[u]):\n            if w >= 0 and (dist[v] < 0 or dist[u] + w < dist[v]):\n                dist[v] = dist[u] + w\n    return dist\n\nprint(*distances([[-1,7,1],[-1,-1,-1],[-1,2,-1]], 0))",
-    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<long long> distances(const vector<vector<int>>& w, int source) {\n    int n = w.size();\n    vector<long long> d(n, -1);\n    vector<bool> settled(n);\n    d[source] = 0;\n    for (int step = 0; step < n; ++step) {\n        int u = -1;\n        for (int i = 0; i < n; ++i)\n            if (!settled[i] && d[i] >= 0 && (u < 0 || d[i] < d[u])) u = i;\n        if (u < 0) break;\n        settled[u] = true;\n        for (int v = 0; v < n; ++v) {\n            if (w[u][v] < 0) continue;\n            auto price = d[u] + w[u][v];\n            if (d[v] < 0 || price < d[v]) d[v] = price;\n        }\n    }\n    return d;\n}\nint main() {\n    for (auto x : distances({{-1,7,1},{-1,-1,-1},{-1,2,-1}}, 0)) cout << x << ' ';\n    cout << '\\n';\n}",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static long[] distances(int[][] w, int source) {\n        int n = w.length;\n        long[] d = new long[n];\n        Arrays.fill(d, -1);\n        d[source] = 0;\n        boolean[] settled = new boolean[n];\n        for (int step = 0; step < n; step++) {\n            int u = -1;\n            for (int i = 0; i < n; i++)\n                if (!settled[i] && d[i] >= 0 && (u < 0 || d[i] < d[u])) u = i;\n            if (u < 0) break;\n            settled[u] = true;\n            for (int v = 0; v < n; v++) {\n                if (w[u][v] < 0) continue;\n                long price = d[u] + w[u][v];\n                if (d[v] < 0 || price < d[v]) d[v] = price;\n            }\n        }\n        return d;\n    }\n    public static void main(String[] args) {\n        int[][] w = {{-1,7,1},{-1,-1,-1},{-1,2,-1}};\n        for (long x : distances(w, 0)) System.out.print(x + \" \");\n        System.out.println();\n    }\n}",
-    "javascript": "function distances(weight, source) {\n  const n = weight.length;\n  const d = Array(n).fill(-1);\n  const settled = Array(n).fill(false);\n  d[source] = 0;\n  for (let step = 0; step < n; step++) {\n    let u = -1;\n    for (let i = 0; i < n; i++) {\n      if (!settled[i] && d[i] >= 0 && (u < 0 || d[i] < d[u])) u = i;\n    }\n    if (u < 0) break;\n    settled[u] = true;\n    weight[u].forEach((w, v) => {\n      if (w >= 0 && (d[v] < 0 || d[u] + w < d[v])) d[v] = d[u] + w;\n    });\n  }\n  return d;\n}\nconsole.log(distances([[-1,7,1],[-1,-1,-1],[-1,2,-1]], 0).join(' '));",
-    "go": "package main\nimport \"fmt\"\n\nfunc distances(w [][]int64, source int) []int64 {\n    d := make([]int64, len(w))\n    for i := range d { d[i] = -1 }\n    settled := make([]bool, len(w))\n    d[source] = 0\n    for range w {\n        u := -1\n        for i, price := range d {\n            if !settled[i] && price >= 0 && (u < 0 || price < d[u]) { u = i }\n        }\n        if u < 0 { break }\n        settled[u] = true\n        for v, cost := range w[u] {\n            if cost >= 0 && (d[v] < 0 || d[u]+cost < d[v]) {\n                d[v] = d[u]+cost\n            }\n        }\n    }\n    return d\n}\nfunc main() {\n    w := [][]int64{{-1,7,1},{-1,-1,-1},{-1,2,-1}}\n    for _, x := range distances(w, 0) { fmt.Print(x, \" \") }\n    fmt.Println()\n}",
-    "rust": "fn distances(w: &[Vec<i64>], source: usize) -> Vec<i64> {\n    let mut d = vec![-1; w.len()];\n    let mut settled = vec![false; w.len()];\n    d[source] = 0;\n    for _ in 0..w.len() {\n        let next = (0..w.len()).filter(|&i| !settled[i] && d[i] >= 0)\n                              .min_by_key(|&i| d[i]);\n        let Some(u) = next else { break };\n        settled[u] = true;\n        for (v, &cost) in w[u].iter().enumerate() {\n            if cost >= 0 && (d[v] < 0 || d[u] + cost < d[v]) {\n                d[v] = d[u] + cost;\n            }\n        }\n    }\n    d\n}\nfn main() {\n    let w = [vec![-1,7,1],vec![-1,-1,-1],vec![-1,2,-1]];\n    for x in distances(&w, 0) { print!(\"{} \", x); }\n    println!();\n}"
+    "python": "import heapq\nfrom math import inf\n\ndef dijkstra(graph, source):\n    \"\"\"Sparse Dijkstra with binary heap, stale-entry skip, and parent pointers.\"\"\"\n    n = len(graph)\n    dist = [inf] * n\n    parent = [-1] * n\n    dist[source] = 0\n    heap = [(0, source)]\n\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]:  # stale entry superseded by a shorter path\n            continue\n        for v, w in graph[u]:\n            cand = d + w\n            if cand < dist[v]:\n                dist[v] = cand\n                parent[v] = u\n                heapq.heappush(heap, (cand, v))\n    return dist, parent\n\ndef reconstruct_path(parent, target):\n    path = []\n    cur = target\n    while cur != -1:\n        path.append(cur)\n        cur = parent[cur]\n    return path[::-1]\n\n# 7-vertex weighted digraph: includes multiple relaxations, a 0-weight edge (4->3), and unreachable 6.\ngraph = [\n    [(1, 10), (2, 3)],\n    [(3, 2), (2, 1)],\n    [(1, 4), (3, 8), (4, 2)],\n    [(4, 7), (5, 3)],\n    [(3, 0), (5, 9)],\n    [],\n    [],\n]\ndist, parent = dijkstra(graph, 0)\nprint(*(-1 if d == inf else d for d in dist))\nprint(*reconstruct_path(parent, 5))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst long long INF = (1LL << 60);\n\npair<vector<long long>, vector<int>> dijkstra(const vector<vector<pair<int, int>>>& graph, int source) {\n    int n = (int)graph.size();\n    vector<long long> dist(n, INF);\n    vector<int> parent(n, -1);\n    using Entry = pair<long long, int>;\n    priority_queue<Entry, vector<Entry>, greater<Entry>> pq;\n\n    dist[source] = 0;\n    pq.push({0, source});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top();\n        pq.pop();\n        if (d > dist[u]) continue; // skip stale heap entry\n        for (auto [v, w] : graph[u]) {\n            long long cand = d + w;\n            if (cand < dist[v]) {\n                dist[v] = cand;\n                parent[v] = u;\n                pq.push({cand, v});\n            }\n        }\n    }\n    return {dist, parent};\n}\n\nvector<int> reconstructPath(const vector<int>& parent, int target) {\n    vector<int> path;\n    for (int cur = target; cur != -1; cur = parent[cur]) path.push_back(cur);\n    reverse(path.begin(), path.end());\n    return path;\n}\n\nint main() {\n    vector<vector<pair<int, int>>> graph = {\n        {{1, 10}, {2, 3}},\n        {{3, 2}, {2, 1}},\n        {{1, 4}, {3, 8}, {4, 2}},\n        {{4, 7}, {5, 3}},\n        {{3, 0}, {5, 9}},\n        {},\n        {}\n    };\n    auto [dist, parent] = dijkstra(graph, 0);\n    for (size_t i = 0; i < dist.size(); ++i)\n        cout << (i ? \" \" : \"\") << (dist[i] == INF ? -1 : dist[i]);\n    cout << '\\n';\n    auto path = reconstructPath(parent, 5);\n    for (size_t i = 0; i < path.size(); ++i)\n        cout << (i ? \" \" : \"\") << path[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static final long INF = 1L << 60;\n\n    static void runDijkstra(List<List<int[]>> graph, int source, int target) {\n        int n = graph.size();\n        long[] dist = new long[n];\n        int[] parent = new int[n];\n        Arrays.fill(dist, INF);\n        Arrays.fill(parent, -1);\n\n        PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(a -> a[0]));\n        dist[source] = 0;\n        pq.offer(new long[] {0, source});\n\n        while (!pq.isEmpty()) {\n            long[] top = pq.poll();\n            long d = top[0];\n            int u = (int) top[1];\n            if (d > dist[u]) continue; // skip stale entry\n            for (int[] edge : graph.get(u)) {\n                int v = edge[0], w = edge[1];\n                long cand = d + w;\n                if (cand < dist[v]) {\n                    dist[v] = cand;\n                    parent[v] = u;\n                    pq.offer(new long[] {cand, v});\n                }\n            }\n        }\n\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(dist[i] == INF ? -1 : dist[i]);\n        }\n        System.out.println(sb);\n\n        List<Integer> path = new ArrayList<>();\n        for (int cur = target; cur != -1; cur = parent[cur]) path.add(cur);\n        Collections.reverse(path);\n        sb.setLength(0);\n        for (int i = 0; i < path.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(path.get(i));\n        }\n        System.out.println(sb);\n    }\n\n    public static void main(String[] args) {\n        int[][][] raw = {\n            {{1, 10}, {2, 3}},\n            {{3, 2}, {2, 1}},\n            {{1, 4}, {3, 8}, {4, 2}},\n            {{4, 7}, {5, 3}},\n            {{3, 0}, {5, 9}},\n            {},\n            {}\n        };\n        List<List<int[]>> graph = new ArrayList<>();\n        for (int[][] edges : raw) graph.add(Arrays.asList(edges));\n        runDijkstra(graph, 0, 5);\n    }\n}\n",
+    "javascript": "class MinHeap {\n  constructor() { this.a = []; }\n  get size() { return this.a.length; }\n  push(item) {\n    const a = this.a;\n    a.push(item);\n    let i = a.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (a[p][0] <= a[i][0]) break;\n      [a[p], a[i]] = [a[i], a[p]];\n      i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length > 0) {\n      a[0] = last;\n      let i = 0;\n      while (true) {\n        let best = i, l = 2 * i + 1, r = l + 1;\n        if (l < a.length && a[l][0] < a[best][0]) best = l;\n        if (r < a.length && a[r][0] < a[best][0]) best = r;\n        if (best === i) break;\n        [a[i], a[best]] = [a[best], a[i]];\n        i = best;\n      }\n    }\n    return top;\n  }\n}\n\nfunction dijkstra(graph, source) {\n  const n = graph.length;\n  const dist = new Array(n).fill(Infinity);\n  const parent = new Array(n).fill(-1);\n  const pq = new MinHeap();\n  dist[source] = 0;\n  pq.push([0, source]);\n\n  while (pq.size > 0) {\n    const [d, u] = pq.pop();\n    if (d > dist[u]) continue; // skip stale heap entry\n    for (const [v, w] of graph[u]) {\n      const cand = d + w;\n      if (cand < dist[v]) {\n        dist[v] = cand;\n        parent[v] = u;\n        pq.push([cand, v]);\n      }\n    }\n  }\n  return { dist, parent };\n}\n\nfunction reconstructPath(parent, target) {\n  const path = [];\n  for (let cur = target; cur !== -1; cur = parent[cur]) path.push(cur);\n  return path.reverse();\n}\n\nconst graph = [\n  [[1, 10], [2, 3]],\n  [[3, 2], [2, 1]],\n  [[1, 4], [3, 8], [4, 2]],\n  [[4, 7], [5, 3]],\n  [[3, 0], [5, 9]],\n  [],\n  []\n];\nconst { dist, parent } = dijkstra(graph, 0);\nconsole.log(dist.map((d) => (d === Infinity ? -1 : d)).join(' '));\nconsole.log(reconstructPath(parent, 5).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n)\n\nconst inf = int64(1) << 60\n\ntype edge struct {\n\tto int\n\tw  int64\n}\n\ntype item struct {\n\tdist int64\n\tnode int\n}\n\ntype minHeap []item\n\nfunc (h minHeap) Len() int           { return len(h) }\nfunc (h minHeap) Less(i, j int) bool { return h[i].dist < h[j].dist }\nfunc (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *minHeap) Push(x any)        { *h = append(*h, x.(item)) }\nfunc (h *minHeap) Pop() any {\n\told := *h\n\tn := len(old)\n\tx := old[n-1]\n\t*h = old[:n-1]\n\treturn x\n}\n\nfunc dijkstra(graph [][]edge, source int) ([]int64, []int) {\n\tn := len(graph)\n\tdist := make([]int64, n)\n\tparent := make([]int, n)\n\tfor i := 0; i < n; i++ {\n\t\tdist[i] = inf\n\t\tparent[i] = -1\n\t}\n\tdist[source] = 0\n\tpq := &minHeap{{0, source}}\n\theap.Init(pq)\n\n\tfor pq.Len() > 0 {\n\t\ttop := heap.Pop(pq).(item)\n\t\tif top.dist > dist[top.node] { // discard stale entry\n\t\t\tcontinue\n\t\t}\n\t\tfor _, e := range graph[top.node] {\n\t\t\tcand := top.dist + e.w\n\t\t\tif cand < dist[e.to] {\n\t\t\t\tdist[e.to] = cand\n\t\t\t\tparent[e.to] = top.node\n\t\t\t\theap.Push(pq, item{cand, e.to})\n\t\t\t}\n\t\t}\n\t}\n\treturn dist, parent\n}\n\nfunc reconstructPath(parent []int, target int) []int {\n\tvar path []int\n\tfor cur := target; cur != -1; cur = parent[cur] {\n\t\tpath = append(path, cur)\n\t}\n\tfor i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {\n\t\tpath[i], path[j] = path[j], path[i]\n\t}\n\treturn path\n}\n\nfunc main() {\n\tgraph := [][]edge{\n\t\t{{1, 10}, {2, 3}},\n\t\t{{3, 2}, {2, 1}},\n\t\t{{1, 4}, {3, 8}, {4, 2}},\n\t\t{{4, 7}, {5, 3}},\n\t\t{{3, 0}, {5, 9}},\n\t\t{},\n\t\t{},\n\t}\n\tdist, parent := dijkstra(graph, 0)\n\tfor i, d := range dist {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tif d == inf {\n\t\t\tfmt.Print(-1)\n\t\t} else {\n\t\t\tfmt.Print(d)\n\t\t}\n\t}\n\tfmt.Println()\n\tpath := reconstructPath(parent, 5)\n\tfor i, v := range path {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(v)\n\t}\n\tfmt.Println()\n}\n",
+    "rust": "use std::cmp::Reverse;\nuse std::collections::BinaryHeap;\n\nconst INF: i64 = 1i64 << 60;\n\nfn dijkstra(graph: &[Vec<(usize, i64)>], source: usize) -> (Vec<i64>, Vec<Option<usize>>) {\n    let n = graph.len();\n    let mut dist = vec![INF; n];\n    let mut parent = vec![None; n];\n    let mut pq = BinaryHeap::new();\n\n    dist[source] = 0;\n    pq.push(Reverse((0i64, source)));\n    while let Some(Reverse((d, u))) = pq.pop() {\n        if d > dist[u] {\n            continue; // skip stale heap entry\n        }\n        for &(v, w) in &graph[u] {\n            let cand = d + w;\n            if cand < dist[v] {\n                dist[v] = cand;\n                parent[v] = Some(u);\n                pq.push(Reverse((cand, v)));\n            }\n        }\n    }\n    (dist, parent)\n}\n\nfn reconstruct_path(parent: &[Option<usize>], target: usize) -> Vec<usize> {\n    let mut path = Vec::new();\n    let mut cur = Some(target);\n    while let Some(u) = cur {\n        path.push(u);\n        cur = parent[u];\n    }\n    path.reverse();\n    path\n}\n\nfn main() {\n    let graph = [\n        vec![(1, 10), (2, 3)],\n        vec![(3, 2), (2, 1)],\n        vec![(1, 4), (3, 8), (4, 2)],\n        vec![(4, 7), (5, 3)],\n        vec![(3, 0), (5, 9)],\n        vec![],\n        vec![],\n    ];\n    let (dist, parent) = dijkstra(&graph, 0);\n    let dist_str: Vec<String> = dist.iter().map(|&d| if d == INF { -1 } else { d }.to_string()).collect();\n    println!(\"{}\", dist_str.join(\" \"));\n    let path = reconstruct_path(&parent, 5);\n    println!(\"{}\", path.iter().map(usize::to_string).collect::<Vec<_>>().join(\" \"));\n}\n"
   },
   "langNotes": {
-    "python": "min with default=None handles the moment only unreachable vertices remain.",
-    "cpp": "Use long long for route costs even when each individual edge fits in int.",
-    "java": "Adding an int weight to a long distance promotes the addition to long.",
-    "javascript": "Number represents integer sums exactly through Number.MAX_SAFE_INTEGER.",
-    "go": "Use int64 distances and check input bounds before adding costs.",
-    "rust": "min_by_key returns Option, naturally representing an empty frontier."
+    "python": "`heapq` is a min-heap by default; store `(distance, vertex)` tuples so distance breaks ties first.",
+    "cpp": "`std::priority_queue` is a max-heap by default—pass `greater<>` (or negate distances) to get a min-heap, and use `long long` for path sums.",
+    "java": "Use `Comparator.comparingLong(a -> a[0])` in `PriorityQueue<long[]>`—subtracting `(int)(a[0] - b[0])` overflows on large distances.",
+    "javascript": "JavaScript has no standard-library priority queue; implement a compact binary `MinHeap` rather than sorting an array on every step.",
+    "go": "Use `container/heap` by implementing the 5-method `heap.Interface` on a slice type; remember `Push`/`Pop` take pointer receivers.",
+    "rust": "`BinaryHeap` is a max-heap, so wrap tuples in `std::cmp::Reverse((dist, node))` to pop the smallest distance first."
   },
   "pitfalls": [
-    "Finalising a vertex when first discovered freezes the direct price 7 in the example.",
-    "Using zero for a missing edge loses legitimate zero-cost roads.",
-    "A negative edge invalidates the settling proof even in a graph with no negative cycle.",
-    "With a lazy heap, discard entries whose stored price exceeds the current distance before scanning their edges."
+    "Omitting the stale-entry check `if d > dist[u]: continue` re-expands already-settled vertices and degrades sparse Dijkstra to O(E^2) on adversarial graphs.",
+    "Running Dijkstra on a graph with negative edge weights produces wrong answers silently—even when there is no negative cycle.",
+    "Using 32-bit `int` for `dist` overflows when a path sums 10^5 edges of weight 10^9; always use 64-bit integers.",
+    "Marking vertices visited when pushed (as in BFS) instead of letting relaxations improve `dist[v]` freezes the first discovered route rather than the shortest one.",
+    "Writing `if d >= dist[u]: continue` instead of `>` discards the valid shortest pop itself because `dist[u]` already equals `d`."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Dijkstra's Shortest Path Algorithm | Graph Theory",
       "by": "WilliamFiset",
-      "part": "Track how relaxation changes a tentative distance and compare the heap selection with a full vertex scan.",
+      "part": "Watch the min-heap relaxation walkthrough, lazy deletion, and shortest-path reconstruction.",
       "url": "https://www.youtube.com/watch?v=pSqmAO-m7Lk"
-    },
-    {
-      "kind": "read",
-      "title": "Dijkstra Algorithm",
-      "by": "CP-Algorithms",
-      "part": "Follow the proof for the first unmarked vertex and the dense-graph implementation.",
-      "url": "https://cp-algorithms.com/graph/dijkstra.html"
     },
     {
       "kind": "read",
       "title": "Dijkstra on sparse graphs",
       "by": "CP-Algorithms",
-      "part": "Compare set and priority_queue implementations and locate the stale-entry check.",
+      "part": "Read the `priority_queue` implementation, the stale-entry skip, and the complexity proof.",
       "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html"
+    },
+    {
+      "kind": "read",
+      "title": "Dijkstra Algorithm",
+      "by": "CP-Algorithms",
+      "part": "Read the correctness proof by induction and when to switch to the O(V^2) dense variant.",
+      "url": "https://cp-algorithms.com/graph/dijkstra.html"
     },
     {
       "kind": "do",
       "title": "Single-source shortest paths",
       "by": "VisuAlgo",
-      "part": "Choose Dijkstra and trace a vertex whose tentative distance decreases after discovery.",
+      "part": "Select Dijkstra and step through a graph where a vertex's tentative distance drops twice.",
       "url": "https://visualgo.net/en/sssp"
     },
     {
       "kind": "read",
       "title": "Shortest paths",
       "by": "Princeton Algorithms",
-      "part": "Read edge relaxation and DijkstraSP's use of an indexed priority queue.",
+      "part": "Read edge relaxation and `DijkstraSP` with indexed priority queues.",
       "url": "https://algs4.cs.princeton.edu/44sp/"
     }
   ],
@@ -92,6 +97,12 @@
       "difficulty": "medium"
     },
     {
+      "title": "Path with Maximum Probability",
+      "url": "https://leetcode.com/problems/path-with-maximum-probability/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
       "title": "Path With Minimum Effort",
       "url": "https://leetcode.com/problems/path-with-minimum-effort/",
       "site": "LeetCode",
@@ -102,11 +113,19 @@
       "url": "https://cses.fi/problemset/task/1195",
       "site": "CSES",
       "difficulty": "hard"
+    },
+    {
+      "title": "Investigation",
+      "url": "https://cses.fi/problemset/task/1202",
+      "site": "CSES",
+      "difficulty": "hard"
     }
   ],
   "related": [
     "bfs",
     "binary-heap",
-    "bellman-ford"
+    "bellman-ford",
+    "a-star",
+    "prim"
   ]
 }

@@ -1,80 +1,78 @@
 {
   "id": "union-find",
-  "summary": "Maintains disjoint groups as they merge and answers whether two items currently belong to the same group.",
-  "intuition": "Give each group a representative that points to itself. Everyone else can reach that representative by following parent pointers, so merging groups takes just one new parent link between roots. Finding a representative is also a chance to shorten the route for future queries.",
+  "summary": "Maintains a partition of elements into disjoint sets, supporting near-O(1) merging and same-component queries via path compression and union by size.",
+  "intuition": "Represent every connected group as a rooted tree where each node stores only a pointer to its parent, and the root points to itself as the group's canonical ID. Merging two groups takes a single pointer assignment between their roots, and always attaching the smaller tree under the larger root guarantees tree height never exceeds log2(n). Even better, whenever `find` walks up to a root, path compression flattens the visited nodes to point directly closer to the root. Together, union by size and path compression push the amortized cost per operation down to the inverse Ackermann function α(n) — at most 4 for any input size that fits in the universe.",
   "whenToUse": [
-    "Undirected edges arrive one at a time and connectivity queries are interleaved with additions.",
-    "Kruskal's algorithm must decide whether an edge joins two different components.",
-    "Equivalence relations accumulate and you need component sizes or the number of remaining groups."
+    "Undirected edges arrive incrementally and you need to merge components, detect cycles, or check connectivity for n, m ≤ 10^6 in near-O(1) per op.",
+    "You are implementing Kruskal's Minimum Spanning Tree algorithm (sort edges by weight, unite endpoints if not yet connected).",
+    "You need to track component counts, component sizes, or equivalence classes (e.g., merging user accounts, grid islands, offline queries sorted by threshold).",
+    "Edges are only added (or if edges are only deleted offline, process the timeline in reverse so deletions become unions)."
   ],
   "steps": [
-    "Give each vertex its own parent pointer and set each root's size to one.",
-    "To find a root, follow parent links. During the walk, point each visited vertex to its grandparent to shorten its path.",
-    "To unite two vertices, find both roots. If they match, report that the merge changed nothing.",
-    "Attach the smaller root to the larger and add their sizes at the surviving root.",
-    "Unite (0,1), (2,3) and (1,2). A further union of (0,3) leaves their shared component size at four."
+    "Initialize parent[i] = i and size[i] = 1 for every element 0 <= i < n, and set the active component counter to n.",
+    "To find the representative root of x, walk parent links until parent[x] == x; along the way, compress the path (for example, pointing each visited node to its grandparent or directly to the root).",
+    "To test whether a and b belong to the same set, compare find(a) == find(b).",
+    "To unite a and b, first compute their roots ra = find(a) and rb = find(b); if ra == rb, they are already in the same component so return false immediately.",
+    "Otherwise ensure size[ra] >= size[rb] by swapping if needed, attach parent[rb] = ra, add size[rb] into size[ra], decrement the component count, and return true."
   ],
   "complexity": {
+    "best": "O(1)",
     "average": "O(α(n)) amortized per operation",
-    "worst": "O(log n) for one operation",
+    "worst": "O(log n) single operation, O(m · α(n)) for m operations",
     "space": "O(n)",
-    "note": "Union by size alone bounds tree height because an attached component at least doubles in size. Combining it with path halving gives the inverse-Ackermann amortized bound after O(n) initialization."
+    "note": "α(n) is the inverse Ackermann function (≤ 4 for n ≤ 10^80). Initialization takes O(n). Union by size alone bounds height to O(log n), which is required when path compression must be disabled for rollback DSU."
   },
   "code": {
-    "python": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.size = [1] * n\n\n    def find(self, x):\n        while x != self.parent[x]:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n\n    def unite(self, a, b):\n        a, b = self.find(a), self.find(b)\n        if a == b:\n            return\n        if self.size[a] < self.size[b]:\n            a, b = b, a\n        self.parent[b] = a\n        self.size[a] += self.size[b]\n\nd = DSU(5)\nfor a, b in [(0, 1), (2, 3), (1, 2), (0, 3)]:\n    d.unite(a, b)\nprint(d.size[d.find(3)], d.size[d.find(4)])",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <vector>\nusing namespace std;\nstruct DSU {\n    vector<int> parent, size;\n    explicit DSU(int n) : parent(n), size(n, 1) { iota(parent.begin(), parent.end(), 0); }\n    int find(int x) {\n        while (x != parent[x]) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n    void unite(int a, int b) {\n        a = find(a);\n        b = find(b);\n        if (a == b)\n            return;\n        if (size[a] < size[b])\n            swap(a, b);\n        parent[b] = a;\n        size[a] += size[b];\n    }\n};\nint main() {\n    DSU d(5);\n    d.unite(0, 1);\n    d.unite(2, 3);\n    d.unite(1, 2);\n    d.unite(0, 3);\n    cout << d.size[d.find(3)] << ' ' << d.size[d.find(4)] << '\\n';\n}\n",
-    "javascript": "class DSU {\n  constructor(n) {\n    this.parent = Array.from({length: n}, (_, i) => i);\n    this.size = Array(n).fill(1);\n  }\n  find(x) {\n    while (x !== this.parent[x]) {\n      this.parent[x] = this.parent[this.parent[x]];\n      x = this.parent[x];\n    }\n    return x;\n  }\n  unite(a, b) {\n    a = this.find(a);\n    b = this.find(b);\n    if (a === b) return;\n    if (this.size[a] < this.size[b]) [a, b] = [b, a];\n    this.parent[b] = a;\n    this.size[a] += this.size[b];\n  }\n}\nconst d = new DSU(5);\nfor (const [a,b] of [[0,1],[2,3],[1,2],[0,3]]) d.unite(a,b);\nconsole.log(d.size[d.find(3)], d.size[d.find(4)]);",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static class DSU {\n        int[] parent, size;\n        DSU(int n) {\n            parent = new int[n];\n            size = new int[n];\n            Arrays.fill(size, 1);\n            for (int i = 0; i < n; i++) parent[i] = i;\n        }\n        int find(int x) {\n            while (x != parent[x]) {\n                parent[x] = parent[parent[x]];\n                x = parent[x];\n            }\n            return x;\n        }\n        void unite(int a, int b) {\n            a = find(a);\n            b = find(b);\n            if (a == b)\n                return;\n            if (size[a] < size[b]) {\n                int tmp = a;\n                a = b;\n                b = tmp;\n            }\n            parent[b] = a;\n            size[a] += size[b];\n        }\n    }\n    public static void main(String[] args) {\n        DSU d = new DSU(5);\n        for (int[] e : new int[][] {{0, 1}, {2, 3}, {1, 2}, {0, 3}}) d.unite(e[0], e[1]);\n        System.out.println(d.size[d.find(3)] + \" \" + d.size[d.find(4)]);\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\ntype DSU struct { parent,size []int }\nfunc newDSU(n int) *DSU {\n    d:=&DSU{make([]int,n),make([]int,n)}\n    for i:=range d.parent { d.parent[i]=i; d.size[i]=1 }\n    return d\n}\nfunc (d *DSU) find(x int) int {\n    for x!=d.parent[x] {\n        d.parent[x]=d.parent[d.parent[x]]\n        x=d.parent[x]\n    }\n    return x\n}\nfunc (d *DSU) unite(a,b int) {\n    a,b=d.find(a),d.find(b)\n    if a==b { return }\n    if d.size[a]<d.size[b] { a,b=b,a }\n    d.parent[b]=a\n    d.size[a]+=d.size[b]\n}\nfunc main() {\n    d:=newDSU(5)\n    for _,e:=range [][2]int{{0,1},{2,3},{1,2},{0,3}} { d.unite(e[0],e[1]) }\n    fmt.Println(d.size[d.find(3)],d.size[d.find(4)])\n}",
-    "rust": "struct Dsu { parent: Vec<usize>, size: Vec<usize> }\nimpl Dsu {\n    fn find(&mut self, mut x: usize) -> usize {\n        while x != self.parent[x] {\n            self.parent[x] = self.parent[self.parent[x]];\n            x = self.parent[x];\n        }\n        x\n    }\n    fn unite(&mut self, a: usize, b: usize) {\n        let (mut a, mut b) = (self.find(a), self.find(b));\n        if a == b { return; }\n        if self.size[a] < self.size[b] { std::mem::swap(&mut a, &mut b); }\n        self.parent[b] = a;\n        let added = self.size[b];\n        self.size[a] += added;\n    }\n}\nfn main() {\n    let mut d = Dsu { parent: (0..5).collect(), size: vec![1;5] };\n    for &(a,b) in &[(0,1),(2,3),(1,2),(0,3)] { d.unite(a,b); }\n    let (a,b) = (d.find(3),d.find(4));\n    println!(\"{} {}\", d.size[a],d.size[b]);\n}"
+    "python": "class DSU:\n    \"\"\"Disjoint Set Union with path halving and union by size.\"\"\"\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.size = [1] * n\n        self.components = n\n\n    def find(self, x):\n        while x != self.parent[x]:\n            self.parent[x] = self.parent[self.parent[x]]  # path halving\n            x = self.parent[x]\n        return x\n\n    def unite(self, a, b):\n        \"\"\"Merge sets containing a and b; return True if a merge occurred.\"\"\"\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.size[ra] < self.size[rb]:  # union by size: attach smaller under larger\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        self.size[ra] += self.size[rb]\n        self.components -= 1\n        return True\n\n    def connected(self, a, b):\n        return self.find(a) == self.find(b)\n\n    def component_size(self, x):\n        return self.size[self.find(x)]\n\ndsu = DSU(7)\nedges = [(0, 1), (1, 2), (3, 4), (2, 3), (0, 4), (5, 6)]\nmerges = [dsu.unite(a, b) for a, b in edges]\nprint(*merges)  # True True True True False True\nprint(dsu.connected(0, 3), dsu.connected(0, 5), dsu.component_size(4), dsu.component_size(5), dsu.components)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Disjoint Set Union with path halving and union by size.\nstruct DSU {\n    vector<int> parent, sz;\n    int components;\n\n    explicit DSU(int n) : parent(n), sz(n, 1), components(n) {\n        iota(parent.begin(), parent.end(), 0);\n    }\n\n    int find(int x) {\n        while (x != parent[x]) {\n            parent[x] = parent[parent[x]]; // path halving\n            x = parent[x];\n        }\n        return x;\n    }\n\n    // Merge sets containing a and b; return true if a merge occurred.\n    bool unite(int a, int b) {\n        int ra = find(a), rb = find(b);\n        if (ra == rb) return false;\n        if (sz[ra] < sz[rb]) swap(ra, rb); // attach smaller tree under larger\n        parent[rb] = ra;\n        sz[ra] += sz[rb];\n        components--;\n        return true;\n    }\n\n    bool connected(int a, int b) { return find(a) == find(b); }\n    int componentSize(int x) { return sz[find(x)]; }\n};\n\nint main() {\n    DSU dsu(7);\n    vector<pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {2, 3}, {0, 4}, {5, 6}};\n    auto show = [](bool b) { return b ? \"True\" : \"False\"; };\n    for (size_t i = 0; i < edges.size(); ++i)\n        cout << (i ? \" \" : \"\") << show(dsu.unite(edges[i].first, edges[i].second));\n    cout << '\\n'; // True True True True False True\n    cout << show(dsu.connected(0, 3)) << ' ' << show(dsu.connected(0, 5)) << ' '\n         << dsu.componentSize(4) << ' ' << dsu.componentSize(5) << ' ' << dsu.components << '\\n';\n}\n",
+    "java": "import java.util.Arrays;\n\npublic class Main {\n    // Disjoint Set Union with path halving and union by size.\n    static class DSU {\n        int[] parent, size;\n        int components;\n\n        DSU(int n) {\n            parent = new int[n];\n            size = new int[n];\n            components = n;\n            Arrays.fill(size, 1);\n            for (int i = 0; i < n; i++) parent[i] = i;\n        }\n\n        int find(int x) {\n            while (x != parent[x]) {\n                parent[x] = parent[parent[x]]; // path halving\n                x = parent[x];\n            }\n            return x;\n        }\n\n        // Merge sets containing a and b; return true if a merge occurred.\n        boolean unite(int a, int b) {\n            int ra = find(a), rb = find(b);\n            if (ra == rb) return false;\n            if (size[ra] < size[rb]) { // attach smaller tree under larger\n                int tmp = ra; ra = rb; rb = tmp;\n            }\n            parent[rb] = ra;\n            size[ra] += size[rb];\n            components--;\n            return true;\n        }\n\n        boolean connected(int a, int b) { return find(a) == find(b); }\n        int componentSize(int x) { return size[find(x)]; }\n    }\n\n    static String show(boolean b) { return b ? \"True\" : \"False\"; }\n\n    public static void main(String[] args) {\n        DSU dsu = new DSU(7);\n        int[][] edges = {{0, 1}, {1, 2}, {3, 4}, {2, 3}, {0, 4}, {5, 6}};\n        for (int i = 0; i < edges.length; i++)\n            System.out.print((i == 0 ? \"\" : \" \") + show(dsu.unite(edges[i][0], edges[i][1])));\n        System.out.println(); // True True True True False True\n        System.out.println(show(dsu.connected(0, 3)) + \" \" + show(dsu.connected(0, 5)) + \" \"\n            + dsu.componentSize(4) + \" \" + dsu.componentSize(5) + \" \" + dsu.components);\n    }\n}\n",
+    "javascript": "// Disjoint Set Union with path halving and union by size.\nclass DSU {\n  constructor(n) {\n    this.parent = Int32Array.from({ length: n }, (_, i) => i);\n    this.size = new Int32Array(n).fill(1);\n    this.components = n;\n  }\n\n  find(x) {\n    while (x !== this.parent[x]) {\n      this.parent[x] = this.parent[this.parent[x]]; // path halving\n      x = this.parent[x];\n    }\n    return x;\n  }\n\n  // Merge sets containing a and b; return true if a merge occurred.\n  unite(a, b) {\n    let ra = this.find(a), rb = this.find(b);\n    if (ra === rb) return false;\n    if (this.size[ra] < this.size[rb]) [ra, rb] = [rb, ra]; // attach smaller under larger\n    this.parent[rb] = ra;\n    this.size[ra] += this.size[rb];\n    this.components--;\n    return true;\n  }\n\n  connected(a, b) { return this.find(a) === this.find(b); }\n  componentSize(x) { return this.size[this.find(x)]; }\n}\n\nconst dsu = new DSU(7);\nconst edges = [[0, 1], [1, 2], [3, 4], [2, 3], [0, 4], [5, 6]];\nconst show = (b) => (b ? 'True' : 'False');\nconsole.log(edges.map(([a, b]) => show(dsu.unite(a, b))).join(' ')); // True True True True False True\nconsole.log(show(dsu.connected(0, 3)), show(dsu.connected(0, 5)), dsu.componentSize(4), dsu.componentSize(5), dsu.components);\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// DSU implements Disjoint Set Union with path halving and union by size.\ntype DSU struct {\n\tparent     []int\n\tsize       []int\n\tcomponents int\n}\n\nfunc NewDSU(n int) *DSU {\n\tparent := make([]int, n)\n\tsize := make([]int, n)\n\tfor i := 0; i < n; i++ {\n\t\tparent[i] = i\n\t\tsize[i] = 1\n\t}\n\treturn &DSU{parent: parent, size: size, components: n}\n}\n\nfunc (d *DSU) Find(x int) int {\n\tfor x != d.parent[x] {\n\t\td.parent[x] = d.parent[d.parent[x]] // path halving\n\t\tx = d.parent[x]\n\t}\n\treturn x\n}\n\n// Unite merges sets containing a and b and returns true if a merge occurred.\nfunc (d *DSU) Unite(a, b int) bool {\n\tra, rb := d.Find(a), d.Find(b)\n\tif ra == rb {\n\t\treturn false\n\t}\n\tif d.size[ra] < d.size[rb] { // attach smaller tree under larger\n\t\tra, rb = rb, ra\n\t}\n\td.parent[rb] = ra\n\td.size[ra] += d.size[rb]\n\td.components--\n\treturn true\n}\n\nfunc (d *DSU) Connected(a, b int) bool { return d.Find(a) == d.Find(b) }\nfunc (d *DSU) ComponentSize(x int) int { return d.size[d.Find(x)] }\n\nfunc show(b bool) string {\n\tif b {\n\t\treturn \"True\"\n\t}\n\treturn \"False\"\n}\n\nfunc main() {\n\tdsu := NewDSU(7)\n\tedges := [][2]int{{0, 1}, {1, 2}, {3, 4}, {2, 3}, {0, 4}, {5, 6}}\n\tfor i, e := range edges {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(show(dsu.Unite(e[0], e[1])))\n\t}\n\tfmt.Println() // True True True True False True\n\tfmt.Println(show(dsu.Connected(0, 3)), show(dsu.Connected(0, 5)), dsu.ComponentSize(4), dsu.ComponentSize(5), dsu.components)\n}\n",
+    "rust": "/// Disjoint Set Union with path halving and union by size.\nstruct Dsu {\n    parent: Vec<usize>,\n    size: Vec<usize>,\n    components: usize,\n}\n\nimpl Dsu {\n    fn new(n: usize) -> Self {\n        Self {\n            parent: (0..n).collect(),\n            size: vec![1; n],\n            components: n,\n        }\n    }\n\n    fn find(&mut self, mut x: usize) -> usize {\n        while x != self.parent[x] {\n            self.parent[x] = self.parent[self.parent[x]]; // path halving\n            x = self.parent[x];\n        }\n        x\n    }\n\n    /// Merge sets containing a and b; return true if a merge occurred.\n    fn unite(&mut self, a: usize, b: usize) -> bool {\n        let (mut ra, mut rb) = (self.find(a), self.find(b));\n        if ra == rb {\n            return false;\n        }\n        if self.size[ra] < self.size[rb] { // attach smaller tree under larger\n            std::mem::swap(&mut ra, &mut rb);\n        }\n        self.parent[rb] = ra;\n        self.size[ra] += self.size[rb];\n        self.components -= 1;\n        true\n    }\n\n    fn connected(&mut self, a: usize, b: usize) -> bool {\n        self.find(a) == self.find(b)\n    }\n\n    fn component_size(&mut self, x: usize) -> usize {\n        let r = self.find(x);\n        self.size[r]\n    }\n}\n\nfn main() {\n    let mut dsu = Dsu::new(7);\n    let edges = [(0, 1), (1, 2), (3, 4), (2, 3), (0, 4), (5, 6)];\n    let show = |b: bool| if b { \"True\" } else { \"False\" };\n    let merges: Vec<&str> = edges.iter().map(|&(a, b)| show(dsu.unite(a, b))).collect();\n    println!(\"{}\", merges.join(\" \")); // True True True True False True\n    let c1 = show(dsu.connected(0, 3));\n    let c2 = show(dsu.connected(0, 5));\n    let s4 = dsu.component_size(4);\n    let s5 = dsu.component_size(5);\n    println!(\"{} {} {} {} {}\", c1, c2, s4, s5, dsu.components);\n}\n"
   },
   "langNotes": {
-    "python": "Iterative path halving avoids recursive calls during find.",
-    "cpp": "std::iota fills the parent vector with consecutive root IDs.",
-    "java": "New int arrays contain zeros. Initialize each singleton's size to one.",
-    "javascript": "Array.from with an index callback initializes distinct representative IDs.",
-    "go": "Keep parent and size slices together so a root change updates the corresponding metadata.",
-    "rust": "find takes &mut self because it shortens parent paths."
+    "python": "Iterative path halving avoids Python's recursion limit and function-call overhead while preserving the same O(α(n)) bound.",
+    "cpp": "`std::iota` initializes `parent` cleanly; AtCoder Library also ships a single-array `atcoder::dsu` storing `-size` at roots.",
+    "java": "Primitive `int[]` arrays keep `find`/`unite` allocation-free; remember Java initializes `size` to zeros unless filled with `1`.",
+    "javascript": "`Int32Array` packs `parent` and `size` tightly in memory and avoids V8 boxed-number transitions.",
+    "go": "Use pointer receivers `*DSU` so `Unite` updates `d.components` on the caller's struct rather than a copy.",
+    "rust": "`find` takes `&mut self` because path halving mutates `parent`; bind `c1`, `c2`, `s4`, `s5` before `println!` to satisfy borrow checking."
   },
   "pitfalls": [
-    "Linking the supplied vertices instead of their roots can detach a subtree from its component.",
-    "Adding sizes when the two roots match double-counts vertices.",
-    "Reading size[x] after x stopped being a root returns stale metadata. Read size[find(x)].",
-    "Removing an edge cannot simply undo a parent pointer. Ordinary DSU supports additions."
-  ],
-  "related": [
-    "kruskal",
-    "dfs",
-    "bfs"
+    "Writing `parent[b] = a` instead of `parent[find(b)] = find(a)` links non-root vertices and detaches part of `b`'s component from its root.",
+    "Adding `size[ra] += size[rb]` or decrementing `components` before checking `if (ra == rb) return false` double-counts nodes on redundant edges.",
+    "Reading `size[x]` directly instead of `size[find(x)]` returns stale metadata once `x` is no longer a component root.",
+    "Implementing union without union-by-size or union-by-rank can produce tall trees on adversarial inputs (O(log n) with compression, O(n) without).",
+    "Trying to delete an edge by resetting `parent[x] = x` breaks compressed paths; handle edge deletions offline in reverse time or use a rollback DSU without path compression."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Disjoint Set Union",
       "by": "CP-Algorithms",
-      "part": "Read path compression, union by size and the amortized complexity discussion.",
+      "part": "Read path compression, union by size/rank, time complexity, and classic applications (Kruskal, offline RMQ, bipartite DSU)",
       "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
+      "by": "freeCodeCamp.org",
+      "part": "Watch the Union Find and Path Compression sections and trace how find flattens trees",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
     },
     {
       "kind": "do",
       "title": "Union-Find Disjoint Sets",
       "by": "VisuAlgo",
-      "part": "Unite pairs, then call FindSet on a deep leaf and inspect the shortened path.",
+      "part": "Unite several components into a deep chain, then call FindSet on a leaf to watch path compression",
       "url": "https://visualgo.net/en/ufds"
     },
     {
       "kind": "read",
       "title": "Union-find",
       "by": "Princeton Algorithms",
-      "part": "Compare quick-union and weighted quick-union on the same input sequence.",
+      "part": "Compare quick-find, quick-union, weighted quick-union, and path compression side by side",
       "url": "https://algs4.cs.princeton.edu/15uf/"
-    },
-    {
-      "kind": "watch",
-      "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
-      "by": "freeCodeCamp.org",
-      "part": "Use the Union Find and Path Compression chapters and trace a root change by hand.",
-      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
     }
   ],
   "practice": [
@@ -107,6 +105,18 @@
       "difficulty": "medium",
       "url": "https://leetcode.com/problems/accounts-merge/",
       "site": "LeetCode"
+    },
+    {
+      "title": "Checking Existence of Edge Length Limited Paths",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/",
+      "site": "LeetCode"
     }
+  ],
+  "related": [
+    "kruskal",
+    "dfs",
+    "bfs",
+    "cycle-detection"
   ]
 }

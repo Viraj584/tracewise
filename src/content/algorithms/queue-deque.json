@@ -1,77 +1,91 @@
 {
   "id": "queue-deque",
-  "summary": "Keeps items in arrival order for FIFO processing and supports either endpoint when priorities change.",
-  "intuition": "At a service counter, ordinary arrivals join the back and the person at the front leaves first. A deque adds one more choice at each end: an urgent arrival can join the front, or a cancellation can remove the last arrival. Nobody in the middle needs to move when the representation supports endpoint operations.",
+  "summary": "Supports O(1) amortised insertions and removals at both ends via a circular ring buffer, powering FIFO queues, BFS, 0-1 BFS, and O(n) monotonic-deque sliding windows.",
+  "intuition": "Removing from the front of an ordinary array shifts every remaining element left in O(n) time. A circular buffer (ring deque) eliminates that shift by letting the logical front index `head` wrap around the end of the backing array with modulo arithmetic: pushing or popping at either end moves one index in O(1), and when the buffer fills up, doubling its capacity unwraps the items into a fresh contiguous array in O(1) amortised time. Beyond plain FIFO queues, keeping a deque's elements sorted monotonically—expiring stale indices at the front and discarding dominated values at the back—unlocks O(n) sliding-window minimum/maximum queries.",
   "whenToUse": [
-    "A breadth-first traversal must process vertices in discovery order.",
-    "A work queue needs regular jobs at the back and immediate jobs at the front.",
-    "A moving window expires old indices at the front while dropping dominated candidates from the back."
+    "Breadth-first search (FIFO queue) and 0-1 BFS shortest paths (push weight-0 edges to the front, weight-1 edges to the back) for graphs up to n ≤ 10^6.",
+    "Sliding-window minimum or maximum over n ≤ 10^6 elements in O(n) time using a monotonic deque of indices.",
+    "Producer-consumer buffers, rate limiters, and task schedulers needing O(1) endpoint operations.",
+    "Bounded-length DP optimisations (e.g., max sum over the last k states) where an expired state leaves the front while worse states leave the back."
   ],
   "steps": [
-    "Represent the front as the next job to serve and the back as the newest ordinary job.",
-    "Append ordinary jobs 10 and 20 at the back. Push urgent job 5 onto the front, yielding [5, 10, 20].",
-    "Cancel the last queued job by removing 20 at the back, then append job 30.",
-    "Remove jobs from the front until empty. The service order is 5, 10, 30.",
-    "For a circular array, track the front index and live count. The next back slot is (front + count) modulo capacity."
+    "Represent a circular-array deque with a backing array `buf` of capacity `cap`, a `head` index pointing to the front element, and an integer `size` counting live elements.",
+    "When pushing onto a full buffer (`size == cap`), allocate a new array of size `2 · cap`, copy element `i` from `buf[(head + i) % cap]` into `newBuf[i]`, and reset `head = 0`.",
+    "For `pushBack(x)`, write `x` into `buf[(head + size) % cap]` and increment `size`; for `pushFront(x)`, move `head = (head - 1 + cap) % cap`, write `x` at `buf[head]`, and increment `size`.",
+    "For `popFront()`, read `buf[head]`, advance `head = (head + 1) % cap`, and decrement `size`; for `popBack()`, decrement `size` and return `buf[(head + size) % cap]`.",
+    "To compute the sliding-window maximum of width k in O(n), store element *indices* in a deque whose corresponding values stay strictly decreasing from front to back.",
+    "At each index i, drop the front index if it equals `i − k` (expired), pop back indices whose values are `<= a[i]`, push `i` at the back, and once `i >= k − 1` read `a[dq.front]` as the window maximum."
   ],
   "complexity": {
-    "worst": "O(n) to drain n jobs",
+    "best": "O(1) per endpoint operation",
+    "average": "O(1) amortised per push, O(1) per pop",
+    "worst": "O(n) on resize, O(n) total for sliding-window maximum",
     "space": "O(n)",
-    "note": "Linked and fixed-capacity ring deques take O(1) per endpoint operation. A growing array deque can occasionally spend O(n) moving elements, giving O(1) amortized per insertion."
+    "note": "In the monotonic sliding-window pass, every index enters and leaves the deque at most once, so total work across all n elements is strictly O(n)."
   },
   "code": {
-    "python": "from collections import deque\n\ndef service_order():\n    jobs = deque([10, 20])\n    jobs.appendleft(5)\n    jobs.pop()  # cancel newest ordinary arrival\n    jobs.append(30)\n    served = []\n    while jobs:\n        served.append(jobs.popleft())\n    return served\n\nprint(*service_order())",
-    "cpp": "#include <deque>\n#include <iostream>\n#include <vector>\nusing namespace std;\nvector<int> serviceOrder() {\n    deque<int> jobs{10, 20};\n    jobs.push_front(5);\n    jobs.pop_back();  // cancel 20\n    jobs.push_back(30);\n    vector<int> served;\n    while (!jobs.empty()) {\n        served.push_back(jobs.front());\n        jobs.pop_front();\n    }\n    return served;\n}\nint main() {\n    auto a = serviceOrder();\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n",
-    "java": "import java.util.*;\npublic class Main {\n    static List<String> serviceOrder() {\n        Deque<Integer> jobs = new ArrayDeque<>(Arrays.asList(10, 20));\n        jobs.addFirst(5);\n        jobs.removeLast();\n        jobs.addLast(30);\n        List<String> served = new ArrayList<>();\n        while (!jobs.isEmpty()) served.add(jobs.removeFirst().toString());\n        return served;\n    }\n    public static void main(String[] args) {\n        System.out.println(String.join(\" \", serviceOrder()));\n    }\n}\n",
-    "javascript": "class RingDeque {\n  constructor(capacity) {\n    if (!Number.isInteger(capacity) || capacity < 1) throw new RangeError('capacity');\n    this.slots = Array(capacity);\n    this.front = 0;\n    this.size = 0;\n  }\n  pushBack(x) {\n    if (this.size === this.slots.length) throw new RangeError('full');\n    this.slots[(this.front + this.size++) % this.slots.length] = x;\n  }\n  pushFront(x) {\n    if (this.size === this.slots.length) throw new RangeError('full');\n    this.front = (this.front + this.slots.length - 1) % this.slots.length;\n    this.slots[this.front] = x;\n    this.size++;\n  }\n  popFront() {\n    if (!this.size) throw new RangeError('empty');\n    const x = this.slots[this.front];\n    this.front = (this.front + 1) % this.slots.length;\n    this.size--;\n    return x;\n  }\n  popBack() {\n    if (!this.size) throw new RangeError('empty');\n    return this.slots[(this.front + --this.size) % this.slots.length];\n  }\n}\nconst jobs = new RingDeque(3);\njobs.pushBack(10);\njobs.pushBack(20);\njobs.pushFront(5);\njobs.popBack();\njobs.pushBack(30);\nconst served = [];\nwhile (jobs.size) served.push(jobs.popFront());\nconsole.log(served.join(' '));",
-    "go": "package main\nimport (\"container/list\"; \"fmt\")\nfunc serviceOrder() []int {\n    jobs:=list.New()\n    jobs.PushBack(10)\n    jobs.PushBack(20)\n    jobs.PushFront(5)\n    jobs.Remove(jobs.Back()) // cancel newest\n    jobs.PushBack(30)\n    var served []int\n    for jobs.Len()>0 {\n        served=append(served,jobs.Remove(jobs.Front()).(int))\n    }\n    return served\n}\nfunc main() {\n    for i,x:=range serviceOrder() { if i>0 { fmt.Print(\" \") }; fmt.Print(x) }\n    fmt.Println()\n}",
-    "rust": "use std::collections::VecDeque;\nfn service_order() -> Vec<i32> {\n    let mut jobs = VecDeque::from([10,20]);\n    jobs.push_front(5);\n    jobs.pop_back();\n    jobs.push_back(30);\n    let mut served = Vec::new();\n    while let Some(job) = jobs.pop_front() { served.push(job); }\n    served\n}\nfn main() {\n    println!(\"{}\", service_order().iter().map(i32::to_string).collect::<Vec<_>>().join(\" \"));\n}"
+    "python": "from collections import deque\n\nclass RingDeque:\n    \"\"\"Resizable circular-array deque with O(1) amortised endpoint operations.\"\"\"\n    def __init__(self, cap=4):\n        self.buf = [0] * max(1, cap)\n        self.head = 0\n        self.size = 0\n\n    def _grow(self):\n        n = len(self.buf)\n        nxt = [0] * (n * 2)\n        for i in range(self.size):\n            nxt[i] = self.buf[(self.head + i) % n]  # unwrap in logical order\n        self.buf = nxt\n        self.head = 0\n\n    def push_back(self, x):\n        if self.size == len(self.buf):\n            self._grow()\n        self.buf[(self.head + self.size) % len(self.buf)] = x\n        self.size += 1\n\n    def push_front(self, x):\n        if self.size == len(self.buf):\n            self._grow()\n        self.head = (self.head - 1) % len(self.buf)\n        self.buf[self.head] = x\n        self.size += 1\n\n    def pop_front(self):\n        x = self.buf[self.head]\n        self.head = (self.head + 1) % len(self.buf)\n        self.size -= 1\n        return x\n\n    def pop_back(self):\n        self.size -= 1\n        return self.buf[(self.head + self.size) % len(self.buf)]\n\ndef sliding_window_max(nums, k):\n    \"\"\"O(n) monotonic deque using stdlib collections.deque.\"\"\"\n    dq = deque()  # stores indices with decreasing values\n    out = []\n    for i, x in enumerate(nums):\n        if dq and dq[0] <= i - k:\n            dq.popleft()\n        while dq and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            out.append(nums[dq[0]])\n    return out\n\nd = RingDeque(2)\nd.push_back(10); d.push_back(20); d.push_front(5); d.push_back(30)\nd.pop_back(); d.push_front(1); d.pop_front(); d.push_back(40); d.push_back(50)\ndrained = []\nwhile d.size:\n    drained.append(d.pop_front())\nprint(*drained)\nprint(*sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Resizable circular-array deque with O(1) amortised endpoint operations.\nclass RingDeque {\n    vector<int> buf;\n    int head = 0, sz = 0;\n\n    void grow() {\n        int n = (int)buf.size();\n        vector<int> nxt(n * 2);\n        for (int i = 0; i < sz; ++i) nxt[i] = buf[(head + i) % n]; // unwrap\n        buf.swap(nxt);\n        head = 0;\n    }\npublic:\n    explicit RingDeque(int cap = 4) : buf(max(1, cap)) {}\n    int size() const { return sz; }\n\n    void pushBack(int x) {\n        if (sz == (int)buf.size()) grow();\n        buf[(head + sz) % (int)buf.size()] = x;\n        ++sz;\n    }\n    void pushFront(int x) {\n        if (sz == (int)buf.size()) grow();\n        head = (head - 1 + (int)buf.size()) % (int)buf.size(); // avoid negative %\n        buf[head] = x;\n        ++sz;\n    }\n    int popFront() {\n        int x = buf[head];\n        head = (head + 1) % (int)buf.size();\n        --sz;\n        return x;\n    }\n    int popBack() {\n        --sz;\n        return buf[(head + sz) % (int)buf.size()];\n    }\n};\n\n// O(n) monotonic deque sliding-window maximum using std::deque.\nvector<int> slidingWindowMax(const vector<int>& nums, int k) {\n    deque<int> dq; // indices with strictly decreasing values\n    vector<int> out;\n    for (int i = 0; i < (int)nums.size(); ++i) {\n        if (!dq.empty() && dq.front() <= i - k) dq.pop_front();\n        while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();\n        dq.push_back(i);\n        if (i >= k - 1) out.push_back(nums[dq.front()]);\n    }\n    return out;\n}\n\nint main() {\n    RingDeque d(2);\n    d.pushBack(10); d.pushBack(20); d.pushFront(5); d.pushBack(30);\n    d.popBack(); d.pushFront(1); d.popFront(); d.pushBack(40); d.pushBack(50);\n    for (int first = 1; d.size() > 0; first = 0) cout << (first ? \"\" : \" \") << d.popFront();\n    cout << '\\n';\n\n    auto win = slidingWindowMax({1, 3, -1, -3, 5, 3, 6, 7}, 3);\n    for (size_t i = 0; i < win.size(); ++i) cout << (i ? \" \" : \"\") << win[i];\n    cout << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    // Resizable circular-array deque with O(1) amortised endpoint operations.\n    static class RingDeque {\n        int[] buf;\n        int head = 0, size = 0;\n\n        RingDeque(int cap) { buf = new int[Math.max(1, cap)]; }\n\n        private void grow() {\n            int n = buf.length;\n            int[] nxt = new int[n * 2];\n            for (int i = 0; i < size; i++) nxt[i] = buf[(head + i) % n]; // unwrap\n            buf = nxt;\n            head = 0;\n        }\n\n        void pushBack(int x) {\n            if (size == buf.length) grow();\n            buf[(head + size) % buf.length] = x;\n            size++;\n        }\n\n        void pushFront(int x) {\n            if (size == buf.length) grow();\n            head = (head - 1 + buf.length) % buf.length;\n            buf[head] = x;\n            size++;\n        }\n\n        int popFront() {\n            int x = buf[head];\n            head = (head + 1) % buf.length;\n            size--;\n            return x;\n        }\n\n        int popBack() {\n            size--;\n            return buf[(head + size) % buf.length];\n        }\n    }\n\n    // O(n) monotonic deque using java.util.ArrayDeque.\n    static int[] slidingWindowMax(int[] nums, int k) {\n        Deque<Integer> dq = new ArrayDeque<>();\n        int[] out = new int[nums.length - k + 1];\n        for (int i = 0; i < nums.length; i++) {\n            if (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();\n            while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast();\n            dq.addLast(i);\n            if (i >= k - 1) out[i - k + 1] = nums[dq.peekFirst()];\n        }\n        return out;\n    }\n\n    public static void main(String[] args) {\n        RingDeque d = new RingDeque(2);\n        d.pushBack(10); d.pushBack(20); d.pushFront(5); d.pushBack(30);\n        d.popBack(); d.pushFront(1); d.popFront(); d.pushBack(40); d.pushBack(50);\n        StringBuilder r1 = new StringBuilder();\n        while (d.size > 0) {\n            if (r1.length() > 0) r1.append(' ');\n            r1.append(d.popFront());\n        }\n        System.out.println(r1);\n\n        int[] win = slidingWindowMax(new int[]{1, 3, -1, -3, 5, 3, 6, 7}, 3);\n        StringBuilder r2 = new StringBuilder();\n        for (int i = 0; i < win.length; i++) {\n            if (i > 0) r2.append(' ');\n            r2.append(win[i]);\n        }\n        System.out.println(r2);\n    }\n}\n",
+    "javascript": "// Resizable circular-array deque with O(1) amortised endpoint operations.\nclass RingDeque {\n  constructor(cap = 4) {\n    this.buf = new Array(Math.max(1, cap));\n    this.head = 0;\n    this.size = 0;\n  }\n  _grow() {\n    const n = this.buf.length;\n    const nxt = new Array(n * 2);\n    for (let i = 0; i < this.size; i++) nxt[i] = this.buf[(this.head + i) % n];\n    this.buf = nxt;\n    this.head = 0;\n  }\n  pushBack(x) {\n    if (this.size === this.buf.length) this._grow();\n    this.buf[(this.head + this.size) % this.buf.length] = x;\n    this.size++;\n  }\n  pushFront(x) {\n    if (this.size === this.buf.length) this._grow();\n    this.head = (this.head - 1 + this.buf.length) % this.buf.length;\n    this.buf[this.head] = x;\n    this.size++;\n  }\n  popFront() {\n    const x = this.buf[this.head];\n    this.head = (this.head + 1) % this.buf.length;\n    this.size--;\n    return x;\n  }\n  popBack() {\n    this.size--;\n    return this.buf[(this.head + this.size) % this.buf.length];\n  }\n  peekFront() { return this.buf[this.head]; }\n  peekBack() { return this.buf[(this.head + this.size - 1) % this.buf.length]; }\n}\n\n// O(n) monotonic deque sliding-window maximum (avoids O(n) Array.shift).\nfunction slidingWindowMax(nums, k) {\n  const dq = new RingDeque(k);\n  const out = [];\n  for (let i = 0; i < nums.length; i++) {\n    if (dq.size > 0 && dq.peekFront() <= i - k) dq.popFront();\n    while (dq.size > 0 && nums[dq.peekBack()] <= nums[i]) dq.popBack();\n    dq.pushBack(i);\n    if (i >= k - 1) out.push(nums[dq.peekFront()]);\n  }\n  return out;\n}\n\nconst d = new RingDeque(2);\nd.pushBack(10); d.pushBack(20); d.pushFront(5); d.pushBack(30);\nd.popBack(); d.pushFront(1); d.popFront(); d.pushBack(40); d.pushBack(50);\nconst drained = [];\nwhile (d.size > 0) drained.push(d.popFront());\nconsole.log(drained.join(' '));\nconsole.log(slidingWindowMax([1, 3, -1, -3, 5, 3, 6, 7], 3).join(' '));\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// RingDeque is a resizable circular-array deque with O(1) amortised endpoint ops.\ntype RingDeque struct {\n\tbuf  []int\n\thead int\n\tsize int\n}\n\nfunc newRingDeque(cap int) *RingDeque {\n\tif cap < 1 {\n\t\tcap = 1\n\t}\n\treturn &RingDeque{buf: make([]int, cap)}\n}\n\nfunc (d *RingDeque) grow() {\n\tn := len(d.buf)\n\tnxt := make([]int, n*2)\n\tfor i := 0; i < d.size; i++ {\n\t\tnxt[i] = d.buf[(d.head+i)%n] // unwrap in logical order\n\t}\n\td.buf = nxt\n\td.head = 0\n}\n\nfunc (d *RingDeque) pushBack(x int) {\n\tif d.size == len(d.buf) {\n\t\td.grow()\n\t}\n\td.buf[(d.head+d.size)%len(d.buf)] = x\n\td.size++\n}\n\nfunc (d *RingDeque) pushFront(x int) {\n\tif d.size == len(d.buf) {\n\t\td.grow()\n\t}\n\td.head = (d.head - 1 + len(d.buf)) % len(d.buf)\n\td.buf[d.head] = x\n\td.size++\n}\n\nfunc (d *RingDeque) popFront() int {\n\tx := d.buf[d.head]\n\td.head = (d.head + 1) % len(d.buf)\n\td.size--\n\treturn x\n}\n\nfunc (d *RingDeque) popBack() int {\n\td.size--\n\treturn d.buf[(d.head+d.size)%len(d.buf)]\n}\n\nfunc (d *RingDeque) peekFront() int { return d.buf[d.head] }\nfunc (d *RingDeque) peekBack() int  { return d.buf[(d.head+d.size-1)%len(d.buf)] }\n\nfunc slidingWindowMax(nums []int, k int) []int {\n\tdq := newRingDeque(k)\n\tout := make([]int, 0, len(nums)-k+1)\n\tfor i, x := range nums {\n\t\tif dq.size > 0 && dq.peekFront() <= i-k {\n\t\t\tdq.popFront()\n\t\t}\n\t\tfor dq.size > 0 && nums[dq.peekBack()] <= x {\n\t\t\tdq.popBack()\n\t\t}\n\t\tdq.pushBack(i)\n\t\tif i >= k-1 {\n\t\t\tout = append(out, nums[dq.peekFront()])\n\t\t}\n\t}\n\treturn out\n}\n\nfunc joinInts(a []int) string {\n\tparts := make([]string, len(a))\n\tfor i, x := range a {\n\t\tparts[i] = strconv.Itoa(x)\n\t}\n\treturn strings.Join(parts, \" \")\n}\n\nfunc main() {\n\td := newRingDeque(2)\n\td.pushBack(10); d.pushBack(20); d.pushFront(5); d.pushBack(30)\n\td.popBack(); d.pushFront(1); d.popFront(); d.pushBack(40); d.pushBack(50)\n\tvar drained []int\n\tfor d.size > 0 {\n\t\tdrained = append(drained, d.popFront())\n\t}\n\tfmt.Println(joinInts(drained))\n\tfmt.Println(joinInts(slidingWindowMax([]int{1, 3, -1, -3, 5, 3, 6, 7}, 3)))\n}\n",
+    "rust": "use std::collections::VecDeque;\n\n/// Resizable circular-array deque with O(1) amortised endpoint operations.\nstruct RingDeque {\n    buf: Vec<i32>,\n    head: usize,\n    size: usize,\n}\n\nimpl RingDeque {\n    fn new(cap: usize) -> Self {\n        Self { buf: vec![0; cap.max(1)], head: 0, size: 0 }\n    }\n    fn grow(&mut self) {\n        let n = self.buf.len();\n        let mut nxt = vec![0; n * 2];\n        for i in 0..self.size {\n            nxt[i] = self.buf[(self.head + i) % n]; // unwrap in logical order\n        }\n        self.buf = nxt;\n        self.head = 0;\n    }\n    fn push_back(&mut self, x: i32) {\n        if self.size == self.buf.len() {\n            self.grow();\n        }\n        let idx = (self.head + self.size) % self.buf.len();\n        self.buf[idx] = x;\n        self.size += 1;\n    }\n    fn push_front(&mut self, x: i32) {\n        if self.size == self.buf.len() {\n            self.grow();\n        }\n        let n = self.buf.len();\n        self.head = (self.head + n - 1) % n;\n        self.buf[self.head] = x;\n        self.size += 1;\n    }\n    fn pop_front(&mut self) -> i32 {\n        let x = self.buf[self.head];\n        self.head = (self.head + 1) % self.buf.len();\n        self.size -= 1;\n        x\n    }\n    fn pop_back(&mut self) -> i32 {\n        self.size -= 1;\n        self.buf[(self.head + self.size) % self.buf.len()]\n    }\n}\n\n/// O(n) monotonic deque using std::collections::VecDeque.\nfn sliding_window_max(nums: &[i32], k: usize) -> Vec<i32> {\n    let mut dq: VecDeque<usize> = VecDeque::new();\n    let mut out = Vec::with_capacity(nums.len() - k + 1);\n    for (i, &x) in nums.iter().enumerate() {\n        if dq.front().is_some_and(|&front| front + k <= i) {\n            dq.pop_front();\n        }\n        while dq.back().is_some_and(|&back| nums[back] <= x) {\n            dq.pop_back();\n        }\n        dq.push_back(i);\n        if i + 1 >= k {\n            out.push(nums[*dq.front().unwrap()]);\n        }\n    }\n    out\n}\n\nfn join_i32(vals: &[i32]) -> String {\n    vals.iter().map(i32::to_string).collect::<Vec<_>>().join(\" \")\n}\n\nfn main() {\n    let mut d = RingDeque::new(2);\n    d.push_back(10); d.push_back(20); d.push_front(5); d.push_back(30);\n    d.pop_back(); d.push_front(1); d.pop_front(); d.push_back(40); d.push_back(50);\n    let mut drained = Vec::new();\n    while d.size > 0 {\n        drained.push(d.pop_front());\n    }\n    println!(\"{}\", join_i32(&drained));\n    println!(\"{}\", join_i32(&sliding_window_max(&[1, 3, -1, -3, 5, 3, 6, 7], 3)));\n}\n"
   },
   "langNotes": {
-    "python": "collections.deque.popleft avoids shifting a list on every removal.",
-    "cpp": "std::deque exposes both ends. Read front before calling pop_front.",
-    "java": "Deque.removeFirst throws on empty. pollFirst returns null instead.",
-    "javascript": "A ring keeps a separate live count so equal head and tail positions are unambiguous.",
-    "go": "container/list provides both ends. Remove accepts an element returned by Front or Back.",
-    "rust": "VecDeque::pop_front returns None when empty, making it convenient to drain in a while let."
+    "python": "Always use `collections.deque` (`popleft`/`appendleft`) instead of `list.pop(0)`, which shifts the entire list in O(n).",
+    "cpp": "`std::deque` supports O(1) push/pop at both ends and random access via segmented blocks; `std::queue` wraps it by default.",
+    "java": "Prefer `ArrayDeque` (a resizable ring buffer) over `LinkedList` for both queues and deques; note that `ArrayDeque` forbids `null` elements.",
+    "javascript": "JavaScript has no built-in O(1) deque and `Array.shift()` is O(n); keep a small `RingDeque` class (or head index for pure FIFO queues).",
+    "go": "A typed `RingDeque` slice is faster and more cache-friendly than `container/list`, which allocates a heap node per element and boxes values as `any`.",
+    "rust": "`std::collections::VecDeque` is already a production ring buffer with O(1) amortised `push_front`/`push_back` and `pop_front`/`pop_back`."
   },
   "pitfalls": [
-    "Using a stack's pop at the insertion end serves normal jobs in reverse order.",
-    "Computing (front - 1) % capacity can yield a negative index in languages with signed remainder.",
-    "A ring with only wrapped endpoints cannot distinguish full from empty unless it reserves a slot or records a count."
+    "Using `list.pop(0)` in Python or `Array.shift()` in JavaScript turns an O(n) BFS or sliding window into O(n²) and times out at n = 10^5.",
+    "Computing `(head - 1) % cap` in C++, Java, JavaScript, or Go evaluates to `-1` when `head == 0`; always add `cap` first: `(head - 1 + cap) % cap`.",
+    "Copying the backing array verbatim when resizing a wrapped ring buffer leaves a gap in the middle of the logical sequence; unwrap starting from `head`.",
+    "Tracking only `head` and `tail` without storing `size` (or leaving one empty sentinel slot) makes a completely full buffer indistinguishable from an empty one.",
+    "Storing values instead of indices inside a monotonic sliding-window deque makes it impossible to tell when the front element has slid out of the window."
   ],
   "related": [
     "stack",
     "bfs",
-    "sliding-window"
+    "sliding-window",
+    "monotonic-stack"
   ],
   "learn": [
     {
       "kind": "read",
       "title": "ArrayDeque",
       "by": "Pat Morin",
-      "part": "In section 2.4 trace the modular subscripts when the live sequence wraps.",
+      "part": "Section 2.4: trace circular modular indexing and the unwrap-on-resize invariant",
       "url": "https://opendatastructures.org/ods-java/2_4_ArrayDeque_Fast_Deque_O.html"
+    },
+    {
+      "kind": "read",
+      "title": "Minimum stack / Minimum queue",
+      "by": "CP-Algorithms",
+      "part": "Queue modification Method 1–2: how a monotonic deque answers sliding-window minimum/maximum in O(1) amortised time",
+      "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
     },
     {
       "kind": "do",
       "title": "Linked list, stack, queue and deque",
       "by": "VisuAlgo",
-      "part": "Choose Queue and then Deque. Compare removing from the front and back.",
+      "part": "Switch between Queue and Deque modes and step through front and back insertions/removals",
       "url": "https://visualgo.net/en/list"
     },
     {
       "kind": "watch",
       "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
       "by": "freeCodeCamp.org",
-      "part": "Use the Queue Introduction and Queue Implementation chapters to trace FIFO removal.",
+      "part": "Queue Introduction and Implementation chapters: FIFO semantics and circular-array pointers",
       "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
     },
     {
       "kind": "read",
       "title": "collections",
       "by": "Python documentation",
-      "part": "Under deque objects compare appendleft, popleft and bounded maxlen behavior.",
+      "part": "Deque objects section: `appendleft`, `popleft`, `rotate`, and fixed-size `maxlen` ring behavior",
       "url": "https://docs.python.org/3/library/collections.html#deque-objects"
     }
   ],
@@ -86,6 +100,12 @@
       "title": "Implement Stack using Queues",
       "difficulty": "easy",
       "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+      "site": "LeetCode"
+    },
+    {
+      "title": "Implement Queue using Stacks",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
       "site": "LeetCode"
     },
     {

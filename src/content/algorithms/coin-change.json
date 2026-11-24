@@ -1,73 +1,78 @@
 {
   "id": "coin-change",
-  "summary": "Find the fewest coins needed for an exact target when every positive integer denomination can be reused without limit.",
-  "intuition": "Imagine removing the last coin from an optimal handful. What remains must already be a cheapest way to make the smaller amount, or swapping in a better handful would improve the original. Try each denomination as that last coin and keep the cheapest reachable predecessor.",
+  "summary": "Computes the fewest coins needed to make an exact target amount with unlimited supplies of each denomination, and reconstructs the chosen coins.",
+  "intuition": "A greedy strategy that always grabs the largest fitting coin fails on ordinary coin systems—with coins {1, 5, 6, 9}, greedy makes 11 using 9 + 1 + 1 (3 coins) instead of 5 + 6 (2 coins). Instead, suppose you remove the last coin c from an optimal handful summing to amount a: the remaining coins must form an optimal solution for a - c, otherwise replacing them would improve the total. Trying every denomination c <= a as that last coin gives the recurrence dp[a] = 1 + min(dp[a - c]). Recording which coin achieved the minimum at each amount lets you walk backward from target to 0 to list the exact coins used.",
   "whenToUse": [
-    "The goal is an exact amount, each use costs one, and supplies are unlimited.",
-    "A greedy choice fails, as with coins 1, 3, 4 and target 6.",
-    "The target is small enough for one table entry per amount and one scan of the denominations per entry."
+    "You must reach an exact sum T using items that can be reused arbitrarily many times (unbounded knapsack / change-making).",
+    "Constraints have T · C ≤ 10^7 (for example T ≤ 10^6 and C ≤ 100), so an O(T · C) table fits in time and O(T) fits in memory.",
+    "A greedy largest-first strategy fails because the denominations are not canonical.",
+    "You need either the minimum item count (min transition), feasibility (boolean OR), or the number of combinations/permutations (sum transition)."
   ],
   "steps": [
-    "For target T ≥ 0, fill T + 1 entries with the sentinel T + 1 and set best[0] to zero.",
-    "Visit amounts from 1 up to T so each smaller amount already has a final answer.",
-    "For each positive coin c no larger than the amount, consider best[amount − c] + 1 and keep the minimum.",
-    "For coins [1, 3, 4], amount 6 reaches 2 via amount 3, beating 4 + 1 + 1.",
-    "Return −1 if the target still holds the sentinel. Otherwise return its count."
+    "Allocate dp[0..T] initialized to an unreachable sentinel INF = T + 1 (since even using 1-unit coins never needs more than T coins) and first[0..T] initialized to -1.",
+    "Set the base case dp[0] = 0 because zero coins make amount 0.",
+    "Iterate amount a from 1 up to T so every smaller subproblem dp[a - c] is already finalized.",
+    "For each denomination c in coins, if c <= a and dp[a - c] + 1 < dp[a], update dp[a] = dp[a - c] + 1 and record first[a] = c.",
+    "If dp[T] > T after the loop, no combination sums to T, so report -1.",
+    "Otherwise, recover the optimal multiset of coins by starting at cur = T and repeatedly appending first[cur] and subtracting it from cur until cur reaches 0."
   ],
   "complexity": {
-    "worst": "O(T × C)",
+    "best": "O(T · C)",
+    "average": "O(T · C)",
+    "worst": "O(T · C)",
     "space": "O(T)",
-    "note": "C is the number of denominations. Pseudopolynomial time depends on the numeric target, which may be much larger than its bit length."
+    "note": "T is the target amount and C is the number of denominations. Time is pseudopolynomial because it scales with the value of T rather than log T."
   },
   "code": {
-    "python": "def fewest(coins, target):\n    unknown = target + 1\n    best = [0] + [unknown] * target\n    for amount in range(1, target + 1):\n        for coin in coins:\n            if coin <= amount:\n                best[amount] = min(best[amount], best[amount - coin] + 1)\n    return -1 if best[target] == unknown else best[target]\n\nprint(fewest([1, 3, 4], 6), fewest([4], 6))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint fewest(const vector<int>& coins, int target) {\n    vector<int> best(target + 1, target + 1);\n    best[0] = 0;\n    for (int amount = 1; amount <= target; ++amount)\n        for (int c : coins)\n            if (c <= amount) best[amount] = min(best[amount], best[amount-c] + 1);\n    return best[target] > target ? -1 : best[target];\n}\nint main() {\n    cout << fewest({1,3,4}, 6) << ' ' << fewest({4}, 6) << '\\n';\n}",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static int fewest(int[] coins, int target) {\n        int[] best = new int[target+1];\n        Arrays.fill(best, target+1);\n        best[0] = 0;\n        for (int a = 1; a <= target; a++)\n            for (int c : coins)\n                if (c <= a) best[a] = Math.min(best[a], best[a-c]+1);\n        return best[target] > target ? -1 : best[target];\n    }\n    public static void main(String[] args) {\n        System.out.println(fewest(new int[]{1,3,4}, 6) + \" \" + fewest(new int[]{4}, 6));\n    }\n}",
-    "javascript": "function fewest(coins, target) {\n  const best = Array(target + 1).fill(target + 1);\n  best[0] = 0;\n  for (let amount = 1; amount <= target; amount++) {\n    for (const coin of coins) {\n      if (coin <= amount) best[amount] = Math.min(best[amount], best[amount-coin] + 1);\n    }\n  }\n  return best[target] > target ? -1 : best[target];\n}\nconsole.log(fewest([1,3,4], 6), fewest([4], 6));",
-    "go": "package main\nimport \"fmt\"\n\nfunc fewest(coins []int, target int) int {\n    best := make([]int, target+1)\n    for a := 1; a <= target; a++ {\n        best[a] = target+1\n        for _, c := range coins {\n            if c <= a && best[a-c]+1 < best[a] {\n                best[a] = best[a-c]+1\n            }\n        }\n    }\n    if best[target] > target { return -1 }\n    return best[target]\n}\nfunc main() {\n    fmt.Println(fewest([]int{1,3,4}, 6), fewest([]int{4}, 6))\n}",
-    "rust": "fn fewest(coins: &[usize], target: usize) -> Option<usize> {\n    let mut best = vec![target+1; target+1];\n    best[0] = 0;\n    for a in 1..=target {\n        for &c in coins {\n            if c <= a { best[a] = best[a].min(best[a-c]+1); }\n        }\n    }\n    (best[target] <= target).then_some(best[target])\n}\nfn main() {\n    let show = |v: Option<usize>| v.map_or(-1, |n| n as i64);\n    println!(\"{} {}\", show(fewest(&[1,3,4], 6)), show(fewest(&[4], 6)));\n}"
+    "python": "def min_coins(coins, target):\n    inf = target + 1  # strictly larger than any valid coin count\n    dp = [inf] * (target + 1)\n    first = [-1] * (target + 1)\n    dp[0] = 0\n\n    for a in range(1, target + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n                first[a] = c\n\n    if dp[target] > target:\n        return -1, []\n    chosen = []\n    cur = target\n    while cur > 0:\n        chosen.append(first[cur])\n        cur -= first[cur]\n    return dp[target], chosen\n\nfor coins, target in [([1, 5, 6, 9, 12], 11), ([1, 5, 6, 9, 12], 15), ([3, 5, 7], 4)]:\n    count, chosen = min_coins(coins, target)\n    print(count, *chosen) if count != -1 else print(-1)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\npair<int, vector<int>> minCoins(const vector<int>& coins, int target) {\n    const int INF = target + 1; // avoids INT_MAX + 1 overflow\n    vector<int> dp(target + 1, INF), first(target + 1, -1);\n    dp[0] = 0;\n\n    for (int a = 1; a <= target; ++a) {\n        for (int c : coins) {\n            if (c <= a && dp[a - c] + 1 < dp[a]) {\n                dp[a] = dp[a - c] + 1;\n                first[a] = c;\n            }\n        }\n    }\n    if (dp[target] > target) return {-1, {}};\n    vector<int> chosen;\n    for (int cur = target; cur > 0; cur -= first[cur]) chosen.push_back(first[cur]);\n    return {dp[target], chosen};\n}\n\nint main() {\n    vector<pair<vector<int>, int>> cases = {\n        {{1, 5, 6, 9, 12}, 11},\n        {{1, 5, 6, 9, 12}, 15},\n        {{3, 5, 7}, 4}\n    };\n    for (const auto& [coins, target] : cases) {\n        auto [count, chosen] = minCoins(coins, target);\n        cout << count;\n        for (int c : chosen) cout << ' ' << c;\n        cout << '\\n';\n    }\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static void solve(int[] coins, int target) {\n        int inf = target + 1; // strictly above any valid count, never overflows\n        int[] dp = new int[target + 1];\n        int[] first = new int[target + 1];\n        Arrays.fill(dp, inf);\n        Arrays.fill(first, -1);\n        dp[0] = 0;\n\n        for (int a = 1; a <= target; a++) {\n            for (int c : coins) {\n                if (c <= a && dp[a - c] + 1 < dp[a]) {\n                    dp[a] = dp[a - c] + 1;\n                    first[a] = c;\n                }\n            }\n        }\n        if (dp[target] > target) {\n            System.out.println(-1);\n            return;\n        }\n        StringBuilder sb = new StringBuilder().append(dp[target]);\n        for (int cur = target; cur > 0; cur -= first[cur]) {\n            sb.append(' ').append(first[cur]);\n        }\n        System.out.println(sb);\n    }\n\n    public static void main(String[] args) {\n        solve(new int[] {1, 5, 6, 9, 12}, 11);\n        solve(new int[] {1, 5, 6, 9, 12}, 15);\n        solve(new int[] {3, 5, 7}, 4);\n    }\n}\n",
+    "javascript": "function minCoins(coins, target) {\n  const inf = target + 1;\n  const dp = new Array(target + 1).fill(inf);\n  const first = new Array(target + 1).fill(-1);\n  dp[0] = 0;\n\n  for (let a = 1; a <= target; a++) {\n    for (const c of coins) {\n      if (c <= a && dp[a - c] + 1 < dp[a]) {\n        dp[a] = dp[a - c] + 1;\n        first[a] = c;\n      }\n    }\n  }\n  if (dp[target] > target) return { count: -1, chosen: [] };\n  const chosen = [];\n  for (let cur = target; cur > 0; cur -= first[cur]) chosen.push(first[cur]);\n  return { count: dp[target], chosen };\n}\n\nfor (const [coins, target] of [[[1, 5, 6, 9, 12], 11], [[1, 5, 6, 9, 12], 15], [[3, 5, 7], 4]]) {\n  const { count, chosen } = minCoins(coins, target);\n  console.log(count === -1 ? '-1' : [count, ...chosen].join(' '));\n}\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc minCoins(coins []int, target int) (int, []int) {\n\tinf := target + 1\n\tdp := make([]int, target+1)\n\tfirst := make([]int, target+1)\n\tfor a := 1; a <= target; a++ {\n\t\tdp[a] = inf\n\t\tfirst[a] = -1\n\t}\n\tfor a := 1; a <= target; a++ {\n\t\tfor _, c := range coins {\n\t\t\tif c <= a && dp[a-c]+1 < dp[a] {\n\t\t\t\tdp[a] = dp[a-c] + 1\n\t\t\t\tfirst[a] = c\n\t\t\t}\n\t\t}\n\t}\n\tif dp[target] > target {\n\t\treturn -1, nil\n\t}\n\tvar chosen []int\n\tfor cur := target; cur > 0; cur -= first[cur] {\n\t\tchosen = append(chosen, first[cur])\n\t}\n\treturn dp[target], chosen\n}\n\nfunc main() {\n\tcases := []struct {\n\t\tcoins  []int\n\t\ttarget int\n\t}{\n\t\t{[]int{1, 5, 6, 9, 12}, 11},\n\t\t{[]int{1, 5, 6, 9, 12}, 15},\n\t\t{[]int{3, 5, 7}, 4},\n\t}\n\tfor _, tc := range cases {\n\t\tcount, chosen := minCoins(tc.coins, tc.target)\n\t\tfmt.Print(count)\n\t\tfor _, c := range chosen {\n\t\t\tfmt.Print(\" \", c)\n\t\t}\n\t\tfmt.Println()\n\t}\n}\n",
+    "rust": "fn min_coins(coins: &[usize], target: usize) -> Option<(usize, Vec<usize>)> {\n    let inf = target + 1;\n    let mut dp = vec![inf; target + 1];\n    let mut first = vec![0usize; target + 1];\n    dp[0] = 0;\n\n    for a in 1..=target {\n        for &c in coins {\n            if c <= a && dp[a - c] + 1 < dp[a] {\n                dp[a] = dp[a - c] + 1;\n                first[a] = c;\n            }\n        }\n    }\n    if dp[target] > target {\n        return None;\n    }\n    let mut chosen = Vec::new();\n    let mut cur = target;\n    while cur > 0 {\n        chosen.push(first[cur]);\n        cur -= first[cur];\n    }\n    Some((dp[target], chosen))\n}\n\nfn main() {\n    let cases: [(&[usize], usize); 3] = [\n        (&[1, 5, 6, 9, 12], 11),\n        (&[1, 5, 6, 9, 12], 15),\n        (&[3, 5, 7], 4),\n    ];\n    for (coins, target) in cases {\n        match min_coins(coins, target) {\n            None => println!(\"-1\"),\n            Some((count, chosen)) => {\n                print!(\"{}\", count);\n                for c in chosen {\n                    print!(\" {}\", c);\n                }\n                println!();\n            }\n        }\n    }\n}\n"
   },
   "langNotes": {
-    "python": "Check coin <= amount before indexing because negative indices wrap.",
-    "cpp": "A bounded sentinel avoids adding one to INT_MAX.",
-    "java": "Arrays.fill initialises every amount as unreachable before the base case.",
-    "javascript": "A dense numeric array is sufficient because every integer amount is visited.",
-    "go": "Initialise the current cell inside the amount loop to keep the default zero for amount zero.",
-    "rust": "Option<usize> distinguishes impossible targets while keeping counts unsigned."
+    "python": "Always guard `c <= a` before indexing `dp[a - c]` because negative indices silently read from the back of the list.",
+    "cpp": "Using `target + 1` as infinity avoids `INT_MAX + 1` signed overflow inside `dp[a - c] + 1`.",
+    "java": "Looping coins outside and amounts inside (`for c: for a = c..T`) avoids the `c <= a` branch inside the hot loop.",
+    "javascript": "An `Int32Array(target + 1)` cuts memory and speeds up tight DP loops when `target` is around 10^6.",
+    "go": "Zero-initialized slices give `dp[0] == 0` automatically; fill indices `1..target` with `target + 1`.",
+    "rust": "Returning `Option<(usize, Vec<usize>)>` makes unreachable targets explicit while keeping coin counts unsigned."
   },
   "pitfalls": [
-    "Picking the largest fitting coin gives three coins instead of two for target 6.",
-    "Leaving unreachable amounts at zero creates fake one-coin transitions.",
-    "Iterating amounts downward once per coin restricts each denomination to a single use.",
-    "Counting combinations uses addition of ways, a different objective from minimising the number used."
+    "Using `INT_MAX` as the unreachable sentinel and computing `dp[a - c] + 1` overflows to a negative integer that beats every valid count.",
+    "Leaving unreachable amounts initialized to 0 lets `dp[a - c] + 1` treat impossible subproblems as zero-coin solutions.",
+    "Assuming greedy largest-first always works fails on non-canonical coin sets like `{1, 5, 6, 9}` for target `11`.",
+    "Confusing combinations with ordered permutations in the counting variant: coin-outer counts unordered combinations, while amount-outer counts ordered sequences.",
+    "Iterating amounts downward for each coin switches the recurrence from unlimited reuse to 0/1 single-use knapsack."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Competitive Programmer’s Handbook",
       "by": "Antti Laaksonen",
-      "part": "In the dynamic programming chapter, work through the coin minimum and then store first choices to recover a solution.",
+      "part": "Chapter 7, Dynamic programming: the coin problem, constructing a solution, and counting solutions.",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "watch",
       "title": "Coin Change - Dynamic Programming Bottom Up - Leetcode 322",
       "by": "NeetCode",
-      "part": "Rebuild the amount table from zero and inspect the impossible-target return condition.",
+      "part": "Watch the bottom-up table build and sentinel handling for unreachable targets.",
       "url": "https://www.youtube.com/watch?v=H9bfqozjoqs"
     },
     {
       "kind": "read",
       "title": "Knapsack Problem",
       "by": "CP-Algorithms",
-      "part": "Read Complete Knapsack to connect ascending capacities with unlimited reuse, then change the objective to minimum coin count.",
+      "part": "Read the Complete Knapsack section to connect ascending capacity loops with unlimited item reuse.",
       "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
     },
     {
       "kind": "read",
       "title": "Introduction to Dynamic Programming",
       "by": "CP-Algorithms",
-      "part": "Apply work per subproblem times number of subproblems to the loop over coins at each amount.",
+      "part": "Read the state-transition framework and time-complexity formula for table-based DP.",
       "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
     }
   ],
@@ -81,6 +86,18 @@
     {
       "title": "Minimizing Coins",
       "url": "https://cses.fi/problemset/task/1634",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Coin Combinations I",
+      "url": "https://cses.fi/problemset/task/1635",
+      "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Coin Combinations II",
+      "url": "https://cses.fi/problemset/task/1636",
       "site": "CSES",
       "difficulty": "medium"
     },

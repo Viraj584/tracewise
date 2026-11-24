@@ -1,81 +1,88 @@
 {
   "id": "stack",
-  "summary": "Tracks unfinished work in last-in, first-out order so the most recently opened item is resolved first.",
-  "intuition": "When checking nested brackets, the latest opening bracket owns the next closing bracket. Write its expected closer on top of a pile. Reading a closer either settles exactly that top obligation or proves that the nesting has already gone wrong.",
+  "summary": "Stores pending items in last-in, first-out (LIFO) order so push, pop, and top inspection all run in O(1) time.",
+  "intuition": "Think of a stack of plates: you only ever place a new plate on top and take the top plate off. Whenever nested tasks open and close — parentheses in code, function call frames, or browser back history — the most recently opened task must finish before the one underneath it can resume. Pushing each newly opened obligation (or the closing symbol it expects) onto a stack turns nesting validation into a single left-to-right pass. If every closer matches the top of the stack and nothing remains at the end, the nesting is valid.",
   "whenToUse": [
-    "The most recent unfinished operation must complete first, as in nested expressions.",
-    "You need undo, a depth-first traversal frontier or an explicit replacement for recursive calls.",
-    "A scan pairs each closing event with the most recent unmatched opening event."
+    "Items must be matched or undone in reverse order of arrival: bracket validation, HTML/XML tags, undo history, or expression parsing.",
+    "You need to replace deep recursion with an explicit iterative loop (e.g., iterative DFS on trees or graphs of depth n ≤ 10^6 to avoid stack overflow).",
+    "You are evaluating postfix (Reverse Polish Notation) expressions or converting infix expressions via Shunting Yard.",
+    "You need O(1) amortized push/pop for linear-time scans up to n ≤ 10^7, or a stepping stone to monotonic stacks."
   ],
   "steps": [
-    "Start with an empty stack and read a string drawn from the six bracket characters.",
-    "On an opener, push its expected closer. For ([ the stack now holds ) below ].",
-    "On a closer, reject immediately if the stack is empty or its top differs. Otherwise pop the match.",
-    "At end of input accept only an empty stack. Thus ([]) succeeds, ([)] fails on the first closer and (( fails at the end."
+    "Initialize an empty LIFO stack that supports O(1) push, pop, peek, and emptiness check.",
+    "Scan the input sequence one character at a time from left to right.",
+    "Whenever an opening delimiter ('(', '[', or '{') appears, push its matching expected closing delimiter onto the top of the stack.",
+    "Whenever a closing delimiter (')', ']', or '}') appears, check whether the stack is empty or its top differs from the current character; if so, reject immediately, otherwise pop the top.",
+    "Ignore any non-delimiter characters if validating an expression rather than bare brackets.",
+    "After reaching the end of the input, return true only if the stack is completely empty so unclosed openers are rejected."
   ],
   "complexity": {
-    "best": "O(1) for an immediate mismatch",
-    "worst": "O(n) for the scan",
-    "space": "O(d)",
-    "note": "d is the maximum nesting depth, at most n. Array-backed push is amortized O(1), and reading or removing the last item costs O(1)."
+    "best": "O(1) on an early mismatch",
+    "average": "O(n) for a full scan",
+    "worst": "O(n) for a full scan; O(1) amortized push, O(1) pop/peek",
+    "space": "O(n)",
+    "note": "An array-backed stack uses O(d) space where d ≤ n is the maximum nesting depth, and avoids per-node pointer allocations of a linked stack."
   },
   "code": {
-    "python": "def balanced(text):\n    closer = {'(': ')', '[': ']', '{': '}'}\n    pending = []\n    for ch in text:\n        if ch in closer:\n            pending.append(closer[ch])\n        elif not pending or pending.pop() != ch:\n            return False\n    return not pending  # unmatched openers also fail\n\nprint(balanced('([])'), balanced('([)]'), balanced('(('))",
-    "cpp": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\nbool balanced(const string& text) {\n    stack<char> pending;\n    for (char ch : text) {\n        if (ch == '(')\n            pending.push(')');\n        else if (ch == '[')\n            pending.push(']');\n        else if (ch == '{')\n            pending.push('}');\n        else {\n            if (pending.empty() || pending.top() != ch)\n                return false;\n            pending.pop();\n        }\n    }\n    return pending.empty();\n}\nint main() {\n    for (string s : {\"([])\", \"([)]\", \"((\"})\n        cout << (balanced(s) ? \"True\" : \"False\") << (s == \"((\" ? \"\\n\" : \" \");\n}\n",
-    "javascript": "function balanced(text) {\n  const closer = new Map([['(', ')'], ['[', ']'], ['{', '}']]);\n  const pending = [];\n  for (const ch of text) {\n    if (closer.has(ch)) pending.push(closer.get(ch));\n    else if (!pending.length || pending.pop() !== ch) return false;\n  }\n  return pending.length === 0;\n}\nconsole.log(['([])', '([)]', '(('].map(s => balanced(s) ? 'True' : 'False').join(' '));",
-    "java": "import java.util.ArrayDeque;\npublic class Main {\n    static boolean balanced(String text) {\n        ArrayDeque<Character> pending = new ArrayDeque<>();\n        for (char ch : text.toCharArray()) {\n            if (ch == '(')\n                pending.push(')');\n            else if (ch == '[')\n                pending.push(']');\n            else if (ch == '{')\n                pending.push('}');\n            else if (pending.isEmpty() || pending.pop() != ch)\n                return false;\n        }\n        return pending.isEmpty();\n    }\n    public static void main(String[] args) {\n        String[] tests = {\"([])\", \"([)]\", \"((\"};\n        for (int i = 0; i < tests.length; i++)\n            System.out.print((i == 0 ? \"\" : \" \") + (balanced(tests[i]) ? \"True\" : \"False\"));\n        System.out.println();\n    }\n}\n",
-    "go": "package main\nimport \"fmt\"\nfunc balanced(text string) bool {\n    closer:=map[rune]rune{'(':')','[':']','{':'}'}\n    var pending []rune\n    for _,ch:=range text {\n        if want,ok:=closer[ch];ok {\n            pending=append(pending,want)\n        } else {\n            n:=len(pending)\n            if n==0 || pending[n-1]!=ch { return false }\n            pending=pending[:n-1]\n        }\n    }\n    return len(pending)==0\n}\nfunc main() {\n    for i,s:=range []string{\"([])\",\"([)]\",\"((\"} {\n        if i>0 { fmt.Print(\" \") }\n        if balanced(s) { fmt.Print(\"True\") } else { fmt.Print(\"False\") }\n    }\n    fmt.Println()\n}",
-    "rust": "fn balanced(text: &str) -> bool {\n    let mut pending = Vec::new();\n    for ch in text.chars() {\n        match ch {\n            '(' => pending.push(')'),\n            '[' => pending.push(']'),\n            '{' => pending.push('}'),\n            _ => if pending.pop() != Some(ch) { return false; },\n        }\n    }\n    pending.is_empty()\n}\nfn main() {\n    let tests = [\"([])\", \"([)]\", \"((\"];\n    let out: Vec<_> = tests.iter().map(|s| if balanced(s) {\"True\"} else {\"False\"}).collect();\n    println!(\"{}\", out.join(\" \"));\n}"
+    "python": "def is_balanced(expr):\n    \"\"\"Check whether (), [], and {} brackets are properly nested in expr.\"\"\"\n    expected = {'(': ')', '[': ']', '{': '}'}\n    closers = set(expected.values())\n    stack = []  # Python list acts as an O(1) amortized stack via append/pop\n    for ch in expr:\n        if ch in expected:\n            stack.append(expected[ch])\n        elif ch in closers:\n            if not stack or stack.pop() != ch:\n                return False\n    return not stack  # reject any unclosed openers left behind\n\ntests = [\"{[a + (b * c)]}\", \"()[]{}\", \"([)]\", \"]()\", \"(([\", \"\"]\nprint(*(is_balanced(t) for t in tests))  # True True False False False True\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Check whether (), [], and {} brackets are properly nested in expr.\nbool isBalanced(const string& expr) {\n    stack<char> st;\n    for (char ch : expr) {\n        if (ch == '(') st.push(')');\n        else if (ch == '[') st.push(']');\n        else if (ch == '{') st.push('}');\n        else if (ch == ')' || ch == ']' || ch == '}') {\n            if (st.empty() || st.top() != ch) return false;\n            st.pop();\n        }\n    }\n    return st.empty(); // reject any unclosed openers left behind\n}\n\nint main() {\n    vector<string> tests = {\"{[a + (b * c)]}\", \"()[]{}\", \"([)]\", \"]()\", \"(([\", \"\"};\n    for (size_t i = 0; i < tests.size(); ++i)\n        cout << (i ? \" \" : \"\") << (isBalanced(tests[i]) ? \"True\" : \"False\");\n    cout << '\\n'; // True True False False False True\n}\n",
+    "java": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Main {\n    // Check whether (), [], and {} brackets are properly nested in expr.\n    static boolean isBalanced(String expr) {\n        Deque<Character> stack = new ArrayDeque<>(); // preferred over legacy synchronized Stack\n        for (int i = 0; i < expr.length(); i++) {\n            char ch = expr.charAt(i);\n            if (ch == '(') stack.push(')');\n            else if (ch == '[') stack.push(']');\n            else if (ch == '{') stack.push('}');\n            else if (ch == ')' || ch == ']' || ch == '}') {\n                if (stack.isEmpty() || stack.pop() != ch) return false;\n            }\n        }\n        return stack.isEmpty(); // reject any unclosed openers left behind\n    }\n\n    public static void main(String[] args) {\n        String[] tests = {\"{[a + (b * c)]}\", \"()[]{}\", \"([)]\", \"]()\", \"(([\", \"\"};\n        for (int i = 0; i < tests.length; i++)\n            System.out.print((i == 0 ? \"\" : \" \") + (isBalanced(tests[i]) ? \"True\" : \"False\"));\n        System.out.println(); // True True False False False True\n    }\n}\n",
+    "javascript": "// Check whether (), [], and {} brackets are properly nested in expr.\nfunction isBalanced(expr) {\n  const expected = new Map([['(', ')'], ['[', ']'], ['{', '}']]);\n  const closers = new Set([')', ']', '}']);\n  const stack = []; // JS Array supports O(1) amortized push/pop at the end\n  for (const ch of expr) {\n    if (expected.has(ch)) {\n      stack.push(expected.get(ch));\n    } else if (closers.has(ch)) {\n      if (stack.length === 0 || stack.pop() !== ch) return false;\n    }\n  }\n  return stack.length === 0; // reject any unclosed openers left behind\n}\n\nconst tests = ['{[a + (b * c)]}', '()[]{}', '([)]', ']()', '(([', ''];\nconsole.log(tests.map((t) => (isBalanced(t) ? 'True' : 'False')).join(' ')); // True True False False False True\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// isBalanced checks whether (), [], and {} brackets are properly nested in expr.\nfunc isBalanced(expr string) bool {\n\texpected := map[rune]rune{'(': ')', '[': ']', '{': '}'}\n\tvar stack []rune\n\tfor _, ch := range expr {\n\t\tif want, ok := expected[ch]; ok {\n\t\t\tstack = append(stack, want)\n\t\t} else if ch == ')' || ch == ']' || ch == '}' {\n\t\t\tn := len(stack)\n\t\t\tif n == 0 || stack[n-1] != ch {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tstack = stack[:n-1] // pop top element\n\t\t}\n\t}\n\treturn len(stack) == 0 // reject any unclosed openers left behind\n}\n\nfunc main() {\n\ttests := []string{\"{[a + (b * c)]}\", \"()[]{}\", \"([)]\", \"]()\", \"(([\", \"\"}\n\tfor i, t := range tests {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tif isBalanced(t) {\n\t\t\tfmt.Print(\"True\")\n\t\t} else {\n\t\t\tfmt.Print(\"False\")\n\t\t}\n\t}\n\tfmt.Println() // True True False False False True\n}\n",
+    "rust": "/// Check whether (), [], and {} brackets are properly nested in expr.\nfn is_balanced(expr: &str) -> bool {\n    let mut stack = Vec::new();\n    for ch in expr.chars() {\n        match ch {\n            '(' => stack.push(')'),\n            '[' => stack.push(']'),\n            '{' => stack.push('}'),\n            ')' | ']' | '}' => {\n                if stack.pop() != Some(ch) {\n                    return false;\n                }\n            }\n            _ => {}\n        }\n    }\n    stack.is_empty() // reject any unclosed openers left behind\n}\n\nfn main() {\n    let tests = [\"{[a + (b * c)]}\", \"()[]{}\", \"([)]\", \"]()\", \"(([\", \"\"];\n    let out: Vec<&str> = tests\n        .iter()\n        .map(|s| if is_balanced(s) { \"True\" } else { \"False\" })\n        .collect();\n    println!(\"{}\", out.join(\" \")); // True True False False False True\n}\n"
   },
   "langNotes": {
-    "python": "Use list.append and list.pop at the same end.",
-    "cpp": "std::stack::pop returns void. Read top before removing it.",
-    "java": "ArrayDeque.push and pop both act at the front.",
-    "javascript": "Array.pop returns undefined on an empty array. Check length when emptiness has meaning.",
-    "go": "Read the last element before shortening the slice with [:n-1].",
-    "rust": "Vec::pop returns Option, so comparing with Some(ch) handles empty and mismatched tops together."
+    "python": "Use `list.append` and `list.pop()` (never `pop(0)` which is O(n)); `collections.deque` also works with O(1) worst-case bounds.",
+    "cpp": "`std::stack<T>` adapts `std::deque` by default and `pop()` returns `void`, so read `top()` before popping; `vector` with `push_back`/`pop_back` is often faster.",
+    "java": "Always prefer `ArrayDeque` over the legacy `java.util.Stack`, which inherits `Vector` and synchronizes every call.",
+    "javascript": "Use `push`/`pop` at the end of an array; `pop()` returns `undefined` on an empty array rather than throwing.",
+    "go": "Use a slice (`append` and `s = s[:len(s)-1]`); when storing pointers, zero the popped slot before reslicing so the GC can reclaim it.",
+    "rust": "`Vec::push` and `Vec::pop` give an idiomatic stack; `pop()` returns `Option<T>`, handling emptiness and mismatch in one comparison."
   },
   "pitfalls": [
-    "Counting opening and closing characters accepts ([)] even though the types cross.",
-    "Checking only for early mismatches accepts leftover openers at the end.",
-    "Pushing at the back and removing at the front processes the oldest unmatched opener first."
-  ],
-  "related": [
-    "queue-deque",
-    "monotonic-stack",
-    "dfs"
+    "Calling `top()` or `pop()` on an empty stack causes undefined behavior in C++, `NoSuchElementException` in Java, or silent `undefined` in JavaScript.",
+    "Returning `true` when the loop ends without checking `stack.isEmpty()` mistakenly accepts unclosed openers like `\"(((\"`.",
+    "Using separate integer counters for `(`, `[`, and `{` instead of a stack falsely accepts crossed brackets such as `\"([)]\"`.",
+    "Pushing at the back and removing from index 0 turns a LIFO stack into a FIFO queue and degrades each removal to O(n) on an array.",
+    "Using `java.util.Stack` or a linked list in tight loops adds synchronization or per-node allocation overhead compared to a contiguous array stack."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Stacks and queues",
       "by": "Princeton Algorithms",
-      "part": "Trace the LIFO client and the resizing-array stack implementation.",
+      "part": "Read the LIFO API, resizing-array stack implementation, and Dijkstra's two-stack arithmetic expression evaluator",
       "url": "https://algs4.cs.princeton.edu/13stacks/"
-    },
-    {
-      "kind": "do",
-      "title": "Linked list, stack, queue and deque",
-      "by": "VisuAlgo",
-      "part": "Select Stack, push three distinct values and predict each pop.",
-      "url": "https://visualgo.net/en/list"
     },
     {
       "kind": "watch",
       "title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer",
       "by": "freeCodeCamp.org",
-      "part": "Start at 58:26 for Stack Introduction and the bracket matching application.",
+      "part": "Watch from 58:26 (Stack Introduction) through the bracket-matching example and complexity breakdown",
       "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+    },
+    {
+      "kind": "do",
+      "title": "Linked list, stack, queue and deque",
+      "by": "VisuAlgo",
+      "part": "Switch to Stack mode, push a sequence of values, peek, and step through each pop",
+      "url": "https://visualgo.net/en/list"
     },
     {
       "kind": "read",
       "title": "Data structures",
       "by": "Python documentation",
-      "part": "Read Using Lists as Stacks and run the append/pop sequence.",
+      "part": "Read Section 5.1.1 (Using Lists as Stacks) and note why operations stay at the right end of the list",
       "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
   ],
   "practice": [
+    {
+      "title": "Valid Parentheses",
+      "difficulty": "easy",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "site": "LeetCode"
+    },
     {
       "title": "Baseball Game",
       "difficulty": "easy",
@@ -83,9 +90,9 @@
       "site": "LeetCode"
     },
     {
-      "title": "Valid Parentheses",
+      "title": "Implement Queue using Stacks",
       "difficulty": "easy",
-      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
       "site": "LeetCode"
     },
     {
@@ -99,6 +106,18 @@
       "difficulty": "medium",
       "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
       "site": "LeetCode"
+    },
+    {
+      "title": "Basic Calculator",
+      "difficulty": "hard",
+      "url": "https://leetcode.com/problems/basic-calculator/",
+      "site": "LeetCode"
     }
+  ],
+  "related": [
+    "queue-deque",
+    "monotonic-stack",
+    "dfs",
+    "tree-traversal"
   ]
 }

@@ -1,73 +1,86 @@
 {
   "id": "dfs",
-  "summary": "Explore one branch to exhaustion before backtracking, marking vertices to measure the region reachable from a source.",
-  "intuition": "Imagine following passages in a cave with a map and a finger marking each unfinished junction. At a dead end, return to the last junction with an unexplored exit. Mark each room on arrival so two passages into the same room cannot make the exploration loop.",
+  "summary": "Explores a graph by plunging as deep as possible along each branch before backtracking, recording connected components plus entry and exit timestamps.",
+  "intuition": "Imagine walking through a cave system with a piece of chalk and a stopwatch: whenever you enter an unseen chamber, mark it and write down the entry time (`tin`), then follow the first unexplored passage until you hit a dead end or a marked chamber. Only when every exit from a chamber has been exhausted do you write down the exit time (`tout`) and step back. Those entry/exit intervals obey a strict parenthesis property: vertex `v` lies in the DFS subtree of `u` if and only if `tin[u] <= tin[v]` and `tout[v] <= tout[u]`. That simple structure underpins topological sorting, strongly connected components, bridges, and Euler tours.",
   "whenToUse": [
-    "A query asks which vertices are reachable and the route length is irrelevant.",
-    "A grid needs flood filling or a graph needs splitting into connected components.",
-    "An algorithm needs to act when each subtree finishes, as in dependency ordering."
+    "You need reachability, flood fill, or connected component decomposition in O(V + E) time (V + E ≤ 10^6).",
+    "An algorithm depends on post-order finish times or subtree intervals (topological sort, SCCs, tree DP, LCA, bridges/articulation points).",
+    "You are exploring a tree or state space where path length is not the objective (use BFS when you need fewest-edge shortest paths).",
+    "You need to test ancestor-descendant relationships in a tree in O(1) using `[tin[u], tout[u]]` intervals."
   ],
   "steps": [
-    "Mark the source and start its count at one.",
-    "Read its neighbours in order. On reaching an unmarked neighbour, suspend the current scan and explore that neighbour.",
-    "Add the returned subtree count before resuming the scan at the next edge.",
-    "Return the total when the scan ends. In the example the second edge into vertex 3 adds nothing and isolated vertex 4 stays unseen."
+    "Initialize visited[v] = false for every vertex, a global clock timer = 0, and empty arrays for preorder, tin, and tout.",
+    "Iterate over every vertex root from 0 to V - 1; whenever visited[root] is false, increment the component count and call dfs(root).",
+    "At the start of dfs(u), immediately set visited[u] = true, append u to preorder, and record tin[u] = timer++.",
+    "Loop over every neighbour v in graph[u]; if visited[v] is false, recursively call dfs(v).",
+    "After every outgoing edge from u has finished, record tout[u] = timer++ and return to the caller.",
+    "When the outer loop finishes, every component has been visited and every vertex has valid entry and exit timestamps."
   ],
   "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E)",
     "worst": "O(V + E)",
     "space": "O(V)",
-    "note": "Visited flags cost V entries. A path of V vertices also needs V active calls."
+    "note": "Every vertex is entered and exited once and every adjacency list entry is scanned once. A path graph of V vertices uses O(V) call stack frames."
   },
   "code": {
-    "python": "def reachable_count(graph, source):\n    seen = set()\n\n    def visit(u):\n        seen.add(u)\n        count = 1\n        for v in graph[u]:\n            if v not in seen:\n                count += visit(v)\n        return count\n\n    return visit(source)\n\nprint(reachable_count([[1, 2], [3], [3], [0], []], 0))\n",
-    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint visit(const vector<vector<int>>& graph, int u, vector<bool>& seen) {\n    seen[u] = true;\n    int count = 1;\n    for (int v : graph[u])\n        if (!seen[v]) count += visit(graph, v, seen);\n    return count;\n}\n\nint main() {\n    vector<vector<int>> graph{{1, 2}, {3}, {3}, {0}, {}};\n    vector<bool> seen(graph.size());\n    cout << visit(graph, 0, seen) << '\\n';\n}",
-    "java": "public class Main {\n    static int visit(int[][] graph, int u, boolean[] seen) {\n        seen[u] = true;\n        int count = 1;\n        for (int v : graph[u]) {\n            if (!seen[v]) count += visit(graph, v, seen);\n        }\n        return count;\n    }\n    public static void main(String[] args) {\n        int[][] graph = {{1, 2}, {3}, {3}, {0}, {}};\n        System.out.println(visit(graph, 0, new boolean[graph.length]));\n    }\n}",
-    "javascript": "function reachableCount(graph, source) {\n  const seen = new Set();\n  function visit(u) {\n    seen.add(u); // Mark before descending through any outgoing edge.\n    let count = 1;\n    for (const v of graph[u]) {\n      if (!seen.has(v)) count += visit(v);\n    }\n    return count;\n  }\n  return visit(source);\n}\nconsole.log(reachableCount([[1, 2], [3], [3], [0], []], 0));",
-    "go": "package main\nimport \"fmt\"\n\nfunc visit(graph [][]int, u int, seen []bool) int {\n    seen[u] = true\n    count := 1\n    for _, v := range graph[u] {\n        if !seen[v] {\n            count += visit(graph, v, seen)\n        }\n    }\n    return count\n}\nfunc main() {\n    graph := [][]int{{1, 2}, {3}, {3}, {0}, {}}\n    fmt.Println(visit(graph, 0, make([]bool, len(graph))))\n}",
-    "rust": "fn visit(graph: &[Vec<usize>], u: usize, seen: &mut [bool]) -> usize {\n    seen[u] = true;\n    let mut count = 1;\n    for &v in &graph[u] {\n        if !seen[v] {\n            count += visit(graph, v, seen);\n        }\n    }\n    count\n}\nfn main() {\n    let graph = [vec![1, 2], vec![3], vec![3], vec![0], vec![]];\n    println!(\"{}\", visit(&graph, 0, &mut vec![false; graph.len()]));\n}"
+    "python": "def dfs_all(graph):\n    n = len(graph)\n    visited = [False] * n\n    tin = [-1] * n\n    tout = [-1] * n\n    order = []\n    timer = 0\n    components = 0\n\n    def visit(u):\n        nonlocal timer\n        visited[u] = True      # mark on entry to prevent infinite recursion on cycles\n        order.append(u)\n        tin[u] = timer\n        timer += 1\n        for v in graph[u]:\n            if not visited[v]:\n                visit(v)\n        tout[u] = timer        # all descendants have finished\n        timer += 1\n\n    for u in range(n):\n        if not visited[u]:\n            components += 1\n            visit(u)\n    return components, order, tin, tout\n\n# 7-vertex graph with two components, a cycle (0->1->3->0), and a diamond (0->1->4, 0->2->4)\ngraph = [[1, 2], [3, 4], [4], [0], [], [6], [5]]\ncomps, order, tin, tout = dfs_all(graph)\nprint(comps)\nprint(*order)\nprint(*tin)\nprint(*tout)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct DfsResult {\n    int components = 0;\n    vector<int> order, tin, tout;\n};\n\nDfsResult dfsAll(const vector<vector<int>>& graph) {\n    int n = (int)graph.size(), timer = 0;\n    vector<bool> visited(n, false);\n    DfsResult res;\n    res.tin.assign(n, -1);\n    res.tout.assign(n, -1);\n\n    function<void(int)> visit = [&](int u) {\n        visited[u] = true; // mark before recursing to handle cycles\n        res.order.push_back(u);\n        res.tin[u] = timer++;\n        for (int v : graph[u]) {\n            if (!visited[v]) visit(v);\n        }\n        res.tout[u] = timer++;\n    };\n\n    for (int u = 0; u < n; ++u) {\n        if (!visited[u]) {\n            res.components++;\n            visit(u);\n        }\n    }\n    return res;\n}\n\nvoid printVec(const vector<int>& a) {\n    for (size_t i = 0; i < a.size(); ++i) cout << (i ? \" \" : \"\") << a[i];\n    cout << '\\n';\n}\n\nint main() {\n    vector<vector<int>> graph = {{1, 2}, {3, 4}, {4}, {0}, {}, {6}, {5}};\n    auto res = dfsAll(graph);\n    cout << res.components << '\\n';\n    printVec(res.order);\n    printVec(res.tin);\n    printVec(res.tout);\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int timer;\n\n    static void visit(int[][] graph, int u, boolean[] visited, List<Integer> order, int[] tin, int[] tout) {\n        visited[u] = true; // mark on entry to guard against cycles\n        order.add(u);\n        tin[u] = timer++;\n        for (int v : graph[u]) {\n            if (!visited[v]) visit(graph, v, visited, order, tin, tout);\n        }\n        tout[u] = timer++;\n    }\n\n    static void printArr(int[] a) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < a.length; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a[i]);\n        }\n        System.out.println(sb);\n    }\n\n    public static void main(String[] args) {\n        int[][] graph = {{1, 2}, {3, 4}, {4}, {0}, {}, {6}, {5}};\n        int n = graph.length;\n        boolean[] visited = new boolean[n];\n        int[] tin = new int[n], tout = new int[n];\n        List<Integer> order = new ArrayList<>();\n        timer = 0;\n        int components = 0;\n        for (int u = 0; u < n; u++) {\n            if (!visited[u]) {\n                components++;\n                visit(graph, u, visited, order, tin, tout);\n            }\n        }\n        System.out.println(components);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < order.size(); i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(order.get(i));\n        }\n        System.out.println(sb);\n        printArr(tin);\n        printArr(tout);\n    }\n}\n",
+    "javascript": "function dfsAll(graph) {\n  const n = graph.length;\n  const visited = new Uint8Array(n);\n  const tin = new Int32Array(n).fill(-1);\n  const tout = new Int32Array(n).fill(-1);\n  const order = [];\n  let timer = 0, components = 0;\n\n  function visit(u) {\n    visited[u] = 1; // mark on entry to avoid looping on cycles\n    order.push(u);\n    tin[u] = timer++;\n    for (const v of graph[u]) {\n      if (!visited[v]) visit(v);\n    }\n    tout[u] = timer++;\n  }\n\n  for (let u = 0; u < n; u++) {\n    if (!visited[u]) {\n      components++;\n      visit(u);\n    }\n  }\n  return { components, order, tin: Array.from(tin), tout: Array.from(tout) };\n}\n\nconst graph = [[1, 2], [3, 4], [4], [0], [], [6], [5]];\nconst { components, order, tin, tout } = dfsAll(graph);\nconsole.log(components);\nconsole.log(order.join(' '));\nconsole.log(tin.join(' '));\nconsole.log(tout.join(' '));\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc dfsAll(graph [][]int) (int, []int, []int, []int) {\n\tn := len(graph)\n\tvisited := make([]bool, n)\n\ttin := make([]int, n)\n\ttout := make([]int, n)\n\tvar order []int\n\ttimer, components := 0, 0\n\n\tvar visit func(int)\n\tvisit = func(u int) {\n\t\tvisited[u] = true // mark on entry to prevent cycle loops\n\t\torder = append(order, u)\n\t\ttin[u] = timer\n\t\ttimer++\n\t\tfor _, v := range graph[u] {\n\t\t\tif !visited[v] {\n\t\t\t\tvisit(v)\n\t\t\t}\n\t\t}\n\t\ttout[u] = timer\n\t\ttimer++\n\t}\n\n\tfor u := 0; u < n; u++ {\n\t\tif !visited[u] {\n\t\t\tcomponents++\n\t\t\tvisit(u)\n\t\t}\n\t}\n\treturn components, order, tin, tout\n}\n\nfunc printSlice(a []int) {\n\tfor i, x := range a {\n\t\tif i > 0 {\n\t\t\tfmt.Print(\" \")\n\t\t}\n\t\tfmt.Print(x)\n\t}\n\tfmt.Println()\n}\n\nfunc main() {\n\tgraph := [][]int{{1, 2}, {3, 4}, {4}, {0}, {}, {6}, {5}}\n\tcomps, order, tin, tout := dfsAll(graph)\n\tfmt.Println(comps)\n\tprintSlice(order)\n\tprintSlice(tin)\n\tprintSlice(tout)\n}\n",
+    "rust": "fn visit(\n    graph: &[Vec<usize>],\n    u: usize,\n    visited: &mut [bool],\n    order: &mut Vec<usize>,\n    tin: &mut [usize],\n    tout: &mut [usize],\n    timer: &mut usize,\n) {\n    visited[u] = true; // mark on entry to avoid revisiting on cycles\n    order.push(u);\n    tin[u] = *timer;\n    *timer += 1;\n    for &v in &graph[u] {\n        if !visited[v] {\n            visit(graph, v, visited, order, tin, tout, timer);\n        }\n    }\n    tout[u] = *timer;\n    *timer += 1;\n}\n\nfn main() {\n    let graph = [vec![1, 2], vec![3, 4], vec![4], vec![0], vec![], vec![6], vec![5]];\n    let n = graph.len();\n    let mut visited = vec![false; n];\n    let mut tin = vec![0; n];\n    let mut tout = vec![0; n];\n    let mut order = Vec::with_capacity(n);\n    let (mut timer, mut components) = (0, 0);\n    for u in 0..n {\n        if !visited[u] {\n            components += 1;\n            visit(&graph, u, &mut visited, &mut order, &mut tin, &mut tout, &mut timer);\n        }\n    }\n    println!(\"{}\", components);\n    for a in [&order, &tin, &tout] {\n        println!(\"{}\", a.iter().map(usize::to_string).collect::<Vec<_>>().join(\" \"));\n    }\n}\n"
   },
   "langNotes": {
-    "python": "Use an explicit stack for long paths that exceed Python's recursion limit.",
-    "cpp": "Pass the visited flags by reference so sibling calls share discoveries.",
-    "java": "A boolean array starts with every entry false.",
-    "javascript": "A Set can hold named vertices as well as numeric indices.",
-    "go": "Passing a slice lets recursive calls modify the same backing array.",
-    "rust": "A mutable slice shares visited flags without cloning the vector."
+    "python": "Python's default recursion limit is 1000; for graphs with V = 10^5, use an explicit stack or call `sys.setrecursionlimit`.",
+    "cpp": "Pass `visited`, `tin`, and `tout` by reference (never by value) so recursive calls share state in O(1).",
+    "java": "Deep recursive DFS on 10^5-vertex chains throws `StackOverflowError` on the default JVM stack; use an iterative stack with next-edge pointers.",
+    "javascript": "V8's call stack caps around 10,000 frames; switch to an explicit stack for large competitive-programming graphs.",
+    "go": "Go goroutines grow their stacks dynamically, making deep recursion safer than on the JVM or CPython, though an explicit stack still avoids overhead.",
+    "rust": "Pass mutable slices (`&mut [bool]`, `&mut [usize]`) to a helper function rather than cloning vectors or nesting mutable closures."
   },
   "pitfalls": [
-    "Marking a vertex after its children lets a cycle re-enter an active call.",
-    "Starting just once misses disconnected components. For component counting, restart at each unseen vertex.",
-    "The first DFS route may take a long detour even if a direct edge exists.",
-    "Replacing recursion with a stack of vertices gives reachability, but finishing times require tracking when a neighbour scan ends."
+    "Marking `visited[u] = true` after recursing instead of before lets cycles re-enter `u` and stack-overflow immediately.",
+    "Starting DFS only from vertex 0 misses disconnected components—always loop over all vertices `0..n-1`.",
+    "Expecting DFS to find shortest paths in an unweighted graph fails because DFS plunges down the first arbitrary branch.",
+    "Replacing recursion with a naive vertex stack gives reachability, but breaks post-order / `tout` unless each stack frame tracks whether it is entering or exiting.",
+    "Hitting stack overflow on a 10^5-node path graph in Python, Java, or JavaScript when recursion is not converted to an explicit stack."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Depth First Search",
       "by": "CP-Algorithms",
-      "part": "Follow the recursive implementation, then compare the entry and exit timestamps.",
+      "part": "Read the recursive template and the entry/exit timestamp classification.",
       "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+    },
+    {
+      "kind": "watch",
+      "title": "Depth First Search Algorithm | Graph Theory",
+      "by": "WilliamFiset",
+      "part": "Watch the recursion trace and connected-components outer loop.",
+      "url": "https://www.youtube.com/watch?v=7fujbpJ0LB4"
     },
     {
       "kind": "do",
       "title": "Graph traversal",
       "by": "VisuAlgo",
-      "part": "Step through DFS and identify the precise step when a vertex finishes.",
+      "part": "Step through DFS and watch the exact moment each vertex gets its entry and exit timestamps.",
       "url": "https://visualgo.net/en/dfsbfs"
     },
     {
       "kind": "read",
       "title": "Undirected graphs",
       "by": "Princeton Algorithms",
-      "part": "Compare DepthFirstSearch with DepthFirstPaths to see when to record a predecessor.",
+      "part": "Read the Depth-first search section and compare `DepthFirstSearch` with `CC` (connected components).",
       "url": "https://algs4.cs.princeton.edu/41graph/"
     },
     {
-      "kind": "watch",
-      "title": "Depth First Search Algorithm | Graph Theory",
-      "by": "WilliamFiset",
-      "part": "Trace the recursive call sequence and the outer scan for connected components.",
-      "url": "https://www.youtube.com/watch?v=7fujbpJ0LB4"
+      "kind": "read",
+      "title": "Competitive Programmer's Handbook",
+      "by": "Antti Laaksonen",
+      "part": "Section 12.1, Depth-first search.",
+      "url": "https://cses.fi/book/book.pdf"
     }
   ],
   "practice": [
@@ -82,6 +95,18 @@
       "url": "https://cses.fi/problemset/task/1192",
       "site": "CSES",
       "difficulty": "easy"
+    },
+    {
+      "title": "Number of Islands",
+      "url": "https://leetcode.com/problems/number-of-islands/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Clone Graph",
+      "url": "https://leetcode.com/problems/clone-graph/",
+      "site": "LeetCode",
+      "difficulty": "medium"
     },
     {
       "title": "Building Roads",
@@ -99,6 +124,8 @@
   "related": [
     "bfs",
     "cycle-detection",
-    "topological-sort"
+    "topological-sort",
+    "scc",
+    "bridges-articulation"
   ]
 }

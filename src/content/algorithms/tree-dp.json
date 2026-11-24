@@ -1,80 +1,86 @@
 {
   "id": "tree-dp",
-  "summary": "Combines answers from disjoint child subtrees after fixing the decision at their parent.",
-  "intuition": "Imagine planning a party where a manager and their direct report cannot both attend. Once you decide whether the manager comes, each reporting branch can plan independently. Each branch sends back two numbers, its best attendance with its root present and its best with the root absent.",
+  "summary": "Computes optimal or counted answers on a tree in O(n) time by combining independent child-subtree DP states during a post-order DFS.",
+  "intuition": "A tree has no cycles, so once you root it at an arbitrary vertex, deleting any node splits its subtree into completely independent child subtrees. That means every subtree only needs to send a tiny summary up to its parent — for maximum weight independent set, just two numbers: the best total if the subtree root is skipped, and the best total if it is taken. If you take a node, every child must be skipped; if you skip a node, each child is free to pick whichever of its two states is larger. A single bottom-up DFS fills both states for every vertex in linear time.",
   "whenToUse": [
-    "A local restriction along each tree edge affects a global optimum.",
-    "Each branch can summarize what its parent needs in a small number of states.",
-    "You need answers for every root and can transfer a subtree contribution across an edge in a second pass."
+    "The input is a tree (n vertices, n - 1 edges, n ≤ 2 × 10^5) and you need an O(n) optimum or count subject to parent-child edge constraints.",
+    "Classic shapes: maximum weight independent set (House Robber III), maximum matching on a tree, minimum vertex cover, tree diameter, or counting valid colorings.",
+    "Each subtree's interaction with the rest of the tree reduces to a few states at its root (such as taken vs skipped, or node color).",
+    "You need the answer for every possible root (run one bottom-up DFS followed by a second top-down rerooting DFS in O(n))."
   ],
   "steps": [
-    "Root the tree. The example stores parents in an array with each parent numbered before its children.",
-    "Initialize taking a vertex to one guest and skipping it to zero.",
-    "Process vertices in reverse order. Taking a parent forces each child to contribute its skip score.",
-    "Skipping a parent lets each child contribute the larger of its two scores.",
-    "Return the better root score. For parents [-1,0,0,1,1], guests 2, 3 and 4 can all attend."
+    "Build an undirected adjacency list from the n - 1 tree edges and pick an arbitrary vertex (such as 0) as the root.",
+    "Define the DP state per vertex u: skip[u] is the best value in u's subtree when u is not chosen, and take[u] is the best value when u is chosen.",
+    "Run a post-order DFS passing (u, parent) so you never walk back up to the parent on the undirected adjacency list.",
+    "Initialize skip = 0 and take = weight[u] for the current node u.",
+    "For each child neighbor v != parent, recursively obtain (childSkip, childTake), add max(childSkip, childTake) to skip, and add childSkip to take.",
+    "Return (skip, take) to the parent; at the root, the final answer is max(skip[root], take[root])."
   ],
   "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
     "worst": "O(n)",
     "space": "O(n)",
-    "note": "Every child contributes exactly once."
+    "note": "Each vertex and edge is visited once during DFS. For deep trees (n ≈ 2 × 10^5), an iterative BFS/DFS order processed in reverse avoids recursion stack limits."
   },
   "code": {
-    "python": "def guests(parent):\n    take = [1] * len(parent)\n    skip = [0] * len(parent)\n    for v in range(len(parent) - 1, 0, -1):\n        p = parent[v]  # child scores are final\n        take[p] += skip[v]\n        skip[p] += max(take[v], skip[v])\n    return max(take[0], skip[0])\n\nprint(guests([-1, 0, 0, 1, 1]))\n",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nint guests(const vector<int>& parent) {\n    vector<int> take(parent.size(), 1), skip(parent.size());\n    for (int v = int(parent.size()) - 1; v > 0; --v) {\n        int p = parent[v]; // child scores are final\n        take[p] += skip[v];\n        skip[p] += max(take[v], skip[v]);\n    }\n    return max(take[0], skip[0]);\n}\nint main() { cout << guests({-1,0,0,1,1}) << '\\n'; }\n",
-    "java": "import java.util.Arrays;\npublic class Main {\n    static int guests(int[] parent) {\n        int[] take = new int[parent.length], skip = new int[parent.length];\n        Arrays.fill(take, 1);\n        for (int v = parent.length - 1; v > 0; v--) {\n            int p = parent[v];\n            take[p] += skip[v]; // adjacent guests conflict\n            skip[p] += Math.max(take[v], skip[v]);\n        }\n        return Math.max(take[0], skip[0]);\n    }\n    public static void main(String[] args) {\n        System.out.println(guests(new int[]{-1,0,0,1,1}));\n    }\n}",
-    "javascript": "function guests(parent) {\n  const take = Array(parent.length).fill(1);\n  const skip = Array(parent.length).fill(0);\n  for (let v = parent.length - 1; v > 0; v--) {\n    const p = parent[v];\n    take[p] += skip[v]; // taking both endpoints is forbidden\n    skip[p] += Math.max(take[v], skip[v]);\n  }\n  return Math.max(take[0], skip[0]);\n}\nconsole.log(guests([-1,0,0,1,1]));",
-    "go": "package main\nimport \"fmt\"\nfunc guests(parent []int) int {\n    take, skip := make([]int,len(parent)), make([]int,len(parent))\n    for i := range take { take[i] = 1 }\n    for v := len(parent)-1; v > 0; v-- {\n        p := parent[v]\n        take[p] += skip[v] // child must stay home\n        skip[p] += max(take[v], skip[v])\n    }\n    return max(take[0], skip[0])\n}\nfunc main() { fmt.Println(guests([]int{-1,0,0,1,1})) }",
-    "rust": "fn guests(parent: &[isize]) -> usize {\n    let mut take = vec![1; parent.len()];\n    let mut skip = vec![0; parent.len()];\n    for v in (1..parent.len()).rev() {\n        let p = parent[v] as usize; // root sentinel is never visited\n        take[p] += skip[v];\n        let best = take[v].max(skip[v]);\n        skip[p] += best;\n    }\n    take[0].max(skip[0])\n}\nfn main() { println!(\"{}\", guests(&[-1,0,0,1,1])); }"
+    "python": "def max_weight_independent_set(weights, edges):\n    \"\"\"Maximum sum of non-adjacent node weights in a tree via post-order Tree DP.\"\"\"\n    n = len(weights)\n    if n == 0:\n        return 0\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n\n    def dfs(u, parent):\n        skip, take = 0, weights[u]\n        for v in adj[u]:\n            if v == parent:\n                continue\n            child_skip, child_take = dfs(v, u)\n            skip += max(child_skip, child_take)  # u skipped: child is free\n            take += child_skip                   # u taken: child must be skipped\n        return skip, take\n\n    return max(dfs(0, -1))\n\nweights = [10, 1, 20, 4, 2, 15, 7, 8]\nedges = [(0, 1), (0, 2), (1, 3), (1, 4), (2, 5), (4, 6), (4, 7)]\nprint(max_weight_independent_set(weights, edges))  # 44 (nodes 0, 3, 5, 6, 7)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Maximum sum of non-adjacent node weights in a tree via post-order Tree DP.\nlong long maxWeightIndependentSet(const vector<long long>& weights,\n                                  const vector<pair<int, int>>& edges) {\n    int n = (int)weights.size();\n    if (n == 0) return 0;\n    vector<vector<int>> adj(n);\n    for (auto [u, v] : edges) {\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    function<pair<long long, long long>(int, int)> dfs = [&](int u, int parent) {\n        long long skip = 0, take = weights[u];\n        for (int v : adj[u]) {\n            if (v == parent) continue;\n            auto [childSkip, childTake] = dfs(v, u);\n            skip += max(childSkip, childTake); // u skipped: child is free\n            take += childSkip;                 // u taken: child must be skipped\n        }\n        return pair{skip, take};\n    };\n\n    auto [rootSkip, rootTake] = dfs(0, -1);\n    return max(rootSkip, rootTake);\n}\n\nint main() {\n    vector<long long> weights = {10, 1, 20, 4, 2, 15, 7, 8};\n    vector<pair<int, int>> edges = {{0, 1}, {0, 2}, {1, 3}, {1, 4}, {2, 5}, {4, 6}, {4, 7}};\n    cout << maxWeightIndependentSet(weights, edges) << '\\n'; // 44 (nodes 0, 3, 5, 6, 7)\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    // Maximum sum of non-adjacent node weights in a tree via post-order Tree DP.\n    static long maxWeightIndependentSet(long[] weights, int[][] edges) {\n        int n = weights.length;\n        if (n == 0) return 0;\n        List<List<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            adj.get(e[1]).add(e[0]);\n        }\n        long[] root = dfs(0, -1, weights, adj);\n        return Math.max(root[0], root[1]);\n    }\n\n    static long[] dfs(int u, int parent, long[] weights, List<List<Integer>> adj) {\n        long skip = 0, take = weights[u];\n        for (int v : adj.get(u)) {\n            if (v == parent) continue;\n            long[] child = dfs(v, u, weights, adj);\n            skip += Math.max(child[0], child[1]); // u skipped: child is free\n            take += child[0];                     // u taken: child must be skipped\n        }\n        return new long[] {skip, take};\n    }\n\n    public static void main(String[] args) {\n        long[] weights = {10, 1, 20, 4, 2, 15, 7, 8};\n        int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {1, 4}, {2, 5}, {4, 6}, {4, 7}};\n        System.out.println(maxWeightIndependentSet(weights, edges)); // 44 (nodes 0, 3, 5, 6, 7)\n    }\n}\n",
+    "javascript": "// Maximum sum of non-adjacent node weights in a tree via post-order Tree DP.\nfunction maxWeightIndependentSet(weights, edges) {\n  const n = weights.length;\n  if (n === 0) return 0;\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v] of edges) {\n    adj[u].push(v);\n    adj[v].push(u);\n  }\n\n  function dfs(u, parent) {\n    let skip = 0, take = weights[u];\n    for (const v of adj[u]) {\n      if (v === parent) continue;\n      const [childSkip, childTake] = dfs(v, u);\n      skip += Math.max(childSkip, childTake); // u skipped: child is free\n      take += childSkip;                      // u taken: child must be skipped\n    }\n    return [skip, take];\n  }\n\n  const [rootSkip, rootTake] = dfs(0, -1);\n  return Math.max(rootSkip, rootTake);\n}\n\nconst weights = [10, 1, 20, 4, 2, 15, 7, 8];\nconst edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [4, 6], [4, 7]];\nconsole.log(maxWeightIndependentSet(weights, edges)); // 44 (nodes 0, 3, 5, 6, 7)\n",
+    "go": "package main\n\nimport \"fmt\"\n\n// maxWeightIndependentSet finds the max sum of non-adjacent node weights in a tree.\nfunc maxWeightIndependentSet(weights []int, edges [][2]int) int {\n\tn := len(weights)\n\tif n == 0 {\n\t\treturn 0\n\t}\n\tadj := make([][]int, n)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tadj[e[1]] = append(adj[e[1]], e[0])\n\t}\n\n\tvar dfs func(u, parent int) (int, int)\n\tdfs = func(u, parent int) (int, int) {\n\t\tskip, take := 0, weights[u]\n\t\tfor _, v := range adj[u] {\n\t\t\tif v == parent {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tchildSkip, childTake := dfs(v, u)\n\t\t\tskip += max(childSkip, childTake) // u skipped: child is free\n\t\t\ttake += childSkip                 // u taken: child must be skipped\n\t\t}\n\t\treturn skip, take\n\t}\n\n\trootSkip, rootTake := dfs(0, -1)\n\treturn max(rootSkip, rootTake)\n}\n\nfunc main() {\n\tweights := []int{10, 1, 20, 4, 2, 15, 7, 8}\n\tedges := [][2]int{{0, 1}, {0, 2}, {1, 3}, {1, 4}, {2, 5}, {4, 6}, {4, 7}}\n\tfmt.Println(maxWeightIndependentSet(weights, edges)) // 44 (nodes 0, 3, 5, 6, 7)\n}\n",
+    "rust": "/// Maximum sum of non-adjacent node weights in a tree via post-order Tree DP.\nfn max_weight_independent_set(weights: &[i64], edges: &[(usize, usize)]) -> i64 {\n    let n = weights.len();\n    if n == 0 {\n        return 0;\n    }\n    let mut adj = vec![Vec::new(); n];\n    for &(u, v) in edges {\n        adj[u].push(v);\n        adj[v].push(u);\n    }\n\n    fn dfs(u: usize, parent: usize, weights: &[i64], adj: &[Vec<usize>]) -> (i64, i64) {\n        let (mut skip, mut take) = (0i64, weights[u]);\n        for &v in &adj[u] {\n            if v == parent {\n                continue;\n            }\n            let (child_skip, child_take) = dfs(v, u, weights, adj);\n            skip += child_skip.max(child_take); // u skipped: child is free\n            take += child_skip;                 // u taken: child must be skipped\n        }\n        (skip, take)\n    }\n\n    let (root_skip, root_take) = dfs(0, usize::MAX, weights, &adj);\n    root_skip.max(root_take)\n}\n\nfn main() {\n    let weights = [10, 1, 20, 4, 2, 15, 7, 8];\n    let edges = [(0, 1), (0, 2), (1, 3), (1, 4), (2, 5), (4, 6), (4, 7)];\n    println!(\"{}\", max_weight_independent_set(&weights, &edges)); // 44 (nodes 0, 3, 5, 6, 7)\n}\n"
   },
   "langNotes": {
-    "python": "Reverse range iteration avoids recursion limits on tall trees.",
-    "cpp": "Convert the size to a signed index before iterating backward.",
-    "java": "Arrays.fill sets the take base case for every vertex.",
-    "javascript": "Two numeric arrays keep the states independent.",
-    "go": "The built-in max requires Go 1.21 or newer.",
-    "rust": "Convert only actual parents to usize when using a signed root sentinel."
+    "python": "Python's default recursion limit is 1000; for competitive trees (`n = 2 × 10^5`), build a BFS order and process nodes in reverse iteratively.",
+    "cpp": "Use `long long` for accumulated weights; on `n = 2 × 10^5` path trees, iterative post-order or a larger OS stack avoids stack overflow.",
+    "java": "Store `skip[]` and `take[]` arrays instead of allocating a `new long[2]` per node when `n` is large, or iterate in reverse BFS order.",
+    "javascript": "Node's default call stack holds ~10,000 frames; switch to an explicit stack + reverse order for deep trees.",
+    "go": "Go goroutines grow their stacks dynamically, so deep recursive tree DFS handles `n = 2 × 10^5` without overflowing.",
+    "rust": "Passing `usize::MAX` as the root's `parent` sentinel avoids signed casts while never colliding with any valid vertex index."
   },
   "pitfalls": [
-    "Reverse vertex ID order requires parents to come first. Build a traversal order for arbitrary labels.",
-    "Adding the better child score when the parent attends can select both endpoints of an edge.",
-    "Counting independent sets uses products across branches. Maximizing attendance uses sums of scores."
+    "Forgetting `if (v == parent) continue` on an undirected tree adjacency list bounces forever between a node and its parent.",
+    "Adding `max(childSkip, childTake)` to `take[u]` instead of `childSkip` allows both endpoints of an edge to be chosen simultaneously.",
+    "Assuming vertex IDs are already ordered with parents before children fails on arbitrary input numbering; always root with a traversal.",
+    "Hitting recursion stack overflow on a degenerate path tree of length `2 × 10^5` in Python, Java, or JavaScript unless you process a BFS order in reverse.",
+    "Using addition instead of multiplication (modulo `10^9 + 7`) when counting valid independent sets or colorings across independent child subtrees."
   ],
   "learn": [
     {
-      "kind": "watch",
-      "title": "Tree Matching (CSES) | DP on Trees | Dynamic Programming on Graphs | C++ DSA",
-      "url": "https://www.youtube.com/watch?v=7DpnnCufBAU",
-      "part": "Trace the change in the matching score when one parent-child edge is selected.",
-      "by": "Yash Poonia"
-    },
-    {
       "kind": "read",
       "title": "DP on Trees – Introduction",
-      "url": "https://usaco.guide/gold/dp-trees",
-      "part": "Trace the two Tree Matching states and identify which child may use the parent edge.",
-      "by": "USACO Guide"
+      "by": "USACO Guide",
+      "part": "Read the subtree DP framework, Tree Matching recurrence, and how states combine across children",
+      "url": "https://usaco.guide/gold/dp-trees"
+    },
+    {
+      "kind": "watch",
+      "title": "Tree Matching (CSES) | DP on Trees | Dynamic Programming on Graphs | C++ DSA",
+      "by": "Yash Poonia",
+      "part": "Follow the two-state transition (`dp[u][0]` vs `dp[u][1]`) and post-order DFS implementation",
+      "url": "https://www.youtube.com/watch?v=7DpnnCufBAU"
     },
     {
       "kind": "read",
       "title": "Independent Set solution",
-      "url": "https://usaco.guide/problems/ac-independent-set/solution",
-      "part": "Compare the painted-white and painted-black transitions to the guest scores.",
-      "by": "USACO Guide"
+      "by": "USACO Guide",
+      "part": "Compare multiplicative counting transitions (white/black) with additive optimization transitions",
+      "url": "https://usaco.guide/problems/ac-independent-set/solution"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
-      "url": "https://cses.fi/book/book.pdf",
-      "part": "In Tree algorithms, follow the bottom-up computation of subtree sizes before reading about diameter.",
-      "by": "Antti Laaksonen"
+      "by": "Antti Laaksonen",
+      "part": "Chapter 14, Tree algorithms — read subtree size DP and tree diameter DP",
+      "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "read",
       "title": "DP on Trees – Solving for All Roots",
-      "url": "https://usaco.guide/gold/all-roots",
-      "part": "Trace how the best route outside a subtree reaches a child through its parent.",
-      "by": "USACO Guide"
+      "by": "USACO Guide",
+      "part": "Read the two-DFS rerooting technique for computing answers from every root in O(n)",
+      "url": "https://usaco.guide/gold/all-roots"
     }
   ],
   "practice": [
@@ -85,15 +91,27 @@
       "difficulty": "easy"
     },
     {
-      "title": "Independent Set",
-      "url": "https://atcoder.jp/contests/dp/tasks/dp_p",
-      "site": "AtCoder",
+      "title": "House Robber III",
+      "url": "https://leetcode.com/problems/house-robber-iii/",
+      "site": "LeetCode",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Tree Diameter",
+      "url": "https://cses.fi/problemset/task/1131",
+      "site": "CSES",
       "difficulty": "medium"
     },
     {
       "title": "Tree Matching",
       "url": "https://cses.fi/problemset/task/1130/",
       "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Independent Set",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_p",
+      "site": "AtCoder",
       "difficulty": "medium"
     },
     {
@@ -105,6 +123,7 @@
   ],
   "related": [
     "dfs",
-    "tree-traversal"
+    "tree-traversal",
+    "lca-binary-lifting"
   ]
 }

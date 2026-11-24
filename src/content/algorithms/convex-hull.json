@@ -1,73 +1,78 @@
 {
   "id": "convex-hull",
-  "summary": "Builds the outer polygon of a planar point set by scanning sorted points along its lower and upper boundaries.",
-  "intuition": "Stretch a rubber band around pins on a board. As you trace its lower edge from left to right, a middle pin that makes the path turn clockwise lies above the straight shortcut to the next pin. Pop that pin and test again, since the shortcut can expose an earlier inward turn. Walking back from right to left constructs the other edge by the same rule.",
+  "summary": "Computes the smallest convex polygon enclosing a 2D point set in O(n log n) time using Andrew's monotone chain algorithm.",
+  "intuition": "Picture hammering nails into a board at every point and snapping a rubber band around the outside: the nails the band touches form the convex hull. Sort the points from left to right and trace the lower boundary of that band first; every time a new point forces a clockwise turn (or a straight collinear line), the previous point lies inside the hull and can be popped off the stack. Popping may expose an earlier inward bend, so keep popping until the last three points make a strict counterclockwise turn. Repeating the exact same pass from right to left builds the upper boundary, and gluing the two chains together gives the complete counterclockwise hull.",
   "whenToUse": [
-    "You need the extreme vertices enclosing every input point in the plane.",
-    "An objective such as maximum pairwise distance can restrict its candidates to the boundary.",
-    "Integer coordinates allow exact orientation tests and a sort fits the time budget."
+    "You need the outer boundary vertices enclosing a set of n ≤ 2 × 10^5 planar points in O(n log n) time.",
+    "You must maximize a linear or distance objective over 2D points (such as diameter via rotating calipers), which always attains its optimum on the hull.",
+    "You are building the lower or upper envelope of lines (convex hull trick) for DP optimization.",
+    "Coordinates are integers (typically |x|, |y| ≤ 10^9) where 64-bit cross products avoid floating-point angle errors."
   ],
   "steps": [
-    "Sort distinct points by x and then y. Return immediately for zero or one point.",
-    "Scan in increasing order. With the last two retained points a,b and candidate c, compute (b−a)×(c−a).",
-    "While that signed area is zero or negative, pop b and test the new last pair. Then append c to the lower chain.",
-    "Repeat in descending order to obtain the upper chain. Drop the last vertex of each chain before joining them because those endpoints occur on both chains.",
-    "For the square with corners (0,0), (2,0), (2,2), (0,2), the scan discards the interior point (1,1) and the redundant edge point (1,0). The output starts at (0,0) and visits corners counterclockwise."
+    "Sort all points lexicographically by x-coordinate and then by y-coordinate, and remove duplicate points; if fewer than two distinct points remain, return them directly.",
+    "Build the lower hull by scanning the sorted points from left to right and maintaining a stack of candidate vertices.",
+    "Before pushing a new point p, compute the 2D cross product (b - a) × (p - a) where a and b are the last two points on the stack; while that cross product is <= 0 (a clockwise turn or collinear point), pop b.",
+    "Push p onto the lower hull stack and continue until all points are processed.",
+    "Build the upper hull with the exact same turn test while scanning the sorted points from right to left.",
+    "Drop the final point of each chain (because the leftmost and rightmost extremes appear in both chains) and concatenate lower + upper to get the hull in counterclockwise order."
   ],
   "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
     "worst": "O(n log n)",
     "space": "O(n)",
-    "note": "Sorting dominates. Each point enters and leaves each chain at most once. On collinear input this strict-corner convention returns just the two extremes."
+    "note": "Sorting takes O(n log n); both monotone chain passes together run in O(n) because each point is pushed and popped at most once per chain."
   },
   "code": {
-    "python": "def hull(points):\n    pts = sorted(set(points))\n    if len(pts) <= 1:\n        return pts\n    def cross(a, b, c):\n        return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])\n    def chain(order):\n        path = []\n        for p in order:\n            while len(path)>=2 and cross(path[-2],path[-1],p)<=0:\n                path.pop()\n            path.append(p)\n        return path[:-1]  # other chain supplies the endpoint\n    return chain(pts) + chain(reversed(pts))\n\nfor x,y in hull([(2,2),(1,0),(0,2),(0,0),(1,1),(2,0)]):\n    print(x,y)",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nusing Point=pair<long long,long long>;\nlong long cross(Point a,Point b,Point c) {\n    return (b.first-a.first)*(c.second-a.second)-(b.second-a.second)*(c.first-a.first);\n}\nvector<Point> chain(const vector<Point>& order) {\n    vector<Point> path;\n    for (auto p:order) {\n        while (path.size()>=2 && cross(path[path.size()-2],path.back(),p)<=0) path.pop_back();\n        path.push_back(p);\n    }\n    path.pop_back(); // shared endpoint\n    return path;\n}\nvector<Point> hull(vector<Point> pts) {\n    sort(pts.begin(),pts.end());\n    pts.erase(unique(pts.begin(),pts.end()),pts.end());\n    if (pts.size()<2) return pts;\n    auto lower=chain(pts);\n    reverse(pts.begin(),pts.end());\n    auto upper=chain(pts);\n    lower.insert(lower.end(),upper.begin(),upper.end());\n    return lower;\n}\nint main() {\n    for (auto [x,y]:hull({{2,2},{1,0},{0,2},{0,0},{1,1},{2,0}}))\n        cout << x << ' ' << y << '\\n';\n}",
-    "java": "import java.util.*;\npublic class Main {\n    record Point(long x,long y) {}\n    static long cross(Point a,Point b,Point c) {\n        return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);\n    }\n    static List<Point> chain(List<Point> order) {\n        var path=new ArrayList<Point>();\n        for (Point p:order) {\n            int n=path.size();\n            while (n>=2 && cross(path.get(n-2),path.get(n-1),p)<=0) path.remove(--n);\n            path.add(p);\n        }\n        path.remove(path.size()-1); // shared endpoint\n        return path;\n    }\n    static List<Point> hull(List<Point> points) {\n        var unique=new TreeSet<>(Comparator.comparingLong(Point::x).thenComparingLong(Point::y));\n        unique.addAll(points);\n        var pts=new ArrayList<>(unique);\n        if (pts.size()<2) return pts;\n        var lower=chain(pts);\n        Collections.reverse(pts);\n        lower.addAll(chain(pts));\n        return lower;\n    }\n    public static void main(String[] args) {\n        var pts=List.of(new Point(2,2),new Point(1,0),new Point(0,2),\n                        new Point(0,0),new Point(1,1),new Point(2,0));\n        for (Point p:hull(pts)) System.out.println(p.x+\" \"+p.y);\n    }\n}",
-    "javascript": "function hull(points) {\n  const sorted=points.slice().sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n  const pts=sorted.filter((p,i)=>!i || p[0]!==sorted[i-1][0] || p[1]!==sorted[i-1][1]);\n  if (pts.length<2) return pts;\n  function cross(a,b,c) {\n    return (BigInt(b[0])-BigInt(a[0]))*(BigInt(c[1])-BigInt(a[1]))\n         - (BigInt(b[1])-BigInt(a[1]))*(BigInt(c[0])-BigInt(a[0]));\n  }\n  function chain(order) {\n    const path=[];\n    for (const p of order) {\n      while (path.length>=2 && cross(path.at(-2),path.at(-1),p)<=0n) path.pop();\n      path.push(p);\n    }\n    path.pop(); // shared endpoint\n    return path;\n  }\n  const lower=chain(pts);\n  return lower.concat(chain(pts.reverse()));\n}\nfor (const p of hull([[2,2],[1,0],[0,2],[0,0],[1,1],[2,0]])) console.log(...p);",
-    "go": "package main\nimport (\"fmt\"; \"sort\")\ntype point struct { x,y int64 }\nfunc cross(a,b,c point) int64 {\n    return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)\n}\nfunc hull(points []point) []point {\n    pts:=append([]point(nil),points...)\n    sort.Slice(pts,func(i,j int) bool {\n        if pts[i].x==pts[j].x { return pts[i].y<pts[j].y }\n        return pts[i].x<pts[j].x\n    })\n    unique:=pts[:0]\n    for _,p:=range pts {\n        if len(unique)==0 || unique[len(unique)-1]!=p { unique=append(unique,p) }\n    }\n    if len(unique)<2 { return unique }\n    chain:=func(start,end,step int) []point {\n        var path []point\n        for i:=start;i!=end;i+=step {\n            p:=unique[i]\n            for len(path)>=2 && cross(path[len(path)-2],path[len(path)-1],p)<=0 {\n                path=path[:len(path)-1]\n            }\n            path=append(path,p)\n        }\n        return path[:len(path)-1] // shared endpoint\n    }\n    return append(chain(0,len(unique),1),chain(len(unique)-1,-1,-1)...)\n}\nfunc main() {\n    for _,p:=range hull([]point{{2,2},{1,0},{0,2},{0,0},{1,1},{2,0}}) {\n        fmt.Println(p.x,p.y)\n    }\n}",
-    "rust": "type Point=(i64,i64);\nfn cross(a:Point,b:Point,c:Point) -> i64 {\n    (b.0-a.0)*(c.1-a.1)-(b.1-a.1)*(c.0-a.0)\n}\nfn chain(order:impl Iterator<Item=Point>) -> Vec<Point> {\n    let mut path=Vec::new();\n    for p in order {\n        while path.len()>=2 && cross(path[path.len()-2],path[path.len()-1],p)<=0 {\n            path.pop();\n        }\n        path.push(p);\n    }\n    path.pop(); // shared endpoint\n    path\n}\nfn hull(mut pts:Vec<Point>) -> Vec<Point> {\n    pts.sort_unstable();\n    pts.dedup();\n    if pts.len()<2 { return pts; }\n    let mut lower=chain(pts.iter().copied());\n    lower.extend(chain(pts.iter().rev().copied()));\n    lower\n}\nfn main() {\n    for (x,y) in hull(vec![(2,2),(1,0),(0,2),(0,0),(1,1),(2,0)]) {\n        println!(\"{} {}\",x,y);\n    }\n}"
+    "python": "def cross(o, a, b):\n    \"\"\"Signed area of triangle OAB (> 0: CCW, < 0: CW, == 0: collinear).\"\"\"\n    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])\n\ndef convex_hull(points):\n    pts = sorted(set(points))\n    if len(pts) <= 1:\n        return pts\n\n    def build_chain(order):\n        chain = []\n        for p in order:\n            # Use `< 0` instead of `<= 0` if collinear boundary points must be kept.\n            while len(chain) >= 2 and cross(chain[-2], chain[-1], p) <= 0:\n                chain.pop()\n            chain.append(p)\n        return chain[:-1]  # last point is the start of the opposite chain\n\n    lower = build_chain(pts)\n    upper = build_chain(reversed(pts))\n    return lower + upper\n\n# Includes negative coords, interior points, collinear boundary points, and a duplicate.\npoints = [\n    (0, 3), (-2, 1), (0, 0), (2, -1), (4, 1),\n    (3, 4), (1, 1), (2, 1), (0, 3), (-1, 2),\n]\nhull = convex_hull(points)\nprint(len(hull))\nfor x, y in hull:\n    print(x, y)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Point {\n    long long x, y;\n    bool operator<(const Point& o) const { return tie(x, y) < tie(o.x, o.y); }\n    bool operator==(const Point& o) const { return x == o.x && y == o.y; }\n};\n\nlong long cross(const Point& o, const Point& a, const Point& b) {\n    return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);\n}\n\nvector<Point> convexHull(vector<Point> pts) {\n    sort(pts.begin(), pts.end());\n    pts.erase(unique(pts.begin(), pts.end()), pts.end());\n    if (pts.size() <= 1) return pts;\n\n    vector<Point> lower, upper;\n    for (const auto& p : pts) {\n        // Change `<= 0` to `< 0` to keep collinear points along hull edges.\n        while (lower.size() >= 2 && cross(lower[lower.size() - 2], lower.back(), p) <= 0)\n            lower.pop_back();\n        lower.push_back(p);\n    }\n    for (int i = (int)pts.size() - 1; i >= 0; --i) {\n        const auto& p = pts[i];\n        while (upper.size() >= 2 && cross(upper[upper.size() - 2], upper.back(), p) <= 0)\n            upper.pop_back();\n        upper.push_back(p);\n    }\n    lower.pop_back(); // shared rightmost point\n    upper.pop_back(); // shared leftmost point\n    lower.insert(lower.end(), upper.begin(), upper.end());\n    return lower;\n}\n\nint main() {\n    vector<Point> pts = {\n        {0, 3}, {-2, 1}, {0, 0}, {2, -1}, {4, 1},\n        {3, 4}, {1, 1}, {2, 1}, {0, 3}, {-1, 2}\n    };\n    auto hull = convexHull(pts);\n    cout << hull.size() << '\\n';\n    for (const auto& p : hull) cout << p.x << ' ' << p.y << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Point implements Comparable<Point> {\n        long x, y;\n        Point(long x, long y) { this.x = x; this.y = y; }\n        public int compareTo(Point o) {\n            return x != o.x ? Long.compare(x, o.x) : Long.compare(y, o.y);\n        }\n    }\n\n    static long cross(Point o, Point a, Point b) {\n        return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);\n    }\n\n    static List<Point> convexHull(List<Point> input) {\n        List<Point> sorted = new ArrayList<>(input);\n        Collections.sort(sorted);\n        List<Point> pts = new ArrayList<>();\n        for (Point p : sorted) {\n            if (pts.isEmpty() || pts.get(pts.size() - 1).x != p.x || pts.get(pts.size() - 1).y != p.y) {\n                pts.add(p);\n            }\n        }\n        if (pts.size() <= 1) return pts;\n\n        List<Point> lower = new ArrayList<>();\n        for (Point p : pts) {\n            // Change `<= 0` to `< 0` to retain collinear points on edges.\n            while (lower.size() >= 2 && cross(lower.get(lower.size() - 2), lower.get(lower.size() - 1), p) <= 0) {\n                lower.remove(lower.size() - 1);\n            }\n            lower.add(p);\n        }\n        List<Point> upper = new ArrayList<>();\n        for (int i = pts.size() - 1; i >= 0; i--) {\n            Point p = pts.get(i);\n            while (upper.size() >= 2 && cross(upper.get(upper.size() - 2), upper.get(upper.size() - 1), p) <= 0) {\n                upper.remove(upper.size() - 1);\n            }\n            upper.add(p);\n        }\n        lower.remove(lower.size() - 1);\n        upper.remove(upper.size() - 1);\n        lower.addAll(upper);\n        return lower;\n    }\n\n    public static void main(String[] args) {\n        List<Point> pts = Arrays.asList(\n            new Point(0, 3), new Point(-2, 1), new Point(0, 0), new Point(2, -1), new Point(4, 1),\n            new Point(3, 4), new Point(1, 1), new Point(2, 1), new Point(0, 3), new Point(-1, 2)\n        );\n        List<Point> hull = convexHull(pts);\n        System.out.println(hull.size());\n        for (Point p : hull) System.out.println(p.x + \" \" + p.y);\n    }\n}\n",
+    "javascript": "function cross(o, a, b) {\n  return (BigInt(a[0]) - BigInt(o[0])) * (BigInt(b[1]) - BigInt(o[1])) -\n         (BigInt(a[1]) - BigInt(o[1])) * (BigInt(b[0]) - BigInt(o[0]));\n}\n\nfunction convexHull(points) {\n  const sorted = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);\n  const pts = sorted.filter((p, i) => i === 0 || p[0] !== sorted[i - 1][0] || p[1] !== sorted[i - 1][1]);\n  if (pts.length <= 1) return pts;\n\n  const buildChain = (order) => {\n    const chain = [];\n    for (const p of order) {\n      // Change `<= 0n` to `< 0n` to keep collinear points along edges.\n      while (chain.length >= 2 && cross(chain[chain.length - 2], chain[chain.length - 1], p) <= 0n) {\n        chain.pop();\n      }\n      chain.push(p);\n    }\n    chain.pop(); // shared endpoint\n    return chain;\n  };\n\n  return [...buildChain(pts), ...buildChain([...pts].reverse())];\n}\n\nconst points = [\n  [0, 3], [-2, 1], [0, 0], [2, -1], [4, 1],\n  [3, 4], [1, 1], [2, 1], [0, 3], [-1, 2]\n];\nconst hull = convexHull(points);\nconsole.log(hull.length);\nfor (const [x, y] of hull) console.log(x, y);\n",
+    "go": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n)\n\ntype Point struct{ x, y int64 }\n\nfunc cross(o, a, b Point) int64 {\n\treturn (a.x-o.x)*(b.y-o.y) - (a.y-o.y)*(b.x-o.x)\n}\n\nfunc convexHull(input []Point) []Point {\n\tsorted := append([]Point(nil), input...)\n\tsort.Slice(sorted, func(i, j int) bool {\n\t\tif sorted[i].x != sorted[j].x {\n\t\t\treturn sorted[i].x < sorted[j].x\n\t\t}\n\t\treturn sorted[i].y < sorted[j].y\n\t})\n\tpts := sorted[:0]\n\tfor _, p := range sorted {\n\t\tif len(pts) == 0 || pts[len(pts)-1] != p {\n\t\t\tpts = append(pts, p)\n\t\t}\n\t}\n\tif len(pts) <= 1 {\n\t\treturn pts\n\t}\n\n\tvar lower, upper []Point\n\tfor _, p := range pts {\n\t\t// Use `< 0` instead of `<= 0` to keep collinear boundary points.\n\t\tfor len(lower) >= 2 && cross(lower[len(lower)-2], lower[len(lower)-1], p) <= 0 {\n\t\t\tlower = lower[:len(lower)-1]\n\t\t}\n\t\tlower = append(lower, p)\n\t}\n\tfor i := len(pts) - 1; i >= 0; i-- {\n\t\tp := pts[i]\n\t\tfor len(upper) >= 2 && cross(upper[len(upper)-2], upper[len(upper)-1], p) <= 0 {\n\t\t\tupper = upper[:len(upper)-1]\n\t\t}\n\t\tupper = append(upper, p)\n\t}\n\tlower = lower[:len(lower)-1]\n\tupper = upper[:len(upper)-1]\n\treturn append(lower, upper...)\n}\n\nfunc main() {\n\tpts := []Point{\n\t\t{0, 3}, {-2, 1}, {0, 0}, {2, -1}, {4, 1},\n\t\t{3, 4}, {1, 1}, {2, 1}, {0, 3}, {-1, 2},\n\t}\n\thull := convexHull(pts)\n\tfmt.Println(len(hull))\n\tfor _, p := range hull {\n\t\tfmt.Println(p.x, p.y)\n\t}\n}\n",
+    "rust": "type Point = (i64, i64);\n\nfn cross(o: Point, a: Point, b: Point) -> i64 {\n    (a.0 - o.0) * (b.1 - o.1) - (a.1 - o.1) * (b.0 - o.0)\n}\n\nfn convex_hull(mut pts: Vec<Point>) -> Vec<Point> {\n    pts.sort_unstable();\n    pts.dedup();\n    if pts.len() <= 1 {\n        return pts;\n    }\n    let mut lower: Vec<Point> = Vec::new();\n    for &p in &pts {\n        // Change `<= 0` to `< 0` if collinear boundary points must be kept.\n        while lower.len() >= 2 && cross(lower[lower.len() - 2], lower[lower.len() - 1], p) <= 0 {\n            lower.pop();\n        }\n        lower.push(p);\n    }\n    let mut upper: Vec<Point> = Vec::new();\n    for &p in pts.iter().rev() {\n        while upper.len() >= 2 && cross(upper[upper.len() - 2], upper[upper.len() - 1], p) <= 0 {\n            upper.pop();\n        }\n        upper.push(p);\n    }\n    lower.pop();\n    upper.pop();\n    lower.extend(upper);\n    lower\n}\n\nfn main() {\n    let pts = vec![\n        (0, 3), (-2, 1), (0, 0), (2, -1), (4, 1),\n        (3, 4), (1, 1), (2, 1), (0, 3), (-1, 2),\n    ];\n    let hull = convex_hull(pts);\n    println!(\"{}\", hull.len());\n    for (x, y) in hull {\n        println!(\"{} {}\", x, y);\n    }\n}\n"
   },
   "langNotes": {
-    "python": "Tuples supply both hashing for deduplication and lexicographic sorting.",
-    "cpp": "pair sorts by x then y. Coordinates bounded by ±10⁹ keep the shown long long arithmetic safe.",
-    "java": "Records provide value equality and coordinate accessors on Java 16 and later.",
-    "javascript": "Use safe integer inputs and convert before multiplying so the orientation sign is exact.",
-    "go": "A struct containing two int64 fields is comparable and can be deduplicated directly.",
-    "rust": "Tuple ordering is lexicographic. For larger coordinates widen to i128 before subtracting."
+    "python": "Arbitrary-precision integers guarantee `cross` never overflows, and `sorted(set(points))` sorts and deduplicates tuples in one step.",
+    "cpp": "Use `long long` for coordinates up to ±10^9 (or `__int128` for larger values) because `cross` multiplies coordinate differences.",
+    "java": "Compare with `Long.compare` rather than subtracting `x - o.x`, which can overflow when coordinates span large positive and negative ranges.",
+    "javascript": "Convert coordinates to `BigInt` before multiplying in `cross` so products above 2^53 - 1 keep exact sign.",
+    "go": "Plain comparable structs allow direct `!=` deduplication right after `sort.Slice`.",
+    "rust": "Tuples `(i64, i64)` derive lexicographic `Ord` and `Eq`, so `sort_unstable` + `dedup` works with zero boilerplate; widen to `i128` if |x|, |y| > 10^9."
   },
   "pitfalls": [
-    "Popping on zero removes intermediate edge points. Tasks asking for every boundary point need a different collinearity policy and a separate all-collinear case.",
-    "Joining both complete chains repeats the two extreme points, producing zero-length edges.",
-    "Sorting by x alone leaves equal-x points in arbitrary order and can lose a vertical extreme.",
-    "An overflowed cross product can flip a turn. The fixed-width examples assume integer coordinates within ±10⁹."
+    "Using 32-bit `int` for the cross product overflows once coordinate differences exceed ~46,000, flipping turn directions silently.",
+    "Forgetting to drop the last point of both chains duplicates the leftmost and rightmost extremes in the final polygon.",
+    "Changing `<= 0` to `< 0` to keep collinear boundary points without handling the all-collinear case duplicates interior points on both chains.",
+    "Sorting only by `x` without breaking ties by `y` breaks the monotonicity invariant on vertical edges.",
+    "Leaving duplicate input points un-deduplicated can stall the turn check or emit repeated vertices when all points coincide."
   ],
   "learn": [
     {
       "kind": "read",
       "title": "Convex Hull construction",
       "url": "https://cp-algorithms.com/geometry/convex-hull.html",
-      "part": "Read the monotone chain section, especially the turn condition and collinear handling.",
+      "part": "Read Graham's scan and Andrew's monotone chain, including how to include or exclude collinear boundary points.",
       "by": "CP-Algorithms"
     },
     {
       "kind": "read",
       "title": "Convex Hull",
       "url": "https://usaco.guide/plat/convex-hull",
-      "part": "Trace the lower and upper hull construction and check which endpoints are duplicated.",
+      "part": "Work through the Platinum module on monotone chain and cross-product orientation tests.",
       "by": "USACO Guide"
     },
     {
       "kind": "watch",
       "title": "Andrew's Monotone Chain Algorithm Explained (Convex Hull Example)",
       "url": "https://www.youtube.com/watch?v=-JyEDBKW2yE",
-      "part": "Pause before each pop and predict the sign of the next turn.",
+      "part": "Watch the step-by-step lower and upper hull trace and check each pop condition.",
       "by": "visuALLY"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer's Handbook",
       "url": "https://cses.fi/book/book.pdf",
-      "part": "Trace the upper chain in section 30.3, Convex hull problem. Reverse the turn sign to construct the lower chain.",
+      "part": "Section 30.3, Convex hull problem, covering Andrew's algorithm.",
       "by": "Antti Laaksonen"
     }
   ],
@@ -79,9 +84,21 @@
       "difficulty": "easy"
     },
     {
+      "title": "Polygon Area",
+      "url": "https://cses.fi/problemset/task/2191/",
+      "site": "CSES",
+      "difficulty": "easy"
+    },
+    {
       "title": "Convex Hull",
       "url": "https://cses.fi/problemset/task/2195/",
       "site": "CSES",
+      "difficulty": "medium"
+    },
+    {
+      "title": "Convex Hull",
+      "url": "https://open.kattis.com/problems/convexhull",
+      "site": "Kattis",
       "difficulty": "medium"
     },
     {

@@ -1,77 +1,88 @@
 {
   "id": "edit-distance",
-  "summary": "Compute the minimum number of single-symbol insertions, deletions and substitutions needed to turn one sequence into another.",
-  "intuition": "Think of two fingers marking how much of each word has been consumed. A deletion advances the source finger, an insertion advances the target finger, and a match or substitution advances both. The cheapest route across this grid is an edit script of minimum length.",
+  "summary": "Computes the minimum number of single-character insertions, deletions, and substitutions (Levenshtein distance) between two strings and reconstructs an optimal edit script.",
+  "intuition": "Define `dp[i][j]` as the fewest edits needed to transform the first `i` characters of `a` into the first `j` characters of `b`. To finish transforming `a[:i]` into `b[:j]`, your final action on the last characters must be one of three moves: delete `a[i-1]` (coming from `dp[i-1][j] + 1`), insert `b[j-1]` (coming from `dp[i][j-1] + 1`), or align `a[i-1]` with `b[j-1]` (coming from `dp[i-1][j-1]` plus 0 if they match or 1 for a substitution). Because every transition moves strictly forward in `(i, j)`, filling the `(m + 1) × (n + 1)` grid row by row solves every subproblem cleanly. Walking backward from `(m, n)` to `(0, 0)` along whichever neighbor achieved `dp[i][j]` recovers the exact sequence of edits.",
   "whenToUse": [
-    "Two spellings or token sequences need a distance that permits gaps and substitutions.",
-    "All three edit operations cost one and swapping adjacent symbols is not an operation.",
-    "Only the distance is needed, so two adjacent rows can replace a full traceback table."
+    "You need fuzzy string matching, spell-checking, DNA sequence alignment, or diffing where insertions, deletions, and substitutions all apply.",
+    "String lengths satisfy m · n ≤ 2.5 × 10^7 (for example m, n ≤ 5,000), so O(m · n) DP runs easily in under a second.",
+    "You need the actual alignment or edit script (keep the full 2D table), or only the distance (compress to O(min(m, n)) space with two rows).",
+    "Custom operation costs apply (such as weighted substitution or gap penalties)—simply replace the `1`s in the recurrence with the operation costs."
   ],
   "steps": [
-    "Let row[j] be the distance from the processed source prefix to the first j target symbols. Initialise it with 0, 1, …, n insertions.",
-    "For source prefix length i, start the new row with i deletions to reach an empty target.",
-    "For each target position j, compare deletion from above plus one, insertion from the left plus one, and the old diagonal plus zero for a match or one for a substitution.",
-    "Make the new row the previous row for the next source symbol. Return its last cell.",
-    "For kitten → sitting, substitute k with s, substitute e with i, and append g. The table confirms three edits are minimal."
+    "Allocate a 2D table dp of size (m + 1) × (n + 1), where m = len(a) and n = len(b).",
+    "Initialize the base cases: dp[i][0] = i (deleting i characters to reach the empty string) and dp[0][j] = j (inserting j characters from the empty string).",
+    "Iterate i from 1 to m and j from 1 to n, setting subCost = 0 if a[i - 1] == b[j - 1] else 1.",
+    "Set dp[i][j] = min(dp[i - 1][j - 1] + subCost, dp[i - 1][j] + 1, dp[i][j - 1] + 1).",
+    "Read the minimum edit distance from dp[m][n].",
+    "To reconstruct an optimal edit script, start at (i, j) = (m, n) and step backward to whichever predecessor (diagonal match/substitution, up deletion, or left insertion) produced dp[i][j], reversing the recorded edits at the end."
   ],
   "complexity": {
-    "worst": "O((m + 1)(n + 1))",
-    "space": "O(n + 1)",
-    "note": "n is the target length. Since costs are symmetric, the shorter input can be used as the target to save space. Programs compare ASCII symbols."
+    "best": "O(m · n)",
+    "average": "O(m · n)",
+    "worst": "O(m · n)",
+    "space": "O(m · n)",
+    "note": "Keeping the full 2D table allows O(m + n) traceback of the edit operations. If only the numeric distance is required, keeping two rolling rows reduces space to O(min(m, n))."
   },
   "code": {
-    "python": "def distance(source, target):\n    prev = list(range(len(target) + 1))\n    for i, x in enumerate(source, 1):\n        row = [i]\n        for j, y in enumerate(target, 1):\n            row.append(min(prev[j] + 1, row[j-1] + 1, prev[j-1] + (x != y)))\n        prev = row\n    return prev[-1]\n\nprint(distance('kitten', 'sitting'))",
-    "cpp": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint distanceTo(const string& a, const string& b) {\n    vector<int> prev(b.size()+1), row(prev.size());\n    iota(prev.begin(), prev.end(), 0);\n    for (size_t i = 1; i <= a.size(); ++i) {\n        row[0] = i;\n        for (size_t j = 1; j <= b.size(); ++j)\n            row[j] = min({prev[j]+1, row[j-1]+1, prev[j-1]+(a[i-1] != b[j-1])});\n        prev.swap(row);\n    }\n    return prev.back();\n}\nint main() { cout << distanceTo(\"kitten\", \"sitting\") << '\\n'; }",
-    "java": "public class Main {\n    static int distance(String a, String b) {\n        int[] prev = new int[b.length()+1], row = new int[prev.length];\n        for (int j = 0; j < prev.length; j++) prev[j] = j;\n        for (int i = 1; i <= a.length(); i++) {\n            row[0] = i;\n            for (int j = 1; j <= b.length(); j++) {\n                int sub = prev[j-1] + (a.charAt(i-1) == b.charAt(j-1) ? 0 : 1);\n                row[j] = Math.min(sub, Math.min(prev[j]+1, row[j-1]+1));\n            }\n            int[] old = prev;\n            prev = row;\n            row = old;\n        }\n        return prev[b.length()];\n    }\n    public static void main(String[] args) {\n        System.out.println(distance(\"kitten\", \"sitting\"));\n    }\n}",
-    "javascript": "function distance(a, b) {\n  let prev = Array.from({length: b.length+1}, (_, j) => j);\n  for (let i = 1; i <= a.length; i++) {\n    const row = [i];\n    for (let j = 1; j <= b.length; j++) {\n      const sub = prev[j-1] + Number(a[i-1] !== b[j-1]);\n      row.push(Math.min(prev[j]+1, row[j-1]+1, sub));\n    }\n    prev = row;\n  }\n  return prev[b.length];\n}\nconsole.log(distance('kitten', 'sitting'));",
-    "go": "package main\nimport \"fmt\"\n\nfunc distance(a, b string) int {\n    prev, row := make([]int, len(b)+1), make([]int, len(b)+1)\n    for j := range prev { prev[j] = j }\n    for i := 1; i <= len(a); i++ {\n        row[0] = i\n        for j := 1; j <= len(b); j++ {\n            sub := prev[j-1]\n            if a[i-1] != b[j-1] { sub++ }\n            row[j] = min(sub, prev[j]+1, row[j-1]+1)\n        }\n        prev, row = row, prev\n    }\n    return prev[len(b)]\n}\nfunc main() { fmt.Println(distance(\"kitten\", \"sitting\")) }",
-    "rust": "fn distance(a: &[u8], b: &[u8]) -> usize {\n    let mut prev: Vec<_> = (0..=b.len()).collect();\n    let mut row = vec![0; prev.len()];\n    for (i, &x) in a.iter().enumerate() {\n        row[0] = i+1;\n        for (j, &y) in b.iter().enumerate() {\n            let sub = prev[j] + usize::from(x != y);\n            row[j+1] = sub.min(prev[j+1]+1).min(row[j]+1);\n        }\n        std::mem::swap(&mut prev, &mut row);\n    }\n    prev[b.len()]\n}\nfn main() { println!(\"{}\", distance(b\"kitten\", b\"sitting\")); }"
+    "python": "def edit_distance_with_ops(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i  # delete all i chars\n    for j in range(n + 1):\n        dp[0][j] = j  # insert all j chars\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            cost = 0 if a[i - 1] == b[j - 1] else 1\n            dp[i][j] = min(\n                dp[i - 1][j - 1] + cost,  # match or substitute\n                dp[i - 1][j] + 1,         # delete a[i - 1]\n                dp[i][j - 1] + 1,         # insert b[j - 1]\n            )\n\n    # Traceback from (m, n) to (0, 0) to recover the non-matching edits.\n    ops = []\n    i, j = m, n\n    while i > 0 or j > 0:\n        if i > 0 and j > 0 and a[i - 1] == b[j - 1] and dp[i][j] == dp[i - 1][j - 1]:\n            i -= 1\n            j -= 1\n        elif i > 0 and j > 0 and dp[i][j] == dp[i - 1][j - 1] + 1:\n            ops.append(f\"sub:{a[i - 1]}->{b[j - 1]}\")\n            i -= 1\n            j -= 1\n        elif i > 0 and dp[i][j] == dp[i - 1][j] + 1:\n            ops.append(f\"del:{a[i - 1]}\")\n            i -= 1\n        else:\n            ops.append(f\"ins:{b[j - 1]}\")\n            j -= 1\n    ops.reverse()\n    return dp[m][n], ops\n\nd, ops = edit_distance_with_ops(\"kitten\", \"sitting\")\nprint(d, *ops)\nprint(edit_distance_with_ops(\"intention\", \"execution\")[0])\nprint(edit_distance_with_ops(\"algorithm\", \"altruistic\")[0])\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\npair<int, vector<string>> editDistance(const string& a, const string& b) {\n    int m = (int)a.size(), n = (int)b.size();\n    vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));\n    for (int i = 0; i <= m; ++i) dp[i][0] = i;\n    for (int j = 0; j <= n; ++j) dp[0][j] = j;\n\n    for (int i = 1; i <= m; ++i) {\n        for (int j = 1; j <= n; ++j) {\n            int cost = (a[i - 1] == b[j - 1]) ? 0 : 1;\n            dp[i][j] = min({\n                dp[i - 1][j - 1] + cost, // match or substitute\n                dp[i - 1][j] + 1,        // delete\n                dp[i][j - 1] + 1         // insert\n            });\n        }\n    }\n\n    vector<string> ops;\n    int i = m, j = n;\n    while (i > 0 || j > 0) {\n        if (i > 0 && j > 0 && a[i - 1] == b[j - 1] && dp[i][j] == dp[i - 1][j - 1]) {\n            --i; --j;\n        } else if (i > 0 && j > 0 && dp[i][j] == dp[i - 1][j - 1] + 1) {\n            ops.push_back(string(\"sub:\") + a[i - 1] + \"->\" + b[j - 1]);\n            --i; --j;\n        } else if (i > 0 && dp[i][j] == dp[i - 1][j] + 1) {\n            ops.push_back(string(\"del:\") + a[i - 1]);\n            --i;\n        } else {\n            ops.push_back(string(\"ins:\") + b[j - 1]);\n            --j;\n        }\n    }\n    reverse(ops.begin(), ops.end());\n    return {dp[m][n], ops};\n}\n\nint main() {\n    auto [d, ops] = editDistance(\"kitten\", \"sitting\");\n    cout << d;\n    for (const auto& op : ops) cout << ' ' << op;\n    cout << '\\n';\n    cout << editDistance(\"intention\", \"execution\").first << '\\n';\n    cout << editDistance(\"algorithm\", \"altruistic\").first << '\\n';\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static class Result {\n        int dist;\n        List<String> ops;\n        Result(int dist, List<String> ops) { this.dist = dist; this.ops = ops; }\n    }\n\n    static Result editDistance(String a, String b) {\n        int m = a.length(), n = b.length();\n        int[][] dp = new int[m + 1][n + 1];\n        for (int i = 0; i <= m; i++) dp[i][0] = i;\n        for (int j = 0; j <= n; j++) dp[0][j] = j;\n\n        for (int i = 1; i <= m; i++) {\n            for (int j = 1; j <= n; j++) {\n                int cost = (a.charAt(i - 1) == b.charAt(j - 1)) ? 0 : 1;\n                dp[i][j] = Math.min(\n                    dp[i - 1][j - 1] + cost,\n                    Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1)\n                );\n            }\n        }\n\n        List<String> ops = new ArrayList<>();\n        int i = m, j = n;\n        while (i > 0 || j > 0) {\n            if (i > 0 && j > 0 && a.charAt(i - 1) == b.charAt(j - 1) && dp[i][j] == dp[i - 1][j - 1]) {\n                i--; j--;\n            } else if (i > 0 && j > 0 && dp[i][j] == dp[i - 1][j - 1] + 1) {\n                ops.add(\"sub:\" + a.charAt(i - 1) + \"->\" + b.charAt(j - 1));\n                i--; j--;\n            } else if (i > 0 && dp[i][j] == dp[i - 1][j] + 1) {\n                ops.add(\"del:\" + a.charAt(i - 1));\n                i--;\n            } else {\n                ops.add(\"ins:\" + b.charAt(j - 1));\n                j--;\n            }\n        }\n        Collections.reverse(ops);\n        return new Result(dp[m][n], ops);\n    }\n\n    public static void main(String[] args) {\n        Result r = editDistance(\"kitten\", \"sitting\");\n        StringBuilder sb = new StringBuilder().append(r.dist);\n        for (String op : r.ops) sb.append(' ').append(op);\n        System.out.println(sb);\n        System.out.println(editDistance(\"intention\", \"execution\").dist);\n        System.out.println(editDistance(\"algorithm\", \"altruistic\").dist);\n    }\n}\n",
+    "javascript": "function editDistance(a, b) {\n  const m = a.length, n = b.length;\n  const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));\n  for (let i = 0; i <= m; i++) dp[i][0] = i;\n  for (let j = 0; j <= n; j++) dp[0][j] = j;\n\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      const cost = a[i - 1] === b[j - 1] ? 0 : 1;\n      dp[i][j] = Math.min(\n        dp[i - 1][j - 1] + cost,\n        dp[i - 1][j] + 1,\n        dp[i][j - 1] + 1\n      );\n    }\n  }\n\n  const ops = [];\n  let i = m, j = n;\n  while (i > 0 || j > 0) {\n    if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && dp[i][j] === dp[i - 1][j - 1]) {\n      i--; j--;\n    } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {\n      ops.push(`sub:${a[i - 1]}->${b[j - 1]}`);\n      i--; j--;\n    } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {\n      ops.push(`del:${a[i - 1]}`);\n      i--;\n    } else {\n      ops.push(`ins:${b[j - 1]}`);\n      j--;\n    }\n  }\n  ops.reverse();\n  return { dist: dp[m][n], ops };\n}\n\nconst r = editDistance('kitten', 'sitting');\nconsole.log([r.dist, ...r.ops].join(' '));\nconsole.log(editDistance('intention', 'execution').dist);\nconsole.log(editDistance('algorithm', 'altruistic').dist);\n",
+    "go": "package main\n\nimport \"fmt\"\n\nfunc editDistance(a, b string) (int, []string) {\n\tm, n := len(a), len(b)\n\tdp := make([][]int, m+1)\n\tfor i := 0; i <= m; i++ {\n\t\tdp[i] = make([]int, n+1)\n\t\tdp[i][0] = i\n\t}\n\tfor j := 0; j <= n; j++ {\n\t\tdp[0][j] = j\n\t}\n\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tcost := 1\n\t\t\tif a[i-1] == b[j-1] {\n\t\t\t\tcost = 0\n\t\t\t}\n\t\t\tdp[i][j] = min(dp[i-1][j-1]+cost, dp[i-1][j]+1, dp[i][j-1]+1)\n\t\t}\n\t}\n\n\tvar ops []string\n\ti, j := m, n\n\tfor i > 0 || j > 0 {\n\t\tif i > 0 && j > 0 && a[i-1] == b[j-1] && dp[i][j] == dp[i-1][j-1] {\n\t\t\ti--\n\t\t\tj--\n\t\t} else if i > 0 && j > 0 && dp[i][j] == dp[i-1][j-1]+1 {\n\t\t\tops = append(ops, fmt.Sprintf(\"sub:%c->%c\", a[i-1], b[j-1]))\n\t\t\ti--\n\t\t\tj--\n\t\t} else if i > 0 && dp[i][j] == dp[i-1][j]+1 {\n\t\t\tops = append(ops, fmt.Sprintf(\"del:%c\", a[i-1]))\n\t\t\ti--\n\t\t} else {\n\t\t\tops = append(ops, fmt.Sprintf(\"ins:%c\", b[j-1]))\n\t\t\tj--\n\t\t}\n\t}\n\tfor l, r := 0, len(ops)-1; l < r; l, r = l+1, r-1 {\n\t\tops[l], ops[r] = ops[r], ops[l]\n\t}\n\treturn dp[m][n], ops\n}\n\nfunc main() {\n\td, ops := editDistance(\"kitten\", \"sitting\")\n\tfmt.Print(d)\n\tfor _, op := range ops {\n\t\tfmt.Print(\" \", op)\n\t}\n\tfmt.Println()\n\td2, _ := editDistance(\"intention\", \"execution\")\n\td3, _ := editDistance(\"algorithm\", \"altruistic\")\n\tfmt.Println(d2)\n\tfmt.Println(d3)\n}\n",
+    "rust": "fn edit_distance(a: &[u8], b: &[u8]) -> (usize, Vec<String>) {\n    let (m, n) = (a.len(), b.len());\n    let mut dp = vec![vec![0usize; n + 1]; m + 1];\n    for i in 0..=m {\n        dp[i][0] = i;\n    }\n    for j in 0..=n {\n        dp[0][j] = j;\n    }\n    for i in 1..=m {\n        for j in 1..=n {\n            let cost = usize::from(a[i - 1] != b[j - 1]);\n            dp[i][j] = (dp[i - 1][j - 1] + cost)\n                .min(dp[i - 1][j] + 1)\n                .min(dp[i][j - 1] + 1);\n        }\n    }\n\n    let mut ops = Vec::new();\n    let (mut i, mut j) = (m, n);\n    while i > 0 || j > 0 {\n        if i > 0 && j > 0 && a[i - 1] == b[j - 1] && dp[i][j] == dp[i - 1][j - 1] {\n            i -= 1;\n            j -= 1;\n        } else if i > 0 && j > 0 && dp[i][j] == dp[i - 1][j - 1] + 1 {\n            ops.push(format!(\"sub:{}->{}\", a[i - 1] as char, b[j - 1] as char));\n            i -= 1;\n            j -= 1;\n        } else if i > 0 && dp[i][j] == dp[i - 1][j] + 1 {\n            ops.push(format!(\"del:{}\", a[i - 1] as char));\n            i -= 1;\n        } else {\n            ops.push(format!(\"ins:{}\", b[j - 1] as char));\n            j -= 1;\n        }\n    }\n    ops.reverse();\n    (dp[m][n], ops)\n}\n\nfn main() {\n    let (d, ops) = edit_distance(b\"kitten\", b\"sitting\");\n    print!(\"{}\", d);\n    for op in ops {\n        print!(\" {}\", op);\n    }\n    println!();\n    println!(\"{}\", edit_distance(b\"intention\", b\"execution\").0);\n    println!(\"{}\", edit_distance(b\"algorithm\", b\"altruistic\").0);\n}\n"
   },
   "langNotes": {
-    "python": "A Boolean mismatch adds exactly zero or one to the diagonal.",
-    "cpp": "std::iota initialises the empty-source distances and vector::swap reuses row storage.",
-    "java": "charAt indexes UTF-16 code units. Define the intended unit before extending to Unicode.",
-    "javascript": "Number converts the inequality result to a substitution cost.",
-    "go": "The variadic built-in min requires Go 1.21 or later.",
-    "rust": "enumerate supplies zero-based symbol positions, so write their prefix result at j+1."
+    "python": "For distance-only queries on 5,000-character strings, keep two rolling rows to cut memory from O(m·n) to O(n).",
+    "cpp": "`std::min({x, y, z})` takes an initializer list for clean 3-way comparisons; flatten `dp` to 1D for better cache performance at n = 5,000.",
+    "java": "`charAt` operates on UTF-16 code units; convert to `codePoints().toArray()` if Unicode surrogate pairs can appear.",
+    "javascript": "Using `Int32Array` per row keeps memory tight and avoids V8 boxing overhead.",
+    "go": "The built-in variadic `min(a, b, c)` requires Go 1.21+; convert strings to `[]rune` if comparing multi-byte UTF-8 text.",
+    "rust": "Operate on `&[u8]` for ASCII or `Vec<char>` for Unicode scalar values, since Rust `&str` does not support O(1) character indexing."
   },
   "pitfalls": [
-    "A zero-filled border turns arbitrary leading insertions or deletions into free moves.",
-    "Adding one on an equal diagonal charges for an unchanged symbol.",
-    "Reading insertion cost from the previous row loses the effect of earlier insertions in this row.",
-    "Treating a transposition as one edit changes the metric. Under these rules ab → ba costs two."
+    "Leaving row 0 and column 0 initialized to 0 makes leading insertions and deletions free, computing a substring alignment instead of full edit distance.",
+    "Indexing `a[i]` instead of `a[i - 1]` causes an off-by-one out-of-bounds read because the DP table has a 0-length prefix border.",
+    "In the two-row space-optimized version, reading `prev[j - 1]` after overwriting it in place corrupts the diagonal transition.",
+    "Assuming adjacent character transpositions (`ab -> ba`) cost 1—standard Levenshtein charges 2; single-cost swaps require Damerau-Levenshtein.",
+    "Attempting to reconstruct the edit script from the two-row space-optimized version—traceback requires the full 2D table (or Hirschberg's divide-and-conquer algorithm)."
   ],
   "learn": [
     {
       "kind": "watch",
       "title": "Edit Distance - Dynamic Programming - Leetcode 72 - Python",
       "by": "NeetCode",
-      "part": "Trace the three branches and locate the boundary values for an exhausted string.",
+      "part": "Watch the 2D table transition derivation and the empty-prefix base cases.",
       "url": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
     },
     {
       "kind": "watch",
       "title": "DP III: Parenthesization, Edit Distance, Knapsack",
       "by": "MIT OpenCourseWare",
-      "part": "Follow the edit-distance grid and translate each predecessor edge into its edit operation.",
+      "part": "Watch the Edit Distance segment connecting grid edges to insert, delete, and replace moves.",
       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/"
     },
     {
       "kind": "read",
       "title": "Competitive Programmer’s Handbook",
       "by": "Antti Laaksonen",
-      "part": "Trace the worked Edit distance grid, including the row and column for empty prefixes.",
+      "part": "Section 7.4, Edit distance, including the worked table and recurrence.",
       "url": "https://cses.fi/book/book.pdf"
     },
     {
       "kind": "read",
       "title": "Edit Distance",
       "by": "NeetCode",
-      "part": "Compare the full bottom-up table with the space-optimised implementation and identify the old diagonal.",
+      "part": "Compare the full 2D bottom-up solution with the O(n)-space rolling-row optimization.",
       "url": "https://neetcode.io/solutions/edit-distance"
     }
   ],
   "practice": [
+    {
+      "title": "Edit distance (EDIST)",
+      "url": "https://www.spoj.com/problems/EDIST/",
+      "site": "SPOJ",
+      "difficulty": "easy"
+    },
     {
       "title": "Edit Distance",
       "url": "https://leetcode.com/problems/edit-distance/",
@@ -95,6 +106,12 @@
       "url": "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/",
       "site": "LeetCode",
       "difficulty": "medium"
+    },
+    {
+      "title": "Distinct Subsequences",
+      "url": "https://leetcode.com/problems/distinct-subsequences/",
+      "site": "LeetCode",
+      "difficulty": "hard"
     }
   ],
   "related": [

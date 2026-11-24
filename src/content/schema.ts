@@ -197,3 +197,49 @@ export interface MediaLink {
   /** thumbnail from YouTube oEmbed (set by the verifier) */
   thumb?: string
 }
+
+/** A link inside a completion guide. Verified by scripts/verify-guides.mts (dead links dropped, YouTube titles from YouTube). */
+export interface GuideLink {
+  kind: 'read' | 'watch' | 'do' | 'course'
+  title: string
+  url: string
+  by?: string
+  /** what part to use, e.g. "Chapters 4–6", "Lectures 1–3", "first 40 exercises" */
+  part?: string
+}
+
+/** How to finish one curriculum stage. */
+export interface StageGuide {
+  /** realistic focused hours for a student */
+  hours: number
+  /** 2–4 specific places to learn this stage's lessons, in study order */
+  learn: GuideLink[]
+  /** 4–6 ordered, concrete steps: read/watch X, do the lesson practice items, build the checkpoint, self-test */
+  steps: string[]
+  /** 3–5 verifiable exit criteria; the student ticks these off */
+  doneWhen: string[]
+}
+
+/** The complete "how to reach expert" guide for one subject. Keys as MediaLink (lang:<id>, track:<id>, distro:<id>, roadmap:<id>, coa). */
+export interface SubjectGuide {
+  /** 2–3 sentences: how this curriculum is meant to be worked through */
+  approach: string
+  /** a sustainable weekly rhythm, e.g. "5 × 1 h sessions: 2 study, 2 practice, 1 review" */
+  weekly: string
+  /** total realistic hours from zero to the end of the curriculum */
+  totalHours: number
+  /** one per curriculum stage, same order (roadmaps: one per phase, see `phases`) */
+  stages: StageGuide[]
+  /** roadmaps only: phase titles and the node ids each phase covers, in order */
+  phases?: { title: string; nodes: string[] }[]
+  /** beyond the curriculum: what expert level means and how to get there */
+  expert: {
+    meaning: string
+    steps: string[]
+    /** observable signs you are there */
+    signals: string[]
+    learn: GuideLink[]
+  }
+  /** common ways people stall, each with the fix */
+  pitfalls: string[]
+}

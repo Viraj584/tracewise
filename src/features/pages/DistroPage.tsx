@@ -3,6 +3,7 @@ import { LevelTag, Tag } from '@/components/ui/tag'
 import { byId, distros } from '@/content'
 import { Cheatsheet, CurriculumLayout } from '@/features/curriculum/CurriculumLayout'
 import NotFound from './NotFound'
+import { DistroLogo } from './distro-logo'
 
 export default function DistroPage() {
   const { id } = useParams()
@@ -14,7 +15,10 @@ export default function DistroPage() {
       header={
         <header className="pb-8 pt-10">
           <Link to="/linux" className="text-sm text-silk-dim hover:text-copper-bright">Linux</Link>
-          <h1 className="mt-1 text-[clamp(2.6rem,6vw,4.6rem)] font-[790] leading-[0.95] tracking-[-0.03em] [font-stretch:76%]">{d.name}</h1>
+          <div className="mt-2 flex items-center gap-5">
+            <DistroLogo id={d.id} size="lg" />
+            <h1 className="text-[clamp(2.6rem,6vw,4.6rem)] font-[790] leading-[0.95] tracking-[-0.03em] [font-stretch:76%]">{d.name}</h1>
+          </div>
           <p className="mt-3 max-w-[60ch] text-[18px] text-silk-dim">{d.summary}</p>
           <div className="mt-4 flex flex-wrap gap-1.5">
             <LevelTag level={d.difficulty} />

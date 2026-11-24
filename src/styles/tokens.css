@@ -1,20 +1,20 @@
 /* Tracewise design tokens. Owned by the lead. See BRIEF.md. */
 :root {
   color-scheme: dark;
-  --mask: #0c2a21;
-  --mask-raised: #11372b;
-  --mask-sunken: #082019;
-  --silk: #e9eee6;
-  --silk-dim: #9db3a8;
+  --mask: #0a1f3d;
+  --mask-raised: #102b52;
+  --mask-sunken: #06162d;
+  --silk: #e8eef7;
+  --silk-dim: #9fb3cf;
   --copper: #d4893a;
   --copper-bright: #f2b36b;
   --tin: #b7c0bc;
   --led: #ff4a3d;
-  --line: rgba(233, 238, 230, 0.12);
-  --line-strong: rgba(233, 238, 230, 0.24);
-  --chip: #15201c;           /* epoxy IC package body */
-  --chip-edge: #2a3a34;
-  --chip-ink: #dfe6e1;
+  --line: rgba(232, 238, 247, 0.12);
+  --line-strong: rgba(232, 238, 247, 0.24);
+  --chip: #121a26;           /* epoxy IC package body */
+  --chip-edge: #2a3850;
+  --chip-ink: #dde5f0;
 
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
@@ -26,18 +26,18 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --mask: #f2f4ef;
-  --mask-raised: #e6ebe3;
+  --mask: #f1f4f9;
+  --mask-raised: #e3e9f3;
   --mask-sunken: #ffffff;
-  --silk: #123c2f;
-  --silk-dim: #4d6b5f;
+  --silk: #0f2e5c;
+  --silk-dim: #4b5f80;
   --copper: #b0661f;
   --copper-bright: #d4893a;
   --tin: #8a9792;
   --led: #d8332a;
-  --line: rgba(18, 60, 47, 0.14);
-  --line-strong: rgba(18, 60, 47, 0.28);
-  --chip: #1d2a25;
-  --chip-edge: #3a4c45;
-  --chip-ink: #e9eee6;
+  --line: rgba(15, 46, 92, 0.14);
+  --line-strong: rgba(15, 46, 92, 0.28);
+  --chip: #1a2333;
+  --chip-edge: #38475f;
+  --chip-ink: #e8eef7;
 }

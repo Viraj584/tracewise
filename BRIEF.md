@@ -29,7 +29,7 @@ Defined in `src/styles/tokens.css`. Use the CSS variables / Tailwind theme names
 
 | Token | Dark (default) | Light ("fab drawing") | Role |
 |---|---|---|---|
-| `--mask` | `#0C2A21` | `#F2F4EF` | page background (soldermask green / drawing paper) |
+| `--mask` | `#0A1F3D` | `#F1F4F9` | page background (soldermask blue / drawing paper) |
 | `--mask-raised` | `#11372B` | `#E6EBE3` | panels, chip bodies |
 | `--mask-sunken` | `#082019` | `#FFFFFF` | code blocks, inputs |
 | `--silk` | `#E9EEE6` | `#123C2F` | primary text (silkscreen) |

@@ -94,7 +94,7 @@ function readThemePalette(): ThemePalette {
       copperBright: 'rgb(242, 179, 107)',
       tin: 'rgb(183, 192, 188)',
       silkDim: 'rgb(157, 179, 168)',
-      lineStrong: 'rgba(233, 238, 230, 0.28)',
+      lineStrong: 'rgba(232, 238, 247, 0.28)',
     }
   }
   const styles = getComputedStyle(document.documentElement)
@@ -104,7 +104,7 @@ function readThemePalette(): ThemePalette {
     copperBright: get('--copper-bright', 'rgb(242, 179, 107)'),
     tin: get('--tin', 'rgb(183, 192, 188)'),
     silkDim: get('--silk-dim', 'rgb(157, 179, 168)'),
-    lineStrong: get('--line-strong', 'rgba(233, 238, 230, 0.28)'),
+    lineStrong: get('--line-strong', 'rgba(232, 238, 247, 0.28)'),
   }
 }
 

@@ -8,8 +8,10 @@ import { tables } from './guide/tables'
 import { labs } from './lab/catalog'
 import { Instrument } from './lab/Instrument'
 import type { Chapter } from './guide/types'
+import { SceneSlot } from './SceneSlot'
 import './coa.css'
 
+const hasExplorer = Object.keys(import.meta.glob('./scenes/ExplorerPage.tsx')).length > 0
 const keyFor = (chapter: string, section: string) => `coa:${chapter}:${section}`
 
 function Crumbs({ chapter }: { chapter?: Chapter }) {
@@ -38,16 +40,25 @@ export function MapPage() {
       lede="Trace a computation from its first bit to its last memory write. Work through the chapters in order or open an instrument to test a prediction."/>
     <div className="coa-layout">
       <section>
-        <h2>Chapter map</h2>
-        <ol className="coa-rail">{chapters.map((c, i) => {
-          const done = c.sections.filter(s => isDone(keyFor(c.id, s.id))).length
-          return <li key={c.id} data-done={done === c.sections.length}>
-            <Link to={`/coa/${c.id}`}>
-              <span className="coa-count">Chapter {i + 1} <span> / </span> {done} of {c.sections.length} complete</span>
-              <h3>{c.title}</h3><p>{c.summary}</p>
-            </Link>
-          </li>
-        })}</ol>
+        {([['syllabus', 'Part 1: Your syllabus', 'The COA course, exam markers and all: number systems to parallel processors.'],
+          ['machine', 'Part 2: The working machine', 'How a real computer works end to end: the CPU, RAM, SSD and GPU, the buses between them, and where software meets hardware.']] as const).map(([part, title, blurb]) => {
+          const list = chapters.filter(c => (c.part ?? 'syllabus') === part)
+          if (!list.length) return null
+          return <div key={part} className="coa-part">
+            <h2>{title}</h2><p>{blurb}</p>
+            {part === 'machine' && hasExplorer && <p><Link to="/coa/explore">Open the 3D machine explorer</Link></p>}
+            <ol className="coa-rail">{list.map(c => {
+              const i = chapters.indexOf(c)
+              const done = c.sections.filter(s => isDone(keyFor(c.id, s.id))).length
+              return <li key={c.id} data-done={done === c.sections.length}>
+                <Link to={`/coa/${c.id}`}>
+                  <span className="coa-count">Chapter {i + 1} <span> / </span> {done} of {c.sections.length} complete</span>
+                  <h3>{c.title}</h3><p>{c.summary}</p>
+                </Link>
+              </li>
+            })}</ol>
+          </div>
+        })}
       </section>
       <aside className="coa-instruments" id="instruments">
         <h2>Instruments</h2>
@@ -107,6 +118,7 @@ export function LessonPage() {
     <Crumbs chapter={chapter}/><PageHeader title={section.title}/><Tags tags={section.tags}/>
     <div className="coa-layout coa-reading">
       <article>
+        {section.scene && <div className="mb-6"><SceneSlot id={section.scene}/></div>}
         <Prose>{section.paragraphs.map(p => <p key={p}>{p}</p>)}</Prose>
         <h2>At a glance</h2>
         <ul className="coa-rules">{section.rules.map(r => <li key={r}>{r}</li>)}</ul>

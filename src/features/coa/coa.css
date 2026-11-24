@@ -100,3 +100,11 @@
   .coa-reading aside { grid-row: 1; margin-top: .5rem; }
 }
 @media(prefers-reduced-motion:reduce) { .coa * { transition: none !important; } }
+
+/* 3D scene host (lead) */
+.coa-scene-loading{aspect-ratio:16/9;border-radius:6px;background:var(--mask-sunken);border:1px solid var(--line);animation:coa-scene-pulse 1.6s ease-in-out infinite}
+.coa-scene-missing{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line-strong);border-radius:6px;color:var(--silk-dim);font-size:.875rem;padding:1rem;text-align:center}
+@keyframes coa-scene-pulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.coa-scene-loading{animation:none}}
+.coa-part{margin-top:2.5rem}
+.coa-part>p{color:var(--silk-dim);max-width:60ch;margin:.25rem 0 1rem}

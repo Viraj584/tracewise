@@ -1,0 +1,13 @@
+Completed task `agy-content-2` to the full depth standard in [codex-deepen.md](file:///home/chivda/projects/devatlas/tasks/codex-deepen.md) and the schema in [schema.ts](file:///home/chivda/projects/devatlas/src/content/schema.ts).
+
+### Files written
+- [perl.ts](file:///home/chivda/projects/devatlas/src/content/languages/perl.ts) (`visual: 'shell-pipes'`): 4 stages × 6 lessons (24 lessons, 22 snippets ≤ 12 lines), 10 projects across all 4 levels, 4 books, 4 resources.
+- [scala.ts](file:///home/chivda/projects/devatlas/src/content/languages/scala.ts) (`visual: 'vm-bytecode'`): 4 stages × 6 lessons (24 lessons, 19 snippets ≤ 10 lines), 10 projects across all 4 levels, 4 books, 4 resources.
+- [haskell.ts](file:///home/chivda/projects/devatlas/src/content/languages/haskell.ts) (`visual: 'functional-pipeline'`): 4 stages × 6 lessons (24 lessons, 19 snippets ≤ 13 lines), 10 projects across all 4 levels, 4 books, 5 resources.
+- [cuda.ts](file:///home/chivda/projects/devatlas/src/content/languages/cuda.ts) (`visual: 'concurrency-threads'`): 4 stages × 6 lessons (24 lessons, 19 snippets ≤ 10 lines using Shiki `lang: 'cpp'` since `shiki@4.6.0` has no `'cuda'` grammar), 10 projects across all 4 levels (each profiling with Nsight `nsys`/`ncu` and comparing against a CPU baseline), 3 books, 4 resources.
+- [agy-content-2.md](file:///home/chivda/projects/devatlas/tasks/reports/agy-content-2.md): Task completion report.
+
+### Verification
+- `npx tsx scripts/validate-content.ts --only languages --ids perl,scala,haskell,cuda` → `✓ content passes`
+- `npx tsc --noEmit -p tsconfig.app.json` → passed with 0 errors
+- `npx oxlint src/content/languages/perl.ts src/content/languages/scala.ts src/content/languages/haskell.ts src/content/languages/cuda.ts` → passed with 0 warnings and 0 errors

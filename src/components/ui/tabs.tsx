@@ -10,7 +10,7 @@ export function TabsTrigger({ className, ...p }: ComponentProps<typeof T.Trigger
   return (
     <T.Trigger
       className={cn(
-        '-mb-px border-b-2 border-transparent px-3 py-2 text-[15px] text-silk-dim hover:text-silk data-[state=active]:border-copper data-[state=active]:text-silk',
+        '-mb-px whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-[15px] text-silk-dim hover:text-silk data-[state=active]:border-copper data-[state=active]:text-silk',
         className,
       )}
       {...p}

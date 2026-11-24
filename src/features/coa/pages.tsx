@@ -9,6 +9,7 @@ import { labs } from './lab/catalog'
 import { Instrument } from './lab/Instrument'
 import type { Chapter } from './guide/types'
 import { SceneSlot } from './SceneSlot'
+import { MediaShelf } from '@/features/curriculum/MediaShelf'
 import './coa.css'
 
 const hasExplorer = Object.keys(import.meta.glob('./scenes/ExplorerPage.tsx')).length > 0
@@ -65,6 +66,7 @@ export function MapPage() {
         {labs.map(l => <Link key={l.id} to={`/coa/lab/${l.id}`}>{l.title}</Link>)}
       </aside>
     </div>
+    <div className="mt-16"><MediaShelf mediaKey="coa"/></div>
   </div>
 }
 
@@ -86,6 +88,7 @@ export function ChapterPage() {
         <Tags tags={s.tags}/>
       </li>
     })}</ol>
+    <div className="mt-16"><MediaShelf mediaKey={`coa:${chapter.id}`}/></div>
   </div>
 }
 

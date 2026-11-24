@@ -1,0 +1,3164 @@
+{
+  "track:linux": [
+    {
+      "kind": "course",
+      "title": "Introduction to Linux (LFS101)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
+      "by": "The Linux Foundation",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Linux architecture, the command line, filesystem layout, processes, networking and security; start here for a structured syllabus."
+    },
+    {
+      "kind": "course",
+      "title": "The Missing Semester of Your CS Education",
+      "url": "https://missing.csail.mit.edu/",
+      "by": "MIT CSAIL",
+      "free": true,
+      "level": "core",
+      "note": "Teaches shell scripting, data wrangling, job control, profiling and command-line fluency for daily engineering work."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Journey",
+      "url": "https://linuxjourney.com/",
+      "by": "Linux Journey",
+      "free": true,
+      "level": "foundation",
+      "note": "Bite-sized interactive lessons covering permissions, processes, packages, networking and kernel basics when you want quick daily practice."
+    },
+    {
+      "kind": "course",
+      "title": "OverTheWire: Bandit Wargame",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "by": "OverTheWire",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on SSH puzzle levels that drill file permissions, pipes, redirection, SSH keys and searching in a real terminal."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Full beginner-to-sysadmin video walkthrough of Linux architecture, filesystems, shells, text editors and networking."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast conceptual map of the Linux kernel, GNU userland, shells and distributions before diving into commands."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Structured sysadmin series covering navigation, permissions, processes, services, networking and troubleshooting."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "advanced",
+      "note": "Deep dive into systemd units, targets, timers and journalctl when you are ready to administer real servers."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Missing Semester of Your CS Education",
+      "url": "https://www.youtube.com/playlist?list=PLyzOVJj3bHQuloKGG59rS43e29ro7I57J",
+      "by": "Missing Semester",
+      "free": true,
+      "level": "core",
+      "note": "MIT lecture recordings covering shell scripting, vim, data wrangling, debugging and profiling tools."
+    }
+  ],
+  "track:git": [
+    {
+      "kind": "course",
+      "title": "Pro Git (2nd Edition)",
+      "url": "https://git-scm.com/book/en/v2",
+      "by": "Scott Chacon & Ben Straub",
+      "free": true,
+      "level": "core",
+      "note": "The definitive free reference from first commits through rebasing, submodules and the Chapter 10 Git internals object model."
+    },
+    {
+      "kind": "course",
+      "title": "Learn Git Branching",
+      "url": "https://learngitbranching.js.org/",
+      "by": "Peter Cottle",
+      "free": true,
+      "level": "foundation",
+      "note": "Visual interactive sandbox for mastering commits, branches, rebasing, cherry-picking and remote tracking graphs."
+    },
+    {
+      "kind": "course",
+      "title": "MIT Missing Semester: Version Control (Git)",
+      "url": "https://missing.csail.mit.edu/2020/version-control/",
+      "by": "MIT CSAIL",
+      "free": true,
+      "level": "core",
+      "note": "Builds Git bottom-up from its DAG data model of blobs, trees and commits rather than memorizing magic command incantations."
+    },
+    {
+      "kind": "course",
+      "title": "GitHub Skills",
+      "url": "https://skills.github.com/",
+      "by": "GitHub",
+      "free": true,
+      "level": "foundation",
+      "note": "Interactive repository-based exercises for pull requests, merge conflict resolution and collaborative team workflows."
+    },
+    {
+      "kind": "video",
+      "title": "Git and GitHub for Beginners - Crash Course",
+      "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear hands-on introduction to staging, commits, branches, remotes and pull requests for your first repositories."
+    },
+    {
+      "kind": "video",
+      "title": "Git Explained in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=hwP7WQkmECE",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Two-minute visual overview of snapshots, branches and distributed workflows to build an initial mental model."
+    },
+    {
+      "kind": "video",
+      "title": "Git for Ages 4 and Up",
+      "url": "https://www.youtube.com/watch?v=1ffBJ4sVUb4",
+      "by": "Michael Schwern",
+      "free": true,
+      "level": "core",
+      "note": "Uses physical Tinkertoy models to make Git commits, pointers, HEAD, merging and rebasing permanently click."
+    },
+    {
+      "kind": "video",
+      "title": "So You Think You Know Git",
+      "url": "https://www.youtube.com/watch?v=aolI_Rz0ZqY",
+      "by": "Scott Chacon (FOSDEM)",
+      "free": true,
+      "level": "advanced",
+      "note": "Pro Git co-author demonstrates modern Git features including worktrees, rerere, partial clones and maintenance tips."
+    },
+    {
+      "kind": "video",
+      "title": "Git & GitHub Crash Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=mAFoROnOfHs",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Updated end-to-end walkthrough of local repositories, branching, merging and GitHub collaboration."
+    }
+  ],
+  "track:dsa": [
+    {
+      "kind": "course",
+      "title": "MIT 6.006 Introduction to Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Rigorous university course with problem sets and recitations covering sorting, hashing, graphs, shortest paths and dynamic programming."
+    },
+    {
+      "kind": "course",
+      "title": "Algorithms, Part I",
+      "url": "https://www.coursera.org/learn/algorithms-part1",
+      "by": "Princeton University (Coursera)",
+      "free": true,
+      "level": "core",
+      "note": "Robert Sedgewick and Kevin Wayne teach union-find, elementary sorts, heaps, balanced search trees and hash tables with programming assignments."
+    },
+    {
+      "kind": "course",
+      "title": "USACO Guide",
+      "url": "https://usaco.guide/",
+      "by": "Competitive Programming Initiative",
+      "free": true,
+      "level": "advanced",
+      "note": "Structured competitive-programming curriculum progressing from Bronze simulation to Platinum segment trees, flows and string algorithms."
+    },
+    {
+      "kind": "course",
+      "title": "Algorithms for Competitive Programming (cp-algorithms)",
+      "url": "https://cp-algorithms.com/",
+      "by": "cp-algorithms",
+      "free": true,
+      "level": "expert",
+      "note": "In-depth reference with proofs and implementations for advanced trees, number theory, string automata and graph theory."
+    },
+    {
+      "kind": "video",
+      "title": "Data Structures Easy to Advanced Course",
+      "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "William Fiset walks through arrays, linked lists, heaps, union-find, BSTs, Fenwick trees and hash tables with clear animations."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 6.006 Introduction to Algorithms, Spring 2020",
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Complete MIT lecture playlist teaching algorithm design, asymptotic analysis, graph traversals and dynamic programming proofs."
+    },
+    {
+      "kind": "video",
+      "title": "Dynamic Programming - Learn to Solve Algorithmic Problems",
+      "url": "https://www.youtube.com/watch?v=oBt53YbR9Kk",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "advanced",
+      "note": "Step-by-step framework for turning recursive decision trees into memoized and tabulated dynamic programming solutions."
+    },
+    {
+      "kind": "video",
+      "title": "Graph Algorithms for Technical Interviews - Full Course",
+      "url": "https://www.youtube.com/watch?v=tWVWeAqZ0WU",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Focused visual walkthrough of BFS, DFS, connected components, shortest paths and grid graph traversals."
+    },
+    {
+      "kind": "playlist",
+      "title": "Algorithms",
+      "url": "https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O",
+      "by": "Abdul Bari",
+      "free": true,
+      "level": "core",
+      "note": "Whiteboard-style breakdowns of recurrences, divide and conquer, greedy proofs, dynamic programming and NP-completeness."
+    }
+  ],
+  "track:hardware": [
+    {
+      "kind": "course",
+      "title": "MIT 6.002 Circuits and Electronics",
+      "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Foundational electrical engineering course covering KVL, KCL, MOSFETs, op-amps, RC transients and small-signal models."
+    },
+    {
+      "kind": "course",
+      "title": "All About Circuits Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/",
+      "by": "All About Circuits",
+      "free": true,
+      "level": "foundation",
+      "note": "Comprehensive open textbook on DC/AC circuits, semiconductors, digital logic and measurement instruments for bench reference."
+    },
+    {
+      "kind": "course",
+      "title": "Ben Eater Breadboard Projects & Guides",
+      "url": "https://eater.net/",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Full schematics, parts lists and guided builds for digital logic, breadboard computers and serial interfaces."
+    },
+    {
+      "kind": "course",
+      "title": "KiCad Official Documentation & Getting Started",
+      "url": "https://docs.kicad.org/",
+      "by": "KiCad Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Official schematic capture, footprint assignment, PCB routing and Gerber export reference when moving from breadboard to custom PCBs."
+    },
+    {
+      "kind": "playlist",
+      "title": "Electronic Basics",
+      "url": "https://www.youtube.com/playlist?list=PLAROrg3NQn7cyu01HpOv5BWo217XWBZu0",
+      "by": "GreatScott!",
+      "free": true,
+      "level": "foundation",
+      "note": "Short, practical bench videos explaining resistors, capacitors, MOSFETs, voltage regulators, I2C, SPI and PWM."
+    },
+    {
+      "kind": "playlist",
+      "title": "Arduino Tutorials for Absolute Beginners",
+      "url": "https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-RibttcvK-WBZm8WLEP",
+      "by": "Paul McWhorter",
+      "free": true,
+      "level": "foundation",
+      "note": "Patient, lab-style microcontroller series pairing breadboard wiring with C++ firmware for LEDs, sensors and actuators."
+    },
+    {
+      "kind": "video",
+      "title": "EEVblog #279 - How NOT To Blow Up Your Oscilloscope!",
+      "url": "https://www.youtube.com/watch?v=xaELqAo4kkQ",
+      "by": "EEVblog",
+      "free": true,
+      "level": "core",
+      "note": "Essential bench safety lesson on earth-referenced scope grounds and probing circuits without shorting your supply."
+    },
+    {
+      "kind": "video",
+      "title": "KiCad 6 STM32 PCB Design Full Tutorial",
+      "url": "https://www.youtube.com/watch?v=aVUqaB0IMh4",
+      "by": "Phil's Lab",
+      "free": true,
+      "level": "advanced",
+      "note": "End-to-end 4-layer microcontroller PCB walkthrough covering decoupling, crystal layout, USB routing and manufacturing outputs."
+    },
+    {
+      "kind": "playlist",
+      "title": "Electronics Fundamentals",
+      "url": "https://www.youtube.com/playlist?list=PLvOlSehNtuHtVLq2MDPIz82BWMIZcuwhK",
+      "by": "EEVblog",
+      "free": true,
+      "level": "core",
+      "note": "Practical engineering explanations of DC/AC circuit analysis, voltage dividers, impedance and bench measurement technique."
+    }
+  ],
+  "distro:ubuntu": [
+    {
+      "kind": "course",
+      "title": "Ubuntu Official Tutorials",
+      "url": "https://ubuntu.com/tutorials",
+      "by": "Canonical",
+      "free": true,
+      "level": "foundation",
+      "note": "Step-by-step official labs covering Ubuntu Desktop and Server installation, bootable media, Netplan and snap management."
+    },
+    {
+      "kind": "course",
+      "title": "Ubuntu Server Documentation",
+      "url": "https://ubuntu.com/server/docs",
+      "by": "Canonical",
+      "free": true,
+      "level": "core",
+      "note": "Authoritative guide to Subiquity installs, APT archive pockets, Netplan networking, systemd services and LTS release upgrades."
+    },
+    {
+      "kind": "course",
+      "title": "Introduction to Linux (LFS101)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
+      "by": "The Linux Foundation",
+      "free": true,
+      "level": "foundation",
+      "note": "Uses Ubuntu alongside Fedora and openSUSE to teach everyday administration, packaging and shell fundamentals."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Full Linux beginner course demonstrating Ubuntu desktop and server terminal workflows from scratch."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Operating System - Crash Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ROjZy1WbCIA",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical Ubuntu-based crash course on filesystems, APT package management, users, permissions and networking."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Walks through systemd unit inspection, enablement and service management on Ubuntu Server hosts."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast guide to spinning up Ubuntu VMs safely so you can rehearse installations, Netplan edits and upgrades."
+    },
+    {
+      "kind": "playlist",
+      "title": "Ansible 101",
+      "url": "https://www.youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70",
+      "by": "Jeff Geerling",
+      "free": true,
+      "level": "advanced",
+      "note": "Useful once you manage multiple Ubuntu LTS servers and want repeatable automated configuration."
+    }
+  ],
+  "distro:debian": [
+    {
+      "kind": "course",
+      "title": "The Debian Administrator's Handbook",
+      "url": "https://debian-handbook.info/",
+      "by": "Raphaël Hertzog & Roland Mas",
+      "free": true,
+      "level": "core",
+      "note": "Comprehensive free book by Debian developers covering suites, APT pinning, dpkg internals, security updates and server operations."
+    },
+    {
+      "kind": "course",
+      "title": "Debian GNU/Linux Installation Guide",
+      "url": "https://www.debian.org/releases/stable/installmanual",
+      "by": "Debian Project",
+      "free": true,
+      "level": "foundation",
+      "note": "Official installation manual detailing verified images, partitioning, UEFI bootloaders and minimal netinst setups."
+    },
+    {
+      "kind": "course",
+      "title": "Debian Reference",
+      "url": "https://www.debian.org/doc/manuals/debian-reference/",
+      "by": "Osamu Aoki / Debian Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Concise post-install manual covering Debian package states, backports, networking, systemd and system recovery."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Debian-family command-line essentials, APT package queries and core Linux administration concepts."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Sysadmin video series walking through shell administration, storage, permissions and service debugging on Debian-family systems."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Clear explanation of systemd units, boot targets and journalctl for Debian servers and workstations."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Maps out /etc, /var, /usr and /boot so Debian configuration files and dpkg-owned paths make immediate sense."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick primer on the Linux kernel and distribution model before exploring Debian's stable and backports suites."
+    }
+  ],
+  "distro:linux-mint": [
+    {
+      "kind": "course",
+      "title": "Linux Mint Installation Guide",
+      "url": "https://linuxmint-installation-guide.readthedocs.io/en/latest/",
+      "by": "Linux Mint Team",
+      "free": true,
+      "level": "foundation",
+      "note": "Official guide to choosing Cinnamon/MATE/Xfce, verifying ISO signatures, booting live media and installing cleanly."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Mint User Guide",
+      "url": "https://linuxmint-user-guide.readthedocs.io/en/latest/",
+      "by": "Linux Mint Team",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Timeshift snapshots, Update Manager kernel series, Driver Manager and Flatpak software management."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Journey",
+      "url": "https://linuxjourney.com/",
+      "by": "Linux Journey",
+      "free": true,
+      "level": "foundation",
+      "note": "Beginner-friendly companion once Mint is installed and you want to grow comfortable in the terminal and APT."
+    },
+    {
+      "kind": "video",
+      "title": "How to Install Linux Mint – Complete Beginner's Guide",
+      "url": "https://www.youtube.com/watch?v=PZZz790YnzU",
+      "by": "PulsarTECH",
+      "free": true,
+      "level": "foundation",
+      "note": "Step-by-step installation walkthrough from creating bootable media through partitioning and first desktop login."
+    },
+    {
+      "kind": "video",
+      "title": "Make a bootable USB drive on any Linux distro",
+      "url": "https://www.youtube.com/watch?v=rpGgTTFKwiU",
+      "by": "Average Linux User",
+      "free": true,
+      "level": "foundation",
+      "note": "Shows how to flash live Linux Mint installation media reliably before testing hardware in a live session."
+    },
+    {
+      "kind": "video",
+      "title": "The 50 Most Popular Linux & Terminal Commands - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ZtqBQ68cfJc",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Gentle introduction to everyday terminal commands to pair with Mint's graphical Update Manager and desktop tools."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains Linux directory layout so Timeshift exclusions, /home backups and system configs are easy to navigate."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Helps you inspect background services and boot logs on Linux Mint when diagnosing hardware or driver issues."
+    }
+  ],
+  "distro:pop-os": [
+    {
+      "kind": "course",
+      "title": "System76 Support & Pop!_OS Guides",
+      "url": "https://support.system76.com/",
+      "by": "System76",
+      "free": true,
+      "level": "foundation",
+      "note": "Official knowledge base for Pop!_OS installation, NVIDIA vs Intel/AMD ISOs, systemd-boot recovery and graphics switching."
+    },
+    {
+      "kind": "course",
+      "title": "Pop!_OS Official Portal",
+      "url": "https://system76.com/pop/",
+      "by": "System76",
+      "free": true,
+      "level": "foundation",
+      "note": "Overview of Pop!_OS workflow features, auto-tiling, recovery partition design and hardware-targeted ISO images."
+    },
+    {
+      "kind": "course",
+      "title": "Ubuntu Server & Desktop Documentation",
+      "url": "https://help.ubuntu.com/",
+      "by": "Canonical",
+      "free": true,
+      "level": "core",
+      "note": "Directly applicable reference for the underlying Ubuntu LTS repositories, APT tooling and desktop subsystem shared by Pop!_OS."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Operating System - Crash Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ROjZy1WbCIA",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Ubuntu/Debian-based APT workflows, permissions and shell fundamentals used every day on Pop!_OS."
+    },
+    {
+      "kind": "video",
+      "title": "The Complete Linux Course: Beginner to Power User!",
+      "url": "https://www.youtube.com/watch?v=wBp0Rb-ZJak",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Takes desktop Linux users from GUI basics into terminal tooling, package management and developer workstation setup."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Useful for managing background services, timers and logs alongside Pop!_OS's systemd-boot bootloader."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Clarifies /boot/efi, /etc and /home layouts when inspecting Pop!_OS's ESP and recovery partition."
+    },
+    {
+      "kind": "video",
+      "title": "Docker in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "core",
+      "note": "Quick primer on containerizing development stacks cleanly on a Pop!_OS engineering workstation."
+    }
+  ],
+  "distro:fedora": [
+    {
+      "kind": "course",
+      "title": "Fedora Quick Docs",
+      "url": "https://docs.fedoraproject.org/en-US/quick-docs/",
+      "by": "Fedora Project",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical task-oriented guides for DNF package management, RPM queries, SELinux labels, upgrades and firewalld."
+    },
+    {
+      "kind": "course",
+      "title": "Fedora Linux Official Documentation",
+      "url": "https://docs.fedoraproject.org/en-US/fedora/latest/",
+      "by": "Fedora Project",
+      "free": true,
+      "level": "core",
+      "note": "Official release documentation covering installation, Workstation administration, system upgrades and boot architecture."
+    },
+    {
+      "kind": "course",
+      "title": "Red Hat Enterprise Linux Technical Overview (RH024)",
+      "url": "https://www.redhat.com/en/services/training/rh024-red-hat-linux-technical-overview",
+      "by": "Red Hat",
+      "free": true,
+      "level": "foundation",
+      "note": "Free Red Hat course introducing RPM, DNF, SELinux, systemd and Red Hat-family concepts directly relevant to Fedora."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Fedora/Red Hat-family administration alongside Debian, including RPM/DNF concepts, shells and system monitoring."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Practical guide to systemd units and journalctl, which form the backbone of Fedora Workstation and Server."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Builds solid command-line, storage and permissions habits for operating Fedora workstations and servers."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains Linux system directories so rpm -qf ownership checks and /boot/loader/entries layouts make sense."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise overview of how the Linux kernel and distribution ecosystems fit together."
+    }
+  ],
+  "distro:enterprise-linux": [
+    {
+      "kind": "course",
+      "title": "Red Hat Enterprise Linux Technical Overview (RH024)",
+      "url": "https://www.redhat.com/en/services/training/rh024-red-hat-linux-technical-overview",
+      "by": "Red Hat",
+      "free": true,
+      "level": "foundation",
+      "note": "Free vendor course introducing RHEL architecture, subscription tooling, DNF, SELinux and enterprise server management."
+    },
+    {
+      "kind": "course",
+      "title": "Red Hat Enterprise Linux Documentation",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/",
+      "by": "Red Hat",
+      "free": true,
+      "level": "advanced",
+      "note": "Definitive enterprise manuals covering Kickstart automation, SELinux policy management, networking and security hardening."
+    },
+    {
+      "kind": "course",
+      "title": "Rocky Linux Documentation",
+      "url": "https://docs.rockylinux.org/",
+      "by": "Rocky Enterprise Software Foundation",
+      "free": true,
+      "level": "core",
+      "note": "Free community guides and books covering Rocky Linux installation, DNF repositories, firewalld, SELinux and server deployment."
+    },
+    {
+      "kind": "course",
+      "title": "AlmaLinux Wiki",
+      "url": "https://wiki.almalinux.org/",
+      "by": "AlmaLinux OS Foundation",
+      "free": true,
+      "level": "core",
+      "note": "Official reference for AlmaLinux repositories, errata tracking, migration tooling and enterprise deployment workflows."
+    },
+    {
+      "kind": "video",
+      "title": "RHEL Networking Troubleshooting Walkthrough",
+      "url": "https://www.youtube.com/watch?v=yFjDfhb7kwI",
+      "by": "Red Hat / Linux Admin",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on CLI walkthrough for diagnosing interfaces, nmcli profiles and routing on RHEL-family servers."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Essential RHCSA-aligned skill set covering systemctl unit states, overrides and boot target management."
+    },
+    {
+      "kind": "playlist",
+      "title": "Ansible 101",
+      "url": "https://www.youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70",
+      "by": "Jeff Geerling",
+      "free": true,
+      "level": "advanced",
+      "note": "Teaches Ansible fleet automation widely used to manage RHEL, Rocky Linux and AlmaLinux server fleets."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers core sysadmin fundamentals—permissions, storage, processes and SSH—needed before RHCSA-level administration."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Broad Linux Foundation curriculum introducing Red Hat-family packaging, filesystems and administration basics."
+    }
+  ],
+  "distro:centos-stream": [
+    {
+      "kind": "course",
+      "title": "CentOS Stream Documentation",
+      "url": "https://docs.centos.org/",
+      "by": "The CentOS Project",
+      "free": true,
+      "level": "core",
+      "note": "Official documentation explaining the CentOS Stream continuous-delivery model, repositories, SIGs and upgrade workflows."
+    },
+    {
+      "kind": "course",
+      "title": "Red Hat Enterprise Linux Technical Overview (RH024)",
+      "url": "https://www.redhat.com/en/services/training/rh024-red-hat-linux-technical-overview",
+      "by": "Red Hat",
+      "free": true,
+      "level": "foundation",
+      "note": "Free Red Hat course introducing the RHEL-family tooling that CentOS Stream feeds upstream."
+    },
+    {
+      "kind": "course",
+      "title": "Red Hat Enterprise Linux Documentation",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/",
+      "by": "Red Hat",
+      "free": true,
+      "level": "advanced",
+      "note": "Deep administration manuals for DNF, RPM NEVRA queries, SELinux and kernel tuning that apply directly to CentOS Stream."
+    },
+    {
+      "kind": "video",
+      "title": "RHEL Networking Troubleshooting Walkthrough",
+      "url": "https://www.youtube.com/watch?v=yFjDfhb7kwI",
+      "by": "Red Hat / Linux Admin",
+      "free": true,
+      "level": "core",
+      "note": "Practical command-line troubleshooting of NetworkManager and routing on RHEL-family and CentOS Stream guests."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Covers systemd service units and boot logs used to verify service compatibility across Stream package builds."
+    },
+    {
+      "kind": "playlist",
+      "title": "Ansible 101",
+      "url": "https://www.youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70",
+      "by": "Jeff Geerling",
+      "free": true,
+      "level": "advanced",
+      "note": "Shows how to automate server provisioning and test configuration idempotency on CentOS Stream lab hosts."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "foundation",
+      "note": "Builds foundational Linux server skills before testing continuous RHEL minor-release updates in CentOS Stream."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Helps you spin up disposable VM clones for comparing package builds and kernel updates safely."
+    }
+  ],
+  "distro:arch": [
+    {
+      "kind": "course",
+      "title": "ArchWiki Installation Guide",
+      "url": "https://wiki.archlinux.org/title/Installation_guide",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "core",
+      "note": "The canonical step-by-step manual for partitioning, pacstrap, fstab generation, chrooting and configuring a bootloader."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki General Recommendations",
+      "url": "https://wiki.archlinux.org/title/General_recommendations",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Post-installation syllabus covering users, privilege escalation, networking, audio, power management and display servers."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki System Maintenance",
+      "url": "https://wiki.archlinux.org/title/System_maintenance",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "expert",
+      "note": "Essential operational discipline for avoiding partial upgrades, handling .pacnew files, managing caches and reading Arch news."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux: Full Installation Guide",
+      "url": "https://www.youtube.com/watch?v=DPLnBPM4DhI",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Complete walkthrough of installing Arch Linux from scratch with clear explanations of each partitioning and chroot step."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux Installation Guide (Manual Walkthrough)",
+      "url": "https://www.youtube.com/watch?v=FxeriGuJKTM",
+      "by": "Arch Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Manual Arch installation covering disk layout, encryption, LVM and desktop environment bring-up."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Explains systemd units, targets and logs you configure explicitly on a minimal Arch installation."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Clarifies /etc, /boot and /var structure before you manually edit fstab, mkinitcpio and pacman configurations."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick primer on the Linux stack before assembling every userspace layer yourself on Arch."
+    }
+  ],
+  "distro:endeavouros": [
+    {
+      "kind": "course",
+      "title": "EndeavourOS Discovery Knowledge Base",
+      "url": "https://discovery.endeavouros.com/",
+      "by": "EndeavourOS Team",
+      "free": true,
+      "level": "foundation",
+      "note": "Official articles covering Calamares installs, eos-rankmirrors, pacman maintenance, systemd-boot/GRUB and hardware setup."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki System Maintenance",
+      "url": "https://wiki.archlinux.org/title/System_maintenance",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "core",
+      "note": "Because EndeavourOS tracks Arch repositories directly, Arch's maintenance rules for full upgrades and .pacnew merges apply verbatim."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki General Recommendations",
+      "url": "https://wiki.archlinux.org/title/General_recommendations",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Reference for configuring power management, firewalls, backup tools and kernel options on an Arch-based desktop."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux: Full Installation Guide",
+      "url": "https://www.youtube.com/watch?v=DPLnBPM4DhI",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Shows what EndeavourOS's graphical installer automates under the hood so you can troubleshoot boot and pacman issues."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Covers systemd service management and journalctl diagnostics used across Arch and EndeavourOS."
+    },
+    {
+      "kind": "video",
+      "title": "The 50 Most Popular Linux & Terminal Commands - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ZtqBQ68cfJc",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Builds terminal fluency for EndeavourOS's terminal-centric maintenance and package tooling."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Maps out /etc/pacman.conf, /etc/pacman.d and /var/log/pacman.log in the broader Linux filesystem hierarchy."
+    },
+    {
+      "kind": "video",
+      "title": "Make a bootable USB drive on any Linux distro",
+      "url": "https://www.youtube.com/watch?v=rpGgTTFKwiU",
+      "by": "Average Linux User",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick guide to preparing live USB media for installing or chroot-recovering an EndeavourOS system."
+    }
+  ],
+  "distro:cachyos": [
+    {
+      "kind": "course",
+      "title": "CachyOS Official Wiki",
+      "url": "https://wiki.cachyos.org/",
+      "by": "CachyOS Team",
+      "free": true,
+      "level": "core",
+      "note": "Official documentation on x86-64-v3/v4 optimized repositories, custom schedulers, Btrfs snapshots and installation options."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki System Maintenance",
+      "url": "https://wiki.archlinux.org/title/System_maintenance",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Essential pacman upgrade hygiene and configuration merge practices for keeping an Arch-based CachyOS host healthy."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki Improving Performance",
+      "url": "https://wiki.archlinux.org/title/Improving_performance",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Explains CPU governors, I/O schedulers, zram and benchmarking methodology to evaluate CachyOS optimizations objectively."
+    },
+    {
+      "kind": "video",
+      "title": "CachyOS Installation Guide & Walkthrough",
+      "url": "https://www.youtube.com/watch?v=XwZJ9TilqkE",
+      "by": "Linux Community",
+      "free": true,
+      "level": "foundation",
+      "note": "Walks through CachyOS installation choices, filesystems and post-install setup."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux: Full Installation Guide",
+      "url": "https://www.youtube.com/watch?v=DPLnBPM4DhI",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Demystifies the Arch foundation beneath CachyOS—pacman databases, initramfs hooks and bootloaders."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Covers systemd service inspection and boot diagnostics useful when comparing alternate CachyOS kernels."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains /proc, /sys and /etc paths used to inspect CPU feature flags and repository precedence."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast kernel and userspace overview before tuning schedulers and microarchitecture-targeted binaries."
+    }
+  ],
+  "distro:manjaro": [
+    {
+      "kind": "course",
+      "title": "Manjaro Official Wiki",
+      "url": "https://wiki.manjaro.org/",
+      "by": "Manjaro Team",
+      "free": true,
+      "level": "foundation",
+      "note": "Authoritative guide to Manjaro branches (stable/testing/unstable), mhwd hardware detection, Pamac and kernel switching."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki Pacman Reference",
+      "url": "https://wiki.archlinux.org/title/Pacman",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "core",
+      "note": "Detailed reference for pacman queries, ownership checks and .pacnew handling that underpin Manjaro's package stack."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Journey",
+      "url": "https://linuxjourney.com/",
+      "by": "Linux Journey",
+      "free": true,
+      "level": "foundation",
+      "note": "Structured beginner lessons on shell usage, filesystems and processes to pair with Manjaro's graphical tooling."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux: Full Installation Guide",
+      "url": "https://www.youtube.com/watch?v=DPLnBPM4DhI",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Helps Manjaro users understand the Arch packaging, initramfs and pacman internals underneath Manjaro's staged branches."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Teaches systemctl and journalctl troubleshooting when inspecting services after a Manjaro branch update."
+    },
+    {
+      "kind": "video",
+      "title": "The 50 Most Popular Linux & Terminal Commands - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ZtqBQ68cfJc",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical command-line primer for moving beyond Pamac GUI into confident terminal administration."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains Linux system paths so .pacnew config merges and kernel module directories are easy to locate."
+    },
+    {
+      "kind": "video",
+      "title": "Make a bootable USB drive on any Linux distro",
+      "url": "https://www.youtube.com/watch?v=rpGgTTFKwiU",
+      "by": "Average Linux User",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers creating live media for installing Manjaro or rescuing a broken bootloader."
+    }
+  ],
+  "distro:opensuse-tumbleweed": [
+    {
+      "kind": "course",
+      "title": "openSUSE Tumbleweed Portal",
+      "url": "https://en.opensuse.org/Portal:Tumbleweed",
+      "by": "openSUSE Project",
+      "free": true,
+      "level": "core",
+      "note": "Official guide to Tumbleweed's openQA-tested snapshots, zypper dup upgrades, repository priorities and vendor stickiness."
+    },
+    {
+      "kind": "course",
+      "title": "openSUSE Official Documentation",
+      "url": "https://doc.opensuse.org/",
+      "by": "openSUSE Project",
+      "free": true,
+      "level": "core",
+      "note": "Comprehensive manuals covering YaST administration, Btrfs subvolumes, Snapper rollbacks and storage management."
+    },
+    {
+      "kind": "course",
+      "title": "openSUSE Snapper Portal",
+      "url": "https://en.opensuse.org/Portal:Snapper",
+      "by": "openSUSE Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Explains pre/post zypper snapshots, subvolume exclusions and booting into read-only snapshots for instant rollbacks."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "The Linux Foundation course explicitly includes SUSE/openSUSE workflows alongside Debian and Red Hat families."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Essential for managing services, timers and boot logs on openSUSE Tumbleweed desktops and servers."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Builds transferable command-line and sysadmin fundamentals to pair with zypper and Snapper."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Helps you map standard Linux directories onto openSUSE's Btrfs subvolume layout."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick conceptual overview of Linux before digging into rolling snapshot releases."
+    }
+  ],
+  "distro:opensuse-leap": [
+    {
+      "kind": "course",
+      "title": "openSUSE Leap Portal",
+      "url": "https://en.opensuse.org/Portal:Leap",
+      "by": "openSUSE Project",
+      "free": true,
+      "level": "foundation",
+      "note": "Official hub for Leap's fixed-release lifecycle, SUSE Linux Enterprise shared base, zypper patches and upgrade paths."
+    },
+    {
+      "kind": "course",
+      "title": "openSUSE Official Documentation",
+      "url": "https://doc.opensuse.org/",
+      "by": "openSUSE Project",
+      "free": true,
+      "level": "core",
+      "note": "In-depth Startup, Reference and Security guides covering YaST, libzypp, AppArmor, Btrfs and Snapper on Leap."
+    },
+    {
+      "kind": "course",
+      "title": "openSUSE Snapper Portal",
+      "url": "https://en.opensuse.org/Portal:Snapper",
+      "by": "openSUSE Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Documents how to inspect pre/post patch snapshots, reclaim space and rehearse root rollbacks safely."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers SUSE/openSUSE packaging, filesystems and server administration fundamentals from the Linux Foundation syllabus."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Covers systemd unit inspection and service management for stable openSUSE Leap servers."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Step-by-step sysadmin fundamentals for administering stable, patch-managed Linux hosts."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains Linux system paths so Btrfs subvolumes and /var/log/zypp/history logs are clear."
+    },
+    {
+      "kind": "playlist",
+      "title": "Ansible 101",
+      "url": "https://www.youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70",
+      "by": "Jeff Geerling",
+      "free": true,
+      "level": "advanced",
+      "note": "Teaches automated server configuration that pairs well with long-lived openSUSE Leap deployments."
+    }
+  ],
+  "distro:gentoo": [
+    {
+      "kind": "course",
+      "title": "Gentoo AMD64 Handbook",
+      "url": "https://wiki.gentoo.org/wiki/Handbook:AMD64",
+      "by": "Gentoo Project",
+      "free": true,
+      "level": "advanced",
+      "note": "The gold-standard installation and administration manual covering stage3 tarballs, Portage, USE flags, kernels and OpenRC/systemd."
+    },
+    {
+      "kind": "course",
+      "title": "Gentoo Portage Documentation",
+      "url": "https://wiki.gentoo.org/wiki/Portage",
+      "by": "Gentoo Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Deep guide to emerge dependency graphs, profiles, slots, masks, package.use and binary package hosts."
+    },
+    {
+      "kind": "course",
+      "title": "Gentoo Kernel Guide",
+      "url": "https://wiki.gentoo.org/wiki/Kernel",
+      "by": "Gentoo Project",
+      "free": true,
+      "level": "expert",
+      "note": "Compares distribution kernels with hand-configured sources, initramfs generation and kernel upgrade workflows."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux: Full Installation Guide",
+      "url": "https://www.youtube.com/watch?v=DPLnBPM4DhI",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Useful warm-up on manual partitioning, chrooting and bootloader setup before tackling Gentoo's stage3 build."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Clarifies /etc/portage, /usr/src and /var/db/repos placement across the Linux directory tree."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Missing Semester of Your CS Education",
+      "url": "https://www.youtube.com/playlist?list=PLyzOVJj3bHQuloKGG59rS43e29ro7I57J",
+      "by": "Missing Semester",
+      "free": true,
+      "level": "core",
+      "note": "Sharpens shell scripting, build-tool debugging and command-line literacy essential for maintaining a source-based distro."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Reinforces core storage, boot and sysadmin mechanics needed when compiling and maintaining Gentoo."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Linux architecture, processes, compilers and system administration prerequisites."
+    }
+  ],
+  "distro:nixos": [
+    {
+      "kind": "course",
+      "title": "nix.dev Official Tutorials",
+      "url": "https://nix.dev/",
+      "by": "NixOS Foundation",
+      "free": true,
+      "level": "foundation",
+      "note": "Official beginner-friendly tutorials teaching the Nix language, declarative shells, derivations and packaging fundamentals."
+    },
+    {
+      "kind": "course",
+      "title": "NixOS Official Manual",
+      "url": "https://nixos.org/manual/nixos/stable/",
+      "by": "NixOS Project",
+      "free": true,
+      "level": "core",
+      "note": "Authoritative reference for installation, configuration.nix modules, system generations, rollbacks and service options."
+    },
+    {
+      "kind": "course",
+      "title": "NixOS & Flakes Book",
+      "url": "https://nixos-and-flakes.thiscute.world/",
+      "by": "Ryan Yin",
+      "free": true,
+      "level": "advanced",
+      "note": "Practical open book showing how to structure reproducible NixOS configurations with Flakes, overlays and Home Manager."
+    },
+    {
+      "kind": "video",
+      "title": "Nix in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=FJVFXsNzYZQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fastest introduction to the Nix store, pure functional builds and why NixOS prevents configuration drift."
+    },
+    {
+      "kind": "video",
+      "title": "NixOS: Everything Everywhere All At Once",
+      "url": "https://www.youtube.com/watch?v=CwfKlX3rA6E",
+      "by": "No Boilerplate",
+      "free": true,
+      "level": "core",
+      "note": "Clear conceptual tour of declarative configuration, atomic rollbacks and why engineers adopt NixOS."
+    },
+    {
+      "kind": "video",
+      "title": "What Nix Can Do (Docker Can't)",
+      "url": "https://www.youtube.com/watch?v=6Le0IbPRzOE",
+      "by": "Matthew Croughan (SCaLE 20x)",
+      "free": true,
+      "level": "advanced",
+      "note": "Conference talk dissecting Nix closures, reproducibility guarantees and how Nix differs from container layers."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Helpful when reading the systemd units that NixOS modules generate under /etc/systemd/system."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Great setup guide for practicing NixOS installs and generation rollbacks inside a safe VM."
+    }
+  ],
+  "distro:void": [
+    {
+      "kind": "course",
+      "title": "The Void Linux Handbook",
+      "url": "https://docs.voidlinux.org/",
+      "by": "Void Linux Team",
+      "free": true,
+      "level": "core",
+      "note": "Concise official handbook covering void-installer, XBPS package queries, runit service supervision and glibc vs musl."
+    },
+    {
+      "kind": "course",
+      "title": "Void Linux Installation Guide",
+      "url": "https://docs.voidlinux.org/installation/index.html",
+      "by": "Void Linux Team",
+      "free": true,
+      "level": "core",
+      "note": "Walks through live images, chroot installation, full-disk encryption and choosing between glibc and musl builds."
+    },
+    {
+      "kind": "course",
+      "title": "ArchWiki General Recommendations",
+      "url": "https://wiki.archlinux.org/title/General_recommendations",
+      "by": "Arch Linux Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Useful conceptual reference for desktop plumbing, audio and hardware setup when adapting non-systemd solutions on Void."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Maps out /etc/sv, /var/service and standard Linux paths so Void's runit symlink model is crystal clear."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Covers core Unix processes, permissions, storage and networking skills that transfer cleanly to Void."
+    },
+    {
+      "kind": "video",
+      "title": "Arch Linux: Full Installation Guide",
+      "url": "https://www.youtube.com/watch?v=DPLnBPM4DhI",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Good companion for understanding manual partitioning, UEFI ESP setup and chroot workflows on minimalist distros."
+    },
+    {
+      "kind": "video",
+      "title": "The 50 Most Popular Linux & Terminal Commands - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ZtqBQ68cfJc",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Builds day-to-day shell comfort for administering a minimal Void Linux base install."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick kernel-vs-userland primer that highlights why Void's musl, LibreSSL/OpenSSL and runit choices matter."
+    }
+  ],
+  "distro:alpine": [
+    {
+      "kind": "course",
+      "title": "Alpine Linux User Handbook",
+      "url": "https://docs.alpinelinux.org/user-handbook/0.1a/index.html",
+      "by": "Alpine Linux Team",
+      "free": true,
+      "level": "core",
+      "note": "Official handbook covering setup-alpine, diskless vs sys mode, apk and the world file, OpenRC runlevels and networking."
+    },
+    {
+      "kind": "course",
+      "title": "Alpine Linux Wiki: Installation",
+      "url": "https://wiki.alpinelinux.org/wiki/Installation",
+      "by": "Alpine Linux Community",
+      "free": true,
+      "level": "foundation",
+      "note": "Step-by-step reference for installing Alpine on VMs, bare metal, containers and embedded SBCs."
+    },
+    {
+      "kind": "course",
+      "title": "Alpine Linux Tutorials and Howtos",
+      "url": "https://wiki.alpinelinux.org/wiki/Tutorials_and_Howtos",
+      "by": "Alpine Linux Community",
+      "free": true,
+      "level": "advanced",
+      "note": "Curated operational guides for apk repositories, musl compatibility, OpenRC services and minimal server hardening."
+    },
+    {
+      "kind": "video",
+      "title": "Docker in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains the container ecosystem where Alpine Linux is the dominant ultra-small musl/BusyBox base image."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Clarifies /etc/apk/world, /etc/runlevels and standard Linux layout on a stripped-down BusyBox rootfs."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Core POSIX shell, permissions and networking skills used when administering lightweight Alpine guests."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Foundational Linux architecture and command-line concepts before working inside Alpine's BusyBox/ash environment."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Shows how to launch fast virtual machines—ideal for testing Alpine's tiny ISO and diskless boot modes."
+    }
+  ],
+  "distro:slackware": [
+    {
+      "kind": "course",
+      "title": "Slackware Documentation Project",
+      "url": "https://docs.slackware.com/",
+      "by": "Slackware Community",
+      "free": true,
+      "level": "core",
+      "note": "Official community wiki covering setup, slackpkg mirror selection, BSD-style rc init scripts and SlackBuilds."
+    },
+    {
+      "kind": "course",
+      "title": "Slackware Linux Official Portal",
+      "url": "https://www.slackware.com/",
+      "by": "Slackware Linux, Inc.",
+      "free": true,
+      "level": "foundation",
+      "note": "Primary source for release announcements, security advisories, official changelogs and classic Slackware documentation."
+    },
+    {
+      "kind": "course",
+      "title": "SlackBuilds.org",
+      "url": "https://slackbuilds.org/",
+      "by": "SlackBuilds.org Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Repository and HOWTO for reading, auditing and compiling third-party software packages cleanly on Slackware."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Essential orientation for navigating /etc/rc.d, /var/log/packages and /boot on a classic Unix-like Slackware install."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Linux Basics Course: Beginner to Sysadmin, Step by Step",
+      "url": "https://www.youtube.com/playlist?list=PLtK75qxsQaMLZSo7KL-PmiRarU7hrpnwK",
+      "by": "tutoriaLinux",
+      "free": true,
+      "level": "core",
+      "note": "Builds manual troubleshooting, shell and storage administration discipline that Slackware expects of its operator."
+    },
+    {
+      "kind": "playlist",
+      "title": "The Missing Semester of Your CS Education",
+      "url": "https://www.youtube.com/playlist?list=PLyzOVJj3bHQuloKGG59rS43e29ro7I57J",
+      "by": "Missing Semester",
+      "free": true,
+      "level": "core",
+      "note": "Strengthens shell scripting and build-tool understanding needed to inspect rc scripts and SlackBuilds."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Linux history, kernel fundamentals and shell commands that underpin Slackware's KISS philosophy."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast reminder of the core Linux components before administering the oldest surviving Linux distribution."
+    }
+  ],
+  "distro:kali": [
+    {
+      "kind": "course",
+      "title": "Kali Linux Revealed (KLCP Free Course)",
+      "url": "https://kali.training/",
+      "by": "OffSec",
+      "free": true,
+      "level": "core",
+      "note": "Official free course and book covering Kali installation, Debian/APT foundations, metapackages, live USB persistence and custom ISOs."
+    },
+    {
+      "kind": "course",
+      "title": "Kali Linux Official Documentation",
+      "url": "https://www.kali.org/docs/",
+      "by": "OffSec / Kali Team",
+      "free": true,
+      "level": "foundation",
+      "note": "Authoritative guides for VM deployment, WSL/Win-KeX, network services policy and managing Kali tool metapackages."
+    },
+    {
+      "kind": "course",
+      "title": "OverTheWire: Bandit Wargame",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "by": "OverTheWire",
+      "free": true,
+      "level": "foundation",
+      "note": "Legal, structured SSH security puzzles to sharpen Linux CLI fundamentals before running penetration-testing tools."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Essentials for Ethical Hackers - Full InfoSec Course",
+      "url": "https://www.youtube.com/watch?v=1hvVcEhcbLM",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Kali Linux terminal operations, permissions, networking utilities, logs and scripting for security workflows."
+    },
+    {
+      "kind": "video",
+      "title": "Full Ethical Hacking Course - Network Penetration Testing for Beginners",
+      "url": "https://www.youtube.com/watch?v=3Kq1MIfTWCE",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Heath Adams (TCM Security) walks through building a Kali VM lab, enumeration, scanning and ethical pentesting methodology."
+    },
+    {
+      "kind": "video",
+      "title": "Ethical Hacking in 12 Hours - Full Course",
+      "url": "https://www.youtube.com/watch?v=fNzpcB7ODxQ",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "End-to-end hands-on security lab course using Kali Linux tools against authorized practice targets."
+    },
+    {
+      "kind": "video",
+      "title": "Linux for Ethical Hackers (Kali Linux Tutorial)",
+      "url": "https://www.youtube.com/watch?v=lZAoFs75_cs",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Focused crash course on Kali navigation, package management, services and basic Bash scripting."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Walks through isolating Kali Linux inside a virtual machine with snapshots instead of running it bare-metal."
+    }
+  ],
+  "distro:parrot": [
+    {
+      "kind": "course",
+      "title": "Parrot OS Official Documentation",
+      "url": "https://www.parrotsec.org/docs/",
+      "by": "Parrot Security Team",
+      "free": true,
+      "level": "foundation",
+      "note": "Official guide comparing Home vs Security editions, VM/OVA setup, Debian-based updates, sandboxing and tool suites."
+    },
+    {
+      "kind": "course",
+      "title": "The Debian Administrator's Handbook",
+      "url": "https://debian-handbook.info/",
+      "by": "Raphaël Hertzog & Roland Mas",
+      "free": true,
+      "level": "core",
+      "note": "In-depth reference for the Debian Testing/Stable APT and dpkg foundation underneath Parrot OS."
+    },
+    {
+      "kind": "course",
+      "title": "OverTheWire: Bandit Wargame",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "by": "OverTheWire",
+      "free": true,
+      "level": "foundation",
+      "note": "Hands-on legal Linux security challenges to build command-line confidence inside a Parrot OS lab."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Essentials for Ethical Hackers - Full InfoSec Course",
+      "url": "https://www.youtube.com/watch?v=1hvVcEhcbLM",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Teaches Debian-based security Linux administration, networking inspection and Bash workflows used directly on Parrot OS."
+    },
+    {
+      "kind": "video",
+      "title": "Full Ethical Hacking Course - Network Penetration Testing for Beginners",
+      "url": "https://www.youtube.com/watch?v=3Kq1MIfTWCE",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Comprehensive lab-based ethical hacking course whose methodology and tools apply directly inside Parrot Security Edition."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers VM isolation and snapshots for keeping Parrot OS forensic and security labs clean and reproducible."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Maps out Linux directories so log locations, APT configs and forensic fixture paths are immediately recognizable."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Operating System - Crash Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ROjZy1WbCIA",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Covers Debian-family package management, users, permissions and terminal commands shared with Parrot OS."
+    }
+  ],
+  "distro:fedora-silverblue": [
+    {
+      "kind": "course",
+      "title": "Fedora Silverblue User Guide",
+      "url": "https://docs.fedoraproject.org/en-US/fedora-silverblue/",
+      "by": "Fedora Project",
+      "free": true,
+      "level": "core",
+      "note": "Official guide to atomic ostree deployments, rpm-ostree layering, Flatpak applications, Toolbx containers and rollbacks."
+    },
+    {
+      "kind": "course",
+      "title": "rpm-ostree Documentation",
+      "url": "https://coreos.github.io/rpm-ostree/",
+      "by": "CoreOS / Fedora Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Technical manual explaining how image-based OS trees, package layering, rebasing and deployment pinning work under the hood."
+    },
+    {
+      "kind": "course",
+      "title": "Fedora Quick Docs",
+      "url": "https://docs.fedoraproject.org/en-US/quick-docs/",
+      "by": "Fedora Project",
+      "free": true,
+      "level": "core",
+      "note": "Reference for SELinux, Podman, Flatpak portals and Fedora desktop features shared with Silverblue."
+    },
+    {
+      "kind": "video",
+      "title": "Docker in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains OCI containers—the mental model behind Silverblue's Toolbx/Distrobox and Podman development workflow."
+    },
+    {
+      "kind": "video",
+      "title": "Systemd Explained: How to Manage Linux Services Easily",
+      "url": "https://www.youtube.com/watch?v=Kzpm-rGAXos",
+      "by": "Learn Linux TV",
+      "free": true,
+      "level": "core",
+      "note": "Covers systemd unit inspection and user services used alongside Silverblue's immutable /usr deployment."
+    },
+    {
+      "kind": "video",
+      "title": "NixOS: Everything Everywhere All At Once",
+      "url": "https://www.youtube.com/watch?v=CwfKlX3rA6E",
+      "by": "No Boilerplate",
+      "free": true,
+      "level": "core",
+      "note": "Contrasting look at atomic, rollback-capable operating systems that clarifies why immutable desktops like Silverblue exist."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Helps you understand why Silverblue mounts /usr read-only while keeping /etc and /var mutable."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Linux – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Core Linux concepts and Fedora-family basics to ground your transition to an atomic desktop."
+    }
+  ],
+  "distro:freebsd": [
+    {
+      "kind": "course",
+      "title": "The FreeBSD Handbook",
+      "url": "https://docs.freebsd.org/en/books/handbook/",
+      "by": "The FreeBSD Documentation Project",
+      "free": true,
+      "level": "core",
+      "note": "The gold-standard OS manual covering bsdinstall, ZFS root pools, boot environments, pkg/ports, rc.conf, pf and Jails."
+    },
+    {
+      "kind": "course",
+      "title": "FreeBSD Architecture Handbook",
+      "url": "https://docs.freebsd.org/en/books/arch-handbook/",
+      "by": "The FreeBSD Documentation Project",
+      "free": true,
+      "level": "expert",
+      "note": "Deep dive into FreeBSD kernel architecture, boot process, locking, device drivers and virtual memory internals."
+    },
+    {
+      "kind": "course",
+      "title": "FreeBSD Foundation Learning Resources",
+      "url": "https://freebsdfoundation.org/freebsd-project/resources/",
+      "by": "FreeBSD Foundation",
+      "free": true,
+      "level": "foundation",
+      "note": "Curated beginner guides, how-tos and training links for getting started with FreeBSD on laptops and servers."
+    },
+    {
+      "kind": "video",
+      "title": "How to FreeBSD: Installation Tutorial (14.0-RELEASE)",
+      "url": "https://www.youtube.com/watch?v=5z-W-vXU_i8",
+      "by": "FreeBSD Community",
+      "free": true,
+      "level": "foundation",
+      "note": "Step-by-step walkthrough of bsdinstall, Root-on-ZFS partitioning and initial base system configuration."
+    },
+    {
+      "kind": "video",
+      "title": "How to Install and Configure FreeBSD",
+      "url": "https://www.youtube.com/watch?v=TmFl7QTvWPs",
+      "by": "FreeBSD Community",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical installation and post-install setup guide covering pkg, users and essential rc.conf services."
+    },
+    {
+      "kind": "video",
+      "title": "FreeBSD tutorial: Creating Jails",
+      "url": "https://www.youtube.com/watch?v=T6gYmjtry50",
+      "by": "FreeBSD Community",
+      "free": true,
+      "level": "core",
+      "note": "Demonstrates configuring native FreeBSD Jails for lightweight OS-level service isolation."
+    },
+    {
+      "kind": "video",
+      "title": "An Introduction to FreeBSD Jails - How to get started!",
+      "url": "https://www.youtube.com/watch?v=0tU7w4Q4y1g",
+      "by": "FreeBSD Community",
+      "free": true,
+      "level": "core",
+      "note": "Explains jail concepts, ZFS dataset backing and networking setup for isolated FreeBSD workloads."
+    },
+    {
+      "kind": "video",
+      "title": "you need to learn Virtual Machines RIGHT NOW!!",
+      "url": "https://www.youtube.com/watch?v=wX75Z-4MEoM",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Useful for spinning up a FreeBSD VM guest to practice ZFS snapshots, boot environments and jails safely."
+    }
+  ],
+  "coa": [
+    {
+      "kind": "course",
+      "title": "From Nand to Tetris (Building a Modern Computer From First Principles)",
+      "url": "https://www.nand2tetris.org/",
+      "by": "Noam Nisan & Shimon Schocken",
+      "free": true,
+      "level": "foundation",
+      "note": "Project-driven course taking you from a single NAND gate up through an ALU, CPU, assembler, VM and operating system."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.004 Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Complete MIT undergraduate computer architecture course covering CMOS, digital logic, ISA design, pipelining, caches and virtual memory."
+    },
+    {
+      "kind": "course",
+      "title": "UC Berkeley CS61C: Great Ideas in Computer Architecture",
+      "url": "https://cs61c.org/",
+      "by": "UC Berkeley",
+      "free": true,
+      "level": "core",
+      "note": "Bridges C, RISC-V assembly, single-cycle and pipelined datapaths, caches, SIMD and thread-level parallelism."
+    },
+    {
+      "kind": "course",
+      "title": "Computer Architecture (Coursera)",
+      "url": "https://www.coursera.org/learn/comparch",
+      "by": "Princeton University (David Wentzlaff)",
+      "free": true,
+      "level": "advanced",
+      "note": "Deep dive into superscalar out-of-order execution, branch prediction, cache coherence and multicore interconnects."
+    },
+    {
+      "kind": "playlist",
+      "title": "Building an 8-bit breadboard computer",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypGqImE405J2565dvjafglHU",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "foundation",
+      "note": "Builds a working programmable computer chip-by-chip on breadboards so every signal in COA becomes physically visible."
+    },
+    {
+      "kind": "playlist",
+      "title": "Crash Course Computer Science",
+      "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast, animated big-picture tour from Boolean gates and ALUs to CPUs, memory, OSes and graphics."
+    },
+    {
+      "kind": "playlist",
+      "title": "Digital Design and Computer Architecture (ETH Zürich)",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi9Eo29LMgKVcaydS7V1zZW3",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "advanced",
+      "note": "Rigorous ETH Zürich lectures covering microarchitecture, out-of-order execution, DRAM, caches and GPUs."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 6.004 Computation Structures, Spring 2017",
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Full MIT video lectures connecting digital abstraction directly to processor design and memory hierarchies."
+    },
+    {
+      "kind": "playlist",
+      "title": "From Nand to Tetris Part I",
+      "url": "https://www.youtube.com/playlist?list=PLrDd_kMiAuNmSb-CKWQqq9oBFN_KNMTaI",
+      "by": "Nand2Tetris",
+      "free": true,
+      "level": "foundation",
+      "note": "Official companion lectures walking through hardware chapters from Boolean logic to the Hack CPU."
+    }
+  ],
+  "coa:fundamentals": [
+    {
+      "kind": "course",
+      "title": "Build a Modern Computer from First Principles: From Nand to Tetris",
+      "url": "https://www.coursera.org/learn/build-a-computer",
+      "by": "Hebrew University of Jerusalem (Coursera)",
+      "free": true,
+      "level": "foundation",
+      "note": "Modules 1–3 take you cleanly through Boolean logic, combinational gates, binary arithmetic and sequential flip-flops."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.004 Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Opening units formalize information encoding, CMOS gates, combinational synthesis, Karnaugh maps and finite-state machines."
+    },
+    {
+      "kind": "course",
+      "title": "All About Circuits: Digital Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/digital/",
+      "by": "All About Circuits",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear written reference on number systems, Boolean algebra, logic gates, multiplexers, latches and flip-flops."
+    },
+    {
+      "kind": "video",
+      "title": "Boolean Logic & Logic Gates: Crash Course Computer Science #3",
+      "url": "https://www.youtube.com/watch?v=gI-qXk7XojA",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Ten-minute visual introduction to NOT, AND, OR and XOR gates and how transistors implement them."
+    },
+    {
+      "kind": "video",
+      "title": "Binary Numbers",
+      "url": "https://www.youtube.com/watch?v=LpuPe81bc2w",
+      "by": "Computerphile",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains positional binary representation and why digital hardware settles on base-2 states."
+    },
+    {
+      "kind": "video",
+      "title": "How Do Computers Remember?",
+      "url": "https://www.youtube.com/watch?v=I0-izyq6q5s",
+      "by": "Sebastian Lague",
+      "free": true,
+      "level": "foundation",
+      "note": "Builds SR latches, D latches, flip-flops and clocked registers from simple logic gates in an interactive simulator."
+    },
+    {
+      "kind": "video",
+      "title": "Electronic Computing: Crash Course Computer Science #2",
+      "url": "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Traces the leap from relays and vacuum tubes to transistors that enabled modern digital logic."
+    },
+    {
+      "kind": "video",
+      "title": "Building an 8-bit computer from scratch",
+      "url": "https://www.youtube.com/watch?v=HyznrdDSSGM",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows how a clock, registers, bus and logic chips fit together in a complete von Neumann architecture."
+    }
+  ],
+  "coa:alu": [
+    {
+      "kind": "course",
+      "title": "From Nand to Tetris — Project 2: Boolean Arithmetic",
+      "url": "https://www.nand2tetris.org/",
+      "by": "Noam Nisan & Shimon Schocken",
+      "free": true,
+      "level": "foundation",
+      "note": "Hands-on HDL project where you build half adders, full adders, a 16-bit ripple adder and a complete ALU from scratch."
+    },
+    {
+      "kind": "course",
+      "title": "CMU 15-213: Introduction to Computer Systems",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "by": "Carnegie Mellon University",
+      "free": true,
+      "level": "core",
+      "note": "Famous Data Lab and lectures drilling two's complement overflow, bit manipulation and IEEE 754 floating-point edge cases."
+    },
+    {
+      "kind": "course",
+      "title": "UC Berkeley CS61C: Number Representation",
+      "url": "https://cs61c.org/",
+      "by": "UC Berkeley",
+      "free": true,
+      "level": "core",
+      "note": "Lecture slides and labs covering signed/unsigned integers, sign extension, bitmasks and IEEE 754 rounding."
+    },
+    {
+      "kind": "video",
+      "title": "How Computers Calculate - the ALU: Crash Course Computer Science #5",
+      "url": "https://www.youtube.com/watch?v=1I5ZMmrOfnA",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Visual breakdown of half adders, full adders, ripple-carry addition and ALU status flags."
+    },
+    {
+      "kind": "video",
+      "title": "Two's complement: Negative numbers in binary",
+      "url": "https://www.youtube.com/watch?v=4qH4unVtJkE",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "foundation",
+      "note": "Crystal-clear explanation of why hardware uses two's complement so one adder handles both addition and subtraction."
+    },
+    {
+      "kind": "video",
+      "title": "ALU design",
+      "url": "https://www.youtube.com/watch?v=bkf4X7HJxIA",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Designs an 8-bit breadboard ALU using 74LS283 adders, XOR inverters and tri-state bus buffers."
+    },
+    {
+      "kind": "video",
+      "title": "Floating Point Numbers",
+      "url": "https://www.youtube.com/watch?v=PZRI1IfStY0",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Explains IEEE 754 sign, biased exponent and mantissa encoding and why 0.1 + 0.2 does not equal 0.3."
+    },
+    {
+      "kind": "video",
+      "title": "Binary Addition & Overflow",
+      "url": "https://www.youtube.com/watch?v=WN8i5cwjkSE",
+      "by": "Computerphile",
+      "free": true,
+      "level": "foundation",
+      "note": "Walks through carry propagation and how signed overflow differs from unsigned carry-out."
+    }
+  ],
+  "coa:processor": [
+    {
+      "kind": "course",
+      "title": "MIT 6.004 Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Builds a full single-cycle datapath, control unit and 5-stage pipelined processor with forwarding and stall logic."
+    },
+    {
+      "kind": "course",
+      "title": "UC Berkeley CS61C: Great Ideas in Computer Architecture",
+      "url": "https://cs61c.org/",
+      "by": "UC Berkeley",
+      "free": true,
+      "level": "core",
+      "note": "Teaches RISC-V instruction encoding, single-cycle datapaths, control signals and 5-stage pipeline hazard resolution."
+    },
+    {
+      "kind": "course",
+      "title": "From Nand to Tetris — Project 5: Computer Architecture",
+      "url": "https://www.nand2tetris.org/",
+      "by": "Noam Nisan & Shimon Schocken",
+      "free": true,
+      "level": "foundation",
+      "note": "Hands-on project wiring an instruction decoder, registers, PC and ALU into a complete stored-program CPU."
+    },
+    {
+      "kind": "video",
+      "title": "The Central Processing Unit (CPU): Crash Course Computer Science #7",
+      "url": "https://www.youtube.com/watch?v=FZGugFqdr60",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Step-by-step animation of the fetch-decode-execute cycle across the instruction register, control unit and ALU."
+    },
+    {
+      "kind": "video",
+      "title": "8-bit CPU control logic: Part 1",
+      "url": "https://www.youtube.com/watch?v=dXdoim96v5A",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows microcoded control signals orchestrated step-by-step using EEPROMs and a ring counter."
+    },
+    {
+      "kind": "video",
+      "title": "Instructions & Programs: Crash Course Computer Science #8",
+      "url": "https://www.youtube.com/watch?v=zltgXvg6r3k",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Follows machine instructions, conditional jumps and loops through a simple CPU datapath."
+    },
+    {
+      "kind": "video",
+      "title": "Advanced CPU Designs: Crash Course Computer Science #9",
+      "url": "https://www.youtube.com/watch?v=rtAlC5J1U40",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "core",
+      "note": "Introduces instruction pipelining, hazards, branch prediction, superscalar issue and out-of-order execution."
+    },
+    {
+      "kind": "video",
+      "title": "How a CPU Works",
+      "url": "https://www.youtube.com/watch?v=cNN_tTXABUA",
+      "by": "In One Lesson",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear animated walkthrough of registers, program counter, instruction fetch and clock-driven execution."
+    }
+  ],
+  "coa:memory": [
+    {
+      "kind": "course",
+      "title": "What Every Programmer Should Know About Memory",
+      "url": "https://lwn.net/Articles/250967/",
+      "by": "Ulrich Drepper (LWN.net)",
+      "free": true,
+      "level": "advanced",
+      "note": "Classic multi-part technical treatise on SRAM/DRAM physics, cache associativity, TLBs, NUMA and cache-friendly code."
+    },
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (Virtualization)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Free textbook chapters on address translation, multi-level page tables, TLBs and page replacement policies."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.004 Computation Structures (Caches & Virtual Memory)",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Rigorous lectures and exercises on direct-mapped vs set-associative caches, write policies, AMAT and virtual memory."
+    },
+    {
+      "kind": "video",
+      "title": "Registers and RAM: Crash Course Computer Science #6",
+      "url": "https://www.youtube.com/watch?v=fpnE6UAfbtU",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains gated latches, memory matrices, address decoding and how random-access memory scales."
+    },
+    {
+      "kind": "video",
+      "title": "Why do CPUs Need Caches?",
+      "url": "https://www.youtube.com/watch?v=6JpLD3PUAZk",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Clear explanation of cache lines, temporal/spatial locality and the latency hierarchy from L1 to DRAM."
+    },
+    {
+      "kind": "video",
+      "title": "CPU Caches and Why You Care",
+      "url": "https://www.youtube.com/watch?v=WDIkqP4JbkE",
+      "by": "Scott Meyers (code::dive)",
+      "free": true,
+      "level": "advanced",
+      "note": "Classic talk demonstrating how cache lines, associativity, prefetchers and false sharing dictate real-world software speed."
+    },
+    {
+      "kind": "video",
+      "title": "What's Virtual Memory?",
+      "url": "https://www.youtube.com/watch?v=OJKnPCvAPIQ",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Explains virtual address spaces, page tables and how hardware and the OS map pages onto physical RAM."
+    },
+    {
+      "kind": "video",
+      "title": "8-bit computer RAM intro",
+      "url": "https://www.youtube.com/watch?v=FnxPIZR1ybs",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "foundation",
+      "note": "Demystifies physical SRAM chips, memory address registers and read/write bus control lines."
+    }
+  ],
+  "coa:io": [
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (I/O Devices)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Dedicated persistence chapters covering canonical device registers, polling vs interrupts, programmed I/O and DMA."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS107E: Computer Systems from the Ground Up",
+      "url": "https://cs107e.github.io/",
+      "by": "Stanford University",
+      "free": true,
+      "level": "core",
+      "note": "Bare-metal labs teaching memory-mapped I/O, UART/SPI buses, hardware interrupts and device drivers without an OS."
+    },
+    {
+      "kind": "course",
+      "title": "Ben Eater 6502 Computer & I/O Guides",
+      "url": "https://eater.net/6502",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Schematics and walkthroughs for interfacing memory-mapped peripherals, bus timing and hardware IRQ lines."
+    },
+    {
+      "kind": "playlist",
+      "title": "Build a 6502 computer",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows real address decoding, memory-mapped I/O chips, bus timing, serial UARTs and hardware interrupts on an oscilloscope."
+    },
+    {
+      "kind": "video",
+      "title": "RAM and bus timing — 6502 part 6",
+      "url": "https://www.youtube.com/watch?v=i_wrxBdXTgM",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Measures setup/hold times and address-decoding glue logic across a shared processor bus."
+    },
+    {
+      "kind": "video",
+      "title": "The world's worst video card?",
+      "url": "https://www.youtube.com/watch?v=l7rce6IQDWs",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "advanced",
+      "note": "Builds a VGA display peripheral from TTL counters and EEPROMs, illuminating synchronous I/O timing and framebuffers."
+    },
+    {
+      "kind": "playlist",
+      "title": "Networking Tutorial",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypH19whXTVoG3oKSuOcw_XeW",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Explains physical-layer serial signaling, clock recovery, framing and error detection across real copper wires."
+    },
+    {
+      "kind": "video",
+      "title": "Operating Systems: Crash Course Computer Science #18",
+      "url": "https://www.youtube.com/watch?v=26QPDBe-NB8",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains why operating systems mediate I/O through device drivers rather than letting user programs touch hardware directly."
+    }
+  ],
+  "coa:parallel": [
+    {
+      "kind": "course",
+      "title": "Computer Architecture (Coursera)",
+      "url": "https://www.coursera.org/learn/comparch",
+      "by": "Princeton University (David Wentzlaff)",
+      "free": true,
+      "level": "advanced",
+      "note": "Covers Flynn's taxonomy, snooping and directory cache coherence (MESI), memory consistency models and multicore scaling."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.172 Performance Engineering of Software Systems",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "advanced",
+      "note": "Teaches SIMD vectorization, multicore work-stealing, Amdahl's law, cache-oblivious algorithms and synchronization overhead."
+    },
+    {
+      "kind": "course",
+      "title": "Algorithms for Modern Hardware",
+      "url": "https://en.algorithmica.org/hpc/",
+      "by": "Sergey Slotin (Algorithmica)",
+      "free": true,
+      "level": "expert",
+      "note": "Open online book with benchmarks on ILP, SIMD intrinsics, cache line contention and parallel memory bottlenecks."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 6.172 Performance Engineering of Software Systems, Fall 2018",
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "advanced",
+      "note": "Full MIT lectures on multicore programming, vectorization, memory consistency and parallel scalability."
+    },
+    {
+      "kind": "video",
+      "title": "Lock-Free Programming (or, Juggling Razor Blades), Part I",
+      "url": "https://www.youtube.com/watch?v=c1gO9aB9nbs",
+      "by": "Herb Sutter (CppCon 2014)",
+      "free": true,
+      "level": "expert",
+      "note": "Connects hardware memory ordering, store buffers and cache coherence directly to atomic instructions and lock-free code."
+    },
+    {
+      "kind": "video",
+      "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+      "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Visual comparison of latency-oriented multicore CPUs versus throughput-oriented SIMD/SIMT GPU parallelism."
+    },
+    {
+      "kind": "playlist",
+      "title": "Computer Architecture (ETH Zürich)",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi-Mnk1PxjEIG32HAGILkTOF",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "expert",
+      "note": "Graduate-level lectures covering SIMD/GPUs, cache coherence, interconnects and heterogeneous parallel architectures."
+    },
+    {
+      "kind": "video",
+      "title": "Advanced CPU Designs: Crash Course Computer Science #9",
+      "url": "https://www.youtube.com/watch?v=rtAlC5J1U40",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Accessible overview of instruction-level parallelism, superscalar pipelines and multicore processors."
+    }
+  ],
+  "coa:beyond": [
+    {
+      "kind": "course",
+      "title": "Algorithms for Modern Hardware",
+      "url": "https://en.algorithmica.org/hpc/",
+      "by": "Sergey Slotin (Algorithmica)",
+      "free": true,
+      "level": "expert",
+      "note": "Directly covers AVX/SIMD vectorization, roofline analysis, memory-wall limits and microarchitectural profiling."
+    },
+    {
+      "kind": "course",
+      "title": "ETH Zürich SAFARI — Computer Architecture",
+      "url": "https://safari.ethz.ch/",
+      "by": "Onur Mutlu / ETH Zürich",
+      "free": true,
+      "level": "expert",
+      "note": "Open course materials on GPUs, SIMD, processing-in-memory, chiplets, NUMA and modern memory-wall research."
+    },
+    {
+      "kind": "course",
+      "title": "RISC-V International Learn Portal",
+      "url": "https://riscv.org/",
+      "by": "RISC-V International",
+      "free": true,
+      "level": "core",
+      "note": "Specifications and learning resources for the modular RV64I base ISA and standard M, A, C and V vector extensions."
+    },
+    {
+      "kind": "video",
+      "title": "Data-Oriented Design and C++",
+      "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+      "by": "Mike Acton (CppCon 2014)",
+      "free": true,
+      "level": "advanced",
+      "note": "Iconic keynote showing how the memory wall and cache-line layout dominate real systems performance."
+    },
+    {
+      "kind": "video",
+      "title": "Tuning C++: Benchmarks, and CPUs, and Compilers! Oh My!",
+      "url": "https://www.youtube.com/watch?v=nXaxk27zwlk",
+      "by": "Chandler Carruth (CppCon 2015)",
+      "free": true,
+      "level": "advanced",
+      "note": "Traces real instructions through out-of-order execution, ports, caches and compiler optimizations."
+    },
+    {
+      "kind": "video",
+      "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+      "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Visualizes warp-level SIMT execution and high-bandwidth memory feeding thousands of GPU lanes."
+    },
+    {
+      "kind": "playlist",
+      "title": "Onur Mutlu Public Lectures on Future Computing & Memory Systems",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi8D_5MGV6EnXEJHnV2YFBJl",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "expert",
+      "note": "Explores the memory wall, data-movement bottlenecks and emerging architectures beyond classical von Neumann scaling."
+    },
+    {
+      "kind": "video",
+      "title": "Efficiency with Algorithms, Performance with Data Structures",
+      "url": "https://www.youtube.com/watch?v=fHNmRkzxHWs",
+      "by": "Chandler Carruth (CppCon 2014)",
+      "free": true,
+      "level": "advanced",
+      "note": "Demonstrates why memory hierarchy and contiguous data layouts often beat asymptotically clever pointer-chasing."
+    }
+  ],
+  "coa:machine-map": [
+    {
+      "kind": "course",
+      "title": "CMU 15-213: Introduction to Computer Systems",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "by": "Carnegie Mellon University",
+      "free": true,
+      "level": "core",
+      "note": "Gives a programmer's map of the whole machine from CPU socket and memory bus to storage and network I/O."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.004 Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Connects physical voltage rails, clocks and synchronous logic to full computer system organization."
+    },
+    {
+      "kind": "course",
+      "title": "All About Circuits Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/",
+      "by": "All About Circuits",
+      "free": true,
+      "level": "foundation",
+      "note": "Helpful background on power delivery, buck regulators, clocks and PCB transmission lines on a motherboard."
+    },
+    {
+      "kind": "video",
+      "title": "How does Computer Hardware Work? [3D Animated Teardown]",
+      "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Stunning 3D motherboard tour tracing the CPU socket, VRMs, chipset, DIMM channels, PCIe lanes and NVMe slots."
+    },
+    {
+      "kind": "video",
+      "title": "How are Microchips Made?",
+      "url": "https://www.youtube.com/watch?v=dX9CGRZwD-w",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Shows how silicon dies, interconnect layers and chip packages are fabricated before landing in a motherboard socket."
+    },
+    {
+      "kind": "video",
+      "title": "Early Computing: Crash Course Computer Science #1",
+      "url": "https://www.youtube.com/watch?v=O5nskjZ_GoI",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Sets historical context for how general-purpose computing architectures converged on today's machine topology."
+    },
+    {
+      "kind": "video",
+      "title": "How computer memory works",
+      "url": "https://www.youtube.com/watch?v=p3q5zWCw8J4",
+      "by": "TED-Ed",
+      "free": true,
+      "level": "foundation",
+      "note": "Short visual comparison of fast volatile memory channels versus slower non-volatile storage across the machine."
+    },
+    {
+      "kind": "video",
+      "title": "Building an 8-bit computer from scratch",
+      "url": "https://www.youtube.com/watch?v=HyznrdDSSGM",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows clock distribution, shared buses and reset-to-boot execution on an inspectable physical board."
+    }
+  ],
+  "coa:machine-cpu": [
+    {
+      "kind": "course",
+      "title": "Computer Architecture (Coursera)",
+      "url": "https://www.coursera.org/learn/comparch",
+      "by": "Princeton University (David Wentzlaff)",
+      "free": true,
+      "level": "advanced",
+      "note": "Deep technical coverage of branch predictors, register renaming, Tomasulo out-of-order issue, ROBs and cache coherence."
+    },
+    {
+      "kind": "course",
+      "title": "Algorithms for Modern Hardware (CPU Microarchitecture)",
+      "url": "https://en.algorithmica.org/hpc/",
+      "by": "Sergey Slotin (Algorithmica)",
+      "free": true,
+      "level": "expert",
+      "note": "Explains front-end fetch/decode, execution ports, branch misprediction penalties and hardware performance counters."
+    },
+    {
+      "kind": "course",
+      "title": "ETH Zürich Digital Design and Computer Architecture",
+      "url": "https://safari.ethz.ch/",
+      "by": "Onur Mutlu / ETH Zürich",
+      "free": true,
+      "level": "advanced",
+      "note": "Comprehensive lecture notes on pipelining, out-of-order execution, speculative execution and multicore power budgets."
+    },
+    {
+      "kind": "video",
+      "title": "Advanced CPU Designs: Crash Course Computer Science #9",
+      "url": "https://www.youtube.com/watch?v=rtAlC5J1U40",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Accessible visual primer on pipelines, speculative branch prediction, out-of-order execution and multicore dies."
+    },
+    {
+      "kind": "video",
+      "title": "Tuning C++: Benchmarks, and CPUs, and Compilers! Oh My!",
+      "url": "https://www.youtube.com/watch?v=nXaxk27zwlk",
+      "by": "Chandler Carruth (CppCon 2015)",
+      "free": true,
+      "level": "advanced",
+      "note": "Demonstrates how modern superscalar cores schedule instructions, predict branches and expose execution-port bottlenecks."
+    },
+    {
+      "kind": "video",
+      "title": "How are Microchips Made?",
+      "url": "https://www.youtube.com/watch?v=dX9CGRZwD-w",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Connects the logical blocks of a modern CPU core to billions of physical FinFET transistors and metal layers."
+    },
+    {
+      "kind": "playlist",
+      "title": "Digital Design and Computer Architecture (ETH Zürich)",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi9Eo29LMgKVcaydS7V1zZW3",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "advanced",
+      "note": "Full university lectures detailing register renaming, reorder buffers, precise exceptions and memory disambiguation."
+    },
+    {
+      "kind": "video",
+      "title": "How a CPU Works",
+      "url": "https://www.youtube.com/watch?v=cNN_tTXABUA",
+      "by": "In One Lesson",
+      "free": true,
+      "level": "foundation",
+      "note": "Clean foundational refresh of the fetch-decode-execute pipeline before diving into out-of-order microarchitecture."
+    }
+  ],
+  "coa:machine-memory": [
+    {
+      "kind": "course",
+      "title": "What Every Programmer Should Know About Memory",
+      "url": "https://lwn.net/Articles/250967/",
+      "by": "Ulrich Drepper (LWN.net)",
+      "free": true,
+      "level": "advanced",
+      "note": "Essential deep dive into DRAM capacitors, row buffers, bank conflicts, ECC, caches, TLBs and Linux memory accounting."
+    },
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (Virtual Memory)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Walks step-by-step through hardware TLBs, multi-level page-table walks and physical frame allocation."
+    },
+    {
+      "kind": "course",
+      "title": "The Linux Kernel Memory Management Documentation",
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/index.html",
+      "by": "The Linux Kernel Project",
+      "free": true,
+      "level": "expert",
+      "note": "Explains Linux page cache, anonymous pages, reclaim, hugepages and how to read /proc/meminfo accurately."
+    },
+    {
+      "kind": "video",
+      "title": "Why do CPUs Need Caches?",
+      "url": "https://www.youtube.com/watch?v=6JpLD3PUAZk",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Explains why fast SRAM caches sit between CPU cores and high-latency DRAM banks."
+    },
+    {
+      "kind": "video",
+      "title": "CPU Caches and Why You Care",
+      "url": "https://www.youtube.com/watch?v=WDIkqP4JbkE",
+      "by": "Scott Meyers (code::dive)",
+      "free": true,
+      "level": "advanced",
+      "note": "Shows concrete latency numbers and benchmark effects of cache misses, stride access and hardware prefetching."
+    },
+    {
+      "kind": "video",
+      "title": "What's Virtual Memory?",
+      "url": "https://www.youtube.com/watch?v=OJKnPCvAPIQ",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Introduces virtual-to-physical address translation and why processes see contiguous memory backed by scattered frames."
+    },
+    {
+      "kind": "video",
+      "title": "How computer memory works",
+      "url": "https://www.youtube.com/watch?v=p3q5zWCw8J4",
+      "by": "TED-Ed",
+      "free": true,
+      "level": "foundation",
+      "note": "Visualizes tiny DRAM capacitor charge cells, refresh cycles and latency trade-offs across the memory hierarchy."
+    },
+    {
+      "kind": "playlist",
+      "title": "Onur Mutlu Public Lectures on Memory Systems",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi8D_5MGV6EnXEJHnV2YFBJl",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "expert",
+      "note": "Research-grade lectures on DRAM banks, row buffers, RowHammer, ECC and memory controller scheduling."
+    }
+  ],
+  "coa:machine-storage": [
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (Persistence)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Covers HDD seek/rotational geometry, flash SSDs and FTLs, inodes, journaling, log-structured filesystems and fsync durability."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Kernel Block Layer Documentation",
+      "url": "https://www.kernel.org/doc/html/latest/block/index.html",
+      "by": "The Linux Kernel Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Documents blk-mq multi-queue scheduling, submission/completion rings and how Linux feeds modern NVMe SSDs."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Kernel Filesystems Documentation",
+      "url": "https://www.kernel.org/doc/html/latest/filesystems/index.html",
+      "by": "The Linux Kernel Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Official kernel documentation on the VFS layer, ext4 journaling, Btrfs copy-on-write and page-cache writeback."
+    },
+    {
+      "kind": "video",
+      "title": "How do SSDs Work?",
+      "url": "https://www.youtube.com/watch?v=5Mh3o886qpg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Extraordinary 3D animation of charge-trap 3D NAND cells, pages, erase blocks, FTL remapping and SSD controllers."
+    },
+    {
+      "kind": "video",
+      "title": "Memory & Storage: Crash Course Computer Science #19",
+      "url": "https://www.youtube.com/watch?v=TQCr9RV7twk",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Traces non-volatile storage from magnetic platters and seek mechanics to solid-state flash drives."
+    },
+    {
+      "kind": "video",
+      "title": "Files & File Systems: Crash Course Computer Science #20",
+      "url": "https://www.youtube.com/watch?v=KN8YgJnShPM",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Explains directory trees, metadata blocks, fragmentation and how filesystems map names onto raw storage blocks."
+    },
+    {
+      "kind": "video",
+      "title": "How does Computer Hardware Work? [3D Animated Teardown]",
+      "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Shows where M.2 NVMe SSDs sit on the PCIe bus and how data travels between flash storage and DRAM."
+    },
+    {
+      "kind": "video",
+      "title": "Linux File System/Structure Explained!",
+      "url": "https://www.youtube.com/watch?v=HbgzrKJvDRw",
+      "by": "DorianDotSlash",
+      "free": true,
+      "level": "foundation",
+      "note": "Connects virtual filesystem mount points and device nodes to the storage layers underneath Linux."
+    }
+  ],
+  "coa:machine-gpu": [
+    {
+      "kind": "course",
+      "title": "NVIDIA CUDA C++ Programming Guide",
+      "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "by": "NVIDIA",
+      "free": true,
+      "level": "advanced",
+      "note": "Authoritative architecture guide to streaming multiprocessors, warps, occupancy, shared memory, coalescing and tensor cores."
+    },
+    {
+      "kind": "course",
+      "title": "GPU Programming (Coursera)",
+      "url": "https://www.coursera.org/learn/gpu-programming",
+      "by": "Johns Hopkins University (Coursera)",
+      "free": true,
+      "level": "core",
+      "note": "Structured course teaching parallel GPU execution models, memory hierarchies and kernel optimization."
+    },
+    {
+      "kind": "course",
+      "title": "Learn OpenGL",
+      "url": "https://learnopengl.com/",
+      "by": "Joey de Vries",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on graphics pipeline course showing how vertex shaders, rasterization, fragment shaders and framebuffers run on a GPU."
+    },
+    {
+      "kind": "video",
+      "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+      "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "3D architectural tour inside a GPU die covering SMs, thousands of ALU lanes, GDDR/HBM bandwidth and parallel scheduling."
+    },
+    {
+      "kind": "playlist",
+      "title": "Computer Architecture (ETH Zürich — SIMD & GPU Lectures)",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi-Mnk1PxjEIG32HAGILkTOF",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "expert",
+      "note": "University-level breakdown of SIMT warps, branch divergence, latency hiding via fine-grained multithreading and memory coalescing."
+    },
+    {
+      "kind": "video",
+      "title": "Data-Oriented Design and C++",
+      "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+      "by": "Mike Acton (CppCon 2014)",
+      "free": true,
+      "level": "advanced",
+      "note": "Explains structuring arrays for streaming bandwidth and SIMD/GPU throughput rather than scattered object graphs."
+    },
+    {
+      "kind": "video",
+      "title": "How does Computer Hardware Work? [3D Animated Teardown]",
+      "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Shows how the CPU dispatches commands and buffers over PCIe x16 lanes to a discrete graphics card."
+    },
+    {
+      "kind": "video",
+      "title": "The world's worst video card?",
+      "url": "https://www.youtube.com/watch?v=l7rce6IQDWs",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Demystifies pixel clocks, scanlines and framebuffers from first principles before adding 3D shading stages."
+    }
+  ],
+  "coa:machine-io": [
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (I/O Devices)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Explains MMIO device registers, interrupts vs polling, DMA engines and how OS drivers coordinate with peripherals."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Kernel PCI & Driver Documentation",
+      "url": "https://www.kernel.org/doc/html/latest/PCI/index.html",
+      "by": "The Linux Kernel Project",
+      "free": true,
+      "level": "expert",
+      "note": "Official reference for PCIe BAR discovery, MSI/MSI-X interrupt routing, DMA mapping APIs and driver probing."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS107E: Computer Systems from the Ground Up",
+      "url": "https://cs107e.github.io/",
+      "by": "Stanford University",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on bare-metal exercises writing register-level drivers, interrupt handlers and peripheral bus code."
+    },
+    {
+      "kind": "playlist",
+      "title": "Networking Tutorial",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypH19whXTVoG3oKSuOcw_XeW",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Illustrates differential signaling, bit synchronization, packet framing and NIC-level data transmission."
+    },
+    {
+      "kind": "playlist",
+      "title": "Build a 6502 computer",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows memory-mapped I/O registers, peripheral address decoding and hardware interrupt handling live on hardware."
+    },
+    {
+      "kind": "video",
+      "title": "RAM and bus timing — 6502 part 6",
+      "url": "https://www.youtube.com/watch?v=i_wrxBdXTgM",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Demonstrates electrical bus signaling, timing budgets and how devices share address and data lines."
+    },
+    {
+      "kind": "video",
+      "title": "How does Computer Hardware Work? [3D Animated Teardown]",
+      "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Visualizes PCIe lanes, chipset I/O hubs, USB controllers and high-speed motherboard traces."
+    },
+    {
+      "kind": "playlist",
+      "title": "Electronic Basics",
+      "url": "https://www.youtube.com/playlist?list=PLAROrg3NQn7cyu01HpOv5BWo217XWBZu0",
+      "by": "GreatScott!",
+      "free": true,
+      "level": "foundation",
+      "note": "Includes concise hardware explanations of serial buses such as I2C, SPI and UART alongside physical signaling."
+    }
+  ],
+  "coa:machine-software": [
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (OSTEP)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Clear explanation of limited direct execution, syscalls, context switches, page faults and OS scheduling."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.1810 / 6.828 Operating System Engineering",
+      "url": "https://pdos.csail.mit.edu/6.828/",
+      "by": "MIT PDOS",
+      "free": true,
+      "level": "advanced",
+      "note": "Uses the xv6 RISC-V kernel to teach boot, traps, system calls, page tables, locking and hardware virtualization."
+    },
+    {
+      "kind": "course",
+      "title": "linux-insides",
+      "url": "https://0xax.gitbooks.io/linux-insides/content/",
+      "by": "0xAX",
+      "free": true,
+      "level": "expert",
+      "note": "Open book tracing Linux from reset vector and bootloader handoff through interrupts, syscalls, paging and PID 1."
+    },
+    {
+      "kind": "video",
+      "title": "Operating Systems: Crash Course Computer Science #18",
+      "url": "https://www.youtube.com/watch?v=26QPDBe-NB8",
+      "by": "CrashCourse",
+      "free": true,
+      "level": "foundation",
+      "note": "Big-picture walkthrough of privilege separation, multitasking, virtual memory and hardware abstraction."
+    },
+    {
+      "kind": "video",
+      "title": "What's Virtual Memory?",
+      "url": "https://www.youtube.com/watch?v=OJKnPCvAPIQ",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Shows how the MMU and kernel cooperate on address spaces and page faults when processes run."
+    },
+    {
+      "kind": "video",
+      "title": "What is a stack and how does it work? — 6502 part 5",
+      "url": "https://www.youtube.com/watch?v=FY3zTUaykVo",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Demonstrates hardware stack pointers, saved return addresses and state preservation during calls and traps."
+    },
+    {
+      "kind": "video",
+      "title": "Subroutine calls, now with RAM — 6502 part 7",
+      "url": "https://www.youtube.com/watch?v=omI0MrTWiMU",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Traces real machine code jumping across RAM addresses and saving CPU context on the hardware stack."
+    },
+    {
+      "kind": "video",
+      "title": "How do CPUs read machine code? — 6502 part 2",
+      "url": "https://www.youtube.com/watch?v=yl8vPW5hydQ",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows reset vectors and raw executable bytes being fetched from ROM on the very first clock cycles after power-on."
+    }
+  ],
+  "coa:machine-journeys": [
+    {
+      "kind": "course",
+      "title": "CMU 15-213: Introduction to Computer Systems",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "by": "Carnegie Mellon University",
+      "free": true,
+      "level": "core",
+      "note": "End-to-end systems course following a C program from ELF linking and fork/exec through caches, virtual memory and network sockets."
+    },
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (OSTEP)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau",
+      "free": true,
+      "level": "core",
+      "note": "Ties together process launch, page-cache file reads, OOM memory pressure and interrupt-driven I/O across the stack."
+    },
+    {
+      "kind": "course",
+      "title": "linux-insides",
+      "url": "https://0xax.gitbooks.io/linux-insides/content/",
+      "by": "0xAX",
+      "free": true,
+      "level": "expert",
+      "note": "Detailed Linux kernel trace of booting, syscalls, interrupts and memory management behind everyday user actions."
+    },
+    {
+      "kind": "video",
+      "title": "How does Computer Hardware Work? [3D Animated Teardown]",
+      "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Follows the physical data paths between CPU, RAM, NVMe SSD, GPU and motherboard I/O in one unified tour."
+    },
+    {
+      "kind": "video",
+      "title": "How do SSDs Work?",
+      "url": "https://www.youtube.com/watch?v=5Mh3o886qpg",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Completes the storage half of the 2 GB NVMe file-read journey from NAND pages through the SSD controller."
+    },
+    {
+      "kind": "video",
+      "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+      "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
+      "by": "Branch Education",
+      "free": true,
+      "level": "core",
+      "note": "Illuminates the draw-call-to-scanout game frame journey inside modern GPU pipelines."
+    },
+    {
+      "kind": "video",
+      "title": "\"Hello, world\" from scratch on a 6502 — Part 1",
+      "url": "https://www.youtube.com/watch?v=LnzuMJLZRdU",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Shows an entire executable-to-display journey at human scale with every bus cycle inspected live."
+    },
+    {
+      "kind": "video",
+      "title": "Efficiency with Algorithms, Performance with Data Structures",
+      "url": "https://www.youtube.com/watch?v=fHNmRkzxHWs",
+      "by": "Chandler Carruth (CppCon 2014)",
+      "free": true,
+      "level": "advanced",
+      "note": "Connects high-level application behavior directly to CPU caches, DRAM latency and system-wide bottlenecks."
+    }
+  ]
+}

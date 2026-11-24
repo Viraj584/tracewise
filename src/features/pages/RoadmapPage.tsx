@@ -7,6 +7,7 @@ import { LevelTag, Tag } from '@/components/ui/tag'
 import { books, byId, certifications, languages, roadmaps } from '@/content'
 import type { Roadmap, RoadmapNode } from '@/content/schema'
 import { ProjectList, ResourceList } from '@/features/curriculum/Projects'
+import { MediaShelf } from '@/features/curriculum/MediaShelf'
 import { Instrument } from '@/features/curriculum/Instrument'
 import { layoutRoadmap, NH, NW } from './roadmap-layout'
 import { useProgress } from '@/lib/progress'
@@ -138,6 +139,9 @@ function RoadmapView({ r }: { r: Roadmap }) {
           <ProjectList scope={`roadmap:${r.id}`} projects={r.projects} />
         </div>
       </section>
+      <div className="mt-14">
+        <MediaShelf mediaKey={`roadmap:${r.id}`} />
+      </div>
       <div className="mt-14 grid gap-12 lg:grid-cols-2">
         {certs.length > 0 && (
           <section>

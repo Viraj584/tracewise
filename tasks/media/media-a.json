@@ -1,0 +1,1822 @@
+{
+  "lang:ada": [
+    {
+      "kind": "course",
+      "title": "Introduction to Ada",
+      "by": "AdaCore",
+      "url": "https://learn.adacore.com/courses/intro-to-ada/",
+      "free": true,
+      "level": "foundation",
+      "note": "Compile the examples as you learn how Ada declares types, subprograms and packages."
+    },
+    {
+      "kind": "course",
+      "title": "Advanced Ada",
+      "by": "AdaCore",
+      "url": "https://learn.adacore.com/courses/advanced-ada/",
+      "free": true,
+      "level": "advanced",
+      "note": "Work through the examples on Ada’s type system once you can write a small package."
+    },
+    {
+      "kind": "course",
+      "title": "Introduction to SPARK",
+      "by": "AdaCore",
+      "url": "https://learn.adacore.com/courses/intro-to-spark/",
+      "free": true,
+      "level": "advanced",
+      "note": "Use contracts and the prover to check properties of an Ada subprogram after learning its types."
+    },
+    {
+      "kind": "video",
+      "title": "Ada 001 - Lesson 1 - Your First Ada Program",
+      "by": "AdaCore",
+      "url": "https://www.youtube.com/watch?v=f6wneklxryk",
+      "free": true,
+      "level": "foundation",
+      "note": "Walk through a complete Ada program before compiling your own first example."
+    },
+    {
+      "kind": "video",
+      "title": "Ada 002 - Lesson 1 - Basic Types",
+      "by": "AdaCore",
+      "url": "https://www.youtube.com/watch?v=OoRPPWcqho4",
+      "free": true,
+      "level": "foundation",
+      "note": "Compare integer, enumeration and floating-point types as you start declaring values."
+    },
+    {
+      "kind": "video",
+      "title": "Ada 002 - Lesson 6 - Packages",
+      "by": "AdaCore",
+      "url": "https://www.youtube.com/watch?v=oRkFgnWykb0",
+      "free": true,
+      "level": "core",
+      "note": "Follow this lesson when splitting related declarations and operations into a package."
+    },
+    {
+      "kind": "video",
+      "title": "Ada 005 - Concurrency in Ada — Basic Concepts",
+      "by": "AdaCore",
+      "url": "https://www.youtube.com/watch?v=RjbrUbp1Xo4",
+      "free": true,
+      "level": "advanced",
+      "note": "Study Ada tasks when independent activities need to run concurrently."
+    }
+  ],
+  "lang:apl": [
+    {
+      "kind": "course",
+      "title": "TryAPL",
+      "by": "Dyalog",
+      "url": "https://tryapl.org/",
+      "free": true,
+      "level": "foundation",
+      "note": "Run the sample expressions in the browser to see how each glyph transforms an array."
+    },
+    {
+      "kind": "course",
+      "title": "Mastering Dyalog APL",
+      "by": "Bernard Legrand",
+      "url": "https://mastering.dyalog.com/",
+      "free": true,
+      "level": "core",
+      "note": "Work through the array operations and exercises once you can enter APL expressions."
+    },
+    {
+      "kind": "course",
+      "title": "APL Course",
+      "by": "Dyalog",
+      "url": "https://course.dyalog.com/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the lessons in order for a structured introduction to array-oriented problem solving."
+    },
+    {
+      "kind": "video",
+      "title": "Getting Started and Learning APL",
+      "by": "Dyalog User Meetings",
+      "url": "https://www.youtube.com/watch?v=ktN6IRoBQ5o",
+      "free": true,
+      "level": "foundation",
+      "note": "Hear how APL learners approach unfamiliar array operations as you begin working with glyphs."
+    },
+    {
+      "kind": "video",
+      "title": "The Heart of the Algorithm // Rich Park // APL Seeds '23",
+      "by": "Dyalog User Meetings",
+      "url": "https://www.youtube.com/watch?v=O73HYH0p8eo",
+      "free": true,
+      "level": "core",
+      "note": "Watch Rich Park approach an algorithm in APL once you can read simple array expressions."
+    },
+    {
+      "kind": "video",
+      "title": "Train Spotting in Dyalog APL - Dyalog Webinar with Richard Park",
+      "by": "Dyalog",
+      "url": "https://www.youtube.com/watch?v=Enlh5qwwDuY",
+      "free": true,
+      "level": "advanced",
+      "note": "Learn to parse tacit function trains after getting comfortable with explicit functions."
+    },
+    {
+      "kind": "video",
+      "title": "An Implementation of APL Array Notation // Kamila Szewczyk // Dyalog '23",
+      "by": "Dyalog User Meetings",
+      "url": "https://www.youtube.com/watch?v=ToQoJ1Bbpus",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore how array notation can be implemented once you know how to construct nested arrays."
+    }
+  ],
+  "lang:arm-assembly": [
+    {
+      "kind": "course",
+      "title": "ARM assembler in Raspberry Pi",
+      "by": "Roger Ferrer Ibáñez",
+      "url": "https://thinkingeek.com/series/arm-assembler-raspberry-pi/",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with the first 32-bit program and follow the series into registers, memory and calls."
+    },
+    {
+      "kind": "course",
+      "title": "AArch64 assembly lessons",
+      "by": "AArch64 Playground",
+      "url": "https://aarch64-playground.com/learn",
+      "free": true,
+      "level": "foundation",
+      "note": "Step through small AArch64 programs in the browser as you learn the 64-bit registers."
+    },
+    {
+      "kind": "course",
+      "title": "Writing assembly functions",
+      "by": "Arm",
+      "url": "https://learn.arm.com/learning-paths/embedded-and-microcontrollers/asm/coding/",
+      "free": true,
+      "level": "core",
+      "note": "Follow the worked function when connecting assembly code to a larger embedded program."
+    },
+    {
+      "kind": "video",
+      "title": "Assembly Language Programming with ARM – Full Tutorial for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=gfmRrPjnEw4",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the longer ARM course when you want to build and run assembly programs from scratch."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Assembly Programming with ARM - Your First Program",
+      "by": "OliveStem",
+      "url": "https://www.youtube.com/watch?v=PzbwQM8If9A",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through a first ARM program to connect assembler syntax with execution."
+    },
+    {
+      "kind": "video",
+      "title": "ARM Assembly: Lesson 1 (MOV, Exit Syscall)",
+      "by": "LaurieWired",
+      "url": "https://www.youtube.com/watch?v=kKtWsuuJEDs",
+      "free": true,
+      "level": "foundation",
+      "note": "Trace a register move and an exit system call while learning what a minimal program does."
+    },
+    {
+      "kind": "video",
+      "title": "Getting Started with ARM Memory Management Using \"The Stack\"  |  R13/SP Control in ARM Assembly",
+      "by": "Low Level",
+      "url": "https://www.youtube.com/watch?v=7fezHk7nmzY",
+      "free": true,
+      "level": "core",
+      "note": "Track the stack pointer as values move between registers and stack memory."
+    }
+  ],
+  "lang:bash": [
+    {
+      "kind": "course",
+      "title": "BashGuide",
+      "by": "BashGuide contributors",
+      "url": "https://mywiki.wooledge.org/BashGuide/",
+      "free": true,
+      "level": "core",
+      "note": "Study quoting and expansion when a script starts treating one argument as several."
+    },
+    {
+      "kind": "course",
+      "title": "The Bash Guide",
+      "by": "Bash Academy",
+      "url": "https://guide.bash.academy/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the examples on commands and variables before composing your first script."
+    },
+    {
+      "kind": "course",
+      "title": "Bash",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/bash",
+      "free": true,
+      "level": "core",
+      "note": "Test short shell scripts against the exercises after learning positional arguments."
+    },
+    {
+      "kind": "video",
+      "title": "Bash Scripting Tutorial for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=tK9Oc6AEnR4",
+      "free": true,
+      "level": "foundation",
+      "note": "Write scripts alongside the instructor when moving beyond single terminal commands."
+    },
+    {
+      "kind": "video",
+      "title": "Bash in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=I4EWvMFj37g",
+      "free": true,
+      "level": "foundation",
+      "note": "Watch the short shell overview before starting a scripting course."
+    },
+    {
+      "kind": "video",
+      "title": "Bash Scripting Tutorial for Beginners",
+      "by": "TechWorld with Nana",
+      "url": "https://www.youtube.com/watch?v=PNhq_4d-5ek",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the examples on variables and control flow when automating a sequence of commands."
+    },
+    {
+      "kind": "video",
+      "title": "Bash Scripting Tutorial: set -euo pipefail, Word Splitting, and ShellCheck",
+      "by": "Simple Learn",
+      "url": "https://www.youtube.com/watch?v=mZlrWiX7Mos",
+      "free": true,
+      "level": "core",
+      "note": "Examine word splitting and error options when a script behaves differently on unexpected input."
+    }
+  ],
+  "lang:brainfuck": [
+    {
+      "kind": "course",
+      "title": "Brainfuck Textbook",
+      "by": "Brainfuck Textbook contributors",
+      "url": "https://brainfuck-textbook.github.io/",
+      "free": true,
+      "level": "foundation",
+      "note": "Trace the tape through the opening lessons before combining movement with loops."
+    },
+    {
+      "kind": "course",
+      "title": "Learn Brainfuck",
+      "by": "Brainfuck.net",
+      "url": "https://brainfuck.net/learn",
+      "free": true,
+      "level": "foundation",
+      "note": "Use short examples to connect each of the eight commands to a change in machine state."
+    },
+    {
+      "kind": "course",
+      "title": "Get good at brainfuck",
+      "by": "Daniel B. Cristofani",
+      "url": "https://brainfuck.org/ggab.html",
+      "free": true,
+      "level": "core",
+      "note": "Trace the annotated Fibonacci program once you can follow individual loops by hand."
+    },
+    {
+      "kind": "video",
+      "title": "BrainF*ck Programming Tutorial - Can You Code in BrainF*ck?",
+      "by": "Tech With Tim",
+      "url": "https://www.youtube.com/watch?v=G-tuXeMyb58",
+      "free": true,
+      "level": "foundation",
+      "note": "Trace the tape and pointer while writing your first program with the eight commands."
+    },
+    {
+      "kind": "video",
+      "title": "Brainf**k in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=hdHjjBS4cs8",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview the tape machine and its instruction set before attempting a loop."
+    },
+    {
+      "kind": "video",
+      "title": "(uncut) Let's write a Brainfuck interpreter from scratch (in the browser console)",
+      "by": "neurofleet",
+      "url": "https://www.youtube.com/watch?v=U8NHw7c04qU",
+      "free": true,
+      "level": "core",
+      "note": "Build an interpreter in a browser console after learning to trace tape operations by hand."
+    },
+    {
+      "kind": "video",
+      "title": "Creating a Brainfuck compiler, transpiler and an interpreter",
+      "by": "Xoggas",
+      "url": "https://www.youtube.com/watch?v=qGe5m-xkB-M",
+      "free": true,
+      "level": "advanced",
+      "note": "Compare three ways of executing the same language after building a simple interpreter."
+    }
+  ],
+  "lang:clojure": [
+    {
+      "kind": "course",
+      "title": "Learn Clojure",
+      "by": "Clojure",
+      "url": "https://clojure.org/guides/learn/clojure",
+      "free": true,
+      "level": "foundation",
+      "note": "Evaluate the examples at a REPL as you learn forms, functions and collections."
+    },
+    {
+      "kind": "course",
+      "title": "Clojure for the Brave and True",
+      "by": "Daniel Higginbotham",
+      "url": "https://braveclojure.com/clojure-for-the-brave-and-true/",
+      "free": true,
+      "level": "core",
+      "note": "Build small programs while studying sequence operations, macros and concurrency."
+    },
+    {
+      "kind": "course",
+      "title": "Clojure",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/clojure",
+      "free": true,
+      "level": "core",
+      "note": "Practice transforming immutable data after learning the sequence functions."
+    },
+    {
+      "kind": "video",
+      "title": "Clojure Crash Course",
+      "by": "Kelvin Mai",
+      "url": "https://www.youtube.com/watch?v=ZkJcVCW9GqY",
+      "free": true,
+      "level": "foundation",
+      "note": "Try the forms in a REPL as the instructor introduces Clojure programming."
+    },
+    {
+      "kind": "video",
+      "title": "A Very Short Introduction to Clojure",
+      "by": "Jakob Durstberger",
+      "url": "https://www.youtube.com/watch?v=dEQghhXwlDw",
+      "free": true,
+      "level": "foundation",
+      "note": "Watch this short introduction before reading a larger Clojure program."
+    },
+    {
+      "kind": "video",
+      "title": "Clojure in a nutshell by James Trunk",
+      "by": "Func Prog Sweden",
+      "url": "https://www.youtube.com/watch?v=C-kF25fWTO8",
+      "free": true,
+      "level": "core",
+      "note": "Use James Trunk’s overview to connect individual language features to a functional style."
+    },
+    {
+      "kind": "video",
+      "title": "The Value of Values with Rich Hickey",
+      "by": "InfoQ",
+      "url": "https://www.youtube.com/watch?v=-6BsiVyC1kM",
+      "free": true,
+      "level": "advanced",
+      "note": "Consider Hickey’s argument for immutable values when designing around changing state."
+    }
+  ],
+  "lang:cobol": [
+    {
+      "kind": "course",
+      "title": "COBOL Programming Course",
+      "by": "Open Mainframe Project",
+      "url": "https://openmainframeproject.org/projects/cobol-programming-course/",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the course materials and labs to take a COBOL program from source to execution."
+    },
+    {
+      "kind": "course",
+      "title": "GnuCOBOL Programmer’s Guide",
+      "by": "Gary L. Cutler and contributors",
+      "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
+      "free": true,
+      "level": "core",
+      "note": "Follow the GnuCOBOL examples when working out how to declare records or process files."
+    },
+    {
+      "kind": "course",
+      "title": "COBOL",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/cobol",
+      "free": true,
+      "level": "core",
+      "note": "Practice data declarations and procedural logic with small testable COBOL programs."
+    },
+    {
+      "kind": "video",
+      "title": "COBOL Course - Programming with VSCode",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=RdMAEdGvtLA",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the VS Code walkthrough to edit and run a first COBOL program."
+    },
+    {
+      "kind": "video",
+      "title": "COBOL in 100 seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=7d7-etf-wNI",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a quick introduction to COBOL before reading its divisions and data declarations."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Cobol - Tutorial with Mainframe Access",
+      "by": "Cobol Training",
+      "url": "https://www.youtube.com/watch?v=bk2GM_XcmZs",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the mainframe walkthrough when moving from source code to a running job."
+    },
+    {
+      "kind": "video",
+      "title": "LEARNING COBOL - FILES #1 Sequential Files",
+      "by": "FromZeroToCobol",
+      "url": "https://www.youtube.com/watch?v=xP9bIaa1_dM",
+      "free": true,
+      "level": "core",
+      "note": "Study sequential file handling when a COBOL program needs to process records in order."
+    }
+  ],
+  "lang:common-lisp": [
+    {
+      "kind": "course",
+      "title": "Practical Common Lisp",
+      "by": "Peter Seibel",
+      "url": "https://gigamonkeys.com/book/",
+      "free": true,
+      "level": "core",
+      "note": "Build the book’s small applications after you can evaluate forms at the REPL."
+    },
+    {
+      "kind": "course",
+      "title": "The Common Lisp Cookbook",
+      "by": "Common Lisp Cookbook contributors",
+      "url": "https://lispcookbook.github.io/cl-cookbook/",
+      "free": true,
+      "level": "core",
+      "note": "Follow a recipe for working with strings, files or objects when writing a first application."
+    },
+    {
+      "kind": "course",
+      "title": "Common Lisp",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/common-lisp",
+      "free": true,
+      "level": "core",
+      "note": "Practice list processing and function definitions once you know basic Lisp syntax."
+    },
+    {
+      "kind": "video",
+      "title": "Lisp Tutorial",
+      "by": "Derek Banas",
+      "url": "https://www.youtube.com/watch?v=ymSq4wHrqyU",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the examples at a Common Lisp REPL as you learn lists and functions."
+    },
+    {
+      "kind": "video",
+      "title": "Lisp Programming Language – Full Course for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=cKK-Y1-jAHM",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the longer Lisp course when you want sustained practice writing programs."
+    },
+    {
+      "kind": "video",
+      "title": "Intro to lisp macros",
+      "by": "DavidWesselsVIU",
+      "url": "https://www.youtube.com/watch?v=UQZusJynjiM",
+      "free": true,
+      "level": "core",
+      "note": "Study how macros construct code after learning to evaluate and quote lists."
+    },
+    {
+      "kind": "video",
+      "title": "Closures in Common Lisp, when CLOS Is Too Much",
+      "by": "The Lisper",
+      "url": "https://www.youtube.com/watch?v=sAocsIAwnGQ",
+      "free": true,
+      "level": "advanced",
+      "note": "Compare closures with CLOS when deciding how to represent state and behavior."
+    }
+  ],
+  "lang:cpp": [
+    {
+      "kind": "course",
+      "title": "Learn C++",
+      "by": "LearnCpp",
+      "url": "https://www.learncpp.com/",
+      "free": true,
+      "level": "foundation",
+      "note": "Compile the worked examples in order as you learn types, scope and object lifetimes."
+    },
+    {
+      "kind": "course",
+      "title": "C++",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/cpp",
+      "free": true,
+      "level": "core",
+      "note": "Use focused exercises to practice classes and standard-library containers."
+    },
+    {
+      "kind": "course",
+      "title": "C++ Language Tutorials",
+      "by": "cplusplus.com",
+      "url": "https://cplusplus.com/doc/tutorial/",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the short programs on control flow and functions before tackling classes."
+    },
+    {
+      "kind": "video",
+      "title": "C++ Programming Course - Beginner to Advanced",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=8jLOx1hD3_o",
+      "free": true,
+      "level": "foundation",
+      "note": "Code along with the longer course as you progress from simple expressions to larger programs."
+    },
+    {
+      "kind": "video",
+      "title": "C++ in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=MNeX4EGtR5Y",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview C++ compilation and language features before choosing a longer course."
+    },
+    {
+      "kind": "video",
+      "title": "Back to Basics: RAII and the Rule of Zero - Arthur O'Dwyer - CppCon 2019",
+      "by": "CppCon",
+      "url": "https://www.youtube.com/watch?v=7Qgd9B1KuMQ",
+      "free": true,
+      "level": "advanced",
+      "note": "Study resource ownership and the rule of zero after writing a class with a destructor."
+    },
+    {
+      "kind": "video",
+      "title": "Back to Basics: Smart Pointers and RAII - Inbal Levi - CppCon 2021",
+      "by": "CppCon",
+      "url": "https://www.youtube.com/watch?v=07rJOzFRs6M",
+      "free": true,
+      "level": "core",
+      "note": "Compare smart pointer ownership models when replacing manual resource management."
+    }
+  ],
+  "lang:crystal": [
+    {
+      "kind": "course",
+      "title": "Crystal tutorials",
+      "by": "Crystal language contributors",
+      "url": "https://crystal-lang.org/reference/latest/tutorials/",
+      "free": true,
+      "level": "foundation",
+      "note": "Write and run a small Crystal program before taking on a larger project."
+    },
+    {
+      "kind": "course",
+      "title": "Crystal for Rubyists",
+      "by": "Crystal language contributors",
+      "url": "https://crystal-lang.org/reference/latest/crystal_for_rubyists/",
+      "free": true,
+      "level": "core",
+      "note": "Use the comparisons when familiar Ruby syntax meets Crystal’s static type checker."
+    },
+    {
+      "kind": "course",
+      "title": "Crystal",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/crystal",
+      "free": true,
+      "level": "core",
+      "note": "Practice expressing solutions in typed Crystal methods after the introductory tutorial."
+    },
+    {
+      "kind": "video",
+      "title": "Crystal Programming",
+      "by": "Derek Banas",
+      "url": "https://www.youtube.com/watch?v=DxFP-Wjqtsc",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the worked language examples while writing your first Crystal programs."
+    },
+    {
+      "kind": "video",
+      "title": "Concurrency in Crystal: a primer",
+      "by": "Lorenzo Barasti",
+      "url": "https://www.youtube.com/watch?v=hntKpUKNtLw",
+      "free": true,
+      "level": "core",
+      "note": "Study how Crystal schedules fibers once you can write sequential methods."
+    },
+    {
+      "kind": "video",
+      "title": "5 Two-way communication between Fibers - Live coding a URL checker in Crystal",
+      "by": "Lorenzo Barasti",
+      "url": "https://www.youtube.com/watch?v=-cXmAZTEjy4",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow two-way communication between fibers while building a concurrent URL checker."
+    },
+    {
+      "kind": "video",
+      "title": "Introducing the Crystal Programming Language",
+      "by": "Confreaks",
+      "url": "https://www.youtube.com/watch?v=5QjvGuL4Opo",
+      "free": true,
+      "level": "foundation",
+      "note": "Use this conference introduction to connect Ruby syntax with Crystal’s compiled type system."
+    }
+  ],
+  "lang:c-sharp": [
+    {
+      "kind": "course",
+      "title": "Write your first code using C#",
+      "by": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/paths/csharp-first-steps/",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the guided exercises on values, strings and arithmetic in your first C# programs."
+    },
+    {
+      "kind": "course",
+      "title": "A tour of C#",
+      "by": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/",
+      "free": true,
+      "level": "core",
+      "note": "Use the tour to connect types, members and expressions after writing a few small programs."
+    },
+    {
+      "kind": "course",
+      "title": "C#",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/csharp",
+      "free": true,
+      "level": "core",
+      "note": "Practice implementing methods and types against test cases once you know the syntax."
+    },
+    {
+      "kind": "video",
+      "title": "C# Tutorial - Full Course for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=GhQdlIFylQ8",
+      "free": true,
+      "level": "foundation",
+      "note": "Write a sequence of small C# programs while learning methods and classes."
+    },
+    {
+      "kind": "video",
+      "title": "C# in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=ravLFzIguCM",
+      "free": true,
+      "level": "foundation",
+      "note": "Get an overview of C# and its runtime before opening your first project."
+    },
+    {
+      "kind": "video",
+      "title": "When LINQ Makes You Write Worse .NET Code",
+      "by": "Nick Chapsas",
+      "url": "https://www.youtube.com/watch?v=bc3a27M7iLA",
+      "free": true,
+      "level": "advanced",
+      "note": "Examine LINQ tradeoffs when reviewing a query that is hard to read or inefficient."
+    },
+    {
+      "kind": "video",
+      "title": "Advanced C# – LINQ Tutorial",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=5l2qA3Pc83M",
+      "free": true,
+      "level": "core",
+      "note": "Practice expressing collection queries after learning delegates and lambda expressions."
+    }
+  ],
+  "lang:c": [
+    {
+      "kind": "course",
+      "title": "CS50x Week 1 — C",
+      "by": "Harvard University",
+      "url": "https://cs50.harvard.edu/x/weeks/1/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the lecture and problem set to turn loops and conditions into compiled C programs."
+    },
+    {
+      "kind": "course",
+      "title": "Beej’s Guide to C Programming",
+      "by": "Brian Hall",
+      "url": "https://beej.us/guide/bgc/",
+      "free": true,
+      "level": "core",
+      "note": "Study pointers and storage duration while compiling the examples yourself."
+    },
+    {
+      "kind": "course",
+      "title": "C",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/c",
+      "free": true,
+      "level": "core",
+      "note": "Practice manipulating arrays and strings with exercises that check the results."
+    },
+    {
+      "kind": "video",
+      "title": "C Programming Tutorial for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0",
+      "free": true,
+      "level": "foundation",
+      "note": "Compile the sample programs while learning C variables, loops, functions and pointers."
+    },
+    {
+      "kind": "video",
+      "title": "C in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=U3aXWizDbQ4",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a short introduction to compiled C before working through a full tutorial."
+    },
+    {
+      "kind": "video",
+      "title": "Pointers in C / C++ [Full Course]",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=zuegQmMdy8M",
+      "free": true,
+      "level": "core",
+      "note": "Trace addresses and indirection when arrays and pointer parameters start to look alike."
+    },
+    {
+      "kind": "video",
+      "title": "Pointers in C for Absolute Beginners – Full Course",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=MIL2BK02X8A",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the first pointer examples as soon as you can declare ordinary variables."
+    }
+  ],
+  "lang:cuda": [
+    {
+      "kind": "course",
+      "title": "An Even Easier Introduction to CUDA",
+      "by": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/even-easier-introduction-cuda/",
+      "free": true,
+      "level": "foundation",
+      "note": "Move a vector addition loop onto the GPU and measure how its launch configuration affects performance."
+    },
+    {
+      "kind": "course",
+      "title": "CUDA C++ Programming Guide",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/cuda/archive/12.9.2/cuda-c-programming-guide/index.html",
+      "free": true,
+      "level": "core",
+      "note": "Study the CUDA 12.9 programming model when reasoning about thread blocks and memory spaces."
+    },
+    {
+      "kind": "course",
+      "title": "Flexible Kernels with Grid-Stride Loops",
+      "by": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/cuda-pro-tip-write-flexible-kernels-grid-stride-loops/",
+      "free": true,
+      "level": "advanced",
+      "note": "Rewrite a kernel with a grid-stride loop when its input can exceed the number of launched threads."
+    },
+    {
+      "kind": "video",
+      "title": "CUDA Programming Course - High-Performance Computing with GPUs",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=86FAWCzIe_4",
+      "free": true,
+      "level": "foundation",
+      "note": "Write CUDA kernels alongside the instructor as you move computation onto a GPU."
+    },
+    {
+      "kind": "video",
+      "title": "Nvidia CUDA in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=pPStdjuYzSI",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview how a GPU executes CUDA work before learning launch syntax."
+    },
+    {
+      "kind": "video",
+      "title": "Getting Started with CUDA and Parallel Programming | NVIDIA GTC 2025 Session",
+      "by": "NVIDIA Developer",
+      "url": "https://www.youtube.com/watch?v=GmNkYayuaA4",
+      "free": true,
+      "level": "core",
+      "note": "Use the GTC session to connect parallel decomposition with the CUDA programming model."
+    },
+    {
+      "kind": "video",
+      "title": "CUDA Programming Day 4: Shared Memory + Memory Coalescing | Blockwise Prefix Sum Algorithm",
+      "by": "MLWorks",
+      "url": "https://www.youtube.com/watch?v=A1RawS1v1j4",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the prefix-sum example when learning how memory access patterns affect a kernel."
+    }
+  ],
+  "lang:dart": [
+    {
+      "kind": "course",
+      "title": "Dart tutorial",
+      "by": "Dart team",
+      "url": "https://dart.dev/learn/tutorial",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the guided program as you learn Dart syntax, types and control flow."
+    },
+    {
+      "kind": "course",
+      "title": "Asynchronous programming with futures and async-await",
+      "by": "Dart team",
+      "url": "https://dart.dev/libraries/async/async-await",
+      "free": true,
+      "level": "core",
+      "note": "Trace the order of operations in asynchronous functions before wiring up network requests."
+    },
+    {
+      "kind": "course",
+      "title": "Dart",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/dart",
+      "free": true,
+      "level": "core",
+      "note": "Use small exercises to practice typed functions and collections after the language tutorial."
+    },
+    {
+      "kind": "video",
+      "title": "Learn The Dart Programming Language - Complete Free Course!",
+      "by": "John Elder",
+      "url": "https://www.youtube.com/watch?v=JZukfxvc7Mc",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the Dart examples when learning to organize code into functions and classes."
+    },
+    {
+      "kind": "video",
+      "title": "Dart in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=NrO0CJCbYLA",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview the language and its uses before opening a Dart editor."
+    },
+    {
+      "kind": "video",
+      "title": "Dart Streams - Flutter in Focus",
+      "by": "Flutter",
+      "url": "https://www.youtube.com/watch?v=nQBpOIHE4eE",
+      "free": true,
+      "level": "core",
+      "note": "Study streams when your program needs to consume more than one asynchronous value."
+    },
+    {
+      "kind": "video",
+      "title": "Isolates and Event Loops - Flutter in Focus",
+      "by": "Flutter",
+      "url": "https://www.youtube.com/watch?v=vl_AaCgudcY",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore isolates and event loops when background work starts to affect responsiveness."
+    }
+  ],
+  "lang:elixir": [
+    {
+      "kind": "course",
+      "title": "Introduction to Elixir",
+      "by": "Elixir team",
+      "url": "https://hexdocs.pm/elixir/introduction.html",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the interactive shell to try pattern matching, lists and function definitions."
+    },
+    {
+      "kind": "course",
+      "title": "Elixir School",
+      "by": "Elixir School contributors",
+      "url": "https://elixirschool.com/en/lessons/basics",
+      "free": true,
+      "level": "core",
+      "note": "Work through the lessons on collections and pattern matching before writing process-based programs."
+    },
+    {
+      "kind": "course",
+      "title": "Elixir",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/elixir",
+      "free": true,
+      "level": "core",
+      "note": "Practice transforming immutable values and matching function clauses against test cases."
+    },
+    {
+      "kind": "video",
+      "title": "Functional Programming with Elixir – Full Course",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=IiIgm_yaoOA",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the examples to learn how Elixir expresses computation through functions and immutable data."
+    },
+    {
+      "kind": "video",
+      "title": "Elixir in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=R7t7zca8SyM",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a brief introduction to Elixir and the BEAM before opening an interactive shell."
+    },
+    {
+      "kind": "video",
+      "title": "Pattern Matching in Elixir",
+      "by": "Elixir Mentor",
+      "url": "https://www.youtube.com/watch?v=kjRNvTVhc9g",
+      "free": true,
+      "level": "core",
+      "note": "Try binding variables, pinning values and selecting function clauses once you can build Elixir data structures."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Elixir -  Generic Server, OTP, Register Processes - Part Nine",
+      "by": "Tensor Programming",
+      "url": "https://www.youtube.com/watch?v=aL09utHk2bM",
+      "free": true,
+      "level": "core",
+      "note": "Follow the server example when turning an ordinary process into an OTP component."
+    }
+  ],
+  "lang:elm": [
+    {
+      "kind": "course",
+      "title": "An Introduction to Elm",
+      "by": "Evan Czaplicki",
+      "url": "https://guide.elm-lang.org/",
+      "free": true,
+      "level": "foundation",
+      "note": "Build a small browser application while learning how Model, View and Update fit together."
+    },
+    {
+      "kind": "course",
+      "title": "Beginning Elm",
+      "by": "Pawan Poudel",
+      "url": "https://elmprogramming.com/",
+      "free": true,
+      "level": "core",
+      "note": "Follow the application examples when moving from pure functions to browser events and HTTP."
+    },
+    {
+      "kind": "course",
+      "title": "Elm",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/elm",
+      "free": true,
+      "level": "core",
+      "note": "Work on pure functions and custom types independently of the browser interface."
+    },
+    {
+      "kind": "video",
+      "title": "An Introduction to Functional Programming using Elm",
+      "by": "YYCJS",
+      "url": "https://www.youtube.com/watch?v=zoETnfgrZTY",
+      "free": true,
+      "level": "foundation",
+      "note": "Explore functional programming through Elm examples before building a browser application."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Elm (with Lindsay Wardell) | Some Antics",
+      "by": "Ben Myers",
+      "url": "https://www.youtube.com/watch?v=flUASpYouEw",
+      "free": true,
+      "level": "foundation",
+      "note": "Code along with Lindsay Wardell when starting your first Elm application."
+    },
+    {
+      "kind": "video",
+      "title": "The Elm architecture from the functional programmer's point of view",
+      "by": "Sergei Winitzki",
+      "url": "https://www.youtube.com/watch?v=D2Yz8wKAqwQ",
+      "free": true,
+      "level": "core",
+      "note": "Study the relationship between model, view and update after writing an event handler."
+    },
+    {
+      "kind": "video",
+      "title": "Model-View-Update-Communicate: Session Types Meet the Elm Architecture",
+      "by": "ACM SIGPLAN",
+      "url": "https://www.youtube.com/watch?v=BLea0IfYvkc",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore session types as an extension to the Elm architecture once you understand its update cycle."
+    }
+  ],
+  "lang:erlang": [
+    {
+      "kind": "course",
+      "title": "Learn You Some Erlang for Great Good!",
+      "by": "Fred Hébert",
+      "url": "https://learnyousomeerlang.com/content",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the examples from pattern matching into processes, messaging and OTP."
+    },
+    {
+      "kind": "course",
+      "title": "Concurrent Programming",
+      "by": "Erlang/OTP",
+      "url": "https://www.erlang.org/doc/system/conc_prog.html",
+      "free": true,
+      "level": "core",
+      "note": "Run the process and message-passing examples once you can define functions in a module."
+    },
+    {
+      "kind": "course",
+      "title": "Erlang",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/erlang",
+      "free": true,
+      "level": "core",
+      "note": "Practice recursive functions and pattern matching after your first shell session."
+    },
+    {
+      "kind": "video",
+      "title": "Modern Erlang for Beginners",
+      "by": "PragProg",
+      "url": "https://www.youtube.com/watch?v=IwhbjqsizFk",
+      "free": true,
+      "level": "foundation",
+      "note": "Use this introduction when taking your first steps with Erlang syntax and processes."
+    },
+    {
+      "kind": "video",
+      "title": "Erlang in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=M7uo5jmFDUw",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Erlang’s process model before trying message passing in the shell."
+    },
+    {
+      "kind": "video",
+      "title": "Episode 89: Joe Armstrong on Erlang",
+      "by": "IEEEComputerSociety",
+      "url": "https://www.youtube.com/watch?v=Fhd9FGvx3Jc",
+      "free": true,
+      "level": "core",
+      "note": "Hear Joe Armstrong explain the design choices behind Erlang after writing a concurrent program."
+    },
+    {
+      "kind": "video",
+      "title": "Erlang OTP Server Introduction",
+      "by": "Eli Murdock",
+      "url": "https://www.youtube.com/watch?v=DWTbJNf1c8Q",
+      "free": true,
+      "level": "core",
+      "note": "Follow the OTP server introduction when moving from message loops to reusable server behavior."
+    }
+  ],
+  "lang:fortran": [
+    {
+      "kind": "course",
+      "title": "Fortran Quickstart",
+      "by": "Fortran-lang",
+      "url": "https://fortran-lang.org/learn/quickstart/",
+      "free": true,
+      "level": "foundation",
+      "note": "Compile the short programs as you learn Fortran declarations, arrays and procedures."
+    },
+    {
+      "kind": "course",
+      "title": "Fortran Best Practices",
+      "by": "Fortran-lang",
+      "url": "https://fortran-lang.org/learn/best_practices/",
+      "free": true,
+      "level": "core",
+      "note": "Review the worked patterns when organizing numerical code into modules and reusable procedures."
+    },
+    {
+      "kind": "course",
+      "title": "Fortran",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/fortran",
+      "free": true,
+      "level": "core",
+      "note": "Practice array operations and numerical procedures after the quickstart."
+    },
+    {
+      "kind": "video",
+      "title": "ARCHER2: Introduction to Modern Fortran - Session 1",
+      "by": "ARCHER2 HPC",
+      "url": "https://www.youtube.com/watch?v=I-DC1ozX4XY",
+      "free": true,
+      "level": "foundation",
+      "note": "Start the ARCHER2 course when learning modern Fortran for scientific computing."
+    },
+    {
+      "kind": "video",
+      "title": "Fortran 90 beginners tutorial - Part I - hello world, programs and modules",
+      "by": "Daniel Price",
+      "url": "https://www.youtube.com/watch?v=d_ZNWPNzspg",
+      "free": true,
+      "level": "foundation",
+      "note": "Compile the first program and follow the introduction to modules before splitting your own code."
+    },
+    {
+      "kind": "video",
+      "title": "Modern Fortran by Example (5) Arrays and Plotting Part 1",
+      "by": "hexafoil",
+      "url": "https://www.youtube.com/watch?v=kDXv1hxCdoc",
+      "free": true,
+      "level": "core",
+      "note": "Work through array-based examples when preparing numerical data for plotting."
+    },
+    {
+      "kind": "video",
+      "title": "Using modules in Fortran, step by step",
+      "by": "Fernando Garzón",
+      "url": "https://www.youtube.com/watch?v=G9v_o5nw8Sg",
+      "free": true,
+      "level": "core",
+      "note": "Follow the module walkthrough when sharing procedures across program units."
+    }
+  ],
+  "lang:f-sharp": [
+    {
+      "kind": "course",
+      "title": "Tour of F#",
+      "by": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/dotnet/fsharp/tour",
+      "free": true,
+      "level": "foundation",
+      "note": "Run the examples on functions, records and pattern matching in F# Interactive."
+    },
+    {
+      "kind": "course",
+      "title": "Railway Oriented Programming",
+      "by": "Scott Wlaschin",
+      "url": "https://fsharpforfunandprofit.com/rop/",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the validation example when composing functions that can return either success or failure."
+    },
+    {
+      "kind": "course",
+      "title": "F#",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/fsharp",
+      "free": true,
+      "level": "core",
+      "note": "Practice pipelines and discriminated unions with small functions checked by tests."
+    },
+    {
+      "kind": "video",
+      "title": "F# Tutorial",
+      "by": "Derek Banas",
+      "url": "https://www.youtube.com/watch?v=c7eNDJN758U",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the language fundamentals when writing your first F# functions."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Functional Programming with F# - Part 1 [Episode 001]",
+      "by": "System Crafters",
+      "url": "https://www.youtube.com/watch?v=Teak30_pXHk",
+      "free": true,
+      "level": "foundation",
+      "note": "Try the opening functional programming examples in F# Interactive."
+    },
+    {
+      "kind": "video",
+      "title": "Domain Modeling Made Functional - Scott Wlaschin",
+      "by": "NDC Conferences",
+      "url": "https://www.youtube.com/watch?v=1pSH8kElmM4",
+      "free": true,
+      "level": "advanced",
+      "note": "Study how Wlaschin models domain rules in types when designing a business workflow."
+    },
+    {
+      "kind": "video",
+      "title": "Group data with Tuples, Records, and Discriminated Unions [7 of 12] | F# for Beginners",
+      "by": "dotnet",
+      "url": "https://www.youtube.com/watch?v=TUPt13BWI8c",
+      "free": true,
+      "level": "core",
+      "note": "Explore F# union cases when modeling a value that can take several different shapes."
+    }
+  ],
+  "lang:gleam": [
+    {
+      "kind": "course",
+      "title": "The Gleam Language Tour",
+      "by": "Gleam team",
+      "url": "https://tour.gleam.run/",
+      "free": true,
+      "level": "foundation",
+      "note": "Edit the browser examples to see how Gleam checks functions, custom types and pattern matches."
+    },
+    {
+      "kind": "course",
+      "title": "Writing Gleam",
+      "by": "Gleam team",
+      "url": "https://gleam.run/writing-gleam/",
+      "free": true,
+      "level": "foundation",
+      "note": "Set up a local project when you are ready to move beyond the browser tour."
+    },
+    {
+      "kind": "course",
+      "title": "Gleam",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/gleam",
+      "free": true,
+      "level": "core",
+      "note": "Practice typed transformations on lists and results after finishing the tour."
+    },
+    {
+      "kind": "video",
+      "title": "Gleam v1 - Programming Language Overview & Tutorial",
+      "by": "David Justice",
+      "url": "https://www.youtube.com/watch?v=QMSApGFd3Qo",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the Gleam v1 walkthrough while writing and compiling your first functions."
+    },
+    {
+      "kind": "video",
+      "title": "A Brief Introduction to Gleam",
+      "by": "Exercism",
+      "url": "https://www.youtube.com/watch?v=yUPMVgvl4vo",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a short introduction from Exercism before attempting the first Gleam exercise."
+    },
+    {
+      "kind": "video",
+      "title": "Louis Pilfold - Gleam: Lean BEAM typing machine | Code Mesh LDN 19",
+      "by": "Louis Pilfold",
+      "url": "https://www.youtube.com/watch?v=HaKR2kt-DXI",
+      "free": true,
+      "level": "core",
+      "note": "Hear Louis Pilfold explain how Gleam brings static types to the BEAM after trying the language tour."
+    },
+    {
+      "kind": "video",
+      "title": "Keynote: Gleam's Journey on the BEAM - Hayleigh Thompson & Louis Pilfold | Code BEAM Europe 2024",
+      "by": "Code Sync",
+      "url": "https://www.youtube.com/watch?v=6I0IbJtUC3U",
+      "free": true,
+      "level": "core",
+      "note": "Trace the language’s development on the BEAM once you are familiar with its types and runtime targets."
+    }
+  ],
+  "lang:go": [
+    {
+      "kind": "course",
+      "title": "A Tour of Go",
+      "by": "Go team",
+      "url": "https://go.dev/tour/",
+      "free": true,
+      "level": "foundation",
+      "note": "Run the browser exercises as you move from basic types to interfaces and goroutines."
+    },
+    {
+      "kind": "course",
+      "title": "Go by Example",
+      "by": "Go by Example contributors",
+      "url": "https://gobyexample.com/",
+      "free": true,
+      "level": "core",
+      "note": "Run a focused example when learning a new construct such as a channel or worker pool."
+    },
+    {
+      "kind": "course",
+      "title": "Effective Go",
+      "by": "Go team",
+      "url": "https://go.dev/doc/effective_go",
+      "free": true,
+      "level": "core",
+      "note": "Study the idioms for interfaces, errors and naming after writing a small Go package."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Go Programming - Golang Tutorial for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=YS4e4q9oBaU",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the Go examples while learning to organize programs into functions and types."
+    },
+    {
+      "kind": "video",
+      "title": "Go in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=446E-r0rXHI",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Go’s compiled language and concurrency features before starting a full course."
+    },
+    {
+      "kind": "video",
+      "title": "Golang Tutorial for Beginners | Full Go Course",
+      "by": "TechWorld with Nana",
+      "url": "https://www.youtube.com/watch?v=yyUHQIec83I",
+      "free": true,
+      "level": "foundation",
+      "note": "Build along with the beginner course when you want a longer introduction to Go."
+    },
+    {
+      "kind": "video",
+      "title": "Google I/O 2013 - Advanced Go Concurrency Patterns",
+      "by": "Google for Developers",
+      "url": "https://www.youtube.com/watch?v=QDDwwePbDtw",
+      "free": true,
+      "level": "advanced",
+      "note": "Study cancellation and coordination patterns once you can use goroutines and channels."
+    }
+  ],
+  "lang:groovy": [
+    {
+      "kind": "course",
+      "title": "Groovy Koans",
+      "by": "Nadav Cohen and contributors",
+      "url": "https://nadavc.github.io/groovykoans/",
+      "free": true,
+      "level": "core",
+      "note": "Fix the failing assertions to discover how Groovy collections and closures behave."
+    },
+    {
+      "kind": "course",
+      "title": "Introduction to Groovy",
+      "by": "Apache NetBeans",
+      "url": "https://netbeans.apache.org/tutorial/main/kb/docs/java/groovy-quickstart/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the IDE walkthrough when adding Groovy code to a Java project."
+    },
+    {
+      "kind": "course",
+      "title": "Groovy",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/groovy",
+      "free": true,
+      "level": "core",
+      "note": "Practice Groovy collection operations and closures in short test-driven exercises."
+    },
+    {
+      "kind": "video",
+      "title": "Groovy Beginner Tutorial 1 | What is Groovy",
+      "by": "Automation Step by Step",
+      "url": "https://www.youtube.com/watch?v=4vMyswKt6YQ",
+      "free": true,
+      "level": "foundation",
+      "note": "Start here for an introduction to Groovy and its place on the JVM."
+    },
+    {
+      "kind": "video",
+      "title": "Groovy Beginner Tutorial 16 | Closures",
+      "by": "Automation Step by Step",
+      "url": "https://www.youtube.com/watch?v=ZrbJSby3j04",
+      "free": true,
+      "level": "core",
+      "note": "Learn how a closure captures behavior after writing your first Groovy methods."
+    },
+    {
+      "kind": "video",
+      "title": "Metaprogramming with Groovy",
+      "by": "GR8Conf",
+      "url": "https://www.youtube.com/watch?v=44i_YU1XNFg",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore runtime metaprogramming after working with Groovy objects and closures."
+    },
+    {
+      "kind": "video",
+      "title": "Groovy Full Course Demo by Uday | Groovy Installation, Basics, Variables & Real-Time Examples",
+      "by": "Uday",
+      "url": "https://www.youtube.com/watch?v=Ns9eXYe9fKQ",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the installation and variable examples while setting up your first Groovy environment."
+    }
+  ],
+  "lang:haskell": [
+    {
+      "kind": "course",
+      "title": "CIS 194 — Introduction to Haskell",
+      "by": "University of Pennsylvania",
+      "url": "https://www.cis.upenn.edu/~cis1940/spring13/",
+      "free": true,
+      "level": "core",
+      "note": "Use the weekly lectures and homework to progress from algebraic data types to monads."
+    },
+    {
+      "kind": "course",
+      "title": "Learn You a Haskell for Great Good!",
+      "by": "Miran Lipovača",
+      "url": "https://learnyouahaskell.github.io/",
+      "free": true,
+      "level": "foundation",
+      "note": "Try the examples in GHCi as you learn recursion, higher-order functions and type classes."
+    },
+    {
+      "kind": "course",
+      "title": "Haskell",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/haskell",
+      "free": true,
+      "level": "core",
+      "note": "Practice expressing solutions through recursion and function composition."
+    },
+    {
+      "kind": "video",
+      "title": "Haskell for Beginners: Learn Functional Programming from Scratch | Michael Sperber | ZuriHac 2026",
+      "by": "Michael Sperber",
+      "url": "https://www.youtube.com/watch?v=UsKSMxPaUww",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the ZuriHac beginner session while trying functional programming in Haskell."
+    },
+    {
+      "kind": "video",
+      "title": "Haskell in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=Qa8IfEeBJqk",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Haskell’s type system and functional style before running a first expression."
+    },
+    {
+      "kind": "video",
+      "title": "Functional Programming & Haskell - Computerphile",
+      "by": "Computerphile",
+      "url": "https://www.youtube.com/watch?v=LnX3B9oaKzw",
+      "free": true,
+      "level": "foundation",
+      "note": "Explore how functions shape Haskell programs before tackling type classes."
+    },
+    {
+      "kind": "video",
+      "title": "What is a Monad? - Computerphile",
+      "by": "Computerphile",
+      "url": "https://www.youtube.com/watch?v=t1e8gqXLbsU",
+      "free": true,
+      "level": "core",
+      "note": "Work through the idea of a monad after encountering effects and chained computations."
+    }
+  ],
+  "lang:javascript": [
+    {
+      "kind": "course",
+      "title": "The Modern JavaScript Tutorial",
+      "by": "javascript.info",
+      "url": "https://javascript.info/",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the language exercises before moving on to browser events and asynchronous code."
+    },
+    {
+      "kind": "course",
+      "title": "Dynamic scripting with JavaScript",
+      "by": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
+      "free": true,
+      "level": "foundation",
+      "note": "Add behavior to web pages while learning event handlers and DOM updates."
+    },
+    {
+      "kind": "course",
+      "title": "JavaScript",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/javascript",
+      "free": true,
+      "level": "core",
+      "note": "Test short functions that transform arrays, objects and strings after learning the syntax."
+    },
+    {
+      "kind": "video",
+      "title": "JavaScript Course for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=Zi-Q0t4gMC8",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the beginner lessons as you write your first JavaScript functions."
+    },
+    {
+      "kind": "video",
+      "title": "Coding map and filter from scratch in plain JavaScript",
+      "by": "Fun Fun Function",
+      "url": "https://www.youtube.com/watch?v=okZ1BG7oP7M",
+      "free": true,
+      "level": "core",
+      "note": "Implement map and filter after learning callbacks to see how higher-order functions transform an array."
+    },
+    {
+      "kind": "video",
+      "title": "JavaScript in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=DHjqpvDnNGE",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview the language and its execution environment before writing a browser script."
+    },
+    {
+      "kind": "video",
+      "title": "What the heck is the event loop anyway? | Philip Roberts | JSConf EU",
+      "by": "JSConf",
+      "url": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+      "free": true,
+      "level": "advanced",
+      "note": "Trace the call stack and callback queue when asynchronous output appears out of order."
+    }
+  ],
+  "lang:java": [
+    {
+      "kind": "course",
+      "title": "Learn Java",
+      "by": "Oracle",
+      "url": "https://dev.java/learn/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the language tutorials as you move from a first program to classes and collections."
+    },
+    {
+      "kind": "course",
+      "title": "Java Programming",
+      "by": "University of Helsinki",
+      "url": "https://java-programming.mooc.fi/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the two-part course for sustained practice in methods, objects and algorithms."
+    },
+    {
+      "kind": "course",
+      "title": "Java",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/java",
+      "free": true,
+      "level": "core",
+      "note": "Practice implementing classes and processing collections with focused exercises."
+    },
+    {
+      "kind": "video",
+      "title": "Intro to Java Programming - Course for Absolute Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=GoXwIVyNvX0",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the introductory examples to compile and run your first Java programs."
+    },
+    {
+      "kind": "video",
+      "title": "Java in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=l9AzO1FMgM8",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Java and the JVM before working through a full programming course."
+    },
+    {
+      "kind": "video",
+      "title": "Java 8 Lambda Basics 23 - Introduction To Streams",
+      "by": "Java Brains",
+      "url": "https://www.youtube.com/watch?v=0bHCxjkku0s",
+      "free": true,
+      "level": "core",
+      "note": "Explore streams after learning to pass behavior with lambda expressions."
+    },
+    {
+      "kind": "video",
+      "title": "39 Three Key Elements In Streams API (Functional Java)",
+      "by": "Java Brains",
+      "url": "https://www.youtube.com/watch?v=fxZzVb1pQdU",
+      "free": true,
+      "level": "core",
+      "note": "Identify the stages of a stream pipeline when reviewing a collection transformation."
+    }
+  ],
+  "lang:julia": [
+    {
+      "kind": "course",
+      "title": "Introduction to Julia",
+      "by": "JuliaAcademy",
+      "url": "https://github.com/JuliaAcademy/Introduction-to-Julia",
+      "free": true,
+      "level": "foundation",
+      "note": "Run the course notebooks while learning Julia functions, arrays and multiple dispatch."
+    },
+    {
+      "kind": "course",
+      "title": "Introduction to Computational Thinking",
+      "by": "MIT",
+      "url": "https://computationalthinking.mit.edu/",
+      "free": true,
+      "level": "core",
+      "note": "Work through interactive Julia notebooks that apply numerical methods to computational problems."
+    },
+    {
+      "kind": "course",
+      "title": "Julia",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/julia",
+      "free": true,
+      "level": "core",
+      "note": "Practice array operations and methods after working through the introductory notebooks."
+    },
+    {
+      "kind": "video",
+      "title": "An Introduction to Julia | Herriman & Verweij | JuliaCon 2018",
+      "by": "The Julia Programming Language",
+      "url": "https://www.youtube.com/watch?v=cPYgipsg4DM",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the JuliaCon workshop examples when starting numerical programming in Julia."
+    },
+    {
+      "kind": "video",
+      "title": "Julia in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=JYs_94znYy0",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Julia’s approach to numerical computing before installing the language."
+    },
+    {
+      "kind": "video",
+      "title": "A Gentle Introduction to Julia",
+      "by": "The Julia Programming Language",
+      "url": "https://www.youtube.com/watch?v=4igzy3bGVkQ",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the introductory walkthrough while trying your first Julia expressions."
+    },
+    {
+      "kind": "video",
+      "title": "The Unreasonable Effectiveness of Multiple Dispatch | Stefan Karpinski | JuliaCon 2019",
+      "by": "The Julia Programming Language",
+      "url": "https://www.youtube.com/watch?v=kc9HwsxE1OY",
+      "free": true,
+      "level": "advanced",
+      "note": "Study how multiple dispatch supports reusable code once you have defined several methods."
+    }
+  ],
+  "lang:kotlin": [
+    {
+      "kind": "course",
+      "title": "Kotlin tour",
+      "by": "JetBrains",
+      "url": "https://kotlinlang.org/docs/kotlin-tour-welcome.html",
+      "free": true,
+      "level": "foundation",
+      "note": "Edit the examples in your browser while learning Kotlin types, functions and classes."
+    },
+    {
+      "kind": "course",
+      "title": "Kotlin Koans",
+      "by": "JetBrains",
+      "url": "https://kotlinlang.org/docs/koans.html",
+      "free": true,
+      "level": "core",
+      "note": "Complete small code exercises to practice Kotlin idioms after learning the syntax."
+    },
+    {
+      "kind": "course",
+      "title": "Coroutines and channels",
+      "by": "JetBrains",
+      "url": "https://kotlinlang.org/docs/coroutines-and-channels.html",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the guided concurrency exercises when learning to coordinate asynchronous work."
+    },
+    {
+      "kind": "video",
+      "title": "Kotlin Course - Tutorial for Beginners",
+      "by": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=F9UC9DY-vIU",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the beginner course when writing your first Kotlin functions and classes."
+    },
+    {
+      "kind": "video",
+      "title": "Kotlin Tutorial for Beginners: The Kotlin Programming Language Full 9-hour Kotlin Course",
+      "by": "Donn Felker",
+      "url": "https://www.youtube.com/watch?v=wuiT4T_LJQo",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the extended walkthrough for sustained practice with Kotlin syntax and types."
+    },
+    {
+      "kind": "video",
+      "title": "KotlinConf 2017 - Introduction to Coroutines by Roman Elizarov",
+      "by": "Roman Elizarov",
+      "url": "https://www.youtube.com/watch?v=_hfBv0a09Jc",
+      "free": true,
+      "level": "core",
+      "note": "Learn how suspending functions work before writing concurrent Kotlin code."
+    },
+    {
+      "kind": "video",
+      "title": "Lifecycles, Coroutines and Scopes | Alejandro Serrano Mena",
+      "by": "Kotlin by JetBrains",
+      "url": "https://www.youtube.com/watch?v=VyBxy3_Mj6Q",
+      "free": true,
+      "level": "advanced",
+      "note": "Study coroutine lifetimes and scopes when coordinating work that needs cancellation."
+    }
+  ],
+  "lang:lua": [
+    {
+      "kind": "course",
+      "title": "Programming in Lua",
+      "by": "Roberto Ierusalimschy",
+      "url": "https://www.lua.org/pil/",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the free first edition for Lua 5.0 fundamentals such as tables, functions and closures."
+    },
+    {
+      "kind": "course",
+      "title": "Learn Lua in Y Minutes",
+      "by": "Tyler Neylon",
+      "url": "https://learnxinyminutes.com/lua/",
+      "free": true,
+      "level": "core",
+      "note": "Run the annotated script when you want a compact tour of functions, tables and metatables."
+    },
+    {
+      "kind": "course",
+      "title": "Lua",
+      "by": "Exercism",
+      "url": "https://exercism.org/tracks/lua",
+      "free": true,
+      "level": "core",
+      "note": "Practice functions and table manipulation through short testable programs."
+    },
+    {
+      "kind": "video",
+      "title": "Full Lua Crash Course 💥 2.5 Hours 🖥️⌨️ Beginner's Programming Fundamentals Guide for Developers",
+      "by": "Trevor Sullivan",
+      "url": "https://www.youtube.com/watch?v=zi-svfdcUc8",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the crash course while learning Lua control flow, functions and tables."
+    },
+    {
+      "kind": "video",
+      "title": "Lua in 100 Seconds",
+      "by": "Fireship",
+      "url": "https://www.youtube.com/watch?v=jUuqBZwwkQw",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a short introduction to Lua before embedding it or writing a standalone script."
+    },
+    {
+      "kind": "video",
+      "title": "Lua Tutorial",
+      "by": "Derek Banas",
+      "url": "https://www.youtube.com/watch?v=iMacxZQMPXs",
+      "free": true,
+      "level": "foundation",
+      "note": "Try the language examples as you learn how tables and functions fit together."
+    },
+    {
+      "kind": "video",
+      "title": "#66 Lua Tutorial: Understanding Metatables & Customizing Table Behavior",
+      "by": "Sakura Scrolls",
+      "url": "https://www.youtube.com/watch?v=6BEj8uNJSRk",
+      "free": true,
+      "level": "core",
+      "note": "Explore metatables when you need to customize how a table responds to operations."
+    }
+  ]
+}

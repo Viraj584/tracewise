@@ -178,3 +178,22 @@ export interface Roadmap {
   certifications: string[]; // certification ids
   books: string[]; // book ids
 }
+
+/**
+ * A course or video tutorial attached to a subject. Lives in src/content/media.json, which is produced only by
+ * scripts/verify-media.mts (titles and channels of YouTube links come from YouTube itself, dead links are dropped).
+ * Keys: lang:<id>, roadmap:<id>, track:<id>, distro:<id>, coa, coa:<chapterId>.
+ */
+export interface MediaLink {
+  kind: 'course' | 'video' | 'playlist'
+  title: string
+  url: string
+  /** channel, university or platform */
+  by: string
+  free: boolean
+  level?: Level
+  /** one sentence: what you get from it and when to use it */
+  note: string
+  /** thumbnail from YouTube oEmbed (set by the verifier) */
+  thumb?: string
+}

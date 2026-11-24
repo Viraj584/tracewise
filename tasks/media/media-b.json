@@ -1,0 +1,1822 @@
+{
+  "lang:matlab": [
+    {
+      "kind": "course",
+      "title": "MATLAB Onramp",
+      "url": "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted",
+      "by": "MathWorks",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with interactive commands for importing a dataset and plotting measurements."
+    },
+    {
+      "kind": "course",
+      "title": "Numerical Computing with MATLAB",
+      "url": "https://www.mathworks.com/moler/chapters.html",
+      "by": "Cleve Moler",
+      "free": true,
+      "level": "advanced",
+      "note": "Work through the numerical experiments once you can write functions and manipulate matrices."
+    },
+    {
+      "kind": "course",
+      "title": "MATLAB Cody",
+      "url": "https://www.mathworks.com/matlabcentral/cody",
+      "by": "MathWorks",
+      "free": true,
+      "level": "core",
+      "note": "Use the graded problems to practice turning array operations into functions."
+    },
+    {
+      "kind": "video",
+      "title": "MATLAB for Beginners | Full Course (3 Hours) | Variables, Matrix Operations, Plotting, & Toolboxes",
+      "url": "https://www.youtube.com/watch?v=A-SwZ6HQWuY",
+      "by": "Engineering Tutor",
+      "free": true,
+      "level": "foundation",
+      "note": "Start here for a guided pass through variables, matrix operations and plots."
+    },
+    {
+      "kind": "video",
+      "title": "2025 MATLAB Beginner Course with Example Project and Solution | MATLAB Training",
+      "url": "https://www.youtube.com/watch?v=C2opIOA28IU",
+      "by": "Phil Parisi",
+      "free": true,
+      "level": "core",
+      "note": "Try the example project independently before comparing it with the worked solution."
+    },
+    {
+      "kind": "video",
+      "title": "How to Index Data Sets in MATLAB",
+      "url": "https://www.youtube.com/watch?v=2BvbrcCiF1g",
+      "by": "MATLAB",
+      "free": true,
+      "level": "core",
+      "note": "Use logical indexing to select observations that satisfy a condition in your dataset."
+    },
+    {
+      "kind": "video",
+      "title": "How to Speed Up MATLAB Code",
+      "url": "https://www.youtube.com/watch?v=dXo191HvvY0",
+      "by": "MATLAB",
+      "free": true,
+      "level": "advanced",
+      "note": "Compare preallocation and vectorization after finding a slow section of MATLAB code."
+    }
+  ],
+  "lang:mojo": [
+    {
+      "kind": "course",
+      "title": "Get started with Mojo",
+      "url": "https://docs.modular.com/mojo/manual/get-started/",
+      "by": "Modular",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the setup and first program before trying larger Mojo examples."
+    },
+    {
+      "kind": "course",
+      "title": "Mojo language fundamentals",
+      "url": "https://docs.modular.com/mojo/manual/basics/",
+      "by": "Modular",
+      "free": true,
+      "level": "core",
+      "note": "Study the building blocks of Mojo when moving beyond a first program."
+    },
+    {
+      "kind": "course",
+      "title": "Mojo ownership",
+      "url": "https://docs.modular.com/mojo/manual/values/ownership/",
+      "by": "Modular",
+      "free": true,
+      "level": "advanced",
+      "note": "Trace ownership transfers when deciding how a function should accept its arguments."
+    },
+    {
+      "kind": "video",
+      "title": "Learn to Program in Mojo Tutorial for Beginners",
+      "url": "https://www.youtube.com/watch?v=EosPHW2ic9U",
+      "by": "Cameron McKenzie",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the first examples through structs when you are ready to write a small Mojo program."
+    },
+    {
+      "kind": "video",
+      "title": "Mojo: The New AI Programming Language | First Look",
+      "url": "https://www.youtube.com/watch?v=yqzm9o_mW3M",
+      "by": "Automata Learning Lab",
+      "free": true,
+      "level": "foundation",
+      "note": "Explore the original notebooks for historical context on Mojo’s design."
+    },
+    {
+      "kind": "video",
+      "title": "From Swift to Mojo and high-performance AI Engineering with Chris Lattner",
+      "url": "https://www.youtube.com/watch?v=Fxp3131i1yE",
+      "by": "The Pragmatic Engineer",
+      "free": true,
+      "level": "advanced",
+      "note": "Hear Chris Lattner connect language design with the demands of high-performance AI workloads."
+    },
+    {
+      "kind": "video",
+      "title": "The Shape of Compute (Chris Lattner of Modular)",
+      "url": "https://www.youtube.com/watch?v=04_gN-C9IAo",
+      "by": "Latent Space",
+      "free": true,
+      "level": "advanced",
+      "note": "Listen to the Mojo segment when studying how compilers target different accelerators."
+    }
+  ],
+  "lang:nim": [
+    {
+      "kind": "course",
+      "title": "Nim tutorial, part I",
+      "url": "https://nim-lang.org/docs/tut1.html",
+      "by": "Nim project",
+      "free": true,
+      "level": "foundation",
+      "note": "Write small programs with sequences, procedures and control flow as you learn Nim syntax."
+    },
+    {
+      "kind": "course",
+      "title": "Nim tutorial, part II",
+      "url": "https://nim-lang.org/docs/tut2.html",
+      "by": "Nim project",
+      "free": true,
+      "level": "core",
+      "note": "Explore objects, generics and templates after you are comfortable writing procedures."
+    },
+    {
+      "kind": "course",
+      "title": "Nim tutorial, part III",
+      "url": "https://nim-lang.org/docs/tut3.html",
+      "by": "Nim project",
+      "free": true,
+      "level": "advanced",
+      "note": "Inspect syntax trees as you learn to transform Nim code with macros."
+    },
+    {
+      "kind": "video",
+      "title": "Nim for Beginners #1 Introduction to Programming",
+      "url": "https://www.youtube.com/watch?v=5tVIsDYPClA",
+      "by": "Kiloneie",
+      "free": true,
+      "level": "foundation",
+      "note": "Set up Nim and compile a first program alongside the demonstration."
+    },
+    {
+      "kind": "video",
+      "title": "Full Nim Programming Crash Course - Beginner to Advanced",
+      "url": "https://www.youtube.com/watch?v=n6R44lHYNBg",
+      "by": "Steve's teacher",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the crash course to move from basic syntax to longer programs."
+    },
+    {
+      "kind": "video",
+      "title": "Nim for Beginners #23 Iterators",
+      "url": "https://www.youtube.com/watch?v=avTodIhY5lc",
+      "by": "Kiloneie",
+      "free": true,
+      "level": "core",
+      "note": "Watch how iterators produce a sequence of values when a loop needs custom traversal."
+    },
+    {
+      "kind": "video",
+      "title": "Metaprogramming in Nim #1 Introduction",
+      "url": "https://www.youtube.com/watch?v=2EWLE-IFgGM",
+      "by": "Kiloneie",
+      "free": true,
+      "level": "advanced",
+      "note": "Inspect syntax trees before trying to write your first macro."
+    }
+  ],
+  "lang:objective-c": [
+    {
+      "kind": "course",
+      "title": "Programming with Objective-C",
+      "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
+      "by": "Apple",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the archived guide to learn how objects exchange messages and expose properties."
+    },
+    {
+      "kind": "course",
+      "title": "Advanced Memory Management Programming Guide",
+      "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/MemoryMgmt/",
+      "by": "Apple",
+      "free": true,
+      "level": "advanced",
+      "note": "Study ownership rules when maintaining Objective-C code that uses manual retain and release."
+    },
+    {
+      "kind": "course",
+      "title": "Objective-C practice track",
+      "url": "https://exercism.org/tracks/objective-c",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Solve short exercises to practice class interfaces and method implementations."
+    },
+    {
+      "kind": "video",
+      "title": "🔴 Objective C Programming • Learn Objective C • Obj C Programming for Beginners • (Pt. 1)",
+      "url": "https://www.youtube.com/watch?v=s0Do1b7wgG4",
+      "by": "Code Master",
+      "free": true,
+      "level": "foundation",
+      "note": "Start the series here for an introduction to writing Objective-C programs."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Objective C Pt 1",
+      "url": "https://www.youtube.com/watch?v=lzQdhfmlPFI",
+      "by": "Derek Banas",
+      "free": true,
+      "level": "foundation",
+      "note": "Use this short introduction to recognize Objective-C syntax in older iPhone code."
+    },
+    {
+      "kind": "video",
+      "title": "Objective C Tutorial",
+      "url": "https://www.youtube.com/watch?v=5esQqZIJ83g",
+      "by": "Derek Banas",
+      "free": true,
+      "level": "core",
+      "note": "Revisit declarations, pointers and compilation while working through the examples."
+    },
+    {
+      "kind": "video",
+      "title": "2. Using Objective-C, Foundation Framework",
+      "url": "https://www.youtube.com/watch?v=D0-gg62MLhA",
+      "by": "Stanford",
+      "free": true,
+      "level": "core",
+      "note": "Study the Foundation classes once you are comfortable sending messages to objects."
+    }
+  ],
+  "lang:ocaml": [
+    {
+      "kind": "course",
+      "title": "OCaml Programming: Correct + Efficient + Beautiful",
+      "url": "https://cs3110.github.io/textbook/",
+      "by": "Michael R. Clarkson and the CS 3110 course staff",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with expressions and use the exercises to build up to functional data structures."
+    },
+    {
+      "kind": "course",
+      "title": "Real World OCaml",
+      "url": "https://dev.realworldocaml.org/",
+      "by": "Yaron Minsky and Anil Madhavapeddy",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the examples on modules and functors when structuring a larger program."
+    },
+    {
+      "kind": "course",
+      "title": "OCaml practice track",
+      "url": "https://exercism.org/tracks/ocaml",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Practice expressing solutions with algebraic data types and pattern matching."
+    },
+    {
+      "kind": "video",
+      "title": "Day 1 Learning OCaml: A Tour of OCaml",
+      "url": "https://www.youtube.com/watch?v=0vDUJt3YTYA",
+      "by": "Vasilios Syrakis",
+      "free": true,
+      "level": "foundation",
+      "note": "Take a first tour of OCaml syntax before attempting a larger exercise."
+    },
+    {
+      "kind": "video",
+      "title": "Pattern Matching | OCaml Programming | Chapter 3 Video 7",
+      "url": "https://www.youtube.com/watch?v=AkrlDpHN_zE",
+      "by": "Michael Ryan Clarkson",
+      "free": true,
+      "level": "core",
+      "note": "Learn to split a computation into cases when working with structured data."
+    },
+    {
+      "kind": "video",
+      "title": "Modules and Structures | OCaml Programming | Chapter 5 Video 2",
+      "url": "https://www.youtube.com/watch?v=hIUSrPxCdHc",
+      "by": "Michael Ryan Clarkson",
+      "free": true,
+      "level": "core",
+      "note": "Group related definitions in a structure when a source file starts to grow."
+    },
+    {
+      "kind": "video",
+      "title": "Functors | OCaml Programming | Chapter 5 Video 17",
+      "url": "https://www.youtube.com/watch?v=CLi5RmgQ9Mg",
+      "by": "Michael Ryan Clarkson",
+      "free": true,
+      "level": "advanced",
+      "note": "Learn how a functor builds a module from another module after practicing signatures."
+    }
+  ],
+  "lang:pascal": [
+    {
+      "kind": "course",
+      "title": "Modern Object Pascal Introduction for Programmers",
+      "url": "https://castle-engine.io/modern_pascal",
+      "by": "Michalis Kamburelis",
+      "free": true,
+      "level": "core",
+      "note": "Work through the examples on classes and units when coming from another language."
+    },
+    {
+      "kind": "course",
+      "title": "Learn Pascal",
+      "url": "https://www.taoyue.com/tutorials/pascal/",
+      "by": "Tao Yue",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the lessons on variables and control structures as you write your first console programs."
+    },
+    {
+      "kind": "course",
+      "title": "Free Pascal practice track",
+      "url": "https://exercism.org/tracks/free-pascal",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Write routines against test cases when you want practice beyond a first Pascal program."
+    },
+    {
+      "kind": "video",
+      "title": "Pascal Programming Tutorial for Beginners | Full Course 2026",
+      "url": "https://www.youtube.com/watch?v=7qz1IIgW5g8",
+      "by": "IT Sensei",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the introductory lessons to build familiarity with Pascal syntax."
+    },
+    {
+      "kind": "video",
+      "title": "Arrays in Pascal (Swinburne CodeCasts - Introduction to Programming in Pascal 5.1)",
+      "url": "https://www.youtube.com/watch?v=BrZKt_bW20g",
+      "by": "Swinburne Commons",
+      "free": true,
+      "level": "core",
+      "note": "Work through array indexing after learning how to store and update a single value."
+    },
+    {
+      "kind": "video",
+      "title": "Delphi Pascal Programming",
+      "url": "https://www.youtube.com/watch?v=i6LjnHNLzUU",
+      "by": "Derek Banas",
+      "free": true,
+      "level": "core",
+      "note": "Explore the Delphi dialect after learning standard Pascal statements."
+    },
+    {
+      "kind": "video",
+      "title": "File I/O in Pascal: Writing and Reading Text Files",
+      "url": "https://www.youtube.com/watch?v=Nj_Szf5DTEA",
+      "by": "Silver Pascal Coder",
+      "free": true,
+      "level": "core",
+      "note": "Practice reading and writing text files when a program needs persistent input."
+    }
+  ],
+  "lang:perl": [
+    {
+      "kind": "course",
+      "title": "Perl Tutorial",
+      "url": "https://perlmaven.com/perl-tutorial",
+      "by": "Gábor Szabó",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the examples on scalars, arrays and hashes as you begin writing scripts."
+    },
+    {
+      "kind": "course",
+      "title": "Perl regular expressions tutorial",
+      "url": "https://perldoc.perl.org/perlretut",
+      "by": "Perl documentation contributors",
+      "free": true,
+      "level": "core",
+      "note": "Practice matching and extracting fields when a script needs to process text."
+    },
+    {
+      "kind": "course",
+      "title": "Perl practice track",
+      "url": "https://exercism.org/tracks/perl5",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Use the exercises to practice Perl idioms on small, testable problems."
+    },
+    {
+      "kind": "video",
+      "title": "Perl Programming Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=_DFa26ep-h4",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the beginner course while writing your first Perl scripts."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Perl Programming from Scratch 2026 | Full Course for Beginners | Perl Coding Tutorial",
+      "url": "https://www.youtube.com/watch?v=9yyPoyAFXNw",
+      "by": "Full Course",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the syntax examples when starting to program with Perl."
+    },
+    {
+      "kind": "video",
+      "title": "Perl Tutorial",
+      "url": "https://www.youtube.com/watch?v=WEghIXs8F6c",
+      "by": "Derek Banas",
+      "free": true,
+      "level": "core",
+      "note": "Use the condensed language tour to refresh Perl syntax before a scripting task."
+    },
+    {
+      "kind": "video",
+      "title": "Regular Expressions: Perl/PCRE syntax",
+      "url": "https://www.youtube.com/watch?v=Xf4wvsnWNK0",
+      "by": "iDESWEB UA",
+      "free": true,
+      "level": "core",
+      "note": "Study Perl-style pattern syntax when a script needs to match structured text."
+    }
+  ],
+  "lang:php": [
+    {
+      "kind": "course",
+      "title": "A simple tutorial",
+      "url": "https://www.php.net/manual/en/tutorial.php",
+      "by": "PHP Documentation Group",
+      "free": true,
+      "level": "foundation",
+      "note": "Create a PHP page and handle an HTML form as your first server-side exercise."
+    },
+    {
+      "kind": "course",
+      "title": "PHP: The Right Way",
+      "url": "https://phptherightway.com/",
+      "by": "PHP: The Right Way contributors",
+      "free": true,
+      "level": "core",
+      "note": "Use the dependency management and testing chapters as a small application grows."
+    },
+    {
+      "kind": "course",
+      "title": "PHP practice track",
+      "url": "https://exercism.org/tracks/php",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Practice PHP arrays and functions through exercises with test cases."
+    },
+    {
+      "kind": "video",
+      "title": "PHP in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=a7_WFUlFS94",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Take a quick look at how PHP fits into a web request before writing a page."
+    },
+    {
+      "kind": "video",
+      "title": "PHP Programming Language Tutorial - Full Course",
+      "url": "https://www.youtube.com/watch?v=OK_JCtrrv-c",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Code along with the introductory examples as you learn PHP syntax."
+    },
+    {
+      "kind": "video",
+      "title": "PHP For Beginners -  Complete Laracasts Course",
+      "url": "https://www.youtube.com/watch?v=fw5ObX8P6as",
+      "by": "Laracasts",
+      "free": true,
+      "level": "core",
+      "note": "Follow the Laracasts course when you want a guided path from PHP basics to web development."
+    },
+    {
+      "kind": "video",
+      "title": "30 Days to Learn Laravel, Ep 07 - Autoloading, Namespaces, and Models",
+      "url": "https://www.youtube.com/watch?v=EE3xSdol38k",
+      "by": "Laracasts",
+      "free": true,
+      "level": "advanced",
+      "note": "Trace how autoloading and namespaces connect a model class to a Laravel application."
+    }
+  ],
+  "lang:powershell": [
+    {
+      "kind": "course",
+      "title": "Getting started with PowerShell",
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+      "by": "Microsoft Learn",
+      "free": true,
+      "level": "foundation",
+      "note": "Start a shell session and check its version before following the PowerShell 101 exercises."
+    },
+    {
+      "kind": "course",
+      "title": "PSKoans",
+      "url": "https://github.com/PowerShellOrg/PSKoans",
+      "by": "Joel Sallow and contributors",
+      "free": true,
+      "level": "core",
+      "note": "Fill in failing assertions to test your understanding of PowerShell expressions."
+    },
+    {
+      "kind": "course",
+      "title": "Pester quick start",
+      "url": "https://pester.dev/docs/quick-start",
+      "by": "Pester project",
+      "free": true,
+      "level": "core",
+      "note": "Write a first Pester test when your PowerShell functions need repeatable checks."
+    },
+    {
+      "kind": "video",
+      "title": "PowerShell Scripting Full Course for Beginners (Part 1) - Learn PowerShell Scripting",
+      "url": "https://www.youtube.com/watch?v=q8pFNZIlI1I",
+      "by": "EdxPath",
+      "free": true,
+      "level": "foundation",
+      "note": "Begin the scripting series while practicing commands in a PowerShell session."
+    },
+    {
+      "kind": "video",
+      "title": "Learn PowerShell in Less Than 2 Hours",
+      "url": "https://www.youtube.com/watch?v=ZOoCaWyifmI",
+      "by": "PowerShell Engineer",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the compact introduction to build familiarity with shell commands."
+    },
+    {
+      "kind": "video",
+      "title": "Working with the PowerShell Pipeline",
+      "url": "https://www.youtube.com/watch?v=QKmyf6c83Rs",
+      "by": "TechThoughts",
+      "free": true,
+      "level": "core",
+      "note": "Trace what one cmdlet sends to the next while learning to compose pipelines."
+    },
+    {
+      "kind": "video",
+      "title": "PowerShell: Designed for a Messy World - Jeffrey Snover - PSConfEU 2026",
+      "url": "https://www.youtube.com/watch?v=050WVDE_R_o",
+      "by": "PowerShell Conference EU",
+      "free": true,
+      "level": "advanced",
+      "note": "Hear Jeffrey Snover explain the design choices behind PowerShell after using it for automation."
+    }
+  ],
+  "lang:prolog": [
+    {
+      "kind": "course",
+      "title": "Learn Prolog Now!",
+      "url": "https://lpn.swi-prolog.org/",
+      "by": "Patrick Blackburn, Johan Bos and Kristina Striegnitz",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the queries and exercises to learn how facts, rules and unification interact."
+    },
+    {
+      "kind": "course",
+      "title": "The Power of Prolog",
+      "url": "https://www.metalevel.at/prolog",
+      "by": "Markus Triska",
+      "free": true,
+      "level": "advanced",
+      "note": "Study relational arithmetic and grammars after you can write recursive predicates."
+    },
+    {
+      "kind": "course",
+      "title": "Prolog practice track",
+      "url": "https://exercism.org/tracks/prolog",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Use small exercises to practice describing relationships as predicates."
+    },
+    {
+      "kind": "video",
+      "title": "Prolog Tutorial",
+      "url": "https://www.youtube.com/watch?v=SykxWpFwMGs",
+      "by": "Derek Banas",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the language tour when writing your first facts and rules."
+    },
+    {
+      "kind": "video",
+      "title": "Prolog Instantiation and Backtracking",
+      "url": "https://www.youtube.com/watch?v=AmWf6SeFmqc",
+      "by": "Computer Science Lessons",
+      "free": true,
+      "level": "core",
+      "note": "Trace variable bindings to understand why a query backtracks."
+    },
+    {
+      "kind": "video",
+      "title": "Prolog Integer Arithmetic",
+      "url": "https://www.youtube.com/watch?v=sHo6-hk21L8",
+      "by": "The Power of Prolog",
+      "free": true,
+      "level": "advanced",
+      "note": "Use integer constraints once you want arithmetic predicates that work in more than one direction."
+    },
+    {
+      "kind": "video",
+      "title": "[🚀Talks with Markus Triska] Prolog and Artificial Intelligence!!",
+      "url": "https://www.youtube.com/watch?v=YacyOruPidY",
+      "by": "josecarpioc",
+      "free": true,
+      "level": "core",
+      "note": "Hear Markus Triska discuss logic programming after your first experience with relational queries."
+    }
+  ],
+  "lang:python": [
+    {
+      "kind": "course",
+      "title": "CS50’s Introduction to Programming with Python",
+      "url": "https://cs50.harvard.edu/python/",
+      "by": "Harvard University",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the lectures and problem sets as a first programming course."
+    },
+    {
+      "kind": "course",
+      "title": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/",
+      "by": "Python Software Foundation",
+      "free": true,
+      "level": "core",
+      "note": "Use this guided tour of Python syntax and data structures if you already program."
+    },
+    {
+      "kind": "course",
+      "title": "Python Programming MOOC",
+      "url": "https://programming-25.mooc.fi/",
+      "by": "University of Helsinki",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the exercises to move from simple expressions to larger Python programs."
+    },
+    {
+      "kind": "video",
+      "title": "Python in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=x7X9w_GIm1s",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a quick sense of Python syntax before opening an interpreter."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Python - Full Course for Beginners [Tutorial]",
+      "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Write the examples alongside the full course as a first introduction to programming."
+    },
+    {
+      "kind": "video",
+      "title": "Python Tutorial: Generators - How to use them and the benefits you receive",
+      "url": "https://www.youtube.com/watch?v=bD05uGo_sVI",
+      "by": "Corey Schafer",
+      "free": true,
+      "level": "core",
+      "note": "Learn when yielding one value at a time can replace building a list."
+    },
+    {
+      "kind": "video",
+      "title": "Python Coding Problem: Creating Your Own Iterators",
+      "url": "https://www.youtube.com/watch?v=C3Z9lJXI6Qw",
+      "by": "Corey Schafer",
+      "free": true,
+      "level": "advanced",
+      "note": "Implement an iterator to connect iteration syntax with its underlying protocol."
+    }
+  ],
+  "lang:racket": [
+    {
+      "kind": "course",
+      "title": "How to Design Programs",
+      "url": "https://htdp.org/",
+      "by": "Matthias Felleisen, Robert Bruce Findler, Matthew Flatt and Shriram Krishnamurthi",
+      "free": true,
+      "level": "foundation",
+      "note": "Practice designing functions from data definitions and examples in the teaching languages."
+    },
+    {
+      "kind": "course",
+      "title": "The Racket Guide",
+      "url": "https://docs.racket-lang.org/guide/",
+      "by": "Racket project",
+      "free": true,
+      "level": "core",
+      "note": "Work through modules and macros when moving from teaching languages to full Racket."
+    },
+    {
+      "kind": "course",
+      "title": "Beautiful Racket",
+      "url": "https://beautifulracket.com/",
+      "by": "Matthew Butterick",
+      "free": true,
+      "level": "advanced",
+      "note": "Build small languages once you can write and test ordinary Racket functions."
+    },
+    {
+      "kind": "video",
+      "title": "Racket Programming Part 1: The Basics",
+      "url": "https://www.youtube.com/watch?v=CLPphLbBP7w",
+      "by": "The Functional Craft of Programming",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with the basic forms before writing functions in DrRacket."
+    },
+    {
+      "kind": "video",
+      "title": "how to code racket - 68 list intro(recursion)",
+      "url": "https://www.youtube.com/watch?v=Vd8RROKm4Wg",
+      "by": "jest array",
+      "free": true,
+      "level": "core",
+      "note": "Practice breaking a list into smaller pieces when learning recursion."
+    },
+    {
+      "kind": "video",
+      "title": "(sixth RacketCon): Matthew Butterick -- The Making of “Beautiful Racket”",
+      "url": "https://www.youtube.com/watch?v=o_ptYjf8Bes",
+      "by": "Racket",
+      "free": true,
+      "level": "advanced",
+      "note": "Hear how a language-building book was developed after trying a Racket macro."
+    },
+    {
+      "kind": "video",
+      "title": "RacketCon 2013: Matthew Butterick - The World's Most Dangerous Racket Programmer",
+      "url": "https://www.youtube.com/watch?v=20GGVNBykaw",
+      "by": "Racket",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore Matthew Butterick’s use of Racket for publishing after writing small programs in the language."
+    }
+  ],
+  "lang:r": [
+    {
+      "kind": "course",
+      "title": "R for Data Science",
+      "url": "https://r4ds.hadley.nz/",
+      "by": "Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the examples to import, transform and plot a dataset with the tidyverse."
+    },
+    {
+      "kind": "course",
+      "title": "Hands-On Programming with R",
+      "url": "https://rstudio-education.github.io/hopr/",
+      "by": "Garrett Grolemund",
+      "free": true,
+      "level": "foundation",
+      "note": "Build small games to learn how R represents and manipulates data."
+    },
+    {
+      "kind": "course",
+      "title": "R Packages",
+      "url": "https://r-pkgs.org/",
+      "by": "Hadley Wickham and Jennifer Bryan",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the package workflow when sharing functions, tests and documentation together."
+    },
+    {
+      "kind": "video",
+      "title": "R Programming Tutorial - Learn the Basics of Statistical Computing",
+      "url": "https://www.youtube.com/watch?v=_V8eKsto3Ug",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with R expressions and data structures before attempting statistical analysis."
+    },
+    {
+      "kind": "video",
+      "title": "R programming in one hour - a crash course for beginners",
+      "url": "https://www.youtube.com/watch?v=eR-XRSKsuR4",
+      "by": "R Programming 101",
+      "free": true,
+      "level": "core",
+      "note": "Follow the worked tests and regression examples when you have a dataset to analyze."
+    },
+    {
+      "kind": "video",
+      "title": "Learn to plot Data Using R and GGplot2: Import, manipulate , graph and customize the plot, graph",
+      "url": "https://www.youtube.com/watch?v=Rp6Xwy4BfxI",
+      "by": "Rajendra Choure",
+      "free": true,
+      "level": "core",
+      "note": "Import and prepare data before choosing and customizing a ggplot2 graph."
+    },
+    {
+      "kind": "video",
+      "title": "Live TidyTuesday Data Viz Workflow | Nicola Rennie | Data Science Lab",
+      "url": "https://www.youtube.com/watch?v=hrRU2C5r5kA",
+      "by": "Posit PBC",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow a live TidyTuesday visualization to see how an experienced R user makes plotting decisions."
+    }
+  ],
+  "lang:ruby": [
+    {
+      "kind": "course",
+      "title": "Ruby in Twenty Minutes",
+      "url": "https://www.ruby-lang.org/en/documentation/quickstart/",
+      "by": "Ruby community",
+      "free": true,
+      "level": "foundation",
+      "note": "Try expressions and methods interactively before creating a Ruby source file."
+    },
+    {
+      "kind": "course",
+      "title": "Ruby Koans",
+      "url": "https://www.rubykoans.com/",
+      "by": "EdgeCase",
+      "free": true,
+      "level": "core",
+      "note": "Repair failing tests to explore Ruby objects, blocks and exceptions."
+    },
+    {
+      "kind": "course",
+      "title": "Ruby practice track",
+      "url": "https://exercism.org/tracks/ruby",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Solve and refactor short problems to practice collection methods and blocks."
+    },
+    {
+      "kind": "video",
+      "title": "Ruby in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=UYm0kfnRTJk",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Ruby’s object-oriented syntax before opening an interactive session."
+    },
+    {
+      "kind": "video",
+      "title": "Ruby Programming Language - Full Course",
+      "url": "https://www.youtube.com/watch?v=t_ispmWmdjY",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the beginner course as you start writing Ruby programs."
+    },
+    {
+      "kind": "video",
+      "title": "Blocks, Procs, and Lambdas - Ruby Programming",
+      "url": "https://www.youtube.com/watch?v=fGV90aUwYhA",
+      "by": "Andrew Courter",
+      "free": true,
+      "level": "core",
+      "note": "Compare blocks, procs and lambdas when passing behavior to a method."
+    },
+    {
+      "kind": "video",
+      "title": "RubyConf 2026 - Yes, &…: Ruby’s Secret Talent for Improvisation by Ifat Ribon",
+      "url": "https://www.youtube.com/watch?v=FT5eI6m6Th8",
+      "by": "Ruby Central",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore Ruby’s ampersand syntax after becoming comfortable with blocks."
+    }
+  ],
+  "lang:rust": [
+    {
+      "kind": "course",
+      "title": "The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/",
+      "by": "Rust project",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the guessing game and ownership chapters while writing your first Rust programs."
+    },
+    {
+      "kind": "course",
+      "title": "Rustlings",
+      "url": "https://rustlings.rust-lang.org/",
+      "by": "Rust project",
+      "free": true,
+      "level": "core",
+      "note": "Fix small programs to practice responding to compiler diagnostics."
+    },
+    {
+      "kind": "course",
+      "title": "The Rustonomicon",
+      "url": "https://doc.rust-lang.org/nomicon/",
+      "by": "Rust project",
+      "free": true,
+      "level": "advanced",
+      "note": "Study unsafe code invariants once you understand borrowing in safe Rust."
+    },
+    {
+      "kind": "video",
+      "title": "Rust Tutorial for Beginners - Full Course (With Notes and Project Ideas)",
+      "url": "https://www.youtube.com/watch?v=qP7LzZqGh30",
+      "by": "Harkirat Singh",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the beginner examples and use the suggested projects for independent practice."
+    },
+    {
+      "kind": "video",
+      "title": "Learn the Rust programming language - Course for beginners",
+      "url": "https://www.youtube.com/watch?v=gAX3Zj-JGE0",
+      "by": "Francesco Ciulla",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through a second guided introduction when learning to read Rust code."
+    },
+    {
+      "kind": "video",
+      "title": "Understanding Ownership in Rust",
+      "url": "https://www.youtube.com/watch?v=VFIOSWy93H0",
+      "by": "Let's Get Rusty",
+      "free": true,
+      "level": "core",
+      "note": "Trace moves and borrowing when ownership errors first appear in your programs."
+    },
+    {
+      "kind": "video",
+      "title": "Crust of Rust: Lifetime Annotations",
+      "url": "https://www.youtube.com/watch?v=rAl-9HwD858",
+      "by": "Jon Gjengset",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow a detailed lifetime example when elision stops being sufficient for your API."
+    }
+  ],
+  "lang:scala": [
+    {
+      "kind": "course",
+      "title": "Tour of Scala",
+      "url": "https://docs.scala-lang.org/tour/tour-of-scala.html",
+      "by": "Scala documentation contributors",
+      "free": true,
+      "level": "foundation",
+      "note": "Explore language features through small examples before starting a project."
+    },
+    {
+      "kind": "course",
+      "title": "Scala 3 Book",
+      "url": "https://docs.scala-lang.org/scala3/book/introduction.html",
+      "by": "Scala documentation contributors",
+      "free": true,
+      "level": "core",
+      "note": "Read the chapters on functional modeling when moving beyond basic Scala syntax."
+    },
+    {
+      "kind": "course",
+      "title": "Scala practice track",
+      "url": "https://exercism.org/tracks/scala",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Practice manipulating collections and expressing solutions with pattern matching."
+    },
+    {
+      "kind": "video",
+      "title": "Scala in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=I7-hxTbpscU",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a short overview of Scala before exploring the JVM toolchain."
+    },
+    {
+      "kind": "video",
+      "title": "Scala Tutorial Full Course",
+      "url": "https://www.youtube.com/watch?v=i9o70PMqMGY",
+      "by": "Telusko",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the course examples to build familiarity with Scala syntax."
+    },
+    {
+      "kind": "video",
+      "title": "What is Scala? | Scala Programming Tutorial for Beginners | Apache Spark Training | Edureka",
+      "url": "https://www.youtube.com/watch?v=QqOayce68EI",
+      "by": "edureka!",
+      "free": true,
+      "level": "foundation",
+      "note": "Learn where Scala fits into a Spark workflow before exploring data processing."
+    },
+    {
+      "kind": "video",
+      "title": "Pattern Matching Tricks in Scala | Rock the JVM",
+      "url": "https://www.youtube.com/watch?v=qe85507fSc8",
+      "by": "Rock the JVM",
+      "free": true,
+      "level": "advanced",
+      "note": "Practice less obvious uses of pattern matching after mastering basic case expressions."
+    }
+  ],
+  "lang:smalltalk": [
+    {
+      "kind": "course",
+      "title": "Pharo MOOC",
+      "url": "https://mooc.pharo.org/",
+      "by": "Pharo project and Inria",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the lessons on objects and messages while exploring a live Pharo image."
+    },
+    {
+      "kind": "course",
+      "title": "Pharo by Example",
+      "url": "https://books.pharo.org/",
+      "by": "Pharo community",
+      "free": true,
+      "level": "core",
+      "note": "Choose the edition for your Pharo image and work through its browser and object exercises."
+    },
+    {
+      "kind": "course",
+      "title": "Pharo Smalltalk practice track",
+      "url": "https://exercism.org/tracks/pharo-smalltalk",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Test your understanding of message sends by solving short Smalltalk exercises."
+    },
+    {
+      "kind": "video",
+      "title": "Smalltalk:  Getting started with the language",
+      "url": "https://www.youtube.com/watch?v=WLoXXFxU8lw",
+      "by": "bwbadger",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with the live environment when learning how to explore Smalltalk objects."
+    },
+    {
+      "kind": "video",
+      "title": "Introducción a Smalltalk con Pharo",
+      "url": "https://www.youtube.com/watch?v=_SXbdwEX6N0",
+      "by": "Algoritmos y Programación 3 - FIUBA",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow this Spanish-language introduction when starting Smalltalk in Pharo."
+    },
+    {
+      "kind": "video",
+      "title": "🐥 Understanding Messages: Sequence and Cascade [W2S4-EN]",
+      "url": "https://www.youtube.com/watch?v=hi_L4PQGQq0",
+      "by": "Inria Learning Lab",
+      "free": true,
+      "level": "core",
+      "note": "Compare a sequence of messages with a cascade when several sends share a receiver."
+    },
+    {
+      "kind": "video",
+      "title": "🐥 Debugging in Pharo [W5S5-EN]",
+      "url": "https://www.youtube.com/watch?v=dfoSQojCu_I",
+      "by": "Inria Learning Lab",
+      "free": true,
+      "level": "advanced",
+      "note": "Work through the Pharo debugger when you need to inspect a running program."
+    }
+  ],
+  "lang:solidity": [
+    {
+      "kind": "course",
+      "title": "Introduction to Smart Contracts",
+      "url": "https://docs.soliditylang.org/en/latest/introduction-to-smart-contracts.html",
+      "by": "Solidity project",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the storage and currency examples to learn how contracts maintain state."
+    },
+    {
+      "kind": "course",
+      "title": "Solidity by Example",
+      "url": "https://solidity-by-example.org/",
+      "by": "Solidity by Example",
+      "free": true,
+      "level": "core",
+      "note": "Compare short contracts when learning modifiers, events and inheritance."
+    },
+    {
+      "kind": "course",
+      "title": "CryptoZombies",
+      "url": "https://cryptozombies.io/",
+      "by": "CryptoZombies",
+      "free": true,
+      "level": "foundation",
+      "note": "Write a game contract one lesson at a time while learning Solidity types and functions."
+    },
+    {
+      "kind": "video",
+      "title": "Solidity in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=kdvVwGrV7ec",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview Solidity syntax and its role in Ethereum before writing a contract."
+    },
+    {
+      "kind": "video",
+      "title": "Solidity Tutorial for Beginners - Full Course in 4 Hours (2023)",
+      "url": "https://www.youtube.com/watch?v=AYpftDFiIgk",
+      "by": "Naz Dumanskyy",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the contract examples as you begin working with Solidity."
+    },
+    {
+      "kind": "video",
+      "title": "Solidity, Blockchain, and Smart Contract Course – Beginner to Expert Python Tutorial",
+      "url": "https://www.youtube.com/watch?v=M576WGiDBdQ",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Explore a Python-based development workflow after learning basic Solidity syntax."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Solidity Smart Contract Development | Full 2024 Cyfrin Updraft Course",
+      "url": "https://www.youtube.com/watch?v=-1GB6m39-rM",
+      "by": "Patrick Collins",
+      "free": true,
+      "level": "core",
+      "note": "Build along with the Cyfrin lessons when moving from snippets to contract development."
+    }
+  ],
+  "lang:sql": [
+    {
+      "kind": "course",
+      "title": "SQLBolt",
+      "url": "https://sqlbolt.com/",
+      "by": "SQLBolt",
+      "free": true,
+      "level": "foundation",
+      "note": "Write queries in the browser to practice filtering, grouping and joins."
+    },
+    {
+      "kind": "course",
+      "title": "CS50’s Introduction to Databases with SQL",
+      "url": "https://cs50.harvard.edu/sql/",
+      "by": "Harvard University",
+      "free": true,
+      "level": "core",
+      "note": "Use the problem sets to connect query writing with schema design and indexing."
+    },
+    {
+      "kind": "course",
+      "title": "PostgreSQL Exercises",
+      "url": "https://pgexercises.com/",
+      "by": "PostgreSQL Exercises",
+      "free": true,
+      "level": "advanced",
+      "note": "Work through joins and window functions after you can write basic queries."
+    },
+    {
+      "kind": "video",
+      "title": "SQL Explained in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=zsjvFFKOm3c",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Preview how SQL expresses a query before practicing on a table."
+    },
+    {
+      "kind": "video",
+      "title": "SQL Basics Tutorial for Beginners (Practice SQL Queries)",
+      "url": "https://www.youtube.com/watch?v=Hl4NZB1XR9c",
+      "by": "techTFQ",
+      "free": true,
+      "level": "foundation",
+      "note": "Write the basic queries alongside the examples to practice selecting records."
+    },
+    {
+      "kind": "video",
+      "title": "SQL Window Functions and Views Explained | PostgreSQL Tutorial",
+      "url": "https://www.youtube.com/watch?v=4sWWFN94b6c",
+      "by": "Abhishek Mishra",
+      "free": true,
+      "level": "core",
+      "note": "Compare window functions with views after learning joins and aggregates."
+    },
+    {
+      "kind": "video",
+      "title": "Advanced SQL Queries - Full Hands-On Tutorial",
+      "url": "https://www.youtube.com/watch?v=nUwKza89s5A",
+      "by": "Jovian",
+      "free": true,
+      "level": "advanced",
+      "note": "Work through the advanced query examples after you can combine several tables."
+    }
+  ],
+  "lang:swift": [
+    {
+      "kind": "course",
+      "title": "A Swift Tour",
+      "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/",
+      "by": "Swift project",
+      "free": true,
+      "level": "foundation",
+      "note": "Try the examples on optionals and control flow as a first pass through Swift."
+    },
+    {
+      "kind": "course",
+      "title": "100 Days of SwiftUI",
+      "url": "https://www.hackingwithswift.com/100/swiftui",
+      "by": "Paul Hudson",
+      "free": true,
+      "level": "core",
+      "note": "Apply Swift concepts to a sequence of small SwiftUI applications."
+    },
+    {
+      "kind": "course",
+      "title": "Swift practice track",
+      "url": "https://exercism.org/tracks/swift",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Use small test-driven exercises to practice the standard library and Swift types."
+    },
+    {
+      "kind": "video",
+      "title": "Swift in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=nAchMctX4YA",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Take a short tour of Swift before beginning the language exercises."
+    },
+    {
+      "kind": "video",
+      "title": "Swift Programming Tutorial – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=8Xg7E9shq0U",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through the full beginner course while writing your first Swift programs."
+    },
+    {
+      "kind": "video",
+      "title": "WWDC24: A Swift Tour: Explore Swift’s features and design | Apple",
+      "url": "https://www.youtube.com/watch?v=boiLzazJ9j4",
+      "by": "Apple Developer",
+      "free": true,
+      "level": "core",
+      "note": "Use Apple’s language tour to connect familiar syntax with Swift’s design choices."
+    },
+    {
+      "kind": "video",
+      "title": "WWDC22: Design protocol interfaces in Swift | Apple",
+      "url": "https://www.youtube.com/watch?v=5jkTI3Ojmqg",
+      "by": "Apple Developer",
+      "free": true,
+      "level": "advanced",
+      "note": "Study protocol interfaces when designing a Swift API for multiple conforming types."
+    }
+  ],
+  "lang:systemverilog": [
+    {
+      "kind": "course",
+      "title": "SystemVerilog Tutorial",
+      "url": "https://www.chipverify.com/systemverilog/systemverilog-tutorial",
+      "by": "ChipVerify",
+      "free": true,
+      "level": "foundation",
+      "note": "Study examples of SystemVerilog types and classes before building a testbench."
+    },
+    {
+      "kind": "course",
+      "title": "SystemVerilog for Verification",
+      "url": "https://verificationguide.com/systemverilog/",
+      "by": "Verification Guide",
+      "free": true,
+      "level": "core",
+      "note": "Use the testbench examples when learning constraints, interfaces and coverage."
+    },
+    {
+      "kind": "course",
+      "title": "UVM Tutorial",
+      "url": "https://verificationguide.com/uvm/",
+      "by": "Verification Guide",
+      "free": true,
+      "level": "advanced",
+      "note": "Study UVM components and transactions once you understand class-based SystemVerilog."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to SystemVerilog | Difference Between Verilog and SV | What to Expect from This Course",
+      "url": "https://www.youtube.com/watch?v=0VxmBn6TzYw",
+      "by": "ALL ABOUT VLSI",
+      "free": true,
+      "level": "foundation",
+      "note": "Compare SystemVerilog with Verilog before starting a verification course."
+    },
+    {
+      "kind": "video",
+      "title": "SystemVerilog Interface Tutorial | Syntax & Usage Explained Clearly",
+      "url": "https://www.youtube.com/watch?v=idFPPmcwpiY",
+      "by": "ALL ABOUT VLSI",
+      "free": true,
+      "level": "core",
+      "note": "Learn to bundle related signals into an interface when wiring up a testbench."
+    },
+    {
+      "kind": "video",
+      "title": "Modports in SystemVerilog Explained | Tasks & Functions Usage in Modports with Example",
+      "url": "https://www.youtube.com/watch?v=yC9TJMaxECo",
+      "by": "ALL ABOUT VLSI",
+      "free": true,
+      "level": "advanced",
+      "note": "Study how modports expose tasks and functions after writing a basic interface."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to SystemVerilog Assertions (SVA) | Learn Assertions from Scratch",
+      "url": "https://www.youtube.com/watch?v=GsZO6WUCzJY",
+      "by": "ALL ABOUT VLSI",
+      "free": true,
+      "level": "advanced",
+      "note": "Begin writing assertions when simulation traces alone make a temporal requirement hard to check."
+    }
+  ],
+  "lang:typescript": [
+    {
+      "kind": "course",
+      "title": "The TypeScript Handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "by": "TypeScript team",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the chapters on inference and narrowing when adding types to JavaScript."
+    },
+    {
+      "kind": "course",
+      "title": "TypeScript exercises",
+      "url": "https://typescript-exercises.github.io/",
+      "by": "TypeScript Exercises contributors",
+      "free": true,
+      "level": "core",
+      "note": "Complete progressively harder type annotations and generic functions in the browser."
+    },
+    {
+      "kind": "course",
+      "title": "Type Challenges",
+      "url": "https://github.com/type-challenges/type-challenges",
+      "by": "Type Challenges contributors",
+      "free": true,
+      "level": "advanced",
+      "note": "Implement type-level utilities after learning conditional and mapped types."
+    },
+    {
+      "kind": "video",
+      "title": "Learn TypeScript – Full Tutorial",
+      "url": "https://www.youtube.com/watch?v=30LWjhZzg50",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the full tutorial when moving from JavaScript to annotated code."
+    },
+    {
+      "kind": "video",
+      "title": "TypeScript's Utility Types... Blazing fast",
+      "url": "https://www.youtube.com/watch?v=EU0TB_8KHpY",
+      "by": "Matt Pocock",
+      "free": true,
+      "level": "core",
+      "note": "Review built-in utility types when deriving a new type from an existing one."
+    },
+    {
+      "kind": "video",
+      "title": "Generics: The most intimidating TypeScript feature",
+      "url": "https://www.youtube.com/watch?v=dLPgQRbVquo",
+      "by": "Matt Pocock",
+      "free": true,
+      "level": "core",
+      "note": "Study how a generic parameter can preserve the relationship between inputs and outputs."
+    },
+    {
+      "kind": "video",
+      "title": "6 TypeScript tips to turn you into a WIZARD",
+      "url": "https://www.youtube.com/watch?v=lraHlXpuhKs",
+      "by": "Matt Pocock",
+      "free": true,
+      "level": "advanced",
+      "note": "Try the TypeScript tips after becoming comfortable with ordinary function signatures."
+    }
+  ],
+  "lang:verilog": [
+    {
+      "kind": "course",
+      "title": "HDLBits",
+      "url": "https://hdlbits.01xz.net/wiki/Main_Page",
+      "by": "HDLBits",
+      "free": true,
+      "level": "core",
+      "note": "Submit small Verilog modules and inspect simulation feedback as you practice RTL."
+    },
+    {
+      "kind": "course",
+      "title": "Verilog Tutorial",
+      "url": "https://www.chipverify.com/verilog/verilog-tutorial",
+      "by": "ChipVerify",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with modules and signals before describing combinational and sequential logic."
+    },
+    {
+      "kind": "course",
+      "title": "Verilog, Formal Verification and Verilator Beginner’s Tutorial",
+      "url": "https://zipcpu.com/tutorial/",
+      "by": "ZipCPU",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the logic design and verification lessons when progressing to a larger FPGA project."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to Verilog HDL",
+      "url": "https://www.youtube.com/watch?v=7rM6CJSIIJw",
+      "by": "VLSI Simplified",
+      "free": true,
+      "level": "foundation",
+      "note": "Learn how Verilog describes a circuit before writing a module."
+    },
+    {
+      "kind": "video",
+      "title": "FPGA Design Tutorial (Verilog, Simulation, Implementation) - Phil's Lab #109",
+      "url": "https://www.youtube.com/watch?v=msXKWn24TN4",
+      "by": "Phil's Lab",
+      "free": true,
+      "level": "core",
+      "note": "Simulate an LED blinker and follow the bitstream onto the board when taking your first design into hardware."
+    },
+    {
+      "kind": "video",
+      "title": "Lecture 11: Verilog Procedural Assignments | Blocking vs Non-Blocking | Timing Control",
+      "url": "https://www.youtube.com/watch?v=Fg761QGXUwU",
+      "by": "Maharshi Sanand Yadav T",
+      "free": true,
+      "level": "core",
+      "note": "Compare assignment timing when a simulation produces an unexpected signal value."
+    },
+    {
+      "kind": "video",
+      "title": "Live FPGA Coding - State Machine in Verilog - Use a Keypad to unlock a safe",
+      "url": "https://www.youtube.com/watch?v=fnPB4bBUZx8",
+      "by": "nandland",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the keypad project when you are ready to turn a state diagram into RTL."
+    }
+  ],
+  "lang:vhdl": [
+    {
+      "kind": "course",
+      "title": "Basic VHDL tutorials",
+      "url": "https://vhdlwhiz.com/basic-vhdl-tutorials/",
+      "by": "VHDLwhiz",
+      "free": true,
+      "level": "foundation",
+      "note": "Run the small simulations as you learn signals, processes and clocked logic."
+    },
+    {
+      "kind": "course",
+      "title": "VHDL Tutorial",
+      "url": "https://nandland.com/learn-vhdl/",
+      "by": "Nandland",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the introductory circuit examples while learning how VHDL maps to hardware."
+    },
+    {
+      "kind": "course",
+      "title": "VUnit user guide",
+      "url": "https://vunit.github.io/user_guide.html",
+      "by": "VUnit project",
+      "free": true,
+      "level": "advanced",
+      "note": "Set up repeatable simulation tests once you can write a VHDL testbench."
+    },
+    {
+      "kind": "video",
+      "title": "Complete VHDL Course | Zero to Advanced | One Video (Full Course) + FPGA + Project",
+      "url": "https://www.youtube.com/watch?v=ojF3Q0FfSj0",
+      "by": "Learn And Grow Community",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the VHDL course from language basics into an FPGA project."
+    },
+    {
+      "kind": "video",
+      "title": "22 - Full FPGA Course ~ VHDL Syntax - Entity & Architecture | Course 04",
+      "url": "https://www.youtube.com/watch?v=Iz9_miWhBKQ",
+      "by": "Learn And Grow Community",
+      "free": true,
+      "level": "foundation",
+      "note": "Learn how an entity and its architecture separate a circuit’s ports from its behavior."
+    },
+    {
+      "kind": "video",
+      "title": "How to create a Finite-State Machine in VHDL",
+      "url": "https://www.youtube.com/watch?v=E-qEnSp1aCk",
+      "by": "VHDLwhiz.com",
+      "free": true,
+      "level": "core",
+      "note": "Practice describing a finite-state machine after learning clocked processes."
+    },
+    {
+      "kind": "video",
+      "title": "Self-checking testbench in VHDL",
+      "url": "https://www.youtube.com/watch?v=3K2KLmjrjqQ",
+      "by": "VHDLwhiz.com",
+      "free": true,
+      "level": "advanced",
+      "note": "Build checks into a testbench when inspecting waveforms by eye becomes repetitive."
+    }
+  ],
+  "lang:visual-basic": [
+    {
+      "kind": "course",
+      "title": "Get started with Visual Basic",
+      "url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/getting-started/",
+      "by": "Microsoft Learn",
+      "free": true,
+      "level": "foundation",
+      "note": "Create a first Visual Basic project and try the compiler and development tools."
+    },
+    {
+      "kind": "course",
+      "title": "Walkthrough: Defining Classes",
+      "url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/programming-guide/language-features/objects-and-classes/walkthrough-defining-classes",
+      "by": "Microsoft Learn",
+      "free": true,
+      "level": "core",
+      "note": "Implement a class with properties and methods after learning basic VB syntax."
+    },
+    {
+      "kind": "course",
+      "title": "Visual Basic practice track",
+      "url": "https://exercism.org/tracks/vbnet",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Use test cases to practice writing small functions in Visual Basic .NET."
+    },
+    {
+      "kind": "video",
+      "title": "Visual Basic (VB.NET) – Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=HFWQdGn5DaU",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Begin with sequence, selection and iteration in a Visual Basic program."
+    },
+    {
+      "kind": "video",
+      "title": "Object Oriented Programming 1 - Classes and Objects",
+      "url": "https://www.youtube.com/watch?v=tJ7C50l1aEQ",
+      "by": "Computer Science Lessons",
+      "free": true,
+      "level": "core",
+      "note": "Learn the distinction between a class and an instance before declaring your own types."
+    },
+    {
+      "kind": "video",
+      "title": "VB.NET Tutorial For Beginners - Creating Classes (Visual Basic Programming)",
+      "url": "https://www.youtube.com/watch?v=4iMS3Y0yei8",
+      "by": "VB Toolbox",
+      "free": true,
+      "level": "core",
+      "note": "Follow the implementation to create and use a class in VB.NET."
+    },
+    {
+      "kind": "video",
+      "title": "VB.NET Tutorial - List Collections - Adding, Retrieving, and Removing Data (Visual Basic .NET)",
+      "url": "https://www.youtube.com/watch?v=-6Z3yeaZlkU",
+      "by": "VB Toolbox",
+      "free": true,
+      "level": "core",
+      "note": "Practice adding and retrieving items when a program needs a variable-length collection."
+    }
+  ],
+  "lang:webassembly": [
+    {
+      "kind": "course",
+      "title": "Understanding the text format",
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Understanding_the_text_format",
+      "by": "MDN contributors",
+      "free": true,
+      "level": "core",
+      "note": "Write a small WAT module to see how stack instructions and exports fit together."
+    },
+    {
+      "kind": "course",
+      "title": "Using the WebAssembly JavaScript API",
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Using_the_JavaScript_API",
+      "by": "MDN contributors",
+      "free": true,
+      "level": "foundation",
+      "note": "Load and instantiate a module when first connecting WebAssembly to a web page."
+    },
+    {
+      "kind": "course",
+      "title": "The WebAssembly Component Model",
+      "url": "https://component-model.bytecodealliance.org/",
+      "by": "Bytecode Alliance",
+      "free": true,
+      "level": "advanced",
+      "note": "Work through component interfaces when separate WebAssembly modules need to interoperate."
+    },
+    {
+      "kind": "video",
+      "title": "WebAssembly Introduction - Getting Started with Wasm",
+      "url": "https://www.youtube.com/watch?v=dqhJU772ckM",
+      "by": "Caleb Curry",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the introductory examples when running a first WebAssembly module."
+    },
+    {
+      "kind": "video",
+      "title": "Lin Clark: A Cartoon Intro to WebAssembly | JSConf EU",
+      "url": "https://www.youtube.com/watch?v=HktWin_LPf4",
+      "by": "JSConf",
+      "free": true,
+      "level": "foundation",
+      "note": "Use Lin Clark’s diagrams to understand where WebAssembly fits into a browser."
+    },
+    {
+      "kind": "video",
+      "title": "WebAssembly Text format (WAT) introduction tutorial",
+      "url": "https://www.youtube.com/watch?v=UqUHxs_yCao",
+      "by": "Rick Battagline",
+      "free": true,
+      "level": "core",
+      "note": "Read the WAT examples when you want to inspect a module below the source-language level."
+    },
+    {
+      "kind": "video",
+      "title": "A Cartoon Quest: New Adventures for WebAssembly • Lin Clark • GOTO 2018",
+      "url": "https://www.youtube.com/watch?v=rZB9Er8aq4s",
+      "by": "GOTO Conferences",
+      "free": true,
+      "level": "advanced",
+      "note": "Explore WebAssembly’s design directions in this historical conference talk after learning the execution model."
+    }
+  ],
+  "lang:x86-assembly": [
+    {
+      "kind": "course",
+      "title": "NASM Tutorial",
+      "url": "https://cs.lmu.edu/~ray/notes/nasmtutorial/",
+      "by": "Ray Toal",
+      "free": true,
+      "level": "foundation",
+      "note": "Assemble small x86-64 programs while learning registers, instructions and calls."
+    },
+    {
+      "kind": "course",
+      "title": "x86-64 Assembly practice track",
+      "url": "https://exercism.org/tracks/x86-64-assembly",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Implement routines against tests to check your register use and argument handling."
+    },
+    {
+      "kind": "course",
+      "title": "Guide to x86 Assembly",
+      "url": "https://www.cs.virginia.edu/~evans/cs216/guides/x86.html",
+      "by": "University of Virginia",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the 32-bit examples to practice addressing modes and the C calling convention."
+    },
+    {
+      "kind": "video",
+      "title": "Intro to x86 Assembly Language (Part 1)",
+      "url": "https://www.youtube.com/watch?v=wLXIWKUWpSs",
+      "by": "Davy Wybiral",
+      "free": true,
+      "level": "foundation",
+      "note": "Start with the architecture overview before working through assembly examples."
+    },
+    {
+      "kind": "video",
+      "title": "Learn 'Hello World' in Assembly | Tutorial for Beginners | x86-64 Assembly Course",
+      "url": "https://www.youtube.com/watch?v=ivaZ-amyA74",
+      "by": "Mxy",
+      "free": true,
+      "level": "foundation",
+      "note": "Assemble a first x86-64 program and follow how it produces output."
+    },
+    {
+      "kind": "video",
+      "title": "x86-64 Assembly Programming: Registers, Calling Conventions, and Loops",
+      "url": "https://www.youtube.com/watch?v=V_ig_VVmsBc",
+      "by": "David Broman",
+      "free": true,
+      "level": "core",
+      "note": "Trace register values through a loop when learning how instructions implement control flow."
+    },
+    {
+      "kind": "video",
+      "title": "14. x86-64 Assembly Programming - Part 1 | Microprocessor Programming",
+      "url": "https://www.youtube.com/watch?v=Szt3-zrurv0",
+      "by": "Алексей Малов",
+      "free": true,
+      "level": "advanced",
+      "note": "Study argument registers and stack alignment before calling assembly routines from another language."
+    }
+  ],
+  "lang:zig": [
+    {
+      "kind": "course",
+      "title": "Learning Zig",
+      "url": "https://www.openmymind.net/learning_zig/",
+      "by": "Karl Seguin",
+      "free": true,
+      "level": "foundation",
+      "note": "Use the worked examples to learn slices, errors and explicit allocation."
+    },
+    {
+      "kind": "course",
+      "title": "Zig practice track",
+      "url": "https://exercism.org/tracks/zig",
+      "by": "Exercism",
+      "free": true,
+      "level": "core",
+      "note": "Use the exercises to apply slices, loops and error handling in small programs."
+    },
+    {
+      "kind": "course",
+      "title": "Zig Build System",
+      "url": "https://ziglang.org/learn/build-system/",
+      "by": "Zig Software Foundation",
+      "free": true,
+      "level": "advanced",
+      "note": "Follow the build examples when a project needs multiple artifacts or build steps."
+    },
+    {
+      "kind": "video",
+      "title": "Zig in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=kxT8-C1vmd4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Get a short introduction to Zig’s design before installing the toolchain."
+    },
+    {
+      "kind": "video",
+      "title": "Zig Bytes 0x00: Getting Started",
+      "url": "https://www.youtube.com/watch?v=Szd9pttSCf0",
+      "by": "Zig Is Great",
+      "free": true,
+      "level": "foundation",
+      "note": "Follow the setup and first steps when starting a Zig project."
+    },
+    {
+      "kind": "video",
+      "title": "Zig for Beginners | Programming Basics",
+      "url": "https://www.youtube.com/watch?v=muH6v7rpXaE",
+      "by": "Code Guild",
+      "free": true,
+      "level": "foundation",
+      "note": "Work through basic Zig programming constructs before attempting memory management."
+    },
+    {
+      "kind": "video",
+      "title": "Zig Master: Introduction to Allocators",
+      "url": "https://www.youtube.com/watch?v=YTcRv_BNPzA",
+      "by": "Dude the Builder",
+      "free": true,
+      "level": "core",
+      "note": "Learn how allocator choices enter a Zig program when it needs dynamic storage."
+    }
+  ]
+}

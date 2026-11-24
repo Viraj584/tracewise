@@ -4,6 +4,8 @@ import type { ProjectIdea, Resource, Stage, VisualId } from '@/content/schema'
 import { Instrument } from './Instrument'
 import { StageList, StageRail } from './Curriculum'
 import { ProjectList, ResourceList } from './Projects'
+import { MediaShelf } from './MediaShelf'
+import { mediaFor } from '@/content/media'
 
 /** Shared three-column study layout: stage rail | lessons | instrument. */
 export function CurriculumLayout({
@@ -27,6 +29,7 @@ export function CurriculumLayout({
   aside?: ReactNode
   extraTabs?: { id: string; label: string; content: ReactNode }[]
 }) {
+  const media = mediaFor(scope).length
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       {header}
@@ -39,7 +42,8 @@ export function CurriculumLayout({
               {t.label}
             </TabsTrigger>
           ))}
-          <TabsTrigger value="resources">Books and resources</TabsTrigger>
+          {media > 0 && <TabsTrigger value="media">Courses and videos ({media})</TabsTrigger>}
+          <TabsTrigger value="resources">Books and docs</TabsTrigger>
         </TabsList>
 
         <TabsContent value="curriculum" className="pt-8">
@@ -68,6 +72,11 @@ export function CurriculumLayout({
             {t.content}
           </TabsContent>
         ))}
+        {media > 0 && (
+          <TabsContent value="media" className="pt-8">
+            <MediaShelf mediaKey={scope} />
+          </TabsContent>
+        )}
         <TabsContent value="resources" className="pt-6">
           <ResourceList items={resources} />
         </TabsContent>

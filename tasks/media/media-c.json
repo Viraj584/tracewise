@@ -1,0 +1,2243 @@
+{
+  "roadmap:ai-engineering": [
+    {
+      "kind": "course",
+      "title": "Hugging Face LLM Course",
+      "url": "https://huggingface.co/learn/nlp-course/",
+      "by": "Hugging Face",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on curriculum covering transformers, tokenization, fine-tuning, and evaluation with PyTorch and Hugging Face tooling."
+    },
+    {
+      "kind": "course",
+      "title": "DeepLearning.AI Short Courses",
+      "url": "https://www.deeplearning.ai/short-courses/",
+      "by": "DeepLearning.AI",
+      "free": true,
+      "level": "foundation",
+      "note": "Focused 1-to-2-hour developer courses on prompt engineering, RAG, structured outputs, evals, and agentic workflows."
+    },
+    {
+      "kind": "course",
+      "title": "Full Stack Deep Learning LLM Bootcamp",
+      "url": "https://fullstackdeeplearning.com/",
+      "by": "Full Stack Deep Learning",
+      "free": true,
+      "level": "advanced",
+      "note": "Production-oriented course on shipping LLM applications, UX patterns, evaluation harnesses, and operational reliability."
+    },
+    {
+      "kind": "course",
+      "title": "Anthropic Academy",
+      "url": "https://academy.claude.com/",
+      "by": "Anthropic",
+      "free": true,
+      "level": "core",
+      "note": "Official interactive courses on prompting, tool use, retrieval architectures, and building reliable agents with APIs."
+    },
+    {
+      "kind": "video",
+      "title": "[1hr Talk] Intro to Large Language Models",
+      "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+      "by": "Andrej Karpathy",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear one-hour mental model of how LLMs are trained, fine-tuned, secured, and deployed; watch before writing your first wrapper."
+    },
+    {
+      "kind": "video",
+      "title": "Deep Dive into LLMs like ChatGPT",
+      "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+      "by": "Andrej Karpathy",
+      "free": true,
+      "level": "core",
+      "note": "Three-and-a-half-hour walkthrough of pretraining, tokenization, hallucinations, tool use, and reinforcement learning for reasoning."
+    },
+    {
+      "kind": "video",
+      "title": "Learn RAG from Scratch – Python AI Tutorial",
+      "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Practical code-along covering indexing, chunking, query translation, routing, and retrieval evaluation."
+    },
+    {
+      "kind": "video",
+      "title": "Attention in transformers, step-by-step",
+      "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+      "by": "3Blue1Brown",
+      "free": true,
+      "level": "core",
+      "note": "Visual breakdown of queries, keys, values, and multi-head attention to ground your intuition on context windows and inference cost."
+    },
+    {
+      "kind": "video",
+      "title": "Let's build GPT: from scratch, in code, spelled out",
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "by": "Andrej Karpathy",
+      "free": true,
+      "level": "advanced",
+      "note": "Line-by-line PyTorch implementation of a decoder-only transformer for engineers who want zero magic under the API."
+    }
+  ],
+  "roadmap:backend": [
+    {
+      "kind": "course",
+      "title": "Back-End Development and APIs",
+      "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis",
+      "by": "freeCodeCamp",
+      "free": true,
+      "level": "foundation",
+      "note": "Project-based introduction to building HTTP services, routing, persistence, and microservice endpoints."
+    },
+    {
+      "kind": "course",
+      "title": "Boot.dev Back-end Developer Path",
+      "url": "https://www.boot.dev/tracks/backend",
+      "by": "Boot.dev",
+      "free": false,
+      "level": "core",
+      "note": "Structured paid track using Python and Go to teach HTTP clients, servers, SQL, auth, and backend architecture."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.5840 (6.824) Distributed Systems",
+      "url": "https://pdos.csail.mit.edu/6.5840/schedule.html",
+      "by": "MIT CSAIL",
+      "free": true,
+      "level": "expert",
+      "note": "Graduate course with Go labs on MapReduce, Raft consensus, fault-tolerant key-value stores, and sharding."
+    },
+    {
+      "kind": "course",
+      "title": "The Odin Project: NodeJS Path",
+      "url": "https://www.theodinproject.com/paths/full-stack-javascript",
+      "by": "The Odin Project",
+      "free": true,
+      "level": "core",
+      "note": "Self-paced project curriculum covering Express, relational databases, authentication, and REST API testing."
+    },
+    {
+      "kind": "video",
+      "title": "APIs for Beginners - How to use an API",
+      "url": "https://www.youtube.com/watch?v=WXsD0ZgxjRw",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Full beginner walkthrough of HTTP requests, status codes, headers, authentication, and calling APIs from code."
+    },
+    {
+      "kind": "video",
+      "title": "RESTful APIs in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=-MTSQjw5DrM",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Rapid overview of resource naming, statelessness, HTTP verbs, and REST conventions."
+    },
+    {
+      "kind": "video",
+      "title": "System Design for Beginners Course",
+      "url": "https://www.youtube.com/watch?v=m8IjhkkivEA",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Accessible introduction to load balancing, caching, sharding, queues, and designing scalable backend services."
+    },
+    {
+      "kind": "video",
+      "title": "MIT 6.824 Distributed Systems — Lecture 1: Introduction",
+      "url": "https://www.youtube.com/watch?v=cQP8WApzIQQ",
+      "by": "MIT 6.824 Distributed Systems",
+      "free": true,
+      "level": "expert",
+      "note": "Robert Morris introduces distributed systems tradeoffs, fault tolerance, consistency, and MapReduce."
+    },
+    {
+      "kind": "video",
+      "title": "How to Become a Good Backend Engineer (Fundamentals)",
+      "url": "https://www.youtube.com/watch?v=zgkeoLs_cGg",
+      "by": "Hussein Nasser",
+      "free": true,
+      "level": "advanced",
+      "note": "First-principles talk on sockets, protocols, reverse proxies, and database internals that separate senior backend engineers."
+    }
+  ],
+  "roadmap:blockchain": [
+    {
+      "kind": "course",
+      "title": "Cyfrin Updraft",
+      "url": "https://updraft.cyfrin.io/",
+      "by": "Cyfrin",
+      "free": true,
+      "level": "core",
+      "note": "Comprehensive free curriculum covering blockchain basics, Solidity, Foundry testing, DeFi mechanics, and smart contract security."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 15.S12 Blockchain and Money",
+      "url": "https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "foundation",
+      "note": "University course examining cryptography, consensus, ledger economics, and financial system architecture."
+    },
+    {
+      "kind": "course",
+      "title": "CryptoZombies",
+      "url": "https://cryptozombies.io/",
+      "by": "Loom Network",
+      "free": true,
+      "level": "foundation",
+      "note": "Interactive browser coding tutorial that teaches Solidity syntax, storage layout, and contract interactions step by step."
+    },
+    {
+      "kind": "course",
+      "title": "Alchemy University",
+      "url": "https://www.alchemy.com/university",
+      "by": "Alchemy",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on developer bootcamps on Ethereum cryptography, Merkle trees, EVM state, and full-stack dApp integration."
+    },
+    {
+      "kind": "video",
+      "title": "But how does bitcoin actually work?",
+      "url": "https://www.youtube.com/watch?v=bBC-nXj3Ng4",
+      "by": "3Blue1Brown",
+      "free": true,
+      "level": "foundation",
+      "note": "Best visual explanation of cryptographic signatures, hash chains, proof-of-work, and distributed consensus."
+    },
+    {
+      "kind": "video",
+      "title": "Bitcoin in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=yubqeWD8VHY",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick orientation to ledgers, public-key wallets, blocks, and proof-of-work in under two minutes."
+    },
+    {
+      "kind": "video",
+      "title": "Solidity, Blockchain, and Smart Contract Course – Beginner to Expert",
+      "url": "https://www.youtube.com/watch?v=M576WGiDBdQ",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Sixteen-hour project-driven smart contract course by Patrick Collins covering Solidity, testing, oracles, and DeFi."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 15.S12 Blockchain and Money, Fall 2018",
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63UUkfL0onkxF6MYgVa04Fn",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Complete 24-lecture MIT series analyzing consensus protocols, cryptographic primitives, and protocol tradeoffs."
+    },
+    {
+      "kind": "video",
+      "title": "Public Key Cryptography - Computerphile",
+      "url": "https://www.youtube.com/watch?v=GSIDS_lvRv4",
+      "by": "Computerphile",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear explanation of asymmetric keys and signing mechanics that underpin wallet ownership and transaction verification."
+    }
+  ],
+  "roadmap:cloud": [
+    {
+      "kind": "course",
+      "title": "AWS Skill Builder",
+      "url": "https://skillbuilder.aws/",
+      "by": "Amazon Web Services",
+      "free": true,
+      "level": "core",
+      "note": "Official AWS digital training hub with free foundational and Solutions Architect learning plans alongside paid labs."
+    },
+    {
+      "kind": "course",
+      "title": "The Cloud Resume Challenge",
+      "url": "https://cloudresumechallenge.dev/",
+      "by": "Forrest Brazeal",
+      "free": false,
+      "level": "core",
+      "note": "Hands-on capstone specification spanning static hosting, DNS, HTTPS, serverless APIs, IaC, and CI/CD across AWS, Azure, or GCP."
+    },
+    {
+      "kind": "course",
+      "title": "Microsoft Learn: Azure Solutions Architect",
+      "url": "https://learn.microsoft.com/en-us/training/certifications/azure-solutions-architect/",
+      "by": "Microsoft Learn",
+      "free": true,
+      "level": "advanced",
+      "note": "Free self-paced modules covering cloud identity, governance, hybrid networking, storage tiers, and disaster recovery."
+    },
+    {
+      "kind": "course",
+      "title": "Google Cloud Skills Boost",
+      "url": "https://www.cloudskillsboost.google/",
+      "by": "Google Cloud",
+      "free": false,
+      "level": "core",
+      "note": "Role-based cloud architecture paths with guided sandbox labs for IAM, VPC design, GKE, and multi-region resilience."
+    },
+    {
+      "kind": "video",
+      "title": "AWS Certified Cloud Practitioner Certification Course",
+      "url": "https://www.youtube.com/watch?v=3hLmDS179YE",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Complete beginner course by Andrew Brown explaining regions, IAM, billing, compute, networking, and core AWS services."
+    },
+    {
+      "kind": "video",
+      "title": "AWS Certified Solutions Architect – Associate Course",
+      "url": "https://www.youtube.com/watch?v=Ia-UEYYR44s",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Full architecture course covering VPC subnets, high availability, storage patterns, and well-architected design tradeoffs."
+    },
+    {
+      "kind": "video",
+      "title": "AWS for the Haters in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=ZzI9JE0i6Lc",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast, honest overview of AWS core primitives, naming quirks, and cloud pricing pitfalls."
+    },
+    {
+      "kind": "video",
+      "title": "Top 50+ AWS Services Explained in 10 Minutes",
+      "url": "https://www.youtube.com/watch?v=EPsXz3S3sNg",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Rapid mental map of compute, storage, database, networking, and messaging services before diving into specifics."
+    },
+    {
+      "kind": "video",
+      "title": "Cloud Architecture Explained Simply",
+      "url": "https://www.youtube.com/watch?v=F_YqN-Zq15A",
+      "by": "TechWorld with Nana",
+      "free": true,
+      "level": "core",
+      "note": "Practical walkthrough of how load balancers, private subnets, databases, and scaling tiers fit together in production."
+    }
+  ],
+  "roadmap:compilers": [
+    {
+      "kind": "course",
+      "title": "Crafting Interpreters",
+      "url": "https://craftinginterpreters.com/",
+      "by": "Robert Nystrom",
+      "free": true,
+      "level": "foundation",
+      "note": "Free online book and project course that builds both a tree-walk interpreter in Java and a bytecode VM in C from scratch."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS143: Compilers",
+      "url": "https://web.stanford.edu/class/cs143/",
+      "by": "Stanford University",
+      "free": true,
+      "level": "core",
+      "note": "Classic undergraduate compiler course covering lexing, LL/LR parsing, semantic analysis, type checking, and code generation."
+    },
+    {
+      "kind": "course",
+      "title": "Cornell CS 6120: Advanced Compilers",
+      "url": "https://www.cs.cornell.edu/~asampson/teaching/cs6120/",
+      "by": "Cornell University",
+      "free": true,
+      "level": "expert",
+      "note": "Self-guided graduate compiler course by Adrian Sampson focusing on IR design, SSA form, dataflow analysis, and LLVM passes."
+    },
+    {
+      "kind": "course",
+      "title": "LLVM Kaleidoscope Tutorial",
+      "url": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/",
+      "by": "LLVM Project",
+      "free": true,
+      "level": "advanced",
+      "note": "Official hands-on tutorial for building a language frontend that emits LLVM IR, runs optimization passes, and JIT-compiles code."
+    },
+    {
+      "kind": "video",
+      "title": "Assembly Language in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=KMxo3T_MTvY",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick refresher on registers, instructions, and machine code — the target every native compiler backend lowers to."
+    },
+    {
+      "kind": "video",
+      "title": "Parsing Explained",
+      "url": "https://www.youtube.com/watch?v=sS3kroBtEX4",
+      "by": "Computerphile",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear conceptual introduction to grammars, syntax trees, and how parsers turn token streams into structure."
+    },
+    {
+      "kind": "video",
+      "title": "This Simple Algorithm Powers Real Interpreters: Pratt Parsing",
+      "url": "https://www.youtube.com/watch?v=MiLs5PlxqGE",
+      "by": "Core Dumped",
+      "free": true,
+      "level": "core",
+      "note": "Visual walkthrough of top-down operator precedence parsing used in real production compiler frontends."
+    },
+    {
+      "kind": "video",
+      "title": "Just In Time (JIT) Compilers",
+      "url": "https://www.youtube.com/watch?v=alH_AbtkSa8",
+      "by": "Computerphile",
+      "free": true,
+      "level": "advanced",
+      "note": "Explains tiered compilation, runtime profiling, and dynamic code generation in modern VMs."
+    },
+    {
+      "kind": "video",
+      "title": "Introduction to LLVM",
+      "url": "https://www.youtube.com/watch?v=VKIv_Bkp4pk",
+      "by": "FOSDEM",
+      "free": true,
+      "level": "advanced",
+      "note": "Conference talk demonstrating LLVM IR, analysis passes, and building program instrumentation tools."
+    }
+  ],
+  "roadmap:cybersecurity-defensive": [
+    {
+      "kind": "course",
+      "title": "TryHackMe SOC Level 1 Learning Path",
+      "url": "https://tryhackme.com/path/outline/soclevel1",
+      "by": "TryHackMe",
+      "free": false,
+      "level": "core",
+      "note": "Guided browser labs covering SIEM triage, Windows/Linux log analysis, network traffic inspection, and MITRE ATT&CK."
+    },
+    {
+      "kind": "course",
+      "title": "Cisco Introduction to Cybersecurity",
+      "url": "https://www.netacad.com/courses/cybersecurity/introduction-to-cybersecurity",
+      "by": "Cisco Networking Academy",
+      "free": true,
+      "level": "foundation",
+      "note": "Free entry-level course introducing threat landscapes, security principles, and defensive operations."
+    },
+    {
+      "kind": "course",
+      "title": "LetsDefend SOC Analyst Training",
+      "url": "https://letsdefend.io/",
+      "by": "LetsDefend",
+      "free": false,
+      "level": "core",
+      "note": "Simulated SOC alert queue where you investigate realistic phishing, endpoint, and SIEM incidents with playbooks."
+    },
+    {
+      "kind": "course",
+      "title": "Blue Team Labs Online",
+      "url": "https://blueteamlabs.online/",
+      "by": "Security Blue Team",
+      "free": false,
+      "level": "advanced",
+      "note": "Hands-on DFIR, threat hunting, memory forensics, and incident investigation scenarios with free introductory labs."
+    },
+    {
+      "kind": "video",
+      "title": "Harvard CS50's Introduction to Cybersecurity – Full Course",
+      "url": "https://www.youtube.com/watch?v=9HOpanT0GRs",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Well-paced university introduction to securing accounts, data, systems, and software from first principles."
+    },
+    {
+      "kind": "playlist",
+      "title": "CompTIA SY0-701 Security+ Training Course",
+      "url": "https://www.youtube.com/playlist?list=PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv",
+      "by": "Professor Messer",
+      "free": true,
+      "level": "foundation",
+      "note": "Complete modular video series aligned with Security+ objectives covering architecture, security operations, and governance."
+    },
+    {
+      "kind": "video",
+      "title": "Fileless Malware Analysis & PowerShell Deobfuscation",
+      "url": "https://www.youtube.com/watch?v=LKR8cdfKeGw",
+      "by": "John Hammond",
+      "free": true,
+      "level": "advanced",
+      "note": "Practical blue-team investigation showing how responders dissect real obfuscated attacker payloads."
+    },
+    {
+      "kind": "video",
+      "title": "Transport Layer Security (TLS)",
+      "url": "https://www.youtube.com/watch?v=jW5o7k8HkCY",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Clear explanation of certificates, cipher negotiation, and transport encryption for defenders auditing network security."
+    },
+    {
+      "kind": "video",
+      "title": "Public Key Cryptography",
+      "url": "https://www.youtube.com/watch?v=GSIDS_lvRv4",
+      "by": "Computerphile",
+      "free": true,
+      "level": "foundation",
+      "note": "Accessible visual guide to asymmetric encryption and key exchange behind TLS, SSH, and code signing."
+    }
+  ],
+  "roadmap:cybersecurity-offensive": [
+    {
+      "kind": "course",
+      "title": "PortSwigger Web Security Academy",
+      "url": "https://portswigger.net/web-security",
+      "by": "PortSwigger",
+      "free": true,
+      "level": "core",
+      "note": "Industry-standard free interactive lab platform for mastering SQLi, XSS, SSRF, auth flaws, and web application testing."
+    },
+    {
+      "kind": "course",
+      "title": "pwn.college",
+      "url": "https://pwn.college/",
+      "by": "Arizona State University",
+      "free": true,
+      "level": "advanced",
+      "note": "University-grade hands-on dojo teaching Linux internals, reverse engineering, binary exploitation, and systems security."
+    },
+    {
+      "kind": "course",
+      "title": "OverTheWire Wargames",
+      "url": "https://overthewire.org/wargames/",
+      "by": "OverTheWire",
+      "free": true,
+      "level": "foundation",
+      "note": "Classic progressive SSH challenges starting with Bandit to build Linux fluency, scripting, and basic exploitation habits."
+    },
+    {
+      "kind": "course",
+      "title": "Hack The Box Academy",
+      "url": "https://academy.hackthebox.com",
+      "by": "Hack The Box",
+      "free": false,
+      "level": "core",
+      "note": "Structured offensive security modules covering enumeration, Active Directory, pivoting, and reporting methodology."
+    },
+    {
+      "kind": "video",
+      "title": "Full Ethical Hacking Course - Network Penetration Testing for Beginners",
+      "url": "https://www.youtube.com/watch?v=3Kq1MIfTWCE",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Fifteen-hour practical penetration testing course by Heath Adams covering recon, scanning, exploitation, and reporting."
+    },
+    {
+      "kind": "video",
+      "title": "Web Application Ethical Hacking – Penetration Testing Course",
+      "url": "https://www.youtube.com/watch?v=kfQcVPxTNtw",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on walkthrough of web attack surfaces, proxy tooling, and methodical testing against authorized targets."
+    },
+    {
+      "kind": "playlist",
+      "title": "Binary Exploitation / Memory Corruption",
+      "url": "https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN",
+      "by": "LiveOverflow",
+      "free": true,
+      "level": "advanced",
+      "note": "Clear, first-principles series on assembly, debuggers, stack frames, memory corruption, and exploit mitigations."
+    },
+    {
+      "kind": "video",
+      "title": "Hacking Websites with SQL Injection",
+      "url": "https://www.youtube.com/watch?v=_jKylhJtPmI",
+      "by": "Computerphile",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise demonstration of how unsanitized query concatenation leads to injection and how parameterized queries prevent it."
+    },
+    {
+      "kind": "video",
+      "title": "Running a Buffer Overflow Attack",
+      "url": "https://www.youtube.com/watch?v=1S22wxTj1ss",
+      "by": "Computerphile",
+      "free": true,
+      "level": "core",
+      "note": "Step-by-step visualization of stack overwriting and control-flow hijacking in unsafe C code."
+    }
+  ],
+  "roadmap:data-engineering": [
+    {
+      "kind": "course",
+      "title": "Data Engineering Zoomcamp",
+      "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+      "by": "DataTalks.Club",
+      "free": true,
+      "level": "core",
+      "note": "End-to-end open curriculum covering Docker, Terraform, orchestration, data warehouses, dbt, Spark, and Kafka streaming."
+    },
+    {
+      "kind": "course",
+      "title": "dbt Fundamentals",
+      "url": "https://www.getdbt.com/learn/courses/dbt-fundamentals",
+      "by": "dbt Labs",
+      "free": true,
+      "level": "core",
+      "note": "Free official course teaching SQL transformation modeling, modular DAGs, data tests, and lineage documentation."
+    },
+    {
+      "kind": "course",
+      "title": "DeepLearning.AI Data Engineering Professional Certificate",
+      "url": "https://www.coursera.org/professional-certificates/data-engineering-deeplearning-ai",
+      "by": "DeepLearning.AI / Coursera",
+      "free": true,
+      "level": "foundation",
+      "note": "Auditable specialization by Joe Reis covering the data engineering lifecycle, storage architecture, ingestion, and modeling."
+    },
+    {
+      "kind": "course",
+      "title": "Astronomer Academy (Apache Airflow)",
+      "url": "https://www.astronomer.io/certification/",
+      "by": "Astronomer",
+      "free": true,
+      "level": "core",
+      "note": "Free learning paths for building idempotent DAGs, scheduling, backfills, and operating Apache Airflow in production."
+    },
+    {
+      "kind": "playlist",
+      "title": "Data Engineering Zoomcamp",
+      "url": "https://www.youtube.com/playlist?list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb",
+      "by": "DataTalksClub",
+      "free": true,
+      "level": "core",
+      "note": "Full lecture series accompanying the Zoomcamp with hands-on walkthroughs of ingestion, warehouses, Spark, and Kafka."
+    },
+    {
+      "kind": "video",
+      "title": "Data Engineering Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=PHxyisKtLv0",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Single-video project walkthrough tying together Docker, Postgres, dbt, Airbyte, and Airflow orchestration."
+    },
+    {
+      "kind": "video",
+      "title": "Apache Kafka in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=uvb00oaa3k8",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick primer on distributed commit logs, topics, partitions, and event streaming architectures."
+    },
+    {
+      "kind": "video",
+      "title": "Apache Kafka Fundamentals You Should Know",
+      "url": "https://www.youtube.com/watch?v=Kz62Zgyxwdw",
+      "by": "ByteByteGo",
+      "free": true,
+      "level": "core",
+      "note": "Visual breakdown of brokers, consumer groups, offsets, and why Kafka sustains high-throughput event pipelines."
+    },
+    {
+      "kind": "video",
+      "title": "PySpark Tutorial",
+      "url": "https://www.youtube.com/watch?v=17jqXIPia2w",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on introduction to distributed DataFrames, transformations, and aggregations in Apache Spark with Python."
+    }
+  ],
+  "roadmap:data-science": [
+    {
+      "kind": "course",
+      "title": "UC Berkeley Data 8: Foundations of Data Science",
+      "url": "https://data8.org/",
+      "by": "UC Berkeley",
+      "free": true,
+      "level": "foundation",
+      "note": "Flagship introductory course uniting Python computation with statistical inference, hypothesis testing, and prediction."
+    },
+    {
+      "kind": "course",
+      "title": "Kaggle Learn",
+      "url": "https://www.kaggle.com/learn",
+      "by": "Kaggle",
+      "free": true,
+      "level": "foundation",
+      "note": "Bite-sized interactive notebook micro-courses on Pandas, SQL, data cleaning, feature engineering, and visualization."
+    },
+    {
+      "kind": "course",
+      "title": "freeCodeCamp Data Analysis with Python",
+      "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+      "by": "freeCodeCamp",
+      "free": true,
+      "level": "core",
+      "note": "Free certification curriculum with five graded analysis projects using NumPy, Pandas, Matplotlib, and Seaborn."
+    },
+    {
+      "kind": "course",
+      "title": "Harvard CS109: Data Science",
+      "url": "https://cs109.org/",
+      "by": "Harvard University",
+      "free": true,
+      "level": "advanced",
+      "note": "Open university syllabus, notebooks, and lectures spanning exploratory analysis, Bayesian modeling, and statistical learning."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Data Science Tutorial - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=ua-CiDNNj30",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Six-hour conceptual and practical foundation by Barton Poulson covering workflows, statistics, and data storytelling."
+    },
+    {
+      "kind": "video",
+      "title": "Data Analysis with Python - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=r-uOLxNrNk8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Hands-on tutorial using Jupyter, NumPy, and Pandas to clean, slice, and visualize real tabular datasets."
+    },
+    {
+      "kind": "playlist",
+      "title": "Statistics Fundamentals",
+      "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+      "by": "StatQuest with Josh Starmer",
+      "free": true,
+      "level": "core",
+      "note": "Crystal-clear visual explanations of p-values, confidence intervals, distributions, hypothesis tests, and linear models."
+    },
+    {
+      "kind": "playlist",
+      "title": "Essence of linear algebra",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+      "by": "3Blue1Brown",
+      "free": true,
+      "level": "core",
+      "note": "Geometric intuition for vectors, matrices, eigenvalues, and transformations that power PCA and regression."
+    },
+    {
+      "kind": "video",
+      "title": "A Gentle Introduction to Machine Learning",
+      "url": "https://www.youtube.com/watch?v=Gv9_4yMHFhI",
+      "by": "StatQuest with Josh Starmer",
+      "free": true,
+      "level": "foundation",
+      "note": "Short, intuitive framing of training vs. test sets, cross-validation, and the bias-variance tradeoff."
+    }
+  ],
+  "roadmap:databases": [
+    {
+      "kind": "course",
+      "title": "CMU 15-445/645: Intro to Database Systems",
+      "url": "https://15445.courses.cs.cmu.edu/",
+      "by": "Carnegie Mellon University",
+      "free": true,
+      "level": "advanced",
+      "note": "Gold-standard database internals course with slides, notes, and C++ storage engine projects on buffer pools, B+trees, and MVCC."
+    },
+    {
+      "kind": "course",
+      "title": "Use The Index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "by": "Markus Winand",
+      "free": true,
+      "level": "core",
+      "note": "Free deep-dive guide to B-tree indexing, execution plans, join strategies, and SQL query tuning for application developers."
+    },
+    {
+      "kind": "course",
+      "title": "Official PostgreSQL Tutorial",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "by": "PostgreSQL Global Development Group",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise official hands-on walkthrough of relational tables, joins, window functions, transactions, and views."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS145: Introduction to Databases (GitHub Archive)",
+      "url": "https://github.com/stanford-cs145",
+      "by": "Stanford University",
+      "free": true,
+      "level": "core",
+      "note": "Open course materials covering relational algebra, SQL modeling, normalization, transactions, and modern data systems."
+    },
+    {
+      "kind": "video",
+      "title": "SQL Tutorial - Full Database Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Four-hour beginner course teaching relational schema design, keys, joins, aggregations, and ER diagrams."
+    },
+    {
+      "kind": "video",
+      "title": "SQL Explained in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=zsjvFFKOm3c",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Rapid refresher on relational tables, foreign keys, and declarative SQL queries."
+    },
+    {
+      "kind": "playlist",
+      "title": "CMU Intro to Database Systems (15-445/645)",
+      "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjbohkNBWQs_otTrBTrjyohi",
+      "by": "CMU Database Group",
+      "free": true,
+      "level": "advanced",
+      "note": "Andy Pavlo's full university lectures on disk storage, buffer managers, B+trees, query optimizers, concurrency control, and WAL."
+    },
+    {
+      "kind": "video",
+      "title": "7 Database Paradigms",
+      "url": "https://www.youtube.com/watch?v=W2kALAHdHuE",
+      "by": "Fireship",
+      "free": true,
+      "level": "core",
+      "note": "Quick comparison of relational, key-value, wide-column, document, graph, and search engines and when each fits."
+    },
+    {
+      "kind": "video",
+      "title": "Database Indexing Explained (with PostgreSQL)",
+      "url": "https://www.youtube.com/watch?v=HnvKfd7OCv8",
+      "by": "Hussein Nasser",
+      "free": true,
+      "level": "core",
+      "note": "Practical deep dive using EXPLAIN ANALYZE to show how heap fetches, index scans, and composite indexes behave."
+    }
+  ],
+  "roadmap:devops": [
+    {
+      "kind": "course",
+      "title": "Linux Foundation: Introduction to Kubernetes (LFS158)",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-kubernetes/",
+      "by": "The Linux Foundation",
+      "free": true,
+      "level": "core",
+      "note": "Official free course explaining container orchestration architecture, pods, services, deployments, and cluster operations."
+    },
+    {
+      "kind": "course",
+      "title": "DevOps with Docker",
+      "url": "https://devopswithdocker.com/",
+      "by": "University of Helsinki",
+      "free": true,
+      "level": "foundation",
+      "note": "University open course with graded hands-on exercises on images, multi-stage builds, Docker Compose, and security."
+    },
+    {
+      "kind": "course",
+      "title": "KodeKloud DevOps Learning Paths",
+      "url": "https://kodekloud.com/collections/devops",
+      "by": "KodeKloud",
+      "free": false,
+      "level": "core",
+      "note": "Interactive browser lab platform widely used for mastering Linux, Docker, Terraform, Ansible, and Kubernetes certifications."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Foundation: Introduction to DevOps and SRE (LFS162)",
+      "url": "https://www.edx.org/learn/devops/the-linux-foundation-introduction-to-devops-and-site-reliability-engineering",
+      "by": "The Linux Foundation / edX",
+      "free": true,
+      "level": "foundation",
+      "note": "Auditable introductory course covering CI/CD culture, release automation, observability, and feedback loops."
+    },
+    {
+      "kind": "video",
+      "title": "Docker Tutorial for Beginners [Full Course]",
+      "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "by": "TechWorld with Nana",
+      "free": true,
+      "level": "foundation",
+      "note": "Three-hour practical course covering images, containers, Dockerfiles, Compose, networking, and registries."
+    },
+    {
+      "kind": "video",
+      "title": "Kubernetes Tutorial for Beginners [Full Course]",
+      "url": "https://www.youtube.com/watch?v=X48VuDVv0do",
+      "by": "TechWorld with Nana",
+      "free": true,
+      "level": "core",
+      "note": "Four-hour walkthrough of Kubernetes control plane architecture, manifests, ConfigMaps, Secrets, Ingress, and StatefulSets."
+    },
+    {
+      "kind": "video",
+      "title": "Docker in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast conceptual summary of containerization, image layers, and reproducible environments."
+    },
+    {
+      "kind": "video",
+      "title": "Kubernetes in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=PziYflu8cB8",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise overview of cluster nodes, pods, declarative desired state, and self-healing scheduling."
+    },
+    {
+      "kind": "video",
+      "title": "Terraform Course – Automate your AWS Cloud Infrastructure",
+      "url": "https://www.youtube.com/watch?v=SLB_c_ayRMo",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on Infrastructure as Code course covering HCL syntax, state management, modules, and safe plan/apply workflows."
+    }
+  ],
+  "roadmap:embedded-iot": [
+    {
+      "kind": "course",
+      "title": "UT Austin Embedded Systems – Shape The World",
+      "url": "https://www.edx.org/course/embedded-systems-shape-the-world-microcontroller-io",
+      "by": "University of Texas at Austin / edX",
+      "free": true,
+      "level": "foundation",
+      "note": "Classic auditable ARM Cortex-M lab course by Jonathan Valvano covering GPIO, interrupts, timers, and interfacing."
+    },
+    {
+      "kind": "course",
+      "title": "The Embedded Rust Book",
+      "url": "https://doc.rust-lang.org/embedded-book/",
+      "by": "Rust Embedded Working Group",
+      "free": true,
+      "level": "advanced",
+      "note": "Official free guide to no_std firmware, HAL abstractions, peripheral access crates, and memory-safe bare-metal concurrency."
+    },
+    {
+      "kind": "course",
+      "title": "Modern Embedded Systems Programming Course",
+      "url": "https://www.state-machine.com/embed",
+      "by": "Quantum Leaps",
+      "free": true,
+      "level": "core",
+      "note": "Companion notes and code for Miro Samek's bare-metal ARM course from registers and startup code to RTOS design."
+    },
+    {
+      "kind": "course",
+      "title": "FastBit Embedded Brain Academy",
+      "url": "https://fastbitlab.com/",
+      "by": "FastBit Embedded",
+      "free": false,
+      "level": "core",
+      "note": "Focused paid STM32 and ARM Cortex-M courses covering peripheral driver development, DMA, FreeRTOS, and embedded Linux."
+    },
+    {
+      "kind": "playlist",
+      "title": "Modern Embedded Systems Programming Course",
+      "url": "https://www.youtube.com/playlist?list=PLPW8O6W-1chwyTzI3BHwBLbGQoPFxPAPM",
+      "by": "Quantum Leaps",
+      "free": true,
+      "level": "core",
+      "note": "Step-by-step ARM Cortex-M series starting at binary and memory-mapped registers and building up to interrupts and RTOS kernels."
+    },
+    {
+      "kind": "playlist",
+      "title": "Introduction to RTOS",
+      "url": "https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz",
+      "by": "DigiKey",
+      "free": true,
+      "level": "advanced",
+      "note": "Shawn Hymel's hands-on FreeRTOS series on tasks, preemptive scheduling, queues, mutexes, deadlocks, and ISRs."
+    },
+    {
+      "kind": "video",
+      "title": "Arduino Course for Everybody",
+      "url": "https://www.youtube.com/watch?v=DPqiIzK97K0",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Beginner-friendly lab course introducing breadboards, basic circuits, PWM, sensors, and microcontroller I/O."
+    },
+    {
+      "kind": "video",
+      "title": "How a CPU works — 6502 / UART hardware series",
+      "url": "https://www.youtube.com/watch?v=kRlSFm519Bo",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Breadboard-level look at clocks, address buses, datasheets, and hardware interfacing with a real oscilloscope."
+    },
+    {
+      "kind": "video",
+      "title": "C in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=U3aXWizDbQ4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick orientation to pointers, manual memory, and why C remains the dominant language for firmware."
+    }
+  ],
+  "roadmap:frontend": [
+    {
+      "kind": "course",
+      "title": "The Odin Project",
+      "url": "https://www.theodinproject.com/",
+      "by": "The Odin Project",
+      "free": true,
+      "level": "foundation",
+      "note": "Project-driven open curriculum building real competence in HTML, CSS, JavaScript, Git, and React without hand-holding."
+    },
+    {
+      "kind": "course",
+      "title": "MDN Learn Web Development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn",
+      "by": "MDN Web Docs",
+      "free": true,
+      "level": "foundation",
+      "note": "Authoritative, standards-first guides to semantic HTML, CSS layout, JavaScript, forms, and web accessibility."
+    },
+    {
+      "kind": "course",
+      "title": "web.dev Learn Courses",
+      "url": "https://web.dev/learn",
+      "by": "Google Chrome Developers",
+      "free": true,
+      "level": "core",
+      "note": "Focused modular courses on modern CSS, responsive design, accessibility, Core Web Vitals, and browser performance."
+    },
+    {
+      "kind": "course",
+      "title": "Frontend Masters",
+      "url": "https://frontendmasters.com/",
+      "by": "Frontend Masters",
+      "free": false,
+      "level": "advanced",
+      "note": "Deep practitioner-led paid workshops on JavaScript internals, TypeScript, React architecture, and web performance."
+    },
+    {
+      "kind": "video",
+      "title": "Frontend Web Development Bootcamp Course",
+      "url": "https://www.youtube.com/watch?v=zJSY8tbf_ys",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Twenty-one-hour start-to-finish course covering HTML, CSS, Flexbox, Grid, and vanilla JavaScript DOM projects."
+    },
+    {
+      "kind": "video",
+      "title": "HTML & CSS Full Course - Beginner to Pro",
+      "url": "https://www.youtube.com/watch?v=G3e-cpL7ofc",
+      "by": "SuperSimpleDev",
+      "free": true,
+      "level": "foundation",
+      "note": "Carefully paced six-hour course with exercises that build strong layout fundamentals before touching frameworks."
+    },
+    {
+      "kind": "video",
+      "title": "CSS in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=OEV8gAaETxQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Rapid recap of the box model, specificity, cascade, and modern layout primitives."
+    },
+    {
+      "kind": "video",
+      "title": "JavaScript in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=DHjqpvDnNGE",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise overview of JS runtime behavior, prototypes, async promises, and browser scripting."
+    },
+    {
+      "kind": "video",
+      "title": "What the heck is the event loop anyway?",
+      "url": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+      "by": "JSConf",
+      "free": true,
+      "level": "core",
+      "note": "Philip Roberts's classic talk visually explaining the call stack, Web APIs, task queue, and why blocking code freezes UI."
+    }
+  ],
+  "roadmap:fullstack": [
+    {
+      "kind": "course",
+      "title": "Full Stack Open",
+      "url": "https://fullstackopen.com/",
+      "by": "University of Helsinki",
+      "free": true,
+      "level": "core",
+      "note": "Rigorous university course covering React, Node.js, REST, GraphQL, TypeScript, testing, CI/CD, and containers."
+    },
+    {
+      "kind": "course",
+      "title": "CS50's Web Programming with Python and JavaScript",
+      "url": "https://cs50.harvard.edu/web/",
+      "by": "Harvard University",
+      "free": true,
+      "level": "foundation",
+      "note": "Project-heavy course linking frontend UI, Django backends, SQL models, testing, and deployment."
+    },
+    {
+      "kind": "course",
+      "title": "The Odin Project: Full Stack JavaScript",
+      "url": "https://www.theodinproject.com/paths/full-stack-javascript",
+      "by": "The Odin Project",
+      "free": true,
+      "level": "core",
+      "note": "Complete self-guided curriculum taking you from browser fundamentals through Node, PostgreSQL, auth, and full-stack apps."
+    },
+    {
+      "kind": "course",
+      "title": "App Academy Open",
+      "url": "https://www.appacademy.io/course/app-academy-open",
+      "by": "App Academy",
+      "free": true,
+      "level": "core",
+      "note": "Free self-paced bootcamp curriculum spanning JavaScript, Python, SQL, React, and end-to-end web application projects."
+    },
+    {
+      "kind": "video",
+      "title": "Full Stack Web Development for Beginners",
+      "url": "https://www.youtube.com/watch?v=nu_pCVPKzTk",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "End-to-end beginner build connecting an HTML/CSS/JS frontend with a backend API and database."
+    },
+    {
+      "kind": "playlist",
+      "title": "CS50's Web Programming with Python and JavaScript",
+      "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T382hIW-IsOVuXP1uMzEvmcE5",
+      "by": "CS50",
+      "free": true,
+      "level": "core",
+      "note": "Full Harvard lecture series covering Git, HTTP, SQL migrations, UI state, security, and scaling web applications."
+    },
+    {
+      "kind": "video",
+      "title": "Next.js in 100 Seconds // Plus Full Beginner's Tutorial",
+      "url": "https://www.youtube.com/watch?v=Sklc_FWhrk8",
+      "by": "Fireship",
+      "free": true,
+      "level": "core",
+      "note": "Fast introduction to server-side rendering, static generation, API routes, and full-stack React frameworks."
+    },
+    {
+      "kind": "video",
+      "title": "GraphQL in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=eIQh02xuVw4",
+      "by": "Fireship",
+      "free": true,
+      "level": "core",
+      "note": "Quick primer on typed API schemas, queries, and mutations compared to REST endpoints."
+    },
+    {
+      "kind": "video",
+      "title": "RESTful APIs in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=-MTSQjw5DrM",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Crisp refresher on client-server contracts, HTTP methods, and status codes."
+    }
+  ],
+  "roadmap:game-dev": [
+    {
+      "kind": "course",
+      "title": "LearnOpenGL",
+      "url": "https://learnopengl.com/",
+      "by": "Joey de Vries",
+      "free": true,
+      "level": "advanced",
+      "note": "Definitive free online textbook and course on real-time 3D graphics, shaders, coordinate transforms, lighting, and PBR."
+    },
+    {
+      "kind": "course",
+      "title": "Harvard CS50's Introduction to Game Development",
+      "url": "https://cs50.harvard.edu/games/",
+      "by": "Harvard University",
+      "free": true,
+      "level": "foundation",
+      "note": "Archived open course teaching core game loops, state machines, collision, physics, and 2D/3D mechanics by recreating classics."
+    },
+    {
+      "kind": "course",
+      "title": "Unity Learn Pathways",
+      "url": "https://learn.unity.com/",
+      "by": "Unity Technologies",
+      "free": true,
+      "level": "foundation",
+      "note": "Official structured pathways covering C# scripting, physics, animation, lighting, and shipping playable prototypes."
+    },
+    {
+      "kind": "course",
+      "title": "GDQuest Godot Courses & Guides",
+      "url": "https://www.gdquest.com/",
+      "by": "GDQuest",
+      "free": false,
+      "level": "core",
+      "note": "Well-structured free and paid Godot 4 courses focusing on GDScript architecture, 2D/3D systems, and shaders."
+    },
+    {
+      "kind": "video",
+      "title": "How to make a Video Game - Godot Beginner Tutorial",
+      "url": "https://www.youtube.com/watch?v=LOhfqjmasi0",
+      "by": "Brackeys",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear, complete one-hour build of a 2D platformer in Godot 4 covering scenes, physics, tilemaps, and scripts."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Unity – Beginner's Game Development Tutorial",
+      "url": "https://www.youtube.com/watch?v=gB1F9G0JXOo",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Seven-hour beginner course covering Unity scenes, C# components, physics, animation, and building complete games."
+    },
+    {
+      "kind": "video",
+      "title": "Godot in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=I3kWjhVsIt8",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast introduction to Godot's node-and-scene architecture, GDScript, and open-source engine ecosystem."
+    },
+    {
+      "kind": "video",
+      "title": "Math for Game Devs",
+      "url": "https://www.youtube.com/watch?v=R9UjkHgImGg",
+      "by": "Freya Holmér",
+      "free": true,
+      "level": "core",
+      "note": "Deep, visual lecture on dot products, cross products, vectors, and spaces essential for gameplay and shader programming."
+    },
+    {
+      "kind": "video",
+      "title": "Data-Oriented Design and C++",
+      "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+      "by": "CppCon",
+      "free": true,
+      "level": "expert",
+      "note": "Mike Acton's landmark talk on cache-friendly memory layouts and performance architecture in game engines."
+    }
+  ],
+  "roadmap:gpu-hpc": [
+    {
+      "kind": "course",
+      "title": "MIT 6.172: Performance Engineering of Software Systems",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "advanced",
+      "note": "Premier open course on SIMD vectorization, cache optimization, multicore parallelism, profiling, and performance modeling."
+    },
+    {
+      "kind": "course",
+      "title": "Cornell Virtual Workshop (HPC & Parallel Computing)",
+      "url": "https://cvw.cac.cornell.edu/",
+      "by": "Cornell University Center for Advanced Computing",
+      "free": true,
+      "level": "core",
+      "note": "Free self-paced HPC modules covering MPI, OpenMP, GPU computing, profiling, and cluster memory hierarchies."
+    },
+    {
+      "kind": "course",
+      "title": "NVIDIA Deep Learning Institute Training",
+      "url": "https://www.nvidia.com/en-us/training/",
+      "by": "NVIDIA",
+      "free": false,
+      "level": "core",
+      "note": "Official CUDA C/C++, accelerated computing, and multi-GPU courses with cloud GPU lab environments (some modules free)."
+    },
+    {
+      "kind": "course",
+      "title": "Algorithms for Modern Hardware",
+      "url": "https://en.algorithmica.org/hpc/",
+      "by": "Sergey Slotin (Algorithmica)",
+      "free": true,
+      "level": "expert",
+      "note": "Free online performance engineering textbook covering CPU pipelines, caches, branch prediction, and SIMD intrinsics."
+    },
+    {
+      "kind": "video",
+      "title": "CUDA Programming Course – High-Performance Computing with GPUs",
+      "url": "https://www.youtube.com/watch?v=86FAWCzIe_4",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "core",
+      "note": "Twelve-hour hands-on CUDA course covering warps, shared memory, tiling, profiling, and custom kernels."
+    },
+    {
+      "kind": "video",
+      "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+      "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Detailed 3D visual breakdown of streaming multiprocessors, memory bandwidth, and why GPUs excel at throughput."
+    },
+    {
+      "kind": "video",
+      "title": "CUDA in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=pPStdjuYzSI",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick primer on GPU thread blocks, kernels, and heterogeneous host-device execution."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 6.172 Performance Engineering of Software Systems, Fall 2018",
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "advanced",
+      "note": "Full lecture series by Charles Leiserson and Julian Shun on bit hacks, vectorization, cache-oblivious algorithms, and parallelism."
+    },
+    {
+      "kind": "video",
+      "title": "Data-Oriented Design and C++",
+      "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+      "by": "CppCon",
+      "free": true,
+      "level": "advanced",
+      "note": "Classic talk on memory bandwidth, cache lines, and structuring data transformations for hardware efficiency."
+    }
+  ],
+  "roadmap:machine-learning": [
+    {
+      "kind": "course",
+      "title": "Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "by": "Google for Developers",
+      "free": true,
+      "level": "foundation",
+      "note": "Interactive, practical introduction to loss functions, gradient descent, regularization, classification, and neural nets."
+    },
+    {
+      "kind": "course",
+      "title": "Practical Deep Learning for Coders",
+      "url": "https://course.fast.ai/",
+      "by": "fast.ai",
+      "free": true,
+      "level": "core",
+      "note": "Top-down, code-first course by Jeremy Howard training real vision, tabular, and NLP models before unpacking internals."
+    },
+    {
+      "kind": "course",
+      "title": "Machine Learning Specialization",
+      "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+      "by": "DeepLearning.AI & Stanford / Coursera",
+      "free": true,
+      "level": "foundation",
+      "note": "Andrew Ng's updated auditable three-course sequence on supervised learning, decision trees, neural nets, and recommender systems."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS229: Machine Learning",
+      "url": "https://cs229.stanford.edu/",
+      "by": "Stanford University",
+      "free": true,
+      "level": "advanced",
+      "note": "Rigorous mathematical lecture notes and syllabus covering convex optimization, kernels, EM, and learning theory."
+    },
+    {
+      "kind": "video",
+      "title": "Machine Learning for Everybody – Full Course",
+      "url": "https://www.youtube.com/watch?v=i_LwzRVP7bg",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Four-hour beginner walkthrough by Kylie Ying covering supervised/unsupervised models and hands-on Python notebooks."
+    },
+    {
+      "kind": "video",
+      "title": "PyTorch in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=ORMx45xqWkA",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick tour of tensors, autograd, GPU acceleration, and training loops in PyTorch."
+    },
+    {
+      "kind": "playlist",
+      "title": "Neural Networks",
+      "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+      "by": "3Blue1Brown",
+      "free": true,
+      "level": "foundation",
+      "note": "Unmatched visual intuition for perceptrons, gradient descent, backpropagation, and transformers."
+    },
+    {
+      "kind": "video",
+      "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "by": "Andrej Karpathy",
+      "free": true,
+      "level": "core",
+      "note": "Build a scalar autograd engine and MLP from scratch in Python to truly understand backpropagation."
+    },
+    {
+      "kind": "playlist",
+      "title": "Stanford CS229: Machine Learning Full Course",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMXgzqpfVfbU",
+      "by": "Stanford Online",
+      "free": true,
+      "level": "advanced",
+      "note": "Full university lectures deriving GLMs, SVMs, learning theory, and probabilistic models from first principles."
+    }
+  ],
+  "roadmap:mlops": [
+    {
+      "kind": "course",
+      "title": "MLOps Zoomcamp",
+      "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+      "by": "DataTalks.Club",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on open course covering experiment tracking, workflow orchestration, model registries, deployment, and drift monitoring."
+    },
+    {
+      "kind": "course",
+      "title": "Made With ML",
+      "url": "https://madewithml.com/",
+      "by": "Goku Mohandas",
+      "free": true,
+      "level": "core",
+      "note": "Production ML engineering course teaching reproducible pipelines, distributed training, testing ML systems, and CI/CD."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS329S: Machine Learning Systems Design",
+      "url": "https://stanford-cs329s.github.io/",
+      "by": "Stanford University",
+      "free": true,
+      "level": "advanced",
+      "note": "Open lecture notes and syllabus by Chip Huyen on data pipelines, continual learning, serving latency, and failure modes."
+    },
+    {
+      "kind": "course",
+      "title": "Machine Learning Engineering for Production (MLOps) Specialization",
+      "url": "https://www.coursera.org/specializations/machine-learning-engineering-for-production",
+      "by": "DeepLearning.AI / Coursera",
+      "free": true,
+      "level": "core",
+      "note": "Auditable specialization on data-centric AI, concept drift, error analysis, and deploying reliable ML infrastructure."
+    },
+    {
+      "kind": "playlist",
+      "title": "MLOps Zoomcamp",
+      "url": "https://www.youtube.com/playlist?list=PL3MmuxUbc_hIUISrlWu_A7HCzF70Y5LZr",
+      "by": "DataTalksClub",
+      "free": true,
+      "level": "core",
+      "note": "Complete video walkthroughs of MLflow, orchestration, batch/online serving, monitoring with Evidently, and testing."
+    },
+    {
+      "kind": "video",
+      "title": "MLOps Explained - What It Is, Why You Need It and How It Works",
+      "url": "https://www.youtube.com/watch?v=1j_xNKYsZgY",
+      "by": "TechWorld with Nana",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear overview comparing DevOps and MLOps lifecycles, data versioning, and automated retraining triggers."
+    },
+    {
+      "kind": "video",
+      "title": "Principles of Good Machine Learning Systems Design",
+      "url": "https://www.youtube.com/watch?v=rJDkLtT2eRc",
+      "by": "Stanford MLSys Seminar",
+      "free": true,
+      "level": "advanced",
+      "note": "Chip Huyen's seminar talk on iterative deployment, real-time features, and operational realities of ML systems."
+    },
+    {
+      "kind": "video",
+      "title": "Full Stack Deep Learning — Lecture 01: When to Use ML and Course Vision",
+      "url": "https://www.youtube.com/watch?v=fGxWfEuUu0w",
+      "by": "Full Stack Deep Learning",
+      "free": true,
+      "level": "core",
+      "note": "Practical framing of problem selection, lifecycle iteration, and infrastructure decisions before writing pipeline code."
+    },
+    {
+      "kind": "video",
+      "title": "Docker in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise refresher on container packaging, the foundation for reproducible ML training and serving environments."
+    }
+  ],
+  "roadmap:mobile": [
+    {
+      "kind": "course",
+      "title": "Android Basics with Compose",
+      "url": "https://developer.android.com/courses/android-basics-compose/course",
+      "by": "Google / Android Developers",
+      "free": true,
+      "level": "foundation",
+      "note": "Official free Kotlin and Jetpack Compose curriculum covering UI state, navigation, Room persistence, and networking."
+    },
+    {
+      "kind": "course",
+      "title": "100 Days of SwiftUI",
+      "url": "https://www.hackingwithswift.com/100/swiftui",
+      "by": "Hacking with Swift",
+      "free": true,
+      "level": "foundation",
+      "note": "Daily project-driven iOS course by Paul Hudson building real SwiftUI apps from Swift fundamentals to Core Data and accessibility."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS193p: Developing Apps for iOS",
+      "url": "https://cs193p.stanford.edu/",
+      "by": "Stanford University",
+      "free": true,
+      "level": "core",
+      "note": "University-level iOS architecture course covering SwiftUI, MVVM, reactive data flow, and persistence."
+    },
+    {
+      "kind": "course",
+      "title": "React Native Official Guide",
+      "url": "https://reactnative.dev/docs/getting-started",
+      "by": "Meta Open Source",
+      "free": true,
+      "level": "core",
+      "note": "Official cross-platform guide covering native components, navigation, animations, native modules, and store releases."
+    },
+    {
+      "kind": "video",
+      "title": "Flutter Course for Beginners – 37-hour Cross Platform App Development Tutorial",
+      "url": "https://www.youtube.com/watch?v=VPvVD8t02U8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Comprehensive Dart and Flutter course covering state management, authentication, testing, and app store deployment."
+    },
+    {
+      "kind": "video",
+      "title": "Flutter in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=lHhRhPV--G0",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast introduction to Flutter's widget tree, Skia/Impeller rendering engine, and cross-platform workflow."
+    },
+    {
+      "kind": "video",
+      "title": "React Native in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=gvkqT_Uoahw",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick comparison of how React Native bridges JavaScript UI logic to native iOS and Android views."
+    },
+    {
+      "kind": "playlist",
+      "title": "Stanford CS193p: Developing Apps for iOS",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rPHblRXKsJCQs8TLGpiCTrG",
+      "by": "Stanford Online",
+      "free": true,
+      "level": "core",
+      "note": "Full Stanford lecture series by Paul Hegarty teaching idiomatic SwiftUI architecture and clean mobile state design."
+    },
+    {
+      "kind": "video",
+      "title": "The Jetpack Compose Beginner Crash Course",
+      "url": "https://www.youtube.com/watch?v=k_Al-gXxoyE",
+      "by": "Philipp Lackner",
+      "free": true,
+      "level": "core",
+      "note": "Focused Android walkthrough showing declarative composables, state hoisting, and lists in modern Kotlin."
+    }
+  ],
+  "roadmap:networking": [
+    {
+      "kind": "course",
+      "title": "Computer Networks: A Systems Approach",
+      "url": "https://book.systemsapproach.org/",
+      "by": "Larry Peterson & Bruce Davie",
+      "free": true,
+      "level": "core",
+      "note": "Open-source textbook and reference covering framing, switching, IP routing, TCP congestion control, and protocol design."
+    },
+    {
+      "kind": "course",
+      "title": "Stanford CS144: Introduction to Computer Networking",
+      "url": "https://online.stanford.edu/courses/cs144-introduction-computer-networking",
+      "by": "Stanford University",
+      "free": true,
+      "level": "advanced",
+      "note": "Rigorous course focused on packet switching, TCP/IP internals, congestion control, and implementing a real TCP stack."
+    },
+    {
+      "kind": "course",
+      "title": "Cisco Networking Basics",
+      "url": "https://www.netacad.com/courses/networking-basics",
+      "by": "Cisco Networking Academy",
+      "free": true,
+      "level": "foundation",
+      "note": "Free self-paced foundational course introducing IPv4/IPv6 addressing, switches, routers, and Packet Tracer labs."
+    },
+    {
+      "kind": "course",
+      "title": "Kurose & Ross Computer Networking Companion Site",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/",
+      "by": "Jim Kurose & Keith Ross (UMass)",
+      "free": true,
+      "level": "core",
+      "note": "Free Wireshark labs, interactive problems, and lecture material pairing top-down theory with real packet captures."
+    },
+    {
+      "kind": "video",
+      "title": "Computer Networking Course - Network Engineering [CompTIA Network+ Exam Prep]",
+      "url": "https://www.youtube.com/watch?v=qiQR5rTSshw",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Nine-hour complete course covering OSI layers, subnetting, VLANs, routing, DNS, firewalls, and troubleshooting."
+    },
+    {
+      "kind": "playlist",
+      "title": "Free CCNA 200-301 Complete Course",
+      "url": "https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuWDsjZXg8zSSCEznMX",
+      "by": "Jeremy's IT Lab",
+      "free": true,
+      "level": "core",
+      "note": "Thorough lecture-plus-lab playlist mastering Ethernet switching, OSPF, NAT, ACLs, and real router configuration."
+    },
+    {
+      "kind": "playlist",
+      "title": "Networking tutorial",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypH19whXTVoG3oKSuOcw_XeW",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "core",
+      "note": "Physical-layer-upwards series inspecting Ethernet signaling, Manchester encoding, IP headers, and TCP packets directly."
+    },
+    {
+      "kind": "playlist",
+      "title": "Free CCNA // Complete Networking Course",
+      "url": "https://www.youtube.com/playlist?list=PLIhvC56v63ILPDA2VWwT0H5vyjgn56nyI",
+      "by": "NetworkChuck",
+      "free": true,
+      "level": "foundation",
+      "note": "Energetic hands-on introduction to subnetting, routing, and building home networking labs."
+    },
+    {
+      "kind": "video",
+      "title": "DNS Explained in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=QAwkuPRJhIE",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast visual recap of recursive resolvers, root nameservers, TTLs, and DNS record types."
+    }
+  ],
+  "roadmap:os-internals": [
+    {
+      "kind": "course",
+      "title": "Operating Systems: Three Easy Pieces (OSTEP)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "by": "Remzi & Andrea Arpaci-Dusseau (UW-Madison)",
+      "free": true,
+      "level": "core",
+      "note": "Best free textbook and homework suite on virtualization, scheduling, paging, concurrency locks, and crash-consistent filesystems."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.1810: Operating System Engineering",
+      "url": "https://pdos.csail.mit.edu/6.1810/",
+      "by": "MIT PDOS",
+      "free": true,
+      "level": "advanced",
+      "note": "Hands-on RISC-V kernel engineering course built around modifying and extending the xv6 Unix operating system."
+    },
+    {
+      "kind": "course",
+      "title": "Writing an OS in Rust",
+      "url": "https://os.phil-opp.com/",
+      "by": "Philipp Oppermann",
+      "free": true,
+      "level": "advanced",
+      "note": "Step-by-step bare-metal tutorial series building an x86_64 kernel with VGA output, interrupts, paging, and async multitasking."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.828: Operating System Engineering (Classic x86 Archive)",
+      "url": "https://pdos.csail.mit.edu/6.828/2018/",
+      "by": "MIT PDOS",
+      "free": true,
+      "level": "expert",
+      "note": "Classic JOS microkernel lab sequence for studying x86 bootloaders, memory management, IPC, and preemptive multitasking."
+    },
+    {
+      "kind": "video",
+      "title": "Operating Systems Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=yK1uBHPdp30",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Accessible single-video overview of processes, threads, CPU scheduling, deadlocks, memory management, and storage."
+    },
+    {
+      "kind": "video",
+      "title": "Linux in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=rrB13utjYV4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick orientation to the Linux kernel, user space, syscalls, and why Unix design shapes modern systems."
+    },
+    {
+      "kind": "playlist",
+      "title": "Operating System",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+      "by": "Neso Academy",
+      "free": true,
+      "level": "core",
+      "note": "Structured university-style playlist working through scheduling algorithms, semaphores, paging, and page replacement."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 6.S081 / 6.828 Operating System Engineering",
+      "url": "https://www.youtube.com/playlist?list=PLbtzT1TYeoMhTPzyTZboWkbwhkg2mlqbl",
+      "by": "MIT PDOS (Archive)",
+      "free": true,
+      "level": "advanced",
+      "note": "Full lecture recordings walking through xv6 source code, page tables, traps, locking, and crash recovery."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Performance Analysis & Kernel Internals",
+      "url": "https://www.youtube.com/watch?v=16slh29iN1g",
+      "by": "Brendan Gregg",
+      "free": true,
+      "level": "expert",
+      "note": "Deep systems talk on observing kernel subsystems, schedulers, I/O paths, and latency with real Linux tracing tools."
+    }
+  ],
+  "roadmap:qa-testing": [
+    {
+      "kind": "course",
+      "title": "Test Automation University",
+      "url": "https://testautomationu.applitools.com/",
+      "by": "Applitools",
+      "free": true,
+      "level": "foundation",
+      "note": "Free catalog of practitioner courses covering Playwright, Cypress, API testing, test design, and CI test pipelines."
+    },
+    {
+      "kind": "course",
+      "title": "Playwright Official Getting Started & Guides",
+      "url": "https://playwright.dev/docs/intro",
+      "by": "Microsoft Playwright",
+      "free": true,
+      "level": "core",
+      "note": "Official hands-on guide to deterministic end-to-end browser testing, locators, fixtures, tracing, and parallel CI runs."
+    },
+    {
+      "kind": "course",
+      "title": "Testing JavaScript",
+      "url": "https://testingjavascript.com/",
+      "by": "Kent C. Dodds",
+      "free": false,
+      "level": "core",
+      "note": "Well-known paid course on the testing trophy, static analysis, unit/integration testing, mocking boundaries, and E2E confidence."
+    },
+    {
+      "kind": "course",
+      "title": "Ministry of Testing Learning Paths",
+      "url": "https://www.ministryoftesting.com/",
+      "by": "Ministry of Testing",
+      "free": false,
+      "level": "core",
+      "note": "Community training platform covering exploratory testing, risk-based test strategy, quality engineering, and automation."
+    },
+    {
+      "kind": "video",
+      "title": "Software Testing Course – Playwright, E2E, and AI Agents",
+      "url": "https://www.youtube.com/watch?v=84w3B4szCi8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Full hands-on course building reliable end-to-end test suites with Playwright and modern CI quality gates."
+    },
+    {
+      "kind": "video",
+      "title": "Test-Driven Development // Fun TDD Introduction with JavaScript",
+      "url": "https://www.youtube.com/watch?v=u6QfIXgjwGQ",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast practical intro to the red-green-refactor loop and writing small, verifiable unit tests."
+    },
+    {
+      "kind": "video",
+      "title": "Test Driven Development Tutorial For Beginners",
+      "url": "https://www.youtube.com/watch?v=EZW58wG57Zg",
+      "by": "Continuous Delivery",
+      "free": true,
+      "level": "core",
+      "note": "Dave Farley explains how TDD drives cleaner design, faster feedback, and lower defect rates."
+    },
+    {
+      "kind": "video",
+      "title": "Continuous Delivery Explained in 15 Minutes",
+      "url": "https://www.youtube.com/watch?v=59wX7qfZXhU",
+      "by": "Continuous Delivery",
+      "free": true,
+      "level": "core",
+      "note": "Concise explanation of deployment pipelines, automated verification stages, and keeping software always releasable."
+    },
+    {
+      "kind": "video",
+      "title": "Software Testing Full Course",
+      "url": "https://www.youtube.com/watch?v=jydYq7oAtD8",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Structured overview of test levels, boundary analysis, bug reporting, and automation fundamentals."
+    }
+  ],
+  "roadmap:quantum-computing": [
+    {
+      "kind": "course",
+      "title": "IBM Quantum Learning: Basics of Quantum Information",
+      "url": "https://learning.quantum.ibm.com/course/basics-of-quantum-information",
+      "by": "IBM Quantum",
+      "free": true,
+      "level": "foundation",
+      "note": "Flagship free course by John Watrous covering single/multiple quantum systems, circuits, entanglement, and Qiskit notebooks."
+    },
+    {
+      "kind": "course",
+      "title": "Quantum Country",
+      "url": "https://quantum.country/",
+      "by": "Andy Matuschak & Michael Nielsen",
+      "free": true,
+      "level": "foundation",
+      "note": "Free mnemonic essay-course with built-in spaced repetition teaching qubits, quantum gates, and search algorithms."
+    },
+    {
+      "kind": "course",
+      "title": "Brilliant: Quantum Computing",
+      "url": "https://brilliant.org/courses/quantum-computing/",
+      "by": "Brilliant",
+      "free": false,
+      "level": "foundation",
+      "note": "Interactive visual course building intuition for superposition, interference, circuits, and quantum protocols."
+    },
+    {
+      "kind": "course",
+      "title": "MIT xPRO: Quantum Computing Fundamentals",
+      "url": "https://xpro.mit.edu/programs/quantum-computing-fundamentals/",
+      "by": "MIT xPRO",
+      "free": false,
+      "level": "advanced",
+      "note": "Paid professional program taught by MIT faculty on quantum algorithms, hardware noise, and practical engineering limits."
+    },
+    {
+      "kind": "video",
+      "title": "But what is quantum computing? (Grover's Algorithm)",
+      "url": "https://www.youtube.com/watch?v=RQWpF2Gb-gU",
+      "by": "3Blue1Brown",
+      "free": true,
+      "level": "foundation",
+      "note": "Stunning geometric visualization of state vectors, phase flips, amplitude amplification, and why interference powers quantum speedups."
+    },
+    {
+      "kind": "playlist",
+      "title": "Understanding Quantum Information & Computation",
+      "url": "https://www.youtube.com/playlist?list=PLOFEBzvs-VvqKKMXX4vbi4EB1uaErFMSO",
+      "by": "Qiskit",
+      "free": true,
+      "level": "core",
+      "note": "John Watrous's full lecture series covering quantum information math, teleportation, Shor's algorithm, and error correction."
+    },
+    {
+      "kind": "video",
+      "title": "Quantum Computing Course – Math and Theory for Beginners",
+      "url": "https://www.youtube.com/watch?v=lv5V_ugz5Us",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Full-length introductory course connecting linear algebra, Dirac notation, and quantum circuit mechanics."
+    },
+    {
+      "kind": "video",
+      "title": "Grover's Algorithm — Coding with Qiskit",
+      "url": "https://www.youtube.com/watch?v=a1NZC5rqQD8",
+      "by": "Qiskit",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on walkthrough implementing an oracle and diffuser circuit in Qiskit and running it on simulators and hardware."
+    },
+    {
+      "kind": "video",
+      "title": "Computing just changed forever… (Google Willow Chip)",
+      "url": "https://www.youtube.com/watch?v=IJHrPjx4egM",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Fast, skeptical look at logical qubits, surface-code error correction thresholds, and current hardware reality."
+    }
+  ],
+  "roadmap:robotics": [
+    {
+      "kind": "course",
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "url": "https://www.coursera.org/specializations/modernrobotics",
+      "by": "Northwestern University / Coursera",
+      "free": true,
+      "level": "core",
+      "note": "Auditable specialization by Kevin Lynch and Frank Park covering rigid-body transforms, kinematics, dynamics, and motion planning."
+    },
+    {
+      "kind": "course",
+      "title": "ROS 2 Official Tutorials",
+      "url": "https://docs.ros.org/en/humble/Tutorials.html",
+      "by": "Open Robotics",
+      "free": true,
+      "level": "foundation",
+      "note": "Official hands-on tutorials for nodes, topics, services, actions, tf2 coordinate frames, URDF models, and launch files."
+    },
+    {
+      "kind": "course",
+      "title": "MIT Underactuated Robotics",
+      "url": "https://underactuated.csail.mit.edu/",
+      "by": "MIT CSAIL (Russ Tedrake)",
+      "free": true,
+      "level": "expert",
+      "note": "Free online textbook and course notes on nonlinear dynamics, trajectory optimization, Lyapunov stability, and control."
+    },
+    {
+      "kind": "course",
+      "title": "The Construct ROS & Robotics Courses",
+      "url": "https://www.theconstruct.ai/courses/",
+      "by": "The Construct",
+      "free": false,
+      "level": "core",
+      "note": "Browser-based simulated robot labs for practicing ROS 2 navigation, Nav2, Gazebo simulation, and manipulation."
+    },
+    {
+      "kind": "playlist",
+      "title": "Modern Robotics",
+      "url": "https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx",
+      "by": "Northwestern Robotics",
+      "free": true,
+      "level": "core",
+      "note": "Kevin Lynch's complete companion lecture playlist covering SE(3) frames, screw theory, Jacobians, and control."
+    },
+    {
+      "kind": "playlist",
+      "title": "Building a Mobile Robot with ROS 2",
+      "url": "https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT",
+      "by": "Articulated Robotics",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical step-by-step build connecting URDF, Gazebo simulation, ros2_control, lidar, and autonomous navigation."
+    },
+    {
+      "kind": "playlist",
+      "title": "SLAM / Robot Mapping Course",
+      "url": "https://www.youtube.com/playlist?list=PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_",
+      "by": "Cyrill Stachniss",
+      "free": true,
+      "level": "advanced",
+      "note": "University lecture series explaining Kalman filters, particle filters, graph SLAM, and probabilistic state estimation."
+    },
+    {
+      "kind": "video",
+      "title": "PID Control - A brief introduction",
+      "url": "https://www.youtube.com/watch?v=UR0hOmjaHp0",
+      "by": "Brian Douglas",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear, intuitive visual explanation of proportional, integral, and derivative feedback loops in physical systems."
+    },
+    {
+      "kind": "video",
+      "title": "Getting Ready to build Robots with ROS",
+      "url": "https://www.youtube.com/watch?v=2lIV3dRvHmQ",
+      "by": "Articulated Robotics",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical overview of ROS 2 nodes, topics, simulation, and hardware architecture before wiring your first robot."
+    }
+  ],
+  "roadmap:sre": [
+    {
+      "kind": "course",
+      "title": "Google Site Reliability Engineering Books",
+      "url": "https://sre.google/books/",
+      "by": "Google SRE",
+      "free": true,
+      "level": "core",
+      "note": "Free online editions of the SRE Book and SRE Workbook covering SLOs, error budgets, toil reduction, and incident response."
+    },
+    {
+      "kind": "course",
+      "title": "Site Reliability Engineering: Measuring and Managing Reliability",
+      "url": "https://www.coursera.org/learn/sre-measuring-and-managing-reliability",
+      "by": "Google Cloud / Coursera",
+      "free": true,
+      "level": "foundation",
+      "note": "Auditable course on defining user-centric SLIs, setting pragmatic SLO targets, and governing releases with error budgets."
+    },
+    {
+      "kind": "course",
+      "title": "Linux Foundation: Introduction to DevOps and SRE (LFS162)",
+      "url": "https://www.edx.org/learn/devops/the-linux-foundation-introduction-to-devops-and-site-reliability-engineering",
+      "by": "The Linux Foundation / edX",
+      "free": true,
+      "level": "foundation",
+      "note": "Auditable survey of reliability engineering practices, blameless postmortems, observability, and automation."
+    },
+    {
+      "kind": "course",
+      "title": "Prometheus Official Documentation & Guides",
+      "url": "https://prometheus.io/docs/introduction/overview/",
+      "by": "Prometheus / CNCF",
+      "free": true,
+      "level": "core",
+      "note": "Authoritative reference for time-series metrics instrumentation, PromQL queries, alerting rules, and scrape architecture."
+    },
+    {
+      "kind": "video",
+      "title": "What is SRE?",
+      "url": "https://www.youtube.com/watch?v=uTEL8Ff1Zvk",
+      "by": "Google Cloud Tech",
+      "free": true,
+      "level": "foundation",
+      "note": "Short, clear introduction to Site Reliability Engineering and how it operationalizes DevOps principles."
+    },
+    {
+      "kind": "video",
+      "title": "SLIs, SLOs, SLAs, oh my!",
+      "url": "https://www.youtube.com/watch?v=tEylFyxbDLE",
+      "by": "Google Cloud Tech",
+      "free": true,
+      "level": "foundation",
+      "note": "Concise breakdown of reliability indicators, objectives, error budgets, and why 100% uptime is the wrong target."
+    },
+    {
+      "kind": "video",
+      "title": "Prometheus Monitoring Tutorial",
+      "url": "https://www.youtube.com/watch?v=h4Sl21AKiDg",
+      "by": "TechWorld with Nana",
+      "free": true,
+      "level": "core",
+      "note": "Practical walkthrough of Prometheus architecture, exporters, Alertmanager, and monitoring production workloads."
+    },
+    {
+      "kind": "video",
+      "title": "Linux Performance Analysis & Systems Troubleshooting",
+      "url": "https://www.youtube.com/watch?v=16slh29iN1g",
+      "by": "Brendan Gregg",
+      "free": true,
+      "level": "advanced",
+      "note": "Expert methodology for live host triage, bottleneck analysis, and reading Linux performance telemetry under load."
+    },
+    {
+      "kind": "video",
+      "title": "Prometheus & Grafana Setup on Kubernetes",
+      "url": "https://www.youtube.com/watch?v=QoDqxm7ybLc",
+      "by": "TechWorld with Nana",
+      "free": true,
+      "level": "core",
+      "note": "Hands-on deployment of the Prometheus Operator and Grafana dashboards for cluster observability."
+    }
+  ],
+  "roadmap:systems-programming": [
+    {
+      "kind": "course",
+      "title": "CMU 15-213: Introduction to Computer Systems (CS:APP)",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "by": "Carnegie Mellon University",
+      "free": true,
+      "level": "core",
+      "note": "Landmark systems course covering data representation, assembly, linking, virtual memory, allocators, and concurrency."
+    },
+    {
+      "kind": "course",
+      "title": "Beej's Guide to Network Programming",
+      "url": "https://beej.us/guide/bgnet/",
+      "by": "Brian \"Beej\" Hall",
+      "free": true,
+      "level": "core",
+      "note": "Classic free guide to POSIX sockets, byte ordering, non-blocking I/O, and writing C network programs."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.172: Performance Engineering of Software Systems",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "advanced",
+      "note": "Deep dive into profiling, cache hierarchy, vectorization, memory allocators, and writing measurably fast native code."
+    },
+    {
+      "kind": "course",
+      "title": "The Missing Semester of Your CS Education",
+      "url": "https://missing.csail.mit.edu/",
+      "by": "MIT CSAIL",
+      "free": true,
+      "level": "foundation",
+      "note": "Practical course on shells, debuggers, profilers, build tools, and Unix workflows every systems programmer relies on."
+    },
+    {
+      "kind": "video",
+      "title": "C in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=U3aXWizDbQ4",
+      "by": "Fireship",
+      "free": true,
+      "level": "foundation",
+      "note": "Quick primer on pointers, stack vs. heap allocation, and manual memory control in C."
+    },
+    {
+      "kind": "video",
+      "title": "Learn Rust Programming - Complete Course",
+      "url": "https://www.youtube.com/watch?v=BpPEoZW5IiY",
+      "by": "freeCodeCamp.org",
+      "free": true,
+      "level": "foundation",
+      "note": "Thirteen-hour hands-on introduction to ownership, borrowing, slices, traits, and safe systems programming in Rust."
+    },
+    {
+      "kind": "playlist",
+      "title": "CMU 15-213 Introduction to Computer Systems",
+      "url": "https://www.youtube.com/playlist?list=PLm3K4ivBuDHntio8gG2bL04S7n-E0e5jJ",
+      "by": "Carnegie Mellon University",
+      "free": true,
+      "level": "core",
+      "note": "Full university lectures walking through bits, x86-64 machine code, caches, ELF linking, virtual memory, and threads."
+    },
+    {
+      "kind": "video",
+      "title": "Crust of Rust: Lifetime Annotations",
+      "url": "https://www.youtube.com/watch?v=rAl-9HwD858",
+      "by": "Jon Gjengset",
+      "free": true,
+      "level": "advanced",
+      "note": "In-depth live-coded explanation of borrow-checker lifetimes, variance, and zero-copy interfaces in Rust."
+    },
+    {
+      "kind": "video",
+      "title": "Data-Oriented Design and C++",
+      "url": "https://www.youtube.com/watch?v=rX0ItVEVjHc",
+      "by": "CppCon",
+      "free": true,
+      "level": "advanced",
+      "note": "Essential talk on designing data structures around CPU caches and memory access patterns rather than object hierarchies."
+    }
+  ],
+  "roadmap:vlsi-digital-design": [
+    {
+      "kind": "course",
+      "title": "HDLBits — Verilog Practice",
+      "url": "https://hdlbits.01xz.net/",
+      "by": "HDLBits",
+      "free": true,
+      "level": "foundation",
+      "note": "Interactive browser problem set for mastering combinational logic, flip-flops, finite state machines, and Verilog RTL."
+    },
+    {
+      "kind": "course",
+      "title": "Nand2Tetris: From Nand to Tetris",
+      "url": "https://www.nand2tetris.org/",
+      "by": "Noam Nisan & Shimon Schocken",
+      "free": true,
+      "level": "foundation",
+      "note": "Project-based course building an ALU, memory, CPU, assembler, and OS starting strictly from NAND gates."
+    },
+    {
+      "kind": "course",
+      "title": "MIT 6.004: Computation Structures",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Complete university course spanning CMOS physics, timing constraints, pipelined processors, caches, and virtual memory."
+    },
+    {
+      "kind": "course",
+      "title": "ETH Zurich: Digital Design and Computer Architecture",
+      "url": "https://safari.ethz.ch/digitaltechnik/spring2023/",
+      "by": "ETH Zurich (Onur Mutlu)",
+      "free": true,
+      "level": "advanced",
+      "note": "Open lectures, slides, and FPGA labs covering RTL design, microarchitecture, out-of-order execution, and memory systems."
+    },
+    {
+      "kind": "playlist",
+      "title": "Building an 8-bit breadboard computer",
+      "url": "https://www.youtube.com/playlist?list=PLowKtXNTBypGqImE405J2565dvjafglHU",
+      "by": "Ben Eater",
+      "free": true,
+      "level": "foundation",
+      "note": "Iconic hands-on series wiring clocks, registers, ALU, RAM, and control microcode from discrete logic ICs."
+    },
+    {
+      "kind": "video",
+      "title": "How are Microchips Made?",
+      "url": "https://www.youtube.com/watch?v=dX9CGRZwD-w",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Visual 3D walkthrough of photolithography, silicon wafers, and semiconductor fabrication from sand to packaged die."
+    },
+    {
+      "kind": "video",
+      "title": "How do Transistors Work?",
+      "url": "https://www.youtube.com/watch?v=7_WxzpMgXdk",
+      "by": "Branch Education",
+      "free": true,
+      "level": "foundation",
+      "note": "Clear visual explanation of MOSFET switching physics and how billions of transistors compose logic gates."
+    },
+    {
+      "kind": "playlist",
+      "title": "MIT 6.004 Computation Structures",
+      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+      "by": "MIT OpenCourseWare",
+      "free": true,
+      "level": "core",
+      "note": "Full MIT lecture videos covering CMOS logic, static timing analysis, FSMs, pipelining, and memory hierarchy."
+    },
+    {
+      "kind": "playlist",
+      "title": "Digital Design and Computer Architecture (ETH Zürich)",
+      "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi9Eo29LMgKVcaydS7V1zZW3",
+      "by": "Onur Mutlu Lectures",
+      "free": true,
+      "level": "advanced",
+      "note": "University course playlist connecting combinational/sequential Verilog RTL to modern pipelined and superscalar CPU design."
+    }
+  ]
+}

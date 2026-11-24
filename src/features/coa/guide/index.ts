@@ -6,7 +6,10 @@ import questions from './practice.json'
 import type { Chapter } from './types'
 const ORDER=['machine-map','machine-cpu','machine-memory','machine-storage','machine-gpu','machine-io','machine-software','machine-journeys']
 const rank=(id:string)=>{const i=ORDER.indexOf(id);return i<0?99:i}
-const machine=Object.values(import.meta.glob<{chapter:Chapter}>('./machine/*.ts',{eager:true})).map(m=>m.chapter).filter(Boolean)
+let machineMods:Record<string,{chapter:Chapter}>={}
+// try: Vite replaces the glob at build time; plain Node (tsx checks) has no import.meta.glob
+try{machineMods=import.meta.glob<{chapter:Chapter}>('./machine/*.ts',{eager:true})}catch{/* outside Vite */}
+const machine=Object.values(machineMods).map(m=>m.chapter).filter(Boolean)
   .sort((a,b)=>rank(a.id)-rank(b.id))
 export const chapters:Chapter[]=[fundamentals,alu,processor,memory,io,parallel,beyond,...machine.map(c=>({...c,part:'machine' as const}))]
 export const coaMeta={lessons:chapters.reduce((total,c)=>total+c.sections.length,0)}

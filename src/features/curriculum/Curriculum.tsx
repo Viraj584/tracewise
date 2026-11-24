@@ -8,6 +8,8 @@ import { LevelTag, Tag } from '@/components/ui/tag'
 import type { Lesson, Stage } from '@/content/schema'
 import { lessonAnchor, lessonKey, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
+import { LessonSearch, StageFinish, StageLearn } from './Guide'
+import { useSubject } from './subject-context'
 
 /** Stage rail: a single trace with one via per stage. Sticky on desktop. */
 export function StageRail({ scope, stages }: { scope: string; stages: Stage[] }) {
@@ -48,6 +50,7 @@ export function StageRail({ scope, stages }: { scope: string; stages: Stage[] })
 }
 
 export function StageList({ scope, stages }: { scope: string; stages: Stage[] }) {
+  const { guide } = useSubject()
   return (
     <div className="space-y-14">
       {stages.map((s, i) => (
@@ -58,6 +61,7 @@ export function StageList({ scope, stages }: { scope: string; stages: Stage[] })
           </div>
           <h2 className="mt-2 text-[clamp(1.6rem,3vw,2.2rem)] font-[720] tracking-[-0.015em] [font-stretch:85%]">{s.title}</h2>
           <p className="mt-1 max-w-[64ch] text-silk-dim">{s.goal}</p>
+          {guide?.stages[i] && <StageLearn g={guide.stages[i]} />}
           <ol className="mt-5 divide-y divide-line border-y border-line">
             {s.lessons.map((l) => (
               <LessonRow key={l.id} lesson={l} id={lessonKey(scope, i, l.id)} anchor={lessonAnchor(i, l.id)} />
@@ -70,6 +74,7 @@ export function StageList({ scope, stages }: { scope: string; stages: Stage[] })
               {s.checkpoint}
             </p>
           </div>
+          {guide?.stages[i] && <StageFinish g={guide.stages[i]} scope={scope} stage={i} />}
         </section>
       ))}
     </div>
@@ -124,6 +129,7 @@ function LessonRow({ lesson, id, anchor }: { lesson: Lesson; id: string; anchor:
                   {lesson.practice}
                 </p>
               )}
+              <LessonSearch title={lesson.title} />
             </div>
           </motion.div>
         )}

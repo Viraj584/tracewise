@@ -6,10 +6,15 @@ import { StageList, StageRail } from './Curriculum'
 import { ProjectList, ResourceList } from './Projects'
 import { MediaShelf } from './MediaShelf'
 import { mediaFor } from '@/content/media'
+import { useGuide } from '@/content/guides'
+import { lessonKey, useProgress } from '@/lib/progress'
+import { SubjectCtx } from './subject-context'
+import { ExpertPath } from './ExpertPath'
 
 /** Shared three-column study layout: stage rail | lessons | instrument. */
 export function CurriculumLayout({
   scope,
+  name,
   header,
   stages,
   visual,
@@ -20,6 +25,8 @@ export function CurriculumLayout({
   extraTabs = [],
 }: {
   scope: string
+  /** subject name, used for per-lesson search links */
+  name: string
   header: ReactNode
   stages: Stage[]
   visual: VisualId
@@ -30,12 +37,22 @@ export function CurriculumLayout({
   extraTabs?: { id: string; label: string; content: ReactNode }[]
 }) {
   const media = mediaFor(scope).length
+  const guide = useGuide(scope)
+  const done = useProgress((st) => st.done)
+  const docsUrl = resources.find((r) => r.kind === 'docs' && r.url)?.url
+  const pathStages = stages.map((st, i) => ({
+    title: st.title,
+    href: `#stage-${i}`,
+    progress: st.lessons.length ? st.lessons.filter((l) => lessonKey(scope, i, l.id) in done).length / st.lessons.length : 0,
+  }))
   return (
+    <SubjectCtx.Provider value={{ name, docsUrl, guide }}>
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       {header}
       <Tabs defaultValue="curriculum">
         <TabsList className="sticky top-14 z-30 -mx-4 overflow-x-auto bg-mask px-4 md:-mx-8 md:px-8">
           <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
+          {guide && <TabsTrigger value="path">Path to expert</TabsTrigger>}
           <TabsTrigger value="projects">Projects ({projects.length})</TabsTrigger>
           {extraTabs.map((t) => (
             <TabsTrigger key={t.id} value={t.id}>
@@ -64,6 +81,11 @@ export function CurriculumLayout({
             </div>
           </div>
         </TabsContent>
+        {guide && (
+          <TabsContent value="path" className="pt-8">
+            <ExpertPath guide={guide} scope={scope} stages={pathStages} />
+          </TabsContent>
+        )}
         <TabsContent value="projects" className="pt-6">
           <ProjectList scope={scope} projects={projects} />
         </TabsContent>
@@ -82,6 +104,7 @@ export function CurriculumLayout({
         </TabsContent>
       </Tabs>
     </div>
+    </SubjectCtx.Provider>
   )
 }
 

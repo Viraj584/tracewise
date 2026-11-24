@@ -1,0 +1,133 @@
+{
+ "lang:rust": {
+  "approach": "Rust rewards reading a chapter, then immediately fighting the compiler on small programs until the error messages make sense. Work each stage in three passes: learn from the linked chapters, do every lesson's practice item yourself (no copying), then build the checkpoint without looking at a tutorial. When the borrow checker rejects you, read the full error and the linked explanation before changing code; that habit is most of the skill.",
+  "weekly": "6–8 h a week: three 1.5 h study sessions (read and type the examples), two 1 h practice sessions (Rustlings or Exercism), and one 1 h review where you re-do last week's hardest exercise from memory.",
+  "totalHours": 300,
+  "stages": [
+   {
+    "hours": 45,
+    "learn": [
+     { "kind": "read", "title": "The Rust Programming Language", "part": "Chapters 1–9", "url": "https://doc.rust-lang.org/book/", "by": "Rust project" },
+     { "kind": "do", "title": "Rustlings", "part": "Exercises up to and including error_handling", "url": "https://github.com/rust-lang/rustlings", "by": "Rust project" },
+     { "kind": "read", "title": "Rust by Example", "part": "Primitives, Flow of control, Scoping rules", "url": "https://doc.rust-lang.org/rust-by-example/", "by": "Rust project" },
+     { "kind": "do", "title": "Exercism Rust track", "part": "First 15 exercises with mentoring", "url": "https://exercism.org/tracks/rust", "by": "Exercism" }
+    ],
+    "steps": [
+     "Install rustup, then read Book chapters 1–3 and type every example into a fresh `cargo new` project instead of copy-pasting.",
+     "Read chapter 4 (Ownership) twice. On the second pass, predict which lines fail to compile before running them.",
+     "Work through Rustlings up to the error_handling exercises; when stuck for more than 15 minutes, read the hint and the linked Book section, not a solution.",
+     "Do each lesson's practice item on this page and mark the lesson soldered only when it compiles with `cargo clippy -- -D warnings`.",
+     "Build the stage checkpoint (the run-length encoder) without any `unwrap()`, and write at least five tests including an empty file and a 1 MB random file.",
+     "A week later, re-implement the ownership and borrowing exercises you found hardest from a blank file."
+    ],
+    "doneWhen": [
+     "You can explain, without notes, why `let s2 = s1;` moves a `String` but copies an `i32`.",
+     "Your run-length encoder round-trips arbitrary binary files, has no `unwrap()` and passes `cargo clippy -- -D warnings`.",
+     "You finished the Rustlings exercises through error_handling without opening a solution.",
+     "You can rewrite a function that returns `Option` into one that returns `Result` and propagates errors with `?`."
+    ]
+   },
+   {
+    "hours": 65,
+    "learn": [
+     { "kind": "read", "title": "The Rust Programming Language", "part": "Chapters 10–15 (generics, traits, tests, iterators, Cargo, smart pointers)", "url": "https://doc.rust-lang.org/book/ch10-00-generics.html", "by": "Rust project" },
+     { "kind": "watch", "title": "Crust of Rust", "part": "Iterators, Smart Pointers and Interior Mutability episodes", "url": "https://www.youtube.com/playlist?list=PLqbS7AVVErFiWDOAVrPt7aYmnuuOLYvOa", "by": "Jon Gjengset" },
+     { "kind": "read", "title": "Comprehensive Rust", "part": "Day 2 and Day 3 (traits, generics, error handling)", "url": "https://google.github.io/comprehensive-rust/", "by": "Google Android team" },
+     { "kind": "do", "title": "Exercism Rust track", "part": "Medium exercises: 10 or more, including at least two with iterators only", "url": "https://exercism.org/tracks/rust", "by": "Exercism" }
+    ],
+    "steps": [
+     "Read Book chapters 10 and 13; for every loop you wrote in stage 1, rewrite one with iterator adaptors and compare the generated code with `cargo asm` or the Compiler Explorer.",
+     "Watch the Crust of Rust episodes on iterators and smart pointers, pausing to rebuild Jon's examples yourself.",
+     "Read chapter 15, then implement a tiny `Rc<RefCell<_>>` graph and deliberately create a reference cycle; fix it with `Weak`.",
+     "Do each lesson's practice item; for the error lesson, write one library error enum with `thiserror` and one binary using `anyhow`, and note why they differ.",
+     "Build the checkpoint workspace (library plus CLI) with doctests, integration tests and a `clap` interface; keep public APIs documented with examples.",
+     "Ask for an Exercism mentor review on two solutions and apply the feedback."
+    ],
+    "doneWhen": [
+     "Your workspace builds, `cargo test` runs unit, integration and doc tests, and `cargo doc` produces documentation with runnable examples.",
+     "You can say when to use `Box`, `Rc`, `Arc`, `RefCell` and `Cow` and give one real example of each from your own code.",
+     "You completed at least 10 medium Exercism exercises, two of them using only iterator chains.",
+     "You can explain the orphan rule and work around it with a newtype."
+    ]
+   },
+   {
+    "hours": 85,
+    "learn": [
+     { "kind": "read", "title": "The Rust Programming Language", "part": "Chapters 16–17 (concurrency, async and await) and the Advanced Features chapter", "url": "https://doc.rust-lang.org/book/ch16-00-concurrency.html", "by": "Rust project" },
+     { "kind": "read", "title": "Tokio tutorial", "part": "All sections, building mini-redis", "url": "https://tokio.rs/tokio/tutorial", "by": "Tokio project" },
+     { "kind": "read", "title": "Rust Atomics and Locks", "part": "Chapters 1–3", "url": "https://marabos.nl/atomics/", "by": "Mara Bos" },
+     { "kind": "read", "title": "The Little Book of Rust Macros", "part": "Macros, A Methodical Introduction", "url": "https://veykril.github.io/tlborm/", "by": "Lukas Wirth and contributors" }
+    ],
+    "steps": [
+     "Read Book chapter 16 and Rust Atomics and Locks chapters 1–3; write a bounded channel with `Mutex` and `Condvar`, then replace it with `std::sync::mpsc` and compare.",
+     "Complete the Tokio tutorial end to end, building mini-redis yourself rather than reading the finished code.",
+     "Write one `macro_rules!` macro and one derive macro with `syn` and `quote`; check the expansion with `cargo expand`.",
+     "Do each lesson's practice item; for lifetimes, annotate a parser that borrows from its input and explain each annotation in a comment.",
+     "Build the checkpoint proxy or job dispatcher with backpressure and graceful shutdown; write a test that cancels a task mid-flight and checks no work is lost.",
+     "Write a 500-word note explaining `Pin` and why futures need it, then compare it with the async chapter of the Book."
+    ],
+    "doneWhen": [
+     "Your async checkpoint shuts down cleanly under load, and a test proves in-flight jobs finish or are reported.",
+     "You can explain `Send` and `Sync` and predict whether `Rc<T>`, `Arc<Mutex<T>>` and `&Cell<T>` are each `Send`.",
+     "You built mini-redis from the Tokio tutorial and it passes its tests.",
+     "You wrote a working procedural derive macro and can read its expansion."
+    ]
+   },
+   {
+    "hours": 95,
+    "learn": [
+     { "kind": "read", "title": "The Rustonomicon", "part": "Data representation, Ownership based resource management, Uninitialized memory, FFI", "url": "https://doc.rust-lang.org/nomicon/", "by": "Rust project" },
+     { "kind": "do", "title": "Miri", "part": "Run your unsafe code under `cargo miri test`", "url": "https://github.com/rust-lang/miri", "by": "Rust project" },
+     { "kind": "read", "title": "The Rust Performance Book", "part": "Benchmarking, Profiling, Build configuration", "url": "https://nnethercote.github.io/perf-book/", "by": "Nicholas Nethercote" },
+     { "kind": "read", "title": "Rust Compiler Development Guide", "part": "Overview of the compiler, HIR, MIR", "url": "https://rustc-dev-guide.rust-lang.org/", "by": "Rust project" }
+    ],
+    "steps": [
+     "Read the Rustonomicon sections listed, then write a small `Vec`-like type with raw pointers following its \"Implementing Vec\" chapter.",
+     "Run your type's tests under Miri, introduce a deliberate use-after-free, and confirm Miri reports it.",
+     "Profile your stage 3 checkpoint with criterion and `cargo flamegraph`; make one change that measurably improves it and record before and after numbers.",
+     "Wrap a small C library with `bindgen`, keeping all `unsafe` behind a safe API with documented invariants.",
+     "Build the checkpoint crate to publication standard: `cargo semver-checks`, `no_std` support behind a feature, Miri-clean tests and a CHANGELOG.",
+     "Read the rustc dev guide overview and trace one of your generic functions through MIR with `-Zunpretty=mir` on nightly."
+    ],
+    "doneWhen": [
+     "Every `unsafe` block in your crate has a `// SAFETY:` comment, and `cargo miri test` passes.",
+     "You have before and after criterion numbers for one optimisation and can explain why it helped from the flamegraph.",
+     "Your FFI wrapper exposes no `unsafe` in its public API and handles panics at the boundary.",
+     "Your crate passes `cargo semver-checks` and builds with `--no-default-features` for a `no_std` target."
+    ]
+   }
+  ],
+  "expert": {
+   "meaning": "An expert Rust engineer designs APIs other people find hard to misuse, writes and reviews `unsafe` code whose soundness they can argue, reads the source of the standard library and major crates (Tokio, Serde, Hyper) comfortably, and can explain compiler errors and performance problems from first principles.",
+   "steps": [
+    "Ship and maintain a crate with real users: publish it, respond to issues and keep semver discipline for six months.",
+    "Get pull requests merged into a well-known project such as Tokio, Serde, Clippy or rust-analyzer; start with issues labelled E-easy or good first issue.",
+    "Read and annotate the source of one standard library collection (`Vec` or `HashMap`) and one async runtime component.",
+    "Work through Rust Atomics and Locks in full and implement a lock-free structure, verified with Loom.",
+    "Review other people's Rust: mentor on Exercism or review pull requests in a project you use.",
+    "Follow This Week in Rust and read at least one accepted RFC a month to understand why the language works the way it does.",
+    "Teach: write a blog post or give a meetup talk explaining ownership or async to beginners."
+   ],
+   "signals": [
+    "You fix most borrow-checker errors by restructuring data rather than adding clones or `Rc`.",
+    "Maintainers of a well-known crate have merged your pull requests.",
+    "You can say whether a piece of `unsafe` code is sound and point to the invariant it relies on.",
+    "You choose between generics and trait objects deliberately and can justify the trade-off in binary size and speed.",
+    "Other engineers ask you to review their Rust."
+   ],
+   "learn": [
+    { "kind": "read", "title": "Rust Atomics and Locks", "part": "Whole book", "url": "https://marabos.nl/atomics/", "by": "Mara Bos" },
+    { "kind": "read", "title": "The Rust Reference", "part": "Unsafety, Behaviour considered undefined, Type layout", "url": "https://doc.rust-lang.org/reference/", "by": "Rust project" },
+    { "kind": "watch", "title": "Crust of Rust", "part": "Atomics and Memory Ordering, Subtyping and Variance", "url": "https://www.youtube.com/playlist?list=PLqbS7AVVErFiWDOAVrPt7aYmnuuOLYvOa", "by": "Jon Gjengset" },
+    { "kind": "read", "title": "This Week in Rust", "part": "Weekly; read the RFC and call-for-participation sections", "url": "https://this-week-in-rust.org/", "by": "Rust community" }
+   ]
+  },
+  "pitfalls": [
+   "Cloning to silence the borrow checker. Instead, sketch who owns each value and for how long; usually the fix is passing a reference or restructuring a struct.",
+   "Reading the Book without writing code. The concepts only stick through compiler errors, so type every example and do the exercises.",
+   "Jumping to async before ownership and traits are solid. Async errors stack lifetimes, `Send` bounds and pinning together; finish stages 1 and 2 first.",
+   "Fighting lifetimes by adding `'static` everywhere. Read the error, then decide whether the data should be owned instead of borrowed.",
+   "Avoiding `unsafe` forever, or using it casually. Learn it properly with the Rustonomicon and Miri so you can read the code your dependencies rely on."
+  ]
+ }
+}

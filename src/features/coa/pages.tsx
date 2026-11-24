@@ -10,6 +10,9 @@ import { Instrument } from './lab/Instrument'
 import type { Chapter } from './guide/types'
 import { SceneSlot } from './SceneSlot'
 import { MediaShelf } from '@/features/curriculum/MediaShelf'
+import { ExpertPath } from '@/features/curriculum/ExpertPath'
+import { StageFinish, StageLearn } from '@/features/curriculum/Guide'
+import { useGuide } from '@/content/guides'
 import './coa.css'
 
 const hasExplorer = Object.keys(import.meta.glob('./scenes/ExplorerPage.tsx')).length > 0
@@ -36,6 +39,7 @@ function Tags({ tags }: { tags: string[] }) {
 
 export function MapPage() {
   const { isDone } = useProgress()
+  const guide = useGuide('coa')
   return <div className="coa">
     <PageHeader title="Computer organisation and architecture"
       lede="Trace a computation from its first bit to its last memory write. Work through the chapters in order or open an instrument to test a prediction."/>
@@ -66,6 +70,12 @@ export function MapPage() {
         {labs.map(l => <Link key={l.id} to={`/coa/lab/${l.id}`}>{l.title}</Link>)}
       </aside>
     </div>
+    {guide && <section className="mt-16 border-t border-line-strong pt-10" aria-label="How to complete the architecture guide">
+      <ExpertPath guide={guide} scope="coa-guide" stages={chapters.map(c => ({
+        title: c.title, href: `/coa/${c.id}`,
+        progress: c.sections.length ? c.sections.filter(sec => isDone(keyFor(c.id, sec.id))).length / c.sections.length : 0,
+      }))}/>
+    </section>}
     <div className="mt-16"><MediaShelf mediaKey="coa"/></div>
   </div>
 }
@@ -74,9 +84,13 @@ export function ChapterPage() {
   const { chapterId } = useParams()
   const chapter = chapters.find(c => c.id === chapterId)
   const { isDone } = useProgress()
+  const guide = useGuide('coa')
   if (!chapter) return <Missing/>
+  const ci = chapters.indexOf(chapter)
+  const g = guide?.stages[ci]
   return <div className="coa">
     <Crumbs/><PageHeader title={chapter.title} lede={chapter.summary}/>
+    {g && <StageLearn g={g}/>}
     <h2>Sections</h2>
     <ol className="coa-rail">{chapter.sections.map((s, i) => {
       const done = isDone(keyFor(chapter.id, s.id))
@@ -88,6 +102,7 @@ export function ChapterPage() {
         <Tags tags={s.tags}/>
       </li>
     })}</ol>
+    {g && <StageFinish g={g} scope="coa-guide" stage={ci}/>}
     <div className="mt-16"><MediaShelf mediaKey={`coa:${chapter.id}`}/></div>
   </div>
 }

@@ -11,6 +11,7 @@ export default function DistroPage() {
   if (!d) return <NotFound what="distro" />
   return (
     <CurriculumLayout
+      name={d.name}
       scope={`distro:${d.id}`}
       header={
         <header className="pb-8 pt-10">

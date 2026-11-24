@@ -9,6 +9,9 @@ import type { Roadmap, RoadmapNode } from '@/content/schema'
 import { ProjectList, ResourceList } from '@/features/curriculum/Projects'
 import { MediaShelf } from '@/features/curriculum/MediaShelf'
 import { Instrument } from '@/features/curriculum/Instrument'
+import { ExpertPath } from '@/features/curriculum/ExpertPath'
+import { StageFinish, StageLearn } from '@/features/curriculum/Guide'
+import { useGuide } from '@/content/guides'
 import { layoutRoadmap, NH, NW } from './roadmap-layout'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
@@ -31,6 +34,8 @@ function RoadmapView({ r }: { r: Roadmap }) {
   const select = (nid: string | null) => setParams(nid ? { node: nid } : {}, { replace: true })
   const certs = r.certifications.map((c) => byId(certifications, c)).filter(Boolean)
   const bks = r.books.map((b) => byId(books, b)).filter(Boolean)
+  const guide = useGuide(`roadmap:${r.id}`)
+  const phaseProgress = (nodes: string[]) => (nodes.length ? nodes.filter((nid) => `roadmap:${r.id}:${nid}` in done).length / nodes.length : 0)
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
@@ -132,6 +137,48 @@ function RoadmapView({ r }: { r: Roadmap }) {
       <AnimatePresence>
         {selected && <NodePanel key={selected.id} r={r} n={selected} onClose={() => select(null)} />}
       </AnimatePresence>
+
+      {guide?.phases && (
+        <section className="mt-16 border-t border-line-strong pt-10" aria-label="How to complete this roadmap">
+          <ExpertPath
+            guide={guide}
+            scope={`roadmap:${r.id}`}
+            stages={guide.phases.map((p, i) => ({ title: p.title, href: `#phase-${i}`, progress: phaseProgress(p.nodes) }))}
+          >
+            <section>
+              <h2 className="text-3xl font-[720] [font-stretch:84%]">Phase by phase</h2>
+              <div className="mt-6 space-y-12">
+                {guide.phases.map((p, i) => (
+                  <div key={i} id={`phase-${i}`} className="scroll-mt-28">
+                    <p className="text-sm text-silk-dim">Phase {i + 1} of {guide.phases!.length}</p>
+                    <h3 className="mt-1 text-[clamp(1.4rem,2.6vw,1.9rem)] font-[720] [font-stretch:85%]">{p.title}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {p.nodes.map((nid) => {
+                        const n = r.nodes.find((x) => x.id === nid)
+                        if (!n) return null
+                        const isDone = `roadmap:${r.id}:${nid}` in done
+                        return (
+                          <li key={nid}>
+                            <button
+                              type="button"
+                              onClick={() => select(nid)}
+                              className={cn('rounded-[3px] border px-2.5 py-1 text-[14px] transition-colors hover:border-copper', isDone ? 'border-tin/60 text-silk-dim line-through decoration-tin/60' : 'border-chip-edge bg-chip text-chip-ink')}
+                            >
+                              {n.title}
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                    {guide.stages[i] && <StageLearn g={guide.stages[i]} />}
+                    {guide.stages[i] && <StageFinish g={guide.stages[i]} scope={`roadmap:${r.id}`} stage={i} />}
+                  </div>
+                ))}
+              </div>
+            </section>
+          </ExpertPath>
+        </section>
+      )}
 
       <section className="mt-14">
         <h2 className="text-3xl font-[720] [font-stretch:84%]">Projects</h2>

@@ -29,6 +29,7 @@ export default function LanguagePage() {
   )
   return (
     <CurriculumLayout
+      name={l.name}
       scope={`lang:${l.id}`}
       header={header}
       stages={l.stages}

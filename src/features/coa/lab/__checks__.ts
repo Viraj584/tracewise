@@ -16,8 +16,8 @@ function last(lab: Lab, overrides: Inputs = {}) {
 }
 
 assert.equal(labs.length, 11)
-assert.equal(coaMeta.lessons, 29)
-assert.equal(chapters.length, 7)
+assert.equal(coaMeta.lessons, 63)
+assert.equal(chapters.length, 10)
 assert.equal(Object.values(numericals).flat().length, 40)
 for (const lab of labs) assert.ok(run(lab).length >= 2, lab.id)
 for (const {sections} of chapters) for (const section of sections) {

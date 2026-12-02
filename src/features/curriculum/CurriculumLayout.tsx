@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ProjectIdea, Resource, Stage, VisualId } from '@/content/schema'
 import { Instrument } from './Instrument'
@@ -10,6 +10,7 @@ import { useGuide } from '@/content/guides'
 import { lessonKey, useProgress } from '@/lib/progress'
 import { SubjectCtx } from './subject-context'
 import { ExpertPath } from './ExpertPath'
+import { visualForStage } from './stage-visuals'
 
 /** Shared three-column study layout: stage rail | lessons | instrument. */
 export function CurriculumLayout({
@@ -42,10 +43,32 @@ export function CurriculumLayout({
   // Panels mount the first time their tab is opened and then stay mounted (hidden), so switching back is free.
   const [tab, setTab] = useState('curriculum')
   const [opened, setOpened] = useState(() => new Set(['curriculum']))
+  const [activeStage, setActiveStage] = useState(0)
   const onTab = (v: string) => {
     setTab(v)
     setOpened((o) => (o.has(v) ? o : new Set(o).add(v)))
   }
+  // Follow the stage the reader is actually in, so the animation explains the current topic.
+  useEffect(() => {
+    if (tab !== 'curriculum' || typeof IntersectionObserver === 'undefined') return
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[id^="stage-"]'))
+    if (!sections.length) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (!visible) return
+        const idx = Number(visible.target.id.replace('stage-', ''))
+        if (Number.isFinite(idx)) setActiveStage(idx)
+      },
+      { rootMargin: '-15% 0px -55% 0px', threshold: [0.05, 0.35, 0.6] },
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [tab, stages.length])
+  const activeVisual = stages[activeStage] ? visualForStage(visual, stages[activeStage]) : visual
+  const activeTitle = visualTitle ?? (stages[activeStage] ? `Stage ${activeStage + 1} · ${stages[activeStage].title}` : undefined)
   const keep = (v: string) => (opened.has(v) ? ({ forceMount: true } as const) : {})
   const ctx = useMemo(() => ({ name, docsUrl, guide }), [name, docsUrl, guide])
   // Stable panel elements: switching tabs re-renders only the tab bar, not every mounted panel.
@@ -61,9 +84,9 @@ export function CurriculumLayout({
           <div className="order-2 min-w-0 xl:order-none">
             <StageList scope={scope} stages={stages} />
           </div>
-          <div className="order-1 xl:order-none">
-            <div className="space-y-6 xl:sticky xl:top-32">
-              <Instrument visual={visual} title={visualTitle} />
+          <div className="order-1 min-w-0 xl:order-none">
+            <div className="min-w-0 space-y-6 xl:sticky xl:top-32">
+              <Instrument visual={activeVisual} title={activeTitle} />
               {aside}
             </div>
           </div>
@@ -74,7 +97,7 @@ export function CurriculumLayout({
       media: <MediaShelf mediaKey={scope} />,
       resources: <ResourceList items={resources} />,
     }),
-    [scope, stages, visual, visualTitle, aside, guide, projects, resources],
+    [scope, stages, activeVisual, activeTitle, aside, guide, projects, resources],
   )
   return (
     <SubjectCtx.Provider value={ctx}>

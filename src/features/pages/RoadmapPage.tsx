@@ -11,6 +11,7 @@ import { MediaShelf } from '@/features/curriculum/MediaShelf'
 import { Instrument } from '@/features/curriculum/Instrument'
 import { ExpertPath } from '@/features/curriculum/ExpertPath'
 import { StageFinish, StageLearn } from '@/features/curriculum/Guide'
+import { visualForNode } from '@/features/curriculum/stage-visuals'
 import { useGuide } from '@/content/guides'
 import { layoutRoadmap, NH, NW } from './roadmap-layout'
 import { useProgress } from '@/lib/progress'
@@ -35,6 +36,9 @@ function RoadmapView({ r }: { r: Roadmap }) {
   const certs = r.certifications.map((c) => byId(certifications, c)).filter(Boolean)
   const bks = r.books.map((b) => byId(books, b)).filter(Boolean)
   const guide = useGuide(`roadmap:${r.id}`)
+  const activeNode = focus ? r.nodes.find((n) => n.id === focus) : undefined
+  const activeVisual = activeNode ? visualForNode(r.visual, activeNode) : r.visual
+  const activeTitle = activeNode ? `Node · ${activeNode.title}` : `${r.title} · full path`
   const phaseProgress = (nodes: string[]) => (nodes.length ? nodes.filter((nid) => `roadmap:${r.id}:${nid}` in done).length / nodes.length : 0)
 
   return (
@@ -52,7 +56,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
             {r.nodes.filter((n) => `roadmap:${r.id}:${n.id}` in done).length} of {r.nodes.length} nodes soldered. Select a node to study it.
           </p>
         </div>
-        <Instrument visual={r.visual} compact />
+        <Instrument visual={activeVisual} title={activeTitle} compact />
       </header>
 
       {/* desktop: routed graph */}
@@ -171,7 +175,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
                       })}
                     </ul>
                     {guide.stages[i] && <StageLearn g={guide.stages[i]} />}
-                    {guide.stages[i] && <StageFinish g={guide.stages[i]} scope={`roadmap:${r.id}`} stage={i} />}
+                    {guide.stages[i] && <StageFinish g={guide.stages[i]} scope={`roadmap:${r.id}`} stage={i} pitfalls={guide.pitfalls} />}
                   </div>
                 ))}
               </div>

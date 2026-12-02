@@ -49,34 +49,70 @@ export function StageRail({ scope, stages }: { scope: string; stages: Stage[] })
   )
 }
 
+function StageJump({ stages }: { stages: Stage[] }) {
+  if (stages.length < 3) return null
+  return (
+    <nav aria-label="Jump to a stage" className="mb-10 flex flex-wrap items-center gap-1.5 rounded-[6px] border border-line bg-mask-raised/60 px-3 py-2.5">
+      <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper">Stages</span>
+      {stages.map((s, i) => (
+        <a
+          key={i}
+          href={`#stage-${i}`}
+          className="rounded-[3px] border border-line px-2 py-0.5 font-mono text-[12px] text-silk-dim transition-colors hover:border-copper hover:text-copper-bright"
+          title={s.title}
+        >
+          {i + 1}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 export function StageList({ scope, stages }: { scope: string; stages: Stage[] }) {
   const { guide } = useSubject()
+  const totalLessons = stages.reduce((n, s) => n + s.lessons.length, 0)
   return (
-    <div className="space-y-14">
-      {stages.map((s, i) => (
-        <section key={i} id={`stage-${i}`} className="scroll-mt-24">
-          <div className="flex flex-wrap items-center gap-3">
-            <LevelTag level={s.level} />
-            <span className="text-sm text-silk-dim">Stage {i + 1} of {stages.length}</span>
-          </div>
-          <h2 className="mt-2 text-[clamp(1.6rem,3vw,2.2rem)] font-[720] tracking-[-0.015em] [font-stretch:85%]">{s.title}</h2>
-          <p className="mt-1 max-w-[64ch] text-silk-dim">{s.goal}</p>
-          {guide?.stages[i] && <StageLearn g={guide.stages[i]} />}
-          <ol className="mt-5 divide-y divide-line border-y border-line">
-            {s.lessons.map((l) => (
-              <LessonRow key={l.id} lesson={l} id={lessonKey(scope, i, l.id)} anchor={lessonAnchor(i, l.id)} />
-            ))}
-          </ol>
-          <div className="mt-4 flex gap-3 rounded-[6px] border border-line bg-mask-raised p-4">
-            <span aria-hidden className="mt-1 size-3 shrink-0 rotate-45 border-2 border-copper" />
-            <p className="max-w-[68ch]">
-              <span className="font-semibold">Checkpoint. </span>
-              {s.checkpoint}
-            </p>
-          </div>
-          {guide?.stages[i] && <StageFinish g={guide.stages[i]} scope={scope} stage={i} />}
-        </section>
-      ))}
+    <div>
+      <StageJump stages={stages} />
+      <div className="space-y-14">
+        {stages.map((s, i) => (
+          <section key={i} id={`stage-${i}`} className="scroll-mt-24">
+            <div className="flex flex-wrap items-center gap-3">
+              <LevelTag level={s.level} />
+              <span className="font-mono text-[12px] text-silk-dim">
+                Stage {i + 1} / {stages.length} · {s.lessons.length} lessons
+                {guide?.stages[i] ? ` · ≈ ${Math.round(guide.stages[i].hours)} h` : ''}
+              </span>
+            </div>
+            <h2 className="mt-2 text-[clamp(1.6rem,3vw,2.2rem)] font-[720] tracking-[-0.015em] [font-stretch:85%]">{s.title}</h2>
+            <p className="mt-1 max-w-[64ch] text-silk-dim">{s.goal}</p>
+            <ol className="mt-5 divide-y divide-line border-y border-line">
+              {s.lessons.map((l) => (
+                <LessonRow key={l.id} lesson={l} id={lessonKey(scope, i, l.id)} anchor={lessonAnchor(i, l.id)} />
+              ))}
+            </ol>
+            <div className="mt-4 flex gap-3 rounded-[6px] border border-line bg-mask-raised p-4">
+              <span aria-hidden className="mt-1 size-3 shrink-0 rotate-45 border-2 border-copper" />
+              <p className="max-w-[68ch]">
+                <span className="font-semibold">Checkpoint. </span>
+                {s.checkpoint}
+              </p>
+            </div>
+            {guide?.stages[i] && <StageLearn g={guide.stages[i]} />}
+            {guide?.stages[i] && <StageFinish g={guide.stages[i]} scope={scope} stage={i} pitfalls={guide.pitfalls} />}
+            {i < stages.length - 1 && (
+              <p className="mt-5 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4 text-[13.5px] text-silk-dim">
+                <span>
+                  Stage {i + 1} of {stages.length} · {totalLessons} lessons in this subject
+                </span>
+                <a href={`#stage-${i + 1}`} className="inline-flex items-center gap-1.5 font-semibold text-silk hover:text-copper-bright">
+                  Next: {stages[i + 1].title} <span aria-hidden>→</span>
+                </a>
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
     </div>
   )
 }

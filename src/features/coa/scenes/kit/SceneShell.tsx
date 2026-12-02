@@ -98,7 +98,7 @@ export function SceneStaticFallback({
               </span>
               {s.metric && <span className="font-mono text-xs text-copper-bright">{s.metric}</span>}
             </div>
-            {!compact && <p className="mt-1 text-silk-dim">{s.caption}</p>}
+            <p className={cn('mt-1 text-silk-dim', compact ? 'text-[12px]' : 'text-sm')}>{s.caption}</p>
           </li>
         ))}
       </ol>
@@ -205,7 +205,7 @@ export function SceneShell({
       <div
         className={cn(
           'relative w-full bg-mask-sunken',
-          compact ? 'aspect-[16/10]' : 'aspect-[4/5] sm:aspect-video',
+          compact ? 'h-[280px] sm:h-[340px] xl:h-[400px]' : 'aspect-[4/5] sm:aspect-video',
         )}
       >
         <WebglErrorBoundary
@@ -329,17 +329,18 @@ export function SceneShell({
             <h3 className={cn('font-display font-bold text-silk', compact ? 'text-sm' : 'text-base')}>
               {currentStep.title}
             </h3>
-            {!compact && currentStep.metric && (
-              <span className="rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 font-mono text-xs text-copper-bright">
+            {currentStep.metric && (
+              <span className={cn('rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 font-mono text-copper-bright', compact ? 'text-[11px]' : 'text-xs')}>
                 {currentStep.metric}
               </span>
             )}
           </div>
-          {!compact && (
-            <p className="mt-1 max-w-[70ch] text-sm leading-relaxed text-silk-dim">
-              {currentStep.caption}
-            </p>
+          {compact && (
+            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-copper">What to look for</p>
           )}
+          <p className={cn('mt-1 max-w-[70ch] leading-relaxed text-silk-dim', compact ? 'text-[12.5px]' : 'text-sm')}>
+            {currentStep.caption}
+          </p>
         </div>
       </div>
     </section>

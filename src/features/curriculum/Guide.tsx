@@ -1,4 +1,16 @@
-import { BookOpen, Clock, Dumbbell, GraduationCap, PlayCircle, Search, Video } from 'lucide-react'
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
+  Clock,
+  Dumbbell,
+  GraduationCap,
+  ListChecks,
+  PlayCircle,
+  Search,
+  TriangleAlert,
+  Video,
+} from 'lucide-react'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { criterionKey } from '@/content/guides'
 import type { GuideLink, StageGuide } from '@/content/schema'
@@ -43,57 +55,161 @@ export function LinkRow({ l }: { l: GuideLink }) {
   )
 }
 
-/** Where to learn a stage. Sits above the lessons. */
+/**
+ * The resource deck for one stage: collapsible, because the lessons are the main event.
+ * Opening it reveals the same act-on-able cards, with the first marked as the starting point.
+ */
 export function StageLearn({ g }: { g: StageGuide }) {
   if (!g.learn.length) return null
   return (
-    <div className="mt-5 rounded-[6px] border border-line bg-mask-raised/50 p-3">
-      <p className="flex items-center gap-2 px-2 text-[14px] text-silk-dim">
-        <Clock aria-hidden className="size-3.5" /> About {fmtHours(g.hours)} of focused work. Learn this stage from:
-      </p>
-      <ul className="mt-1 grid gap-x-4 md:grid-cols-2">
-        {g.learn.map((l) => (
-          <LinkRow key={l.url + l.part} l={l} />
-        ))}
-      </ul>
-    </div>
+    <details className="group mt-4 overflow-hidden rounded-[6px] border border-line">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-mask-raised/60 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-2 text-[14px] font-semibold text-silk">
+          <BookOpen aria-hidden className="size-4 text-copper" />
+          Study resources
+        </span>
+        <span className="flex items-center gap-3 font-mono text-[12px] text-silk-dim">
+          <span>{g.learn.length} links</span>
+          <span className="flex items-center gap-1.5">
+            <Clock aria-hidden className="size-3.5" />≈ {fmtHours(g.hours)}
+          </span>
+          <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+        </span>
+      </summary>
+      <ol className="grid gap-px border-t border-line bg-line sm:grid-cols-2">
+        {g.learn.map((l, i) => {
+          const K = KIND[l.kind] ?? KIND.read
+          return (
+            <li key={l.url + l.part} className="min-w-0 bg-mask">
+              <a
+                href={l.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group/link flex h-full flex-col gap-1.5 p-3.5 transition-colors hover:bg-mask-raised"
+              >
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper">
+                    <K.icon aria-hidden className="size-3.5" />
+                    {K.label}
+                  </span>
+                  {i === 0 && (
+                    <span className="rounded-[3px] bg-copper px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-mask">
+                      Start here
+                    </span>
+                  )}
+                  <ArrowUpRight aria-hidden className="ml-auto size-3.5 shrink-0 text-silk-dim transition-colors group-hover/link:text-copper-bright" />
+                </span>
+                <span className="text-[15px] font-semibold leading-snug text-silk group-hover/link:text-copper-bright">
+                  {l.title}
+                </span>
+                {l.part && (
+                  <span className="text-[13px] leading-snug text-silk-dim">
+                    <span className="font-semibold text-silk">Use: </span>
+                    <Rich text={l.part} />
+                  </span>
+                )}
+                {(l.by || hostOf(l.url)) && (
+                  <span className="mt-auto pt-1 text-[12px] text-silk-dim">
+                    {[l.by, hostOf(l.url)].filter(Boolean).join(' · ')}
+                  </span>
+                )}
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+    </details>
   )
 }
 
-/** How to finish a stage: ordered steps and the exit checklist. Sits below the checkpoint. */
-export function StageFinish({ g, scope, stage }: { g: StageGuide; scope: string; stage: number }) {
+/**
+ * How to finish a stage: collapsed by default so the lessons stay in front.
+ * Opening it shows the ordered actions, the traps to avoid, and the exit checklist.
+ */
+export function StageFinish({
+  g,
+  scope,
+  stage,
+  pitfalls = [],
+}: {
+  g: StageGuide
+  scope: string
+  stage: number
+  /** subject-level traps, shown next to the actions they apply to */
+  pitfalls?: string[]
+}) {
   const done = useProgress((s) => s.done)
   const ticked = g.doneWhen.filter((_, i) => criterionKey(scope, stage, i) in done).length
+  const avoid = pitfalls.slice(0, 3)
+  const complete = ticked === g.doneWhen.length
   return (
-    <div className="mt-4 grid gap-6 rounded-[6px] border border-line p-4 lg:grid-cols-2">
-      <div>
-        <h3 className="font-display text-[19px] font-[700] [font-stretch:86%]">How to work through it</h3>
-        <ol className="mt-2 space-y-2">
-          {g.steps.map((s, i) => (
-            <li key={i} className="flex gap-3 text-[15.5px]">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-copper font-mono text-[11px] text-copper">{i + 1}</span>
-              <span><Rich text={s} /></span>
-            </li>
-          ))}
-        </ol>
+    <details className="group mt-3 overflow-hidden rounded-[6px] border border-line">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-mask-raised/60 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-2 text-[14px] font-semibold text-silk">
+          <ListChecks aria-hidden className="size-4 text-copper" />
+          Finish this stage
+        </span>
+        <span className="flex items-center gap-3 font-mono text-[12px] text-silk-dim">
+          <span>{g.steps.length} actions</span>
+          <span className={cn(complete ? 'text-tin' : 'text-silk-dim')}>{ticked}/{g.doneWhen.length} checks</span>
+          <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+        </span>
+      </summary>
+      <div className="border-t border-line">
+        {avoid.length > 0 && (
+          <details className="group/pitfall border-b border-line bg-led/5">
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
+              <TriangleAlert aria-hidden className="size-4 shrink-0 text-led" />
+              <span className="font-display text-[16px] font-[700] [font-stretch:86%]">Don't do this</span>
+              <span className="ml-auto text-[12px] text-silk-dim">{avoid.length} traps</span>
+              <ChevronDown aria-hidden className="size-4 shrink-0 text-silk-dim transition-transform group-open/pitfall:rotate-180" />
+            </summary>
+            <ul className="grid gap-2 px-4 pb-3 md:grid-cols-2">
+              {avoid.map((p) => (
+                <li key={p} className="flex gap-2.5 text-[14px] leading-snug text-silk-dim">
+                  <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rotate-45 border border-led" />
+                  <span><Rich text={p} /></span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div className="grid gap-px bg-line md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div className="bg-mask p-4">
+            <h3 className="flex items-center gap-2 font-display text-[18px] font-[700] [font-stretch:86%]">
+              <ListChecks aria-hidden className="size-4 text-copper" />
+              Do this, in order
+            </h3>
+            <ol className="mt-3 space-y-2.5">
+              {g.steps.map((s, i) => (
+                <li key={i} className="flex gap-2.5 text-[14.5px] leading-snug">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-copper font-mono text-[11px] text-copper">{i + 1}</span>
+                  <span><Rich text={s} /></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="bg-mask p-4">
+            <h3 className="flex items-baseline justify-between gap-3 font-display text-[18px] font-[700] [font-stretch:86%]">
+              <span>Done when</span>
+              <span className={cn('font-body text-[13px] font-normal', complete ? 'text-tin' : 'text-silk-dim')}>
+                {ticked}/{g.doneWhen.length}
+              </span>
+            </h3>
+            <ul className="mt-3 space-y-2.5">
+              {g.doneWhen.map((c, i) => (
+                <li key={i} className="flex items-start gap-3 text-[14.5px] leading-snug">
+                  <SolderPad id={criterionKey(scope, stage, i)} label={c} className="mt-0.5" />
+                  <span className={cn(criterionKey(scope, stage, i) in done && 'text-silk-dim line-through decoration-tin/60')}><Rich text={c} /></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-      <div>
-        <h3 className="flex items-baseline justify-between gap-3 font-display text-[19px] font-[700] [font-stretch:86%]">
-          You're done when
-          <span className={cn('font-body text-[13.5px] font-normal', ticked === g.doneWhen.length ? 'text-tin' : 'text-silk-dim')}>
-            {ticked}/{g.doneWhen.length}
-          </span>
-        </h3>
-        <ul className="mt-2 space-y-2">
-          {g.doneWhen.map((c, i) => (
-            <li key={i} className="flex items-start gap-3 text-[15.5px]">
-              <SolderPad id={criterionKey(scope, stage, i)} label={c} className="mt-0.5" />
-              <span className={cn(criterionKey(scope, stage, i) in done && 'text-silk-dim line-through decoration-tin/60')}><Rich text={c} /></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    </details>
   )
 }
 

@@ -1,5 +1,6 @@
 import { Link, useParams, useSearchParams } from 'react-router'
 import { PageHeader, Prose } from '@/components/ui/page'
+import { SectionRule } from '@/components/ui/board'
 import { Tag } from '@/components/ui/tag'
 import { Button } from '@/components/ui/button'
 import { useProgress } from '@/lib/progress'
@@ -12,11 +13,86 @@ import { SceneSlot } from './SceneSlot'
 import { MediaShelf } from '@/features/curriculum/MediaShelf'
 import { ExpertPath } from '@/features/curriculum/ExpertPath'
 import { StageFinish, StageLearn } from '@/features/curriculum/Guide'
+import { Instrument as TopicVisual } from '@/features/curriculum/Instrument'
+import { visualForCoaSection } from './lesson-visual'
 import { useGuide } from '@/content/guides'
+import { MachineShowcase } from './MachineShowcase'
 import './coa.css'
 
 const hasExplorer = Object.keys(import.meta.glob('./scenes/ExplorerPage.tsx')).length > 0
 const keyFor = (chapter: string, section: string) => `coa:${chapter}:${section}`
+
+/** The one scene that best explains each chapter, and the sentence that ties it to the reading. */
+const CHAPTER_SCENES: Record<string, { id: string; shows: string }> = {
+  'machine-map': {
+    id: 'motherboard',
+    shows: 'the board itself: socket, VRM phases, DIMM channels, M.2, PCIe and the chipset uplink.',
+  },
+  'machine-electrical': {
+    id: 'cmos-logic',
+    shows: 'the layer below the board: a CMOS inverter, a NAND gate, an SRAM cell and a clock edge.',
+  },
+  'machine-cpu': {
+    id: 'ooo-core',
+    shows: 'one core from fetch to retire: predictor, decoders, rename, ROB, schedulers and ports.',
+  },
+  'machine-memory': {
+    id: 'dram-bank',
+    shows: 'a DRAM row activate, the sense amplifiers, the column burst and the refresh cycle.',
+  },
+  'machine-storage': {
+    id: 'ssd-nand',
+    shows: 'an NVMe controller, its channels, a 3D NAND stack and the flash translation layer.',
+  },
+  'machine-io': {
+    id: 'pcie-dma',
+    shows: 'a PCIe root complex, a device DMA write into RAM and the MSI-X interrupt back to a core.',
+  },
+  'machine-gpu': {
+    id: 'gpu-sm',
+    shows: 'one GPU multiprocessor: warp schedulers, register file, shared memory and the memory path.',
+  },
+  'machine-software': {
+    id: 'boot-sequence',
+    shows: 'power good, reset, firmware, memory training, the bootloader, the kernel and PID 1.',
+  },
+  'machine-runtime': {
+    id: 'toolchain',
+    shows: 'source → compiler → object files → linker → ELF → loader → a mapped process image.',
+  },
+  'machine-journeys': {
+    id: 'keypress-to-pixel',
+    shows: 'a key switch, USB, the input stack, the compositor, the GPU and the final scanout.',
+  },
+}
+
+/** Four acts, so the path reads as a story instead of ten equal chapters. */
+const ACTS = [
+  {
+    id: 'logic',
+    title: 'I · Electricity into instructions',
+    note: 'A switch becomes a gate, a gate becomes an adder, and a clock turns the result into a committed state.',
+    ids: ['machine-map', 'machine-electrical', 'machine-cpu'],
+  },
+  {
+    id: 'memory',
+    title: 'II · Memory and storage',
+    note: 'Where the bytes live between instructions, from a DRAM capacitor to an NVMe namespace.',
+    ids: ['machine-memory', 'machine-storage'],
+  },
+  {
+    id: 'data',
+    title: 'III · Moving and drawing data',
+    note: 'Buses, DMA, interrupts and a GPU that turns commands into pixels.',
+    ids: ['machine-io', 'machine-gpu'],
+  },
+  {
+    id: 'software',
+    title: 'IV · Software on the machine',
+    note: 'Firmware hands off to the kernel; the runtime loads and isolates processes; six journeys tie it together.',
+    ids: ['machine-software', 'machine-runtime', 'machine-journeys'],
+  },
+] as const
 
 function Crumbs({ chapter }: { chapter?: Chapter }) {
   return <nav aria-label="Breadcrumb" className="coa-crumb">
@@ -40,33 +116,61 @@ function Tags({ tags }: { tags: string[] }) {
 export function MapPage() {
   const { isDone } = useProgress()
   const guide = useGuide('coa')
+  const total = chapters.reduce((n, c) => n + c.sections.length, 0)
+  const complete = chapters.reduce((n, c) => n + c.sections.filter(s => isDone(keyFor(c.id, s.id))).length, 0)
+  const next = chapters.find(c => c.sections.some(s => !isDone(keyFor(c.id, s.id))) ?? false) ?? chapters[0]
   return <div className="coa">
     <PageHeader title="Computer organisation and architecture"
-      lede="Trace a computation from its first bit to its last memory write. Work through the chapters in order or open an instrument to test a prediction."/>
+      lede="One modern machine, from a transistor switching to a container starting. Work through the ten chapters in order, or jump to the question you are trying to answer."/>
+    <MachineShowcase/>
+
+    <div className="mt-10 rounded-[6px] border border-line bg-mask-raised px-4 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper">The whole machine</p>
+          <p className="mt-0.5 text-[15px] text-silk-dim">
+            {chapters.length} chapters · {total} lessons · electricity → logic → CPU → memory → storage → I/O → GPU → OS → runtime
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[12px] text-silk-dim tabular-nums">{complete}/{total}</span>
+          <progress className="coa-progress" value={complete} max={total} aria-label={`${complete} of ${total} lessons complete`}/>
+          <Link
+            to={`/coa/${next.id}`}
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-copper bg-copper/10 px-3 py-1.5 text-[13.5px] font-semibold text-copper-bright transition-colors hover:bg-copper/20"
+          >
+            {complete === 0 ? 'Start chapter 1' : 'Continue'} <span aria-hidden>→</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+
+    <div className="mt-12"><SectionRule title="Learning path" note="Four acts, ten chapters"/></div>
     <div className="coa-layout">
-      <section>
-        {([['syllabus', 'Part 1: Your syllabus', 'The COA course, exam markers and all: number systems to parallel processors.'],
-          ['machine', 'Part 2: The working machine', 'How a real computer works end to end: the CPU, RAM, SSD and GPU, the buses between them, and where software meets hardware.']] as const).map(([part, title, blurb]) => {
-          const list = chapters.filter(c => (c.part ?? 'syllabus') === part)
-          if (!list.length) return null
-          return <div key={part} className="coa-part">
-            <h2>{title}</h2><p>{blurb}</p>
-            {part === 'machine' && hasExplorer && <p><Link to="/coa/explore">Open the 3D machine explorer</Link></p>}
-            <ol className="coa-rail">{list.map(c => {
-              const i = chapters.indexOf(c)
-              const done = c.sections.filter(s => isDone(keyFor(c.id, s.id))).length
-              return <li key={c.id} data-done={done === c.sections.length}>
-                <Link to={`/coa/${c.id}`}>
-                  <span className="coa-count">Chapter {i + 1} <span> / </span> {done} of {c.sections.length} complete</span>
-                  <h3>{c.title}</h3><p>{c.summary}</p>
-                </Link>
-              </li>
-            })}</ol>
+      <section aria-label="Learning path">
+        {ACTS.map((act, ai) => <section key={act.id} className={ai > 0 ? 'mt-10' : 'mt-1'} aria-labelledby={`act-${act.id}`}>
+          <div className="border-l-2 border-copper/70 pl-3">
+            <h2 id={`act-${act.id}`} className="!mt-0 !text-[clamp(1.2rem,2.1vw,1.55rem)]">{act.title}</h2>
+            <p className="!mt-1 !max-w-[62ch] text-[14.5px] leading-snug text-silk-dim">{act.note}</p>
           </div>
-        })}
+          <ol className="coa-rail">{act.ids.map(id => {
+            const c = chapters.find(x => x.id === id)
+            if (!c) return null
+            const i = chapters.indexOf(c)
+            const done = c.sections.filter(s => isDone(keyFor(c.id, s.id))).length
+            return <li key={c.id} data-done={done === c.sections.length}>
+              <Link to={`/coa/${c.id}`}>
+                <span className="coa-count">Chapter {i + 1} <span> / </span> {done} of {c.sections.length} complete</span>
+                <h3>{c.title}{CHAPTER_SCENES[c.id] && <span className="ml-2 align-middle rounded-[3px] border border-copper/40 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-copper-bright">3D</span>}</h3><p>{c.summary}</p>
+              </Link>
+            </li>
+          })}</ol>
+        </section>)}
+        {hasExplorer && <p className="mt-8"><Link to="/coa/explore">Open the whole-board 3D explorer →</Link></p>}
       </section>
       <aside className="coa-instruments" id="instruments">
-        <h2>Instruments</h2>
+        <h2>Practice instruments</h2>
+        <p className="!mt-1">Change an input and check the prediction against the model.</p>
         {labs.map(l => <Link key={l.id} to={`/coa/lab/${l.id}`}>{l.title}</Link>)}
       </aside>
     </div>
@@ -88,10 +192,18 @@ export function ChapterPage() {
   if (!chapter) return <Missing/>
   const ci = chapters.indexOf(chapter)
   const g = guide?.stages[ci]
+  const scene = CHAPTER_SCENES[chapter.id]
   return <div className="coa">
     <Crumbs/><PageHeader title={chapter.title} lede={chapter.summary}/>
-    {g && <StageLearn g={g}/>}
-    <h2>Sections</h2>
+    {scene && <section aria-label="3D walkthrough" className="mb-8">
+      <SectionRule title="3D walkthrough" note="Step the model, then read the sections below"/>
+      <p className="mb-3 max-w-[68ch] text-[15px] leading-relaxed text-silk-dim">This model {scene.shows}</p>
+      <SceneSlot id={scene.id} compact/>
+    </section>}
+    <h2>Lessons in this chapter</h2>
+    <p className="mb-4 max-w-[64ch] text-[14.5px] text-silk-dim">
+      Read them in order, or open the one you need. Each lesson is a single idea plus a check you can run on your own machine.
+    </p>
     <ol className="coa-rail">{chapter.sections.map((s, i) => {
       const done = isDone(keyFor(chapter.id, s.id))
       return <li key={s.id} data-done={done}>
@@ -99,10 +211,30 @@ export function ChapterPage() {
           <span className="coa-count">Lesson {i + 1}{done && ' / Complete'}</span>
           <h3>{s.title}</h3>
         </Link>
-        <Tags tags={s.tags}/>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+          <Tags tags={s.tags}/>
+          {s.scene && <Tag>3D scene</Tag>}
+        </div>
       </li>
     })}</ol>
-    {g && <StageFinish g={g} scope="coa-guide" stage={ci}/>}
+    {g && <StageLearn g={g}/>}
+    {g && <StageFinish g={g} scope="coa-guide" stage={ci} pitfalls={guide?.pitfalls}/>}
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+      <Link
+        to={ci > 0 ? `/coa/${chapters[ci - 1].id}` : '/coa'}
+        className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-silk hover:text-copper-bright"
+      >
+        <span aria-hidden>←</span> {ci > 0 ? `Previous: ${chapters[ci - 1].title}` : 'Chapter map'}
+      </Link>
+      {chapters[ci + 1] && (
+        <Link
+          to={`/coa/${chapters[ci + 1].id}`}
+          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-silk hover:text-copper-bright"
+        >
+          Next: {chapters[ci + 1].title} <span aria-hidden>→</span>
+        </Link>
+      )}
+    </div>
     <div className="mt-16"><MediaShelf mediaKey={`coa:${chapter.id}`}/></div>
   </div>
 }
@@ -136,7 +268,17 @@ export function LessonPage() {
     <Crumbs chapter={chapter}/><PageHeader title={section.title}/><Tags tags={section.tags}/>
     <div className="coa-layout coa-reading">
       <article>
-        {section.scene && <div className="mb-6"><SceneSlot id={section.scene}/></div>}
+        <div className="mb-6">
+          {section.scene ? (
+            <SceneSlot id={section.scene}/>
+          ) : (
+            <TopicVisual
+              visual={visualForCoaSection(chapter.id, section.title, section.tags)}
+              title={`Live model · ${section.title}`}
+              compact
+            />
+          )}
+        </div>
         <Prose>{section.paragraphs.map(p => <p key={p}>{p}</p>)}</Prose>
         <h2>At a glance</h2>
         <ul className="coa-rules">{section.rules.map(r => <li key={r}>{r}</li>)}</ul>

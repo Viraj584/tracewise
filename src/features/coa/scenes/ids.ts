@@ -12,5 +12,7 @@ export const SCENE_IDS = [
   'boot-sequence',    // power good → reset vector → firmware → UEFI → bootloader loaded from SSD → kernel → init
   'syscall-journey',  // ring 3 app → syscall → kernel → driver → device → interrupt → wake process
   'keypress-to-pixel',// key → USB HID → interrupt → input stack → app → GPU render → compositor → scanout
+  'cmos-logic',       // staggered transistor → CMOS inverter → NAND → SRAM cell → clock tree → power
+  'toolchain',        // source → front end → IR → back end → object → linker → ELF → loader → process image
 ] as const
 export type SceneId = (typeof SCENE_IDS)[number]

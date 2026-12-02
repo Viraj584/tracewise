@@ -1,21 +1,33 @@
 import { Link } from 'react-router'
+import { BoardPanel, LegendRow } from '@/components/ui/board'
 import { languages, roadmaps } from '@/content'
 import { useProgress } from '@/lib/progress'
 import { Board } from './Board'
 import { chips } from './layout'
 
 export default function HomePage() {
+  const done = useProgress((s) => s.done)
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <section className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pb-6 pt-8">
-        <h1 className="max-w-[24ch] text-[clamp(2.1rem,4.2vw,3.6rem)] font-[780] tracking-[-0.025em] [font-stretch:78%]">
-          Everything a computer engineer learns, wired in order.
-        </h1>
-        <p className="max-w-[46ch] text-silk-dim">
-          Start at J1 and follow the copper. Each chip is a subject. Its pins get soldered as you finish lessons, so the
-          board fills in as you learn.
-        </p>
-      </section>
+      <BoardPanel className="mt-8">
+        <div className="grid gap-8 px-5 py-7 md:grid-cols-[minmax(0,1fr)_220px] md:items-end md:px-8 md:py-9">
+          <div>
+            <h1 className="max-w-[24ch] text-[clamp(2.1rem,4.2vw,3.6rem)] font-[780] tracking-[-0.025em] [font-stretch:78%]">
+              Everything a computer engineer learns, wired in order.
+            </h1>
+            <p className="mt-4 max-w-[52ch] text-silk-dim">
+              Start at J1 and follow the copper. Each chip is a subject. Its pins get soldered as you finish lessons, so
+              the board fills in as you learn.
+            </p>
+          </div>
+          <div className="rounded-[4px] border border-line bg-mask-sunken/70 px-3.5 py-2">
+            <LegendRow label="start at" value="J1" />
+            <LegendRow label="subjects" value={chips.length} />
+            <LegendRow label="pads soldered" value={Object.keys(done).length} />
+            <LegendRow label="board rev" value="1.0" />
+          </div>
+        </div>
+      </BoardPanel>
 
       {/* Phones pan the board sideways at a readable scale instead of shrinking it to fit. */}
       <div className="relative -mx-4 md:mx-0">

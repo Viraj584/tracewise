@@ -1,3 +1,4 @@
+import { SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag, Tag } from '@/components/ui/tag'
 import { certifications, roadmaps } from '@/content'
@@ -21,9 +22,8 @@ export default function CertificationsPage() {
         if (!list.length) return null
         return (
           <section key={g.value} className="mt-10">
-            <h2 className="text-3xl font-[730] [font-stretch:84%]">{g.title}</h2>
-            <p className="mt-1 max-w-[70ch] text-silk-dim">{g.note}</p>
-            <div className="mt-4 overflow-x-auto">
+            <SectionRule title={g.title} note={g.note} titleClassName="text-3xl font-[730] [font-stretch:84%]" />
+            <div className="mt-4 overflow-x-auto rounded-[4px] border border-line/70 bg-mask-sunken/30">
               <table className="w-full min-w-[820px] border-collapse text-[15px]">
                 <thead>
                   <tr className="border-b border-line-strong text-left text-silk-dim">
@@ -36,7 +36,7 @@ export default function CertificationsPage() {
                 </thead>
                 <tbody>
                   {list.map((c) => (
-                    <tr key={c.id} id={c.id} className="scroll-mt-24 border-b border-line align-top target:bg-mask-raised">
+                    <tr key={c.id} id={c.id} className="scroll-mt-24 border-b border-line align-top target:bg-mask-raised transition-colors hover:bg-mask-raised/40">
                       <td className="py-3 pr-4">
                         {c.url ? <a href={c.url} target="_blank" rel="noreferrer" className="font-semibold hover:text-copper-bright">{c.name}</a> : <span className="font-semibold">{c.name}</span>}
                         <span className="block text-silk-dim">{c.issuer}</span>

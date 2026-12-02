@@ -143,7 +143,7 @@ export default function AlgorithmsPage() {
       </section>
 
       {/* catalogue */}
-      <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
         <nav aria-label="Categories" className="sticky top-14 z-10 -mx-4 border-b border-line bg-mask/90 px-4 backdrop-blur lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
           <ol className="flex gap-1 overflow-x-auto py-2 lg:flex-col lg:py-0">
             {ALGO_CATEGORIES.map((c) => {

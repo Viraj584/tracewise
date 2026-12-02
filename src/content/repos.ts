@@ -1,6 +1,6 @@
 import type { RepoEntry } from './schema'
 
-export interface RepoSection { id: string; label: string; blurb: string; group: 'learn' | 'ai' }
+export interface RepoSection { id: string; label: string; blurb: string; group: 'learn' | 'design' | 'ai' }
 export interface RepoData { sections: RepoSection[]; repos: RepoEntry[] }
 
 /** Merged and verified by scripts/verify-repos.mts from the agents' drafts. */

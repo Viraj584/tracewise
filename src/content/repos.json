@@ -79,6 +79,42 @@
    "group": "learn"
   },
   {
+   "id": "motion",
+   "label": "Motion and interaction",
+   "blurb": "JavaScript and React animation engines, spring physics runtimes, smooth scrolling utilities, and page transition routers.",
+   "group": "design"
+  },
+  {
+   "id": "ui-components",
+   "label": "Component libraries",
+   "blurb": "Copy-and-paste registries and accessible React component systems styled with Tailwind CSS, Radix, Base UI, and React Aria.",
+   "group": "design"
+  },
+  {
+   "id": "charts",
+   "label": "Charts and data visualization",
+   "blurb": "SVG, Canvas, and React charting libraries ranging from copyable dashboard charts to low-level D3 scales and primitives.",
+   "group": "design"
+  },
+  {
+   "id": "canvas-3d",
+   "label": "Canvas, WebGL and 3D",
+   "blurb": "WebGL, WebGPU, and 2D/3D rendering engines, React Three Fiber ecosystems, and keyframe sequence editors.",
+   "group": "design"
+  },
+  {
+   "id": "type-icons",
+   "label": "Type, icons and CSS primitives",
+   "blurb": "Vector icon families, multi-set icon frameworks, self-hosted webfont packages, and CSS custom property token sets.",
+   "group": "design"
+  },
+  {
+   "id": "design-tooling",
+   "label": "Design and quality tooling",
+   "blurb": "Component workshops, cross-browser test runners, accessibility and performance auditors, SVG optimizers, and design token compilers.",
+   "group": "design"
+  },
+  {
    "id": "official-skills",
    "label": "Official skill libraries",
    "blurb": "First-party skill catalogs, plugin marketplaces, and the package CLI maintained by Anthropic, OpenAI, and Vercel.",
@@ -2324,6 +2360,753 @@
     "zdiff3 merge-conflict formatting",
     "n/N file navigation & git blame styling"
    ]
+  },
+  {
+   "repo": "juliangarnier/anime",
+   "name": "Anime.js",
+   "section": "motion",
+   "what": "A lightweight JavaScript animation engine (v5) that animates CSS properties, SVG, DOM attributes, HTML, WebGL, WebGPU, and Canvas2D objects via ES modules. It includes timeline sequencing, staggers, draggable interactions, scroll triggers, and a visual editor.",
+   "howToUse": [
+    "Install with `npm i animejs` and import `animate` and `stagger` from `animejs`.",
+    "Target selectors or plain objects with `animate('.square', { x: 320, duration: 1250, ease: 'inOutQuint' })` and compose sequences with timelines.",
+    "Use `scope` to isolate media queries and clean up animations when components unmount."
+   ],
+   "bestFor": "Frontend developers wanting a small, framework-agnostic animation engine with timelines and staggers",
+   "highlights": [
+    "animate() and timeline API",
+    "stagger() grid and directional delays",
+    "Draggable and scroll helpers",
+    "Scope-based cleanup"
+   ],
+   "install": "npm i animejs"
+  },
+  {
+   "repo": "motiondivision/motion",
+   "name": "Motion",
+   "section": "motion",
+   "what": "An open-source animation library for JavaScript, React, and Vue (the successor to Framer Motion) that combines a JavaScript spring engine with native browser Web Animations API acceleration. It handles layout transitions, gestures, scroll-linked values, and mount/unmount choreography.",
+   "howToUse": [
+    "Install with `npm i motion` (or `npm i motion-v` for Vue) and import `motion` and `AnimatePresence` from `motion/react`.",
+    "Replace standard elements with `<motion.div>` using `initial`, `animate`, `exit`, and `layout` props for state-driven UI transitions.",
+    "Use `useScroll` and `useTransform` for scroll-linked animations, or import `animate` from `motion` in plain JavaScript."
+   ],
+   "bestFor": "React and web engineers building interactive UI transitions, gestures, and layout animations",
+   "highlights": [
+    "motion/react components and AnimatePresence",
+    "Hardware-accelerated layout transitions",
+    "Spring physics and gesture props",
+    "Scroll-linked useScroll and useTransform hooks"
+   ],
+   "install": "npm i motion"
+  },
+  {
+   "repo": "greensock/GSAP",
+   "name": "GSAP",
+   "section": "motion",
+   "what": "The GreenSock Animation Platform, a zero-dependency JavaScript animation library for tweening CSS, SVG, Canvas, WebGL, and plain JavaScript objects. The entire toolset, including plugins such as ScrollTrigger, Flip, SplitText, and MorphSVG, is now free for commercial use.",
+   "howToUse": [
+    "Install with `npm i gsap` (plus `@gsap/react` for the `useGSAP` hook in React) and register needed plugins with `gsap.registerPlugin()`.",
+    "Build sequenced animations with `gsap.timeline()` and attach scroll choreography using `ScrollTrigger`.",
+    "Wrap responsive and reduced-motion animations inside `gsap.matchMedia()` so timelines revert cleanly."
+   ],
+   "bestFor": "Developers choreographing complex timelines, SVG morphs, and scroll-driven sequences",
+   "highlights": [
+    "gsap.timeline() sequencing",
+    "ScrollTrigger and Observer plugins",
+    "Flip, SplitText, and MorphSVG plugins",
+    "gsap.matchMedia() for responsive and reduced-motion rules"
+   ],
+   "install": "npm i gsap"
+  },
+  {
+   "repo": "darkroomengineering/lenis",
+   "name": "Lenis",
+   "section": "motion",
+   "what": "A zero-dependency smooth scrolling library that wraps native browser scroll instead of faking scrollbars, preserving `position: sticky`, anchor links, and accessibility. It is built to synchronize smooth scrolling with WebGL scenes, parallax, and GSAP ScrollTrigger.",
+   "howToUse": [
+    "Install with `npm i lenis` and instantiate `new Lenis()` with its CSS stylesheet or the `lenis/react` wrapper.",
+    "Drive Lenis from a `requestAnimationFrame` loop (or enable `autoRaf: true`) and subscribe to its `scroll` event to sync WebGL or GSAP ScrollTrigger.",
+    "Use its horizontal axis or snap plugin options when building sectioned or multi-axis scroll layouts."
+   ],
+   "bestFor": "Creative frontend engineers syncing smooth scroll with WebGL, parallax, or ScrollTrigger",
+   "highlights": [
+    "Native-scroll architecture preserving position: sticky",
+    "React and Vue framework adapters",
+    "GSAP ScrollTrigger and WebGL sync loop",
+    "Scroll snap plugin"
+   ],
+   "install": "npm i lenis"
+  },
+  {
+   "repo": "pmndrs/react-spring",
+   "name": "react-spring",
+   "section": "motion",
+   "what": "A cross-platform, spring-physics-first animation library for React that interpolates values outside the React render cycle. It provides hook-based primitives for single springs, trails, transitions, and chained animations across DOM, React Native, and Three.js.",
+   "howToUse": [
+    "Install the web target with `npm i @react-spring/web` (or `@react-spring/three` for React Three Fiber).",
+    "Create animated values with `useSpring({ from: { opacity: 0 }, to: { opacity: 1 } })` and pass them to `<animated.div>`.",
+    "Use `useTrail` for staggered lists and `useTransition` for mount and unmount sequences."
+   ],
+   "bestFor": "React developers who want physics-driven interpolation across DOM and Three.js targets",
+   "highlights": [
+    "useSpring and animated components",
+    "useTrail and useTransition hooks",
+    "SpringValue interpolation outside React renders",
+    "Targets for web, React Native, and Three.js"
+   ],
+   "install": "npm i @react-spring/web"
+  },
+  {
+   "repo": "formkit/auto-animate",
+   "name": "AutoAnimate",
+   "section": "motion",
+   "what": "A zero-config drop-in utility that automatically animates DOM children when they are inserted, removed, or reordered inside a parent container. It works with React, Vue, Solid, Svelte, Angular, and plain JavaScript while honoring reduced-motion preferences.",
+   "howToUse": [
+    "Install with `npm i @formkit/auto-animate`.",
+    "Attach the ref returned by `useAutoAnimate()` in React (or pass a DOM node to `autoAnimate(el)` in vanilla JS) to the parent container of a dynamic list or accordion.",
+    "Pass an optional duration and easing config object if the default timing needs adjustment."
+   ],
+   "bestFor": "Developers adding quick list, accordion, and toast transitions without writing animation boilerplate",
+   "highlights": [
+    "Single-line autoAnimate() and useAutoAnimate() API",
+    "Automatic insert, remove, and reorder transitions",
+    "Framework adapters for React, Vue, Solid, and Svelte"
+   ],
+   "install": "npm i @formkit/auto-animate"
+  },
+  {
+   "repo": "tsparticles/tsparticles",
+   "name": "tsParticles",
+   "section": "motion",
+   "what": "A TypeScript particle, confetti, and canvas background engine split into modular `@tsparticles/*` packages. It supports interactive particle fields, emitters, presets, and wrappers for React, Vue, Svelte, Angular, Solid, and Web Components.",
+   "howToUse": [
+    "Follow the npm installation table in the repo README to pick the core `@tsparticles/engine` plus the bundle you need (such as `@tsparticles/basic`, `@tsparticles/confetti`, or `@tsparticles/fireworks`).",
+    "Initialize the engine once on startup and load a particle configuration object or preset into a canvas container.",
+    "Keep particle counts bounded and disable motion when `prefers-reduced-motion` is active."
+   ],
+   "bestFor": "Developers adding configurable canvas particles, confetti bursts, or interactive backgrounds",
+   "highlights": [
+    "@tsparticles/engine modular runtime",
+    "@tsparticles/confetti and @tsparticles/fireworks bundles",
+    "Pointer hover and click interaction modes",
+    "Multi-framework wrappers"
+   ]
+  },
+  {
+   "repo": "barbajs/barba",
+   "name": "Barba.js",
+   "section": "motion",
+   "what": "A small TypeScript library that intercepts navigation on multi-page websites, fetches the next HTML document over the network, and swaps containers with custom asynchronous transitions. It turns server-rendered or static HTML sites into fluid transition flows without adopting a full SPA framework.",
+   "howToUse": [
+    "Install with `npm i @barba/core` and wrap your page markup in `data-barba=\"wrapper\"` and `data-barba=\"container\"` elements with a `data-barba-namespace`.",
+    "Call `barba.init({ transitions: [...] })` with Promise-returning `leave` and `enter` hooks driven by GSAP, Anime.js, or CSS.",
+    "Attach page-specific setup and teardown code using `views` so scripts reinitialize after each swap."
+   ],
+   "bestFor": "Engineers adding animated page transitions to static or server-rendered multi-page sites",
+   "highlights": [
+    "Promise-based leave and enter transition hooks",
+    "Namespace-based transition rules and views",
+    "Sync mode for overlapping transitions",
+    "Prefetch and router plugins"
+   ],
+   "install": "npm i @barba/core"
+  },
+  {
+   "repo": "shadcn-ui/ui",
+   "name": "shadcn/ui",
+   "section": "ui-components",
+   "what": "An open-code React component collection and registry CLI that copies accessible, Tailwind-styled component source files directly into your repository instead of hiding them inside `node_modules`. It defines the registry JSON format used across a large ecosystem of third-party component collections.",
+   "howToUse": [
+    "Run `npx shadcn@latest init` inside a React and Tailwind project to generate `components.json` and theme tokens.",
+    "Add individual components with `npx shadcn@latest add button dialog` so their TSX files land in your own `components/ui/` directory.",
+    "Edit the generated files directly or configure custom namespaces under `registries` in `components.json`."
+   ],
+   "bestFor": "React teams who want full ownership of accessible UI component source code",
+   "highlights": [
+    "shadcn CLI and components.json workflow",
+    "Open registry schema for third-party namespaces",
+    "Tailwind CSS theming with CSS variables",
+    "Accessible dialog, command, table, and form primitives"
+   ],
+   "install": "npx shadcn@latest init"
+  },
+  {
+   "repo": "magicuidesign/magicui",
+   "name": "Magic UI",
+   "section": "ui-components",
+   "what": "An open-source collection of animated React landing-page and marketing UI components built with Tailwind CSS and Motion, distributed as a shadcn-compatible registry. It focuses on interactive cards, text effects, background grids, and device mockups.",
+   "howToUse": [
+    "Browse `apps/www/registry.json` or the docs site linked in the repo README to pick a component and check its dependencies.",
+    "Install components via the shadcn CLI instructions in the Magic UI docs or copy files from `apps/www/registry/magicui/`.",
+    "Tune animation timing and disable continuous decorative motion under `prefers-reduced-motion`."
+   ],
+   "bestFor": "Design engineers building marketing sites, hero sections, and interactive product demos",
+   "highlights": [
+    "Magic Card and Neon Gradient Card",
+    "Morphing Text and Aurora Text",
+    "Interactive Grid Pattern and Meteors",
+    "Scroll Progress and Progressive Blur"
+   ]
+  },
+  {
+   "repo": "kokonutui/kokonutui",
+   "name": "Kokonut UI",
+   "section": "ui-components",
+   "what": "An open-source shadcn/ui registry of React components built with Tailwind CSS and Motion, focused on AI chat interfaces, agent workflows, and interactive inputs, cards, and buttons. Every component is installed as editable source code in your project.",
+   "howToUse": [
+    "Add `\"@kokonutui\": \"https://kokonutui.com/r/{name}.json\"` under `registries` in your project's `components.json`.",
+    "Install a component with `npx shadcn@latest add @kokonutui/ai-tool-approval` (or another item from `registry.json`).",
+    "Import the copied component from your local `components/kokonutui/` folder and adapt its Tailwind classes to your theme."
+   ],
+   "bestFor": "Frontend engineers building AI chat UIs, tool-approval flows, and animated controls",
+   "highlights": [
+    "AI Input Selector and AI Text Loading",
+    "AI Tool Approval and Command Palette",
+    "Smooth Drawer and Flick Card",
+    "Background Paths and Halftone Background"
+   ],
+   "install": "npx shadcn@latest add @kokonutui/ai-tool-approval"
+  },
+  {
+   "repo": "ibelick/motion-primitives",
+   "name": "Motion-Primitives",
+   "section": "ui-components",
+   "what": "A focused kit of small, composable React motion components built on Motion and Tailwind CSS. Rather than heavy page templates, it provides building blocks such as animated tabs, number counters, disclosure panels, and coordinated child groups.",
+   "howToUse": [
+    "Inspect `components/core/` in the repository or follow the install steps in the documentation site linked from the README.",
+    "Install `motion` in your project and copy or add the needed primitive from `components/core/`.",
+    "Compose primitives such as `AnimatedGroup` and `AnimatedBackground` around your existing markup and tokens."
+   ],
+   "bestFor": "Engineers who want reusable, low-level Motion micro-interaction primitives for React",
+   "highlights": [
+    "AnimatedBackground and AnimatedGroup",
+    "AnimatedNumber counter",
+    "Motion-driven Accordion",
+    "Composable TSX files in components/core/"
+   ]
+  },
+  {
+   "repo": "nolly-studio/cult-ui",
+   "name": "Cult UI",
+   "section": "ui-components",
+   "what": "An open-source library of animated React components built for Tailwind CSS v4, Motion, and shadcn/ui, delivered as shadcn registry items. It includes interactive cards, Dynamic Island transitions, Kanban boards, device mockups, and visual effects.",
+   "howToUse": [
+    "Install a component directly with `npx shadcn@latest add https://www.cult-ui.com/r/shift-card.json`.",
+    "Or register `\"@cult-ui\": \"https://www.cult-ui.com/r/{name}.json\"` in `components.json` and install by name with `npx shadcn@latest add @cult-ui/shift-card`.",
+    "Check each component's docs page for required peer dependencies such as `motion` and customize the copied source."
+   ],
+   "bestFor": "React developers adding expressive animated widgets and mockups into a shadcn/ui codebase",
+   "highlights": [
+    "Dynamic Island and Shift Card",
+    "Kanban board and Folded card",
+    "Fluted glass and Globe components",
+    "Direct shadcn registry namespace (@cult-ui)"
+   ],
+   "install": "npx shadcn@latest add https://www.cult-ui.com/r/shift-card.json"
+  },
+  {
+   "repo": "cosscom/ui",
+   "name": "coss ui",
+   "section": "ui-components",
+   "what": "The open-source component library and Cal.com design system monorepo (formerly Origin UI) built on unstyled Base UI primitives and Tailwind CSS. It ships copy-and-paste accessible React components alongside the archived pre-acquisition Origin UI collection.",
+   "howToUse": [
+    "Browse `apps/ui/` for the current Base UI components (or `apps/origin/` for legacy Origin UI pieces) and inspect `apps/ui/registry.json`.",
+    "Follow the component installation instructions on the coss.com/ui docs or copy component source from `apps/ui/` into your project.",
+    "Run `bun run dev` in a local clone if you want to explore or test the monorepo documentation apps locally."
+   ],
+   "bestFor": "React teams adopting Base UI primitives with clean Tailwind CSS styling",
+   "highlights": [
+    "Base UI and Tailwind CSS component registry (apps/ui/)",
+    "Autocomplete, Combobox, Command, and Composer components",
+    "Dialog, Drawer, and Context Menu primitives",
+    "Legacy Origin UI archive (apps/origin/)"
+   ]
+  },
+  {
+   "repo": "ekmas/neobrutalism-components",
+   "name": "Neobrutalism Components",
+   "section": "ui-components",
+   "what": "A shadcn-compatible registry of React components styled in a stark neobrutalist aesthetic with thick borders, hard offset shadows, and high-contrast surfaces. It is built on Base UI primitives, Tailwind CSS, and standard shadcn registry manifests.",
+   "howToUse": [
+    "Inspect `registry.json` or visit the docs site linked in the repo README to pick components and copy the matching CSS theme variables.",
+    "Follow the registry installation guide in the docs to add items such as `accordion`, `alert-dialog`, or `command` into your project.",
+    "Customize border thickness, shadow offset, and palette variables in your global CSS file."
+   ],
+   "bestFor": "Developers prototyping or building high-contrast neobrutalist web interfaces",
+   "highlights": [
+    "Hard-shadow neobrutalist Tailwind theme variables",
+    "Base UI-backed Accordion and Alert Dialog",
+    "shadcn-compatible registry.json catalog"
+   ]
+  },
+  {
+   "repo": "heroui-inc/heroui",
+   "name": "HeroUI",
+   "section": "ui-components",
+   "what": "A React component library (formerly NextUI) combining React Aria accessibility primitives with Tailwind CSS v4 styling and zero CSS-in-JS runtime overhead. Version 3 uses a compound component API (`Card.Header`, `Card.Content`, `Select.Item`) and requires no top-level provider wrapper.",
+   "howToUse": [
+    "Install with `npm i @heroui/styles @heroui/react` and import the stylesheet as documented in `packages/react/README.md`.",
+    "Import full or subpath components (such as `@heroui/react/button` or `@heroui/react/modal`) and compose their compound parts.",
+    "Use the repo's Storybook workspace or docs site to inspect keyboard navigation and Tailwind v4 theme customization."
+   ],
+   "bestFor": "React and Next.js teams wanting a full npm component library built on React Aria and Tailwind v4",
+   "highlights": [
+    "React Aria accessibility primitives",
+    "Compound component API without a Provider wrapper",
+    "Tailwind CSS v4 styling (@heroui/styles)",
+    "Per-component subpath imports"
+   ],
+   "install": "npm i @heroui/styles @heroui/react"
+  },
+  {
+   "repo": "bklit/bklit-ui",
+   "name": "Bklit UI",
+   "section": "charts",
+   "what": "An open-source shadcn registry of customizable React chart and utility components covering area, line, candlestick, choropleth, funnel, gauge, heatmap, sunburst, and live-streaming line charts. It also includes beta React Native and Expo charts drawn with Skia and Reanimated.",
+   "howToUse": [
+    "Initialize shadcn in your project with `npx shadcn@latest init` and configure the `@bklit` registry from the docs linked in the README.",
+    "Install a chart component with `npx shadcn@latest add @bklit/line-chart` (or `@bklit/native-charts` in an Expo app).",
+    "Edit the copied chart component in your codebase to bind your dataset and match your design tokens."
+   ],
+   "bestFor": "Product engineers who want copy-and-paste modern charts via the shadcn CLI",
+   "highlights": [
+    "Area, Line, Live Line, and Composed charts",
+    "Candlestick, Choropleth, Funnel, and Heatmap charts",
+    "Gauge, Sparkline, and Sunburst charts",
+    "React Native Skia chart registry (beta)"
+   ],
+   "install": "npx shadcn@latest add @bklit/line-chart"
+  },
+  {
+   "repo": "recharts/recharts",
+   "name": "Recharts",
+   "section": "charts",
+   "what": "A declarative React charting library built on React components and D3 math utilities that renders native SVG. Charts are assembled by composing independent child components such as `<LineChart>`, `<XAxis>`, `<CartesianGrid>`, `<Tooltip>`, and `<Line>`.",
+   "howToUse": [
+    "Install with `npm i recharts`.",
+    "Compose a chart container like `<LineChart data={data}>` with axis, grid, tooltip, and series children mapped via `dataKey`.",
+    "Wrap charts in `<ResponsiveContainer>` or explicit dimensions and pass custom JSX renderers for tooltips and legends."
+   ],
+   "bestFor": "React developers who want idiomatic, composable SVG charts for dashboards and reports",
+   "highlights": [
+    "Declarative LineChart, BarChart, AreaChart, and PieChart",
+    "Composable XAxis, YAxis, CartesianGrid, and Tooltip",
+    "ResponsiveContainer layout wrapper",
+    "Native SVG output with D3 scales underneath"
+   ],
+   "install": "npm i recharts"
+  },
+  {
+   "repo": "tremorlabs/tremor",
+   "name": "Tremor",
+   "section": "charts",
+   "what": "A collection of copy-and-paste React dashboard and charting components (Tremor Raw) built on Tailwind CSS, Radix UI, and Recharts. It covers KPI cards, area/bar/line/combo/donut/spark charts, bar lists, category bars, and progress indicators.",
+   "howToUse": [
+    "Follow the installation guide linked in the repo README to set up Tailwind CSS and required peer packages (`recharts`, `@radix-ui/*`).",
+    "Copy the chart or dashboard component you need directly from `src/components/` (for example `AreaChart`, `ComboChart`, or `BarList`).",
+    "Adjust Tailwind color tokens and formatters directly in the copied TSX files."
+   ],
+   "bestFor": "Teams building SaaS analytics dashboards with copyable Tailwind and Recharts charts",
+   "highlights": [
+    "AreaChart, BarChart, LineChart, ComboChart, and DonutChart",
+    "SparkChart, BarList, and CategoryBar",
+    "ProgressBar and ProgressCircle",
+    "Radix-backed DatePicker, Select, and Drawer"
+   ]
+  },
+  {
+   "repo": "plouc/nivo",
+   "name": "nivo",
+   "section": "charts",
+   "what": "A modular suite of React data visualization packages built on D3 with SVG, HTML, and Canvas renderers, server-side rendering support, and react-spring transitions. Each chart family is published as its own scoped `@nivo/*` package.",
+   "howToUse": [
+    "Install the core runtime plus the specific chart packages you need, such as `npm i @nivo/core @nivo/bar`.",
+    "Use the `Responsive*` variants (for example `ResponsiveBar`) inside a sized container so charts adapt to layout changes.",
+    "Configure shared themes, SVG patterns, and Canvas fallbacks when rendering dense datasets."
+   ],
+   "bestFor": "React engineers needing rich chart varieties, Canvas fallbacks, or SSR data visualizations",
+   "highlights": [
+    "Scoped @nivo/* packages (@nivo/bar, @nivo/line, @nivo/heatmap)",
+    "SVG, HTML, and Canvas rendering modes",
+    "Server-side rendering support",
+    "Built-in theming, gradients, and patterns"
+   ],
+   "install": "npm i @nivo/core @nivo/bar"
+  },
+  {
+   "repo": "airbnb/visx",
+   "name": "visx",
+   "section": "charts",
+   "what": "Airbnb's collection of low-level React visualization primitives that pair D3 geometry, scales, and layouts with React's DOM reconciliation. Rather than opinionated chart presets, it gives you small composable packages like `@visx/shape`, `@visx/scale`, `@visx/axis`, and `@visx/tooltip`.",
+   "howToUse": [
+    "Install only the primitives your chart requires, starting with packages like `npm i @visx/shape @visx/scale @visx/axis`.",
+    "Compute scales with `@visx/scale` and render SVG paths, bars, or arcs inside a `<Group>` from `@visx/group`.",
+    "Add interactivity with `@visx/tooltip`, `@visx/brush`, or `@visx/zoom` while keeping full control over styling and animation."
+   ],
+   "bestFor": "Engineers building bespoke design-system chart libraries in React without fighting high-level abstractions",
+   "highlights": [
+    "@visx/shape and @visx/scale primitives",
+    "@visx/axis, @visx/grid, and @visx/group",
+    "@visx/tooltip, @visx/brush, and @visx/zoom",
+    "Tree-shakable per-concern packages"
+   ],
+   "install": "npm i @visx/shape"
+  },
+  {
+   "repo": "d3/d3",
+   "name": "D3",
+   "section": "charts",
+   "what": "Data-Driven Documents, the foundational JavaScript library for data visualization built directly on SVG, Canvas, HTML, and CSS web standards. It is both a full bundle (`d3`) and a set of focused modules for scales, shapes, layouts, geographic projections, force simulations, and transitions.",
+   "howToUse": [
+    "Install with `npm i d3` (or install individual sub-modules such as `d3-scale` and `d3-shape` to keep bundles small).",
+    "Use D3 math modules (scales, axes, path generators, layouts) inside React or Svelte, or bind data directly to SVG/DOM nodes with `d3.select().data().join()`.",
+    "Study the official Observable gallery linked from the README to learn idiomatic patterns for hierarchies, choropleths, and force graphs."
+   ],
+   "bestFor": "Data visualization practitioners and library authors who need complete low-level control over geometry and scales",
+   "highlights": [
+    "d3-scale and d3-axis math modules",
+    "d3-shape path, arc, and area generators",
+    "d3-force physics and d3-hierarchy tree layouts",
+    "d3-geo map projections"
+   ],
+   "install": "npm i d3"
+  },
+  {
+   "repo": "mrdoob/three.js",
+   "name": "three.js",
+   "section": "canvas-3d",
+   "what": "The standard JavaScript 3D graphics library for the browser, shipping WebGL and WebGPU renderers, scene graphs, physically based materials, loaders, and the Three.js Shading Language (TSL). Addons under `three/addons/` provide controls, post-processing, and glTF/DRACO loaders.",
+   "howToUse": [
+    "Install with `npm i three` (and `@types/three` for TypeScript projects).",
+    "Create a `Scene`, `PerspectiveCamera`, and `WebGLRenderer` (or import from `three/webgpu`), add meshes and lights, and run an animation loop via `renderer.setAnimationLoop()`.",
+    "Import loaders and controls like `OrbitControls` or `GLTFLoader` from `three/addons/` and dispose geometries, materials, and textures on teardown."
+   ],
+   "bestFor": "Developers building interactive 3D scenes, WebGL/WebGPU graphics, and shader experiments on the web",
+   "highlights": [
+    "WebGLRenderer and WebGPURenderer (three/webgpu)",
+    "Three.js Shading Language (three/tsl)",
+    "PBR materials, lighting, and shadow maps",
+    "three/addons/ loaders and OrbitControls"
+   ],
+   "install": "npm i three"
+  },
+  {
+   "repo": "pmndrs/react-three-fiber",
+   "name": "React Three Fiber",
+   "section": "canvas-3d",
+   "what": "A React renderer for Three.js (`@react-three/fiber`) that expresses Three.js scene graphs, meshes, materials, and pointer events as declarative JSX components with zero frame-loop overhead. Everything in Three.js works directly without wrappers, and `useFrame` hooks into the shared render loop.",
+   "howToUse": [
+    "Install with `npm i three @react-three/fiber` (matching your React major version as listed in the README).",
+    "Mount a `<Canvas>` component and compose Three.js primitives (`<mesh>`, `<boxGeometry>`, `<meshStandardMaterial>`) as JSX children.",
+    "Animate refs per frame with `useFrame((state, delta) => ...)` instead of calling `setState` inside the render loop."
+   ],
+   "bestFor": "React developers integrating interactive 3D scenes and product visualizers into React apps",
+   "highlights": [
+    "Declarative JSX scene graph for Three.js",
+    "useFrame and useThree hooks",
+    "Built-in raycasted pointer events on 3D meshes",
+    "Automatic resource disposal on unmount"
+   ],
+   "install": "npm i three @react-three/fiber"
+  },
+  {
+   "repo": "pmndrs/drei",
+   "name": "drei",
+   "section": "canvas-3d",
+   "what": "A large collection of ready-made helpers, camera controls, environment setups, shaders, and HTML overlays for React Three Fiber. It wraps common Three.js patterns (powered by `three-stdlib`) into composable React components.",
+   "howToUse": [
+    "Install alongside React Three Fiber with `npm i @react-three/drei`.",
+    "Drop helpers like `<OrbitControls />`, `<Environment />`, `<ContactShadows />`, or `<Html />` directly inside a `<Canvas>`.",
+    "Use the `useGLTF` and `useTexture` hooks with React Suspense for asset loading and caching."
+   ],
+   "bestFor": "React Three Fiber developers who want battle-tested cameras, lighting rigs, loaders, and overlays",
+   "highlights": [
+    "OrbitControls and CameraControls",
+    "Environment, Stage, and ContactShadows",
+    "Html overlays and Text3D / Text",
+    "useGLTF and useTexture Suspense hooks"
+   ],
+   "install": "npm i @react-three/drei"
+  },
+  {
+   "repo": "oframe/ogl",
+   "name": "OGL",
+   "section": "canvas-3d",
+   "what": "A minimal, zero-dependency WebGL library written in ES modules for developers who want thin abstractions close to raw WebGL and custom GLSL shaders. Its API echoes Three.js conventions (`Renderer`, `Camera`, `Transform`, `Program`, `Mesh`) at a fraction of the size.",
+   "howToUse": [
+    "Install with `npm i ogl` and import `Renderer`, `Camera`, `Transform`, `Geometry`, `Program`, and `Mesh`.",
+    "Write vertex and fragment GLSL shaders directly in a `Program` and attach them to geometry in a scene graph.",
+    "Browse the `examples/` directory in the repo to study post-processing, instancing, and GPGPU setups."
+   ],
+   "bestFor": "Shader programmers and creative coders who want a tiny WebGL layer without Three.js weight",
+   "highlights": [
+    "Zero-dependency ES module WebGL core",
+    "Thin Program, Geometry, Mesh, and Transform classes",
+    "Direct interop with native WebGL calls",
+    "Shader, post-processing, and instancing examples"
+   ],
+   "install": "npm i ogl"
+  },
+  {
+   "repo": "pixijs/pixijs",
+   "name": "PixiJS",
+   "section": "canvas-3d",
+   "what": "A high-throughput 2D rendering engine for the browser supporting both WebGL and WebGPU backends (v8). It provides a display-list scene graph, sprite batching, vector and SVG drawing, asset loading, masks, blend modes, and shader filters.",
+   "howToUse": [
+    "Install with `npm i pixi.js` (or scaffold a starter with the PixiJS Create CLI linked in the README).",
+    "Initialize `const app = new Application()`, await `app.init({ resizeTo: window })`, and append `app.canvas` to the DOM.",
+    "Load textures with `Assets.load()`, add `Sprite` or `Graphics` nodes to `app.stage`, and update animations in `app.ticker`."
+   ],
+   "bestFor": "Developers building 2D games, interactive canvases, node editors, and high-sprite-count visualizations",
+   "highlights": [
+    "WebGL and WebGPU 2D renderers",
+    "Assets loader and dynamic texture atlas support",
+    "Graphics vector and SVG drawing API",
+    "Filters, masking, and blend modes"
+   ],
+   "install": "npm i pixi.js"
+  },
+  {
+   "repo": "theatre-js/theatre",
+   "name": "Theatre.js",
+   "section": "canvas-3d",
+   "what": "A motion-design animation library and visual timeline editor for the web that lets you choreograph Three.js, React Three Fiber, HTML, and SVG properties with keyframe curves. You author keyframes visually in `@theatre/studio` during development and ship only the lightweight `@theatre/core` runtime in production.",
+   "howToUse": [
+    "Install with `npm i @theatre/core` and `npm i -D @theatre/studio` (plus `@theatre/r3f` if integrating with React Three Fiber).",
+    "Initialize `studio.initialize()` in development, create a project and sheet via `getProject().sheet()`, and expose object properties to the visual keyframe editor.",
+    "Export the authored animation state JSON from Studio and pass it to `getProject(name, { state })` in production."
+   ],
+   "bestFor": "Motion designers and 3D web developers who want a visual timeline and curve editor in the browser",
+   "highlights": [
+    "@theatre/studio visual dopesheet and graph editor",
+    "@theatre/core lightweight production playback runtime",
+    "Sheet objects and sequence keyframe tracks",
+    "JSON state export for Three.js and DOM scenes"
+   ],
+   "install": "npm i @theatre/core @theatre/studio"
+  },
+  {
+   "repo": "lucide-icons/lucide",
+   "name": "Lucide",
+   "section": "type-icons",
+   "what": "A community-maintained open-source fork of Feather Icons providing over 1,600 consistent 24x24 stroke SVG icons. It publishes official tree-shakable packages for vanilla JavaScript, React, Vue, Svelte, Solid, Preact, Astro, and React Native.",
+   "howToUse": [
+    "Install the package for your stack, such as `npm i lucide` for vanilla JS or `npm i lucide-react` for React.",
+    "Import individual icons by name (`import { Cpu, Terminal } from 'lucide-react'`) so bundlers tree-shake unused SVGs.",
+    "Adjust `size`, `strokeWidth`, and `color` via props or CSS `currentColor`."
+   ],
+   "bestFor": "Product and engineering teams needing a clean, consistent stroke icon set across frameworks",
+   "highlights": [
+    "1,600+ 24x24 stroke SVG icons",
+    "Official packages for React, Vue, Svelte, Solid, and vanilla JS",
+    "Tree-shakable named icon imports",
+    "Customizable strokeWidth and size props"
+   ],
+   "install": "npm i lucide"
+  },
+  {
+   "repo": "tabler/tabler-icons",
+   "name": "Tabler Icons",
+   "section": "type-icons",
+   "what": "A large MIT-licensed library of over 6,800 SVG icons drawn on a 24x24 grid with a 2px stroke, shipping both outline and filled variants. The monorepo publishes synchronized packages for raw SVGs, sprites, webfonts, React, Vue, Svelte, Solid, Angular, and Astro.",
+   "howToUse": [
+    "Install raw SVGs with `npm i @tabler/icons` or your framework package such as `npm i @tabler/icons-react`.",
+    "Import specific icons by name (for example `IconTerminal2` or `IconCpu`) to keep bundle size minimal.",
+    "Switch between outline and filled variants or use `@tabler/icons-sprite` when serving icons without a JS framework."
+   ],
+   "bestFor": "Developers building dense dashboards or technical UIs that need broad domain-specific icon coverage",
+   "highlights": [
+    "Outline and filled 24x24 icon variants",
+    "@tabler/icons-react, Vue, Svelte 5 runes, and Solid packages",
+    "@tabler/icons-sprite and @tabler/icons-webfont outputs"
+   ],
+   "install": "npm i @tabler/icons"
+  },
+  {
+   "repo": "phosphor-icons/web",
+   "name": "Phosphor Icons",
+   "section": "type-icons",
+   "what": "A flexible icon family designed across six coordinated weights—thin, light, regular, bold, fill, and duotone—for interfaces, diagrams, and presentations. This repository publishes `@phosphor-icons/web` for CSS webfont usage alongside sibling framework packages.",
+   "howToUse": [
+    "Install with `npm i @phosphor-icons/web` (or see phosphoricons.com for framework-specific SVG packages such as React or Vue).",
+    "Import only the weight stylesheets you need (for example `@phosphor-icons/web/bold` or `@phosphor-icons/web/duotone`) to avoid loading unused font files.",
+    "Render icons with `<i class=\"ph-bold ph-smiley\"></i>` and style size or color with standard CSS."
+   ],
+   "bestFor": "Design systems that switch icon weight or duotone fill between default, active, and dense states",
+   "highlights": [
+    "Six weights: thin, light, regular, bold, fill, and duotone",
+    "Per-weight CSS exports in @phosphor-icons/web",
+    "Webfont class syntax (ph-bold, ph-duotone, and more)"
+   ],
+   "install": "npm i @phosphor-icons/web"
+  },
+  {
+   "repo": "iconify/iconify",
+   "name": "Iconify",
+   "section": "type-icons",
+   "what": "A unified icon framework giving a single syntax and rendering model across more than 200 open-source icon sets (over 250,000 icons total). It includes the `iconify-icon` web component, framework wrappers, CSS icon utilities, and an on-demand icon API.",
+   "howToUse": [
+    "Choose a component package from the repo (`iconify-icon` web component or a framework wrapper under `components/`) following the docs at iconify.design.",
+    "Reference any icon by `prefix:name` (such as `lucide:cpu` or `mdi:home`) to fetch on demand, or pair with `@iconify-json/*` packages for offline bundling.",
+    "Use `components-css` or UnoCSS/Tailwind Iconify plugins when you want pure CSS mask-image icons with zero runtime JS."
+   ],
+   "bestFor": "Teams combining multiple icon sets or building tools that let users pick from hundreds of icon libraries",
+   "highlights": [
+    "200+ open-source icon sets via unified prefix:name syntax",
+    "iconify-icon web component",
+    "Offline JSON icon-set bundles and on-demand API",
+    "CSS-based SVG icon components"
+   ]
+  },
+  {
+   "repo": "fontsource/fontsource",
+   "name": "Fontsource",
+   "section": "type-icons",
+   "what": "A monorepo that packages open-source fonts (including Google Fonts and independent open-source typefaces) into individual, version-locked npm packages for self-hosting. Self-hosting eliminates third-party font CDN latency, improves privacy, and keeps fonts working offline.",
+   "howToUse": [
+    "Search fontsource.org for a typeface and install its package (for example `npm i @fontsource/inter` or a `@fontsource-variable/<font>` package).",
+    "Import the package or specific weight CSS entry points in your application's root module.",
+    "Reference the font family name in your CSS `font-family` stack and check each package's README for its font license."
+   ],
+   "bestFor": "Frontend engineers self-hosting version-pinned static and variable fonts with offline support",
+   "highlights": [
+    "Per-font static (@fontsource/*) and variable (@fontsource-variable/*) packages",
+    "Subsetted WOFF2 files bundled by Vite, Webpack, or Next.js",
+    "Offline-ready and version-locked font assets"
+   ]
+  },
+  {
+   "repo": "argyleink/open-props",
+   "name": "Open Props",
+   "section": "type-icons",
+   "what": "A library of pre-built CSS custom properties (`--size-*`, `--ease-*`, `--shadow-*`, `--font-size-*`, colors, gradients, animations, and aspect ratios) that work in plain CSS without requiring a utility-class framework. It also ships normalized stylesheets, Shadow DOM builds, and JSON exports for Figma and Style Dictionary.",
+   "howToUse": [
+    "Install with `npm i open-props` or load via unpkg CDN as listed in `readme.md`.",
+    "Import `open-props/style` (or individual slices like `open-props/easings` and `open-props/colors`) in your CSS.",
+    "Use tokens directly inside standard CSS rules, or combine with PostCSS JIT Props so only referenced custom properties ship to production."
+   ],
+   "bestFor": "Developers writing modern vanilla CSS or CSS Modules who want a cohesive design-token baseline",
+   "highlights": [
+    "Colors, gradients, shadows, and typography custom properties",
+    "Cubic-bezier easings and keyframe animations",
+    "Optional light/dark normalize.min.css",
+    "JSON token exports for Figma and Style Dictionary"
+   ],
+   "install": "npm i open-props"
+  },
+  {
+   "repo": "storybookjs/storybook",
+   "name": "Storybook",
+   "section": "design-tooling",
+   "what": "A frontend workshop for developing, documenting, and testing UI components and pages in isolation across React, Vue, Svelte, Angular, and Web Components. It lets you capture component states and edge cases as stories and reuse them for visual and interaction tests.",
+   "howToUse": [
+    "Run `npm create storybook@latest` in the root of an existing project to detect your framework and scaffold configuration.",
+    "Write `*.stories.tsx` files next to your components to enumerate props, themes, loading states, and error states.",
+    "Run the local workshop server to inspect components interactively, and add interaction or accessibility addons to test stories in CI."
+   ],
+   "bestFor": "Design system and frontend teams cataloging, reviewing, and testing UI components in isolation",
+   "highlights": [
+    "Isolated component workshop and live controls",
+    "Component Story Format (CSF) across major frameworks",
+    "Autodocs and visual/interaction test addons",
+    "AI agent skills CLI (npx storybook automigrate skills)"
+   ],
+   "install": "npm create storybook@latest"
+  },
+  {
+   "repo": "microsoft/playwright",
+   "name": "Playwright",
+   "section": "design-tooling",
+   "what": "Microsoft's browser automation and end-to-end testing framework that drives Chromium, Firefox, and WebKit through a single API. It provides browser-context isolation, auto-waiting locators, visual screenshot assertions, trace inspection, and CLI/MCP interfaces for automated workflows.",
+   "howToUse": [
+    "Scaffold a test setup with `npm init playwright@latest` (or install `@playwright/test` and run `npx playwright install` to download browsers).",
+    "Write end-to-end and visual regression specs using role-based locators (`page.getByRole()`) and web-first assertions (`expect(locator).toBeVisible()`).",
+    "Run `npx playwright test` in CI and open the HTML report or Trace Viewer to debug failures frame by frame."
+   ],
+   "bestFor": "Frontend and QA engineers running cross-browser end-to-end, layout, and screenshot regression tests",
+   "highlights": [
+    "Chromium, Firefox, and WebKit automation from one API",
+    "Auto-waiting role locators and web-first assertions",
+    "Trace Viewer and visual screenshot comparisons",
+    "Playwright CLI and MCP server integrations"
+   ],
+   "install": "npm init playwright@latest"
+  },
+  {
+   "repo": "dequelabs/axe-core",
+   "name": "axe-core",
+   "section": "design-tooling",
+   "what": "Deque's open-source accessibility testing engine that audits live DOM trees against WCAG 2.0, 2.1, and 2.2 (Levels A, AA, and AAA) plus ARIA best-practice rules. It powers major browser DevTools accessibility checks and integrates directly into Playwright, Jest, and Cypress test suites.",
+   "howToUse": [
+    "Install with `npm i -D axe-core` and wire it into your test runner or browser harness following the README.",
+    "Run `axe.run()` against your rendered document or component container to retrieve structured `violations` and `incomplete` checks.",
+    "Fail CI builds on new serious or critical violations and manually verify items flagged as `incomplete`."
+   ],
+   "bestFor": "Frontend engineers automating WCAG and ARIA checks in component and end-to-end test suites",
+   "highlights": [
+    "WCAG 2.0, 2.1, and 2.2 A/AA/AAA rule sets",
+    "ARIA attribute and heading hierarchy checks",
+    "Zero-false-positive-oriented violations vs incomplete results",
+    "Integration with Playwright, Vitest, and CI pipelines"
+   ],
+   "install": "npm i -D axe-core"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "name": "Lighthouse",
+   "section": "design-tooling",
+   "what": "Google Chrome's automated auditing tool for measuring web page performance, Core Web Vitals, accessibility, SEO, and best practices. It runs inside Chrome DevTools, as a standalone Node CLI, or as a programmatic Node module in continuous integration.",
+   "howToUse": [
+    "Open Chrome DevTools, switch to the Lighthouse panel, and generate a report for quick local checks, or install the CLI with `npm i -g lighthouse`.",
+    "Run `lighthouse <url>` from the terminal against a staging URL or local production preview server to write an HTML report.",
+    "Inspect LCP, CLS, TBT, unused JS/CSS, and accessibility diagnostics, and track budgets across commits."
+   ],
+   "bestFor": "Web engineers auditing Core Web Vitals, bundle overhead, and baseline accessibility",
+   "highlights": [
+    "Performance, Accessibility, Best Practices, and SEO audits",
+    "Chrome DevTools panel and Node CLI",
+    "Simulated mobile and desktop throttling profiles",
+    "JSON and HTML report outputs for CI"
+   ],
+   "install": "npm i -g lighthouse"
+  },
+  {
+   "repo": "svg/svgo",
+   "name": "SVGO",
+   "section": "design-tooling",
+   "what": "A Node.js CLI and library that strips redundant metadata, editor comments, hidden elements, and verbose path precision from SVG files without altering visual output. It is built around a configurable pipeline of optimization plugins.",
+   "howToUse": [
+    "Install globally with `npm i -g svgo` (or locally as a dev dependency with `npm i -D svgo`).",
+    "Optimize individual files with `svgo icon.svg -o icon.min.svg` or process a directory recursively with `svgo -r -f ./icons`.",
+    "Add an `svgo.config.mjs` file to customize `preset-default`, for example to preserve `viewBox` or specific `id` attributes needed by animations."
+   ],
+   "bestFor": "Designers and frontend engineers shrinking exported Figma or Illustrator SVGs before committing them",
+   "highlights": [
+    "CLI and programmatic Node.js optimize() API",
+    "Configurable preset-default plugin pipeline",
+    "Recursive directory optimization (-r -f)",
+    "Path coordinate rounding and metadata stripping"
+   ],
+   "install": "npm i -g svgo"
+  },
+  {
+   "repo": "style-dictionary/style-dictionary",
+   "name": "Style Dictionary",
+   "section": "design-tooling",
+   "what": "A build system for defining design tokens once in JSON (including W3C DTCG format support in v5) and transforming them into platform-specific outputs for CSS variables, SCSS, JavaScript/TypeScript, iOS Swift, and Android XML.",
+   "howToUse": [
+    "Install with `npm i -D style-dictionary` and define token JSON files for colors, spacing, and typography.",
+    "Configure platforms, transforms, and output formats in a `config.json` or JS config file.",
+    "Run `npx style-dictionary build` as part of your build pipeline to regenerate synchronized CSS and native token files."
+   ],
+   "bestFor": "Design-system teams synchronizing one source of design tokens across web, iOS, and Android",
+   "highlights": [
+    "Single-source JSON token definitions",
+    "Built-in transforms for CSS, SCSS, JS, iOS, and Android",
+    "Custom transform groups, filters, and file formats",
+    "CLI and Node.js programmatic build API"
+   ],
+   "install": "npm i -D style-dictionary"
   },
   {
    "repo": "anthropics/skills",

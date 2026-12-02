@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
+import { SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag, Tag } from '@/components/ui/tag'
 import { books, languages, roadmaps, tracks } from '@/content'
@@ -25,7 +26,7 @@ export default function LibraryPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader title="Library" lede={`${books.length} books that working engineers actually recommend, sorted by what they teach.`} />
-      <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav aria-label="Topics" className="lg:sticky lg:top-24 lg:self-start">
           <ul className="flex flex-wrap gap-1.5 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto">
             {['all', ...topics].map((t) => (
@@ -42,24 +43,27 @@ export default function LibraryPage() {
             ))}
           </ul>
         </nav>
-        <ol className="grid gap-x-10 xl:grid-cols-2">
-          {list.map((b) => (
-            <li key={b.id} className={cn('flex gap-4 border-t border-line py-5', focus === b.id && 'rounded-[4px] bg-mask-raised px-3')}>
-              <Spine title={b.title} />
-              <div className="min-w-0">
-                <h2 className="text-[20px] font-[700] leading-snug [font-stretch:90%]">
-                  {b.url ? <a href={b.url} target="_blank" rel="noreferrer" className="hover:text-copper-bright">{b.title}</a> : b.title}
-                </h2>
-                <p className="text-[15px] text-silk-dim">{b.authors}, {b.year}</p>
-                <p className="mt-2 max-w-[60ch] text-[15.5px]">{b.why}</p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  <LevelTag level={b.level} />
-                  {b.free && <Tag>free to read</Tag>}
+        <section>
+          <SectionRule title={topic === 'all' ? 'All books' : topicName(topic)} note={list.length + ' books'} className="mb-3" />
+          <ol className="grid gap-x-10 xl:grid-cols-2">
+            {list.map((b) => (
+              <li key={b.id} className={cn('group relative flex gap-4 border-t border-line py-5', focus === b.id && 'rounded-[4px] bg-mask-raised px-3')}>
+                <Spine title={b.title} />
+                <div className="min-w-0 before:absolute before:-left-4 before:inset-y-5 before:w-px before:bg-copper/0 before:transition-colors group-hover:before:bg-copper/45 group-focus-within:before:bg-copper/45">
+                  <h2 className="text-[20px] font-[700] leading-snug [font-stretch:90%]">
+                    {b.url ? <a href={b.url} target="_blank" rel="noreferrer" className="hover:text-copper-bright">{b.title}</a> : b.title}
+                  </h2>
+                  <p className="text-[15px] text-silk-dim">{b.authors}, {b.year}</p>
+                  <p className="mt-2 max-w-[60ch] text-[15.5px]">{b.why}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    <LevelTag level={b.level} />
+                    {b.free && <Tag>free to read</Tag>}
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </div>
   )

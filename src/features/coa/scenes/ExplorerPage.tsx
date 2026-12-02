@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Canvas } from '@react-three/fiber'
-import { Cpu, HardDrive, Keyboard, Monitor, RotateCcw, Square } from 'lucide-react'
+import { Cpu, HardDrive, Keyboard, MemoryStick, Monitor, PackageOpen, Power, RotateCcw, Square } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -168,7 +168,7 @@ const COMPONENT_ORDER: readonly BoardComponentId[] = [
   'io',
 ]
 
-type JourneyId = 'keypress' | 'open-file' | 'render-frame'
+type JourneyId = 'boot' | 'launch' | 'memory' | 'keypress' | 'open-file' | 'render-frame'
 
 interface JourneyStage {
   label: string
@@ -187,6 +187,81 @@ interface JourneyDef {
 }
 
 const JOURNEYS: readonly JourneyDef[] = [
+  {
+    id: 'boot',
+    label: 'Boot the OS',
+    icon: Power,
+    summary: 'Power good → firmware → DDR5 training → bootloader from SSD → kernel → PID 1.',
+    chapter: { label: 'Read the boot and kernel handoff', to: '/coa/machine-software/firmware-handoff' },
+    stages: [
+      {
+        label: '1. Power good releases reset; the VRM brings up the socket and Core 0 fetches from SPI flash.',
+        buses: ['vrm-cpu', 'cpu-chipset'],
+        components: ['vrm', 'cpu', 'chipset'],
+      },
+      {
+        label: '2. Firmware trains the DDR5 channel and enumerates PCIe devices before trusting RAM.',
+        buses: ['cpu-ram', 'cpu-chipset'],
+        components: ['cpu', 'ram', 'chipset'],
+      },
+      {
+        label: '3. UEFI loads the bootloader from the SSD; the kernel decompresses into RAM and starts PID 1.',
+        buses: ['cpu-ssd', 'cpu-ram'],
+        reverseBuses: ['cpu-ssd'],
+        components: ['ssd', 'cpu', 'ram'],
+      },
+    ],
+  },
+  {
+    id: 'launch',
+    label: 'Launch an app',
+    icon: PackageOpen,
+    summary: 'Shell → clone/execve → ELF mapped into a fresh address space → first instruction retires.',
+    chapter: { label: 'Read the execve journey', to: '/coa/machine-journeys/journey-exec' },
+    stages: [
+      {
+        label: '1. The shell calls clone() then execve(); the kernel reads the ELF header from cache or SSD.',
+        buses: ['cpu-ssd', 'cpu-ram'],
+        components: ['cpu', 'ssd', 'ram'],
+      },
+      {
+        label: '2. execve maps text, data and the dynamic linker, builds the stack, and returns to user mode.',
+        buses: ['cpu-ram'],
+        components: ['cpu', 'ram'],
+      },
+      {
+        label: '3. The first instruction page-faults in from the SSD, fills L1i, and retires in Ring 3.',
+        buses: ['cpu-ssd', 'cpu-ram'],
+        reverseBuses: ['cpu-ssd'],
+        components: ['cpu', 'ram', 'ssd'],
+      },
+    ],
+  },
+  {
+    id: 'memory',
+    label: 'Read memory',
+    icon: MemoryStick,
+    summary: 'Load → TLB and cache miss → page walk in RAM → DRAM row activate → line fills back.',
+    chapter: { label: 'Read RAM and virtual addressing', to: '/coa/machine-memory/dram-translation' },
+    stages: [
+      {
+        label: '1. A core issues a load; L1 misses, the TLB misses, and the page walker reads the PTE from RAM.',
+        buses: ['cpu-ram'],
+        components: ['cpu', 'ram'],
+      },
+      {
+        label: '2. The memory controller activates a DRAM row, senses the cells, and streams the cache line.',
+        buses: ['cpu-ram'],
+        components: ['ram'],
+      },
+      {
+        label: '3. The line fills L2/L3 and returns to the register, so the next load hits close to the core.',
+        buses: ['cpu-ram'],
+        reverseBuses: ['cpu-ram'],
+        components: ['cpu', 'ram'],
+      },
+    ],
+  },
   {
     id: 'keypress',
     label: 'Key press',
@@ -283,11 +358,15 @@ const OVERVIEW_TARGET: Vec3 = [0, 0.2, 0.15]
 export default function ExplorerPage() {
   const theme = useSceneTheme()
   const reducedMotion = useReducedMotionPref()
+  const [searchParams] = useSearchParams()
+  const requestedJourney = searchParams.get('journey')
   const [webglReady] = useState<boolean>(() => isWebglAvailable())
 
   const [hovered, setHovered] = useState<BoardComponentId | null>(null)
   const [selected, setSelected] = useState<BoardComponentId | null>(null)
-  const [journeyId, setJourneyId] = useState<JourneyId | null>(null)
+  const [journeyId, setJourneyId] = useState<JourneyId | null>(() =>
+    JOURNEYS.some((j) => j.id === requestedJourney) ? (requestedJourney as JourneyId) : null,
+  )
   const [journeyStageIdx, setJourneyStageIdx] = useState(0)
   const [resetNonce, setResetNonce] = useState(0)
 

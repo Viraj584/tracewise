@@ -1,6 +1,6 @@
 import { Moon, Search, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 import { applyTheme, useTheme } from '@/lib/theme'
 import { CommandPalette } from './CommandPalette'
@@ -22,6 +22,7 @@ const nav = [
 export function Shell() {
   const [open, setOpen] = useState(false)
   const { theme, toggle } = useTheme()
+  const location = useLocation()
   useEffect(() => applyTheme(theme), [theme])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,6 +37,7 @@ export function Shell() {
     <div className="min-h-dvh bg-mask text-silk">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-copper focus:px-3 focus:py-2 focus:text-mask">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--mask)_88%,transparent)] backdrop-blur-md">
+        <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 bottom-[-1px] h-px opacity-70" />
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-4 md:px-8">
           <NavLink to="/" className="flex items-center gap-2.5" aria-label="Tracewise board">
             <Logo />
@@ -47,7 +49,11 @@ export function Shell() {
                 key={n.to}
                 to={n.to}
                 className={({ isActive }) =>
-                  cn('relative whitespace-nowrap px-2.5 py-1 text-[14.5px] text-silk-dim transition-colors hover:text-silk', isActive && 'text-silk after:absolute after:inset-x-2.5 after:-bottom-[15px] after:h-[2px] after:bg-copper')
+                  cn(
+                    'relative whitespace-nowrap px-2.5 py-1 text-[14.5px] text-silk-dim transition-colors hover:text-silk',
+                    isActive &&
+                      'text-silk after:absolute after:inset-x-2.5 after:-bottom-[13px] after:h-[2px] after:bg-copper before:absolute before:-bottom-[16px] before:left-1/2 before:size-[5px] before:-translate-x-1/2 before:rounded-full before:border before:border-copper-bright before:bg-mask',
+                  )
                 }
               >
                 {n.label}
@@ -67,14 +73,16 @@ export function Shell() {
         </div>
         <nav aria-label="Sections" className="flex gap-1 overflow-x-auto border-t border-line px-3 py-1.5 lg:hidden">
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} className={({ isActive }) => cn('whitespace-nowrap rounded-[3px] px-2.5 py-1 text-sm text-silk-dim', isActive && 'bg-mask-raised text-silk')}>
+            <NavLink key={n.to} to={n.to} className={({ isActive }) => cn('whitespace-nowrap rounded-[3px] px-2.5 py-1 text-sm text-silk-dim', isActive && 'bg-mask-raised text-silk shadow-[inset_0_-2px_0_var(--copper)]')}>
               {n.label}
             </NavLink>
           ))}
         </nav>
       </header>
       <main id="main">
-        <Outlet />
+        <div key={location.pathname} className="tw-page-in">
+          <Outlet />
+        </div>
       </main>
       <CommandPalette open={open} onOpenChange={setOpen} />
       <ScrollRestoration />

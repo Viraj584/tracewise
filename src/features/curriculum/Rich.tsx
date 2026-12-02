@@ -5,7 +5,7 @@ export function Rich({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         i % 2 ? (
-          <code key={i} className="rounded-[3px] bg-mask-sunken px-1 py-px font-mono text-[0.88em] text-copper-bright">
+          <code key={i} className="break-words rounded-[3px] bg-mask-sunken px-1 py-px font-mono text-[0.88em] text-copper-bright">
             {p}
           </code>
         ) : (

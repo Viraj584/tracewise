@@ -7,9 +7,10 @@ import { cn } from '@/lib/utils'
 import { Rich } from '../curriculum/Rich'
 import { useScrollSpy } from '../pages/use-scroll-spy'
 
-const GROUPS: { id: RepoSection['group']; label: string; lede: string }[] = [
-  { id: 'learn', label: 'Repositories to learn from', lede: 'Roadmaps, books, interview prep, build-your-own projects and reference material that engineers keep coming back to.' },
-  { id: 'ai', label: 'AI skills, plugins and MCP', lede: 'Skill libraries and servers that teach coding agents (Claude Code, Codex, Cursor, Copilot) new workflows. Install counts are from the skills.sh registry.' },
+const GROUPS: { id: RepoSection['group']; label: string; tag: string; lede: string }[] = [
+  { id: 'learn', label: 'Repositories to learn from', tag: 'Learning', lede: 'Roadmaps, books, interview prep, build-your-own projects and reference material that engineers keep coming back to.' },
+  { id: 'design', label: 'UI craft and motion', tag: 'Interface', lede: 'Open-source libraries for the surface of a product: motion, composed components, charts, type, icons and the tooling that checks the result.' },
+  { id: 'ai', label: 'AI skills, plugins and MCP', tag: 'AI agents', lede: 'Skill libraries and servers that teach coding agents (Claude Code, Codex, Cursor, Copilot) new workflows. Install counts are from the skills.sh registry.' },
 ]
 
 export default function ReposPage() {
@@ -31,7 +32,7 @@ export default function ReposPage() {
         lede={`${repos.length} GitHub repositories worth knowing, each with what it is and exactly how to use it. Every repository was checked to exist.`}
       />
 
-      <div className="grid gap-10 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[230px_minmax(0,1fr)]">
         <aside className="sticky top-14 z-10 -mx-4 border-b border-line bg-mask/90 px-4 py-2 backdrop-blur lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
           <label className="relative block">
             <span className="sr-only">Filter repositories</span>
@@ -49,7 +50,7 @@ export default function ReposPage() {
               if (!secs.length) return null
               return (
                 <div key={g.id} className="lg:mb-5">
-                  <p className="hidden px-3 pb-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper lg:block">{g.id === 'ai' ? 'AI agents' : 'Learning'}</p>
+                  <p className="hidden px-3 pb-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper lg:block">{g.tag}</p>
                   <ol className="flex gap-1 overflow-x-auto lg:flex-col">
                     {secs.map((s) => (
                       <li key={s.id} className="shrink-0">
@@ -123,7 +124,7 @@ function RepoCard({ r }: { r: RepoEntry }) {
         {!!r.highlights?.length && (
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {r.highlights.map((h) => (
-              <li key={h} className="rounded-[3px] border border-line px-1.5 py-0.5 font-mono text-[11.5px] text-silk-dim">
+              <li key={h} className="max-w-full break-words rounded-[3px] border border-line px-1.5 py-0.5 font-mono text-[11.5px] text-silk-dim">
                 {h}
               </li>
             ))}

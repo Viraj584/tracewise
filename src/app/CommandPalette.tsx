@@ -18,6 +18,7 @@ function loadFuse() {
 }
 
 const QUICK_JUMPS: SearchItem[] = [
+  { title: '2-Month DSA & LeetCode Practice Hub', kind: 'LeetCode · Codeforces · 8-Week Plan', href: '/dsa/practice' },
   { title: 'Computer organisation & architecture', kind: '3D + 10 chapters', href: '/coa' },
   { title: 'Interactive Hardware Workbench', kind: 'ALU · Cache · Float · TLB · Pipeline', href: '/coa/lab' },
   { title: 'Algorithm Race & Pathfinding Grid', kind: 'Side-by-side comparison', href: '/dsa/algorithms/race' },

@@ -8,6 +8,38 @@ export const roadmap: Roadmap = {
   outcome: 'Systems programmer or infrastructure engineer',
   nodes: [
     {
+      "id": "systems-c-rust-cpp-lang",
+      "title": "Systems language (C, Rust, or C++)",
+      "level": "foundation",
+      "summary": "Systems programming gives you direct control over memory, threads, and OS syscalls with no hidden garbage collector. Start with C to see raw pointers and the POSIX ABI, then build production systems safely in Rust or modern C++.",
+      "topics": [
+        "Pointers, slices, structs, enums, and explicit heap vs stack allocation",
+        "Rust ownership/borrowing or C/C++ manual lifetimes and RAII",
+        "Error handling without hidden exceptions (Result<T, E>, errno)",
+        "Toolchains: gcc/clang, cargo, Make/CMake, and compiler warning flags"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "c",
+        "rust",
+        "cpp"
+      ],
+      "resources": [
+        {
+          "title": "The Rust Programming Language",
+          "kind": "book",
+          "url": "https://doc.rust-lang.org/book/",
+          "free": true
+        },
+        {
+          "title": "Beej’s Guide to C Programming",
+          "kind": "book",
+          "url": "https://beej.us/guide/bgc/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'binary-data-representation',
       title: 'Bytes, endianness & memory layout',
       level: 'foundation',
@@ -18,7 +50,7 @@ export const roadmap: Roadmap = {
         'Struct alignment, internal/tail padding, sizeof/alignof/offsetof, and field reordering',
         'Little-endian vs big-endian byte order and explicit serialization without UB',
       ],
-      dependsOn: [],
+      dependsOn: ['systems-c-rust-cpp-lang'],
       languages: ['c', 'rust', 'cpp', 'zig'],
       resources: [
         {
@@ -48,7 +80,7 @@ export const roadmap: Roadmap = {
         'Memory safety bug classes: use-after-free, double-free, buffer over-read/write, and leaks',
         'Value semantics vs pointer aliasing and designing clear ownership transfer APIs',
       ],
-      dependsOn: [],
+      dependsOn: ['systems-c-rust-cpp-lang'],
       languages: ['c', 'rust', 'cpp'],
       resources: [
         {
@@ -72,7 +104,7 @@ export const roadmap: Roadmap = {
         'Inspecting binaries with readelf, objdump, nm, strings, ldd, and size',
         'Build hygiene: warning flags (-Wall -Wextra -Werror), optimization levels (-O2/-O3), and LTO',
       ],
-      dependsOn: [],
+      dependsOn: ['systems-c-rust-cpp-lang'],
       languages: ['c', 'cpp', 'rust', 'bash'],
       resources: [
         {

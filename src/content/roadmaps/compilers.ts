@@ -9,6 +9,39 @@ export const roadmap: Roadmap = {
   outcome: 'Compiler engineer, language runtime engineer, or developer tools engineer',
   nodes: [
     {
+      "id": "compiler-implementation-language",
+      "title": "Implementation language (Rust, C++, or OCaml)",
+      "level": "foundation",
+      "summary": "Compilers manipulate recursive trees, symbol tables, and graphs at high speed. Mastering algebraic data types / enums, pattern matching, ownership or manual memory management, and Arena allocation in Rust, C++, or OCaml makes lexers, parsers, and IR passes clean and fast.",
+      "topics": [
+        "Tagged unions / enums and exhaustive pattern matching for AST and IR nodes",
+        "Memory management: ownership & arenas (Rust), RAII/pointers (C++), or immutable ASTs (OCaml)",
+        "String interning, hash maps, bitsets, and graph representations",
+        "Snapshot testing and fuzzing compiler frontends"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "rust",
+        "cpp",
+        "ocaml",
+        "c"
+      ],
+      "resources": [
+        {
+          "title": "The Rust Programming Language",
+          "kind": "book",
+          "url": "https://doc.rust-lang.org/book/",
+          "free": true
+        },
+        {
+          "title": "cppreference.com",
+          "kind": "docs",
+          "url": "https://en.cppreference.com/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'formal-languages-automata',
       title: 'Regular languages, DFAs & CFGs',
       level: 'foundation',
@@ -44,7 +77,7 @@ export const roadmap: Roadmap = {
         'Compact source spans (file ID + byte start/end) and lazy line/column tables for diagnostics',
         'String interning (symbol pools) and arena allocation to avoid per-token heap overhead',
       ],
-      dependsOn: ['formal-languages-automata'],
+      dependsOn: ['compiler-implementation-language', 'formal-languages-automata'],
       languages: ['rust', 'c', 'cpp'],
       resources: [
         {

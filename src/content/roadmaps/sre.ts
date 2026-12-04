@@ -8,6 +8,38 @@ export const roadmap: Roadmap = {
   outcome: 'Site reliability engineer (SRE) or production infrastructure engineer',
   nodes: [
     {
+      "id": "sre-core-languages",
+      "title": "Go, Python & Bash engineering foundations",
+      "level": "foundation",
+      "summary": "Site Reliability Engineering applies software engineering to operations. SREs rely on Bash for live incident triage, Python for runbook automation and analysis, and Go for high-reliability exporters, proxies, and Kubernetes controllers.",
+      "topics": [
+        "Bash text-processing pipelines (awk, sed, grep, jq) for incident triage",
+        "Python automation scripts with retries, timeouts, and structured logging",
+        "Go fundamentals: concurrency, net/http, contexts, and static binaries",
+        "Writing testable, idempotent operational tools"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "go",
+        "python",
+        "bash"
+      ],
+      "resources": [
+        {
+          "title": "A Tour of Go",
+          "kind": "docs",
+          "url": "https://go.dev/tour/",
+          "free": true
+        },
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'linux-systems-triage',
       title: 'Linux internals & live host triage',
       level: 'foundation',
@@ -117,7 +149,7 @@ export const roadmap: Roadmap = {
         'Safety rails for automation: --dry-run diffs, canary target caps, circuit breakers, and audit logs',
         'Self-service paved roads replacing manual SRE ticket handoffs for developers',
       ],
-      dependsOn: ['linux-systems-triage'],
+      dependsOn: ['sre-core-languages', 'linux-systems-triage'],
       languages: ['go', 'python', 'bash'],
       resources: [
         {

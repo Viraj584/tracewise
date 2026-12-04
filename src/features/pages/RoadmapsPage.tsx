@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/ui/page'
-import { roadmapCatalog, type RoadmapMeta } from '@/content'
+import { languageCatalog, roadmapCatalog, type RoadmapMeta } from '@/content'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { MiniRoute } from './catalog-ui'
@@ -76,6 +76,24 @@ export default function RoadmapsPage() {
                       <span className="line-clamp-2 text-[14.5px] text-silk-dim" title={r.summary}>
                         {r.summary}
                       </span>
+                      {r.requiredLanguages.length > 0 && (
+                        <span className="mt-1 flex flex-wrap gap-1 font-mono text-[11px]">
+                          {r.requiredLanguages.slice(0, 3).map((lid, idx) => {
+                            const name = languageCatalog.find((l) => l.id === lid)?.name ?? lid
+                            return (
+                              <span
+                                key={lid}
+                                className={cn(
+                                  'rounded-[3px] border px-1.5 py-0.5',
+                                  idx === 0 ? 'border-copper/60 bg-copper/10 text-copper-bright' : 'border-line bg-mask-sunken text-silk-dim',
+                                )}
+                              >
+                                {name}
+                              </span>
+                            )
+                          })}
+                        </span>
+                      )}
                       <span className="mt-auto flex items-center justify-between gap-3 pt-3 text-[13.5px]">
                         <span className="truncate text-silk" title={r.outcome}>
                           {primaryRole(r.outcome)}

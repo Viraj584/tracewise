@@ -25,6 +25,7 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
     { title: 'Computer organisation & architecture', kind: 'Page', href: '/coa' },
     { title: '3D motherboard explorer', kind: 'Page', href: '/coa/explore' },
     { title: 'Interactive Hardware Workbench', kind: 'Page', href: '/coa/lab', hint: '4-bit ALU, cache simulator, IEEE-754 float, virtual memory TLB, 5-stage pipeline' },
+    { title: '2-Month DSA Mastery & LeetCode Hub', kind: 'Page', href: '/dsa/practice', hint: 'LeetCode, Codeforces, AtCoder, CSES, NeetCode, Striver, 8-week DSA study guide and pattern table' },
     { title: 'Algorithm Race (Side-by-Side)', kind: 'Page', href: '/dsa/algorithms/race', hint: 'Compare sorting and searching algorithms live on custom arrays' },
     { title: 'Interactive Pathfinding Grid', kind: 'Page', href: '/dsa/algorithms/pathfinding', hint: 'Draw walls and weights to race BFS, DFS, Dijkstra, and A*' },
     { title: 'Notes & Bookmarks Vault', kind: 'Page', href: '/notes', hint: 'Search personal notes and export Markdown handbook' },

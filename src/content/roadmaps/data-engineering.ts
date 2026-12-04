@@ -8,6 +8,37 @@ export const roadmap: Roadmap = {
   outcome: 'Data engineer, analytics engineer, or data platform engineer',
   nodes: [
     {
+      "id": "python-de-foundations",
+      "title": "Python & SQL programming foundations",
+      "level": "foundation",
+      "summary": "Data engineering rests on two core languages: Python for ingestion, orchestration (Airflow/Dagster), and Polars/PySpark transforms, plus SQL for analytical modeling. Master Python fundamentals, typing, packaging, and I/O before jumping into distributed engines.",
+      "topics": [
+        "Python data structures, generators, context managers, and file/stream I/O",
+        "Type annotations, dataclasses, pytest, and CLI scripts for repeatable ETL jobs",
+        "Core SQL syntax: SELECT, JOIN, GROUP BY, aggregations, and NULL semantics",
+        "Virtual environments, dependency pinning, and structured logging"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "sql"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "PostgreSQL Tutorial",
+          "kind": "docs",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'analytical-sql-foundations',
       title: 'Analytical SQL, window functions & CTEs',
       level: 'foundation',
@@ -47,7 +78,7 @@ export const roadmap: Roadmap = {
         'Single-node high-speed processing with Polars lazy expressions and DuckDB SQL',
         'Streaming iterators, chunked HTTP downloads, and bounded memory usage for large feeds',
       ],
-      dependsOn: [],
+      dependsOn: ['python-de-foundations'],
       languages: ['python'],
       resources: [
         {

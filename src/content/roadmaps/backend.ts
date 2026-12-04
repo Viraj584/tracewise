@@ -8,6 +8,46 @@ export const roadmap: Roadmap = {
   outcome: 'Backend engineer or distributed systems engineer',
   nodes: [
     {
+      "id": "backend-core-language",
+      "title": "Primary backend language (Go, Python, TypeScript, Java, or Rust)",
+      "level": "foundation",
+      "summary": "Pick one server-side language and master it deeply before jumping into frameworks or microservices. Whether you choose Go, Python, TypeScript (Node), Java, or Rust, fluency in its type system, error handling, package manager, testing, and I/O model is the foundation of every API you will ship.",
+      "topics": [
+        "Language syntax, data structures, modules, and idiomatic error handling",
+        "HTTP servers, JSON serialization, and database driver usage in your chosen language",
+        "Unit/integration testing, linting, and dependency management",
+        "Concurrency primitives (goroutines, async/await, threads, or Tokio)"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "go",
+        "python",
+        "typescript",
+        "java",
+        "rust"
+      ],
+      "resources": [
+        {
+          "title": "A Tour of Go",
+          "kind": "docs",
+          "url": "https://go.dev/tour/",
+          "free": true
+        },
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "TypeScript Handbook",
+          "kind": "docs",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'linux-processes-sockets',
       title: 'OS, processes & sockets',
       level: 'foundation',
@@ -78,7 +118,7 @@ export const roadmap: Roadmap = {
         'Layered architecture: HTTP transport, domain services, and repository boundaries',
         'Twelve-Factor configuration, dependency injection, and graceful drain on shutdown',
       ],
-      dependsOn: ['linux-processes-sockets'],
+      dependsOn: ['backend-core-language', 'linux-processes-sockets'],
       languages: ['go', 'python', 'typescript', 'java', 'rust'],
       resources: [
         {
@@ -108,7 +148,7 @@ export const roadmap: Roadmap = {
         'Structured error envelopes (RFC 9457 Problem Details) with field-level messages',
         'API evolution strategies: additive changes, deprecation headers, and versioning',
       ],
-      dependsOn: ['http-networking-dns'],
+      dependsOn: ['backend-core-language', 'http-networking-dns'],
       languages: ['go', 'python', 'typescript'],
       resources: [
         {

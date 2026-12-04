@@ -57,6 +57,13 @@ export function dateKeyOf(d = new Date()): string {
   return `${y}-${m}-${day}`
 }
 
+export interface DsaTracker {
+  easy: number
+  medium: number
+  hard: number
+  contests: number
+}
+
 interface StudySnapshot {
   goal: StudyGoal
   notes: Record<string, string>
@@ -66,6 +73,7 @@ interface StudySnapshot {
   activity: Record<string, number>
   bookmarks: Record<string, BookmarkEntry>
   drillHistory: DrillRecord[]
+  dsaTracker: DsaTracker
 }
 
 interface StudyState extends StudySnapshot {
@@ -79,6 +87,7 @@ interface StudyState extends StudySnapshot {
   logStudyMinutes: (minutes: number, dayKey?: string) => void
   toggleBookmark: (key: string, entry: Omit<BookmarkEntry, 'savedAt'>) => void
   recordDrill: (entry: Omit<DrillRecord, 'id' | 'date'>) => void
+  bumpDsaCount: (kind: keyof DsaTracker, delta: number) => void
   setGistConfig: (patch: Partial<GistConfig>) => void
   exportFullJSON: () => string
   importFullJSON: (json: string, mode?: 'replace' | 'merge') => { doneCount: number; notesCount: number; proofsCount: number }
@@ -110,6 +119,7 @@ export const useStudyStore = create<StudyState>()(
       activity: {},
       bookmarks: {},
       drillHistory: [],
+      dsaTracker: { easy: 0, medium: 0, hard: 0, contests: 0 },
       gist: { token: '', gistId: '' },
 
       setGoal: (patch) =>
@@ -232,17 +242,28 @@ export const useStudyStore = create<StudyState>()(
           ].slice(0, 40),
         })),
 
+      bumpDsaCount: (kind, delta) =>
+        set((s) => {
+          const cur = s.dsaTracker ?? { easy: 0, medium: 0, hard: 0, contests: 0 }
+          return {
+            dsaTracker: {
+              ...cur,
+              [kind]: Math.max(0, (cur[kind] ?? 0) + delta),
+            },
+          }
+        }),
+
       setGistConfig: (patch) => set((s) => ({ gist: { ...s.gist, ...patch } })),
 
       exportFullJSON: () => {
-        const { goal, notes, proofs, reviews, activity, bookmarks, drillHistory } = get()
+        const { goal, notes, proofs, reviews, activity, bookmarks, drillHistory, dsaTracker } = get()
         return JSON.stringify(
           {
             app: 'tracewise',
             version: 3,
             exportedAt: new Date().toISOString(),
             done: useProgress.getState().done,
-            study: { goal, notes, proofs, reviews, activity, bookmarks, drillHistory },
+            study: { goal, notes, proofs, reviews, activity, bookmarks, drillHistory, dsaTracker },
           },
           null,
           2,
@@ -313,6 +334,14 @@ export const useStudyStore = create<StudyState>()(
               ? (study.drillHistory as DrillRecord[]).filter((d) => d && typeof d.track === 'string' && typeof d.score === 'number').slice(0, 40)
               : []
 
+            const rawDsa = study.dsaTracker as Record<string, unknown> | undefined
+            const incomingDsa: DsaTracker = {
+              easy: typeof rawDsa?.easy === 'number' && Number.isFinite(rawDsa.easy) ? Math.max(0, Math.round(rawDsa.easy)) : 0,
+              medium: typeof rawDsa?.medium === 'number' && Number.isFinite(rawDsa.medium) ? Math.max(0, Math.round(rawDsa.medium)) : 0,
+              hard: typeof rawDsa?.hard === 'number' && Number.isFinite(rawDsa.hard) ? Math.max(0, Math.round(rawDsa.hard)) : 0,
+              contests: typeof rawDsa?.contests === 'number' && Number.isFinite(rawDsa.contests) ? Math.max(0, Math.round(rawDsa.contests)) : 0,
+            }
+
             notesCount = Object.keys(incomingNotes).length
             proofsCount = Object.keys(incomingProofs).length
 
@@ -326,6 +355,7 @@ export const useStudyStore = create<StudyState>()(
                   activity: incomingActivity,
                   bookmarks: incomingBookmarks,
                   drillHistory: incomingDrills,
+                  dsaTracker: incomingDsa,
                 }
               }
               const mergedActivity = { ...s.activity }
@@ -340,6 +370,12 @@ export const useStudyStore = create<StudyState>()(
                 activity: mergedActivity,
                 bookmarks: { ...s.bookmarks, ...incomingBookmarks },
                 drillHistory: [...incomingDrills, ...s.drillHistory].slice(0, 40),
+                dsaTracker: {
+                  easy: Math.max(s.dsaTracker?.easy ?? 0, incomingDsa.easy),
+                  medium: Math.max(s.dsaTracker?.medium ?? 0, incomingDsa.medium),
+                  hard: Math.max(s.dsaTracker?.hard ?? 0, incomingDsa.hard),
+                  contests: Math.max(s.dsaTracker?.contests ?? 0, incomingDsa.contests),
+                },
               }
             })
           }
@@ -349,7 +385,7 @@ export const useStudyStore = create<StudyState>()(
         return { doneCount, notesCount, proofsCount }
       },
 
-      resetStudy: () => set({ goal: DEFAULT_GOAL, notes: {}, proofs: {}, reviews: {}, activity: {}, bookmarks: {}, drillHistory: [] }),
+      resetStudy: () => set({ goal: DEFAULT_GOAL, notes: {}, proofs: {}, reviews: {}, activity: {}, bookmarks: {}, drillHistory: [], dsaTracker: { easy: 0, medium: 0, hard: 0, contests: 0 } }),
     }),
     { name: 'tracewise-study', version: 1 },
   ),

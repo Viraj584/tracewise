@@ -8,6 +8,37 @@ export const roadmap: Roadmap = {
   outcome: 'MLOps engineer, machine learning platform engineer, or ML systems engineer',
   nodes: [
     {
+      "id": "python-bash-mlops-lang",
+      "title": "Python & Bash foundations",
+      "level": "foundation",
+      "summary": "MLOps bridges ML research and production infrastructure using Python (training/serving code, SDKs, tests) and Bash (Docker entrypoints, CI scripts, GPU node ops). Strong command of both languages keeps training pipelines reproducible and debuggable.",
+      "topics": [
+        "Modular Python packages, CLI entrypoints (argparse/typer), and pytest",
+        "Python environments (venv/uv), wheels, and C-extension compatibility",
+        "Defensive Bash scripting: set -euo pipefail, quoting, exit codes, and pipes",
+        "Reading logs, JSON with jq, and automating build/train/deploy steps"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "bash"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "Greg’s Wiki: BashGuide",
+          "kind": "docs",
+          "url": "https://mywiki.wooledge.org/BashGuide",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'reproducible-ml-environments',
       title: 'Reproducible code, environments & containers',
       level: 'foundation',
@@ -18,7 +49,7 @@ export const roadmap: Roadmap = {
         'Multi-stage Docker images for lean CPU/GPU training and inference containers',
         'Controlling randomness (RNG seeds, deterministic kernels) and separating config YAML from code',
       ],
-      dependsOn: [],
+      dependsOn: ['python-bash-mlops-lang'],
       languages: ['python', 'bash'],
       resources: [
         {

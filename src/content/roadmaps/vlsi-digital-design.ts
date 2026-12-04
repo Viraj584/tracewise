@@ -9,6 +9,40 @@ export const roadmap: Roadmap = {
   outcome: 'RTL design engineer, digital verification engineer, FPGA engineer, or ASIC physical design engineer',
   nodes: [
     {
+      "id": "vlsi-hdl-python-lang",
+      "title": "Verilog / SystemVerilog, VHDL & Python scripting",
+      "level": "foundation",
+      "summary": "Hardware is designed with Hardware Description Languages (SystemVerilog/Verilog or VHDL) where statements describe concurrent circuits rather than sequential steps—paired with Python/Bash for simulation automation, waveform checks, and cocotb verification.",
+      "topics": [
+        "Verilog / SystemVerilog basics: modules, wire vs logic, always_comb vs always_ff",
+        "Blocking (=) vs non-blocking (<=) assignments and avoiding unintended latches",
+        "Writing self-checking testbenches in SystemVerilog or Python (cocotb)",
+        "Optional: VHDL strongly-typed RTL fundamentals for aerospace/FPGA teams"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "systemverilog",
+        "verilog",
+        "vhdl",
+        "python"
+      ],
+      "resources": [
+        {
+          "title": "HDLBits — Interactive Verilog Practice",
+          "kind": "practice",
+          "url": "https://hdlbits.01xz.net/",
+          "free": true,
+          "note": "Hands-on browser exercises from basic gates to finite state machines."
+        },
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'boolean-logic-number-systems',
       title: 'Boolean algebra & binary arithmetic',
       level: 'foundation',
@@ -115,7 +149,7 @@ export const roadmap: Roadmap = {
         'Preventing inferred latches via default assignments and avoiding multi-driven nets',
         'Parameterized reusable modules, `generate` blocks, `localparam`, packed structs, and linting (`verilator --lint-only`)',
       ],
-      dependsOn: ['sequential-circuits-timing'],
+      dependsOn: ['vlsi-hdl-python-lang', 'sequential-circuits-timing'],
       languages: ['systemverilog', 'verilog', 'vhdl'],
       resources: [
         {

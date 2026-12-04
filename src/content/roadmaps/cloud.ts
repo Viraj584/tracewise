@@ -8,6 +8,39 @@ export const roadmap: Roadmap = {
   outcome: 'Cloud architect, cloud infrastructure engineer, or SRE',
   nodes: [
     {
+      "id": "cloud-automation-languages",
+      "title": "Bash, Python & Go for cloud automation",
+      "level": "foundation",
+      "summary": "Clicking through cloud consoles does not scale. Cloud engineers automate provisioning, IAM audits, and serverless functions using Bash (CLI pipelines), Python (Boto3 / cloud SDKs / Lambda), and Go or TypeScript (CDK / cloud-native tools).",
+      "topics": [
+        "Bash CLI fluency: pipes, jq JSON filtering, environment profiles, and exit codes",
+        "Python fundamentals for cloud SDK automation and serverless handlers",
+        "Reading & writing declarative config (JSON, YAML, HCL)",
+        "Optional: TypeScript or Go for Infrastructure-as-Code SDKs (CDK / Pulumi)"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "bash",
+        "python",
+        "go",
+        "typescript"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "Greg’s Wiki: BashGuide",
+          "kind": "docs",
+          "url": "https://mywiki.wooledge.org/BashGuide",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'cloud-regions-failure-domains',
       title: 'Regions, AZs & shared responsibility',
       level: 'foundation',
@@ -46,7 +79,7 @@ export const roadmap: Roadmap = {
         'Resource-based policies (bucket/KMS policies) vs identity-based policies and cross-account trusts',
         'Short-lived credentials (STS / Workload Identity Federation) eliminating static access keys',
       ],
-      dependsOn: [],
+      dependsOn: ['cloud-automation-languages'],
       languages: ['bash', 'python'],
       resources: [
         {

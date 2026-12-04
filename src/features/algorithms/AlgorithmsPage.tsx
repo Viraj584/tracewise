@@ -6,6 +6,7 @@ import { ALGO_CATEGORIES, ALGORITHMS, START_ROUTE, algoKey } from '@/content/alg
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { useScrollSpy } from '../pages/use-scroll-spy'
+import { DsaFoundationsSection } from './DsaFoundationsSection'
 import { hasTracer } from './tracers'
 
 const byId = new Map(ALGORITHMS.map((a) => [a.id, a]))
@@ -79,8 +80,23 @@ export default function AlgorithmsPage() {
         }
       />
 
-      {/* Interactive Sandboxes: Algorithm Race & Pathfinding Grid */}
-      <div className="mb-8 grid gap-3 sm:grid-cols-2">
+      {/* Interactive Sandboxes: 2-Month DSA Hub, Algorithm Race & Pathfinding Grid */}
+      <div className="mb-8 grid gap-3 lg:grid-cols-3">
+        <Link
+          to="/dsa/practice"
+          className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper bg-copper/10 p-4 hover:border-copper-bright hover:bg-copper/15"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper-bright">LeetCode · Codeforces · 60-Day Plan</p>
+            <h2 className="mt-0.5 font-display text-xl font-[740] [font-stretch:84%] text-silk group-hover:text-copper-bright">
+              DSA Practice &amp; Contest Hub
+            </h2>
+            <p className="mt-1 text-[13.5px] text-silk-dim">
+              Direct links to LeetCode, NeetCode, Codeforces, AtCoder &amp; CSES + 8-week mastery schedule and pattern table.
+            </p>
+          </div>
+          <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
         <Link
           to="/dsa/algorithms/race"
           className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper/45 bg-mask-raised/65 p-4 hover:border-copper"
@@ -112,6 +128,9 @@ export default function AlgorithmsPage() {
           <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
         </Link>
       </div>
+
+      {/* Complete DSA Textbook Foundations */}
+      <DsaFoundationsSection />
 
       {/* where to start */}
       <section aria-labelledby="start" className="grid gap-10 border-y border-line py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">

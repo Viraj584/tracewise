@@ -75,6 +75,7 @@ export function Shell() {
       if (segs[0] === 'coa') return [segs[1] ? `${nice(segs[1])} · Architecture · Tracewise` : 'Computer Architecture · Tracewise', 'Interactive 3D computer organisation and architecture walkthroughs from transistors to OS boot.']
       if (segs[0] === 'roadmaps') return [segs[2] ? `${nice(segs[2])} · ${nice(segs[1])} Roadmap · Tracewise` : segs[1] ? `${nice(segs[1])} Roadmap · Tracewise` : 'Career Roadmaps · Tracewise', '27 interactive PCB career roadmaps with prerequisite DAGs, official resources, and step-by-step study pages.']
       if (segs[0] === 'languages') return [segs[1] ? `${nice(segs[1])} Curriculum · Tracewise` : '56 Programming Languages · Tracewise', 'Structured programming language curricula from hello world to runtime internals with projects and live sandboxes.']
+      if (segs[0] === 'dsa' && segs[1] === 'practice') return ['2-Month DSA & LeetCode Practice Hub · Tracewise', 'Direct links to LeetCode, Codeforces, AtCoder, CSES & NeetCode paired with an 8-week DSA mastery plan and pattern cheat-sheet.']
       if (segs[0] === 'dsa' && segs[1] === 'algorithms' && segs[2] === 'race') return ['Algorithm Race · Tracewise', 'Watch two sorting or searching algorithms race side-by-side on the exact same custom input.']
       if (segs[0] === 'dsa' && segs[1] === 'algorithms' && segs[2] === 'pathfinding') return ['Interactive Pathfinding Grid · Tracewise', 'Draw walls and weighted terrain to race BFS, DFS, Dijkstra, and A* on a live PCB grid.']
       if (segs[0] === 'dsa' && segs[1] === 'algorithms') return [segs[2] ? `${nice(segs[2])} · Algorithm Atlas · Tracewise` : '77 Interactive Algorithms · Tracewise', 'Animated step-by-step algorithm visualizations with custom inputs, clickable pseudocode, and 6-language implementations.']
@@ -218,6 +219,7 @@ export function Shell() {
           </span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <Link to="/coa/lab" className="hover:text-copper-bright">Hardware Lab</Link>
+            <Link to="/dsa/practice" className="hover:text-copper-bright">DSA &amp; LeetCode Hub</Link>
             <Link to="/dsa/algorithms/race" className="hover:text-copper-bright">Algo Race</Link>
             <Link to="/dsa/algorithms/pathfinding" className="hover:text-copper-bright">Pathfinding</Link>
             <Link to="/drills" className="hover:text-copper-bright">Mock Drills</Link>

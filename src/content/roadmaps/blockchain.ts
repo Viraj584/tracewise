@@ -9,6 +9,38 @@ export const roadmap: Roadmap = {
   outcome: 'Smart contract engineer, blockchain protocol engineer, or Web3 security researcher',
   nodes: [
     {
+      "id": "solidity-typescript-foundations",
+      "title": "Solidity, TypeScript & Rust foundations",
+      "level": "foundation",
+      "summary": "Smart-contract engineering combines an on-chain language—Solidity for EVM chains (or Rust for Solana/Cosmos)—with TypeScript for testing, indexing, and wallet frontends. Learn language semantics, integer overflow behavior, and ABI types before touching production contracts.",
+      "topics": [
+        "Solidity basics: storage vs memory vs calldata, mappings, modifiers, events, and reverts",
+        "TypeScript fundamentals for Hardhat/viem/ethers scripts and dApp clients",
+        "Fixed-point math, uint256 arithmetic, and ABI encoding/decoding",
+        "Optional: Rust fundamentals for non-EVM chains and protocol clients"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "solidity",
+        "typescript",
+        "rust"
+      ],
+      "resources": [
+        {
+          "title": "Solidity Official Documentation",
+          "kind": "docs",
+          "url": "https://docs.soliditylang.org/",
+          "free": true
+        },
+        {
+          "title": "TypeScript Handbook",
+          "kind": "docs",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'applied-cryptography-hashes-sigs',
       title: 'Cryptographic hashes, Merkle trees & signatures',
       level: 'foundation',
@@ -114,7 +146,7 @@ export const roadmap: Roadmap = {
         'Gas metering: intrinsic cost, cold/warm account & slot access (EIP-2929), refunds, and out-of-gas reverts',
         'World state Merkle-Patricia Trie, storage tries, and reading raw transaction execution traces',
       ],
-      dependsOn: ['ledger-models-utxo-account'],
+      dependsOn: ['solidity-typescript-foundations', 'ledger-models-utxo-account'],
       languages: ['solidity', 'rust'],
       resources: [
         {

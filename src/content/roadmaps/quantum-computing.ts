@@ -9,6 +9,36 @@ export const roadmap: Roadmap = {
   outcome: 'Quantum software engineer, quantum algorithms researcher, or quantum systems engineer',
   nodes: [
     {
+      "id": "python-quantum-foundations",
+      "title": "Python & scientific computing basics",
+      "level": "foundation",
+      "summary": "Every major quantum SDK—Qiskit, PennyLane, and Cirq—is built in Python on top of NumPy and SciPy. Solid Python fundamentals (complex numbers, functions, matrix arrays, and plotting) let you simulate qubits and circuits immediately without syntax friction.",
+      "topics": [
+        "Python functions, classes, complex literals (1j), and modular scripts",
+        "NumPy complex arrays, matrix multiplication (@), Kronecker products (np.kron), and eigenvalues",
+        "Virtual environments for managing Qiskit / PennyLane / Cirq installations",
+        "Plotting measurement histograms and Bloch spheres with Matplotlib"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "NumPy Quickstart",
+          "kind": "docs",
+          "url": "https://numpy.org/doc/stable/user/quickstart.html",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'linear-algebra-hilbert-spaces',
       title: 'Complex Hilbert spaces & Dirac notation',
       level: 'foundation',
@@ -117,7 +147,7 @@ export const roadmap: Roadmap = {
         'OpenQASM 3.0 circuit representation, mid-circuit measurement, and classical feed-forward control',
         'Exact statevector/unitary inspection vs finite-shot sampling and deterministic simulator seeds',
       ],
-      dependsOn: ['multi-qubit-tensor-entanglement'],
+      dependsOn: ['python-quantum-foundations', 'multi-qubit-tensor-entanglement'],
       languages: ['python'],
       resources: [
         {

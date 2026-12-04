@@ -18,6 +18,7 @@ const AlgorithmsPage = lazy(() => import('./features/algorithms/AlgorithmsPage')
 const AlgorithmPage = lazy(() => import('./features/algorithms/AlgorithmPage'))
 const AlgoRacePage = lazy(() => import('./features/algorithms/AlgoRacePage'))
 const PathfindingLabPage = lazy(() => import('./features/algorithms/PathfindingLabPage'))
+const DsaPracticeHubPage = lazy(() => import('./features/algorithms/DsaPracticeHubPage'))
 const NotesVaultPage = lazy(() => import('./features/study/NotesVaultPage'))
 const PortfolioPage = lazy(() => import('./features/study/PortfolioPage'))
 const MockDrillsPage = lazy(() => import('./features/study/MockDrillsPage'))
@@ -46,6 +47,7 @@ const router = createBrowserRouter([
       { path: 'git', element: page(<TrackPage id="git" />) },
       { path: 'hardware', element: page(<TrackPage id="hardware" />) },
       { path: 'dsa', element: page(<TrackPage id="dsa" />) },
+      { path: 'dsa/practice', element: page(<DsaPracticeHubPage />) },
       { path: 'dsa/algorithms', element: page(<AlgorithmsPage />) },
       { path: 'dsa/algorithms/race', element: page(<AlgoRacePage />) },
       { path: 'dsa/algorithms/pathfinding', element: page(<PathfindingLabPage />) },

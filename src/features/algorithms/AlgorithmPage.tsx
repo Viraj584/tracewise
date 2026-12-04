@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Cpu, ExternalLink, Scale, ShieldCheck, Sparkles } from 'lucide-react'
 import { CodeBlock } from '@/components/ui/code-block'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { LevelTag, Tag } from '@/components/ui/tag'
@@ -11,9 +11,12 @@ import { cn } from '@/lib/utils'
 import { LinkRow } from '../curriculum/Guide'
 import { Rich } from '../curriculum/Rich'
 import NotFound from '../pages/NotFound'
-import { PersonalNoteBox } from '../study/StudyTools'
+import { PersonalNoteBox, RecallCheckpoint } from '../study/StudyTools'
 import { AlgoPlayer } from './Player'
+import { TEXTBOOK_LIBRARY, getTextbookDeepDive } from './textbook-notes'
 import { hasTracer } from './tracers'
+
+const BOOK_BY_CODE = new Map(TEXTBOOK_LIBRARY.map((b) => [b.code, b]))
 
 const byId = new Map(ALGORITHMS.map((a) => [a.id, a]))
 const LANG_KEY = 'tracewise-algo-lang'
@@ -33,6 +36,7 @@ export default function AlgorithmPage() {
   const [lang, setLang] = useState<AlgoLang>(readLang)
   if (!meta) return <NotFound what="algorithm" />
   const cat = ALGO_CATEGORIES.find((c) => c.id === meta.category)!
+  const { primer, deepDive } = getTextbookDeepDive(id, meta.category)
   const idx = ALGORITHMS.indexOf(meta)
   const prev = ALGORITHMS[idx - 1]
   const next = ALGORITHMS[idx + 1]
@@ -145,6 +149,73 @@ export default function AlgorithmPage() {
               {d.complexity.note && <p className="mt-2 text-[14px] text-silk-dim"><Rich text={d.complexity.note} /></p>}
             </section>
 
+            {/* textbook deep-dive */}
+            {deepDive && (
+              <section aria-labelledby="textbook-deep-dive-h" className="space-y-4">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-copper">
+                    <BookOpen className="size-3.5" aria-hidden /> Textbook deep-dive · Proof, derivation &amp; trade-offs
+                  </p>
+                  <h2 id="textbook-deep-dive-h" className="mt-1 text-3xl font-[720] [font-stretch:84%]">
+                    Why it works &amp; complete theory
+                  </h2>
+                </div>
+
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="rounded-[6px] border border-copper/40 bg-copper/5 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper-bright">
+                      <ShieldCheck className="size-3.5" aria-hidden /> Core invariant &amp; correctness proof
+                    </h3>
+                    <p className="mt-2 text-[14.5px] font-medium leading-relaxed text-silk">{deepDive.invariant}</p>
+                    <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.proofSketch}</p>
+                  </div>
+
+                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
+                      <Cpu className="size-3.5" aria-hidden /> Complexity &amp; memory derivation
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.complexityDerivation}</p>
+                    <p className="mt-2.5 border-t border-line pt-2 text-[13px] leading-relaxed text-silk-dim">
+                      <strong className="text-silk">Hardware &amp; cache behavior ({cat.label}):</strong> {primer.memoryAndHardware}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
+                      <Scale className="size-3.5" aria-hidden /> Design trade-offs &amp; alternatives (Skiena)
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.tradeoffs}</p>
+                  </div>
+
+                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
+                      <Sparkles className="size-3.5" aria-hidden /> Classic interview &amp; contest twists
+                    </h3>
+                    <ul className="mt-2 space-y-1.5 text-[14px] text-silk-dim">
+                      {deepDive.variations.map((v, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-copper" />
+                          <span>{v}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <details className="rounded-[6px] border border-line bg-mask-sunken/55 px-4 py-3 text-[13.5px]">
+                  <summary className="cursor-pointer font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper hover:text-copper-bright">
+                    Family foundation · {cat.label} mental model &amp; proof toolkit
+                  </summary>
+                  <div className="mt-2.5 space-y-2 text-silk-dim">
+                    <p><strong className="text-silk">Mental model:</strong> {primer.mentalModel}</p>
+                    <p><strong className="text-silk">Primary proof tool:</strong> {primer.coreProofTool}</p>
+                  </div>
+                </details>
+              </section>
+            )}
+
             {/* code */}
             <section>
               <div className="flex flex-wrap items-end justify-between gap-3">
@@ -185,10 +256,44 @@ export default function AlgorithmPage() {
                 ))}
               </ul>
             </section>
+
+            {/* active recall checkpoint */}
+            {deepDive && deepDive.recall.length > 0 && (
+              <section aria-label="Active recall checkpoint">
+                <RecallCheckpoint
+                  key={id}
+                  studyKey={algoKey(id)}
+                  heading={`Active recall check · ${meta.name}`}
+                  cards={deepDive.recall}
+                />
+              </section>
+            )}
           </div>
 
-          {/* side: learn + practice */}
+          {/* side: learn + textbook chapters + practice */}
           <aside className="min-w-0 space-y-10 xl:sticky xl:top-24 xl:self-start">
+            {deepDive && deepDive.chapters.length > 0 && (
+              <section className="rounded-[6px] border border-copper/40 bg-mask-raised/45 p-4">
+                <h2 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
+                  <BookOpen className="size-3.5" aria-hidden /> Exact chapters in your 5 books
+                </h2>
+                <ul className="mt-3 space-y-2.5">
+                  {deepDive.chapters.map((ref) => {
+                    const book = BOOK_BY_CODE.get(ref.book)
+                    return (
+                      <li key={`${ref.book}-${ref.chapter}`} className="border-b border-line pb-2.5 last:border-0 last:pb-0">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="font-mono text-[12px] font-semibold text-copper-bright">{book?.short ?? ref.book}</span>
+                          <span className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 font-mono text-[11px] text-silk">{ref.chapter}</span>
+                        </div>
+                        <p className="mt-1 text-[13px] leading-snug text-silk-dim">{ref.focus}</p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            )}
+
             <section>
               <h2 className="font-display text-[22px] font-[720] [font-stretch:84%]">Where to learn it</h2>
               <ul className="-mx-2 mt-2">

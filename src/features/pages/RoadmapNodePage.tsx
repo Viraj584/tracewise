@@ -32,6 +32,7 @@ import { Rich } from '@/features/curriculum/Rich'
 import { visualForNode } from '@/features/curriculum/stage-visuals'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
+import { PersonalNoteBox, ProofOfWorkBox, RecallCheckpoint } from '../study/StudyTools'
 import NotFound from './NotFound'
 import { resolveNodeContext, roadmapTopicKey } from './roadmap-node-links'
 
@@ -583,6 +584,47 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
               <ProjectList scope={`roadmap:${r.id}`} projects={ctx.relatedProjects} />
             </section>
           )}
+
+          {/* 6b. Recall Check, Proof-of-Work & Personal Study Notes */}
+          <section aria-labelledby="study-tools-heading" className="space-y-4">
+            <SectionRule
+              id="study-tools-heading"
+              title="Verify, document & prove it"
+              note="Test recall for spaced repetition, log your portfolio repo, and save personal notes"
+            />
+            <RecallCheckpoint
+              studyKey={`roadmap:${r.id}:${n.id}`}
+              heading={`Recall check · ${n.title}`}
+              cards={[
+                {
+                  question: `Why does "${n.title}" matter in ${r.title}, and what should you be able to do after mastering it?`,
+                  answer: n.summary,
+                },
+                ...(n.topics.length > 0
+                  ? [
+                      {
+                        question: `List and explain the core topics inside "${n.title}" without looking.`,
+                        answer: n.topics.join(' · '),
+                      },
+                    ]
+                  : []),
+                ...(ctx.prereqNodes.length > 0
+                  ? [
+                      {
+                        question: `Which earlier skills does "${n.title}" build directly on top of?`,
+                        answer: ctx.prereqNodes.map((p) => p.title).join(', '),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+            <ProofOfWorkBox studyKey={`roadmap:${r.id}:${n.id}`} topicTitle={n.title} />
+            <PersonalNoteBox
+              studyKey={`roadmap:${r.id}:${n.id}`}
+              title={`Personal notes · ${n.title}`}
+              placeholder={`Commands, architecture notes, interview talking points, or pitfalls for ${n.title}…`}
+            />
+          </section>
 
           {/* 7. Matching Curated Repos & Books */}
           {(ctx.relatedRepos.length > 0 || ctx.relatedBooks.length > 0) && (

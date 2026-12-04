@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 import { LinkRow } from '../curriculum/Guide'
 import { Rich } from '../curriculum/Rich'
 import NotFound from '../pages/NotFound'
+import { PersonalNoteBox } from '../study/StudyTools'
 import { AlgoPlayer } from './Player'
 import { hasTracer } from './tracers'
 
@@ -88,6 +89,12 @@ export default function AlgorithmPage() {
       ) : (
         <p className="rounded-[8px] border border-dashed border-line-strong p-6 text-silk-dim">The animation for this one is still being built.</p>
       )}
+      <PersonalNoteBox
+        studyKey={algoKey(id)}
+        title={`Personal notes · ${meta.name}`}
+        placeholder={`Edge cases, invariant trick, or complexity notes for ${meta.name}…`}
+        compact
+      />
 
       {d === undefined && <div className="mt-10 h-64 animate-pulse rounded-[8px] bg-mask-raised/40" />}
       {d === null && <p className="mt-10 text-silk-dim">The write-up for this algorithm is still being written.</p>}

@@ -1,8 +1,8 @@
-import { books, byId, certifications, languages } from '@/content'
+import { books, byId, certifications, languageCatalog, type LanguageMeta } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { mediaFor } from '@/content/media'
 import { repoData } from '@/content/repos'
-import type { Book, Certification, Language, MediaLink, ProjectIdea, RepoEntry, Roadmap, RoadmapNode, StageGuide, SubjectGuide } from '@/content/schema'
+import type { Book, Certification, MediaLink, ProjectIdea, RepoEntry, Roadmap, RoadmapNode, StageGuide, SubjectGuide } from '@/content/schema'
 
 export interface InternalModuleLink {
   title: string
@@ -18,7 +18,7 @@ export interface NodeContext {
   stageGuide: StageGuide | null
   prereqNodes: RoadmapNode[]
   unlockNodes: RoadmapNode[]
-  relatedLanguages: Language[]
+  relatedLanguages: LanguageMeta[]
   internalModules: InternalModuleLink[]
   relatedProjects: ProjectIdea[]
   relatedBooks: Book[]
@@ -126,8 +126,8 @@ export function resolveNodeContext(r: Roadmap, n: RoadmapNode, guide: SubjectGui
   const unlockNodes = r.nodes.filter((x) => x.dependsOn.includes(n.id))
 
   const relatedLanguages = (n.languages ?? [])
-    .map((id) => byId(languages, id))
-    .filter((x): x is Language => Boolean(x))
+    .map((id) => byId(languageCatalog, id))
+    .filter((x): x is LanguageMeta => Boolean(x))
 
   const nodeTokens = new Set(tokenize(`${n.title} ${n.summary} ${n.topics.join(' ')}`))
 

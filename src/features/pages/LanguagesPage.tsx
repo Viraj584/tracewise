@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Search } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
-import { languages, lessonCount } from '@/content'
-import type { Language, LanguageFamily } from '@/content/schema'
+import { languageCatalog, type LanguageMeta } from '@/content'
+import type { LanguageFamily } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { PinMeter } from './catalog-ui'
@@ -37,23 +37,23 @@ const START_HERE = [
 ]
 
 const CODES: Record<string, string> = { 'c-sharp': 'C#', cpp: 'C++', 'f-sharp': 'F#', 'objective-c': 'Oc', 'arm-assembly': 'A64', 'x86-assembly': 'x86', 'visual-basic': 'VB', 'common-lisp': 'CL', javascript: 'JS', typescript: 'TS', webassembly: 'Wa', powershell: 'Ps', systemverilog: 'SV', matlab: 'M', sql: 'SQL', apl: 'APL', vhdl: 'VH', cobol: 'Cb', cuda: 'Cu', ruby: 'Rb', rust: 'Rs', clojure: 'Clj', haskell: 'Hs', kotlin: 'Kt', perl: 'Pl', elixir: 'Ex', erlang: 'Erl', julia: 'Jl', swift: 'Sw', fortran: 'F90', prolog: 'Pro', solidity: 'Sol', verilog: 'V', brainfuck: 'Bf', smalltalk: 'St' }
-const code = (l: Language) => CODES[l.id] ?? l.name.charAt(0).toUpperCase() + l.name.charAt(1).toLowerCase()
+const code = (l: LanguageMeta) => CODES[l.id] ?? l.name.charAt(0).toUpperCase() + l.name.charAt(1).toLowerCase()
 
 export default function LanguagesPage() {
   const [q, setQ] = useState('')
   const done = useProgress((s) => s.done)
-  const byId = useMemo(() => new Map(languages.map((l) => [l.id, l])), [])
+  const byId = useMemo(() => new Map(languageCatalog.map((l) => [l.id, l])), [])
 
-  const progress = (l: Language) => {
-    const total = lessonCount(l.stages)
+  const progress = (l: LanguageMeta) => {
+    const total = l.lessonCount
     const n = Object.keys(done).filter((k) => k.startsWith(`lang:${l.id}:`)).length
     return total ? n / total : 0
   }
 
   const query = q.trim().toLowerCase()
-  const match = (l: Language) =>
+  const match = (l: LanguageMeta) =>
     !query || [l.name, l.tagline, l.typing, ...l.paradigms, ...l.usedFor].some((s) => s.toLowerCase().includes(query))
-  const groups = FAMILIES.map((f) => ({ ...f, items: languages.filter((l) => l.family === f.id && match(l)).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.items.length)
+  const groups = FAMILIES.map((f) => ({ ...f, items: languageCatalog.filter((l) => l.family === f.id && match(l)).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.items.length)
   const active = useScrollSpy(groups.map((g) => `fam-${g.id}`))
   const shown = groups.reduce((n, g) => n + g.items.length, 0)
 
@@ -68,7 +68,7 @@ export default function LanguagesPage() {
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader
         title="Languages"
-        lede={`${languages.length} languages, each taken from a first program to expert-level internals, with projects to build at every stage.`}
+        lede={`${languageCatalog.length} languages, each taken from a first program to expert-level internals, with projects to build at every stage.`}
       />
 
       {!query && (

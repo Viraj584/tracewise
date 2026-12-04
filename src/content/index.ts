@@ -1,18 +1,15 @@
 /**
- * Content registry. Uses eager globs so agent-produced files are picked up automatically
- * and missing files never break the build.
+ * Content registry. Heavy language curricula and per-subject guides are lazy-loaded per item;
+ * lightweight catalogs (languageCatalog, roadmaps, tracks, distros, books, certifications) load fast.
  */
-import type { Book, Certification, Distro, Language, Roadmap, Track } from './schema'
+import type { Book, Certification, Distro, Roadmap, Track } from './schema'
+export { languageCatalog, type LanguageMeta } from './languages-catalog'
+export { loadAllLanguages, loadLanguage, useLanguage } from './languages-loader'
 
 const pick = <T,>(mods: Record<string, unknown>, key: string): T[] =>
   Object.values(mods)
     .map((m) => (m as Record<string, T>)[key])
     .filter(Boolean)
-
-export const languages: Language[] = pick<Language>(
-  import.meta.glob('./languages/*.ts', { eager: true }),
-  'language',
-).sort((a, b) => a.name.localeCompare(b.name))
 
 export const roadmaps: Roadmap[] = pick<Roadmap>(
   import.meta.glob('./roadmaps/*.ts', { eager: true }),

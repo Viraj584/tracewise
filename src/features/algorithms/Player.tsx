@@ -1,33 +1,189 @@
 import type React from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Pause, Play, Repeat, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
+import { Pause, Play, Repeat, RotateCcw, Shuffle, SkipBack, SkipForward, SlidersHorizontal } from 'lucide-react'
 import { cn, prefersReducedMotion } from '@/lib/utils'
+import { ALGO_INPUT_CONFIG, makeRandomArray, sanitizeArray, type AlgoInputConfig } from './custom-inputs'
 import { Stage, ToneLegend } from './Stage'
-import type { Tone, Trace } from './trace'
+import type { Tone, Trace, TraceInput, Tracer } from './trace'
 import { tracers } from './tracers'
 
 const SPEEDS = [0.5, 1, 2, 4]
 
-/** Loads the tracer for `id` and plays its frames. */
+/** Loads the tracer for `id` and plays its frames, with optional custom input playground. */
 export function AlgoPlayer({ id }: { id: string }) {
-  const [trace, setTrace] = useState<Trace | null>(null)
+  const [tracerFn, setTracerFn] = useState<{ id: string; fn: Tracer } | null>(null)
   const [err, setErr] = useState(false)
+  const cfg = ALGO_INPUT_CONFIG[id]
+  const [customInput, setCustomInput] = useState<TraceInput | undefined>(undefined)
+  const [runNonce, setRunNonce] = useState(0)
+
   useEffect(() => {
     let alive = true
     const load = tracers[id]
     if (!load) return
     load()
-      .then((m) => alive && setTrace(m.trace()))
+      .then((m) => {
+        if (!alive) return
+        setTracerFn({ id, fn: m.trace })
+        setCustomInput(undefined)
+        setRunNonce(0)
+        setErr(false)
+      })
       .catch(() => alive && setErr(true))
     return () => {
       alive = false
     }
   }, [id])
+
+  const trace = useMemo(() => {
+    if (!tracerFn || tracerFn.id !== id) return null
+    try {
+      return tracerFn.fn(customInput)
+    } catch {
+      return tracerFn.fn()
+    }
+  }, [tracerFn, id, customInput])
+
   if (!tracers[id]) return null
   if (err) return <p className="text-silk-dim">The animation failed to load.</p>
   if (!trace) return <div className="h-[440px] animate-pulse rounded-[8px] border border-line bg-mask-sunken/50" />
-  return <Playback key={id} id={id} trace={trace} />
+
+  return (
+    <div className="space-y-2.5">
+      {cfg && (
+        <CustomInputBar
+          key={id}
+          cfg={cfg}
+          onApply={(next) => {
+            setCustomInput(next)
+            setRunNonce((n) => n + 1)
+          }}
+        />
+      )}
+      <Playback key={`${id}-${runNonce}`} id={id} trace={trace} />
+    </div>
+  )
+}
+
+function CustomInputBar({ cfg, onApply }: { cfg: AlgoInputConfig; onApply: (input: TraceInput) => void }) {
+  const [arrText, setArrText] = useState(cfg.defaultArray.join(', '))
+  const [targetText, setTargetText] = useState(cfg.defaultTarget !== undefined ? String(cfg.defaultTarget) : '')
+  const [activePreset, setActivePreset] = useState(cfg.presets[0]?.label ?? 'Default')
+
+  const applyFromFields = (rawArr: string, rawTarget: string, presetLabel = 'Custom') => {
+    const parsed = rawArr
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map(Number)
+    const array = sanitizeArray(parsed, cfg.defaultArray, cfg)
+    const parsedTarget = cfg.defaultTarget !== undefined ? Number(rawTarget) : undefined
+    const target =
+      cfg.defaultTarget !== undefined
+        ? Number.isFinite(parsedTarget)
+          ? Math.round(parsedTarget!)
+          : cfg.defaultTarget
+        : undefined
+    setArrText(array.join(', '))
+    if (target !== undefined) setTargetText(String(target))
+    setActivePreset(presetLabel)
+    onApply({ array, target })
+  }
+
+  const onRandom = () => {
+    const array = makeRandomArray(cfg)
+    const target =
+      cfg.defaultTarget !== undefined
+        ? Math.random() < 0.75
+          ? array[Math.floor(Math.random() * array.length)]
+          : array[array.length - 1] + 5
+        : undefined
+    setArrText(array.join(', '))
+    if (target !== undefined) setTargetText(String(target))
+    setActivePreset('Random')
+    onApply({ array, target })
+  }
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        applyFromFields(arrText, targetText)
+      }}
+      className="flex flex-wrap items-center justify-between gap-2.5 rounded-[7px] border border-line bg-mask-raised/55 px-3.5 py-2.5"
+    >
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
+          <SlidersHorizontal className="size-3.5" aria-hidden /> Test input
+        </span>
+        {cfg.presets.map((p) => (
+          <button
+            key={p.label}
+            type="button"
+            onClick={() => {
+              const arr = p.input.array ?? cfg.defaultArray
+              const tgt = p.input.target ?? cfg.defaultTarget
+              setArrText(arr.join(', '))
+              if (tgt !== undefined) setTargetText(String(tgt))
+              setActivePreset(p.label)
+              onApply({ array: arr, target: tgt })
+            }}
+            className={cn(
+              'rounded-[3px] border px-2 py-0.5 font-mono text-[11.5px] transition-colors',
+              activePreset === p.label
+                ? 'border-copper bg-copper/15 font-semibold text-copper-bright'
+                : 'border-line bg-mask-sunken/70 text-silk-dim hover:border-line-strong hover:text-silk',
+            )}
+          >
+            {p.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={onRandom}
+          className={cn(
+            'inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 font-mono text-[11.5px] transition-colors',
+            activePreset === 'Random'
+              ? 'border-copper bg-copper/15 font-semibold text-copper-bright'
+              : 'border-line bg-mask-sunken/70 text-silk-dim hover:border-copper/60 hover:text-silk',
+          )}
+        >
+          <Shuffle className="size-3" aria-hidden /> Random
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 font-mono text-[12px]">
+        <label className="flex items-center gap-1.5">
+          <span className="text-[11px] text-silk-dim">Array</span>
+          <input
+            type="text"
+            value={arrText}
+            onChange={(e) => setArrText(e.target.value)}
+            aria-label="Custom comma-separated numbers"
+            className="h-8 w-44 rounded-[4px] border border-line bg-mask-sunken px-2 text-silk outline-none focus:border-copper sm:w-52"
+          />
+        </label>
+        {cfg.defaultTarget !== undefined && (
+          <label className="flex items-center gap-1.5">
+            <span className="text-[11px] text-silk-dim">Target</span>
+            <input
+              type="number"
+              value={targetText}
+              onChange={(e) => setTargetText(e.target.value)}
+              aria-label="Custom search target"
+              className="h-8 w-16 rounded-[4px] border border-line bg-mask-sunken px-2 text-silk outline-none focus:border-copper"
+            />
+          </label>
+        )}
+        <button
+          type="submit"
+          className="h-8 rounded-[4px] bg-copper px-3 font-semibold text-mask transition-colors hover:bg-copper-bright"
+        >
+          Run
+        </button>
+      </div>
+    </form>
+  )
 }
 
 function Playback({ id, trace }: { id: string; trace: Trace }) {

@@ -2,13 +2,14 @@ import { ArrowRight, BookMarked, Cpu, FolderGit2, Layers, Orbit, Sparkles } from
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router'
 import { BoardPanel, LegendRow, SectionRule } from '@/components/ui/board'
-import { languages, roadmaps } from '@/content'
+import { languageCatalog, roadmaps } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { resolveProgressKey, useProgress } from '@/lib/progress'
 import { useTheme } from '@/lib/theme'
 import { Board, type ChipProbe } from './Board'
 import { chips, fingers } from './layout'
+import { StudyPlannerSection } from './StudyPlannerCard'
 
 const SiliconDie3D = lazy(() => import('./SiliconDie3D'))
 
@@ -32,7 +33,7 @@ const QUICK_CIRCUITS = [
   {
     ref: 'U2',
     title: 'Language Curricula',
-    stat: `${languages.length} languages · 4 stages`,
+    stat: `${languageCatalog.length} languages · 4 stages`,
     desc: 'Structured paths from first program to runtime internals with projects and exit checklists.',
     to: '/languages',
     icon: Layers,
@@ -96,6 +97,12 @@ export default function HomePage() {
               >
                 All {roadmaps.length} Roadmaps
               </Link>
+              <Link
+                to="/coa/lab"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-line px-4 py-2 text-[14.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk"
+              >
+                Logic &amp; Cache Lab
+              </Link>
             </div>
           </div>
 
@@ -109,7 +116,7 @@ export default function HomePage() {
           <div className="rounded-[4px] border border-line bg-mask-sunken/75 px-3.5 py-2.5">
             <LegendRow label="power rail" value="J1 · 5V" />
             <LegendRow label="ic subjects" value={chips.length} />
-            <LegendRow label="languages" value={languages.length} />
+            <LegendRow label="languages" value={languageCatalog.length} />
             <LegendRow label="algorithms" value={ALGORITHMS.length} />
             <LegendRow label="pads soldered" value={solderedCount} />
             <LegendRow label="board rev" value="2.0" />
@@ -167,6 +174,8 @@ export default function HomePage() {
           <Netlist />
         </div>
       </details>
+
+      <StudyPlannerSection />
 
       {/* Quick Circuits: tactile IC surface cards for the 5 deepest hubs */}
       <section className="mt-14" aria-labelledby="quick-circuits">
@@ -235,7 +244,7 @@ function Recent() {
             how a modern machine works in Architecture
           </Link>
           ,{' '}
-          {languages.some((l) => l.id === 'c') ? (
+          {languageCatalog.some((l) => l.id === 'c') ? (
             <Link className="text-copper-bright hover:underline" to="/languages/c">
               C foundations
             </Link>

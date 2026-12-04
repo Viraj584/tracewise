@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { distros, languages, lessonCount, roadmaps, tracks } from '@/content'
+import { distros, languageCatalog, lessonCount, roadmaps, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { useProgress } from '@/lib/progress'
 import { prefersReducedMotion } from '@/lib/utils'
@@ -31,7 +31,7 @@ function useTotals() {
     const rm = (pred: (id: string) => boolean) => roadmaps.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodes.length, 0)
     const totals: Record<string, number> = {
       coa: coaLessons,
-      languages: languages.reduce((n, l) => n + lessonCount(l.stages), 0),
+      languages: languageCatalog.reduce((n, l) => n + l.lessonCount, 0),
       linux: track('linux') + distros.reduce((n, d) => n + lessonCount([d.install, ...d.mastery]), 0),
       hardware: track('hardware'),
       dsa: track('dsa') + ALGORITHMS.length,

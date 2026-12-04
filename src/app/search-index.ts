@@ -1,4 +1,4 @@
-import { books, certifications, distros, languages, roadmaps, tracks } from '@/content'
+import { books, certifications, distros, loadAllLanguages, roadmaps, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { chapters } from '@/features/coa/guide'
@@ -13,7 +13,8 @@ export interface SearchItem {
 
 const trackHref: Record<string, string> = { linux: '/linux', git: '/git', hardware: '/hardware', dsa: '/dsa' }
 
-export function buildSearchIndex(extra: SearchItem[] = []): SearchItem[] {
+export async function buildSearchIndex(extra: SearchItem[] = []): Promise<SearchItem[]> {
+  const languages = await loadAllLanguages()
   const items: SearchItem[] = [
     { title: 'Board', kind: 'Page', href: '/' },
     { title: 'Languages', kind: 'Page', href: '/languages' },
@@ -23,6 +24,7 @@ export function buildSearchIndex(extra: SearchItem[] = []): SearchItem[] {
     { title: 'Projects', kind: 'Page', href: '/projects' },
     { title: 'Computer organisation & architecture', kind: 'Page', href: '/coa' },
     { title: '3D motherboard explorer', kind: 'Page', href: '/coa/explore' },
+    { title: 'Logic & Cache Hardware Lab', kind: 'Page', href: '/coa/lab', hint: '4-bit ALU, logic gates, direct-mapped and 2-way cache simulator' },
     { title: 'Visual lab', kind: 'Page', href: '/lab/visuals' },
     { title: 'Algorithm atlas', kind: 'Page', href: '/dsa/algorithms' },
     { title: 'Repositories', kind: 'Page', href: '/repos' },

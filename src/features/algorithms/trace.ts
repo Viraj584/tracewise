@@ -96,7 +96,12 @@ export interface Trace {
   frames: Frame[]
 }
 
-export type Tracer = () => Trace
+export interface TraceInput {
+  array?: number[]
+  target?: number
+}
+
+export type Tracer = (input?: TraceInput) => Trace
 
 /* ───────────── helpers for tracer authors ───────────── */
 

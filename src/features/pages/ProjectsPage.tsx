@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import { LegendRow, SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
-import { distros, languages, roadmaps, tracks } from '@/content'
-import type { Level, ProjectIdea } from '@/content/schema'
+import { distros, loadAllLanguages, roadmaps, tracks } from '@/content'
+import type { Language, Level, ProjectIdea } from '@/content/schema'
 import { ProjectList } from '@/features/curriculum/Projects'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
@@ -15,15 +15,26 @@ export default function ProjectsPage() {
   const [params, setParams] = useSearchParams()
   const { hash } = useLocation()
   const done = useProgress((s) => s.done)
+  const [loadedLangs, setLoadedLangs] = useState<Language[]>([])
+
+  useEffect(() => {
+    let alive = true
+    void loadAllLanguages().then((list) => {
+      if (alive) setLoadedLangs(list)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
 
   const sources: Source[] = useMemo(
     () => [
       ...tracks.map((t) => ({ scope: `track:${t.id}`, title: t.title, kind: 'Track' as const, projects: t.projects })),
-      ...languages.map((l) => ({ scope: `lang:${l.id}`, title: l.name, kind: 'Language' as const, projects: l.projects })),
+      ...loadedLangs.map((l) => ({ scope: `lang:${l.id}`, title: l.name, kind: 'Language' as const, projects: l.projects })),
       ...roadmaps.map((r) => ({ scope: `roadmap:${r.id}`, title: r.title, kind: 'Roadmap' as const, projects: r.projects })),
       ...distros.map((d) => ({ scope: `distro:${d.id}`, title: d.name, kind: 'Linux' as const, projects: d.projects })),
     ],
-    [],
+    [loadedLangs],
   )
 
   const paramSource = params.get('source') ?? ''

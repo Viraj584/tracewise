@@ -1,7 +1,7 @@
 import { recorder, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const a = [4, 2, 2, 5, 1, 4, 0, 2]
+export const trace: Tracer = (input) => {
+  const a = input?.array?.length ? [...input.array] : [4, 2, 2, 5, 1, 4, 0, 2]
   const n = a.length
   const k = Math.max(...a) + 1
   const count = Array<number>(k).fill(0)

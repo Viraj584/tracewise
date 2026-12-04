@@ -10,6 +10,8 @@ import { lessonAnchor, lessonKey, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { LessonResources, StageFinish, StageLearn } from './Guide'
 import { useSubject } from './subject-context'
+import { PersonalNoteBox, RecallCheckpoint } from '../study/StudyTools'
+import { TryItRunner } from '../study/TryItRunner'
 
 /** Stage rail: a single trace with one via per stage. Sticky on desktop. */
 export function StageRail({ scope, stages }: { scope: string; stages: Stage[] }) {
@@ -98,6 +100,22 @@ export function StageList({ scope, stages }: { scope: string; stages: Stage[] })
                 {s.checkpoint}
               </p>
             </div>
+            <div className="mt-4">
+              <RecallCheckpoint
+                studyKey={`${scope}:s${i}`}
+                heading={`Stage ${i + 1} recall check`}
+                cards={[
+                  {
+                    question: `Stage ${i + 1} goal: How do you know you have mastered "${s.title}"?`,
+                    answer: `${s.goal} — Verification checkpoint: ${s.checkpoint}`,
+                  },
+                  ...s.lessons.slice(0, 3).map((l) => ({
+                    question: `Explain "${l.title}" in your own words and name its key concepts.`,
+                    answer: `${l.summary}${l.topics.length ? ` Key concepts: ${l.topics.join(', ')}.` : ''}`,
+                  })),
+                ]}
+              />
+            </div>
             {guide?.stages[i] && <StageLearn g={guide.stages[i]} />}
             {guide?.stages[i] && <StageFinish g={guide.stages[i]} scope={scope} stage={i} pitfalls={guide.pitfalls} />}
             {i < stages.length - 1 && (
@@ -160,12 +178,16 @@ function LessonRow({ lesson, stageIndex, id, anchor }: { lesson: Lesson; stageIn
                 </ul>
               )}
               {lesson.snippet && <CodeBlock snippet={lesson.snippet} />}
+              {lesson.snippet && (
+                <TryItRunner code={lesson.snippet.code} lang={lesson.snippet.lang} prompt={lesson.practice} />
+              )}
               {lesson.practice && (
                 <p className="mt-3 border-l-2 border-copper pl-3 text-[15.5px]">
                   <span className="font-semibold">Try it: </span>
                   {lesson.practice}
                 </p>
               )}
+              <PersonalNoteBox studyKey={id} title={`Notes · ${lesson.title}`} compact />
               <LessonResources stageIndex={stageIndex} title={lesson.title} topics={lesson.topics} />
             </div>
           </motion.div>

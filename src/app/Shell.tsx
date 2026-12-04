@@ -30,6 +30,25 @@ export function Shell() {
   const location = useLocation()
   useEffect(() => applyTheme(theme), [theme])
   useEffect(() => {
+    const path = location.pathname
+    const segs = path.split('/').filter(Boolean)
+    const nice = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    const routeMeta = (): [string, string] => {
+      if (segs.length === 0) return ['Tracewise — Computer Engineering Study Atlas', 'Offline-first computer engineering study atlas: 56 languages, 27 roadmaps, 77 algorithms, and 3D architecture.']
+      if (segs[0] === 'coa' && segs[1] === 'lab') return ['Logic Gates, 4-Bit ALU & Cache Lab · Tracewise', 'Interactive 4-bit ripple-carry ALU, logic gates, and direct-mapped vs 2-way CPU cache simulator.']
+      if (segs[0] === 'coa' && segs[1] === 'explore') return ['3D Motherboard Explorer · Tracewise', 'Interactive 3D ATX motherboard explorer with live copper data-packet journeys.']
+      if (segs[0] === 'coa') return [segs[1] ? `${nice(segs[1])} · Architecture · Tracewise` : 'Computer Architecture · Tracewise', 'Interactive 3D computer organisation and architecture walkthroughs from transistors to OS boot.']
+      if (segs[0] === 'roadmaps') return [segs[2] ? `${nice(segs[2])} · ${nice(segs[1])} Roadmap · Tracewise` : segs[1] ? `${nice(segs[1])} Roadmap · Tracewise` : 'Career Roadmaps · Tracewise', '27 interactive PCB career roadmaps with prerequisite DAGs, official resources, and step-by-step study pages.']
+      if (segs[0] === 'languages') return [segs[1] ? `${nice(segs[1])} Curriculum · Tracewise` : '56 Programming Languages · Tracewise', 'Structured programming language curricula from hello world to runtime internals with projects and live sandboxes.']
+      if (segs[0] === 'dsa' && segs[1] === 'algorithms') return [segs[2] ? `${nice(segs[2])} · Algorithm Atlas · Tracewise` : '77 Interactive Algorithms · Tracewise', 'Animated step-by-step algorithm visualizations with custom inputs, clickable pseudocode, and 6-language implementations.']
+      return [`${nice(segs[0])} · Tracewise`, 'Offline-first computer engineering study atlas with structured curricula, projects, and verified resources.']
+    }
+    const [title, desc] = routeMeta()
+    document.title = title
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) metaDesc.setAttribute('content', desc)
+  }, [location.pathname])
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -123,10 +142,11 @@ export function Shell() {
           </span>
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/coa/explore" className="hover:text-copper-bright">3D Motherboard</Link>
+            <Link to="/coa/lab" className="hover:text-copper-bright">Logic &amp; Cache Lab</Link>
             <Link to="/lab/visuals" className="hover:text-copper-bright">Visual Lab</Link>
             <Link to="/dsa" className="hover:text-copper-bright">DSA Track</Link>
             <button type="button" onClick={() => setBackupOpen(true)} className="hover:text-copper-bright">
-              Backup JSON
+              Backup &amp; Sync
             </button>
           </div>
         </div>

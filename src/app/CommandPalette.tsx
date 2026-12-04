@@ -7,8 +7,9 @@ import type { SearchItem } from './search-index'
 
 let fusePromise: Promise<Fuse<SearchItem>> | null = null
 function loadFuse() {
-  return (fusePromise ??= Promise.all([import('fuse.js'), import('./search-index')]).then(([{ default: FuseCtor }, { buildSearchIndex }]) => {
-    return new FuseCtor(buildSearchIndex(), {
+  return (fusePromise ??= Promise.all([import('fuse.js'), import('./search-index')]).then(async ([{ default: FuseCtor }, { buildSearchIndex }]) => {
+    const items = await buildSearchIndex()
+    return new FuseCtor(items, {
       keys: [{ name: 'title', weight: 3 }, 'kind', 'hint'],
       threshold: 0.35,
       ignoreLocation: true,
@@ -18,6 +19,7 @@ function loadFuse() {
 
 const QUICK_JUMPS: SearchItem[] = [
   { title: 'Computer organisation & architecture', kind: '3D + 10 chapters', href: '/coa' },
+  { title: 'Logic Gates, 4-Bit ALU & Cache Lab', kind: 'Interactive PCB lab', href: '/coa/lab' },
   { title: 'Algorithm atlas', kind: '77 tracers', href: '/dsa/algorithms' },
   { title: 'Languages', kind: '56 curricula', href: '/languages' },
   { title: 'Roadmaps', kind: '27 role graphs', href: '/roadmaps' },

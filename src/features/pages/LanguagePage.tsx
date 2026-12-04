@@ -1,13 +1,21 @@
 import { Link, useParams } from 'react-router'
 import { CodeBlock } from '@/components/ui/code-block'
 import { Tag } from '@/components/ui/tag'
-import { byId, languages } from '@/content'
+import { byId, languageCatalog, useLanguage } from '@/content'
 import { CurriculumLayout } from '@/features/curriculum/CurriculumLayout'
 import NotFound from './NotFound'
 
 export default function LanguagePage() {
   const { id } = useParams()
-  const l = byId(languages, id)
+  const l = useLanguage(id)
+  if (l === undefined) {
+    return (
+      <div className="mx-auto max-w-[1440px] px-4 py-14 md:px-8">
+        <div className="h-44 animate-pulse rounded-[8px] border border-line bg-mask-raised/40" />
+        <div className="mt-8 h-96 animate-pulse rounded-[8px] border border-line bg-mask-sunken/40" />
+      </div>
+    )
+  }
   if (!l) return <NotFound what="language" />
   const header = (
     <header className="grid gap-8 pb-8 pt-10 lg:grid-cols-[minmax(0,1fr)_420px]">
@@ -43,7 +51,7 @@ export default function LanguagePage() {
             <h2 className="text-sm text-silk-dim">Related languages</h2>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {l.related.map((r) => {
-                const rl = byId(languages, r)
+                const rl = byId(languageCatalog, r)
                 return <li key={r}>{rl ? <Link to={`/languages/${r}`} className="text-copper hover:underline">{rl.name}</Link> : <span className="text-silk-dim">{r}</span>}</li>
               })}
             </ul>

@@ -1,8 +1,8 @@
 import { recorder, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
-  const target = 23
+export const trace: Tracer = (input) => {
+  const a = input?.array?.length ? [...input.array].sort((x, y) => x - y) : [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+  const target = input?.target !== undefined ? input.target : 23
   const { frames, rec } = recorder()
   const muted = (lo: number, hi: number) => Object.fromEntries(a.map((_, i) => [i, 'muted' as const]).filter(([i]) => (i as number) < lo || (i as number) >= hi))
   let lo = 0, hi = a.length

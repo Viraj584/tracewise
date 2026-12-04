@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
-import type { Roadmap } from '@/content/schema'
-import { layoutRoadmap } from './roadmap-layout'
+import { layoutRoadmap, type LayoutNode } from './roadmap-layout'
 
 /** Progress as a row of pads that get soldered, matching the home board. */
 export function PinMeter({ ratio, label, pins = 8 }: { ratio: number; label: string; pins?: number }) {
@@ -21,7 +20,7 @@ export function PinMeter({ ratio, label, pins = 8 }: { ratio: number; label: str
 }
 
 /** A thumbnail of a roadmap's actual graph: nodes as pads, prerequisites as traces. */
-export function MiniRoute({ roadmap, done }: { roadmap: Roadmap; done: (nodeId: string) => boolean }) {
+export function MiniRoute({ roadmap, done }: { roadmap: { nodes: LayoutNode[] }; done: (nodeId: string) => boolean }) {
   const g = useMemo(() => layoutRoadmap(roadmap, 'horizontal'), [roadmap])
   const W = 280
   const H = 76

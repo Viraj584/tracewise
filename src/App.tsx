@@ -16,6 +16,11 @@ const CertificationsPage = lazy(() => import('./features/pages/CertificationsPag
 const ProjectsPage = lazy(() => import('./features/pages/ProjectsPage'))
 const AlgorithmsPage = lazy(() => import('./features/algorithms/AlgorithmsPage'))
 const AlgorithmPage = lazy(() => import('./features/algorithms/AlgorithmPage'))
+const AlgoRacePage = lazy(() => import('./features/algorithms/AlgoRacePage'))
+const PathfindingLabPage = lazy(() => import('./features/algorithms/PathfindingLabPage'))
+const NotesVaultPage = lazy(() => import('./features/study/NotesVaultPage'))
+const PortfolioPage = lazy(() => import('./features/study/PortfolioPage'))
+const MockDrillsPage = lazy(() => import('./features/study/MockDrillsPage'))
 const ReposPage = lazy(() => import('./features/repos/ReposPage'))
 
 // Agent-owned modules are picked up if present.
@@ -42,7 +47,12 @@ const router = createBrowserRouter([
       { path: 'hardware', element: page(<TrackPage id="hardware" />) },
       { path: 'dsa', element: page(<TrackPage id="dsa" />) },
       { path: 'dsa/algorithms', element: page(<AlgorithmsPage />) },
+      { path: 'dsa/algorithms/race', element: page(<AlgoRacePage />) },
+      { path: 'dsa/algorithms/pathfinding', element: page(<PathfindingLabPage />) },
       { path: 'dsa/algorithms/:id', element: page(<AlgorithmPage />) },
+      { path: 'notes', element: page(<NotesVaultPage />) },
+      { path: 'portfolio', element: page(<PortfolioPage />) },
+      { path: 'drills', element: page(<MockDrillsPage />) },
       { path: 'repos', element: page(<ReposPage />) },
       { path: 'roadmaps', element: page(<RoadmapsPage />) },
       { path: 'roadmaps/:id', element: page(<RoadmapPage />) },

@@ -79,6 +79,40 @@ export default function AlgorithmsPage() {
         }
       />
 
+      {/* Interactive Sandboxes: Algorithm Race & Pathfinding Grid */}
+      <div className="mb-8 grid gap-3 sm:grid-cols-2">
+        <Link
+          to="/dsa/algorithms/race"
+          className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper/45 bg-mask-raised/65 p-4 hover:border-copper"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">Live comparison sandbox</p>
+            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] group-hover:text-copper-bright">
+              Side-by-Side Algorithm Race
+            </h2>
+            <p className="mt-1 text-[13.5px] text-silk-dim">
+              Race Insertion vs Quicksort or Linear vs Binary Search on your own custom array at the same clock tick.
+            </p>
+          </div>
+          <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
+        <Link
+          to="/dsa/algorithms/pathfinding"
+          className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper/45 bg-mask-raised/65 p-4 hover:border-copper"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">Interactive PCB grid</p>
+            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] group-hover:text-copper-bright">
+              Pathfinding Grid (BFS · DFS · Dijkstra · A*)
+            </h2>
+            <p className="mt-1 text-[13.5px] text-silk-dim">
+              Paint walls and weighted terrain, move Start/Goal pins, and benchmark all 4 pathfinders live.
+            </p>
+          </div>
+          <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
+      </div>
+
       {/* where to start */}
       <section aria-labelledby="start" className="grid gap-10 border-y border-line py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div>

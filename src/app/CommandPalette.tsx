@@ -19,12 +19,12 @@ function loadFuse() {
 
 const QUICK_JUMPS: SearchItem[] = [
   { title: 'Computer organisation & architecture', kind: '3D + 10 chapters', href: '/coa' },
-  { title: 'Logic Gates, 4-Bit ALU & Cache Lab', kind: 'Interactive PCB lab', href: '/coa/lab' },
-  { title: 'Algorithm atlas', kind: '77 tracers', href: '/dsa/algorithms' },
-  { title: 'Languages', kind: '56 curricula', href: '/languages' },
+  { title: 'Interactive Hardware Workbench', kind: 'ALU · Cache · Float · TLB · Pipeline', href: '/coa/lab' },
+  { title: 'Algorithm Race & Pathfinding Grid', kind: 'Side-by-side comparison', href: '/dsa/algorithms/race' },
+  { title: 'Timed Mock Drills', kind: 'Interview readiness', href: '/drills' },
+  { title: 'Notes Vault & Proof-of-Work Portfolio', kind: 'Personal workspace', href: '/notes' },
   { title: 'Roadmaps', kind: '27 role graphs', href: '/roadmaps' },
-  { title: 'Repositories', kind: '213 curated repos', href: '/repos' },
-  { title: 'Visual lab', kind: '55 animated models', href: '/lab/visuals' },
+  { title: 'Languages', kind: '56 curricula', href: '/languages' },
 ]
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {

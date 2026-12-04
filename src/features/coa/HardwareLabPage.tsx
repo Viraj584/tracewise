@@ -1,11 +1,12 @@
-import { ArrowLeft, Cpu, Layers, Play, RotateCcw, Zap } from 'lucide-react'
+import { ArrowLeft, Binary, Cpu, GitCommitHorizontal, HardDrive, Layers, Play, RotateCcw, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BoardPanel, SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { cn } from '@/lib/utils'
+import { Float32Lab, PipelineLab, VirtualMemoryLab } from './HardwareLabExtra'
 
-type LabTab = 'alu' | 'cache'
+type LabTab = 'alu' | 'cache' | 'float' | 'vm' | 'pipeline'
 
 export default function HardwareLabPage() {
   const [tab, setTab] = useState<LabTab>('alu')
@@ -21,40 +22,42 @@ export default function HardwareLabPage() {
       </nav>
 
       <PageHeader
-        title="Logic Gates, 4-Bit ALU & Cache Lab"
-        lede="Toggle binary DIP switches to watch carry signals propagate across a 4-bit ALU, or stream hex addresses into a CPU cache to see spatial locality and conflict thrashing live."
+        title="Interactive Hardware Workbench"
+        lede="5 live offline hardware sandboxes: 4-bit ripple-carry ALU, Direct vs 2-Way CPU Cache, IEEE-754 Float32 bit inspector, Virtual Memory TLB walker, and 5-Stage CPU Pipeline."
       />
 
-      <div className="mb-6 flex flex-wrap gap-2 font-mono text-[13px]">
-        <button
-          type="button"
-          onClick={() => setTab('alu')}
-          className={cn(
-            'inline-flex items-center gap-2 rounded-[5px] border px-4 py-2 transition-colors',
-            tab === 'alu'
-              ? 'border-copper bg-copper/15 font-semibold text-copper-bright'
-              : 'border-line bg-mask-raised/50 text-silk-dim hover:border-copper/60 hover:text-silk',
-          )}
-        >
-          <Zap className="size-4" aria-hidden />
-          4-Bit ALU &amp; Logic Gate Bench
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('cache')}
-          className={cn(
-            'inline-flex items-center gap-2 rounded-[5px] border px-4 py-2 transition-colors',
-            tab === 'cache'
-              ? 'border-copper bg-copper/15 font-semibold text-copper-bright'
-              : 'border-line bg-mask-raised/50 text-silk-dim hover:border-copper/60 hover:text-silk',
-          )}
-        >
-          <Layers className="size-4" aria-hidden />
-          CPU Cache Simulator (Direct vs 2-Way)
-        </button>
+      <div className="mb-6 flex flex-wrap gap-2 font-mono text-[12.5px]">
+        {(
+          [
+            ['alu', '4-Bit ALU & Gates', Zap],
+            ['cache', 'CPU Cache Simulator', Layers],
+            ['float', 'IEEE-754 Float32', Binary],
+            ['vm', 'Virtual Memory & TLB', HardDrive],
+            ['pipeline', '5-Stage Pipeline', GitCommitHorizontal],
+          ] as const
+        ).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={cn(
+              'inline-flex items-center gap-2 rounded-[5px] border px-3.5 py-2 transition-colors',
+              tab === id
+                ? 'border-copper bg-copper/15 font-semibold text-copper-bright'
+                : 'border-line bg-mask-raised/50 text-silk-dim hover:border-copper/60 hover:text-silk',
+            )}
+          >
+            <Icon className="size-4" aria-hidden />
+            {label}
+          </button>
+        ))}
       </div>
 
-      {tab === 'alu' ? <AluWorkbench /> : <CacheSimulator />}
+      {tab === 'alu' && <AluWorkbench />}
+      {tab === 'cache' && <CacheSimulator />}
+      {tab === 'float' && <Float32Lab />}
+      {tab === 'vm' && <VirtualMemoryLab />}
+      {tab === 'pipeline' && <PipelineLab />}
     </div>
   )
 }

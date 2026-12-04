@@ -2,7 +2,7 @@ import { Award, Check, Cloud, CloudDownload, CloudUpload, Download, ExternalLink
 import { useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { roadmaps } from '@/content'
+import { roadmapCatalog } from '@/content'
 import { useProgress } from '@/lib/progress'
 import { buildProgressCardSvg, pullBackupFromGist, pushBackupToGist, useStudyStore } from '@/lib/study-store'
 import { useTheme } from '@/lib/theme'
@@ -35,11 +35,11 @@ export function BackupDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const notesCount = Object.keys(notes).length
   const proofsCount = Object.keys(proofs).filter((k) => proofs[k]?.repoUrl?.trim()).length
 
-  const activeRoadmap = useMemo(() => (goal.roadmapId ? roadmaps.find((r) => r.id === goal.roadmapId) ?? null : null), [goal.roadmapId])
+  const activeRoadmap = useMemo(() => (goal.roadmapId ? roadmapCatalog.find((r) => r.id === goal.roadmapId) ?? null : null), [goal.roadmapId])
   const activeGoalPct = useMemo(() => {
-    if (!activeRoadmap || activeRoadmap.nodes.length === 0) return null
-    const completed = activeRoadmap.nodes.filter((n) => `roadmap:${activeRoadmap.id}:${n.id}` in done).length
-    return Math.round((completed / activeRoadmap.nodes.length) * 100)
+    if (!activeRoadmap || activeRoadmap.nodeCount === 0) return null
+    const completed = activeRoadmap.nodesLite.filter((n) => `roadmap:${activeRoadmap.id}:${n.id}` in done).length
+    return Math.round((completed / activeRoadmap.nodeCount) * 100)
   }, [activeRoadmap, done])
 
   const cardSvg = useMemo(

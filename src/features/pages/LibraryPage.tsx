@@ -4,12 +4,12 @@ import { useSearchParams } from 'react-router'
 import { SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag, Tag } from '@/components/ui/tag'
-import { books, languageCatalog, roadmaps, tracks } from '@/content'
+import { books, languageCatalog, roadmapCatalog, tracks } from '@/content'
 import type { Level } from '@/content/schema'
 import { cn } from '@/lib/utils'
 
 const topicName = (id: string) =>
-  roadmaps.find((r) => r.id === id)?.title ?? tracks.find((t) => t.id === id)?.title ?? languageCatalog.find((l) => l.id === id)?.name ?? id.replace(/-/g, ' ')
+  roadmapCatalog.find((r) => r.id === id)?.title ?? tracks.find((t) => t.id === id)?.title ?? languageCatalog.find((l) => l.id === id)?.name ?? id.replace(/-/g, ' ')
 
 export default function LibraryPage() {
   const [params] = useSearchParams()

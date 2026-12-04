@@ -2,7 +2,7 @@ import { ArrowRight, BookMarked, Cpu, FolderGit2, Layers, Orbit, Sparkles } from
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router'
 import { BoardPanel, LegendRow, SectionRule } from '@/components/ui/board'
-import { languageCatalog, roadmaps } from '@/content'
+import { languageCatalog, roadmapCatalog } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { resolveProgressKey, useProgress } from '@/lib/progress'
@@ -41,7 +41,7 @@ const QUICK_CIRCUITS = [
   {
     ref: 'U16',
     title: 'Career Roadmaps',
-    stat: `${roadmaps.length} role graphs`,
+    stat: `${roadmapCatalog.length} role graphs`,
     desc: 'Routed DAGs for Embedded, VLSI, OS Internals, Backend, AI, Cloud, DevOps & Security.',
     to: '/roadmaps',
     icon: Orbit,
@@ -95,7 +95,7 @@ export default function HomePage() {
                 to="/roadmaps"
                 className="inline-flex items-center gap-2 rounded-[4px] border border-line px-4 py-2 text-[14.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk"
               >
-                All {roadmaps.length} Roadmaps
+                All {roadmapCatalog.length} Roadmaps
               </Link>
               <Link
                 to="/coa/lab"
@@ -252,7 +252,7 @@ function Recent() {
             'C foundations'
           )}
           , and{' '}
-          {roadmaps.length ? (
+          {roadmapCatalog.length ? (
             <Link className="text-copper-bright hover:underline" to="/linux">
               your first week on Linux
             </Link>

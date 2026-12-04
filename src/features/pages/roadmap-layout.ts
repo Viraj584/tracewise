@@ -1,4 +1,6 @@
-import type { Roadmap, RoadmapNode } from '@/content/schema'
+import type { RoadmapNodeLite } from '@/content/roadmaps-catalog'
+
+export type LayoutNode = Pick<RoadmapNodeLite, 'id' | 'dependsOn' | 'optional'>
 
 /**
  * Layered DAG layout with PCB-style orthogonal routing.
@@ -23,14 +25,14 @@ export interface Edge {
   optional?: boolean
 }
 
-export function layoutRoadmap(r: Roadmap, prefer: Direction | 'auto' = 'auto') {
+export function layoutRoadmap(r: { nodes: LayoutNode[] }, prefer: Direction | 'auto' = 'auto') {
   const byId = new Map(r.nodes.map((n) => [n.id, n]))
   const depth = new Map<string, number>()
-  const visit = (n: RoadmapNode, stack = new Set<string>()): number => {
+  const visit = (n: LayoutNode, stack = new Set<string>()): number => {
     if (depth.has(n.id)) return depth.get(n.id)!
     if (stack.has(n.id)) return 0
     stack.add(n.id)
-    const deps = n.dependsOn.map((d) => byId.get(d)).filter(Boolean) as RoadmapNode[]
+    const deps = n.dependsOn.map((d) => byId.get(d)).filter(Boolean) as LayoutNode[]
     const d = deps.length ? 1 + Math.max(...deps.map((x) => visit(x, stack))) : 0
     depth.set(n.id, d)
     return d

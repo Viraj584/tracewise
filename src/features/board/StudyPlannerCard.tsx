@@ -3,11 +3,12 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { BoardPanel, SectionRule } from '@/components/ui/board'
 import { LevelTag } from '@/components/ui/tag'
-import { roadmaps } from '@/content'
-import type { Level, RoadmapNode } from '@/content/schema'
+import { roadmapCatalog, type RoadmapNodeLite } from '@/content'
+import type { Level } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
 import { getDueReviews, SRS_INTERVAL_DAYS, useStudyStore } from '@/lib/study-store'
 import { cn } from '@/lib/utils'
+import { ActivityAndSprintRow } from './ActivityHeatmapCard'
 
 const HOURS_BY_LEVEL: Record<Level, number> = {
   foundation: 6,
@@ -31,18 +32,18 @@ export function StudyPlannerSection() {
   const [draftPace, setDraftPace] = useState<string | null>(null)
 
   const selectedRoadmap = useMemo(
-    () => (goal.roadmapId ? roadmaps.find((r) => r.id === goal.roadmapId) ?? null : null),
+    () => (goal.roadmapId ? roadmapCatalog.find((r) => r.id === goal.roadmapId) ?? null : null),
     [goal.roadmapId],
   )
 
   const plan = useMemo(() => {
     if (!selectedRoadmap) return null
     const isDoneNode = (id: string) => `roadmap:${selectedRoadmap.id}:${id}` in done
-    const requiredNodes = selectedRoadmap.nodes.filter((n) => !n.optional)
-    const completedAll = selectedRoadmap.nodes.filter((n) => isDoneNode(n.id))
-    const remaining = selectedRoadmap.nodes.filter((n) => !isDoneNode(n.id))
+    const requiredNodes = selectedRoadmap.nodesLite.filter((n) => !n.optional)
+    const completedAll = selectedRoadmap.nodesLite.filter((n) => isDoneNode(n.id))
+    const remaining = selectedRoadmap.nodesLite.filter((n) => !isDoneNode(n.id))
 
-    const unlocked: RoadmapNode[] = remaining.filter((n) =>
+    const unlocked: RoadmapNodeLite[] = remaining.filter((n) =>
       n.dependsOn.every((depId) => isDoneNode(depId)),
     )
     unlocked.sort((a, b) => Number(Boolean(a.optional)) - Number(Boolean(b.optional)))
@@ -61,13 +62,13 @@ export function StudyPlannerSection() {
             year: daysLeft > 240 ? 'numeric' : undefined,
           })
         : null
-    const pct = selectedRoadmap.nodes.length
-      ? Math.round((completedAll.length / selectedRoadmap.nodes.length) * 100)
+    const pct = selectedRoadmap.nodeCount
+      ? Math.round((completedAll.length / selectedRoadmap.nodeCount) * 100)
       : 0
 
     return {
       completedCount: completedAll.length,
-      totalCount: selectedRoadmap.nodes.length,
+      totalCount: selectedRoadmap.nodeCount,
       requiredCount: requiredNodes.length,
       unlocked: unlocked.slice(0, 3),
       remainingHours,
@@ -81,7 +82,7 @@ export function StudyPlannerSection() {
   const dueItems = useMemo(() => getDueReviews(done, reviews), [done, reviews])
   const featuredIds = ['devops', 'ml-engineer', 'backend', 'systems', 'frontend', 'security']
   const quickRoadmaps = useMemo(
-    () => featuredIds.map((id) => roadmaps.find((r) => r.id === id)).filter((r): r is (typeof roadmaps)[number] => Boolean(r)),
+    () => featuredIds.map((id) => roadmapCatalog.find((r) => r.id === id)).filter((r): r is (typeof roadmapCatalog)[number] => Boolean(r)),
     [],
   )
 
@@ -128,8 +129,8 @@ export function StudyPlannerSection() {
                 onChange={(e) => setGoal({ roadmapId: e.target.value || null })}
                 className="h-9 rounded-[4px] border border-line-strong bg-mask-sunken px-2.5 font-mono text-[12.5px] text-silk outline-none focus:border-copper"
               >
-                <option value="">Choose a roadmap ({roadmaps.length})…</option>
-                {roadmaps.map((r) => (
+                <option value="">Choose a roadmap ({roadmapCatalog.length})…</option>
+                {roadmapCatalog.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.title}
                   </option>
@@ -299,7 +300,9 @@ export function StudyPlannerSection() {
                               <span className="truncate font-semibold text-silk group-hover:text-copper-bright">{node.title}</span>
                               <LevelTag level={node.level} />
                             </div>
-                            <p className="mt-0.5 truncate text-[13px] text-silk-dim">{node.summary}</p>
+                            <p className="mt-0.5 truncate text-[13px] text-silk-dim">
+                              {node.dependsOn.length === 0 ? 'Entry foundation skill — ready immediately' : `Builds on ${node.dependsOn.length} completed prerequisite${node.dependsOn.length === 1 ? '' : 's'}`}
+                            </p>
                           </div>
                           <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[12px] font-semibold text-copper-bright">
                             Study <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -405,6 +408,13 @@ export function StudyPlannerSection() {
           )}
         </BoardPanel>
       </div>
+
+      <ActivityAndSprintRow
+        roadmapId={selectedRoadmap?.id ?? null}
+        roadmapTitle={selectedRoadmap?.title ?? null}
+        nextNode={plan?.unlocked[0] ?? null}
+        dueCount={dueItems.length}
+      />
     </section>
   )
 }

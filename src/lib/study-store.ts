@@ -34,11 +34,38 @@ export interface GistConfig {
   lastSynced?: number
 }
 
+export interface BookmarkEntry {
+  title: string
+  href: string
+  kind: string
+  savedAt: number
+}
+
+export interface DrillRecord {
+  id: string
+  track: string
+  score: number
+  total: number
+  durationSec: number
+  date: number
+}
+
+export function dateKeyOf(d = new Date()): string {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
 interface StudySnapshot {
   goal: StudyGoal
   notes: Record<string, string>
   proofs: Record<string, ProofEntry>
   reviews: Record<string, ReviewEntry>
+  /** YYYY-MM-DD -> total focused minutes logged */
+  activity: Record<string, number>
+  bookmarks: Record<string, BookmarkEntry>
+  drillHistory: DrillRecord[]
 }
 
 interface StudyState extends StudySnapshot {
@@ -49,6 +76,9 @@ interface StudyState extends StudySnapshot {
   toggleProofCheck: (key: string, checkId: string) => void
   recordReview: (key: string, outcome: 'again' | 'good' | 'easy') => void
   snoozeReview: (key: string, days?: number) => void
+  logStudyMinutes: (minutes: number, dayKey?: string) => void
+  toggleBookmark: (key: string, entry: Omit<BookmarkEntry, 'savedAt'>) => void
+  recordDrill: (entry: Omit<DrillRecord, 'id' | 'date'>) => void
   setGistConfig: (patch: Partial<GistConfig>) => void
   exportFullJSON: () => string
   importFullJSON: (json: string, mode?: 'replace' | 'merge') => { doneCount: number; notesCount: number; proofsCount: number }
@@ -77,6 +107,9 @@ export const useStudyStore = create<StudyState>()(
       notes: {},
       proofs: {},
       reviews: {},
+      activity: {},
+      bookmarks: {},
+      drillHistory: [],
       gist: { token: '', gistId: '' },
 
       setGoal: (patch) =>
@@ -172,17 +205,44 @@ export const useStudyStore = create<StudyState>()(
           }
         }),
 
+      logStudyMinutes: (minutes, dayKey = dateKeyOf()) =>
+        set((s) => {
+          const add = Math.max(1, Math.min(960, Math.round(minutes)))
+          return {
+            activity: {
+              ...s.activity,
+              [dayKey]: Math.min(960, (s.activity[dayKey] ?? 0) + add),
+            },
+          }
+        }),
+
+      toggleBookmark: (key, entry) =>
+        set((s) => {
+          const bookmarks = { ...s.bookmarks }
+          if (key in bookmarks) delete bookmarks[key]
+          else bookmarks[key] = { ...entry, savedAt: Date.now() }
+          return { bookmarks }
+        }),
+
+      recordDrill: (entry) =>
+        set((s) => ({
+          drillHistory: [
+            { ...entry, id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, date: Date.now() },
+            ...s.drillHistory,
+          ].slice(0, 40),
+        })),
+
       setGistConfig: (patch) => set((s) => ({ gist: { ...s.gist, ...patch } })),
 
       exportFullJSON: () => {
-        const { goal, notes, proofs, reviews } = get()
+        const { goal, notes, proofs, reviews, activity, bookmarks, drillHistory } = get()
         return JSON.stringify(
           {
             app: 'tracewise',
-            version: 2,
+            version: 3,
             exportedAt: new Date().toISOString(),
             done: useProgress.getState().done,
-            study: { goal, notes, proofs, reviews },
+            study: { goal, notes, proofs, reviews, activity, bookmarks, drillHistory },
           },
           null,
           2,
@@ -235,6 +295,24 @@ export const useStudyStore = create<StudyState>()(
                   }
                 : null
 
+            const incomingActivity = cleanRecord(study.activity, (v) =>
+              typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.min(960, Math.round(v)) : null,
+            )
+            const incomingBookmarks = cleanRecord(study.bookmarks, (v) => {
+              if (!v || typeof v !== 'object' || Array.isArray(v)) return null
+              const o = v as Record<string, unknown>
+              if (typeof o.title !== 'string' || typeof o.href !== 'string') return null
+              return {
+                title: o.title,
+                href: o.href,
+                kind: typeof o.kind === 'string' ? o.kind : 'Link',
+                savedAt: typeof o.savedAt === 'number' ? o.savedAt : Date.now(),
+              }
+            })
+            const incomingDrills = Array.isArray(study.drillHistory)
+              ? (study.drillHistory as DrillRecord[]).filter((d) => d && typeof d.track === 'string' && typeof d.score === 'number').slice(0, 40)
+              : []
+
             notesCount = Object.keys(incomingNotes).length
             proofsCount = Object.keys(incomingProofs).length
 
@@ -245,13 +323,23 @@ export const useStudyStore = create<StudyState>()(
                   notes: incomingNotes,
                   proofs: incomingProofs,
                   reviews: incomingReviews,
+                  activity: incomingActivity,
+                  bookmarks: incomingBookmarks,
+                  drillHistory: incomingDrills,
                 }
+              }
+              const mergedActivity = { ...s.activity }
+              for (const [dKey, mins] of Object.entries(incomingActivity)) {
+                mergedActivity[dKey] = Math.max(mergedActivity[dKey] ?? 0, mins)
               }
               return {
                 goal: incomingGoal?.roadmapId ? incomingGoal : s.goal,
                 notes: { ...s.notes, ...incomingNotes },
                 proofs: { ...s.proofs, ...incomingProofs },
                 reviews: { ...s.reviews, ...incomingReviews },
+                activity: mergedActivity,
+                bookmarks: { ...s.bookmarks, ...incomingBookmarks },
+                drillHistory: [...incomingDrills, ...s.drillHistory].slice(0, 40),
               }
             })
           }
@@ -261,7 +349,7 @@ export const useStudyStore = create<StudyState>()(
         return { doneCount, notesCount, proofsCount }
       },
 
-      resetStudy: () => set({ goal: DEFAULT_GOAL, notes: {}, proofs: {}, reviews: {} }),
+      resetStudy: () => set({ goal: DEFAULT_GOAL, notes: {}, proofs: {}, reviews: {}, activity: {}, bookmarks: {}, drillHistory: [] }),
     }),
     { name: 'tracewise-study', version: 1 },
   ),

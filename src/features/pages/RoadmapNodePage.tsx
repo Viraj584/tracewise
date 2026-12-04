@@ -22,7 +22,7 @@ import { Link, useParams } from 'react-router'
 import { BoardPanel, LegendRow, SectionRule } from '@/components/ui/board'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { LevelTag, Tag } from '@/components/ui/tag'
-import { byId, roadmaps } from '@/content'
+import { useRoadmap } from '@/content'
 import { criterionKey, useGuide } from '@/content/guides'
 import type { GuideLink, MediaLink, Resource, Roadmap, RoadmapNode } from '@/content/schema'
 import { Instrument } from '@/features/curriculum/Instrument'
@@ -67,7 +67,15 @@ const listId = (u: string) => u.match(/[?&]list=([\w-]+)/)?.[1]
 
 export default function RoadmapNodePage() {
   const { id, nodeId } = useParams()
-  const r = byId(roadmaps, id)
+  const r = useRoadmap(id)
+  if (r === undefined) {
+    return (
+      <div className="mx-auto max-w-[1440px] px-4 py-14 md:px-8">
+        <div className="h-44 animate-pulse rounded-[8px] border border-line bg-mask-raised/40" />
+        <div className="mt-8 h-96 animate-pulse rounded-[8px] border border-line bg-mask-sunken/40" />
+      </div>
+    )
+  }
   if (!r) return <NotFound what="roadmap" />
   const n = r.nodes.find((x) => x.id === nodeId)
   if (!n) return <NotFound what="roadmap skill" />

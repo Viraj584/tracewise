@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/ui/page'
-import { roadmaps } from '@/content'
-import type { Roadmap } from '@/content/schema'
+import { roadmapCatalog, type RoadmapMeta } from '@/content'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { MiniRoute } from './catalog-ui'
@@ -20,11 +19,11 @@ const primaryRole = (outcome: string) => outcome.split(/,(?![^(]*\))| or (?![^(]
 
 export default function RoadmapsPage() {
   const done = useProgress((s) => s.done)
-  const byId = new Map(roadmaps.map((r) => [r.id, r]))
+  const byId = new Map(roadmapCatalog.map((r) => [r.id, r]))
   const placed = new Set(DOMAINS.flatMap((d) => d.ids))
   const groups = [
-    ...DOMAINS.map((d) => ({ ...d, items: d.ids.map((id) => byId.get(id)).filter(Boolean) as Roadmap[] })),
-    { id: 'more', label: 'More', blurb: 'Other specialist paths.', ids: [], items: roadmaps.filter((r) => !placed.has(r.id)) },
+    ...DOMAINS.map((d) => ({ ...d, items: d.ids.map((id) => byId.get(id)).filter(Boolean) as RoadmapMeta[] })),
+    { id: 'more', label: 'More', blurb: 'Other specialist paths.', ids: [], items: roadmapCatalog.filter((r) => !placed.has(r.id)) },
   ].filter((g) => g.items.length)
   const active = useScrollSpy(groups.map((g) => `dom-${g.id}`))
 
@@ -32,7 +31,7 @@ export default function RoadmapsPage() {
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader
         title="Roadmaps"
-        lede={`${roadmaps.length} routed paths to a role. Each one is a set of skills wired in the order to learn them, with projects, books and certifications along the way.`}
+        lede={`${roadmapCatalog.length} routed paths to a role. Each one is a set of skills wired in the order to learn them, with projects, books and certifications along the way.`}
       />
 
       <nav aria-label="Roadmap domains" className="sticky top-14 z-10 -mx-4 mb-8 border-b border-line bg-mask/90 px-4 backdrop-blur md:-mx-8 md:px-8">
@@ -62,7 +61,7 @@ export default function RoadmapsPage() {
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {g.items.map((r) => {
               const isDone = (node: string) => `roadmap:${r.id}:${node}` in done
-              const n = r.nodes.filter((x) => isDone(x.id)).length
+              const n = r.nodesLite.filter((x) => isDone(x.id)).length
               return (
                 <li key={r.id}>
                   <Link
@@ -70,7 +69,7 @@ export default function RoadmapsPage() {
                     className="group flex h-full flex-col rounded-[6px] border border-line bg-mask-raised/60 transition-colors hover:border-copper hover:bg-mask-raised"
                   >
                     <span className="border-b border-line bg-mask-sunken/70 px-4 py-3 transition-colors group-hover:bg-mask-sunken">
-                      <MiniRoute roadmap={r} done={isDone} />
+                      <MiniRoute roadmap={{ nodes: r.nodesLite }} done={isDone} />
                     </span>
                     <span className="flex flex-1 flex-col gap-1.5 p-4">
                       <span className="font-display text-[22px] font-[730] leading-tight [font-stretch:82%] group-hover:text-copper-bright">{r.title}</span>
@@ -82,7 +81,7 @@ export default function RoadmapsPage() {
                           {primaryRole(r.outcome)}
                         </span>
                         <span className="shrink-0 font-mono text-[12px] text-silk-dim">
-                          {n}/{r.nodes.length} skills
+                          {n}/{r.nodeCount} skills
                         </span>
                       </span>
                     </span>

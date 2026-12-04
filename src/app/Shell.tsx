@@ -1,11 +1,13 @@
-import { HardDrive, Search } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { HardDrive, Search, WifiOff } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { useProgress } from '@/lib/progress'
 import { applyTheme, useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { BackupDialog } from './BackupDialog'
 import { CommandPalette } from './CommandPalette'
+import { FocusTimer } from './FocusTimer'
+import { ShortcutsDialog } from './ShortcutsDialog'
 import { ThemeSwitcher } from './ThemeSwitcher'
 
 const nav = [
@@ -22,25 +24,63 @@ const nav = [
   { to: '/projects', label: 'Projects' },
 ]
 
+const CHORD_ROUTES: Record<string, string> = {
+  h: '/',
+  r: '/roadmaps',
+  a: '/dsa/algorithms',
+  l: '/coa/lab',
+  n: '/notes',
+  p: '/portfolio',
+  d: '/drills',
+}
+
 export function Shell() {
   const [open, setOpen] = useState(false)
   const [backupOpen, setBackupOpen] = useState(false)
+  const [shortcutsOpen, setShortcutsOpen] = useState(false)
+  const [online, setOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
+  const [swReady, setSwReady] = useState(false)
+  const chordRef = useRef<number>(0)
+
   const theme = useTheme((s) => s.theme)
   const solderedCount = useProgress((s) => Object.keys(s.done).length)
   const location = useLocation()
+  const navigate = useNavigate()
+
   useEffect(() => applyTheme(theme), [theme])
+
+  useEffect(() => {
+    const onOnline = () => setOnline(true)
+    const onOffline = () => setOnline(false)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    if ('serviceWorker' in navigator) {
+      if (navigator.serviceWorker.controller) setSwReady(true)
+      navigator.serviceWorker.ready.then(() => setSwReady(true)).catch(() => {})
+    }
+    return () => {
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
+
   useEffect(() => {
     const path = location.pathname
     const segs = path.split('/').filter(Boolean)
     const nice = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
     const routeMeta = (): [string, string] => {
       if (segs.length === 0) return ['Tracewise — Computer Engineering Study Atlas', 'Offline-first computer engineering study atlas: 56 languages, 27 roadmaps, 77 algorithms, and 3D architecture.']
-      if (segs[0] === 'coa' && segs[1] === 'lab') return ['Logic Gates, 4-Bit ALU & Cache Lab · Tracewise', 'Interactive 4-bit ripple-carry ALU, logic gates, and direct-mapped vs 2-way CPU cache simulator.']
+      if (segs[0] === 'coa' && segs[1] === 'lab') return ['Interactive Hardware Lab · Tracewise', 'Interactive 4-bit ALU, CPU cache simulator, IEEE-754 float inspector, virtual memory TLB, and 5-stage pipeline lab.']
       if (segs[0] === 'coa' && segs[1] === 'explore') return ['3D Motherboard Explorer · Tracewise', 'Interactive 3D ATX motherboard explorer with live copper data-packet journeys.']
       if (segs[0] === 'coa') return [segs[1] ? `${nice(segs[1])} · Architecture · Tracewise` : 'Computer Architecture · Tracewise', 'Interactive 3D computer organisation and architecture walkthroughs from transistors to OS boot.']
       if (segs[0] === 'roadmaps') return [segs[2] ? `${nice(segs[2])} · ${nice(segs[1])} Roadmap · Tracewise` : segs[1] ? `${nice(segs[1])} Roadmap · Tracewise` : 'Career Roadmaps · Tracewise', '27 interactive PCB career roadmaps with prerequisite DAGs, official resources, and step-by-step study pages.']
       if (segs[0] === 'languages') return [segs[1] ? `${nice(segs[1])} Curriculum · Tracewise` : '56 Programming Languages · Tracewise', 'Structured programming language curricula from hello world to runtime internals with projects and live sandboxes.']
+      if (segs[0] === 'dsa' && segs[1] === 'algorithms' && segs[2] === 'race') return ['Algorithm Race · Tracewise', 'Watch two sorting or searching algorithms race side-by-side on the exact same custom input.']
+      if (segs[0] === 'dsa' && segs[1] === 'algorithms' && segs[2] === 'pathfinding') return ['Interactive Pathfinding Grid · Tracewise', 'Draw walls and weighted terrain to race BFS, DFS, Dijkstra, and A* on a live PCB grid.']
       if (segs[0] === 'dsa' && segs[1] === 'algorithms') return [segs[2] ? `${nice(segs[2])} · Algorithm Atlas · Tracewise` : '77 Interactive Algorithms · Tracewise', 'Animated step-by-step algorithm visualizations with custom inputs, clickable pseudocode, and 6-language implementations.']
+      if (segs[0] === 'notes') return ['Notes & Bookmarks Vault · Tracewise', 'Search across all your personal study notes, bookmarks, and proof-of-work logs, and export as Markdown.']
+      if (segs[0] === 'portfolio') return ['Proof-of-Work Portfolio · Tracewise', 'Auto-assembled engineering portfolio of completed roadmaps, GitHub repositories, certifications, and study hours.']
+      if (segs[0] === 'drills') return ['Timed Mock Drills · Tracewise', 'Timed self-graded technical interview and engineering readiness drills linked to spaced repetition.']
       return [`${nice(segs[0])} · Tracewise`, 'Offline-first computer engineering study atlas with structured curricula, projects, and verified resources.']
     }
     const [title, desc] = routeMeta()
@@ -48,29 +88,55 @@ export function Shell() {
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) metaDesc.setAttribute('content', desc)
   }, [location.pathname])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setOpen((o) => !o)
+        return
       }
-      if (e.key === '/' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement)) {
+      const typing =
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement ||
+        (e.target instanceof HTMLElement && e.target.isContentEditable)
+      if (typing || e.metaKey || e.ctrlKey || e.altKey) return
+
+      if (e.key === '/') {
         e.preventDefault()
         setOpen(true)
+        return
+      }
+      if (e.key === '?') {
+        e.preventDefault()
+        setShortcutsOpen((o) => !o)
+        return
+      }
+      const lower = e.key.toLowerCase()
+      const now = Date.now()
+      if (now - chordRef.current < 900 && lower in CHORD_ROUTES) {
+        e.preventDefault()
+        chordRef.current = 0
+        navigate(CHORD_ROUTES[lower])
+        return
+      }
+      if (lower === 'g') {
+        chordRef.current = now
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [navigate])
 
   return (
     <div className="flex min-h-dvh flex-col bg-mask text-silk">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-copper focus:px-3 focus:py-2 focus:text-mask">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--mask)_88%,transparent)] backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--mask)_88%,transparent)] backdrop-blur-md print:hidden">
         <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 bottom-[-1px] h-px opacity-75" />
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-5 px-4 md:px-8">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4 md:px-8">
           <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Tracewise board">
             <Logo />
             <span className="font-display text-[19px] font-[760] tracking-[-0.01em] [font-stretch:84%]">Tracewise</span>
@@ -102,6 +168,7 @@ export function Shell() {
               <span className="hidden sm:inline">Search</span>
               <kbd className="hidden rounded-[3px] border border-line px-1 font-mono text-[10.5px] sm:inline">Ctrl K</kbd>
             </button>
+            <FocusTimer />
             <button
               type="button"
               onClick={() => setBackupOpen(true)}
@@ -134,25 +201,40 @@ export function Shell() {
           <Outlet />
         </div>
       </main>
-      <footer className="border-t border-line bg-mask-sunken/50">
+      <footer className="border-t border-line bg-mask-sunken/50 print:hidden">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 font-mono text-[12px] text-silk-dim md:px-8">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-copper" aria-hidden />
-            TRACEWISE REV 2.0 · OFFLINE-FIRST COMPUTER ENGINEERING ATLAS
+          <span className="flex flex-wrap items-center gap-2.5">
+            <span className={cn('size-1.5 rounded-full', !online ? 'bg-copper-bright' : swReady ? 'bg-ok' : 'bg-copper')} aria-hidden />
+            <span>TRACEWISE REV 2.0</span>
+            {!online ? (
+              <span className="inline-flex items-center gap-1 rounded-[3px] border border-copper/50 bg-copper/15 px-1.5 py-0.5 text-[10.5px] text-copper-bright">
+                <WifiOff className="size-3" aria-hidden /> OFFLINE MODE
+              </span>
+            ) : swReady ? (
+              <span className="rounded-[3px] border border-ok/40 bg-ok/10 px-1.5 py-0.5 text-[10.5px] text-ok">OFFLINE READY</span>
+            ) : (
+              <span>· OFFLINE-FIRST ATLAS</span>
+            )}
           </span>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to="/coa/explore" className="hover:text-copper-bright">3D Motherboard</Link>
-            <Link to="/coa/lab" className="hover:text-copper-bright">Logic &amp; Cache Lab</Link>
-            <Link to="/lab/visuals" className="hover:text-copper-bright">Visual Lab</Link>
-            <Link to="/dsa" className="hover:text-copper-bright">DSA Track</Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <Link to="/coa/lab" className="hover:text-copper-bright">Hardware Lab</Link>
+            <Link to="/dsa/algorithms/race" className="hover:text-copper-bright">Algo Race</Link>
+            <Link to="/dsa/algorithms/pathfinding" className="hover:text-copper-bright">Pathfinding</Link>
+            <Link to="/drills" className="hover:text-copper-bright">Mock Drills</Link>
+            <Link to="/notes" className="hover:text-copper-bright">Notes Vault</Link>
+            <Link to="/portfolio" className="hover:text-copper-bright">Portfolio</Link>
             <button type="button" onClick={() => setBackupOpen(true)} className="hover:text-copper-bright">
               Backup &amp; Sync
+            </button>
+            <button type="button" onClick={() => setShortcutsOpen(true)} className="hover:text-copper-bright">
+              Shortcuts (?)
             </button>
           </div>
         </div>
       </footer>
       <CommandPalette open={open} onOpenChange={setOpen} />
       <BackupDialog open={backupOpen} onOpenChange={setBackupOpen} />
+      <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
       <ScrollRestoration />
     </div>
   )

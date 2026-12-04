@@ -1,4 +1,4 @@
-import { books, certifications, distros, loadAllLanguages, roadmaps, tracks } from '@/content'
+import { books, certifications, distros, loadAllLanguages, loadAllRoadmaps, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { chapters } from '@/features/coa/guide'
@@ -14,7 +14,7 @@ export interface SearchItem {
 const trackHref: Record<string, string> = { linux: '/linux', git: '/git', hardware: '/hardware', dsa: '/dsa' }
 
 export async function buildSearchIndex(extra: SearchItem[] = []): Promise<SearchItem[]> {
-  const languages = await loadAllLanguages()
+  const [languages, roadmaps] = await Promise.all([loadAllLanguages(), loadAllRoadmaps()])
   const items: SearchItem[] = [
     { title: 'Board', kind: 'Page', href: '/' },
     { title: 'Languages', kind: 'Page', href: '/languages' },
@@ -24,7 +24,12 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
     { title: 'Projects', kind: 'Page', href: '/projects' },
     { title: 'Computer organisation & architecture', kind: 'Page', href: '/coa' },
     { title: '3D motherboard explorer', kind: 'Page', href: '/coa/explore' },
-    { title: 'Logic & Cache Hardware Lab', kind: 'Page', href: '/coa/lab', hint: '4-bit ALU, logic gates, direct-mapped and 2-way cache simulator' },
+    { title: 'Interactive Hardware Workbench', kind: 'Page', href: '/coa/lab', hint: '4-bit ALU, cache simulator, IEEE-754 float, virtual memory TLB, 5-stage pipeline' },
+    { title: 'Algorithm Race (Side-by-Side)', kind: 'Page', href: '/dsa/algorithms/race', hint: 'Compare sorting and searching algorithms live on custom arrays' },
+    { title: 'Interactive Pathfinding Grid', kind: 'Page', href: '/dsa/algorithms/pathfinding', hint: 'Draw walls and weights to race BFS, DFS, Dijkstra, and A*' },
+    { title: 'Notes & Bookmarks Vault', kind: 'Page', href: '/notes', hint: 'Search personal notes and export Markdown handbook' },
+    { title: 'Proof-of-Work Portfolio', kind: 'Page', href: '/portfolio', hint: 'Printable portfolio of roadmaps, GitHub repos, and certifications' },
+    { title: 'Timed Mock Drills', kind: 'Page', href: '/drills', hint: 'Timed technical interview and readiness drills' },
     { title: 'Visual lab', kind: 'Page', href: '/lab/visuals' },
     { title: 'Algorithm atlas', kind: 'Page', href: '/dsa/algorithms' },
     { title: 'Repositories', kind: 'Page', href: '/repos' },

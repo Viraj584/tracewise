@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { distros, languageCatalog, lessonCount, roadmaps, tracks } from '@/content'
+import { distros, languageCatalog, lessonCount, roadmapCatalog, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { useProgress } from '@/lib/progress'
 import { prefersReducedMotion } from '@/lib/utils'
@@ -28,7 +28,7 @@ function useTotals() {
       const t = tracks.find((x) => x.id === id)
       return t ? lessonCount(t.stages) : 0
     }
-    const rm = (pred: (id: string) => boolean) => roadmaps.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodes.length, 0)
+    const rm = (pred: (id: string) => boolean) => roadmapCatalog.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodeCount, 0)
     const totals: Record<string, number> = {
       coa: coaLessons,
       languages: languageCatalog.reduce((n, l) => n + l.lessonCount, 0),

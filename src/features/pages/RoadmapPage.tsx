@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { Tag } from '@/components/ui/tag'
-import { books, byId, certifications, roadmaps } from '@/content'
+import { books, byId, certifications, useRoadmap } from '@/content'
 import { useGuide } from '@/content/guides'
 import type { Roadmap } from '@/content/schema'
 import { ExpertPath } from '@/features/curriculum/ExpertPath'
@@ -18,7 +18,15 @@ import { layoutRoadmap, NH, NW } from './roadmap-layout'
 export default function RoadmapPage() {
   const { id } = useParams()
   const [params] = useSearchParams()
-  const r = byId(roadmaps, id)
+  const r = useRoadmap(id)
+  if (r === undefined) {
+    return (
+      <div className="mx-auto max-w-[1440px] px-4 py-14 md:px-8">
+        <div className="h-44 animate-pulse rounded-[8px] border border-line bg-mask-raised/40" />
+        <div className="mt-8 h-96 animate-pulse rounded-[8px] border border-line bg-mask-sunken/40" />
+      </div>
+    )
+  }
   if (!r) return <NotFound what="roadmap" />
   const legacyNode = params.get('node')
   if (legacyNode && r.nodes.some((n) => n.id === legacyNode)) {

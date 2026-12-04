@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { LegendRow, SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag, Tag } from '@/components/ui/tag'
-import { certifications, roadmaps } from '@/content'
+import { certifications, roadmapCatalog } from '@/content'
 import type { Certification, Level } from '@/content/schema'
 import { certEarnedKey, certPlanKey, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
@@ -33,7 +33,7 @@ export default function CertificationsPage() {
   const domains = useMemo(() => {
     const s = new Set<string>()
     certifications.forEach((c) => c.domains.forEach((d) => s.add(d)))
-    return [...s].sort((a, b) => (roadmaps.find((r) => r.id === a)?.title ?? a).localeCompare(roadmaps.find((r) => r.id === b)?.title ?? b))
+    return [...s].sort((a, b) => (roadmapCatalog.find((r) => r.id === a)?.title ?? a).localeCompare(roadmapCatalog.find((r) => r.id === b)?.title ?? b))
   }, [])
 
   const isPlanned = (id: string) => certPlanKey(id) in done
@@ -96,7 +96,7 @@ export default function CertificationsPage() {
             <option value="all">All domains</option>
             {domains.map((d) => (
               <option key={d} value={d}>
-                {roadmaps.find((r) => r.id === d)?.title ?? d}
+                {roadmapCatalog.find((r) => r.id === d)?.title ?? d}
               </option>
             ))}
           </select>
@@ -168,7 +168,7 @@ export default function CertificationsPage() {
                         </td>
                         <td className="py-3 pr-4">
                           <span className="flex flex-wrap gap-1">
-                            {c.domains.map((d) => <Tag key={d}>{roadmaps.find((r) => r.id === d)?.title ?? d}</Tag>)}
+                            {c.domains.map((d) => <Tag key={d}>{roadmapCatalog.find((r) => r.id === d)?.title ?? d}</Tag>)}
                           </span>
                         </td>
                         <td className="max-w-[44ch] py-3 pr-4">

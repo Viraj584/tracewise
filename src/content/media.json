@@ -58,12 +58,12 @@
   },
   {
    "kind": "playlist",
-   "title": "Livestream - Digital Design and Computer Architecture - ETH Z\u00fcrich (Spring 2025)",
+   "title": "Livestream - Digital Design and Computer Architecture - ETH Zürich (Spring 2025)",
    "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi9Eo29LMgKVcaydS7V1zZW3",
    "by": "Onur Mutlu Lectures",
    "free": true,
    "level": "advanced",
-   "note": "Rigorous ETH Z\u00fcrich lectures covering microarchitecture, out-of-order execution, DRAM, caches and GPUs.",
+   "note": "Rigorous ETH Zürich lectures covering microarchitecture, out-of-order execution, DRAM, caches and GPUs.",
    "thumb": "https://i.ytimg.com/vi/ubhxKNlOlRg/hqdefault.jpg"
   },
   {
@@ -80,7 +80,7 @@
  "coa:alu": [
   {
    "kind": "course",
-   "title": "From Nand to Tetris \u2014 Project 2: Boolean Arithmetic",
+   "title": "From Nand to Tetris — Project 2: Boolean Arithmetic",
    "url": "https://www.nand2tetris.org/",
    "by": "Noam Nisan & Shimon Schocken",
    "free": true,
@@ -158,9 +158,9 @@
   },
   {
    "kind": "course",
-   "title": "ETH Z\u00fcrich SAFARI \u2014 Computer Architecture",
+   "title": "ETH Zürich SAFARI — Computer Architecture",
    "url": "https://safari.ethz.ch/",
-   "by": "Onur Mutlu / ETH Z\u00fcrich",
+   "by": "Onur Mutlu / ETH Zürich",
    "free": true,
    "level": "expert",
    "note": "Open course materials on GPUs, SIMD, processing-in-memory, chiplets, NUMA and modern memory-wall research."
@@ -223,7 +223,7 @@
    "by": "Hebrew University of Jerusalem (Coursera)",
    "free": true,
    "level": "foundation",
-   "note": "Modules 1\u20133 take you cleanly through Boolean logic, combinational gates, binary arithmetic and sequential flip-flops."
+   "note": "Modules 1–3 take you cleanly through Boolean logic, combinational gates, binary arithmetic and sequential flip-flops."
   },
   {
    "kind": "course",
@@ -314,7 +314,7 @@
   },
   {
    "kind": "video",
-   "title": "RAM and bus timing \u2014 6502 part 6",
+   "title": "RAM and bus timing — 6502 part 6",
    "url": "https://www.youtube.com/watch?v=i_wrxBdXTgM",
    "by": "Ben Eater",
    "free": true,
@@ -374,9 +374,9 @@
   },
   {
    "kind": "course",
-   "title": "ETH Z\u00fcrich Digital Design and Computer Architecture",
+   "title": "ETH Zürich Digital Design and Computer Architecture",
    "url": "https://safari.ethz.ch/",
-   "by": "Onur Mutlu / ETH Z\u00fcrich",
+   "by": "Onur Mutlu / ETH Zürich",
    "free": true,
    "level": "advanced",
    "note": "Comprehensive lecture notes on pipelining, out-of-order execution, speculative execution and multicore power budgets."
@@ -403,7 +403,7 @@
   },
   {
    "kind": "video",
-   "title": "How are Microchips Made? \ud83d\udda5\ufe0f\ud83d\udee0\ufe0f CPU Manufacturing Process Steps",
+   "title": "How are Microchips Made? 🖥️🛠️ CPU Manufacturing Process Steps",
    "url": "https://www.youtube.com/watch?v=dX9CGRZwD-w",
    "by": "Branch Education",
    "free": true,
@@ -413,7 +413,7 @@
   },
   {
    "kind": "playlist",
-   "title": "Livestream - Digital Design and Computer Architecture - ETH Z\u00fcrich (Spring 2025)",
+   "title": "Livestream - Digital Design and Computer Architecture - ETH Zürich (Spring 2025)",
    "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi9Eo29LMgKVcaydS7V1zZW3",
    "by": "Onur Mutlu Lectures",
    "free": true,
@@ -471,7 +471,7 @@
   },
   {
    "kind": "playlist",
-   "title": "Livestream - Computer Architecture - ETH Z\u00fcrich (Fall 2021)",
+   "title": "Livestream - Computer Architecture - ETH Zürich (Fall 2021)",
    "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi-Mnk1PxjEIG32HAGILkTOF",
    "by": "Onur Mutlu Lectures",
    "free": true,
@@ -491,7 +491,7 @@
   },
   {
    "kind": "video",
-   "title": "How does Computer Hardware Work?  \ud83d\udcbb\ud83d\udee0\ud83d\udd2c  [3D Animated Teardown]",
+   "title": "How does Computer Hardware Work?  💻🛠🔬  [3D Animated Teardown]",
    "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
    "by": "Branch Education",
    "free": true,
@@ -531,7 +531,7 @@
   },
   {
    "kind": "video",
-   "title": "RAM and bus timing \u2014 6502 part 6",
+   "title": "RAM and bus timing — 6502 part 6",
    "url": "https://www.youtube.com/watch?v=i_wrxBdXTgM",
    "by": "Ben Eater",
    "free": true,
@@ -541,7 +541,7 @@
   },
   {
    "kind": "video",
-   "title": "How does Computer Hardware Work?  \ud83d\udcbb\ud83d\udee0\ud83d\udd2c  [3D Animated Teardown]",
+   "title": "How does Computer Hardware Work?  💻🛠🔬  [3D Animated Teardown]",
    "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
    "by": "Branch Education",
    "free": true,
@@ -590,7 +590,7 @@
   },
   {
    "kind": "video",
-   "title": "How does Computer Hardware Work?  \ud83d\udcbb\ud83d\udee0\ud83d\udd2c  [3D Animated Teardown]",
+   "title": "How does Computer Hardware Work?  💻🛠🔬  [3D Animated Teardown]",
    "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
    "by": "Branch Education",
    "free": true,
@@ -659,7 +659,7 @@
   },
   {
    "kind": "video",
-   "title": "How does Computer Hardware Work?  \ud83d\udcbb\ud83d\udee0\ud83d\udd2c  [3D Animated Teardown]",
+   "title": "How does Computer Hardware Work?  💻🛠🔬  [3D Animated Teardown]",
    "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
    "by": "Branch Education",
    "free": true,
@@ -679,7 +679,7 @@
   },
   {
    "kind": "video",
-   "title": "How are Microchips Made? \ud83d\udda5\ufe0f\ud83d\udee0\ufe0f CPU Manufacturing Process Steps",
+   "title": "How are Microchips Made? 🖥️🛠️ CPU Manufacturing Process Steps",
    "url": "https://www.youtube.com/watch?v=dX9CGRZwD-w",
    "by": "Branch Education",
    "free": true,
@@ -730,7 +730,7 @@
    "kind": "video",
    "title": "code::dive conference 2014 - Scott Meyers: Cpu Caches and Why You Care",
    "url": "https://www.youtube.com/watch?v=WDIkqP4JbkE",
-   "by": "NOKIA Technology Center Wroc\u0142aw",
+   "by": "NOKIA Technology Center Wrocław",
    "free": true,
    "level": "advanced",
    "note": "Shows concrete latency numbers and benchmark effects of cache misses, stride access and hardware prefetching.",
@@ -817,7 +817,7 @@
   },
   {
    "kind": "video",
-   "title": "Connecting an LCD to our computer \u2014 6502 part 4",
+   "title": "Connecting an LCD to our computer — 6502 part 4",
    "url": "https://www.youtube.com/watch?v=FY3zTUaykVo",
    "by": "Ben Eater",
    "free": true,
@@ -827,7 +827,7 @@
   },
   {
    "kind": "video",
-   "title": "How do CPUs read machine code? \u2014 6502 part 2",
+   "title": "How do CPUs read machine code? — 6502 part 2",
    "url": "https://www.youtube.com/watch?v=yl8vPW5hydQ",
    "by": "Ben Eater",
    "free": true,
@@ -896,7 +896,7 @@
   },
   {
    "kind": "video",
-   "title": "How does Computer Hardware Work?  \ud83d\udcbb\ud83d\udee0\ud83d\udd2c  [3D Animated Teardown]",
+   "title": "How does Computer Hardware Work?  💻🛠🔬  [3D Animated Teardown]",
    "url": "https://www.youtube.com/watch?v=d86ws7mQYIg",
    "by": "Branch Education",
    "free": true,
@@ -957,7 +957,7 @@
    "kind": "video",
    "title": "code::dive conference 2014 - Scott Meyers: Cpu Caches and Why You Care",
    "url": "https://www.youtube.com/watch?v=WDIkqP4JbkE",
-   "by": "NOKIA Technology Center Wroc\u0142aw",
+   "by": "NOKIA Technology Center Wrocław",
    "free": true,
    "level": "advanced",
    "note": "Classic talk demonstrating how cache lines, associativity, prefetchers and false sharing dictate real-world software speed.",
@@ -1034,7 +1034,7 @@
   },
   {
    "kind": "playlist",
-   "title": "Livestream - Computer Architecture - ETH Z\u00fcrich (Fall 2021)",
+   "title": "Livestream - Computer Architecture - ETH Zürich (Fall 2021)",
    "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi-Mnk1PxjEIG32HAGILkTOF",
    "by": "Onur Mutlu Lectures",
    "free": true,
@@ -1064,7 +1064,7 @@
   },
   {
    "kind": "course",
-   "title": "From Nand to Tetris \u2014 Project 5: Computer Architecture",
+   "title": "From Nand to Tetris — Project 5: Computer Architecture",
    "url": "https://www.nand2tetris.org/",
    "by": "Noam Nisan & Shimon Schocken",
    "free": true,
@@ -1364,7 +1364,7 @@
    "kind": "course",
    "title": "The Debian Administrator's Handbook",
    "url": "https://debian-handbook.info/",
-   "by": "Rapha\u00ebl Hertzog & Roland Mas",
+   "by": "Raphaël Hertzog & Roland Mas",
    "free": true,
    "level": "core",
    "note": "Comprehensive free book by Debian developers covering suites, APT pinning, dpkg internals, security updates and server operations."
@@ -1468,7 +1468,7 @@
   },
   {
    "kind": "video",
-   "title": "EndeavourOS Titan Neo (KDE) Review \u2014 Is It Still the Best Arch Distro?",
+   "title": "EndeavourOS Titan Neo (KDE) Review — Is It Still the Best Arch Distro?",
    "by": "NCX Tech",
    "url": "https://www.youtube.com/watch?v=hDv5xqXaMDw",
    "level": "foundation",
@@ -1556,7 +1556,7 @@
   },
   {
    "kind": "video",
-   "title": "Complete Guide to Installing Rocky Linux 9 (Step-by-Step) \u2014 Desktop & Server Tutorial",
+   "title": "Complete Guide to Installing Rocky Linux 9 (Step-by-Step) — Desktop & Server Tutorial",
    "by": "Cloud Guru",
    "url": "https://www.youtube.com/watch?v=yjIlvgqn06E",
    "level": "foundation",
@@ -1792,7 +1792,7 @@
   },
   {
    "kind": "video",
-   "title": "Gentoo: A \u2102\ud835\udd60\ud835\udd5e\ud835\udd57\ud835\udd6a Install Guide",
+   "title": "Gentoo: A ℂ𝕠𝕞𝕗𝕪 Install Guide",
    "by": "DenshiVideo",
    "url": "https://www.youtube.com/watch?v=J7W9MItUSGw",
    "level": "foundation",
@@ -1910,7 +1910,7 @@
   },
   {
    "kind": "video",
-   "title": "How to Install Linux Mint \u2013 Complete Beginner\u2019s Guide (Step-by-Step Tutorial)",
+   "title": "How to Install Linux Mint – Complete Beginner’s Guide (Step-by-Step Tutorial)",
    "url": "https://www.youtube.com/watch?v=PZZz790YnzU",
    "by": "PulsarTECH",
    "free": true,
@@ -2189,7 +2189,7 @@
    "kind": "course",
    "title": "The Debian Administrator's Handbook",
    "url": "https://debian-handbook.info/",
-   "by": "Rapha\u00ebl Hertzog & Roland Mas",
+   "by": "Raphaël Hertzog & Roland Mas",
    "free": true,
    "level": "core",
    "note": "In-depth reference for the Debian Testing/Stable APT and dpkg foundation underneath Parrot OS."
@@ -2265,7 +2265,7 @@
   },
   {
    "kind": "video",
-   "title": "How to Install Pop OS (Pop!_OS) \u2013 Complete Beginner\u2019s Guide (Step-by-Step Tutorial)",
+   "title": "How to Install Pop OS (Pop!_OS) – Complete Beginner’s Guide (Step-by-Step Tutorial)",
    "by": "PulsarTECH",
    "url": "https://www.youtube.com/watch?v=oz6TjmCEAik",
    "level": "foundation",
@@ -2403,7 +2403,7 @@
   },
   {
    "kind": "video",
-   "title": "How to Install Ubuntu 26.04 LTS \u2013 Complete Beginner's Guide",
+   "title": "How to Install Ubuntu 26.04 LTS – Complete Beginner's Guide",
    "by": "Learn Linux TV",
    "url": "https://www.youtube.com/watch?v=8kiykcnT7F4",
    "level": "foundation",
@@ -2423,7 +2423,7 @@
   },
   {
    "kind": "video",
-   "title": "How to Install Ubuntu \u2014 Step by Step Guide for Beginners",
+   "title": "How to Install Ubuntu — Step by Step Guide for Beginners",
    "by": "PulsarTECH",
    "url": "https://www.youtube.com/watch?v=0q-2RtYIdU0",
    "level": "foundation",
@@ -2508,7 +2508,7 @@
    "url": "https://learn.adacore.com/courses/advanced-ada/",
    "free": true,
    "level": "advanced",
-   "note": "Work through the examples on Ada\u2019s type system once you can write a small package."
+   "note": "Work through the examples on Ada’s type system once you can write a small package."
   },
   {
    "kind": "course",
@@ -2531,7 +2531,7 @@
   },
   {
    "kind": "video",
-   "title": "Ada 005 - Concurrency in Ada \u2014 Basic Concepts",
+   "title": "Ada 005 - Concurrency in Ada — Basic Concepts",
    "by": "AdaCore",
    "url": "https://www.youtube.com/watch?v=RjbrUbp1Xo4",
    "free": true,
@@ -2590,7 +2590,7 @@
   },
   {
    "kind": "video",
-   "title": "Getting Started and Learning APL // Ad\u00e1m Brudzewsky and panel // APL Seeds '24",
+   "title": "Getting Started and Learning APL // Adám Brudzewsky and panel // APL Seeds '24",
    "by": "Dyalog User Meetings",
    "url": "https://www.youtube.com/watch?v=ktN6IRoBQ5o",
    "free": true,
@@ -2610,7 +2610,7 @@
   },
   {
    "kind": "video",
-   "title": "Train Spotting in Dyalog APL \u2013 Dyalog Webinar with Richard Park",
+   "title": "Train Spotting in Dyalog APL – Dyalog Webinar with Richard Park",
    "by": "Dyalog",
    "url": "https://www.youtube.com/watch?v=Enlh5qwwDuY",
    "free": true,
@@ -2633,7 +2633,7 @@
   {
    "kind": "course",
    "title": "ARM assembler in Raspberry Pi",
-   "by": "Roger Ferrer Ib\u00e1\u00f1ez",
+   "by": "Roger Ferrer Ibáñez",
    "url": "https://thinkingeek.com/series/arm-assembler-raspberry-pi/",
    "free": true,
    "level": "foundation",
@@ -2659,7 +2659,7 @@
   },
   {
    "kind": "video",
-   "title": "Assembly Language Programming with ARM \u2013 Full Tutorial for Beginners",
+   "title": "Assembly Language Programming with ARM – Full Tutorial for Beginners",
    "by": "freeCodeCamp.org",
    "url": "https://www.youtube.com/watch?v=gfmRrPjnEw4",
    "free": true,
@@ -2810,7 +2810,7 @@
  "lang:c": [
   {
    "kind": "course",
-   "title": "CS50x Week 1 \u2014 C",
+   "title": "CS50x Week 1 — C",
    "by": "Harvard University",
    "url": "https://cs50.harvard.edu/x/weeks/1/",
    "free": true,
@@ -2819,7 +2819,7 @@
   },
   {
    "kind": "course",
-   "title": "Beej\u2019s Guide to C Programming",
+   "title": "Beej’s Guide to C Programming",
    "by": "Brian Hall",
    "url": "https://beej.us/guide/bgc/",
    "free": true,
@@ -2867,7 +2867,7 @@
   },
   {
    "kind": "video",
-   "title": "Pointers in C for Absolute Beginners \u2013 Full Course",
+   "title": "Pointers in C for Absolute Beginners – Full Course",
    "by": "freeCodeCamp.org",
    "url": "https://www.youtube.com/watch?v=MIL2BK02X8A",
    "free": true,
@@ -2926,7 +2926,7 @@
   },
   {
    "kind": "video",
-   "title": "Advanced C# \u2013 LINQ Tutorial",
+   "title": "Advanced C# – LINQ Tutorial",
    "by": "freeCodeCamp.org",
    "url": "https://www.youtube.com/watch?v=5l2qA3Pc83M",
    "free": true,
@@ -3000,7 +3000,7 @@
    "url": "https://www.youtube.com/watch?v=C-kF25fWTO8",
    "free": true,
    "level": "core",
-   "note": "Use James Trunk\u2019s overview to connect individual language features to a functional style.",
+   "note": "Use James Trunk’s overview to connect individual language features to a functional style.",
    "thumb": "https://i.ytimg.com/vi/C-kF25fWTO8/hqdefault.jpg"
   },
   {
@@ -3010,7 +3010,7 @@
    "url": "https://www.youtube.com/watch?v=-6BsiVyC1kM",
    "free": true,
    "level": "advanced",
-   "note": "Consider Hickey\u2019s argument for immutable values when designing around changing state.",
+   "note": "Consider Hickey’s argument for immutable values when designing around changing state.",
    "thumb": "https://i.ytimg.com/vi/-6BsiVyC1kM/hqdefault.jpg"
   }
  ],
@@ -3026,7 +3026,7 @@
   },
   {
    "kind": "course",
-   "title": "GnuCOBOL Programmer\u2019s Guide",
+   "title": "GnuCOBOL Programmer’s Guide",
    "by": "Gary L. Cutler and contributors",
    "url": "https://superbol.eu/docs/manuals/gnucobol-programmers-guide/en/introduction.html",
    "free": true,
@@ -3074,7 +3074,7 @@
   },
   {
    "kind": "video",
-   "title": "APPRENDRE LE COBOL - LES FICHIERS #1 Fichiers S\u00e9quentiels",
+   "title": "APPRENDRE LE COBOL - LES FICHIERS #1 Fichiers Séquentiels",
    "by": "FromZeroToCobol",
    "url": "https://www.youtube.com/watch?v=xP9bIaa1_dM",
    "free": true,
@@ -3091,7 +3091,7 @@
    "url": "https://gigamonkeys.com/book/",
    "free": true,
    "level": "core",
-   "note": "Build the book\u2019s small applications after you can evaluate forms at the REPL."
+   "note": "Build the book’s small applications after you can evaluate forms at the REPL."
   },
   {
    "kind": "course",
@@ -3123,7 +3123,7 @@
   },
   {
    "kind": "video",
-   "title": "Lisp Programming Language \u2013 Full Course for Beginners",
+   "title": "Lisp Programming Language – Full Course for Beginners",
    "by": "freeCodeCamp.org",
    "url": "https://www.youtube.com/watch?v=cKK-Y1-jAHM",
    "free": true,
@@ -3228,7 +3228,7 @@
    "url": "https://crystal-lang.org/reference/latest/crystal_for_rubyists/",
    "free": true,
    "level": "core",
-   "note": "Use the comparisons when familiar Ruby syntax meets Crystal\u2019s static type checker."
+   "note": "Use the comparisons when familiar Ruby syntax meets Crystal’s static type checker."
   },
   {
    "kind": "course",
@@ -3276,7 +3276,7 @@
    "url": "https://www.youtube.com/watch?v=5QjvGuL4Opo",
    "free": true,
    "level": "foundation",
-   "note": "Use this conference introduction to connect Ruby syntax with Crystal\u2019s compiled type system.",
+   "note": "Use this conference introduction to connect Ruby syntax with Crystal’s compiled type system.",
    "thumb": "https://i.ytimg.com/vi/5QjvGuL4Opo/hqdefault.jpg"
   }
  ],
@@ -3310,7 +3310,7 @@
   },
   {
    "kind": "video",
-   "title": "CUDA Programming Course \u2013 High-Performance Computing with GPUs",
+   "title": "CUDA Programming Course – High-Performance Computing with GPUs",
    "by": "freeCodeCamp.org",
    "url": "https://www.youtube.com/watch?v=86FAWCzIe_4",
    "free": true,
@@ -3448,7 +3448,7 @@
   },
   {
    "kind": "video",
-   "title": "Functional Programming with Elixir \u2013 Full Course",
+   "title": "Functional Programming with Elixir – Full Course",
    "by": "freeCodeCamp.org",
    "url": "https://www.youtube.com/watch?v=IiIgm_yaoOA",
    "free": true,
@@ -3560,7 +3560,7 @@
   {
    "kind": "course",
    "title": "Learn You Some Erlang for Great Good!",
-   "by": "Fred H\u00e9bert",
+   "by": "Fred Hébert",
    "url": "https://learnyousomeerlang.com/content",
    "free": true,
    "level": "foundation",
@@ -3601,7 +3601,7 @@
    "url": "https://www.youtube.com/watch?v=M7uo5jmFDUw",
    "free": true,
    "level": "foundation",
-   "note": "Preview Erlang\u2019s process model before trying message passing in the shell.",
+   "note": "Preview Erlang’s process model before trying message passing in the shell.",
    "thumb": "https://i.ytimg.com/vi/M7uo5jmFDUw/hqdefault.jpg"
   },
   {
@@ -3808,7 +3808,7 @@
    "url": "https://www.youtube.com/watch?v=6I0IbJtUC3U",
    "free": true,
    "level": "core",
-   "note": "Trace the language\u2019s development on the BEAM once you are familiar with its types and runtime targets.",
+   "note": "Trace the language’s development on the BEAM once you are familiar with its types and runtime targets.",
    "thumb": "https://i.ytimg.com/vi/6I0IbJtUC3U/hqdefault.jpg"
   },
   {
@@ -3867,7 +3867,7 @@
    "url": "https://www.youtube.com/watch?v=446E-r0rXHI",
    "free": true,
    "level": "foundation",
-   "note": "Preview Go\u2019s compiled language and concurrency features before starting a full course.",
+   "note": "Preview Go’s compiled language and concurrency features before starting a full course.",
    "thumb": "https://i.ytimg.com/vi/446E-r0rXHI/hqdefault.jpg"
   },
   {
@@ -3963,7 +3963,7 @@
  "lang:haskell": [
   {
    "kind": "course",
-   "title": "CIS 194 \u2014 Introduction to Haskell",
+   "title": "CIS 194 — Introduction to Haskell",
    "by": "University of Pennsylvania",
    "url": "https://www.cis.upenn.edu/~cis1940/spring13/",
    "free": true,
@@ -3973,7 +3973,7 @@
   {
    "kind": "course",
    "title": "Learn You a Haskell for Great Good!",
-   "by": "Miran Lipova\u010da",
+   "by": "Miran Lipovača",
    "url": "https://learnyouahaskell.github.io/",
    "free": true,
    "level": "foundation",
@@ -3991,7 +3991,7 @@
   {
    "kind": "video",
    "title": "Haskell for Beginners: Learn Functional Programming from Scratch | Michael Sperber | ZuriHac 2026",
-   "by": "OST \u2013 Ostschweizer Fachhochschule",
+   "by": "OST – Ostschweizer Fachhochschule",
    "url": "https://www.youtube.com/watch?v=UsKSMxPaUww",
    "free": true,
    "level": "foundation",
@@ -4005,7 +4005,7 @@
    "url": "https://www.youtube.com/watch?v=Qa8IfEeBJqk",
    "free": true,
    "level": "foundation",
-   "note": "Preview Haskell\u2019s type system and functional style before running a first expression.",
+   "note": "Preview Haskell’s type system and functional style before running a first expression.",
    "thumb": "https://i.ytimg.com/vi/Qa8IfEeBJqk/hqdefault.jpg"
   },
   {
@@ -4202,7 +4202,7 @@
    "url": "https://www.youtube.com/watch?v=JYs_94znYy0",
    "free": true,
    "level": "foundation",
-   "note": "Preview Julia\u2019s approach to numerical computing before installing the language.",
+   "note": "Preview Julia’s approach to numerical computing before installing the language.",
    "thumb": "https://i.ytimg.com/vi/JYs_94znYy0/hqdefault.jpg"
   },
   {
@@ -4335,7 +4335,7 @@
   },
   {
    "kind": "video",
-   "title": "Full Lua Crash Course \ud83d\udca5 2.5 Hours \ud83d\udda5\ufe0f\u2328\ufe0f Beginner's Programming Fundamentals Guide for Developers",
+   "title": "Full Lua Crash Course 💥 2.5 Hours 🖥️⌨️ Beginner's Programming Fundamentals Guide for Developers",
    "by": "Trevor Sullivan",
    "url": "https://www.youtube.com/watch?v=zi-svfdcUc8",
    "free": true,
@@ -4498,7 +4498,7 @@
    "by": "Lucas Soares | Automata Learning Lab",
    "free": true,
    "level": "foundation",
-   "note": "Explore the original notebooks for historical context on Mojo\u2019s design.",
+   "note": "Explore the original notebooks for historical context on Mojo’s design.",
    "thumb": "https://i.ytimg.com/vi/yqzm9o_mW3M/hqdefault.jpg"
   },
   {
@@ -4611,7 +4611,7 @@
   },
   {
    "kind": "video",
-   "title": "\ud83d\udd34 Objective C Programming \u2022 Learn Objective C \u2022 Obj C Programming for Beginners \u2022 (Pt. 1)",
+   "title": "🔴 Objective C Programming • Learn Objective C • Obj C Programming for Beginners • (Pt. 1)",
    "url": "https://www.youtube.com/watch?v=s0Do1b7wgG4",
    "by": "Code Master",
    "free": true,
@@ -4793,7 +4793,7 @@
    "kind": "course",
    "title": "Perl Tutorial",
    "url": "https://perlmaven.com/perl-tutorial",
-   "by": "G\u00e1bor Szab\u00f3",
+   "by": "Gábor Szabó",
    "free": true,
    "level": "foundation",
    "note": "Use the examples on scalars, arrays and hashes as you begin writing scripts."
@@ -5055,7 +5055,7 @@
   },
   {
    "kind": "video",
-   "title": "Prolog and Artificial Intelligence \u2014 An Interview with Markus Triska",
+   "title": "Prolog and Artificial Intelligence — An Interview with Markus Triska",
    "url": "https://www.youtube.com/watch?v=YacyOruPidY",
    "by": "josecarpioc",
    "free": true,
@@ -5067,7 +5067,7 @@
  "lang:python": [
   {
    "kind": "course",
-   "title": "CS50\u2019s Introduction to Programming with Python",
+   "title": "CS50’s Introduction to Programming with Python",
    "url": "https://cs50.harvard.edu/python/",
    "by": "Harvard University",
    "free": true,
@@ -5138,7 +5138,7 @@
    "kind": "course",
    "title": "R for Data Science",
    "url": "https://r4ds.hadley.nz/",
-   "by": "Hadley Wickham, Mine \u00c7etinkaya-Rundel and Garrett Grolemund",
+   "by": "Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund",
    "free": true,
    "level": "foundation",
    "note": "Follow the examples to import, transform and plot a dataset with the tidyverse."
@@ -5252,7 +5252,7 @@
   },
   {
    "kind": "video",
-   "title": "(sixth RacketCon): Matthew Butterick -- The Making of \u201cBeautiful Racket\u201d",
+   "title": "(sixth RacketCon): Matthew Butterick -- The Making of “Beautiful Racket”",
    "url": "https://www.youtube.com/watch?v=o_ptYjf8Bes",
    "by": "Racket",
    "free": true,
@@ -5267,7 +5267,7 @@
    "by": "Racket",
    "free": true,
    "level": "advanced",
-   "note": "Explore Matthew Butterick\u2019s use of Racket for publishing after writing small programs in the language.",
+   "note": "Explore Matthew Butterick’s use of Racket for publishing after writing small programs in the language.",
    "thumb": "https://i.ytimg.com/vi/20GGVNBykaw/hqdefault.jpg"
   }
  ],
@@ -5306,7 +5306,7 @@
    "by": "Fireship",
    "free": true,
    "level": "foundation",
-   "note": "Preview Ruby\u2019s object-oriented syntax before opening an interactive session.",
+   "note": "Preview Ruby’s object-oriented syntax before opening an interactive session.",
    "thumb": "https://i.ytimg.com/vi/UYm0kfnRTJk/hqdefault.jpg"
   },
   {
@@ -5331,12 +5331,12 @@
   },
   {
    "kind": "video",
-   "title": "RubyConf 2026 - Yes, &\u2026: Ruby\u2019s Secret Talent for Improvisation by Ifat Ribon",
+   "title": "RubyConf 2026 - Yes, &…: Ruby’s Secret Talent for Improvisation by Ifat Ribon",
    "url": "https://www.youtube.com/watch?v=FT5eI6m6Th8",
    "by": "Ruby Central",
    "free": true,
    "level": "advanced",
-   "note": "Explore Ruby\u2019s ampersand syntax after becoming comfortable with blocks.",
+   "note": "Explore Ruby’s ampersand syntax after becoming comfortable with blocks.",
    "thumb": "https://i.ytimg.com/vi/FT5eI6m6Th8/hqdefault.jpg"
   }
  ],
@@ -5518,9 +5518,9 @@
   },
   {
    "kind": "video",
-   "title": "Introducci\u00f3n a Smalltalk con Pharo",
+   "title": "Introducción a Smalltalk con Pharo",
    "url": "https://www.youtube.com/watch?v=_SXbdwEX6N0",
-   "by": "Algoritmos y Programaci\u00f3n 3 - FIUBA",
+   "by": "Algoritmos y Programación 3 - FIUBA",
    "free": true,
    "level": "foundation",
    "note": "Follow this Spanish-language introduction when starting Smalltalk in Pharo.",
@@ -5528,7 +5528,7 @@
   },
   {
    "kind": "video",
-   "title": "\ud83d\udc25 Debugging in Pharo [W5S5-EN]",
+   "title": "🐥 Debugging in Pharo [W5S5-EN]",
    "url": "https://www.youtube.com/watch?v=dfoSQojCu_I",
    "by": "Inria Learning Lab",
    "free": true,
@@ -5538,7 +5538,7 @@
   },
   {
    "kind": "video",
-   "title": "\ud83d\udc25 Understanding Messages: Sequence and Cascade [W2S4-EN]",
+   "title": "🐥 Understanding Messages: Sequence and Cascade [W2S4-EN]",
    "url": "https://www.youtube.com/watch?v=hi_L4PQGQq0",
    "by": "Inria Learning Lab",
    "free": true,
@@ -5587,7 +5587,7 @@
   },
   {
    "kind": "video",
-   "title": "Solidity, Blockchain, and Smart Contract Course \u2013 Beginner to Expert Python Tutorial",
+   "title": "Solidity, Blockchain, and Smart Contract Course – Beginner to Expert Python Tutorial",
    "url": "https://www.youtube.com/watch?v=M576WGiDBdQ",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -5628,7 +5628,7 @@
   },
   {
    "kind": "course",
-   "title": "CS50\u2019s Introduction to Databases with SQL",
+   "title": "CS50’s Introduction to Databases with SQL",
    "url": "https://cs50.harvard.edu/sql/",
    "by": "Harvard University",
    "free": true,
@@ -5725,7 +5725,7 @@
   },
   {
    "kind": "video",
-   "title": "Swift Programming Tutorial \u2013 Full Course for Beginners",
+   "title": "Swift Programming Tutorial – Full Course for Beginners",
    "url": "https://www.youtube.com/watch?v=8Xg7E9shq0U",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -5735,12 +5735,12 @@
   },
   {
    "kind": "video",
-   "title": "WWDC24: A Swift Tour: Explore Swift\u2019s features and design | Apple",
+   "title": "WWDC24: A Swift Tour: Explore Swift’s features and design | Apple",
    "url": "https://www.youtube.com/watch?v=boiLzazJ9j4",
    "by": "Apple Developer",
    "free": true,
    "level": "core",
-   "note": "Use Apple\u2019s language tour to connect familiar syntax with Swift\u2019s design choices.",
+   "note": "Use Apple’s language tour to connect familiar syntax with Swift’s design choices.",
    "thumb": "https://i.ytimg.com/vi/boiLzazJ9j4/hqdefault.jpg"
   },
   {
@@ -5853,7 +5853,7 @@
   },
   {
    "kind": "video",
-   "title": "Learn TypeScript \u2013 Full Tutorial",
+   "title": "Learn TypeScript – Full Tutorial",
    "url": "https://www.youtube.com/watch?v=30LWjhZzg50",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -5913,7 +5913,7 @@
   },
   {
    "kind": "course",
-   "title": "Verilog, Formal Verification and Verilator Beginner\u2019s Tutorial",
+   "title": "Verilog, Formal Verification and Verilator Beginner’s Tutorial",
    "url": "https://zipcpu.com/tutorial/",
    "by": "ZipCPU",
    "free": true,
@@ -5934,7 +5934,7 @@
    "kind": "video",
    "title": "FPGA Design Tutorial (Verilog, Simulation, Implementation) - Phil's Lab #109",
    "url": "https://www.youtube.com/watch?v=msXKWn24TN4",
-   "by": "Phil\u2019s Lab",
+   "by": "Phil’s Lab",
    "free": true,
    "level": "core",
    "note": "Simulate an LED blinker and follow the bitstream onto the board when taking your first design into hardware.",
@@ -6006,7 +6006,7 @@
    "by": "Learn And Grow Community",
    "free": true,
    "level": "foundation",
-   "note": "Learn how an entity and its architecture separate a circuit\u2019s ports from its behavior.",
+   "note": "Learn how an entity and its architecture separate a circuit’s ports from its behavior.",
    "thumb": "https://i.ytimg.com/vi/Iz9_miWhBKQ/hqdefault.jpg"
   },
   {
@@ -6060,7 +6060,7 @@
   },
   {
    "kind": "video",
-   "title": "Visual Basic (VB.NET) \u2013 Full Course for Beginners",
+   "title": "Visual Basic (VB.NET) – Full Course for Beginners",
    "url": "https://www.youtube.com/watch?v=HFWQdGn5DaU",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -6134,7 +6134,7 @@
    "by": "JSConf",
    "free": true,
    "level": "foundation",
-   "note": "Use Lin Clark\u2019s diagrams to understand where WebAssembly fits into a browser.",
+   "note": "Use Lin Clark’s diagrams to understand where WebAssembly fits into a browser.",
    "thumb": "https://i.ytimg.com/vi/HktWin_LPf4/hqdefault.jpg"
   },
   {
@@ -6149,12 +6149,12 @@
   },
   {
    "kind": "video",
-   "title": "A Cartoon Quest: New Adventures for WebAssembly \u2022 Lin Clark \u2022 GOTO 2018",
+   "title": "A Cartoon Quest: New Adventures for WebAssembly • Lin Clark • GOTO 2018",
    "url": "https://www.youtube.com/watch?v=rZB9Er8aq4s",
    "by": "GOTO Conferences",
    "free": true,
    "level": "advanced",
-   "note": "Explore WebAssembly\u2019s design directions in this historical conference talk after learning the execution model.",
+   "note": "Explore WebAssembly’s design directions in this historical conference talk after learning the execution model.",
    "thumb": "https://i.ytimg.com/vi/rZB9Er8aq4s/hqdefault.jpg"
   }
  ],
@@ -6218,9 +6218,9 @@
   },
   {
    "kind": "video",
-   "title": "14. \u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 \u0430\u0441\u0441\u0435\u043c\u0431\u043b\u0435\u0440\u0435 x86-64 - \u0447\u0430\u0441\u0442\u044c 1 | \u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043c\u0438\u043a\u0440\u043e\u043f\u0440\u043e\u0446\u0435\u0441\u0441\u043e\u0440\u043e\u0432",
+   "title": "14. Программирование на ассемблере x86-64 - часть 1 | Программирование микропроцессоров",
    "url": "https://www.youtube.com/watch?v=Szt3-zrurv0",
-   "by": "\u0410\u043b\u0435\u043a\u0441\u0435\u0439 \u041c\u0430\u043b\u043e\u0432 (\u043b\u0435\u043a\u0446\u0438\u0438 \u043f\u043e \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e)",
+   "by": "Алексей Малов (лекции по программированию)",
    "free": true,
    "level": "advanced",
    "note": "Study argument registers and stack alignment before calling assembly routines from another language.",
@@ -6262,7 +6262,7 @@
    "by": "Fireship",
    "free": true,
    "level": "foundation",
-   "note": "Get a short introduction to Zig\u2019s design before installing the toolchain.",
+   "note": "Get a short introduction to Zig’s design before installing the toolchain.",
    "thumb": "https://i.ytimg.com/vi/kxT8-C1vmd4/hqdefault.jpg"
   },
   {
@@ -6355,7 +6355,7 @@
   },
   {
    "kind": "video",
-   "title": "Learn RAG From Scratch \u2013 Python AI Tutorial from a LangChain Engineer",
+   "title": "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer",
    "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -6491,7 +6491,7 @@
   },
   {
    "kind": "video",
-   "title": "Solidity, Blockchain, and Smart Contract Course \u2013 Beginner to Expert Python Tutorial",
+   "title": "Solidity, Blockchain, and Smart Contract Course – Beginner to Expert Python Tutorial",
    "url": "https://www.youtube.com/watch?v=M576WGiDBdQ",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -6687,7 +6687,7 @@
   },
   {
    "kind": "video",
-   "title": "Harvard CS50\u2019s Intro to Cybersecurity \u2013 Full University Course",
+   "title": "Harvard CS50’s Intro to Cybersecurity – Full University Course",
    "url": "https://www.youtube.com/watch?v=9HOpanT0GRs",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -6817,7 +6817,7 @@
    "kind": "playlist",
    "title": "Data Engineering Zoomcamp",
    "url": "https://www.youtube.com/playlist?list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb",
-   "by": "DataTalksClub \u2b1b",
+   "by": "DataTalksClub ⬛",
    "free": true,
    "level": "core",
    "note": "Full lecture series accompanying the Zoomcamp with hands-on walkthroughs of ingestion, warehouses, Spark, and Kafka.",
@@ -7354,7 +7354,7 @@
   },
   {
    "kind": "video",
-   "title": "CUDA Programming Course \u2013 High-Performance Computing with GPUs",
+   "title": "CUDA Programming Course – High-Performance Computing with GPUs",
    "url": "https://www.youtube.com/watch?v=86FAWCzIe_4",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -7432,7 +7432,7 @@
   },
   {
    "kind": "video",
-   "title": "Machine Learning for Everybody \u2013 Full Course",
+   "title": "Machine Learning for Everybody – Full Course",
    "url": "https://www.youtube.com/watch?v=i_LwzRVP7bg",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -7522,7 +7522,7 @@
   {
    "kind": "video",
    "title": "MLOps Zoomcamp 1.1 - Introduction",
-   "by": "DataTalksClub \u2b1b",
+   "by": "DataTalksClub ⬛",
    "url": "https://www.youtube.com/watch?v=s0uaFZSzwfI",
    "level": "foundation",
    "note": "Start the Zoomcamp with an overview of how MLOps fits into a machine learning project.",
@@ -7579,7 +7579,7 @@
   },
   {
    "kind": "video",
-   "title": "Flutter Course for Beginners \u2013 37-hour Cross Platform App Development Tutorial",
+   "title": "Flutter Course for Beginners – 37-hour Cross Platform App Development Tutorial",
    "url": "https://www.youtube.com/watch?v=VPvVD8t02U8",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -7823,7 +7823,7 @@
   },
   {
    "kind": "video",
-   "title": "Software Testing Course \u2013 Playwright, E2E, and AI Agents",
+   "title": "Software Testing Course – Playwright, E2E, and AI Agents",
    "url": "https://www.youtube.com/watch?v=jydYq7oAtD8",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -7902,7 +7902,7 @@
   },
   {
    "kind": "video",
-   "title": "Quantum Pong \u2014 Programming on Quantum Computers Season 1 Ep 1",
+   "title": "Quantum Pong — Programming on Quantum Computers Season 1 Ep 1",
    "url": "https://www.youtube.com/watch?v=a1NZC5rqQD8",
    "by": "Qiskit",
    "free": true,
@@ -7912,7 +7912,7 @@
   },
   {
    "kind": "video",
-   "title": "Computing just changed forever\u2026 but there\u2019s a catch",
+   "title": "Computing just changed forever… but there’s a catch",
    "url": "https://www.youtube.com/watch?v=IJHrPjx4egM",
    "by": "Fireship",
    "free": true,
@@ -8108,7 +8108,7 @@
   },
   {
    "kind": "video",
-   "title": "Learn Rust Programming - Complete Course \ud83e\udd80",
+   "title": "Learn Rust Programming - Complete Course 🦀",
    "url": "https://www.youtube.com/watch?v=BpPEoZW5IiY",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -8140,7 +8140,7 @@
  "roadmap:vlsi-digital-design": [
   {
    "kind": "course",
-   "title": "HDLBits \u2014 Verilog Practice",
+   "title": "HDLBits — Verilog Practice",
    "url": "https://hdlbits.01xz.net/",
    "by": "HDLBits",
    "free": true,
@@ -8186,7 +8186,7 @@
   },
   {
    "kind": "video",
-   "title": "How are Microchips Made? \ud83d\udda5\ufe0f\ud83d\udee0\ufe0f CPU Manufacturing Process Steps",
+   "title": "How are Microchips Made? 🖥️🛠️ CPU Manufacturing Process Steps",
    "url": "https://www.youtube.com/watch?v=dX9CGRZwD-w",
    "by": "Branch Education",
    "free": true,
@@ -8206,7 +8206,7 @@
   },
   {
    "kind": "playlist",
-   "title": "Livestream - Digital Design and Computer Architecture - ETH Z\u00fcrich (Spring 2025)",
+   "title": "Livestream - Digital Design and Computer Architecture - ETH Zürich (Spring 2025)",
    "url": "https://www.youtube.com/playlist?list=PL5Q2soXY2Zi9Eo29LMgKVcaydS7V1zZW3",
    "by": "Onur Mutlu Lectures",
    "free": true,
@@ -8442,7 +8442,7 @@
    "kind": "video",
    "title": "KiCad 6 STM32 PCB Design Full Tutorial - Phil's Lab #65",
    "url": "https://www.youtube.com/watch?v=aVUqaB0IMh4",
-   "by": "Phil\u2019s Lab",
+   "by": "Phil’s Lab",
    "free": true,
    "level": "advanced",
    "note": "End-to-end 4-layer microcontroller PCB walkthrough covering decoupling, crystal layout, USB routing and manufacturing outputs.",
@@ -8508,7 +8508,7 @@
   },
   {
    "kind": "video",
-   "title": "Introduction to Linux \u2013 Full Course for Beginners",
+   "title": "Introduction to Linux – Full Course for Beginners",
    "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
    "by": "freeCodeCamp.org",
    "free": true,
@@ -8525,6 +8525,173 @@
    "level": "advanced",
    "note": "Deep dive into systemd units, targets, timers and journalctl when you are ready to administer real servers.",
    "thumb": "https://i.ytimg.com/vi/Kzpm-rGAXos/hqdefault.jpg"
+  }
+ ],
+ "coa:machine-electrical": [
+  {
+   "kind": "course",
+   "title": "Build a Modern Computer from First Principles: From Nand to Tetris",
+   "url": "https://www.coursera.org/learn/build-a-computer",
+   "by": "Hebrew University of Jerusalem (Coursera)",
+   "free": true,
+   "level": "foundation",
+   "note": "Modules 1–3 take you cleanly through Boolean logic, combinational gates, binary arithmetic and sequential flip-flops."
+  },
+  {
+   "kind": "course",
+   "title": "MIT 6.004 Computation Structures",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+   "by": "MIT OpenCourseWare",
+   "free": true,
+   "level": "core",
+   "note": "Opening units formalize information encoding, CMOS gates, combinational synthesis, Karnaugh maps and finite-state machines."
+  },
+  {
+   "kind": "course",
+   "title": "All About Circuits: Digital Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/",
+   "by": "All About Circuits",
+   "free": true,
+   "level": "foundation",
+   "note": "Clear written reference on number systems, Boolean algebra, logic gates, multiplexers, latches and flip-flops."
+  },
+  {
+   "kind": "video",
+   "title": "Boolean Logic & Logic Gates: Crash Course Computer Science #3",
+   "url": "https://www.youtube.com/watch?v=gI-qXk7XojA",
+   "by": "CrashCourse",
+   "free": true,
+   "level": "foundation",
+   "note": "Ten-minute visual introduction to NOT, AND, OR and XOR gates and how transistors implement them.",
+   "thumb": "https://i.ytimg.com/vi/gI-qXk7XojA/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How Do Computers Remember?",
+   "url": "https://www.youtube.com/watch?v=I0-izyq6q5s",
+   "by": "Sebastian Lague",
+   "free": true,
+   "level": "foundation",
+   "note": "Builds SR latches, D latches, flip-flops and clocked registers from simple logic gates in an interactive simulator.",
+   "thumb": "https://i.ytimg.com/vi/I0-izyq6q5s/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "8-bit computer update",
+   "url": "https://www.youtube.com/watch?v=HyznrdDSSGM",
+   "by": "Ben Eater",
+   "free": true,
+   "level": "core",
+   "note": "Shows how a clock, registers, bus and logic chips fit together in a complete von Neumann architecture.",
+   "thumb": "https://i.ytimg.com/vi/HyznrdDSSGM/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "How Computers Calculate - the ALU: Crash Course Computer Science #5",
+   "url": "https://www.youtube.com/watch?v=1I5ZMmrOfnA",
+   "by": "CrashCourse",
+   "free": true,
+   "level": "foundation",
+   "note": "Visual breakdown of half adders, full adders, ripple-carry addition and ALU status flags.",
+   "thumb": "https://i.ytimg.com/vi/1I5ZMmrOfnA/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Twos complement: Negative numbers in binary",
+   "url": "https://www.youtube.com/watch?v=4qH4unVtJkE",
+   "by": "Ben Eater",
+   "free": true,
+   "level": "foundation",
+   "note": "Crystal-clear explanation of why hardware uses two's complement so one adder handles both addition and subtraction.",
+   "thumb": "https://i.ytimg.com/vi/4qH4unVtJkE/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Binary Addition & Overflow - Computerphile",
+   "url": "https://www.youtube.com/watch?v=WN8i5cwjkSE",
+   "by": "Computerphile",
+   "free": true,
+   "level": "foundation",
+   "note": "Walks through carry propagation and how signed overflow differs from unsigned carry-out.",
+   "thumb": "https://i.ytimg.com/vi/WN8i5cwjkSE/hqdefault.jpg"
+  }
+ ],
+ "coa:machine-runtime": [
+  {
+   "kind": "course",
+   "title": "CMU 15-213: Introduction to Computer Systems",
+   "url": "https://www.cs.cmu.edu/~213/",
+   "by": "Carnegie Mellon University",
+   "free": true,
+   "level": "core",
+   "note": "Famous Data Lab and lectures drilling two's complement overflow, bit manipulation and IEEE 754 floating-point edge cases."
+  },
+  {
+   "kind": "course",
+   "title": "Algorithms for Modern Hardware",
+   "url": "https://en.algorithmica.org/hpc/",
+   "by": "Sergey Slotin (Algorithmica)",
+   "free": true,
+   "level": "expert",
+   "note": "Directly covers AVX/SIMD vectorization, roofline analysis, memory-wall limits and microarchitectural profiling."
+  },
+  {
+   "kind": "video",
+   "title": "CppCon 2015: Chandler Carruth \"Tuning C++: Benchmarks, and CPUs, and Compilers! Oh My!\"",
+   "url": "https://www.youtube.com/watch?v=nXaxk27zwlk",
+   "by": "CppCon",
+   "free": true,
+   "level": "advanced",
+   "note": "Traces real instructions through out-of-order execution, ports, caches and compiler optimizations.",
+   "thumb": "https://i.ytimg.com/vi/nXaxk27zwlk/hqdefault.jpg"
+  },
+  {
+   "kind": "course",
+   "title": "LLVM Kaleidoscope Tutorial",
+   "url": "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/",
+   "by": "LLVM Project",
+   "free": true,
+   "level": "advanced",
+   "note": "Official hands-on tutorial for building a language frontend that emits LLVM IR, runs optimization passes, and JIT-compiles code."
+  },
+  {
+   "kind": "video",
+   "title": "Introduction to LLVM Building simple program analysis tools and instrumentation",
+   "url": "https://www.youtube.com/watch?v=VKIv_Bkp4pk",
+   "by": "FOSDEM",
+   "free": true,
+   "level": "advanced",
+   "note": "Conference talk demonstrating LLVM IR, analysis passes, and building program instrumentation tools.",
+   "thumb": "https://i.ytimg.com/vi/VKIv_Bkp4pk/hqdefault.jpg"
+  },
+  {
+   "kind": "video",
+   "title": "Compiler Design || Lecture- 2.1 || The Structure of a Compiler: Phases of Compiler (Part-1)",
+   "by": "Madana Mohana R's ICT Channel",
+   "url": "https://www.youtube.com/watch?v=mrmDvojkNHw",
+   "level": "foundation",
+   "note": "Trace the stages a compiler uses to turn source text into a target program.",
+   "free": true,
+   "thumb": "https://i.ytimg.com/vi/mrmDvojkNHw/hqdefault.jpg"
+  },
+  {
+   "kind": "course",
+   "title": "Operating Systems: Three Easy Pieces (OSTEP)",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "by": "Remzi & Andrea Arpaci-Dusseau (UW-Madison)",
+   "free": true,
+   "level": "core",
+   "note": "Best free textbook and homework suite on virtualization, scheduling, paging, concurrency locks, and crash-consistent filesystems."
+  },
+  {
+   "kind": "video",
+   "title": "Operating Systems Course for Beginners",
+   "url": "https://www.youtube.com/watch?v=yK1uBHPdp30",
+   "by": "freeCodeCamp.org",
+   "free": true,
+   "level": "foundation",
+   "note": "Accessible single-video overview of processes, threads, CPU scheduling, deadlocks, memory management, and storage.",
+   "thumb": "https://i.ytimg.com/vi/yK1uBHPdp30/hqdefault.jpg"
   }
  ]
 }

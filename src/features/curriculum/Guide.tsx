@@ -4,20 +4,20 @@ import {
   ChevronDown,
   Clock,
   Dumbbell,
+  FileText,
   GraduationCap,
   ListChecks,
   PlayCircle,
-  Search,
   TriangleAlert,
-  Video,
 } from 'lucide-react'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { criterionKey } from '@/content/guides'
 import type { GuideLink, StageGuide } from '@/content/schema'
-import { useSubject } from './subject-context'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
+import { resolveLessonResources } from './lesson-resources'
 import { Rich } from './Rich'
+import { useSubject } from './subject-context'
 
 
 const KIND = {
@@ -213,23 +213,49 @@ export function StageFinish({
   )
 }
 
-/** Search links for a single lesson. Always valid because they are searches, not guesses. */
-export function LessonSearch({ title }: { title: string }) {
-  const { name, docsUrl } = useSubject()
-  if (!name) return null
-  const q = `${name} ${title}`
-  const docsHost = docsUrl ? hostOf(docsUrl) : ''
-  const cls = 'inline-flex items-center gap-1.5 rounded-[4px] border border-line px-2.5 py-1 text-[13.5px] text-silk-dim hover:border-copper hover:text-copper-bright'
+const LESSON_RES_KIND = {
+  docs: { icon: FileText, label: 'Official docs' },
+  read: { icon: BookOpen, label: 'Read' },
+  watch: { icon: PlayCircle, label: 'Watch' },
+  do: { icon: Dumbbell, label: 'Practise' },
+  course: { icon: GraduationCap, label: 'Course' },
+} as const
+
+/** Direct, verified official docs, tutorials, and videos matched to this lesson (no generic search links). */
+export function LessonResources({ stageIndex, title, topics }: { stageIndex: number; title: string; topics: string[] }) {
+  const { scope, name, guide, resources } = useSubject()
+  const items = resolveLessonResources({ scope, subjectName: name, stageIndex, title, topics, guide, resources })
+  if (!items.length) return null
+
   return (
-    <div className="mt-3 flex flex-wrap gap-2">
-      <a className={cls} target="_blank" rel="noreferrer" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`}>
-        <Video aria-hidden className="size-3.5" /> Find a video on this
-      </a>
-      {docsHost && (
-        <a className={cls} target="_blank" rel="noreferrer" href={`https://duckduckgo.com/?q=${encodeURIComponent(`site:${docsHost} ${title}`)}`}>
-          <Search aria-hidden className="size-3.5" /> Search {docsHost}
-        </a>
-      )}
+    <div className="mt-4">
+      <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper">Official resources for this lesson</p>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {items.map((item) => {
+          const K = LESSON_RES_KIND[item.kind] ?? LESSON_RES_KIND.docs
+          return (
+            <li key={item.url} className="min-w-0">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex h-full items-start gap-2.5 rounded-[5px] border border-line bg-mask-raised/55 px-3 py-2.5 text-left transition-colors hover:border-copper hover:bg-mask-raised"
+              >
+                <K.icon aria-hidden className="mt-0.5 size-4 shrink-0 text-copper" />
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 block text-[13.5px] font-semibold leading-snug text-silk group-hover:text-copper-bright">
+                    {item.title}
+                  </span>
+                  <span className="mt-0.5 block truncate font-mono text-[11px] text-silk-dim">
+                    {K.label} · {hostOf(item.url)}
+                  </span>
+                </span>
+                <ArrowUpRight aria-hidden className="mt-0.5 size-3.5 shrink-0 text-silk-dim group-hover:text-copper-bright" />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }

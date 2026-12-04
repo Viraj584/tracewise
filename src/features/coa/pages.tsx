@@ -289,7 +289,7 @@ export function LessonPage() {
           <p>{i + 1}. {question}</p>
           <details><summary>Check answer</summary><p>{answer}</p></details>
         </div>)}
-        {references[section.id]?.map(([label, url]) => <p key={url}><a href={url}>{label}</a></p>)}
+        {references[section.id]?.map(([label, url]) => <p key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></p>)}
         <div className="coa-controls">
           <Button aria-pressed={done} variant={done ? 'outline' : 'copper'} onClick={() => toggle(key)}>
             {done ? 'Mark incomplete' : 'Mark complete'}

@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# Tracewise
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An offline-first computer engineering study atlas designed as a **printed circuit board**. Every core domain is an IC package placed on the board, copper traces wire prerequisite learning order, and completed lessons, nodes, algorithms, projects, and exit criteria solder its pins.
 
-Currently, two official plugins are available:
+## What is inside
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Interactive Study PCB & 3D Silicon Die (`/`)**: 16 wired subject chips from power rail `J1` through Architecture, Languages, Linux, Hardware, Algorithms, Systems, Cloud, DevOps, Security, and AI, plus 5 PCIe-style gold-finger edge banks (`Library`, `Certifications`, `Projects`, `Repositories`, `Visual Lab`) and live signal-probe telemetry.
+- **Computer Organisation & Architecture (`/coa`)**: 10 chapters organized into four acts—from CMOS transistors to out-of-order cores, DRAM banks, NVMe SSDs, PCIe DMA, GPU warps, OS boot, and runtime toolchains—backed by interactive React Three Fiber 3D models, a full-board 3D explorer (`/coa/explore`), and hardware simulators.
+- **56 Programming Languages (`/languages`)**: 4-stage curricula (`foundation → core → advanced → expert`), syntax-highlighted snippets, completion guides with exit checklists, courses/videos, and projects.
+- **77 Animated Algorithms (`/dsa/algorithms`)**: Frame-by-frame interactive tracers with runnable implementations in Python, C++, Java, JavaScript, Go, and Rust, plus curated practice links.
+- **27 Career & Specialist Roadmaps (`/roadmaps`)**: Routed skill DAGs covering Frontend, Backend, Embedded/IoT, VLSI & Digital Design, OS Internals, Compilers, Systems, Cloud, DevOps, Security, Data/ML/AI, Robotics, and Quantum Computing.
+- **Linux, Git & Hardware Tracks (`/linux`, `/git`, `/hardware`)**: Includes 22 Linux distro installation & mastery guides, command cheatsheets, and hardware BOM project ideas.
+- **Reference Banks**: 129 recommended engineering books (`/library`), 53 certifications with planned/earned cost tracking (`/certifications`), 213 verified GitHub repositories (`/repos`), and 55 animated explainer visuals (`/lab/visuals`).
+- **Offline-First & Portable Progress**: Local `zustand` persistence, PWA manifest + Service Worker (`/sw.js`), and one-click JSON export/merge/restore backup dialog in the header.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **App**: React 19, TypeScript, React Router, Vite 8, Tailwind CSS v4, Radix UI, Zustand
+- **Motion & 3D**: GSAP (`@gsap/react`), Motion (`motion/react`), Three.js, React Three Fiber, Drei
+- **Content & Code**: Shiki v4 (dual-theme lazy highlighting), Fuse.js (lazy `Ctrl+K` command palette), Lucide icons, Fontsource variable fonts
 
-## Expanding the Oxlint configuration
+## Commands
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev          # local dev server
+npm run build        # typecheck + production Vite build
+npm run preview      # preview production dist/
+npm run lint         # oxlint check
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Content & verification scripts
+
+```bash
+npx tsx scripts/validate-content.ts
+npx tsx scripts/check-machine.ts
+npx tsx scripts/check-tracers.ts
+```

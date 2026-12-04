@@ -16,6 +16,7 @@ export default function TrackPage({ id }: { id: string }) {
     extra.unshift({ id: 'distros', label: `Distros (${distros.length})`, content: <DistroCatalog /> })
   return (
     <CurriculumLayout
+      key={t.id}
       name={t.title.replace(/ mastery$/i, '')}
       scope={`track:${t.id}`}
       header={

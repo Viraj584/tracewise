@@ -62,7 +62,7 @@ export function readSceneTheme(): SceneTheme {
   const root = document.documentElement
   const styles = getComputedStyle(root)
   const get = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback
-  const isLight = root.getAttribute('data-theme') === 'light'
+  const isLight = root.getAttribute('data-scheme') === 'light' || root.getAttribute('data-theme') === 'light'
   return {
     isLight,
     mask: get('--mask', DARK_FALLBACK.mask),

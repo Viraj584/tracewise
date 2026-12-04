@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { Search, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag, Tag } from '@/components/ui/tag'
 import { books, languages, roadmaps, tracks } from '@/content'
+import type { Level } from '@/content/schema'
 import { cn } from '@/lib/utils'
 
 const topicName = (id: string) =>
@@ -11,21 +13,86 @@ const topicName = (id: string) =>
 
 export default function LibraryPage() {
   const [params] = useSearchParams()
-  const [topic, setTopic] = useState<string>('all')
   const focus = params.get('book')
+  const [topic, setTopic] = useState<string>('all')
+  const [level, setLevel] = useState<Level | 'all'>('all')
+  const [freeOnly, setFreeOnly] = useState(false)
+  const [q, setQ] = useState('')
+  const [prevFocus, setPrevFocus] = useState(focus)
+  if (focus !== prevFocus) {
+    setPrevFocus(focus)
+    if (focus) {
+      setTopic('all')
+      setLevel('all')
+      setFreeOnly(false)
+      setQ('')
+    }
+  }
+
+  useEffect(() => {
+    if (!focus) return
+    requestAnimationFrame(() => document.getElementById(`book-${focus}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+  }, [focus])
+
   const topics = useMemo(() => {
     const counts = new Map<string, number>()
     books.forEach((b) => b.topics.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)))
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
   }, [])
   const order = { foundation: 0, core: 1, advanced: 2, expert: 3 }
-  const list = (topic === 'all' ? books : books.filter((b) => b.topics.includes(topic))).toSorted(
-    (a, b) => order[a.level] - order[b.level] || a.title.localeCompare(b.title),
-  )
+  const dq = q.trim().toLowerCase()
+  const list = books
+    .filter((b) => {
+      if (topic !== 'all' && !b.topics.includes(topic)) return false
+      if (level !== 'all' && b.level !== level) return false
+      if (freeOnly && !b.free) return false
+      if (dq && ![b.title, b.authors, b.why, ...b.topics].join(' ').toLowerCase().includes(dq)) return false
+      return true
+    })
+    .toSorted((a, b) => order[a.level] - order[b.level] || a.title.localeCompare(b.title))
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader title="Library" lede={`${books.length} books that working engineers actually recommend, sorted by what they teach.`} />
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <label className="relative min-w-[240px] flex-1 max-w-sm">
+          <span className="sr-only">Filter books</span>
+          <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Filter by title, author, or topic"
+            className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+          />
+          {q && (
+            <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-silk-dim hover:text-silk">
+              <X className="size-3.5" aria-hidden />
+            </button>
+          )}
+        </label>
+        <div role="group" aria-label="Level" className="flex flex-wrap gap-1">
+          {(['all', 'foundation', 'core', 'advanced', 'expert'] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              aria-pressed={level === l}
+              onClick={() => setLevel(l)}
+              className={cn('rounded-[4px] border px-3 py-1 text-sm capitalize', level === l ? 'border-copper bg-copper/12 text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}
+            >
+              {l === 'all' ? 'Any level' : l}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-pressed={freeOnly}
+          onClick={() => setFreeOnly((f) => !f)}
+          className={cn('rounded-[4px] border px-3 py-1 text-sm', freeOnly ? 'border-ok bg-ok/12 text-ok' : 'border-line text-silk-dim hover:text-silk')}
+        >
+          Free to read only
+        </button>
+      </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav aria-label="Topics" className="lg:sticky lg:top-24 lg:self-start">
           <ul className="flex flex-wrap gap-1.5 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto">
@@ -44,25 +111,33 @@ export default function LibraryPage() {
           </ul>
         </nav>
         <section>
-          <SectionRule title={topic === 'all' ? 'All books' : topicName(topic)} note={list.length + ' books'} className="mb-3" />
-          <ol className="grid gap-x-10 xl:grid-cols-2">
-            {list.map((b) => (
-              <li key={b.id} className={cn('group relative flex gap-4 border-t border-line py-5', focus === b.id && 'rounded-[4px] bg-mask-raised px-3')}>
-                <Spine title={b.title} />
-                <div className="min-w-0 before:absolute before:-left-4 before:inset-y-5 before:w-px before:bg-copper/0 before:transition-colors group-hover:before:bg-copper/45 group-focus-within:before:bg-copper/45">
-                  <h2 className="text-[20px] font-[700] leading-snug [font-stretch:90%]">
-                    {b.url ? <a href={b.url} target="_blank" rel="noreferrer" className="hover:text-copper-bright">{b.title}</a> : b.title}
-                  </h2>
-                  <p className="text-[15px] text-silk-dim">{b.authors}, {b.year}</p>
-                  <p className="mt-2 max-w-[60ch] text-[15.5px]">{b.why}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    <LevelTag level={b.level} />
-                    {b.free && <Tag>free to read</Tag>}
+          <SectionRule title={topic === 'all' ? 'All books' : topicName(topic)} note={`${list.length} book${list.length === 1 ? '' : 's'}`} className="mb-3" />
+          {list.length === 0 ? (
+            <p className="py-8 text-silk-dim">No books match those filters.</p>
+          ) : (
+            <ol className="grid gap-x-10 xl:grid-cols-2">
+              {list.map((b) => (
+                <li
+                  key={b.id}
+                  id={`book-${b.id}`}
+                  className={cn('group relative flex scroll-mt-28 gap-4 border-t border-line py-5', focus === b.id && 'rounded-[4px] border border-copper/50 bg-mask-raised px-3')}
+                >
+                  <Spine title={b.title} />
+                  <div className="min-w-0 before:absolute before:-left-4 before:inset-y-5 before:w-px before:bg-copper/0 before:transition-colors group-hover:before:bg-copper/45 group-focus-within:before:bg-copper/45">
+                    <h2 className="text-[20px] font-[700] leading-snug [font-stretch:90%]">
+                      {b.url ? <a href={b.url} target="_blank" rel="noreferrer" className="hover:text-copper-bright">{b.title}</a> : b.title}
+                    </h2>
+                    <p className="text-[15px] text-silk-dim">{b.authors}, {b.year}</p>
+                    <p className="mt-2 max-w-[60ch] text-[15.5px]">{b.why}</p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <LevelTag level={b.level} />
+                      {b.free && <Tag className="border-ok/40 text-ok">free to read</Tag>}
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
       </div>
     </div>

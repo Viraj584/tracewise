@@ -109,15 +109,15 @@ export function useVisualTimeline({
     () => {
       const tl = gsap.timeline({
         paused: true,
-        // Play the explainer a few times, then rest: an endless loop keeps the page repainting at 60 fps.
+        // Play the explainer a few times at a calm reading pace, then rest so the page stays idle.
         repeat: LOOPS - 1,
-        repeatDelay: 0.75,
+        repeatDelay: 1.5,
         onComplete: () => onDoneRef.current(),
-        defaults: { duration: 0.45, ease: 'power2.out' },
+        defaults: { duration: 0.5, ease: 'power2.out' },
       })
 
       const helpers: StepHelpers = {
-        step: (index, fn, hold = 0.75) => {
+        step: (index, fn, hold = 2.0) => {
           const startLabel = `step-${index}`
           const endLabel = `step-${index}-end`
           tl.addLabel(startLabel)

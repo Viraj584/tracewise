@@ -1,32 +1,37 @@
-/* Tracewise design tokens. Owned by the lead. See BRIEF.md. */
-:root {
+/* Tracewise design tokens. Seven authentic PCB soldermask + silicon fabrication palettes. */
+
+/* 1. Soldermask Blue (default dark) — Arduino / STM32 deep cobalt FR-4 */
+:root,
+:root[data-theme='blue'],
+:root[data-theme='dark'] {
   color-scheme: dark;
-  --mask: #0a1f3d;
-  --mask-raised: #102b52;
-  --mask-sunken: #06162d;
-  --silk: #e8eef7;
-  --silk-dim: #9fb3cf;
-  --copper: #d4893a;
-  --copper-bright: #f2b36b;
-  --tin: #b7c0bc;
+  --mask: #081a34;
+  --mask-raised: #0f274a;
+  --mask-sunken: #051225;
+  --silk: #eaf0f8;
+  --silk-dim: #9db2cf;
+  --copper: #d98c3b;
+  --copper-bright: #f5ba73;
+  --gold: #dfb156;
+  --gold-hi: #f8de9c;
+  --tin: #bcc6c2;
   --led: #ff4a3d;
   --ok: #4fd08a;
   --line: rgba(232, 238, 247, 0.12);
   --line-strong: rgba(232, 238, 247, 0.24);
-  --chip: #121a26;           /* epoxy IC package body */
-  --chip-edge: #2a3850;
-  --chip-ink: #dde5f0;
+  --chip: #101722;
+  --chip-edge: #2c3d57;
+  --chip-ink: #e2eaf4;
 
-  /* Fabrication detail: substrate depth, copper pours, etched silkscreen. */
-  --mask-deep: #071426;      /* drill holes and board vignette */
-  --mask-raised-hi: #14315c; /* top of a raised panel, so the face catches light */
+  --mask-deep: #040f1f;
+  --mask-raised-hi: #14325e;
   --silk-faint: #c6d4e6;
   --copper-deep: #8a5320;
-  --copper-soft: rgba(212, 137, 58, 0.14);
-  --copper-glow: rgba(242, 179, 107, 0.32);
-  --tin-hi: #e6ece9;
-  --bevel-hi: rgba(255, 255, 255, 0.06);
-  --bevel-lo: rgba(0, 0, 0, 0.45);
+  --copper-soft: rgba(217, 140, 59, 0.16);
+  --copper-glow: rgba(245, 186, 115, 0.36);
+  --tin-hi: #eef3f1;
+  --bevel-hi: rgba(255, 255, 255, 0.075);
+  --bevel-lo: rgba(0, 0, 0, 0.5);
   --drill: rgba(232, 238, 247, 0.055);
   --etch: rgba(232, 238, 247, 0.09);
   --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 28px 64px -44px #000;
@@ -39,34 +44,212 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* 2. Classic FR-4 Green (dark) — iconic emerald PCB soldermask + copper traces */
+:root[data-theme='green'] {
+  color-scheme: dark;
+  --mask: #071e16;
+  --mask-raised: #0d2e23;
+  --mask-sunken: #04150f;
+  --silk: #ebf3ee;
+  --silk-dim: #9ab8aa;
+  --copper: #dfa045;
+  --copper-bright: #f7c77b;
+  --gold: #e4b857;
+  --gold-hi: #fae2a3;
+  --tin: #bfd0c8;
+  --led: #ff5247;
+  --ok: #5be095;
+  --line: rgba(235, 243, 238, 0.12);
+  --line-strong: rgba(235, 243, 238, 0.24);
+  --chip: #101916;
+  --chip-edge: #284539;
+  --chip-ink: #e5f0ea;
+
+  --mask-deep: #03100b;
+  --mask-raised-hi: #133b2d;
+  --silk-faint: #c5d9cf;
+  --copper-deep: #8f5c1c;
+  --copper-soft: rgba(223, 160, 69, 0.16);
+  --copper-glow: rgba(247, 199, 123, 0.36);
+  --tin-hi: #eef6f2;
+  --bevel-hi: rgba(255, 255, 255, 0.075);
+  --bevel-lo: rgba(0, 0, 0, 0.5);
+  --drill: rgba(235, 243, 238, 0.055);
+  --etch: rgba(235, 243, 238, 0.09);
+  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 28px 64px -44px #000;
+}
+
+/* 3. OSH Park Purple (dark) — royal purple soldermask + ENIG gold pads */
+:root[data-theme='purple'] {
+  color-scheme: dark;
+  --mask: #170e29;
+  --mask-raised: #241740;
+  --mask-sunken: #0f081d;
+  --silk: #f2eefb;
+  --silk-dim: #b5a6d4;
+  --copper: #e5af4e;
+  --copper-bright: #fbd27f;
+  --gold: #ebc05d;
+  --gold-hi: #fce5a6;
+  --tin: #c6c1d4;
+  --led: #ff5468;
+  --ok: #56db9c;
+  --line: rgba(242, 238, 251, 0.12);
+  --line-strong: rgba(242, 238, 251, 0.25);
+  --chip: #141121;
+  --chip-edge: #3d2e5c;
+  --chip-ink: #ece6f8;
+
+  --mask-deep: #0a0514;
+  --mask-raised-hi: #2e1e52;
+  --silk-faint: #d2c6eb;
+  --copper-deep: #91671f;
+  --copper-soft: rgba(229, 175, 78, 0.17);
+  --copper-glow: rgba(251, 210, 127, 0.38);
+  --tin-hi: #f2effa;
+  --bevel-hi: rgba(255, 255, 255, 0.08);
+  --bevel-lo: rgba(0, 0, 0, 0.52);
+  --drill: rgba(242, 238, 251, 0.055);
+  --etch: rgba(242, 238, 251, 0.09);
+  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 28px 64px -44px #000;
+}
+
+/* 4. SparkFun Crimson (dark) — deep crimson soldermask + bright gold traces */
+:root[data-theme='red'] {
+  color-scheme: dark;
+  --mask: #240b10;
+  --mask-raised: #36131a;
+  --mask-sunken: #19060a;
+  --silk: #faf0ee;
+  --silk-dim: #cfa6aa;
+  --copper: #ed9f47;
+  --copper-bright: #ffca80;
+  --gold: #f0b857;
+  --gold-hi: #ffe3a6;
+  --tin: #cec2c1;
+  --led: #ff5c4d;
+  --ok: #54d993;
+  --line: rgba(250, 240, 238, 0.12);
+  --line-strong: rgba(250, 240, 238, 0.25);
+  --chip: #1a1114;
+  --chip-edge: #4f2831;
+  --chip-ink: #f5eae8;
+
+  --mask-deep: #120407;
+  --mask-raised-hi: #441922;
+  --silk-faint: #e3c6c9;
+  --copper-deep: #96571b;
+  --copper-soft: rgba(237, 159, 71, 0.17);
+  --copper-glow: rgba(255, 202, 128, 0.38);
+  --tin-hi: #f7f0ef;
+  --bevel-hi: rgba(255, 255, 255, 0.075);
+  --bevel-lo: rgba(0, 0, 0, 0.54);
+  --drill: rgba(250, 240, 238, 0.055);
+  --etch: rgba(250, 240, 238, 0.09);
+  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 28px 64px -44px #000;
+}
+
+/* 5. Matte Black ENIG (dark) — stealth obsidian soldermask + 24k gold traces */
+:root[data-theme='obsidian'] {
+  color-scheme: dark;
+  --mask: #0b0e13;
+  --mask-raised: #141922;
+  --mask-sunken: #07090d;
+  --silk: #eef1f5;
+  --silk-dim: #9aa3b2;
+  --copper: #e5b54f;
+  --copper-bright: #fad47f;
+  --gold: #ecc05b;
+  --gold-hi: #fce4a4;
+  --tin: #c4cad1;
+  --led: #ff5247;
+  --ok: #4fd48e;
+  --line: rgba(238, 241, 245, 0.11);
+  --line-strong: rgba(238, 241, 245, 0.22);
+  --chip: #11141b;
+  --chip-edge: #2c3340;
+  --chip-ink: #e8ecf2;
+
+  --mask-deep: #040508;
+  --mask-raised-hi: #1b222e;
+  --silk-faint: #c4cbd6;
+  --copper-deep: #8c6a1f;
+  --copper-soft: rgba(229, 181, 79, 0.15);
+  --copper-glow: rgba(250, 212, 127, 0.34);
+  --tin-hi: #f0f3f7;
+  --bevel-hi: rgba(255, 255, 255, 0.07);
+  --bevel-lo: rgba(0, 0, 0, 0.6);
+  --drill: rgba(238, 241, 245, 0.05);
+  --etch: rgba(238, 241, 245, 0.085);
+  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 28px 64px -44px #000;
+}
+
+/* 6. Fab Blueprint (light) — technical drawing paper + deep navy silkscreen */
 :root[data-theme='light'] {
   color-scheme: light;
-  --mask: #f1f4f9;
-  --mask-raised: #e3e9f3;
+  --mask: #eff3f8;
+  --mask-raised: #e2e9f2;
   --mask-sunken: #ffffff;
-  --silk: #0f2e5c;
-  --silk-dim: #4b5f80;
-  --copper: #b0661f;
+  --silk: #0e2c57;
+  --silk-dim: #495d7d;
+  --copper: #b0641b;
   --copper-bright: #d4893a;
-  --tin: #8a9792;
+  --gold: #b58429;
+  --gold-hi: #e7c26e;
+  --tin: #87958f;
   --led: #d8332a;
-  --ok: #1f8a50;
+  --ok: #1b834b;
   --line: rgba(15, 46, 92, 0.14);
   --line-strong: rgba(15, 46, 92, 0.28);
-  --chip: #1a2333;
-  --chip-edge: #38475f;
-  --chip-ink: #e8eef7;
+  --chip: #172130;
+  --chip-edge: #384963;
+  --chip-ink: #eaf0f8;
 
-  --mask-deep: #dfe6ef;
-  --mask-raised-hi: #f7f9fc;
+  --mask-deep: #dae2ec;
+  --mask-raised-hi: #f8fafd;
   --silk-faint: #24405f;
   --copper-deep: #8f4f12;
-  --copper-soft: rgba(176, 102, 31, 0.1);
-  --copper-glow: rgba(212, 137, 58, 0.24);
+  --copper-soft: rgba(176, 100, 27, 0.11);
+  --copper-glow: rgba(212, 137, 58, 0.26);
   --tin-hi: #f4f7f5;
-  --bevel-hi: rgba(255, 255, 255, 0.9);
+  --bevel-hi: rgba(255, 255, 255, 0.92);
   --bevel-lo: rgba(15, 46, 92, 0.1);
-  --drill: rgba(15, 46, 92, 0.07);
+  --drill: rgba(15, 46, 92, 0.068);
   --etch: rgba(15, 46, 92, 0.1);
+  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 24px 48px -40px var(--silk-faint);
+}
+
+/* 7. Alumina Ceramic (light) — warm datasheet paper + burnt copper traces */
+:root[data-theme='ceramic'] {
+  color-scheme: light;
+  --mask: #f5efe4;
+  --mask-raised: #ebe2d3;
+  --mask-sunken: #fcf9f3;
+  --silk: #261b12;
+  --silk-dim: #665343;
+  --copper: #b5561a;
+  --copper-bright: #d67630;
+  --gold: #b07c22;
+  --gold-hi: #e3b864;
+  --tin: #8c8982;
+  --led: #cc3329;
+  --ok: #1e7a47;
+  --line: rgba(38, 27, 18, 0.14);
+  --line-strong: rgba(38, 27, 18, 0.28);
+  --chip: #201a16;
+  --chip-edge: #4d3f35;
+  --chip-ink: #f5efe6;
+
+  --mask-deep: #e0d5c3;
+  --mask-raised-hi: #faf6ef;
+  --silk-faint: #4a3a2d;
+  --copper-deep: #8a3f11;
+  --copper-soft: rgba(181, 86, 26, 0.11);
+  --copper-glow: rgba(214, 118, 48, 0.26);
+  --tin-hi: #f7f4ee;
+  --bevel-hi: rgba(255, 252, 245, 0.92);
+  --bevel-lo: rgba(38, 27, 18, 0.1);
+  --drill: rgba(38, 27, 18, 0.065);
+  --etch: rgba(38, 27, 18, 0.1);
   --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 24px 48px -40px var(--silk-faint);
 }

@@ -1,71 +1,200 @@
-import { useMemo, useState } from 'react'
-import { SectionRule } from '@/components/ui/board'
+import { Search, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
+import { LegendRow, SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { distros, languages, roadmaps, tracks } from '@/content'
 import type { Level, ProjectIdea } from '@/content/schema'
 import { ProjectList } from '@/features/curriculum/Projects'
+import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 
-type Source = { scope: string; title: string; kind: string; projects: ProjectIdea[] }
+type Source = { scope: string; title: string; kind: 'Track' | 'Language' | 'Roadmap' | 'Linux'; projects: ProjectIdea[] }
 
 export default function ProjectsPage() {
+  const [params, setParams] = useSearchParams()
+  const { hash } = useLocation()
+  const done = useProgress((s) => s.done)
+
   const sources: Source[] = useMemo(
     () => [
-      ...tracks.map((t) => ({ scope: `track:${t.id}`, title: t.title, kind: 'Track', projects: t.projects })),
-      ...languages.map((l) => ({ scope: `lang:${l.id}`, title: l.name, kind: 'Language', projects: l.projects })),
-      ...roadmaps.map((r) => ({ scope: `roadmap:${r.id}`, title: r.title, kind: 'Roadmap', projects: r.projects })),
-      ...distros.map((d) => ({ scope: `distro:${d.id}`, title: d.name, kind: 'Linux', projects: d.projects })),
+      ...tracks.map((t) => ({ scope: `track:${t.id}`, title: t.title, kind: 'Track' as const, projects: t.projects })),
+      ...languages.map((l) => ({ scope: `lang:${l.id}`, title: l.name, kind: 'Language' as const, projects: l.projects })),
+      ...roadmaps.map((r) => ({ scope: `roadmap:${r.id}`, title: r.title, kind: 'Roadmap' as const, projects: r.projects })),
+      ...distros.map((d) => ({ scope: `distro:${d.id}`, title: d.name, kind: 'Linux' as const, projects: d.projects })),
     ],
     [],
   )
-  const [kind, setKind] = useState('Track')
+
+  const paramSource = params.get('source') ?? ''
+  const matchedSource = sources.find((s) => s.scope === paramSource)
+
+  const [kind, setKind] = useState<Source['kind']>(matchedSource?.kind ?? 'Track')
   const [level, setLevel] = useState<Level | 'all'>('all')
-  const [src, setSrc] = useState<string>('')
+  const [src, setSrc] = useState<string>(matchedSource?.scope ?? '')
+  const [q, setQ] = useState('')
+  const [prevParamSource, setPrevParamSource] = useState(paramSource)
+  if (paramSource !== prevParamSource) {
+    setPrevParamSource(paramSource)
+    if (matchedSource) {
+      setKind(matchedSource.kind)
+      setSrc(matchedSource.scope)
+      setLevel('all')
+      setQ('')
+    }
+  }
+
+  useEffect(() => {
+    if (!hash) return
+    const id = hash.slice(1)
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+  }, [hash, src])
+
+  const dq = q.trim().toLowerCase()
   const visible = sources.filter((s) => s.kind === kind)
   const current = visible.find((s) => s.scope === src) ?? visible[0]
-  const filtered = current ? current.projects.filter((p) => level === 'all' || p.level === level) : []
   const total = sources.reduce((n, s) => n + s.projects.length, 0)
+  const solderedProjects = Object.keys(done).filter((k) => k.startsWith('project:')).length
+
+  const searchMatches = useMemo(() => {
+    if (!dq) return []
+    const out: { scope: string; sourceTitle: string; project: ProjectIdea }[] = []
+    for (const s of sources) {
+      for (const p of s.projects) {
+        if (level !== 'all' && p.level !== level) continue
+        if ([p.title, p.pitch, s.title, ...p.skills, ...(p.parts ?? [])].join(' ').toLowerCase().includes(dq)) {
+          out.push({ scope: s.scope, sourceTitle: s.title, project: p })
+        }
+      }
+    }
+    return out.slice(0, 80)
+  }, [dq, level, sources])
+
+  const filtered = current ? current.projects.filter((p) => level === 'all' || p.level === level) : []
+
+  const pickSource = (scope: string) => {
+    setSrc(scope)
+    setParams({ source: scope }, { replace: true })
+  }
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <PageHeader title="Projects" lede={`${total} project ideas, from weekend builds to portfolio pieces. Pick something one step past what feels comfortable.`} />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div role="group" aria-label="Source" className="flex flex-wrap gap-1">
-          {['Track', 'Language', 'Roadmap', 'Linux'].map((k) => (
-            <button key={k} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); setSrc('') }} className={cn('rounded-[4px] px-3 py-1 text-sm', kind === k ? 'bg-copper text-mask' : 'text-silk-dim hover:text-silk')}>
-              {k === 'Track' ? 'Tracks' : k === 'Linux' ? 'Linux distros' : `${k}s`}
+      <PageHeader
+        title="Projects"
+        lede={`${total} project ideas, from weekend builds to portfolio pieces. Pick something one step past what feels comfortable.`}
+        aside={
+          <div className="min-w-[190px] rounded-[4px] border border-line bg-mask-sunken/70 px-3.5 py-2">
+            <LegendRow label="catalog" value={total} />
+            <LegendRow label="built" value={solderedProjects} />
+          </div>
+        }
+      />
+
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <label className="relative min-w-[230px] flex-1 max-w-sm">
+          <span className="sr-only">Search all projects</span>
+          <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search all projects, skills, or parts"
+            className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+          />
+          {q && (
+            <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-silk-dim hover:text-silk">
+              <X className="size-3.5" aria-hidden />
             </button>
-          ))}
-        </div>
+          )}
+        </label>
+
+        {!dq && (
+          <div role="group" aria-label="Source" className="flex flex-wrap gap-1">
+            {(['Track', 'Language', 'Roadmap', 'Linux'] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={kind === k}
+                onClick={() => {
+                  setKind(k)
+                  setSrc('')
+                  setParams({}, { replace: true })
+                }}
+                className={cn('rounded-[4px] px-3 py-1 text-sm', kind === k ? 'bg-copper text-mask' : 'text-silk-dim hover:text-silk')}
+              >
+                {k === 'Track' ? 'Tracks' : k === 'Linux' ? 'Linux distros' : `${k}s`}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div role="group" aria-label="Level" className="flex flex-wrap gap-1">
           {(['all', 'foundation', 'core', 'advanced', 'expert'] as const).map((l) => (
-            <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)} className={cn('rounded-[4px] border px-3 py-1 text-sm capitalize', level === l ? 'border-copper text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}>
+            <button
+              key={l}
+              type="button"
+              aria-pressed={level === l}
+              onClick={() => setLevel(l)}
+              className={cn('rounded-[4px] border px-3 py-1 text-sm capitalize', level === l ? 'border-copper bg-copper/12 text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}
+            >
               {l === 'all' ? 'Any level' : l}
             </button>
           ))}
         </div>
       </div>
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <ul className="flex flex-wrap gap-1 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto lg:border-l lg:border-line lg:pl-2">
-          {visible.map((s) => (
-            <li key={s.scope}>
-              <button type="button" aria-pressed={current?.scope === s.scope} onClick={() => setSrc(s.scope)} className={cn('relative w-full rounded-[3px] px-2.5 py-1 text-left text-[15px]', current?.scope === s.scope ? 'bg-mask-raised text-silk before:absolute before:-left-2.5 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:rounded-full before:bg-copper' : 'text-silk-dim hover:text-silk')}>
-                {s.title} <span className="text-silk-dim">({s.projects.length})</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div className="min-w-0">
-          {current ? (
-            <>
-              <SectionRule title={current.title} note={filtered.length + ' projects'} />
-              <ProjectList scope={current.scope} projects={filtered} />
-            </>
+
+      {dq ? (
+        <div className="mt-8">
+          <SectionRule title={`Matches for “${q.trim()}”`} note={`${searchMatches.length}${searchMatches.length === 80 ? '+' : ''} projects`} />
+          {searchMatches.length === 0 ? (
+            <p className="text-silk-dim">Nothing matches “{q.trim()}”. Try a language, skill, or hardware part.</p>
           ) : (
-            <p className="text-silk-dim">Nothing here yet.</p>
+            <div className="space-y-8">
+              {[...new Map(searchMatches.map((m) => [m.scope, m.sourceTitle])).entries()].map(([scope, sourceTitle]) => (
+                <section key={scope}>
+                  <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.08em] text-copper">{sourceTitle}</h3>
+                  <ProjectList
+                    scope={scope}
+                    projects={searchMatches.filter((m) => m.scope === scope).map((m) => m.project)}
+                  />
+                </section>
+              ))}
+            </div>
           )}
         </div>
-      </div>
+      ) : (
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <ul className="flex flex-wrap gap-1 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto lg:border-l lg:border-line lg:pl-2">
+            {visible.map((s) => (
+              <li key={s.scope}>
+                <button
+                  type="button"
+                  aria-pressed={current?.scope === s.scope}
+                  onClick={() => pickSource(s.scope)}
+                  className={cn(
+                    'relative w-full rounded-[3px] px-2.5 py-1 text-left text-[15px]',
+                    current?.scope === s.scope
+                      ? 'bg-mask-raised text-silk before:absolute before:-left-2.5 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:rounded-full before:bg-copper'
+                      : 'text-silk-dim hover:text-silk',
+                  )}
+                >
+                  {s.title} <span className="text-silk-dim">({s.projects.length})</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="min-w-0">
+            {current ? (
+              <>
+                <SectionRule title={current.title} note={`${filtered.length} projects`} />
+                <ProjectList scope={current.scope} projects={filtered} />
+              </>
+            ) : (
+              <p className="text-silk-dim">Nothing here yet.</p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

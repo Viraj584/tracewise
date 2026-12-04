@@ -1,5 +1,6 @@
 import type React from 'react'
 import { AlertTriangle, CalendarClock, Flag, Target } from 'lucide-react'
+import { Link } from 'react-router'
 import { criterionKey } from '@/content/guides'
 import type { SubjectGuide } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
@@ -19,7 +20,19 @@ export interface PathStage {
  * The whole route from zero to expert on one screen: how to work, the stages as a timeline with hours and progress,
  * what expert means for this subject, and where people get stuck.
  */
-export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectGuide; scope: string; stages: PathStage[]; children?: React.ReactNode }) {
+export function ExpertPath({
+  guide,
+  scope,
+  stages,
+  onJumpStage,
+  children,
+}: {
+  guide: SubjectGuide
+  scope: string
+  stages: PathStage[]
+  onJumpStage?: (stageIdx: number) => void
+  children?: React.ReactNode
+}) {
   const done = useProgress((s) => s.done)
   const crit = (i: number) => {
     const g = guide.stages[i]
@@ -74,7 +87,19 @@ export function ExpertPath({ guide, scope, stages, children }: { guide: SubjectG
                 </span>
                 <div className="min-w-0 flex-1 rounded-[6px] border border-line bg-mask-raised/50 p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    {s?.href ? (
+                    {onJumpStage ? (
+                      <button
+                        type="button"
+                        onClick={() => onJumpStage(i)}
+                        className="text-left font-display text-[20px] font-[700] [font-stretch:86%] hover:text-copper-bright"
+                      >
+                        {s?.title ?? `Stage ${i + 1}`}
+                      </button>
+                    ) : s?.href?.startsWith('/') ? (
+                      <Link to={s.href} className="font-display text-[20px] font-[700] [font-stretch:86%] hover:text-copper-bright">
+                        {s.title}
+                      </Link>
+                    ) : s?.href ? (
                       <a href={s.href} className="font-display text-[20px] font-[700] [font-stretch:86%] hover:text-copper-bright">
                         {s.title}
                       </a>

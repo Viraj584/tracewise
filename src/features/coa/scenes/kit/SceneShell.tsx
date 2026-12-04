@@ -8,7 +8,8 @@ import {
   type ReactNode,
 } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
+import * as THREE from 'three'
+import { ChevronLeft, ChevronRight, Move3d, Pause, Play, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CameraRig, type Vec3 } from './CameraRig'
 import { HardwareLighting } from './lighting'
@@ -226,7 +227,12 @@ export function SceneShell({
               near: 0.1,
               far: 120,
             }}
-            gl={{ antialias: true, powerPreference: 'high-performance' }}
+            gl={{
+              antialias: true,
+              powerPreference: 'high-performance',
+              toneMapping: THREE.ACESFilmicToneMapping,
+              toneMappingExposure: 1.04,
+            }}
           >
             <HardwareLighting theme={theme} shadowScale={shadowScale} shadowY={shadowY} />
             <CameraRig
@@ -248,18 +254,35 @@ export function SceneShell({
           </Canvas>
         </WebglErrorBoundary>
 
-        {/* Subtle reset-view control in top-right corner */}
-        {!compact && (
-          <button
-            type="button"
-            onClick={resetCamera}
-            aria-label="Reset camera to current step view"
-            title="Reset camera view"
-            className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask-raised/90 px-2.5 py-1 text-xs font-medium text-silk-dim backdrop-blur-xs transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright"
-          >
-            <RotateCcw className="size-3.5" aria-hidden />
-            <span>Reframe</span>
-          </button>
+        {/* Top-left interactive 3D orbit telemetry badge */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask-raised/85 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.07em] text-silk-dim backdrop-blur-xs"
+        >
+          <Move3d className="size-3.5 text-copper-bright" />
+          <span>3D · Drag to orbit · Scroll to zoom</span>
+        </div>
+
+        {/* Reset-view control in top-right corner (always reachable) */}
+        <button
+          type="button"
+          onClick={resetCamera}
+          aria-label="Reset camera to current step view"
+          title="Reset camera view"
+          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask-raised/90 px-2.5 py-1 text-xs font-medium text-silk-dim backdrop-blur-xs transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright"
+        >
+          <RotateCcw className="size-3.5" aria-hidden />
+          <span>Reframe</span>
+        </button>
+
+        {/* Bottom copper step progress trace */}
+        {steps.length > 1 && (
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-line/50">
+            <div
+              className="h-full bg-copper-bright transition-[width] duration-500 ease-out"
+              style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
+            />
+          </div>
         )}
       </div>
 

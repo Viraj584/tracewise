@@ -1,5 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { Check, ChevronDown, Copy, Search } from 'lucide-react'
+import { useSearchParams } from 'react-router'
+import { Check, ChevronDown, Copy, Search, X } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
 import { repoData, type RepoSection } from '@/content/repos'
 import type { RepoEntry } from '@/content/schema'
@@ -15,7 +16,18 @@ const GROUPS: { id: RepoSection['group']; label: string; tag: string; lede: stri
 
 export default function ReposPage() {
   const { sections, repos } = repoData
-  const [q, setQ] = useState('')
+  const [params, setParams] = useSearchParams()
+  const urlQ = params.get('q') ?? ''
+  const [q, setQ] = useState(urlQ)
+  const [prevUrlQ, setPrevUrlQ] = useState(urlQ)
+  if (urlQ !== prevUrlQ) {
+    setPrevUrlQ(urlQ)
+    setQ(urlQ)
+  }
+  const updateQ = (next: string) => {
+    setQ(next)
+    setParams(next.trim() ? { q: next } : {}, { replace: true })
+  }
   const dq = useDeferredValue(q.trim().toLowerCase())
   const match = useMemo(
     () => (r: RepoEntry) => !dq || [r.repo, r.name, r.what, r.bestFor, ...(r.highlights ?? [])].join(' ').toLowerCase().includes(dq),
@@ -39,10 +51,20 @@ export default function ReposPage() {
             <Search aria-hidden className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" />
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => updateQ(e.target.value)}
               placeholder="Filter, e.g. mcp, rust, interview"
-              className="w-full rounded-[6px] border border-line bg-mask-sunken py-2 pl-9 pr-3 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
+              className="w-full rounded-[6px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
             />
+            {q && (
+              <button
+                type="button"
+                aria-label="Clear repository filter"
+                onClick={() => updateQ('')}
+                className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-[3px] text-silk-dim hover:text-silk"
+              >
+                <X className="size-3.5" aria-hidden />
+              </button>
+            )}
           </label>
           <nav aria-label="Sections" className="mt-2 lg:mt-5">
             {GROUPS.map((g) => {
@@ -107,10 +129,29 @@ export default function ReposPage() {
 
 function RepoCard({ r }: { r: RepoEntry }) {
   const [owner] = r.repo.split('/')
+  const [imgFailed, setImgFailed] = useState(false)
+  const initials = owner.slice(0, 2).toUpperCase()
   return (
-    <li className="flex flex-col rounded-[8px] border border-line bg-mask-raised/50">
+    <li className="chip-card flex flex-col rounded-[6px] border border-line bg-mask-raised/55 transition-colors hover:border-copper/60">
       <div className="flex gap-3 p-4 pb-3">
-        <img src={`https://github.com/${owner}.png?size=80`} alt="" loading="lazy" width={36} height={36} className="size-9 shrink-0 rounded-[6px] border border-line bg-mask-sunken" />
+        {imgFailed ? (
+          <span
+            aria-hidden
+            className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-chip-edge bg-chip font-mono text-[12px] font-semibold text-copper-bright"
+          >
+            {initials}
+          </span>
+        ) : (
+          <img
+            src={`https://github.com/${owner}.png?size=80`}
+            alt=""
+            loading="lazy"
+            width={36}
+            height={36}
+            onError={() => setImgFailed(true)}
+            className="size-9 shrink-0 rounded-[5px] border border-line bg-mask-sunken"
+          />
+        )}
         <div className="min-w-0 flex-1">
           <a href={`https://github.com/${r.repo}`} target="_blank" rel="noreferrer" className="group block">
             <span className="block truncate font-display text-[19px] font-[700] leading-tight [font-stretch:86%] group-hover:text-copper-bright">{r.name}</span>

@@ -130,10 +130,10 @@ export function MachineShowcase() {
               <TabsTrigger
                 key={e.id}
                 value={e.id}
-                className="group mb-0 shrink-0 rounded-[4px] border border-line bg-mask-sunken px-3 py-2 text-left text-silk-dim data-[state=active]:border-copper data-[state=active]:bg-mask-raised data-[state=active]:text-silk lg:w-full"
+                className="group mb-0 shrink-0 rounded-[4px] border border-line bg-mask-sunken px-3 py-2 text-left text-silk-dim data-[state=active]:border-copper data-[state=active]:bg-mask-raised data-[state=active]:text-silk lg:w-full lg:whitespace-normal"
               >
                 <span className="block text-[14.5px] font-semibold">{e.tab}</span>
-                <span className="hidden text-[12.5px] text-silk-dim lg:block">{e.question}</span>
+                <span className="hidden text-[12.5px] leading-snug text-silk-dim lg:mt-0.5 lg:block">{e.question}</span>
               </TabsTrigger>
             ))}
           </TabsList>

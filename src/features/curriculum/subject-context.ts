@@ -1,6 +1,18 @@
 import { createContext, useContext } from 'react'
-import type { SubjectGuide } from '@/content/schema'
+import type { Resource, SubjectGuide } from '@/content/schema'
 
-/** Subject context for lesson-level search links and stage guides. */
-export const SubjectCtx = createContext<{ name: string; docsUrl?: string; guide: SubjectGuide | null }>({ name: '', guide: null })
+/** Subject context for lesson-level verified official resources and stage guides. */
+export const SubjectCtx = createContext<{
+  scope: string
+  name: string
+  docsUrl?: string
+  guide: SubjectGuide | null
+  resources: Resource[]
+}>({
+  scope: '',
+  name: '',
+  guide: null,
+  resources: [],
+})
+
 export const useSubject = () => useContext(SubjectCtx)

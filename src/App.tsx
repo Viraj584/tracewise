@@ -10,6 +10,7 @@ const TrackPage = lazy(() => import('./features/pages/TrackPage'))
 const DistroPage = lazy(() => import('./features/pages/DistroPage'))
 const RoadmapsPage = lazy(() => import('./features/pages/RoadmapsPage'))
 const RoadmapPage = lazy(() => import('./features/pages/RoadmapPage'))
+const RoadmapNodePage = lazy(() => import('./features/pages/RoadmapNodePage'))
 const LibraryPage = lazy(() => import('./features/pages/LibraryPage'))
 const CertificationsPage = lazy(() => import('./features/pages/CertificationsPage'))
 const ProjectsPage = lazy(() => import('./features/pages/ProjectsPage'))
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
       { path: 'repos', element: page(<ReposPage />) },
       { path: 'roadmaps', element: page(<RoadmapsPage />) },
       { path: 'roadmaps/:id', element: page(<RoadmapPage />) },
+      { path: 'roadmaps/:id/:nodeId', element: page(<RoadmapNodePage />) },
       { path: 'library', element: page(<LibraryPage />) },
       { path: 'certifications', element: page(<CertificationsPage />) },
       { path: 'projects', element: page(<ProjectsPage />) },

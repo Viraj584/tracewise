@@ -15,9 +15,19 @@ export function SolderPad({ id, label, className }: { id: string; label: string;
       aria-checked={done}
       aria-label={done ? `Mark "${label}" as not done` : `Mark "${label}" as done`}
       onClick={() => toggle(id)}
-      className={cn('relative grid size-6 shrink-0 place-items-center rounded-full', className)}
+      className={cn(
+        'group/pad relative grid size-6 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90',
+        className,
+      )}
     >
-      <span className="absolute inset-0 rounded-full border-2 border-copper" />
+      <span
+        className={cn(
+          'absolute inset-0 rounded-full border-2 transition-colors duration-200',
+          done
+            ? 'border-tin/80 shadow-[0_0_0_2px_var(--copper-soft)]'
+            : 'border-copper group-hover/pad:border-copper-bright group-hover/pad:shadow-[0_0_8px_var(--copper-glow)]',
+        )}
+      />
       {/* plain CSS transition: dozens of these render per page, so no per-pad animation component */}
       <span
         className={cn(

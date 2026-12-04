@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Shell } from './app/Shell'
 import HomePage from './features/board/HomePage'
 import NotFound from './features/pages/NotFound'
@@ -68,5 +69,10 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <RouterProvider router={router} />
+      <SpeedInsights />
+    </>
+  )
 }

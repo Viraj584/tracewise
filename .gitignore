@@ -3,3 +3,9 @@ dist
 .design-skills
 tasks/logs/
 .vercel
+.one-brain/
+**/__pycache__/
+*.pyc
+*.db
+*.db-*
+

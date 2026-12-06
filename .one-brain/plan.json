@@ -1,0 +1,59 @@
+{
+  "goal": "Build a practical Stack Atlas alongside Tracewise, preserving existing application. Host integrates mobile lab and documentation.",
+  "tasks": [
+    {
+      "id": "catalog",
+      "agent": "hermes",
+      "kind": "architecture",
+      "file_scope": [
+        "stack-atlas/CATALOG.md"
+      ],
+      "prompt": "Host writes scenario-based stack selection catalog and learning path.",
+      "mode": "write",
+      "depends_on": [],
+      "ui_forge": false,
+      "timeout_seconds": 420
+    },
+    {
+      "id": "site",
+      "agent": "agy",
+      "kind": "frontend",
+      "file_scope": [
+        "stack-atlas/site/"
+      ],
+      "prompt": "Build a standalone accessible no-dependency static website lab: a field notebook of study topics with working browser-local saved bookmarks. Use mandatory ui-forge with design-contract.md, preflight and visual checks. Include README comparing static website vs browser app and an exercise. All deliverables only under stack-atlas/site/.",
+      "mode": "write",
+      "depends_on": [],
+      "ui_forge": true,
+      "timeout_seconds": 420
+    },
+    {
+      "id": "api",
+      "agent": "opencode",
+      "kind": "implement",
+      "file_scope": [
+        "stack-atlas/api/"
+      ],
+      "prompt": "Build a small Python stdlib HTTP JSON study notes API backed by SQLite under stack-atlas/api/ only. Loopback only, validated bounded POST and GET /notes, SQL parameters, setup and curl examples and integration unittests. Test first. No git or deployment.",
+      "mode": "write",
+      "depends_on": [],
+      "ui_forge": false,
+      "timeout_seconds": 420
+    },
+    {
+      "id": "audit",
+      "agent": "cursor",
+      "kind": "audit",
+      "file_scope": [],
+      "prompt": "Read-only review of stack-atlas and its learning materials. Flag correctness, missing files and documentation mismatches. Do not edit or publish.",
+      "mode": "read",
+      "depends_on": [
+        "catalog",
+        "site",
+        "api"
+      ],
+      "ui_forge": false,
+      "timeout_seconds": 420
+    }
+  ]
+}

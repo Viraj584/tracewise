@@ -2,6 +2,10 @@
 
 An offline-first computer engineering study atlas designed as a **printed circuit board**. Every core domain is an IC package placed on the board, copper traces wire prerequisite learning order, and completed lessons, nodes, algorithms, projects, and exit criteria solder its pins.
 
+## Learn to choose a tech stack
+
+[Start the Stack Atlas](stack-atlas/README.md): compare architecture choices, then run the website, HTTP API, database, and Android labs independently.
+
 ## What is inside
 
 - **Interactive Study PCB & 3D Silicon Die (`/`)**: 16 wired subject chips from power rail `J1` through Architecture, Languages, Linux, Hardware, Algorithms, Systems, Cloud, DevOps, Security, and AI, plus 5 PCIe-style gold-finger edge banks (`Library`, `Certifications`, `Projects`, `Repositories`, `Visual Lab`) and live signal-probe telemetry.

@@ -4,7 +4,8 @@ An offline-first computer engineering study atlas designed as a **printed circui
 
 ## Learn to choose a tech stack
 
-[Start the Stack Atlas](stack-atlas/README.md): compare architecture choices, then run the website, HTTP API, database, and Android labs independently.
+- **Interactive Tech Stack Atlas (`/stacks`)**: Explore **36 curated production tech stack combinations** across 8 domains (Websites & 3D, Full-Stack Web Apps, Android & Cross-Platform Mobile, Backend Servers & APIs, Databases & Data Layers, Servers/DevOps/Infra, Realtime/Queues/AI, and Desktop/IoT) with a 5-question Decision Wizard, Side-by-Side Comparator, 45° PCB signal-flow schematics, compatibility/anti-pattern rules, starter CLI commands, and folder blueprints.
+- **Hands-On Stack Atlas Labs ([stack-atlas/README.md](stack-atlas/README.md))**: Read the [Master Catalog](stack-atlas/CATALOG.md) and [Starter Blueprints](stack-atlas/BLUEPRINTS.md), then run all **7 verified local labs** independently (`site/`, `data/`, `api/`, `web-app/`, `android/`, `node-api/`, and `infra/`).
 
 ## What is inside
 

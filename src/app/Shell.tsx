@@ -13,6 +13,7 @@ import { ThemeSwitcher } from './ThemeSwitcher'
 const PRIMARY_NAV = [
   { to: '/languages', label: 'Languages' },
   { to: '/roadmaps', label: 'Roadmaps' },
+  { to: '/stacks', label: 'Stacks' },
   { to: '/coa', label: 'Architecture' },
   { to: '/dsa/algorithms', label: 'Algorithms' },
   { to: '/linux', label: 'Linux' },
@@ -44,6 +45,7 @@ const MOBILE_NAV = [
 const CHORD_ROUTES: Record<string, string> = {
   h: '/',
   r: '/roadmaps',
+  s: '/stacks',
   a: '/dsa/algorithms',
   l: '/coa/lab',
   n: '/notes',
@@ -118,6 +120,7 @@ export function Shell() {
       if (segs[0] === 'notes') return ['Notes & Bookmarks Vault · Tracewise', 'Search across all your personal study notes, bookmarks, and proof-of-work logs, and export as Markdown.']
       if (segs[0] === 'portfolio') return ['Proof-of-Work Portfolio · Tracewise', 'Auto-assembled engineering portfolio of completed roadmaps, GitHub repositories, certifications, and study hours.']
       if (segs[0] === 'drills') return ['Timed Mock Drills · Tracewise', 'Timed self-graded technical interview and engineering readiness drills linked to spaced repetition.']
+      if (segs[0] === 'stacks') return ['Tech Stack Atlas · Tracewise', 'Interactive guide to 36 production tech stack combinations across websites, web apps, Android/mobile, backend servers, databases, DevOps, realtime/AI, and desktop/IoT.']
       return [`${nice(segs[0])} · Tracewise`, 'Offline-first computer engineering study atlas with structured curricula, projects, and verified resources.']
     }
     const [title, desc] = routeMeta()

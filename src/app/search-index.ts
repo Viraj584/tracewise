@@ -1,6 +1,7 @@
 import { books, certifications, distros, loadAllLanguages, loadAllRoadmaps, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
+import { STACK_BLUEPRINTS } from '@/content/stacks'
 import { chapters } from '@/features/coa/guide'
 import { labs } from '@/features/coa/lab/catalog'
 
@@ -34,6 +35,7 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
     { title: 'Visual lab', kind: 'Page', href: '/lab/visuals' },
     { title: 'Algorithm atlas', kind: 'Page', href: '/dsa/algorithms' },
     { title: 'Repositories', kind: 'Page', href: '/repos' },
+    { title: 'Tech Stack Atlas', kind: 'Page', href: '/stacks', hint: '36 stacks for websites, web apps, Android, backends, databases, servers & AI' },
   ]
   for (const c of chapters) {
     items.push({ title: c.title, kind: 'COA chapter', href: `/coa/${c.id}`, hint: c.summary })
@@ -102,5 +104,12 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
   for (const a of ALGORITHMS) items.push({ title: a.name, kind: 'Algorithm', href: `/dsa/algorithms/${a.id}`, hint: a.category })
   for (const r of repoData.repos)
     items.push({ title: r.name, kind: 'Repository', href: `/repos?q=${encodeURIComponent(r.repo)}`, hint: r.repo })
+  for (const s of STACK_BLUEPRINTS)
+    items.push({
+      title: `${s.refCode} · ${s.name}`,
+      kind: `Stack · ${s.category}`,
+      href: `/stacks?stack=${encodeURIComponent(s.id)}`,
+      hint: s.pipeline,
+    })
   return [...items, ...extra]
 }

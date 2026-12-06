@@ -1,0 +1,7 @@
+# Runtime dependencies for the reference Python service.
+#
+# The lab deliberately uses only the standard library so the image builds
+# without reaching a package index. Pin production dependencies here, for
+# example:
+# uvicorn==0.34.0
+# fastapi==0.115.6

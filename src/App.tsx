@@ -23,6 +23,7 @@ const NotesVaultPage = lazy(() => import('./features/study/NotesVaultPage'))
 const PortfolioPage = lazy(() => import('./features/study/PortfolioPage'))
 const MockDrillsPage = lazy(() => import('./features/study/MockDrillsPage'))
 const ReposPage = lazy(() => import('./features/repos/ReposPage'))
+const StacksPage = lazy(() => import('./features/stacks/StacksPage'))
 
 // Agent-owned modules are picked up if present.
 const coa = Object.values(import.meta.glob<{ coaRoutes?: RouteObject[] }>('./features/coa/index.ts', { eager: true }))[0]
@@ -56,6 +57,7 @@ const router = createBrowserRouter([
       { path: 'portfolio', element: page(<PortfolioPage />) },
       { path: 'drills', element: page(<MockDrillsPage />) },
       { path: 'repos', element: page(<ReposPage />) },
+      { path: 'stacks', element: page(<StacksPage />) },
       { path: 'roadmaps', element: page(<RoadmapsPage />) },
       { path: 'roadmaps/:id', element: page(<RoadmapPage />) },
       { path: 'roadmaps/:id/:nodeId', element: page(<RoadmapNodePage />) },

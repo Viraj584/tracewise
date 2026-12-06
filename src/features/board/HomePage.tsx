@@ -1,10 +1,11 @@
-import { ArrowRight, BookMarked, Cpu, FolderGit2, Layers, Orbit, Sparkles } from 'lucide-react'
+import { ArrowRight, BookMarked, Cpu, FolderGit2, Layers, Orbit, Server, Sparkles } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router'
 import { BoardPanel, LegendRow, SectionRule } from '@/components/ui/board'
 import { languageCatalog, roadmapCatalog } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
+import { STACK_BLUEPRINTS } from '@/content/stacks'
 import { resolveProgressKey, useProgress } from '@/lib/progress'
 import { useTheme } from '@/lib/theme'
 import { Board, type ChipProbe } from './Board'
@@ -54,6 +55,14 @@ const QUICK_CIRCUITS = [
     to: '/repos',
     icon: FolderGit2,
   },
+  {
+    ref: 'S01',
+    title: 'Tech Stack Atlas',
+    stat: `${STACK_BLUEPRINTS.length} stacks · 8 domains`,
+    desc: 'Decision wizard, side-by-side comparator, signal-flow schematics, and 7 runnable labs.',
+    to: '/stacks',
+    icon: Server,
+  },
 ]
 
 export default function HomePage() {
@@ -102,6 +111,12 @@ export default function HomePage() {
                 className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-line-strong bg-mask-sunken/80 px-3.5 py-2 text-[14px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
               >
                 Hardware Lab
+              </Link>
+              <Link
+                to="/stacks"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-copper/60 bg-copper-soft px-3.5 py-2 text-[14px] font-semibold text-copper-bright transition-colors hover:bg-copper hover:text-mask"
+              >
+                Stack Atlas ({STACK_BLUEPRINTS.length})
               </Link>
             </div>
           </div>

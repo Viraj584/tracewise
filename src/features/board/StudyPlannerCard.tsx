@@ -106,7 +106,7 @@ export function StudyPlannerSection() {
         note="Pin a target roadmap with your custom daily or weekly pace, and review soldered topics before they fade"
       />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         {/* Pinned Roadmap + Next Unlocked Step */}
         <BoardPanel className="p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -351,7 +351,7 @@ export function StudyPlannerSection() {
           </div>
 
           {dueItems.length === 0 ? (
-            <div className="mt-4 flex flex-1 flex-col justify-between gap-3 rounded-[5px] border border-line bg-mask-sunken/50 p-4 text-[14px] text-silk-dim">
+            <div className="mt-4 flex flex-col gap-3.5 rounded-[5px] border border-line bg-mask-sunken/50 p-4 text-[14px] text-silk-dim">
               <p className="leading-relaxed">
                 Whenever you solder a lesson, algorithm, or roadmap node, Tracewise automatically schedules it for recall checks at{' '}
                 <strong className="text-silk">3 days</strong>, <strong className="text-silk">7 days</strong>, <strong className="text-silk">21 days</strong>, and{' '}
@@ -362,6 +362,20 @@ export function StudyPlannerSection() {
                 {Object.keys(done).length === 0
                   ? 'Solder your first lesson or roadmap node to start your recall schedule.'
                   : `${Object.keys(done).length} soldered pads are tracked and currently within retention window.`}
+              </div>
+              <div className="flex flex-wrap gap-2 border-t border-line/70 pt-3 font-mono text-[12px]">
+                <Link
+                  to="/drills"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask px-2.5 py-1 text-silk hover:border-copper hover:text-copper-bright"
+                >
+                  Timed Mock Drills <ArrowRight className="size-3" aria-hidden />
+                </Link>
+                <Link
+                  to="/dsa/practice"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-line bg-mask px-2.5 py-1 text-silk-dim hover:border-copper hover:text-silk"
+                >
+                  DSA &amp; LeetCode Hub
+                </Link>
               </div>
             </div>
           ) : (

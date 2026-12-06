@@ -51,7 +51,7 @@ export default function AlgorithmPage() {
 
   return (
     <article className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <nav aria-label="Breadcrumb" className="pt-8 text-[14px] text-silk-dim">
+      <nav aria-label="Breadcrumb" className="pt-5 text-[14px] text-silk-dim">
         <Link to="/dsa" className="hover:text-silk">DSA</Link>
         <span className="mx-2">/</span>
         <Link to="/dsa/algorithms" className="hover:text-silk">Algorithm atlas</Link>
@@ -59,7 +59,7 @@ export default function AlgorithmPage() {
         <Link to={`/dsa/algorithms#cat-${cat.id}`} className="hover:text-silk">{cat.label}</Link>
       </nav>
 
-      <header className="flex flex-wrap items-end justify-between gap-6 pb-8 pt-4">
+      <header className="flex flex-wrap items-end justify-between gap-5 pb-5 pt-3">
         <div className="max-w-[70ch]">
           <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-[750] tracking-[-0.02em] [font-stretch:80%]">{meta.name}</h1>
           {d && <p className="mt-3 text-[18px] text-silk-dim">{d.summary}</p>}

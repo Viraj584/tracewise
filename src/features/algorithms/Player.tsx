@@ -280,7 +280,7 @@ function Playback({ id, trace }: { id: string; trace: Trace }) {
               )}
               aria-hidden
             />
-            <span className="truncate">{trace.input}</span>
+            <span className="leading-snug sm:truncate">{trace.input}</span>
           </span>
           <span className="flex shrink-0 items-center gap-3 text-silk-dim tabular-nums">
             <span className="hidden rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 text-[10.5px] uppercase tracking-[0.06em] sm:inline">
@@ -293,7 +293,7 @@ function Playback({ id, trace }: { id: string; trace: Trace }) {
         </div>
 
         {/* Animated Workbench Canvas with subtle PCB drill grid */}
-        <div className="relative min-h-[340px] flex-1 overflow-x-auto px-4 pb-8 pt-9 sm:px-6">
+        <div className="relative min-h-[285px] flex-1 overflow-x-auto px-4 pb-5 pt-6 sm:px-6">
           <div aria-hidden className="board-drill pointer-events-none absolute inset-0 opacity-85" />
           <div className="relative">
             <Stage frame={f} />
@@ -402,12 +402,12 @@ function Playback({ id, trace }: { id: string; trace: Trace }) {
                     type="button"
                     onClick={() => jumpToLine(k)}
                     className={cn(
-                      'relative block w-full whitespace-pre-wrap break-words py-px pl-11 pr-4 text-left -indent-7 transition-colors hover:bg-mask-raised/50',
+                      'relative grid w-full grid-cols-[24px_minmax(0,1fr)] items-baseline gap-2.5 px-3 py-0.5 text-left transition-colors hover:bg-mask-raised/50',
                       active ? 'font-semibold text-copper-bright' : 'text-silk-dim hover:text-silk',
                     )}
                   >
-                    <span className="mr-3 inline-block w-4 indent-0 text-right text-silk-dim/50">{k + 1}</span>
-                    {l}
+                    <span className="select-none text-right text-silk-dim/55 tabular-nums">{k + 1}</span>
+                    <span className="whitespace-pre-wrap break-words">{l}</span>
                   </button>
                 ) : (
                   <span className="block py-1" aria-hidden />

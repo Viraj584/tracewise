@@ -117,9 +117,9 @@ export default function AlgorithmsPage() {
           className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper/45 bg-mask-raised/65 p-4 hover:border-copper"
         >
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">Interactive PCB grid</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">BFS · DFS · Dijkstra · A*</p>
             <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] group-hover:text-copper-bright">
-              Pathfinding Grid (BFS · DFS · Dijkstra · A*)
+              Interactive Pathfinding Grid
             </h2>
             <p className="mt-1 text-[13.5px] text-silk-dim">
               Paint walls and weighted terrain, move Start/Goal pins, and benchmark all 4 pathfinders live.
@@ -197,8 +197,8 @@ export default function AlgorithmsPage() {
 
       {/* catalogue */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
-        <nav aria-label="Categories" className="sticky top-14 z-10 -mx-4 border-b border-line bg-mask/90 px-4 backdrop-blur lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
-          <ol className="flex gap-1 overflow-x-auto py-2 lg:flex-col lg:py-0">
+        <nav aria-label="Categories" className="sticky top-14 z-20 -mx-4 border-b border-line bg-mask px-4 lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0">
+          <ol className="no-scrollbar flex gap-1 overflow-x-auto py-2 lg:flex-col lg:py-0">
             {ALGO_CATEGORIES.map((c) => {
               const list = ALGORITHMS.filter((a) => a.category === c.id)
               const n = list.filter((a) => isDone(a.id)).length

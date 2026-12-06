@@ -34,8 +34,8 @@ export default function RoadmapsPage() {
         lede={`${roadmapCatalog.length} routed paths to a role. Each one is a set of skills wired in the order to learn them, with projects, books and certifications along the way.`}
       />
 
-      <nav aria-label="Roadmap domains" className="sticky top-14 z-10 -mx-4 mb-8 border-b border-line bg-mask/90 px-4 backdrop-blur md:-mx-8 md:px-8">
-        <ol className="flex gap-1 overflow-x-auto py-2">
+      <nav aria-label="Roadmap domains" className="sticky top-14 z-20 -mx-4 mb-8 border-b border-line bg-mask px-4 md:-mx-8 md:px-8">
+        <ol className="no-scrollbar flex gap-1 overflow-x-auto py-2">
           {groups.map((g) => (
             <li key={g.id} className="shrink-0">
               <a

@@ -78,30 +78,30 @@ export default function HomePage() {
             <p className="mt-3.5 max-w-[54ch] text-silk-dim">
               Start at J1 and follow the copper. Each chip is a subject whose pins solder as you finish lessons, projects, and algorithms—so your entire CS & hardware path lives on one board.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2">
               <Link
                 to="/coa"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-copper px-4 py-2 text-[14.5px] font-semibold text-mask transition-colors hover:bg-copper-bright"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-copper px-3.5 py-2 text-[14px] font-semibold text-mask transition-colors hover:bg-copper-bright"
               >
-                Start at Architecture <ArrowRight className="size-4" aria-hidden />
+                Start Architecture <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link
                 to="/dsa/algorithms"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-line-strong bg-mask-sunken/70 px-4 py-2 text-[14.5px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-line-strong bg-mask-sunken/80 px-3.5 py-2 text-[14px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
               >
-                Algorithm Atlas ({ALGORITHMS.length})
+                Algorithms ({ALGORITHMS.length})
               </Link>
               <Link
                 to="/roadmaps"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-line px-4 py-2 text-[14.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-line-strong bg-mask-sunken/80 px-3.5 py-2 text-[14px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
               >
-                All {roadmapCatalog.length} Roadmaps
+                {roadmapCatalog.length} Roadmaps
               </Link>
               <Link
                 to="/coa/lab"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-line px-4 py-2 text-[14.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-line-strong bg-mask-sunken/80 px-3.5 py-2 text-[14px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
               >
-                Logic &amp; Cache Lab
+                Hardware Lab
               </Link>
             </div>
           </div>

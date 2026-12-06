@@ -195,8 +195,8 @@ export function ActivityAndSprintRow({
                     <span>·</span>
                     <span>{b.mins} min</span>
                   </div>
-                  <p className="truncate text-[14px] font-semibold text-silk group-hover:text-copper-bright">{b.title}</p>
-                  <p className="truncate text-[12.5px] text-silk-dim">{b.sub}</p>
+                  <p className="line-clamp-2 text-[14px] font-semibold leading-snug text-silk group-hover:text-copper-bright">{b.title}</p>
+                  <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-silk-dim">{b.sub}</p>
                 </div>
                 <ArrowRight className="size-4 shrink-0 text-silk-dim transition-transform group-hover:translate-x-0.5 group-hover:text-copper-bright" aria-hidden />
               </div>

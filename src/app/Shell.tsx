@@ -1,4 +1,4 @@
-import { HardDrive, Search, WifiOff } from 'lucide-react'
+import { ChevronDown, HardDrive, Search, WifiOff } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { useProgress } from '@/lib/progress'
@@ -10,17 +10,34 @@ import { FocusTimer } from './FocusTimer'
 import { ShortcutsDialog } from './ShortcutsDialog'
 import { ThemeSwitcher } from './ThemeSwitcher'
 
-const nav = [
+const PRIMARY_NAV = [
   { to: '/languages', label: 'Languages' },
   { to: '/roadmaps', label: 'Roadmaps' },
   { to: '/coa', label: 'Architecture' },
+  { to: '/dsa/algorithms', label: 'Algorithms' },
   { to: '/linux', label: 'Linux' },
   { to: '/git', label: 'Git' },
   { to: '/hardware', label: 'Hardware' },
-  { to: '/dsa/algorithms', label: 'Algorithms' },
+]
+
+const MORE_NAV = [
+  { to: '/dsa/practice', label: 'DSA & LeetCode Hub', hint: '60-day plan & contests' },
+  { to: '/coa/lab', label: 'Hardware Lab', hint: 'ALU, Cache, Float32, TLB' },
+  { to: '/repos', label: 'Curated Repos', hint: 'Verified tools & skills' },
+  { to: '/library', label: 'Library', hint: 'Canonical CS books' },
+  { to: '/certifications', label: 'Certifications', hint: 'Role credentials' },
+  { to: '/projects', label: 'Projects', hint: 'Portfolio builds' },
+  { to: '/drills', label: 'Mock Drills', hint: 'Timed recall tests' },
+  { to: '/notes', label: 'Notes Vault', hint: 'Saved scratchpads' },
+  { to: '/portfolio', label: 'Portfolio', hint: 'Proof-of-work log' },
+]
+
+const MOBILE_NAV = [
+  ...PRIMARY_NAV,
+  { to: '/dsa/practice', label: 'DSA Hub' },
   { to: '/repos', label: 'Repos' },
   { to: '/library', label: 'Library' },
-  { to: '/certifications', label: 'Certifications' },
+  { to: '/certifications', label: 'Certs' },
   { to: '/projects', label: 'Projects' },
 ]
 
@@ -36,18 +53,37 @@ const CHORD_ROUTES: Record<string, string> = {
 
 export function Shell() {
   const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const [backupOpen, setBackupOpen] = useState(false)
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [online, setOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
   const [swReady, setSwReady] = useState(false)
   const chordRef = useRef<number>(0)
+  const moreRef = useRef<HTMLDivElement>(null)
 
   const theme = useTheme((s) => s.theme)
   const solderedCount = useProgress((s) => Object.keys(s.done).length)
   const location = useLocation()
   const navigate = useNavigate()
+  const moreActive = MORE_NAV.some((m) => location.pathname === m.to || location.pathname.startsWith(`${m.to}/`))
 
   useEffect(() => applyTheme(theme), [theme])
+
+  useEffect(() => {
+    if (!moreOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false)
+    }
+    const onDown = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('mousedown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('mousedown', onDown)
+    }
+  }, [moreOpen])
 
   useEffect(() => {
     const onOnline = () => setOnline(true)
@@ -135,15 +171,15 @@ export function Shell() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-copper focus:px-3 focus:py-2 focus:text-mask">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--mask)_88%,transparent)] backdrop-blur-md print:hidden">
+      <header className="sticky top-0 z-40 border-b border-line bg-mask/95 backdrop-blur-sm print:hidden">
         <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 bottom-[-1px] h-px opacity-75" />
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4 md:px-8">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-4 md:px-8">
           <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Tracewise board">
             <Logo />
             <span className="font-display text-[19px] font-[760] tracking-[-0.01em] [font-stretch:84%]">Tracewise</span>
           </NavLink>
-          <nav aria-label="Sections" className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto lg:flex">
-            {nav.map((n) => (
+          <nav aria-label="Sections" className="hidden items-center gap-0.5 lg:flex">
+            {PRIMARY_NAV.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
@@ -158,12 +194,54 @@ export function Shell() {
                 {n.label}
               </NavLink>
             ))}
+            <div ref={moreRef} className="relative">
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={moreOpen}
+                onClick={() => setMoreOpen((o) => !o)}
+                className={cn(
+                  'relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 text-[14.5px] transition-colors hover:text-silk',
+                  moreActive || moreOpen ? 'text-silk' : 'text-silk-dim',
+                  moreActive &&
+                    'after:absolute after:inset-x-2.5 after:-bottom-[13px] after:h-[2px] after:bg-copper',
+                )}
+              >
+                More
+                <ChevronDown className={cn('size-3.5 transition-transform', moreOpen && 'rotate-180')} aria-hidden />
+              </button>
+              {moreOpen && (
+                <div
+                  role="menu"
+                  aria-label="More sections and labs"
+                  className="absolute left-0 top-[calc(100%+12px)] z-50 w-[312px] overflow-hidden rounded-[6px] border border-line-strong bg-mask-raised p-1.5 shadow-[0_24px_56px_-18px_rgba(0,0,0,0.65)]"
+                >
+                  {MORE_NAV.map((m) => (
+                    <NavLink
+                      key={m.to}
+                      to={m.to}
+                      role="menuitem"
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          'flex items-baseline justify-between gap-3 rounded-[4px] px-2.5 py-2 text-[14px] transition-colors',
+                          isActive ? 'bg-copper/15 font-semibold text-copper-bright' : 'text-silk hover:bg-mask/60',
+                        )
+                      }
+                    >
+                      <span className="whitespace-nowrap">{m.label}</span>
+                      <span className="truncate font-mono text-[10.5px] text-silk-dim">{m.hint}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="flex h-9 items-center gap-2 rounded-[4px] border border-line bg-mask-sunken/60 px-2.5 text-sm text-silk-dim transition-colors hover:border-copper/60 hover:text-silk"
+              className="flex h-9 shrink-0 items-center gap-2 rounded-[4px] border border-line bg-mask-sunken/60 px-2.5 text-sm text-silk-dim transition-colors hover:border-copper/60 hover:text-silk"
             >
               <Search className="size-4" aria-hidden />
               <span className="hidden sm:inline">Search</span>
@@ -175,7 +253,7 @@ export function Shell() {
               onClick={() => setBackupOpen(true)}
               aria-label={`Progress and backup (${solderedCount} items soldered)`}
               title="Progress & JSON Backup"
-              className="flex h-9 items-center gap-1.5 rounded-[4px] border border-line bg-mask-sunken/60 px-2.5 font-mono text-[12px] text-silk-dim transition-colors hover:border-copper/60 hover:text-silk"
+              className="flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] border border-line bg-mask-sunken/60 px-2.5 font-mono text-[12px] text-silk-dim transition-colors hover:border-copper/60 hover:text-silk"
             >
               <HardDrive className="size-3.5 text-copper" aria-hidden />
               <span className="tabular-nums">{solderedCount}</span>
@@ -183,8 +261,8 @@ export function Shell() {
             <ThemeSwitcher />
           </div>
         </div>
-        <nav aria-label="Sections" className="flex gap-1 overflow-x-auto border-t border-line px-3 py-1.5 lg:hidden">
-          {nav.map((n) => (
+        <nav aria-label="Sections" className="no-scrollbar flex gap-1 overflow-x-auto border-t border-line px-3 py-1.5 lg:hidden">
+          {MOBILE_NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}

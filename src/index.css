@@ -123,3 +123,11 @@
 @media (prefers-reduced-motion: reduce) { .tw-page-in, .tw-led-live { animation: none; } }
 
 html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

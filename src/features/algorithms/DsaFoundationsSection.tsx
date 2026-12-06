@@ -8,7 +8,7 @@ type TabId = 'complexity' | 'structures' | 'paradigms' | 'blueprint'
 const TABS: { id: TabId; label: string; sub: string; icon: typeof Gauge }[] = [
   { id: 'complexity', label: 'Big-O & Recurrences', sub: 'CLRS Ch. 3–4, 16 · Sedgewick §1.4', icon: Gauge },
   { id: 'structures', label: 'Data Structures Matrix', sub: 'Skiena Ch. 3 · Karumanchi Ch. 2–8', icon: Layers },
-  { id: 'paradigms', label: '6 Design Paradigms', sub: 'Skiena Ch. 4–10 · Grokking AI Ch. 2–4', icon: Cpu },
+  { id: 'paradigms', label: '6 Design Paradigms', sub: 'Skiena 4–10 · Grokking AI 2–4', icon: Cpu },
   { id: 'blueprint', label: 'Problem-Solving Blueprint', sub: 'Skiena Checklist · 5-Book Shelf', icon: Compass },
 ]
 

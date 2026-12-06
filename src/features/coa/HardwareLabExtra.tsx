@@ -395,7 +395,7 @@ export function VirtualMemoryLab() {
                   className={cn(
                     'flex items-center justify-between rounded-[4px] border px-3 py-2',
                     !entry
-                      ? 'border-dashed border-line text-silk-dim/50'
+                      ? 'border-dashed border-line-strong/75 bg-mask-sunken/35 text-silk-dim/85'
                       : isHit
                         ? 'border-ok bg-ok/15 text-ok'
                         : 'border-line bg-mask-sunken text-silk',

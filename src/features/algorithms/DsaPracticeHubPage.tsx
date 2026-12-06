@@ -460,7 +460,7 @@ export default function DsaPracticeHubPage() {
           </div>
         </div>
 
-        <ul className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
+        <ul className={cn('grid gap-3.5 md:grid-cols-2', shownSites.length % 3 === 0 && 'xl:grid-cols-3')}>
           {shownSites.map((s) => (
             <li key={s.name} className="chip-card flex flex-col rounded-[6px] border border-line bg-mask-raised/60 p-4 hover:border-copper">
               <div className="flex items-start justify-between gap-2">

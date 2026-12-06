@@ -12,8 +12,8 @@ export type LayoutNode = Pick<RoadmapNodeLite, 'id' | 'dependsOn' | 'optional'>
  *
  * Internally everything is computed in (flow, cross) coordinates and mapped to (x, y) at the end.
  */
-export const NW = 214
-export const NH = 56
+export const NW = 232
+export const NH = 62
 const PAD = 24
 
 export type Direction = 'horizontal' | 'vertical'

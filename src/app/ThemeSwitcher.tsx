@@ -57,7 +57,7 @@ export function ThemeSwitcher() {
           <span className="size-1.5 rounded-full" style={{ backgroundColor: current.swatch.copper }} />
         </span>
         <Palette className="size-3.5 sm:hidden" aria-hidden />
-        <span className="hidden font-mono text-[11px] tracking-[0.04em] xl:inline">{current.code}</span>
+        <span className="hidden whitespace-nowrap font-mono text-[11px] tracking-[0.04em] lg:inline">{current.code}</span>
       </button>
 
       {open && (

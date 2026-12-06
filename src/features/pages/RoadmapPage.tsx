@@ -208,7 +208,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
                 onBlur={() => setHover(null)}
                 style={{ left: p.x, top: p.y, width: NW, height: NH }}
                 className={cn(
-                  'group absolute flex items-center gap-2.5 rounded-[3px] border px-3 text-left text-[14px] leading-tight transition-colors',
+                  'group absolute flex items-center gap-2.5 rounded-[3px] border px-3 pr-5 text-left text-[13.5px] leading-snug transition-colors',
                   'bg-chip text-chip-ink hover:border-copper-bright hover:shadow-[0_0_16px_-6px_var(--copper-glow)]',
                   isDone ? 'border-tin/55' : 'border-chip-edge',
                   n.optional && 'border-dashed',
@@ -222,7 +222,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
                   )}
                 />
                 <span className="line-clamp-2 flex-1">{n.title}</span>
-                <ArrowUpRight className="size-3.5 shrink-0 text-silk-dim opacity-0 transition-opacity group-hover:text-copper-bright group-hover:opacity-100" aria-hidden />
+                <ArrowUpRight className="absolute right-1.5 top-1.5 size-3.5 text-silk-dim opacity-0 transition-opacity group-hover:text-copper-bright group-hover:opacity-100" aria-hidden />
               </Link>
             )
           })}

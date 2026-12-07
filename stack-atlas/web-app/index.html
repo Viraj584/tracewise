@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shared notebook · Stack Atlas</title>
+<style>:root{color-scheme:light dark;font:1rem/1.55 system-ui}body{max-width:40rem;margin:2rem auto;padding:0 1rem}label,input,textarea{display:block}input,textarea{width:100%;box-sizing:border-box;font:inherit;margin-bottom:1rem}button{font:inherit;padding:.35rem .8rem}li{margin-block:1rem;overflow-wrap:anywhere}li p{white-space:pre-wrap;margin:0}</style>
+<main><h1>Shared notebook</h1><p>Write a study note, then open this page in a second tab. Both tabs read the same server database.</p>
+<form><label for="title">Title</label><input id="title" maxlength="120" required><label for="body">What did you learn?</label><textarea id="body" rows="3" maxlength="2000" required></textarea><button id="save">Save note</button></form>
+<h2>Recent notes</h2><button type="button" id="reload">Reload notes</button><p role="status" id="status"></p><ol id="notes"></ol></main>
+<script>
+const byId = id => document.getElementById(id);
+async function request(options) {
+  const response = await fetch('/notes', options);
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || 'Request failed');
+  return payload;
+}
+async function refresh() {
+  try {
+    const {notes} = await request();
+    byId('notes').replaceChildren(...notes.map(note => {
+      const li = document.createElement('li'), title = document.createElement('strong'), body = document.createElement('p');
+      title.textContent = note.title; body.textContent = note.body; li.append(title, body); return li;
+    }));
+    byId('status').textContent = notes.length ? `Showing ${notes.length} recent notes.` : 'No notes yet.';
+  } catch (error) { byId('status').textContent = `Could not load notes: ${error.message}`; }
+}
+document.querySelector('form').addEventListener('submit', async event => {
+  event.preventDefault(); const form = event.currentTarget;
+  byId('save').disabled = true;
+  try {
+    await request({method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title:byId('title').value, body:byId('body').value})});
+    form.reset(); await refresh();
+  } catch (error) { byId('status').textContent = `Could not save: ${error.message}`; }
+  finally { byId('save').disabled = false; }
+});
+byId('reload').addEventListener('click', refresh); refresh();
+</script></html>

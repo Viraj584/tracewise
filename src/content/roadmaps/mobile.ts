@@ -9,6 +9,45 @@ export const roadmap: Roadmap = {
   outcome: 'Mobile engineer (iOS, Android, or cross-platform)',
   nodes: [
     {
+      "id": "mobile-core-language",
+      "title": "Mobile language (Kotlin, Swift, Dart, or TypeScript)",
+      "level": "foundation",
+      "summary": "Choose your mobile stack’s core language first: Kotlin for Android, Swift for iOS, Dart for Flutter, or TypeScript for React Native. Mastery of null-safety, async concurrency (coroutines / async-await), and state immutability prevents crashes and UI jank.",
+      "topics": [
+        "Null safety, optionals, data classes/structs, and sealed types",
+        "Structured concurrency: Kotlin Coroutines, Swift async/await, or Dart Futures/Streams",
+        "Collections, lambdas, generics, and JSON decoding",
+        "Package managers (Gradle, SwiftPM, pub, npm) and unit testing"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "kotlin",
+        "swift",
+        "dart",
+        "typescript"
+      ],
+      "resources": [
+        {
+          "title": "Kotlin Official Docs",
+          "kind": "docs",
+          "url": "https://kotlinlang.org/docs/home.html",
+          "free": true
+        },
+        {
+          "title": "The Swift Programming Language",
+          "kind": "docs",
+          "url": "https://docs.swift.org/swift-book/",
+          "free": true
+        },
+        {
+          "title": "Dart Language Tour",
+          "kind": "docs",
+          "url": "https://dart.dev/language",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'mobile-platform-fundamentals',
       title: 'Platform architecture & SDKs',
       level: 'foundation',
@@ -20,7 +59,7 @@ export const roadmap: Roadmap = {
         'App bundles, resource qualifiers (density buckets, asset catalogs), and manifests',
         'Physical device provisioning, USB/wireless debugging, and OS version compatibility',
       ],
-      dependsOn: [],
+      dependsOn: ['mobile-core-language'],
       languages: ['kotlin', 'swift', 'dart'],
       resources: [
         {
@@ -51,7 +90,7 @@ export const roadmap: Roadmap = {
         'Virtualized lists (LazyColumn, List, ListView.builder) with stable item keys',
         'Theming, dynamic color/dark mode tokens, and right-to-left (RTL) mirroring',
       ],
-      dependsOn: ['mobile-platform-fundamentals'],
+      dependsOn: ['mobile-core-language', 'mobile-platform-fundamentals'],
       languages: ['kotlin', 'swift', 'dart'],
       resources: [
         {

@@ -1,7 +1,7 @@
 import { recorder, type ArrayLayer, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const a = [5, 8, 3, 4, 7, 5, 6, 2, 9]
+export const trace: Tracer = (input) => {
+  const a = input?.array?.length ? [...input.array] : [5, 8, 3, 4, 7, 5, 6, 2, 9]
   const n = a.length
   const tails: number[] = []
   const tailIdx: number[] = []

@@ -8,8 +8,10 @@ import { LevelTag, Tag } from '@/components/ui/tag'
 import type { Lesson, Stage } from '@/content/schema'
 import { lessonAnchor, lessonKey, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
-import { LessonSearch, StageFinish, StageLearn } from './Guide'
+import { LessonResources, StageFinish, StageLearn } from './Guide'
 import { useSubject } from './subject-context'
+import { PersonalNoteBox, RecallCheckpoint } from '../study/StudyTools'
+import { TryItRunner } from '../study/TryItRunner'
 
 /** Stage rail: a single trace with one via per stage. Sticky on desktop. */
 export function StageRail({ scope, stages }: { scope: string; stages: Stage[] }) {
@@ -24,7 +26,7 @@ export function StageRail({ scope, stages }: { scope: string; stages: Stage[] })
           const full = total > 0 && n === total
           return (
             <li key={i}>
-              <a href={`#stage-${i}`} className="group flex items-start gap-3">
+              <a href={`#stage-${i}`} aria-label={`Stage ${i + 1}: ${s.title}, ${n} of ${total} lessons complete`} className="group flex items-start gap-3">
                 <span
                   aria-hidden
                   className={cn(
@@ -88,7 +90,7 @@ export function StageList({ scope, stages }: { scope: string; stages: Stage[] })
             <p className="mt-1 max-w-[64ch] text-silk-dim">{s.goal}</p>
             <ol className="mt-5 divide-y divide-line border-y border-line">
               {s.lessons.map((l) => (
-                <LessonRow key={l.id} lesson={l} id={lessonKey(scope, i, l.id)} anchor={lessonAnchor(i, l.id)} />
+                <LessonRow key={l.id} lesson={l} stageIndex={i} id={lessonKey(scope, i, l.id)} anchor={lessonAnchor(i, l.id)} />
               ))}
             </ol>
             <div className="mt-4 flex gap-3 rounded-[6px] border border-line bg-mask-raised p-4">
@@ -97,6 +99,22 @@ export function StageList({ scope, stages }: { scope: string; stages: Stage[] })
                 <span className="font-semibold">Checkpoint. </span>
                 {s.checkpoint}
               </p>
+            </div>
+            <div className="mt-4">
+              <RecallCheckpoint
+                studyKey={`${scope}:s${i}`}
+                heading={`Stage ${i + 1} recall check`}
+                cards={[
+                  {
+                    question: `Stage ${i + 1} goal: How do you know you have mastered "${s.title}"?`,
+                    answer: `${s.goal} — Verification checkpoint: ${s.checkpoint}`,
+                  },
+                  ...s.lessons.slice(0, 3).map((l) => ({
+                    question: `Explain "${l.title}" in your own words and name its key concepts.`,
+                    answer: `${l.summary}${l.topics.length ? ` Key concepts: ${l.topics.join(', ')}.` : ''}`,
+                  })),
+                ]}
+              />
             </div>
             {guide?.stages[i] && <StageLearn g={guide.stages[i]} />}
             {guide?.stages[i] && <StageFinish g={guide.stages[i]} scope={scope} stage={i} pitfalls={guide.pitfalls} />}
@@ -117,20 +135,21 @@ export function StageList({ scope, stages }: { scope: string; stages: Stage[] })
   )
 }
 
-function LessonRow({ lesson, id, anchor }: { lesson: Lesson; id: string; anchor: string }) {
+function LessonRow({ lesson, stageIndex, id, anchor }: { lesson: Lesson; stageIndex: number; id: string; anchor: string }) {
   const { hash } = useLocation()
-  const [open, setOpen] = useState(false)
+  const isTargeted = hash === `#${anchor}`
+  const [toggled, setToggled] = useState<boolean | null>(null)
+  const open = toggled ?? isTargeted
   useEffect(() => {
-    if (hash === `#${anchor}`) {
-      setOpen(true)
+    if (isTargeted) {
       requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'center' }))
     }
-  }, [hash, anchor])
+  }, [isTargeted, anchor])
   return (
     <li id={anchor} className="scroll-mt-24 py-3">
       <div className="flex items-start gap-3">
         <SolderPad id={id} label={lesson.title} className="mt-0.5" />
-        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="group flex min-w-0 flex-1 items-start justify-between gap-3 text-left">
+        <button type="button" aria-expanded={open} onClick={() => setToggled(!open)} className="group flex min-w-0 flex-1 items-start justify-between gap-3 text-left">
           <span className="min-w-0">
             <span className="block text-[17px] font-semibold group-hover:text-copper-bright">{lesson.title}</span>
             {!open && <span className="line-clamp-1 text-[15px] text-silk-dim">{lesson.summary}</span>}
@@ -159,13 +178,17 @@ function LessonRow({ lesson, id, anchor }: { lesson: Lesson; id: string; anchor:
                 </ul>
               )}
               {lesson.snippet && <CodeBlock snippet={lesson.snippet} />}
+              {lesson.snippet && (
+                <TryItRunner code={lesson.snippet.code} lang={lesson.snippet.lang} prompt={lesson.practice} />
+              )}
               {lesson.practice && (
                 <p className="mt-3 border-l-2 border-copper pl-3 text-[15.5px]">
                   <span className="font-semibold">Try it: </span>
                   {lesson.practice}
                 </p>
               )}
-              <LessonSearch title={lesson.title} />
+              <PersonalNoteBox studyKey={id} title={`Notes · ${lesson.title}`} compact />
+              <LessonResources stageIndex={stageIndex} title={lesson.title} topics={lesson.topics} />
             </div>
           </motion.div>
         )}

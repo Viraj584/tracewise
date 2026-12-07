@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Canvas } from '@react-three/fiber'
+import * as THREE from 'three'
 import { Cpu, HardDrive, Keyboard, MemoryStick, Monitor, PackageOpen, Power, RotateCcw, Square } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
 import { Button } from '@/components/ui/button'
@@ -496,7 +497,12 @@ export default function ExplorerPage() {
                   dpr={[1, 1.75]}
                   frameloop={reducedMotion ? 'demand' : 'always'}
                   camera={{ position: [...OVERVIEW_CAMERA], fov: 36, near: 0.1, far: 120 }}
-                  gl={{ antialias: true, powerPreference: 'high-performance' }}
+                  gl={{
+                    antialias: true,
+                    powerPreference: 'high-performance',
+                    toneMapping: THREE.ACESFilmicToneMapping,
+                    toneMappingExposure: 1.04,
+                  }}
                   onPointerMissed={() => setSelected(null)}
                 >
                   <HardwareLighting theme={theme} shadowScale={18} shadowY={-0.36} />

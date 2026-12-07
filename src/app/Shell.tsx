@@ -1,28 +1,62 @@
-import { ArrowLeft, Check, ChevronDown, LayoutGrid, Pause, Play, Search, Volume2, VolumeX } from 'lucide-react'
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  HardDrive,
+  LayoutGrid,
+  Pause,
+  Play,
+  Search,
+  Volume2,
+  VolumeX,
+  WifiOff,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { AtlasIndexDrawer } from '@/features/igloo/AtlasIndexDrawer'
 import { disposeAudio, playPaletteTick, setAudioMuted } from '@/features/igloo/sound-engine'
 import { useWorldStore } from '@/features/igloo/world-store'
 import { applyTheme, getPaletteSpec, PALETTES, type PaletteId, useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
+import { BackupDialog } from './BackupDialog'
 import { CommandPalette } from './CommandPalette'
+import { FocusTimer } from './FocusTimer'
+import { ShortcutsDialog } from './ShortcutsDialog'
 
 const ROUTE_COORDS: readonly { prefix: string; label: string }[] = [
+  { prefix: '/dsa/algorithms/race', label: 'ALGO RACE' },
+  { prefix: '/dsa/algorithms/pathfinding', label: 'PATHFINDING' },
   { prefix: '/dsa/algorithms', label: 'ALGORITHMS' },
+  { prefix: '/dsa/practice', label: 'DSA HUB' },
   { prefix: '/dsa', label: 'DSA' },
+  { prefix: '/stacks', label: 'STACK ATLAS' },
   { prefix: '/languages', label: 'LANGUAGES' },
+  { prefix: '/coa/lab', label: 'HARDWARE LAB' },
   { prefix: '/coa', label: 'ARCHITECTURE' },
   { prefix: '/repos', label: 'REPOS' },
   { prefix: '/roadmaps', label: 'ROADMAPS' },
   { prefix: '/library', label: 'LIBRARY' },
   { prefix: '/certifications', label: 'CERTIFICATIONS' },
   { prefix: '/projects', label: 'PROJECTS' },
+  { prefix: '/drills', label: 'MOCK DRILLS' },
+  { prefix: '/notes', label: 'NOTES VAULT' },
+  { prefix: '/portfolio', label: 'PORTFOLIO' },
   { prefix: '/linux', label: 'LINUX' },
   { prefix: '/git', label: 'GIT' },
   { prefix: '/hardware', label: 'HARDWARE' },
   { prefix: '/lab/visuals', label: 'VISUAL LAB' },
 ]
+
+const CHORD_ROUTES: Record<string, string> = {
+  h: '/',
+  r: '/roadmaps',
+  s: '/stacks',
+  a: '/dsa/algorithms',
+  l: '/coa/lab',
+  n: '/notes',
+  p: '/portfolio',
+  d: '/drills',
+}
 
 const PALETTE_SHORT: Record<PaletteId, string> = {
   silicon: 'Silicon',
@@ -42,9 +76,13 @@ function getRouteCoord(pathname: string): string {
 export function Shell() {
   const [open, setOpen] = useState(false)
   const [indexOpen, setIndexOpen] = useState(false)
+  const [backupOpen, setBackupOpen] = useState(false)
+  const [shortcutsOpen, setShortcutsOpen] = useState(false)
+  const [online, setOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
   const [paletteOpenPath, setPaletteOpenPath] = useState<string | null>(null)
   const paletteMenuRef = useRef<HTMLDivElement>(null)
   const paletteBtnRef = useRef<HTMLButtonElement>(null)
+  const chordRef = useRef<number>(0)
 
   const { theme, palette, setPalette } = useTheme()
   const activePalette = getPaletteSpec(palette)
@@ -53,6 +91,7 @@ export function Shell() {
   const soundEnabled = useWorldStore((s) => s.soundEnabled)
   const toggleSound = useWorldStore((s) => s.toggleSound)
   const location = useLocation()
+  const navigate = useNavigate()
   const isHome = location.pathname === '/'
   const routeCoord = isHome ? null : getRouteCoord(location.pathname)
   const paletteOpen = paletteOpenPath === location.pathname
@@ -65,6 +104,91 @@ export function Shell() {
   }, [soundEnabled])
 
   useEffect(() => () => disposeAudio(), [])
+
+  // Online/offline network state
+  useEffect(() => {
+    const onOnline = () => setOnline(true)
+    const onOffline = () => setOnline(false)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
+
+  // Per-route document title & meta description
+  useEffect(() => {
+    const segs = location.pathname.split('/').filter(Boolean)
+    const nice = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    const routeMeta = (): [string, string] => {
+      if (segs.length === 0)
+        return [
+          'Tracewise — Exploded Silicon Engineering Atlas',
+          'Offline-first computer engineering study atlas: 56 languages, 27 roadmaps, 36 tech stacks, 77 algorithms, and 3D architecture.',
+        ]
+      if (segs[0] === 'stacks')
+        return [
+          'Tech Stack Atlas · Tracewise',
+          'Interactive guide to 36 production tech stack combinations across websites, web apps, mobile, backend, databases, DevOps, AI, and IoT.',
+        ]
+      if (segs[0] === 'coa' && segs[1] === 'lab')
+        return [
+          'Interactive Hardware Lab · Tracewise',
+          'Interactive 4-bit ALU, CPU cache simulator, IEEE-754 float inspector, virtual memory TLB, and 5-stage pipeline lab.',
+        ]
+      if (segs[0] === 'coa')
+        return [
+          segs[1] ? `${nice(segs[1])} · Architecture · Tracewise` : 'Computer Architecture · Tracewise',
+          'Interactive 3D computer organisation and architecture walkthroughs from transistors to OS boot.',
+        ]
+      if (segs[0] === 'roadmaps')
+        return [
+          segs[2]
+            ? `${nice(segs[2])} · ${nice(segs[1])} Roadmap · Tracewise`
+            : segs[1]
+              ? `${nice(segs[1])} Roadmap · Tracewise`
+              : 'Career Roadmaps · Tracewise',
+          '27 interactive engineering roadmaps with prerequisite DAGs, official resources, and step-by-step study pages.',
+        ]
+      if (segs[0] === 'languages')
+        return [
+          segs[1] ? `${nice(segs[1])} Curriculum · Tracewise` : '56 Programming Languages · Tracewise',
+          'Structured programming language curricula from hello world to runtime internals with projects and live sandboxes.',
+        ]
+      if (segs[0] === 'dsa' && segs[1] === 'practice')
+        return [
+          '2-Month DSA & LeetCode Practice Hub · Tracewise',
+          'Direct links to LeetCode, Codeforces, AtCoder, CSES & NeetCode paired with an 8-week DSA mastery plan.',
+        ]
+      if (segs[0] === 'dsa' && segs[1] === 'algorithms' && segs[2] === 'race')
+        return ['Algorithm Race · Tracewise', 'Watch two sorting or searching algorithms race side-by-side on custom input.']
+      if (segs[0] === 'dsa' && segs[1] === 'algorithms' && segs[2] === 'pathfinding')
+        return [
+          'Interactive Pathfinding Grid · Tracewise',
+          'Draw walls and weighted terrain to race BFS, DFS, Dijkstra, and A* on a live grid.',
+        ]
+      if (segs[0] === 'dsa' && segs[1] === 'algorithms')
+        return [
+          segs[2] ? `${nice(segs[2])} · Algorithm Atlas · Tracewise` : '77 Interactive Algorithms · Tracewise',
+          'Animated step-by-step algorithm visualizations with custom inputs, clickable pseudocode, and 6-language implementations.',
+        ]
+      if (segs[0] === 'notes')
+        return ['Notes & Bookmarks Vault · Tracewise', 'Search personal study notes, bookmarks, and proof-of-work logs.']
+      if (segs[0] === 'portfolio')
+        return ['Proof-of-Work Portfolio · Tracewise', 'Auto-assembled engineering portfolio of completed work and study hours.']
+      if (segs[0] === 'drills')
+        return ['Timed Mock Drills · Tracewise', 'Timed self-graded technical interview and engineering readiness drills.']
+      return [
+        `${nice(segs[0])} · Tracewise`,
+        'Offline-first computer engineering study atlas with structured curricula, projects, and verified resources.',
+      ]
+    }
+    const [title, desc] = routeMeta()
+    document.title = title
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) metaDesc.setAttribute('content', desc)
+  }, [location.pathname])
 
   useEffect(() => {
     if (!paletteOpen) return
@@ -94,26 +218,45 @@ export function Shell() {
         e.preventDefault()
         setIndexOpen(false)
         setPaletteOpenPath(null)
+        setBackupOpen(false)
+        setShortcutsOpen(false)
         setOpen((o) => !o)
+        return
       }
-      if (
-        e.key === '/' &&
-        !(
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLTextAreaElement ||
-          e.target instanceof HTMLSelectElement ||
-          (e.target instanceof HTMLElement && e.target.isContentEditable)
-        )
-      ) {
+      const typing =
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement ||
+        (e.target instanceof HTMLElement && e.target.isContentEditable)
+      if (typing || e.metaKey || e.ctrlKey || e.altKey) return
+
+      if (e.key === '/') {
         e.preventDefault()
         setIndexOpen(false)
         setPaletteOpenPath(null)
         setOpen(true)
+        return
+      }
+      if (e.key === '?' && !isHome) {
+        e.preventDefault()
+        setShortcutsOpen((v) => !v)
+        return
+      }
+      const lower = e.key.toLowerCase()
+      const now = Date.now()
+      if (lower === 'g' && now - chordRef.current > 900) {
+        chordRef.current = now
+        return
+      }
+      if (now - chordRef.current <= 900 && CHORD_ROUTES[lower]) {
+        e.preventDefault()
+        chordRef.current = 0
+        navigate(CHORD_ROUTES[lower])
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [isHome, navigate])
 
   return (
     /* Sticky safeguard: NEVER add overflow-* or transform on ancestors of <Outlet /> */
@@ -177,10 +320,29 @@ export function Shell() {
                 </Link>
               </>
             )}
+
+            {!online && (
+              <span
+                title="Offline mode active"
+                className="hidden items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-copper md:inline-flex"
+              >
+                <WifiOff className="size-3" aria-hidden />
+                Offline
+              </span>
+            )}
           </div>
 
           {/* Borderless utility rail separated by 1px datum hairlines */}
           <div className="ml-auto flex shrink-0 items-center">
+            {!isHome && (
+              <>
+                <div className="hidden items-center lg:flex">
+                  <FocusTimer />
+                </div>
+                <span aria-hidden className="hidden h-4 w-px shrink-0 bg-line lg:block" />
+              </>
+            )}
+
             <div ref={paletteMenuRef} className="relative">
               <button
                 ref={paletteBtnRef}
@@ -188,6 +350,7 @@ export function Shell() {
                 onClick={() => {
                   setOpen(false)
                   setIndexOpen(false)
+                  setBackupOpen(false)
                   setPaletteOpenPath((cur) => (cur === location.pathname ? null : location.pathname))
                 }}
                 aria-label={`Color palette: ${activePalette.name} (${activePalette.wadaId})`}
@@ -292,6 +455,7 @@ export function Shell() {
               onClick={() => {
                 closePalette()
                 setOpen(false)
+                setBackupOpen(false)
                 setIndexOpen(true)
               }}
               aria-label="Open Atlas Index"
@@ -315,6 +479,7 @@ export function Shell() {
               onClick={() => {
                 closePalette()
                 setIndexOpen(false)
+                setBackupOpen(false)
                 setOpen(true)
               }}
               aria-label="Search Tracewise"
@@ -330,6 +495,26 @@ export function Shell() {
               <kbd className="hidden font-mono text-[10px] uppercase tracking-[0.06em] text-silk-dim/75 transition-colors group-hover:text-copper/90 lg:inline">
                 Ctrl K
               </kbd>
+            </button>
+
+            <span aria-hidden className="hidden h-4 w-px shrink-0 bg-line sm:block" />
+
+            <button
+              type="button"
+              onClick={() => {
+                closePalette()
+                setIndexOpen(false)
+                setOpen(false)
+                setBackupOpen(true)
+              }}
+              aria-label="Backup & sync study data"
+              title="Backup & sync progress"
+              className={cn(
+                'hidden min-h-[40px] min-w-[40px] place-items-center border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:grid',
+                backupOpen && 'text-copper',
+              )}
+            >
+              <HardDrive className="size-4" aria-hidden />
             </button>
 
             <span aria-hidden className="h-4 w-px shrink-0 bg-line" />
@@ -350,7 +535,11 @@ export function Shell() {
                 soundEnabled && 'text-copper',
               )}
             >
-              {soundEnabled ? <Volume2 className="size-4 shrink-0" aria-hidden /> : <VolumeX className="size-4 shrink-0" aria-hidden />}
+              {soundEnabled ? (
+                <Volume2 className="size-4 shrink-0" aria-hidden />
+              ) : (
+                <VolumeX className="size-4 shrink-0" aria-hidden />
+              )}
               <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.08em] xl:inline">
                 {soundEnabled ? 'Sound' : 'Muted'}
               </span>
@@ -383,6 +572,8 @@ export function Shell() {
 
       <AtlasIndexDrawer open={indexOpen} onOpenChange={setIndexOpen} />
       <CommandPalette open={open} onOpenChange={setOpen} />
+      <BackupDialog open={backupOpen} onOpenChange={setBackupOpen} />
+      <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
       <ScrollRestoration />
     </div>
   )

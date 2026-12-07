@@ -1,23 +1,12 @@
 /**
- * Content registry. Uses eager globs so agent-produced files are picked up automatically
- * and missing files never break the build.
+ * Content registry. Heavy language curricula, full roadmaps, and per-subject guides are lazy-loaded per item;
+ * lightweight catalogs (languageCatalog, roadmapCatalog, tracks, distros, books, certifications) load fast.
  */
-import type { Book, Certification, Distro, Language, Roadmap, Track } from './schema'
-
-const pick = <T,>(mods: Record<string, unknown>, key: string): T[] =>
-  Object.values(mods)
-    .map((m) => (m as Record<string, T>)[key])
-    .filter(Boolean)
-
-export const languages: Language[] = pick<Language>(
-  import.meta.glob('./languages/*.ts', { eager: true }),
-  'language',
-).sort((a, b) => a.name.localeCompare(b.name))
-
-export const roadmaps: Roadmap[] = pick<Roadmap>(
-  import.meta.glob('./roadmaps/*.ts', { eager: true }),
-  'roadmap',
-).sort((a, b) => a.title.localeCompare(b.title))
+import type { Book, Certification, Distro, Track } from './schema'
+export { languageCatalog, type LanguageMeta } from './languages-catalog'
+export { loadAllLanguages, loadLanguage, useLanguage } from './languages-loader'
+export { roadmapCatalog, type RoadmapMeta, type RoadmapNodeLite } from './roadmaps-catalog'
+export { loadAllRoadmaps, loadRoadmap, useRoadmap } from './roadmaps-loader'
 
 const one = <T,>(mods: Record<string, unknown>, key: string, fallback: T): T => {
   const m = Object.values(mods)[0] as Record<string, T> | undefined

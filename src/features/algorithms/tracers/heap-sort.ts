@@ -1,7 +1,7 @@
 import { recorder, treeLayout, type GraphEdge, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const vals = [4, 7, 2, 9, 1, 6, 5]
+export const trace: Tracer = (input) => {
+  const vals = input?.array?.length ? [...input.array] : [4, 7, 2, 9, 1, 6, 5]
   let items = vals.map((v, id) => ({ v, id }))
   const n = items.length
   const { frames, rec } = recorder()

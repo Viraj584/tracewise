@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Keyboard, Layers, Orbit, Plus, Terminal, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { languages, roadmaps } from '@/content'
+import { languageCatalog, roadmapCatalog } from '@/content'
 import { ProcessorElevationFallback } from '@/features/igloo/ProcessorElevationFallback'
 import { ProcessorInstrumentOverlay } from '@/features/igloo/ProcessorInstrumentOverlay'
 import { SignalBusCanvas } from '@/features/igloo/SignalBusCanvas'
@@ -1067,7 +1067,7 @@ function Recent() {
             number systems in Architecture
           </Link>
           ,{' '}
-          {languages.some((l) => l.id === 'c') ? (
+          {languageCatalog.some((l) => l.id === 'c') ? (
             <Link className="text-copper hover:underline" to="/languages/c">
               C foundations
             </Link>
@@ -1075,7 +1075,7 @@ function Recent() {
             'C foundations'
           )}
           , and{' '}
-          {roadmaps.length ? (
+          {roadmapCatalog.length ? (
             <Link className="text-copper hover:underline" to="/linux">
               your first week on Linux
             </Link>

@@ -9,6 +9,44 @@ export const roadmap: Roadmap = {
   outcome: 'Gameplay programmer, graphics programmer, or game engine engineer',
   nodes: [
     {
+      "id": "gamedev-core-language",
+      "title": "Game programming language (C++, C#, or Rust)",
+      "level": "foundation",
+      "summary": "Real-time games need predictable 16.6 ms frame times. C++ powers Unreal and custom engines, C# drives Unity and Godot, and Rust powers modern ECS engines like Bevy. Learn your chosen language’s value types, memory layout, and debugging tools before building game loops.",
+      "topics": [
+        "Value vs reference types, structs, arrays, and avoiding per-frame heap allocations",
+        "Object composition, interfaces/traits, and event/callback patterns",
+        "C++ pointers/RAII, C# structs & GC awareness, or Rust ownership & crates",
+        "Using breakpoints, profilers, and math helper libraries cleanly"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "cpp",
+        "c-sharp",
+        "rust"
+      ],
+      "resources": [
+        {
+          "title": "Learn C++ (learncpp.com)",
+          "kind": "docs",
+          "url": "https://www.learncpp.com/",
+          "free": true
+        },
+        {
+          "title": "C# Official Documentation",
+          "kind": "docs",
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+          "free": true
+        },
+        {
+          "title": "The Rust Programming Language",
+          "kind": "book",
+          "url": "https://doc.rust-lang.org/book/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'game-math-linear-algebra',
       title: 'Vectors, matrices & quaternions',
       level: 'foundation',
@@ -51,7 +89,7 @@ export const roadmap: Roadmap = {
         'Analog stick radial/scaled dead zones, response curves, and raw mouse delta handling',
         'Game feel timing buffers: jump buffering, coyote time, and input queues',
       ],
-      dependsOn: [],
+      dependsOn: ['gamedev-core-language'],
       languages: ['cpp', 'c-sharp', 'rust'],
       resources: [
         {
@@ -75,7 +113,7 @@ export const roadmap: Roadmap = {
         'Interpolating between previous and current simulation states for smooth high-refresh rendering',
         'Deterministic PRNG seeding (PCG/Xoshiro) for reproducible replays and bug reports',
       ],
-      dependsOn: ['input-action-mapping'],
+      dependsOn: ['gamedev-core-language', 'input-action-mapping'],
       languages: ['cpp', 'c-sharp', 'rust'],
       resources: [
         {

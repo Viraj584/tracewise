@@ -1,0 +1,14 @@
+{
+  "name": "tracewise-infra-reference-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Dependency-free Node fixture used to demonstrate the deployment lab.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  }
+}

@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware'
 
 export type Theme = 'dark' | 'light'
 export type PaletteId = 'silicon' | 'glacial' | 'wafer' | 'blueprint' | 'cleanroom'
+export type ThemeId = 'blue' | 'green' | 'purple' | 'red' | 'obsidian' | 'light' | 'ceramic'
 
 export interface PaletteSpec {
   id: PaletteId
@@ -25,6 +26,28 @@ export interface PaletteSpec {
     rimLight: string
     keyLight: string
     overheadLight: string
+  }
+}
+
+export interface ThemeMeta {
+  id: ThemeId
+  name: string
+  code: string
+  scheme: 'dark' | 'light'
+  blurb: string
+  swatch: {
+    mask: string
+    raised: string
+    copper: string
+    silk: string
+  }
+  die: {
+    interposer: string
+    waferA: string
+    waferB: string
+    waferC: string
+    accentLight: string
+    copper: string
   }
 }
 
@@ -141,14 +164,106 @@ export const PALETTES: readonly PaletteSpec[] = [
   },
 ] as const
 
+export const THEMES: readonly ThemeMeta[] = [
+  {
+    id: 'blue',
+    name: 'Silicon Copper',
+    code: 'SW-140',
+    scheme: 'dark',
+    blurb: 'Deep silicon obsidian with warm copper & Antwerp blue',
+    swatch: { mask: '#080d12', raised: '#111922', copper: '#f3a257', silk: '#eef2f5' },
+    die: { interposer: '#092431', waferA: '#141e26', waferB: '#0d151d', waferC: '#080d12', accentLight: '#2fa7c8', copper: '#f3a257' },
+  },
+  {
+    id: 'green',
+    name: 'Emerald Fab',
+    code: 'SW-149',
+    scheme: 'dark',
+    blurb: 'Emerald silicon wafer with warm gold traces',
+    swatch: { mask: '#071311', raised: '#102420', copper: '#d6b43e', silk: '#e8f5f1' },
+    die: { interposer: '#0a2b25', waferA: '#102420', waferB: '#0b1b18', waferC: '#071311', accentLight: '#4fd495', copper: '#d6b43e' },
+  },
+  {
+    id: 'purple',
+    name: 'Igloo Cryo',
+    code: 'SW-139',
+    scheme: 'dark',
+    blurb: 'Cryogenic slate with glacial ice highlights',
+    swatch: { mask: '#060b14', raised: '#101b2c', copper: '#cfe2f7', silk: '#edf3fa' },
+    die: { interposer: '#0b1c36', waferA: '#101b2c', waferB: '#0a1324', waferC: '#060b14', accentLight: '#97acc8', copper: '#cfe2f7' },
+  },
+  {
+    id: 'red',
+    name: 'Avionics Cobalt',
+    code: 'SW-155',
+    scheme: 'dark',
+    blurb: 'Cobalt avionics mask with vermilion leads',
+    swatch: { mask: '#040b1c', raised: '#0d1a38', copper: '#eb5324', silk: '#edf3fc' },
+    die: { interposer: '#08253b', waferA: '#0d1a38', waferB: '#081229', waferC: '#040b1c', accentLight: '#00c4b8', copper: '#eb5324' },
+  },
+  {
+    id: 'obsidian',
+    name: 'Matte Silicon',
+    code: 'SW-140',
+    scheme: 'dark',
+    blurb: 'Stealth obsidian substrate with copper traces',
+    swatch: { mask: '#080d12', raised: '#141e26', copper: '#f3a257', silk: '#eef2f5' },
+    die: { interposer: '#092431', waferA: '#141e26', waferB: '#0d151d', waferC: '#080d12', accentLight: '#2fa7c8', copper: '#f3a257' },
+  },
+  {
+    id: 'light',
+    name: 'Cleanroom Light',
+    code: 'SW-140',
+    scheme: 'light',
+    blurb: 'Crisp photolithography sheet with copper & cobalt ink',
+    swatch: { mask: '#f4f6f8', raised: '#e7edf2', copper: '#b3621a', silk: '#0f1b24' },
+    die: { interposer: '#8fb9ca', waferA: '#cbd6df', waferB: '#18242e', waferC: '#bac6cf', accentLight: '#007190', copper: '#d47b2a' },
+  },
+  {
+    id: 'ceramic',
+    name: 'Cleanroom Light',
+    code: 'SW-140',
+    scheme: 'light',
+    blurb: 'Cleanroom drafting substrate with burnt copper',
+    swatch: { mask: '#f4f6f8', raised: '#e7edf2', copper: '#b3621a', silk: '#0f1b24' },
+    die: { interposer: '#8fb9ca', waferA: '#cbd6df', waferB: '#18242e', waferC: '#bac6cf', accentLight: '#007190', copper: '#d47b2a' },
+  },
+] as const
+
+const THEME_TO_PALETTE: Record<ThemeId, PaletteId> = {
+  blue: 'silicon',
+  obsidian: 'silicon',
+  purple: 'glacial',
+  green: 'wafer',
+  red: 'blueprint',
+  light: 'cleanroom',
+  ceramic: 'cleanroom',
+}
+
 export function getPaletteSpec(id: PaletteId): PaletteSpec {
   return PALETTES.find((p) => p.id === id) ?? PALETTES[0]
+}
+
+export function normalizeTheme(raw: unknown): ThemeId {
+  if (raw === 'dark' || raw === 'silicon') return 'blue'
+  if (raw === 'cleanroom' || raw === 'light') return 'light'
+  if (raw === 'glacial') return 'purple'
+  if (raw === 'wafer') return 'green'
+  if (raw === 'blueprint') return 'red'
+  if (typeof raw === 'string' && THEMES.some((t) => t.id === raw)) return raw as ThemeId
+  return 'blue'
+}
+
+export function getThemeMeta(id: ThemeId | Theme): ThemeMeta {
+  const normalized = normalizeTheme(id)
+  return THEMES.find((t) => t.id === normalized) ?? THEMES[0]
 }
 
 interface ThemeStore {
   theme: Theme
   palette: PaletteId
   setPalette: (palette: PaletteId) => void
+  setTheme: (id: ThemeId | Theme) => void
   cyclePalette: () => void
   toggle: () => void
 }
@@ -160,6 +275,18 @@ export const useTheme = create<ThemeStore>()(
       palette: 'silicon',
       setPalette: (palette) => {
         const spec = getPaletteSpec(palette)
+        set({ palette: spec.id, theme: spec.mode })
+      },
+      setTheme: (id) => {
+        if (id === 'dark' || id === 'light') {
+          const nextPalette: PaletteId = id === 'light' ? 'cleanroom' : 'silicon'
+          const spec = getPaletteSpec(nextPalette)
+          set({ palette: spec.id, theme: spec.mode })
+          return
+        }
+        const normalized = normalizeTheme(id)
+        const mapped = THEME_TO_PALETTE[normalized] ?? 'silicon'
+        const spec = getPaletteSpec(mapped)
         set({ palette: spec.id, theme: spec.mode })
       },
       cyclePalette: () => {
@@ -178,6 +305,10 @@ export const useTheme = create<ThemeStore>()(
 )
 
 export function applyTheme(theme: Theme, palette: PaletteId = theme === 'light' ? 'cleanroom' : 'silicon') {
+  const spec = getPaletteSpec(palette)
   document.documentElement.dataset.theme = theme
-  document.documentElement.dataset.palette = palette
+  document.documentElement.dataset.scheme = theme
+  document.documentElement.dataset.palette = spec.id
+  const metaColor = document.querySelector('meta[name="theme-color"]')
+  if (metaColor) metaColor.setAttribute('content', spec.three.bg)
 }

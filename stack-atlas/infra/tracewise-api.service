@@ -1,0 +1,56 @@
+[Unit]
+Description=Tracewise API reference service
+Documentation=https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=tracewise
+Group=tracewise
+WorkingDirectory=/opt/tracewise/api
+EnvironmentFile=/etc/tracewise/api.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/tracewise/api/server.mjs
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+UMask=0077
+
+# Hardening. The service can read its own code and write only its state dir.
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/tracewise
+StateDirectory=tracewise
+LogsDirectory=tracewise
+LimitNOFILE=65535
+
+# MemoryDenyWriteExecute is deliberately omitted: V8 needs writable executable
+# memory for JIT compilation. Do not copy systemd's strictest profile blindly
+# onto a Node process.
+
+[Install]
+WantedBy=multi-user.target

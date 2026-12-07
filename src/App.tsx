@@ -10,12 +10,20 @@ const TrackPage = lazy(() => import('./features/pages/TrackPage'))
 const DistroPage = lazy(() => import('./features/pages/DistroPage'))
 const RoadmapsPage = lazy(() => import('./features/pages/RoadmapsPage'))
 const RoadmapPage = lazy(() => import('./features/pages/RoadmapPage'))
+const RoadmapNodePage = lazy(() => import('./features/pages/RoadmapNodePage'))
 const LibraryPage = lazy(() => import('./features/pages/LibraryPage'))
 const CertificationsPage = lazy(() => import('./features/pages/CertificationsPage'))
 const ProjectsPage = lazy(() => import('./features/pages/ProjectsPage'))
 const AlgorithmsPage = lazy(() => import('./features/algorithms/AlgorithmsPage'))
 const AlgorithmPage = lazy(() => import('./features/algorithms/AlgorithmPage'))
+const AlgoRacePage = lazy(() => import('./features/algorithms/AlgoRacePage'))
+const PathfindingLabPage = lazy(() => import('./features/algorithms/PathfindingLabPage'))
+const DsaPracticeHubPage = lazy(() => import('./features/algorithms/DsaPracticeHubPage'))
+const NotesVaultPage = lazy(() => import('./features/study/NotesVaultPage'))
+const PortfolioPage = lazy(() => import('./features/study/PortfolioPage'))
+const MockDrillsPage = lazy(() => import('./features/study/MockDrillsPage'))
 const ReposPage = lazy(() => import('./features/repos/ReposPage'))
+const StacksPage = lazy(() => import('./features/stacks/StacksPage'))
 
 // Agent-owned modules are picked up if present.
 const coa = Object.values(import.meta.glob<{ coaRoutes?: RouteObject[] }>('./features/coa/index.ts', { eager: true }))[0]
@@ -40,11 +48,19 @@ const router = createBrowserRouter([
       { path: 'git', element: page(<TrackPage id="git" />) },
       { path: 'hardware', element: page(<TrackPage id="hardware" />) },
       { path: 'dsa', element: page(<TrackPage id="dsa" />) },
+      { path: 'dsa/practice', element: page(<DsaPracticeHubPage />) },
       { path: 'dsa/algorithms', element: page(<AlgorithmsPage />) },
+      { path: 'dsa/algorithms/race', element: page(<AlgoRacePage />) },
+      { path: 'dsa/algorithms/pathfinding', element: page(<PathfindingLabPage />) },
       { path: 'dsa/algorithms/:id', element: page(<AlgorithmPage />) },
+      { path: 'notes', element: page(<NotesVaultPage />) },
+      { path: 'portfolio', element: page(<PortfolioPage />) },
+      { path: 'drills', element: page(<MockDrillsPage />) },
       { path: 'repos', element: page(<ReposPage />) },
+      { path: 'stacks', element: page(<StacksPage />) },
       { path: 'roadmaps', element: page(<RoadmapsPage />) },
       { path: 'roadmaps/:id', element: page(<RoadmapPage />) },
+      { path: 'roadmaps/:id/:nodeId', element: page(<RoadmapNodePage />) },
       { path: 'library', element: page(<LibraryPage />) },
       { path: 'certifications', element: page(<CertificationsPage />) },
       { path: 'projects', element: page(<ProjectsPage />) },

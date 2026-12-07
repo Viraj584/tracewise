@@ -8,6 +8,37 @@ export const roadmap: Roadmap = {
   outcome: 'AI engineer or applied LLM systems engineer',
   nodes: [
     {
+      "id": "python-typescript-ai-lang",
+      "title": "Python & TypeScript foundations",
+      "level": "foundation",
+      "summary": "Modern AI engineering runs on Python for model SDKs, evals, and data pipelines, alongside TypeScript for streaming web interfaces and agent backends. Fluency in async/await, HTTP clients, JSON schemas, and strict typing lets you build reliable LLM workflows without fighting syntax or runtime type errors.",
+      "topics": [
+        "Python fundamentals: functions, dataclasses/Pydantic models, virtual environments, and asyncio",
+        "TypeScript fundamentals: interfaces, discriminated unions, generics, and async/await",
+        "Working with JSON payloads, HTTP headers, retries, and Server-Sent Events (SSE) streams",
+        "Environment variables, secret handling, and structured logging"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "TypeScript Handbook",
+          "kind": "docs",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'llm-transformer-mechanics',
       title: 'Foundation models, tokens & sampling',
       level: 'foundation',
@@ -48,7 +79,7 @@ export const roadmap: Roadmap = {
         'Resilient client wrappers: timeouts, token-bucket rate limits, 429 exponential backoff, and fallbacks',
         'Tracking token usage (input, cached input, output, reasoning) per request from day one',
       ],
-      dependsOn: [],
+      dependsOn: ['python-typescript-ai-lang'],
       languages: ['python', 'typescript'],
       resources: [
         {

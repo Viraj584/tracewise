@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { METALS, type SceneTheme } from './tokens'
 import type { Vec3 } from './CameraRig'
+import { getBrushedMetalTextures, getEpoxyTextures, getPcbTextures } from './pbrTextures'
+import { METALS, type SceneTheme } from './tokens'
 
 /* -------------------------------------------------------------------------- */
 /* Silkscreen label (100% offline high-DPI CanvasTexture in JetBrains Mono)   */
@@ -159,6 +160,7 @@ export function PcbBoard({
   showMountingHoles = true,
 }: PcbBoardProps) {
   const boardColor = theme.isLight ? theme.maskRaised : theme.mask
+  const pcbTex = useMemo(() => getPcbTextures(), [])
   const topY = thickness / 2
   const insetX = width / 2 - 0.34
   const insetZ = depth / 2 - 0.34
@@ -174,33 +176,45 @@ export function PcbBoard({
       {/* FR-4 fiberglass core edge */}
       <mesh position={[0, 0, 0]}>
         <boxGeometry args={[width, thickness * 0.65, depth]} />
-        <meshStandardMaterial color={METALS.pcbCore} roughness={0.78} metalness={0.08} />
+        <meshStandardMaterial color={METALS.pcbCore} roughness={0.72} metalness={0.14} />
       </mesh>
 
-      {/* Top & bottom soldermask coat */}
+      {/* Top & bottom soldermask coat with realistic FR-4 fiberglass weave + satin sheen */}
       <mesh position={[0, thickness * 0.25, 0]}>
         <boxGeometry args={[width - 0.02, thickness * 0.5, depth - 0.02]} />
         <meshPhysicalMaterial
           color={boardColor}
-          roughness={0.34}
-          metalness={0.12}
-          clearcoat={0.45}
-          clearcoatRoughness={0.32}
+          map={pcbTex?.map}
+          bumpMap={pcbTex?.bumpMap}
+          bumpScale={0.012}
+          roughnessMap={pcbTex?.roughnessMap}
+          roughness={0.64}
+          metalness={0.08}
+          clearcoat={0.18}
+          clearcoatRoughness={0.58}
         />
       </mesh>
       <mesh position={[0, -thickness * 0.25, 0]}>
         <boxGeometry args={[width - 0.02, thickness * 0.5, depth - 0.02]} />
-        <meshStandardMaterial color={boardColor} roughness={0.45} metalness={0.1} />
+        <meshStandardMaterial color={boardColor} roughness={0.45} metalness={0.12} />
       </mesh>
 
-      {/* Subtle copper perimeter silkscreen rail */}
+      {/* Perimeter gold/copper ground guard rail on all 4 board edges */}
       <mesh position={[0, topY + 0.002, -depth / 2 + 0.12]}>
-        <boxGeometry args={[width - 0.4, 0.004, 0.018]} />
-        <meshStandardMaterial color={theme.copper} metalness={0.65} roughness={0.35} transparent opacity={0.45} />
+        <boxGeometry args={[width - 0.36, 0.005, 0.022]} />
+        <meshStandardMaterial color={theme.copperBright} metalness={0.85} roughness={0.24} transparent opacity={0.58} />
       </mesh>
       <mesh position={[0, topY + 0.002, depth / 2 - 0.12]}>
-        <boxGeometry args={[width - 0.4, 0.004, 0.018]} />
-        <meshStandardMaterial color={theme.copper} metalness={0.65} roughness={0.35} transparent opacity={0.45} />
+        <boxGeometry args={[width - 0.36, 0.005, 0.022]} />
+        <meshStandardMaterial color={theme.copperBright} metalness={0.85} roughness={0.24} transparent opacity={0.58} />
+      </mesh>
+      <mesh position={[-width / 2 + 0.12, topY + 0.002, 0]}>
+        <boxGeometry args={[0.022, 0.005, depth - 0.36]} />
+        <meshStandardMaterial color={theme.copperBright} metalness={0.85} roughness={0.24} transparent opacity={0.45} />
+      </mesh>
+      <mesh position={[width / 2 - 0.12, topY + 0.002, 0]}>
+        <boxGeometry args={[0.022, 0.005, depth - 0.36]} />
+        <meshStandardMaterial color={theme.copperBright} metalness={0.85} roughness={0.24} transparent opacity={0.45} />
       </mesh>
 
       {/* Corner mounting holes */}
@@ -262,8 +276,21 @@ export function ChipPackage({
   onPointerOver,
   onPointerOut,
 }: ChipPackageProps) {
-  const glowColor = emissiveColor ?? theme.copper
-  const glow = emissiveIntensity ?? (active ? 0.42 : 0)
+  const glowColor = emissiveColor ?? theme.copperBright
+  const glow = emissiveIntensity ?? (active ? 0.55 : 0)
+  const epoxyTex = useMemo(() => getEpoxyTextures(), [])
+  const metalTex = useMemo(() => getBrushedMetalTextures(), [])
+  const rimMatRef = useRef<THREE.MeshStandardMaterial | null>(null)
+
+  useFrame((state) => {
+    if (!rimMatRef.current) return
+    if (active || glow > 0) {
+      const pulse = 0.78 + 0.35 * Math.sin(state.clock.elapsedTime * 3.4)
+      rimMatRef.current.emissiveIntensity = Math.max(0.25, glow) * pulse
+    } else {
+      rimMatRef.current.emissiveIntensity = 0
+    }
+  })
 
   const pinMatrices = useMemo(() => {
     const list: { x: number; y: number; z: number; sx: number; sy: number; sz: number }[] = []
@@ -329,42 +356,63 @@ export function ChipPackage({
         onPointerOut()
       }}
     >
-      {/* Main matte black epoxy package */}
+      {/* Main sandblasted matte epoxy package */}
       <mesh>
         <boxGeometry args={[width, height, depth]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={theme.chip}
-          roughness={0.44}
-          metalness={0.14}
+          bumpMap={epoxyTex?.bumpMap}
+          bumpScale={0.009}
+          roughnessMap={epoxyTex?.roughnessMap}
+          roughness={0.58}
+          metalness={0.18}
+          clearcoat={0.22}
+          clearcoatRoughness={0.45}
           emissive={glowColor}
-          emissiveIntensity={glow * 0.45}
+          emissiveIntensity={glow * 0.28}
         />
       </mesh>
 
-      {/* Chamfered top rim */}
+      {/* Beveled copper/metallic top rim with live active breathing pulse */}
       <mesh position={[0, height / 2 + 0.006, 0]}>
-        <boxGeometry args={[width * 0.94, 0.012, depth * 0.94]} />
+        <boxGeometry args={[width * 0.95, 0.014, depth * 0.95]} />
         <meshStandardMaterial
-          color={active ? theme.copper : theme.chipEdge}
-          roughness={0.35}
-          metalness={active ? 0.72 : 0.32}
+          ref={rimMatRef}
+          color={active ? theme.copperBright : theme.chipEdge}
+          roughness={0.26}
+          metalness={active ? 0.85 : 0.48}
           emissive={glowColor}
           emissiveIntensity={glow}
         />
       </mesh>
 
-      {/* Optional brushed nickel IHS heatspreader */}
+      {/* Optional CNC brushed-nickel IHS heatspreader with chamfered lip */}
       {ihs && (
-        <mesh position={[0, height / 2 + 0.036, 0]}>
-          <boxGeometry args={[width * 0.78, 0.056, depth * 0.78]} />
-          <meshStandardMaterial
-            color={METALS.aluminum}
-            metalness={0.84}
-            roughness={0.26}
-            emissive={glowColor}
-            emissiveIntensity={glow * 0.35}
-          />
-        </mesh>
+        <group position={[0, height / 2 + 0.036, 0]}>
+          <mesh position={[0, -0.014, 0]}>
+            <boxGeometry args={[width * 0.84, 0.024, depth * 0.84]} />
+            <meshStandardMaterial
+              color={METALS.aluminum}
+              metalness={0.9}
+              roughness={0.32}
+            />
+          </mesh>
+          <mesh>
+            <boxGeometry args={[width * 0.78, 0.056, depth * 0.78]} />
+            <meshPhysicalMaterial
+              color={METALS.aluminum}
+              bumpMap={metalTex?.bumpMap}
+              bumpScale={0.008}
+              roughnessMap={metalTex?.roughnessMap}
+              metalness={0.92}
+              roughness={0.22}
+              clearcoat={0.35}
+              clearcoatRoughness={0.18}
+              emissive={glowColor}
+              emissiveIntensity={glow * 0.24}
+            />
+          </mesh>
+        </group>
       )}
 
       {/* Pin-1 orientation marker */}
@@ -573,16 +621,17 @@ export function TraceBus({
       <ViaPad position={[firstPt[0], firstPt[1] + 0.013, firstPt[2]]} radius={0.055} color={viaColor} holeColor={holeColor} />
       <ViaPad position={[lastPt[0], lastPt[1] + 0.013, lastPt[2]]} radius={0.055} color={viaColor} holeColor={holeColor} />
 
-      {/* Travelling glowing copper data packets */}
+      {/* Travelling luminous copper/gold signal packets */}
       {totalPackets > 0 && (
         <instancedMesh ref={packetMeshRef} args={[undefined, undefined, totalPackets]}>
-          <boxGeometry args={[width * 1.9, 0.036, 0.22]} />
+          <boxGeometry args={[width * 2.1, 0.044, 0.28]} />
           <meshStandardMaterial
-            color={packetColor}
+            color="#fff6e0"
             emissive={packetColor}
-            emissiveIntensity={1.65}
-            roughness={0.2}
-            metalness={0.35}
+            emissiveIntensity={2.6}
+            roughness={0.12}
+            metalness={0.2}
+            toneMapped={false}
           />
         </instancedMesh>
       )}
@@ -619,6 +668,8 @@ export function DimmModule({
   onPointerOver,
   onPointerOut,
 }: DimmModuleProps) {
+  const metalTex = useMemo(() => getBrushedMetalTextures(), [])
+  const epoxyTex = useMemo(() => getEpoxyTextures(), [])
   const icPositions = useMemo(() => {
     const arr: number[] = []
     for (let i = 0; i < 8; i++) {
@@ -650,51 +701,63 @@ export function DimmModule({
       }}
     >
       {/* DIMM dark PCB card */}
-      <mesh position={[0, height / 2, 0]}>
+      <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[0.075, height, length]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={theme.chip}
-          roughness={0.42}
-          metalness={0.18}
+          roughness={0.34}
+          metalness={0.22}
+          clearcoat={0.45}
+          clearcoatRoughness={0.3}
           emissive={theme.copper}
-          emissiveIntensity={active ? 0.25 : 0}
+          emissiveIntensity={active ? 0.3 : 0}
         />
       </mesh>
 
       {/* Top heatspreader trim bar */}
-      <mesh position={[0, height + 0.025, 0]}>
+      <mesh position={[0, height + 0.025, 0]} castShadow>
         <boxGeometry args={[0.11, 0.055, length * 0.99]} />
         <meshStandardMaterial
           color={active ? theme.copper : METALS.aluminumDark}
-          metalness={0.75}
-          roughness={0.28}
+          metalness={0.84}
+          roughness={0.24}
+          bumpMap={metalTex?.bumpMap ?? null}
+          bumpScale={0.008}
+          roughnessMap={metalTex?.roughnessMap ?? null}
           emissive={theme.copper}
-          emissiveIntensity={active ? 0.45 : 0}
+          emissiveIntensity={active ? 0.55 : 0}
         />
       </mesh>
 
       {/* Gold edge connector fingers (two keyed segments) */}
       <mesh position={[0, 0.05, -length * 0.255]}>
         <boxGeometry args={[0.082, 0.1, length * 0.42]} />
-        <meshStandardMaterial color={METALS.gold} metalness={0.9} roughness={0.22} />
+        <meshStandardMaterial color={METALS.gold} metalness={0.94} roughness={0.18} />
       </mesh>
       <mesh position={[0, 0.05, length * 0.24]}>
         <boxGeometry args={[0.082, 0.1, length * 0.44]} />
-        <meshStandardMaterial color={METALS.gold} metalness={0.9} roughness={0.22} />
+        <meshStandardMaterial color={METALS.gold} metalness={0.94} roughness={0.18} />
       </mesh>
 
       {/* 8 DRAM ICs on both faces */}
       {icPositions.map((z, idx) => (
-        <mesh key={idx} position={[0, height * 0.56, z]}>
+        <mesh key={idx} position={[0, height * 0.56, z]} castShadow>
           <boxGeometry args={[0.125, height * 0.48, length * 0.078]} />
-          <meshStandardMaterial color={theme.chipEdge} roughness={0.46} metalness={0.15} />
+          <meshStandardMaterial
+            color={theme.chipEdge}
+            roughness={0.5}
+            metalness={0.18}
+            bumpMap={epoxyTex?.bumpMap ?? null}
+            bumpScale={0.006}
+            roughnessMap={epoxyTex?.roughnessMap ?? null}
+          />
         </mesh>
       ))}
 
       {/* Central DDR5 PMIC */}
       <mesh position={[0, height * 0.42, 0]}>
         <boxGeometry args={[0.12, 0.18, 0.18]} />
-        <meshStandardMaterial color={METALS.aluminumDark} roughness={0.38} metalness={0.45} />
+        <meshStandardMaterial color={METALS.aluminum} roughness={0.3} metalness={0.7} />
       </mesh>
 
       <SilkLabel
@@ -730,6 +793,7 @@ export function Heatsink({
   active?: boolean
   copperColor?: string
 }) {
+  const metalTex = useMemo(() => getBrushedMetalTextures(), [])
   const finOffsets = useMemo(() => {
     const arr: number[] = []
     for (let i = 0; i < fins; i++) {
@@ -741,26 +805,31 @@ export function Heatsink({
   return (
     <group position={[position[0], position[1], position[2]]}>
       {/* Baseplate */}
-      <mesh position={[0, height * 0.14, 0]}>
+      <mesh position={[0, height * 0.14, 0]} castShadow receiveShadow>
         <boxGeometry args={[width, height * 0.28, depth]} />
         <meshStandardMaterial
           color={METALS.aluminumDark}
-          metalness={0.82}
-          roughness={0.32}
+          metalness={0.86}
+          roughness={0.3}
+          bumpMap={metalTex?.bumpMap ?? null}
+          bumpScale={0.008}
           emissive={copperColor}
           emissiveIntensity={active ? 0.35 : 0}
         />
       </mesh>
       {/* Fins */}
       {finOffsets.map((z, idx) => (
-        <mesh key={idx} position={[0, height * 0.56, z]}>
+        <mesh key={idx} position={[0, height * 0.56, z]} castShadow receiveShadow>
           <boxGeometry args={[width, height * 0.72, Math.max(0.03, (depth / fins) * 0.44)]} />
           <meshStandardMaterial
             color={METALS.aluminum}
-            metalness={0.85}
-            roughness={0.26}
+            metalness={0.9}
+            roughness={0.22}
+            bumpMap={metalTex?.bumpMap ?? null}
+            bumpScale={0.008}
+            roughnessMap={metalTex?.roughnessMap ?? null}
             emissive={copperColor}
-            emissiveIntensity={active ? 0.2 : 0}
+            emissiveIntensity={active ? 0.25 : 0}
           />
         </mesh>
       ))}

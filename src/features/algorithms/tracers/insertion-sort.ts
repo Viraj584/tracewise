@@ -1,7 +1,7 @@
 import { recorder, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const vals = [5, 2, 9, 1, 6, 3, 8]
+export const trace: Tracer = (input) => {
+  const vals = input?.array?.length ? [...input.array] : [5, 2, 9, 1, 6, 3, 8]
   // carry identities so bars slide when they move
   let items = vals.map((v, i) => ({ v, id: i }))
   const { frames, rec } = recorder()

@@ -9,6 +9,38 @@ export const roadmap: Roadmap = {
   outcome: 'Robotics software engineer, perception/SLAM engineer, or controls engineer',
   nodes: [
     {
+      "id": "robotics-cpp-python-lang",
+      "title": "C++ & Python foundations for robotics",
+      "level": "foundation",
+      "summary": "Robotics runs on a two-language split: C++ for real-time control loops, SLAM, and embedded firmware where microsecond latency matters, and Python for rapid ROS 2 prototyping, perception, and planning. Build fluency in both before diving into ROS 2 middleware.",
+      "topics": [
+        "Modern C++: RAII, smart pointers, references, STL containers, threads, and CMake",
+        "Python fundamentals + NumPy for kinematics, transforms, and ROS 2 scripts",
+        "C basics for microcontroller firmware, interrupts, and serial/CAN drivers",
+        "Build & debug workflow on Linux (colcon, gdb, compiler warnings)"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "cpp",
+        "python",
+        "c"
+      ],
+      "resources": [
+        {
+          "title": "Learn C++ (learncpp.com)",
+          "kind": "docs",
+          "url": "https://www.learncpp.com/",
+          "free": true
+        },
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'rigid-body-transforms-frames',
       title: 'Coordinate frames, SE(3) & TF trees',
       level: 'foundation',
@@ -44,7 +76,7 @@ export const roadmap: Roadmap = {
         'Power architecture: LiPo/LiFePO4 cells, BMS protection, buck regulators, fuses, and hardware E-stop relays',
         'Deterministic robot buses: CAN / CAN-FD, RS-485 (Dynamixel/Modbus), UART, SPI, and I2C',
       ],
-      dependsOn: [],
+      dependsOn: ['robotics-cpp-python-lang'],
       languages: ['c', 'cpp'],
       resources: [
         {
@@ -68,7 +100,7 @@ export const roadmap: Roadmap = {
         'Robot modeling with URDF/Xacro: links, joints, inertial tensors, visual vs collision geometry, and RViz2',
         'Intra-process zero-copy composition, parameter servers, launch files, and CLI introspection (`ros2 topic/doctor`)',
       ],
-      dependsOn: ['rigid-body-transforms-frames'],
+      dependsOn: ['robotics-cpp-python-lang', 'rigid-body-transforms-frames'],
       languages: ['cpp', 'python'],
       resources: [
         {

@@ -1,0 +1,13 @@
+# Local secrets and state. .env.example is the committed template.
+.env
+.env.*
+!.env.example
+
+# Backups and certificates must never enter version control.
+backups/
+certs/
+*.sql.gz
+*.sql.gz.sha256
+
+__pycache__/
+*.pyc

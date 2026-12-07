@@ -5,3 +5,7 @@ tasks/logs/
 .vercel
 .aider*
 .one-brain/
+**/__pycache__/
+*.pyc
+*.db
+*.db-*

@@ -1,0 +1,39 @@
+# Caddy reverse proxy for the deployment reference lab.
+#
+# Caddy obtains and renews TLS certificates automatically for a public DNS
+# name. The address below forces HTTPS; port 80 is used for the ACME challenge
+# and redirect. For localhost, Caddy uses its internal CA instead of ACME.
+#
+# Caddy proxies WebSocket upgrades automatically; no extra directive is needed.
+# Validate with: caddy validate --config Caddyfile --adapter caddyfile
+
+{
+	# ACME account contact. Set in .env; never a credential.
+	email {$ACME_EMAIL}
+
+	# Uncomment only for an offline lab where public ACME cannot work:
+	# local_certs
+}
+
+https://{$DOMAIN} {
+	# Compression negotiated by the client (zstd preferred, gzip fallback).
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	reverse_proxy app:3000 {
+		# Active health checking; a failing backend is taken out of rotation.
+		health_uri /health
+		health_interval 30s
+		health_timeout 5s
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

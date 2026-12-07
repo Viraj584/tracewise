@@ -8,6 +8,39 @@ export const roadmap: Roadmap = {
   outcome: 'Penetration tester, application security engineer, or security researcher',
   nodes: [
     {
+      "id": "red-team-programming-languages",
+      "title": "Python, Bash, JavaScript & C foundations",
+      "level": "foundation",
+      "summary": "Offensive security requires reading other people’s source code and writing custom tooling fast. Python and Bash power recon and exploit scripts, JavaScript & SQL are essential for web testing, and C/Assembly unlock binary exploitation.",
+      "topics": [
+        "Python sockets, HTTP requests, byte manipulation, and quick CLI tooling",
+        "Bash and PowerShell one-liners for enumeration and post-exploitation triage",
+        "JavaScript & SQL fundamentals for auditing XSS, auth flows, and injection",
+        "C memory model basics (pointers, buffers, stack frames) for binary analysis"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "bash",
+        "javascript",
+        "c"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "MDN JavaScript Guide",
+          "kind": "docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'scoping-ethics-roe',
       title: 'Authorization, ethics & RoE',
       level: 'foundation',
@@ -92,7 +125,7 @@ export const roadmap: Roadmap = {
         'Building rate-limited, logged proof-of-concept verifiers for clean reproduction',
         'Text processing pipelines with jq, awk, sed, grep, and structured diffing',
       ],
-      dependsOn: ['tcpip-http-protocols', 'linux-windows-cli-internals'],
+      dependsOn: ['red-team-programming-languages', 'tcpip-http-protocols', 'linux-windows-cli-internals'],
       languages: ['python', 'bash'],
       resources: [
         {

@@ -2,7 +2,8 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { languages, lessonCount, distros, roadmaps, tracks } from '@/content'
+import { distros, languageCatalog, lessonCount, roadmapCatalog, tracks } from '@/content'
+import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { useProgress } from '@/lib/progress'
 import { prefersReducedMotion } from '@/lib/utils'
 import { BOARD, POWER, chips, computeTraces, fingers, nets, type ChipDef } from './layout'
@@ -12,6 +13,14 @@ gsap.registerPlugin(useGSAP)
 const coaMods = import.meta.glob<{ coaMeta?: { lessons: number } }>('../coa/index.ts', { eager: true })
 const coaLessons = Object.values(coaMods)[0]?.coaMeta?.lessons ?? 0
 
+export interface ChipProbe {
+  chip: ChipDef
+  doneCount: number
+  total: number
+  pct: number
+  feeds: string[]
+}
+
 /** Denominator (total checkable items) per chip. */
 function useTotals() {
   return useMemo(() => {
@@ -19,13 +28,13 @@ function useTotals() {
       const t = tracks.find((x) => x.id === id)
       return t ? lessonCount(t.stages) : 0
     }
-    const rm = (pred: (id: string) => boolean) => roadmaps.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodes.length, 0)
+    const rm = (pred: (id: string) => boolean) => roadmapCatalog.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodeCount, 0)
     const totals: Record<string, number> = {
       coa: coaLessons,
-      languages: languages.reduce((n, l) => n + lessonCount(l.stages), 0),
+      languages: languageCatalog.reduce((n, l) => n + l.lessonCount, 0),
       linux: track('linux') + distros.reduce((n, d) => n + lessonCount([d.install, ...d.mastery]), 0),
       hardware: track('hardware'),
-      dsa: track('dsa'),
+      dsa: track('dsa') + ALGORITHMS.length,
       git: track('git'),
       roadmaps: rm(() => true),
       cybersecurity: rm((id) => id.startsWith('cybersecurity-')),
@@ -36,19 +45,37 @@ function useTotals() {
   }, [])
 }
 
-export function Board() {
+export function Board({ onProbe }: { onProbe?: (probe: ChipProbe | null) => void }) {
   const navigate = useNavigate()
-  const traces = useMemo(computeTraces, [])
+  const traces = useMemo(() => computeTraces(), [])
   const totals = useTotals()
   const done = useProgress((s) => s.done)
   const [hot, setHot] = useState<string | null>(null)
   const root = useRef<SVGSVGElement>(null)
+  const chipById = useMemo(() => new Map(chips.map((c) => [c.id, c])), [])
 
+  const countFor = (c: ChipDef) => Object.keys(done).filter((k) => c.prefixes.some((p) => k.startsWith(p))).length
   const ratio = (c: ChipDef) => {
     const total = totals[c.id] ?? 0
     if (!total) return 0
-    const n = Object.keys(done).filter((k) => c.prefixes.some((p) => k.startsWith(p))).length
-    return Math.min(1, n / total)
+    return Math.min(1, countFor(c) / total)
+  }
+
+  const handleHover = (chip: ChipDef | null) => {
+    setHot(chip?.id ?? null)
+    if (!onProbe) return
+    if (!chip) {
+      onProbe(null)
+      return
+    }
+    const total = totals[chip.id] ?? 0
+    const doneCount = countFor(chip)
+    const feeds = nets
+      .filter(([f]) => f === chip.id)
+      .map(([, t]) => chipById.get(t))
+      .filter((x): x is ChipDef => Boolean(x))
+      .map((x) => `${x.ref} ${x.title}`)
+    onProbe({ chip, doneCount, total, pct: total ? Math.min(100, Math.round((doneCount / total) * 100)) : 0, feeds })
   }
 
   // Power-on sequence: once per session. Traces energise outward from J1, chips wake as current reaches them.
@@ -81,7 +108,7 @@ export function Board() {
       })
       tl.to('[data-chip="coa"],[data-chip="languages"],[data-chip="linux"]', { opacity: 1, duration: 0.2 }, 0.7)
       tl.set(paths, { clearProps: 'strokeDasharray,strokeDashoffset' })
-      tl.from('[data-finger]', { opacity: 0, y: 8, stagger: 0.06, duration: 0.3 }, '-=0.4')
+      tl.from('[data-finger]', { opacity: 0, y: 8, stagger: 0.05, duration: 0.28 }, '-=0.4')
     },
     { scope: root },
   )
@@ -95,31 +122,26 @@ export function Board() {
       ref={root}
       viewBox={`0 0 ${BOARD.w} ${BOARD.h}`}
       className="block h-auto w-full select-none"
-      role="group"
       aria-label="Study board: each chip is a subject; traces show the order to learn them in"
     >
       <defs>
-        <pattern id="tw-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M 12 0 V 24 M 0 12 H 24" fill="none" stroke="var(--etch)" strokeWidth="0.75" />
-          <path d="M 10 12 H 14 M 12 10 V 14" fill="none" stroke="var(--line-strong)" strokeWidth="0.85" opacity="0.5" />
+        <pattern id="tw-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="var(--line)" />
         </pattern>
-        <linearGradient id="tw-copper-edge" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="var(--copper-bright)" stopOpacity="0" />
-          <stop offset="0.22" stopColor="var(--copper)" stopOpacity="0.5" />
-          <stop offset="0.5" stopColor="var(--copper-bright)" stopOpacity="0.9" />
-          <stop offset="0.78" stopColor="var(--copper)" stopOpacity="0.5" />
-          <stop offset="1" stopColor="var(--copper-bright)" stopOpacity="0" />
-        </linearGradient>
         <linearGradient id="tw-gold" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#ffbe7d" />
-          <stop offset="0.55" stopColor="#f3a257" />
-          <stop offset="1" stopColor="#9c5b1e" />
+          <stop offset="0" stopColor="#f8de9c" />
+          <stop offset="0.52" stopColor="#dfb156" />
+          <stop offset="1" stopColor="#9c7428" />
         </linearGradient>
         <radialGradient id="tw-solder" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#eef2f5" />
-          <stop offset="0.48" stopColor="var(--ok)" />
-          <stop offset="1" stopColor="#007190" />
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.45" stopColor="var(--tin)" />
+          <stop offset="1" stopColor="#6f7a76" />
         </radialGradient>
+        <linearGradient id="tw-epoxy" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#182233" />
+          <stop offset="1" stopColor="var(--chip)" />
+        </linearGradient>
         <filter id="tw-glow" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="7" />
         </filter>
@@ -135,34 +157,52 @@ export function Board() {
         `}</style>
       </defs>
 
-      {/* open transparent substrate with ultra-clean hairline datum boundary & registration mounts */}
-      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} fill="url(#tw-grid)" opacity="0.5" />
-      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} fill="none" stroke="var(--line)" strokeWidth="1" />
-      <line x1="28" y1="1" x2={BOARD.w - 28} y2="1" stroke="url(#tw-copper-edge)" strokeWidth="1.25" aria-hidden />
+      {/* board outline with rounded corners, inner copper keepout, and mounting holes */}
+      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} rx="14" fill="var(--mask)" stroke="var(--line-strong)" />
+      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} rx="14" fill="url(#tw-grid)" />
+      <rect x="10" y="10" width={BOARD.w - 20} height={BOARD.h - 78} rx="10" fill="none" stroke="var(--line)" strokeDasharray="3 5" aria-hidden />
       {[
-        [22, 22],
-        [BOARD.w - 22, 22],
-        [22, BOARD.h - 82],
-        [BOARD.w - 22, BOARD.h - 82],
+        [26, 26],
+        [BOARD.w - 26, 26],
+        [26, BOARD.h - 84],
+        [BOARD.w - 26, BOARD.h - 84],
       ].map(([x, y]) => (
         <g key={`${x}-${y}`} aria-hidden>
-          <circle cx={x} cy={y} r="8.5" fill="none" stroke="var(--copper)" strokeWidth="1.25" opacity="0.55" />
-          <circle cx={x} cy={y} r="4" fill="none" stroke="var(--signal)" strokeWidth="1" opacity="0.7" />
-          <path d={`M ${x - 13} ${y} H ${x - 10} M ${x + 10} ${y} H ${x + 13} M ${x} ${y - 13} V ${y - 10} M ${x} ${y + 10} V ${y + 13}`} stroke="var(--copper-bright)" strokeWidth="0.9" opacity="0.55" />
+          <circle cx={x} cy={y} r="9.5" fill="none" stroke="var(--copper)" strokeWidth="3" opacity="0.65" />
+          <circle cx={x} cy={y} r="5.5" fill="var(--mask-sunken)" />
         </g>
       ))}
-      {/* fiducials */}
+      {/* optical fiducials + SMD crystal oscillator Y1 & decoupling caps */}
       {[
-        [60, 22],
-        [BOARD.w - 60, 22],
+        [64, 26],
+        [BOARD.w - 64, 26],
       ].map(([x, y]) => (
         <g key={`f${x}`} aria-hidden>
-          <circle cx={x} cy={y} r="3.5" fill="url(#tw-solder)" />
-          <circle cx={x} cy={y} r="6.5" fill="none" stroke="var(--line-strong)" strokeWidth="0.75" opacity="0.6" />
+          <circle cx={x} cy={y} r="6.5" fill="none" stroke="var(--line-strong)" strokeWidth="1" />
+          <circle cx={x} cy={y} r="3.8" fill="url(#tw-solder)" />
         </g>
       ))}
-      <text x={BOARD.w - 40} y={BOARD.h - 74} textAnchor="end" className="font-mono" fontSize="11" letterSpacing="0.06em" fill="var(--silk-dim)" aria-hidden>
-        TRACEWISE REV 3.0 · SW-140 SILICON SCHEMATIC
+      {/* Y1 24MHz crystal oscillator near power rail */}
+      <g aria-hidden opacity="0.72">
+        <rect x="34" y="294" width="38" height="22" rx="3" fill="var(--mask-raised)" stroke="var(--tin)" strokeWidth="1.2" />
+        <rect x="39" y="299" width="28" height="12" rx="1.5" fill="var(--mask-sunken)" stroke="var(--line-strong)" strokeWidth="0.8" />
+        <text x="53" y="287" textAnchor="middle" className="font-mono" fontSize="9.5" fill="var(--silk-dim)">Y1 24MHz</text>
+      </g>
+      {/* SMD decoupling capacitors C1..C3 (positioned clear of copper traces) */}
+      {[
+        [72, 118, 'C1'],
+        [72, 372, 'C2'],
+        [52, 650, 'C3'],
+      ].map(([x, y, label]) => (
+        <g key={String(label)} aria-hidden opacity="0.65">
+          <rect x={Number(x)} y={Number(y)} width="16" height="8" rx="1" fill="var(--copper-deep)" stroke="var(--tin)" strokeWidth="1" />
+          <rect x={Number(x)} y={Number(y)} width="3.5" height="8" fill="var(--tin)" />
+          <rect x={Number(x) + 12.5} y={Number(y)} width="3.5" height="8" fill="var(--tin)" />
+          <text x={Number(x) + 8} y={Number(y) - 4} textAnchor="middle" className="font-mono" fontSize="9" fill="var(--silk-dim)">{label}</text>
+        </g>
+      ))}
+      <text x={BOARD.w - 86} y="30" textAnchor="end" className="font-mono" fontSize="11" fill="var(--silk-dim)" aria-hidden>
+        TRACEWISE REV 2.0 · 4-LAYER FR-4 · CE STUDY BOARD
       </text>
 
       {/* traces */}
@@ -176,7 +216,7 @@ export function Board() {
             d={t.d}
             stroke="var(--copper)"
             strokeWidth={isHotTrace(t.from, t.to) ? 4 : 3}
-            opacity={hot === null || isHotTrace(t.from, t.to) ? 0.85 : t.from === hot ? 0.6 : 0.25}
+            opacity={hot === null || isHotTrace(t.from, t.to) ? 0.85 : t.from === hot ? 0.6 : 0.24}
             style={{ transition: 'opacity .2s, stroke-width .2s' }}
           />
         ))}
@@ -207,20 +247,20 @@ export function Board() {
           })}
       </g>
 
-      {/* J1 power jack + LED */}
+      {/* J1 power jack + PWR LED */}
       <g aria-hidden>
-        <rect x={POWER.x - 14} y={POWER.y - 38} width="48" height="76" rx="4" fill="var(--chip)" stroke="var(--chip-edge)" />
+        <rect x={POWER.x - 14} y={POWER.y - 38} width="48" height="76" rx="4" fill="url(#tw-epoxy)" stroke="var(--chip-edge)" />
         <circle cx={POWER.x + 10} cy={POWER.y} r="12" fill="var(--mask-sunken)" stroke="var(--tin)" strokeWidth="2" />
         <circle cx={POWER.x + 10} cy={POWER.y} r="4" fill="url(#tw-solder)" />
-        <text x={POWER.x - 12} y={POWER.y - 50} className="font-mono" fontSize="12" fill="var(--silk-dim)">
-          J1
+        <text x={POWER.x - 12} y={POWER.y - 48} className="font-mono" fontSize="11.5" fill="var(--copper-bright)">
+          J1 · 5V
         </text>
         <g data-led>
-          <rect x={POWER.x - 4} y={POWER.y + 54} width="24" height="12" rx="2" fill="var(--led)" />
-          <circle cx={POWER.x + 8} cy={POWER.y + 60} r="14" fill="var(--led)" opacity="0.18" />
+          <rect x={POWER.x - 4} y={POWER.y + 54} width="24" height="12" rx="2" fill="var(--ok)" />
+          <circle cx={POWER.x + 8} cy={POWER.y + 60} r="15" fill="var(--ok)" opacity="0.22" />
         </g>
-        <text x={POWER.x - 12} y={POWER.y + 84} className="font-mono" fontSize="11" fill="var(--silk-dim)">
-          D1
+        <text x={POWER.x - 12} y={POWER.y + 84} className="font-mono" fontSize="10.5" fill="var(--silk-dim)">
+          D1 PWR
         </text>
       </g>
 
@@ -234,33 +274,38 @@ export function Board() {
           dimmed={hot !== null && !flow.chips.has(c.id)}
           litAt={flow.chips.get(c.id) ?? null}
           litKey={hot}
-          onHover={(on) => setHot(on ? c.id : null)}
+          onHover={(on) => handleHover(on ? c : null)}
           onOpen={() => navigate(c.href)}
         />
       ))}
 
-      {/* silicon copper edge connector */}
+      {/* gold-finger edge connector (5 PCIe banks: Library, Certs, Projects, Repos, Visual Lab) */}
       <g>
-        <path d={`M${fingers[0].x - 30} ${BOARD.h - 59} V${BOARD.h - 4} H${fingers[2].x + fingers[2].w + 30} V${BOARD.h - 59}`} fill="none" stroke="var(--line)" />
+        <path
+          d={`M${fingers[0].x - 24} ${BOARD.h - 59} V${BOARD.h - 4} H${fingers[fingers.length - 1].x + fingers[fingers.length - 1].w + 24} V${BOARD.h - 59}`}
+          fill="var(--mask)"
+          stroke="var(--line-strong)"
+        />
         {fingers.map((f) => (
-          <g
+          <a
             key={f.id}
+            href={f.href}
             data-finger
-            role="link"
-            tabIndex={0}
-            aria-label={f.title}
-            className="cursor-pointer outline-none [&:focus-visible_.ring]:opacity-100"
-            onClick={() => navigate(f.href)}
-            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), navigate(f.href))}
+            aria-label={`${f.title} (${f.ref})`}
+            className="cursor-pointer outline-none [&:focus-visible_.ring]:opacity-100 [&:hover_.f-label]:fill-[var(--copper-bright)]"
+            onClick={(e) => {
+              e.preventDefault()
+              navigate(f.href)
+            }}
           >
-            {Array.from({ length: 14 }, (_, i) => (
-              <rect key={i} x={f.x + 4 + i * 16} y={BOARD.h - 46} width="10" height="38" rx="1" fill="url(#tw-gold)" opacity="0.92" />
+            {Array.from({ length: 11 }, (_, i) => (
+              <rect key={i} x={f.x + 6 + i * 16} y={BOARD.h - 46} width="10" height="38" rx="1.5" fill="url(#tw-gold)" opacity="0.92" />
             ))}
-            <text x={f.x + f.w / 2} y={BOARD.h - 68} textAnchor="middle" fontSize="14" fill="var(--silk)" className="font-display" fontWeight="650">
+            <text x={f.x + f.w / 2} y={BOARD.h - 68} textAnchor="middle" fontSize="13.5" fill="var(--silk)" className="f-label font-display transition-colors" fontWeight="660">
               {f.title}
             </text>
-            <rect className="ring" x={f.x - 4} y={BOARD.h - 70} width={f.w + 4} height="66" rx="3" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
-          </g>
+            <rect className="ring" x={f.x - 4} y={BOARD.h - 72} width={f.w + 8} height="68" rx="4" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
+          </a>
         ))}
       </g>
     </svg>
@@ -308,19 +353,20 @@ function Chip({
   const big = c.kind === 'qfp' && c.w >= 200
 
   return (
-    <g
+    <a
+      href={c.href}
       data-chip={c.id}
-      role="link"
-      tabIndex={0}
       aria-label={`${c.title}: ${pct}% complete${total ? ` of ${total} items` : ''}`}
       className="cursor-pointer outline-none [&:focus-visible_.ring]:opacity-100"
-      style={{ opacity: dimmed ? 0.55 : 1, transition: 'opacity .2s' }}
+      style={{ opacity: dimmed ? 0.5 : 1, transition: 'opacity .2s' }}
       onMouseEnter={() => onHover(true)}
       onMouseLeave={() => onHover(false)}
       onFocus={() => onHover(true)}
       onBlur={() => onHover(false)}
-      onClick={onOpen}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
+      onClick={(e) => {
+        e.preventDefault()
+        onOpen()
+      }}
     >
       {/* footprint pads (copper) under pins */}
       {pins.map((p, i) => (
@@ -329,35 +375,34 @@ function Chip({
       {/* energised: pins and package edge light up when current arrives */}
       {litAt !== null && (
         <g key={litKey} className="tw-wake" style={{ animationDelay: `${litAt}s` }} aria-hidden>
-          <rect x={c.x - 2} y={c.y - 2} width={c.w + 4} height={c.h + 4} rx="5" fill="none" stroke="var(--copper-bright)" strokeWidth="6" opacity="0.45" filter="url(#tw-glow)" />
+          <rect x={c.x - 2} y={c.y - 2} width={c.w + 4} height={c.h + 4} rx="5" fill="none" stroke="var(--copper-bright)" strokeWidth="6" opacity="0.48" filter="url(#tw-glow)" />
           {pins.map((p, i) => (
             <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx="1" fill="var(--copper-bright)" />
           ))}
         </g>
       )}
       {/* package body */}
-      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="2" fill="var(--chip)" stroke="var(--chip-edge)" />
-      <rect x={c.x + 1.5} y={c.y + 1.5} width={c.w - 3} height={c.h - 3} rx="1.5" fill="none" stroke="var(--bevel-hi)" />
-      <line x1={c.x + 10} y1={c.y + 1} x2={c.x + c.w - 10} y2={c.y + 1} stroke="var(--copper-bright)" strokeOpacity="0.34" strokeWidth="1" />
+      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="3" fill="url(#tw-epoxy)" stroke="var(--chip-edge)" />
+      <rect x={c.x + 1.5} y={c.y + 1.5} width={c.w - 3} height={c.h - 3} rx="2" fill="none" stroke="rgba(255,255,255,.07)" />
       {/* pin-1 dot */}
-      <circle cx={c.x + 12} cy={c.y + 12} r="3.5" fill="var(--mask-sunken)" stroke="var(--signal)" strokeOpacity="0.55" />
+      <circle cx={c.x + 12} cy={c.y + 12} r="3.5" fill="var(--mask-sunken)" stroke="rgba(248,222,156,.35)" />
       {/* silkscreen refdes outside the package */}
-      <text x={c.x} y={c.y - (c.kind === 'qfp' ? 15 : 14)} fontSize="11.5" fill="var(--silk-dim)" className="tnum font-mono">
+      <text x={c.x} y={c.y - (c.kind === 'qfp' ? 15 : 14)} fontSize="11.5" fill="var(--silk-dim)" className="font-mono">
         {c.ref}
       </text>
       {/* laser-etched marking on the package */}
       <text x={c.x + 18} y={c.y + (big ? 52 : c.h / 2 + 2)} fontSize={big ? 30 : 19} fill="var(--chip-ink)" className="font-display" fontWeight="760" style={{ fontStretch: '78%' }}>
         {c.title}
       </text>
-      <text x={c.x + 18} y={c.y + (big ? 74 : c.h / 2 + 22)} fontSize="12" fill="var(--chip-ink)" opacity="0.6" className="tnum font-mono">
-        {total ? `${pct}% soldered` : 'not loaded yet'}
+      <text x={c.x + 18} y={c.y + (big ? 74 : c.h / 2 + 22)} fontSize="12" fill="var(--chip-ink)" opacity="0.6" className="font-mono">
+        {total ? `${pct}% soldered` : 'ready'}
       </text>
       {big && <ChipDetail chip={c} />}
       {litAt !== null && (
         <rect key={`edge-${litKey}`} className="tw-wake" style={{ animationDelay: `${litAt}s` }} x={c.x + 0.75} y={c.y + 0.75} width={c.w - 1.5} height={c.h - 1.5} rx="3" fill="none" stroke="var(--copper-bright)" strokeWidth="1.5" aria-hidden />
       )}
-      <rect className="ring" x={c.x - 14} y={c.y - 14} width={c.w + 28} height={c.h + 28} rx="4" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
-    </g>
+      <rect className="ring" x={c.x - 14} y={c.y - 14} width={c.w + 28} height={c.h + 28} rx="6" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
+    </a>
   )
 }
 

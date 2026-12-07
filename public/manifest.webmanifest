@@ -1,0 +1,17 @@
+{
+  "name": "Tracewise — Computer Engineering Study Atlas",
+  "short_name": "Tracewise",
+  "description": "Offline-first computer engineering study atlas: 56 languages, 27 roadmaps, 77 animated algorithms, 3D machine architecture, and 213 curated repositories.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081a34",
+  "theme_color": "#081a34",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -9,6 +9,39 @@ export const roadmap: Roadmap = {
   outcome: 'GPU kernel engineer, HPC engineer, or ML systems performance engineer',
   nodes: [
     {
+      "id": "cpp-cuda-foundations",
+      "title": "C, C++ & CUDA programming foundations",
+      "level": "foundation",
+      "summary": "GPU and HPC engineering runs directly on C/C++ and CUDA (with Python bindings for orchestration). Before writing parallel kernels, master contiguous memory layout, pointers, templates, compiler optimization flags (-O3), and CUDA kernel launch syntax.",
+      "topics": [
+        "C/C++ pointers, contiguous arrays, row-major layout, and manual memory management",
+        "Compiler flags (-O3, -march=native), build systems (CMake), and reading assembly",
+        "CUDA C++ basics: __global__ kernels, threadIdx/blockIdx, cudaMalloc, and cudaMemcpy",
+        "Python + PyTorch/CuPy basics for benchmarking and calling native extensions"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "cpp",
+        "cuda",
+        "c",
+        "python"
+      ],
+      "resources": [
+        {
+          "title": "NVIDIA CUDA C++ Programming Guide",
+          "kind": "docs",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+          "free": true
+        },
+        {
+          "title": "Learn C++ (learncpp.com)",
+          "kind": "docs",
+          "url": "https://www.learncpp.com/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'computer-arch-memory-hierarchy',
       title: 'CPU/GPU architecture & roofline model',
       level: 'foundation',
@@ -68,7 +101,7 @@ export const roadmap: Roadmap = {
         'Translating runtime into effective memory bandwidth (GB/s) and compute throughput (TFLOP/s)',
         'Checking CUDA/HIP API errors on every call and testing non-power-of-two boundary sizes',
       ],
-      dependsOn: ['computer-arch-memory-hierarchy', 'floating-point-numerical-accuracy'],
+      dependsOn: ['cpp-cuda-foundations', 'computer-arch-memory-hierarchy', 'floating-point-numerical-accuracy'],
       languages: ['cpp', 'cuda', 'c'],
       resources: [
         {
@@ -122,7 +155,7 @@ export const roadmap: Roadmap = {
         'Independent block scheduling guarantees and why inter-block synchronization inside a kernel deadlocks',
         'CUDA C++ / HIP compilation flow (`nvcc`, PTX virtual ISA, SASS machine code, `--arch=sm_XX`)',
       ],
-      dependsOn: ['benchmarking-serial-baselines'],
+      dependsOn: ['cpp-cuda-foundations', 'benchmarking-serial-baselines'],
       languages: ['cuda', 'cpp'],
       resources: [
         {

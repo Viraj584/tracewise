@@ -1,7 +1,7 @@
 import { recorder, type ArrayLayer, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const a = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+export const trace: Tracer = (input) => {
+  const a = input?.array?.length ? [...input.array] : [-2, 1, -3, 4, -1, 2, 1, -5, 4]
   const n = a.length
   const dp: (number | null)[] = Array(n).fill(null)
   const { frames, rec } = recorder()

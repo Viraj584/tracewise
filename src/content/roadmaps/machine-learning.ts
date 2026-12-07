@@ -8,6 +8,38 @@ export const roadmap: Roadmap = {
   outcome: 'Machine learning engineer or applied ML scientist',
   nodes: [
     {
+      "id": "python-ml-foundations",
+      "title": "Python programming fundamentals",
+      "level": "foundation",
+      "summary": "Python is the universal language of machine learning—NumPy, pandas, scikit-learn, PyTorch, and JAX all live inside it. Before reaching for ML libraries, master functions, data structures, list/dict comprehensions, classes, virtual environments, and debugging tracebacks so library errors make immediate sense.",
+      "topics": [
+        "Variables, control flow, functions, closures, and clean modular Python code",
+        "Lists, dicts, sets, tuples, slicing, and generator expressions for streaming data",
+        "Object-oriented Python: classes, dataclasses, __len__/__getitem__ (PyTorch Dataset interface)",
+        "Virtual environments (venv / uv), pyproject.toml, and reproducible dependency pinning",
+        "Reading tracebacks, logging, type hints, and pytest basics"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true,
+          "note": "Complete official walkthrough of Python syntax, data structures, and modules."
+        },
+        {
+          "title": "Python Packaging & Virtual Environments Guide",
+          "kind": "docs",
+          "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'ml-math-foundations',
       title: 'Linear algebra & multivariable calculus',
       level: 'foundation',
@@ -49,7 +81,7 @@ export const roadmap: Roadmap = {
         'Train/validation/test partitioning: stratified, grouped by entity, and temporal splits',
         'Designing fast heuristic and constant baselines to anchor real progress',
       ],
-      dependsOn: [],
+      dependsOn: ['python-ml-foundations'],
       languages: ['python'],
       resources: [
         {
@@ -79,7 +111,7 @@ export const roadmap: Roadmap = {
         'Floating-point numerical stability: log-sum-exp trick, underflow, and NaN debugging',
         'Precision formats (fp64, fp32, fp16, bf16) and deterministic RNG seeding',
       ],
-      dependsOn: ['ml-math-foundations'],
+      dependsOn: ['python-ml-foundations', 'ml-math-foundations'],
       languages: ['python'],
       resources: [
         {

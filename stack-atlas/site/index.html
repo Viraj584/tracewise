@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stack Atlas — Study Notebook</title>
+  <style>
+    /*
+     * Stack Atlas Lab 01 — Self-contained study notebook
+     * Palette aligned with Tracewise design system (soldermask dark / fab-drawing light)
+     * Tokens satisfy UI Forge design contract (--ground, --elevated, --border, --accent-1, --accent-2)
+     */
+    :root {
+      --ground: #0A1F3D;
+      --elevated: #102B4E;
+      --sunken: #07162C;
+      --border: rgba(233, 238, 230, 0.14);
+      --border-strong: rgba(233, 238, 230, 0.28);
+      --ink: #E9EEE6;
+      --ink-dim: #9DB3A8;
+      --accent-1: #D4893A;
+      --accent-1-bright: #F2B36B;
+      --accent-1-soft: rgba(212, 137, 58, 0.14);
+      --accent-2: #B7C0BC;
+      --accent-2-soft: rgba(183, 192, 188, 0.14);
+      --signal: #FF4A3D;
+
+      --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      --radius-chip: 3px;
+      --radius-panel: 6px;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-7: 3rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 120ms;
+      --dur-mid: 220ms;
+    }
+
+    html[data-theme="light"] {
+      --ground: #F1F4F9;
+      --elevated: #FFFFFF;
+      --sunken: #E6EBE3;
+      --border: rgba(18, 60, 47, 0.14);
+      --border-strong: rgba(18, 60, 47, 0.28);
+      --ink: #123C2F;
+      --ink-dim: #466358;
+      --accent-1: #B0661F;
+      --accent-1-bright: #8F5014;
+      --accent-1-soft: rgba(176, 102, 31, 0.11);
+      --accent-2: #5D7068;
+      --accent-2-soft: rgba(93, 112, 104, 0.12);
+      --signal: #C92B22;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--ground);
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: -1px -1px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -3rem;
+      z-index: 50;
+      padding: var(--space-2) var(--space-4);
+      background: var(--accent-1);
+      color: #081529;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-chip);
+    }
+
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-1-bright);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-4) var(--space-7);
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .header-copy {
+      max-width: 64ch;
+    }
+
+    .designator {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-1-bright);
+      background: var(--accent-1-soft);
+      border: 1px solid var(--accent-1);
+      border-radius: var(--radius-chip);
+      padding: 0.15rem 0.5rem;
+      margin-bottom: var(--space-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .designator-pad {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 1rem;
+      max-width: 62ch;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    /* Controls & buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 0.52rem 0.85rem;
+      border-radius: var(--radius-chip);
+      border: 1px solid var(--border-strong);
+      background: var(--sunken);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent-1);
+      color: var(--accent-1-bright);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-bookmark {
+      min-width: 7.75rem;
+    }
+
+    .btn-bookmark[aria-pressed="true"] {
+      background: var(--accent-1-soft);
+      border-color: var(--accent-1);
+      color: var(--accent-1-bright);
+    }
+
+    .btn-bookmark .pad-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-2);
+      background: transparent;
+      flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-bookmark[aria-pressed="true"] .pad-indicator {
+      background: var(--accent-1);
+      border-color: var(--accent-1-bright);
+      transform: scale(1.1);
+    }
+
+    /* Toolbar */
+    .notebook-bar {
+      margin-top: var(--space-4);
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .filter-group {
+      display: inline-flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-chip);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-dim);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent-1-soft);
+      border-color: var(--accent-1);
+      color: var(--ink);
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: var(--radius-chip);
+      background: var(--sunken);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .jump-links {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .jump-links a {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      text-decoration: none;
+      padding: 0.25rem 0.45rem;
+      border-radius: var(--radius-chip);
+      border: 1px solid var(--border);
+      transition: border-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
+
+    .jump-links a:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1-bright);
+    }
+
+    /* Main two-column layout */
+    .notebook-layout {
+      margin-top: var(--space-5);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .topics-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* Topic card */
+    .topic-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border-strong);
+      border-radius: var(--radius-panel);
+      padding: var(--space-5);
+      transition: border-color var(--dur-mid) var(--ease-out);
+    }
+
+    .topic-card[data-bookmarked="true"] {
+      border-left-color: var(--accent-1);
+      border-color: rgba(212, 137, 58, 0.42);
+    }
+
+    .topic-card[hidden] {
+      display: none;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-3);
+    }
+
+    .topic-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-1);
+    }
+
+    .topic-ref {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--accent-1-bright);
+    }
+
+    .topic-tag {
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      padding: 0.08rem 0.45rem;
+      border-radius: var(--radius-chip);
+      border: 1px solid var(--border);
+      background: var(--sunken);
+    }
+
+    .topic-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+
+    .topic-body p {
+      margin: 0 0 var(--space-3);
+      max-width: 68ch;
+      color: var(--ink);
+    }
+
+    .topic-body p:last-of-type {
+      margin-bottom: var(--space-4);
+    }
+
+    .code-sample {
+      margin: 0 0 var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      background: var(--sunken);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .code-sample code {
+      font-family: inherit;
+    }
+
+    .topic-check {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-3);
+    }
+
+    .topic-check summary {
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-1-bright);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .topic-check summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .topic-check summary::before {
+      content: "+";
+      font-family: var(--font-mono);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 1px solid var(--accent-1);
+      border-radius: var(--radius-chip);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .topic-check[open] summary::before {
+      content: "−";
+    }
+
+    .topic-check p {
+      margin: var(--space-2) 0 0;
+      color: var(--ink-dim);
+      font-size: 0.93rem;
+      max-width: 66ch;
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-panel);
+      padding: var(--space-6) var(--space-5);
+      text-align: left;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 var(--space-2);
+      font-size: 1.1rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 var(--space-4);
+      color: var(--ink-dim);
+      max-width: 54ch;
+    }
+
+    /* Sidebar inspector */
+    .inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      position: sticky;
+      top: var(--space-4);
+    }
+
+    .panel {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: var(--space-4);
+    }
+
+    .panel h2 {
+      margin: 0 0 var(--space-2);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .panel-note {
+      margin: 0 0 var(--space-3);
+      font-size: 0.87rem;
+      color: var(--ink-dim);
+    }
+
+    .schematic-wrap {
+      background: var(--sunken);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .schematic-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .telemetry-list {
+      margin: 0 0 var(--space-3);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.35rem var(--space-3);
+      font-size: 0.84rem;
+    }
+
+    .telemetry-list dt {
+      color: var(--ink-dim);
+    }
+
+    .telemetry-list dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .storage-dump {
+      margin: 0;
+      padding: var(--space-3);
+      background: var(--sunken);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--accent-1-bright);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .storage-warning {
+      margin: var(--space-3) 0 0;
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--signal);
+      border-radius: var(--radius-chip);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .storage-warning[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 0.86rem;
+      color: var(--ink-dim);
+    }
+
+    .site-footer code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .notebook-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .inspector {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        padding: var(--space-4) var(--space-3) var(--space-6);
+      }
+
+      .site-header,
+      .topic-card {
+        padding: var(--space-4);
+      }
+
+      .topic-head {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-bookmark {
+        align-self: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#topics">Skip to study topics</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-copy">
+        <div class="designator">
+          <span class="designator-pad" aria-hidden="true"></span>
+          <span>J1 LAB-01</span>
+        </div>
+        <h1>Stack Atlas study notebook</h1>
+        <p class="lead">
+          One static HTML document delivered identically to every visitor, paired with vanilla JavaScript
+          bookmarks persisted privately inside your own browser via <code>localStorage</code>.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="theme-toggle" aria-pressed="false">
+          Fab drawing mode
+        </button>
+      </div>
+    </header>
+
+    <nav class="notebook-bar" aria-label="Notebook filters and navigation">
+      <div class="filter-group" role="group" aria-label="Filter topics">
+        <button type="button" class="filter-btn" id="filter-all" data-filter="all" aria-pressed="true">
+          <span>All topics</span>
+          <span class="count-pill" id="count-all">3</span>
+        </button>
+        <button type="button" class="filter-btn" id="filter-bookmarked" data-filter="bookmarked" aria-pressed="false">
+          <span>Bookmarked</span>
+          <span class="count-pill" id="count-bookmarked">0</span>
+        </button>
+      </div>
+
+      <div class="bar-right">
+        <ul class="jump-links" aria-label="Jump to topic">
+          <li><a href="#topic-static-vs-app">U1</a></li>
+          <li><a href="#topic-http-origin">U2</a></li>
+          <li><a href="#topic-local-storage">U3</a></li>
+        </ul>
+        <button type="button" class="btn" id="clear-bookmarks" disabled>
+          Clear bookmarks
+        </button>
+      </div>
+    </nav>
+
+    <main id="topics" class="notebook-layout">
+      <section class="topics-column" aria-labelledby="topics-heading">
+        <h2 id="topics-heading" class="sr-only">Study topics</h2>
+
+        <article class="topic-card" id="topic-static-vs-app" data-topic-id="static-vs-app" data-bookmarked="false">
+          <div class="topic-head">
+            <div>
+              <div class="topic-meta">
+                <span class="topic-ref">U1</span>
+                <span class="topic-tag">Delivery model</span>
+              </div>
+              <h2>Static website vs. client-side web app</h2>
+            </div>
+            <button
+              type="button"
+              class="btn btn-bookmark"
+              data-bookmark-btn="static-vs-app"
+              aria-pressed="false"
+            >
+              <span class="pad-indicator" aria-hidden="true"></span>
+              <span class="btn-label">Bookmark</span>
+            </button>
+          </div>
+          <div class="topic-body">
+            <p>
+              A static host never runs application logic on your behalf. When two people request
+              <code>index.html</code>, the server streams the exact same bytes to both browsers.
+              Deployment is simple because there is no server process managing sessions or databases.
+            </p>
+            <p>
+              The moment this page adds JavaScript that mutates the DOM and remembers your choices, it
+              behaves like a small web app — yet every write still ends inside the browser that ran it.
+            </p>
+            <pre class="code-sample"><code>GET /index.html HTTP/1.1
+Host: 127.0.0.1:8080
+# Response: 200 OK — identical file for every client</code></pre>
+            <details class="topic-check">
+              <summary>Check your mental model</summary>
+              <p>
+                If you bookmark this topic and send the URL to a friend, they see zero bookmarks.
+                No server database received a write when you clicked the button.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <article class="topic-card" id="topic-http-origin" data-topic-id="http-origin" data-bookmarked="false">
+          <div class="topic-head">
+            <div>
+              <div class="topic-meta">
+                <span class="topic-ref">U2</span>
+                <span class="topic-tag">Browser boundary</span>
+              </div>
+              <h2>HTTP origin and storage isolation</h2>
+            </div>
+            <button
+              type="button"
+              class="btn btn-bookmark"
+              data-bookmark-btn="http-origin"
+              aria-pressed="false"
+            >
+              <span class="pad-indicator" aria-hidden="true"></span>
+              <span class="btn-label">Bookmark</span>
+            </button>
+          </div>
+          <div class="topic-body">
+            <p>
+              Browsers partition client storage by <strong>origin</strong>: the exact triple of
+              scheme, host, and port. A notebook served at <code>http://127.0.0.1:8080</code> has a
+              completely separate storage bucket from <code>http://localhost:8080</code> or port
+              <code>8081</code>, even when they serve the same file on disk.
+            </p>
+            <p>
+              Serving locally over HTTP instead of opening a raw <code>file://</code> path guarantees
+              predictable origin isolation across browsers and matches how production static hosts behave.
+            </p>
+            <pre class="code-sample"><code>origin = scheme + "://" + host + ":" + port
+// http://127.0.0.1:8080 !== http://localhost:8080</code></pre>
+            <details class="topic-check">
+              <summary>Check your mental model</summary>
+              <p>
+                Start a second server on port <code>8090</code> pointing to this same folder: your
+                bookmarks from port <code>8080</code> will not appear because the origin changed.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <article class="topic-card" id="topic-local-storage" data-topic-id="local-storage" data-bookmarked="false">
+          <div class="topic-head">
+            <div>
+              <div class="topic-meta">
+                <span class="topic-ref">U3</span>
+                <span class="topic-tag">Persistence</span>
+              </div>
+              <h2>Durable browser bookmarks with <code>localStorage</code></h2>
+            </div>
+            <button
+              type="button"
+              class="btn btn-bookmark"
+              data-bookmark-btn="local-storage"
+              aria-pressed="false"
+            >
+              <span class="pad-indicator" aria-hidden="true"></span>
+              <span class="btn-label">Bookmark</span>
+            </button>
+          </div>
+          <div class="topic-body">
+            <p>
+              <code>window.localStorage</code> stores string key–value pairs on disk for the current
+              browser profile and origin. Reloading the tab or closing and reopening the browser keeps
+              your saved array of topic IDs intact without any backend code.
+            </p>
+            <p>
+              Because values must be strings, structured lists are serialized with
+              <code>JSON.stringify</code> on write and validated with <code>JSON.parse</code> on read
+              so corrupted or manually edited data cannot break the page.
+            </p>
+            <pre class="code-sample"><code>const KEY = "stack-atlas.site.bookmarks.v1";
+localStorage.setItem(KEY, JSON.stringify(["static-vs-app"]));</code></pre>
+            <details class="topic-check">
+              <summary>Check your mental model</summary>
+              <p>
+                Open DevTools → Application (or Storage) → Local Storage to inspect or edit the
+                saved JSON array directly, then reload to watch the notebook recover cleanly.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h2>No bookmarked topics yet</h2>
+          <p>
+            You are viewing the Bookmarked filter, and this browser currently has zero saved topic IDs.
+            Return to all topics and mark one to see it written to <code>localStorage</code>.
+          </p>
+          <button type="button" class="btn" id="empty-reset-filter">
+            Show all topics
+          </button>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Browser state inspector">
+        <section class="panel" aria-labelledby="schematic-heading">
+          <h2 id="schematic-heading">Where the write lands</h2>
+          <p class="panel-note">
+            Static hosting serves one shared file; each browser owns its own bookmark store.
+          </p>
+          <div class="schematic-wrap">
+            <svg viewBox="0 0 280 156" role="img" aria-labelledby="schematic-title schematic-desc">
+              <title id="schematic-title">Static host to browser localStorage trace diagram</title>
+              <desc id="schematic-desc">
+                One static host serves identical index.html bytes along two traces to Browser A,
+                which holds local bookmarks, and Browser B, which stays independent.
+              </desc>
+              <!-- Copper traces with 45-degree bends -->
+              <path d="M 140 44 L 140 64 L 74 88 L 74 102" fill="none" stroke="var(--accent-1)" stroke-width="2" />
+              <path d="M 140 44 L 140 64 L 206 88 L 206 102" fill="none" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+              <!-- Static Host chip -->
+              <rect x="64" y="10" width="152" height="34" rx="3" fill="var(--elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="140" y="25" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700">Static host</text>
+              <text x="140" y="38" text-anchor="middle" fill="var(--ink-dim)" font-size="9" font-family="ui-monospace, monospace">index.html (read-only)</text>
+
+              <!-- Via junction -->
+              <circle cx="140" cy="64" r="3.5" fill="var(--accent-1)" />
+
+              <!-- Browser A chip (this browser) -->
+              <rect x="12" y="102" width="124" height="44" rx="3" fill="var(--elevated)" stroke="var(--accent-1)" stroke-width="1.4" />
+              <circle id="svg-pad-a" cx="25" cy="117" r="4" fill="transparent" stroke="var(--accent-1)" stroke-width="1.5" />
+              <text x="35" y="120" fill="var(--ink)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700">This browser</text>
+              <text id="svg-count-a" x="21" y="136" fill="var(--accent-1-bright)" font-size="9" font-family="ui-monospace, monospace">localStorage: 0 saved</text>
+
+              <!-- Browser B chip (other browser) -->
+              <rect x="144" y="102" width="124" height="44" rx="3" fill="var(--elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <circle cx="157" cy="117" r="4" fill="transparent" stroke="var(--accent-2)" stroke-width="1.5" />
+              <text x="167" y="120" fill="var(--ink)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700">Other browser</text>
+              <text x="153" y="136" fill="var(--ink-dim)" font-size="9" font-family="ui-monospace, monospace">localStorage: isolated</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="storage-heading">
+          <h2 id="storage-heading">Live storage readout</h2>
+          <dl class="telemetry-list">
+            <dt>Origin</dt>
+            <dd id="telemetry-origin">—</dd>
+            <dt>Storage key</dt>
+            <dd id="telemetry-key">stack-atlas.site.bookmarks.v1</dd>
+            <dt>Saved count</dt>
+            <dd id="telemetry-count">0 / 3</dd>
+          </dl>
+          <pre class="storage-dump" id="storage-json" aria-label="Serialized localStorage value">[]</pre>
+          <p class="storage-warning" id="storage-warning" hidden>
+            Browser storage is unavailable in this context; bookmarks will only stay in memory for this tab.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>Zero dependencies, zero external requests after load.</span>
+      <span>See <code>README.md</code> for the two-browser experiment and exercise.</span>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="status-live" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const BOOKMARKS_KEY = "stack-atlas.site.bookmarks.v1";
+      const THEME_KEY = "stack-atlas.site.theme.v1";
+
+      const cards = Array.from(document.querySelectorAll(".topic-card"));
+      const validIds = new Set(cards.map((card) => card.dataset.topicId));
+
+      const filterAllBtn = document.getElementById("filter-all");
+      const filterBookmarkedBtn = document.getElementById("filter-bookmarked");
+      const countAllEl = document.getElementById("count-all");
+      const countBookmarkedEl = document.getElementById("count-bookmarked");
+      const clearBtn = document.getElementById("clear-bookmarks");
+      const emptyStateEl = document.getElementById("empty-state");
+      const emptyResetBtn = document.getElementById("empty-reset-filter");
+      const themeToggleBtn = document.getElementById("theme-toggle");
+
+      const originEl = document.getElementById("telemetry-origin");
+      const keyEl = document.getElementById("telemetry-key");
+      const countEl = document.getElementById("telemetry-count");
+      const jsonEl = document.getElementById("storage-json");
+      const warningEl = document.getElementById("storage-warning");
+      const svgPadA = document.getElementById("svg-pad-a");
+      const svgCountA = document.getElementById("svg-count-a");
+      const liveEl = document.getElementById("status-live");
+
+      let storageAvailable = true;
+      let currentFilter = "all";
+      let bookmarkedIds = loadBookmarks();
+
+      function announce(message) {
+        liveEl.textContent = "";
+        window.requestAnimationFrame(() => {
+          liveEl.textContent = message;
+        });
+      }
+
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_err) {
+          storageAvailable = false;
+          return null;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          storageAvailable = true;
+          return true;
+        } catch (_err) {
+          storageAvailable = false;
+          return false;
+        }
+      }
+
+      function loadBookmarks() {
+        const raw = readStorage(BOOKMARKS_KEY);
+        if (!raw) return new Set();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return new Set();
+          return new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+        } catch (_err) {
+          return new Set();
+        }
+      }
+
+      function saveBookmarks() {
+        const ordered = Array.from(validIds).filter((id) => bookmarkedIds.has(id));
+        const serialized = JSON.stringify(ordered, null, 2);
+        writeStorage(BOOKMARKS_KEY, JSON.stringify(ordered));
+        jsonEl.textContent = serialized;
+        warningEl.hidden = storageAvailable;
+      }
+
+      function applyTheme(theme) {
+        const normalized = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", normalized);
+        const isLight = normalized === "light";
+        themeToggleBtn.setAttribute("aria-pressed", String(isLight));
+        themeToggleBtn.textContent = isLight ? "Soldermask mode" : "Fab drawing mode";
+      }
+
+      function initTheme() {
+        const saved = readStorage(THEME_KEY);
+        if (saved === "light" || saved === "dark") {
+          applyTheme(saved);
+          return;
+        }
+        const prefersLight =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-color-scheme: light)").matches;
+        applyTheme(prefersLight ? "light" : "dark");
+      }
+
+      function render() {
+        const totalCount = cards.length;
+        const savedCount = bookmarkedIds.size;
+
+        countAllEl.textContent = String(totalCount);
+        countBookmarkedEl.textContent = String(savedCount);
+        countEl.textContent = savedCount + " / " + totalCount;
+        clearBtn.disabled = savedCount === 0;
+
+        filterAllBtn.setAttribute("aria-pressed", String(currentFilter === "all"));
+        filterBookmarkedBtn.setAttribute("aria-pressed", String(currentFilter === "bookmarked"));
+
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const id = card.dataset.topicId;
+          const isSaved = bookmarkedIds.has(id);
+          card.dataset.bookmarked = String(isSaved);
+
+          const btn = card.querySelector("[data-bookmark-btn]");
+          const label = btn ? btn.querySelector(".btn-label") : null;
+          if (btn) {
+            btn.setAttribute("aria-pressed", String(isSaved));
+          }
+          if (label) {
+            label.textContent = isSaved ? "Bookmarked" : "Bookmark";
+          }
+
+          const shouldShow = currentFilter === "all" || isSaved;
+          card.hidden = !shouldShow;
+          if (shouldShow) visibleCount += 1;
+        });
+
+        emptyStateEl.hidden = !(currentFilter === "bookmarked" && visibleCount === 0);
+
+        if (svgPadA) {
+          svgPadA.setAttribute("fill", savedCount > 0 ? "var(--accent-1)" : "transparent");
+        }
+        if (svgCountA) {
+          svgCountA.textContent = "localStorage: " + savedCount + " saved";
+        }
+
+        const ordered = Array.from(validIds).filter((id) => bookmarkedIds.has(id));
+        jsonEl.textContent = JSON.stringify(ordered, null, 2);
+        warningEl.hidden = storageAvailable;
+      }
+
+      // Wire bookmark toggle buttons
+      cards.forEach((card) => {
+        const id = card.dataset.topicId;
+        const heading = card.querySelector("h2");
+        const title = heading ? heading.textContent.trim() : id;
+        const btn = card.querySelector("[data-bookmark-btn]");
+        if (!btn) return;
+
+        btn.addEventListener("click", () => {
+          if (bookmarkedIds.has(id)) {
+            bookmarkedIds.delete(id);
+            announce("Removed bookmark for " + title + ".");
+          } else {
+            bookmarkedIds.add(id);
+            announce("Bookmarked " + title + ".");
+          }
+          saveBookmarks();
+          render();
+        });
+      });
+
+      // Wire filters
+      filterAllBtn.addEventListener("click", () => {
+        currentFilter = "all";
+        render();
+        announce("Showing all " + cards.length + " topics.");
+      });
+
+      filterBookmarkedBtn.addEventListener("click", () => {
+        currentFilter = "bookmarked";
+        render();
+        announce("Showing " + bookmarkedIds.size + " bookmarked topics.");
+      });
+
+      emptyResetBtn.addEventListener("click", () => {
+        currentFilter = "all";
+        render();
+        filterAllBtn.focus();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        bookmarkedIds.clear();
+        saveBookmarks();
+        render();
+        announce("Cleared all bookmarks from this browser.");
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(next);
+        writeStorage(THEME_KEY, next);
+        announce("Switched to " + (next === "light" ? "fab drawing" : "soldermask") + " mode.");
+      });
+
+      // Sync across tabs opened on the same origin
+      window.addEventListener("storage", (event) => {
+        if (event.key === BOOKMARKS_KEY) {
+          bookmarkedIds = loadBookmarks();
+          render();
+        } else if (event.key === THEME_KEY && event.newValue) {
+          applyTheme(event.newValue);
+        }
+      });
+
+      // Initial hydration
+      const originLabel = window.location.origin && window.location.origin !== "null"
+        ? window.location.origin
+        : "file:// (opaque origin)";
+      originEl.textContent = originLabel;
+      keyEl.textContent = BOOKMARKS_KEY;
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

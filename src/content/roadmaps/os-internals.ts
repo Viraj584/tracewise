@@ -8,6 +8,39 @@ export const roadmap: Roadmap = {
   outcome: 'Kernel engineer, systems software engineer, or performance engineer',
   nodes: [
     {
+      "id": "os-c-assembly-rust-lang",
+      "title": "C, Assembly (x86-64/ARM64) & Rust foundations",
+      "level": "foundation",
+      "summary": "Operating systems live below standard libraries. You must be comfortable reading and writing freestanding C (pointers, structs, volatile, inline assembly), understanding x86-64/ARM64 registers and calling conventions, and optionally using no_std Rust for memory-safe kernel modules.",
+      "topics": [
+        "Freestanding C: pointers, pointer arithmetic, structs, bitfields, volatile, and undefined behavior",
+        "x86-64 / ARM64 assembly basics: registers, stack frames, calling conventions, and interrupts",
+        "Linker scripts, ELF sections (.text, .data, .bss), and cross-compilation",
+        "Optional: Rust no_std, unsafe invariants, and FFI with C kernel APIs"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "c",
+        "x86-assembly",
+        "arm-assembly",
+        "rust"
+      ],
+      "resources": [
+        {
+          "title": "Beej’s Guide to C Programming",
+          "kind": "book",
+          "url": "https://beej.us/guide/bgc/",
+          "free": true
+        },
+        {
+          "title": "OSDev Wiki",
+          "kind": "docs",
+          "url": "https://wiki.osdev.org/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'cpu-privilege-rings',
       title: 'CPU modes, ISA & privilege rings',
       level: 'foundation',
@@ -42,7 +75,7 @@ export const roadmap: Roadmap = {
         'Early kernel setup: identity-mapping page tables, switching to higher-half kernel addresses, BSS clear',
         'Mounting initramfs, probing root storage drivers, and execing PID 1 (init / systemd)',
       ],
-      dependsOn: [],
+      dependsOn: ['os-c-assembly-rust-lang'],
       languages: ['c', 'x86-assembly'],
       resources: [
         {
@@ -73,7 +106,7 @@ export const roadmap: Roadmap = {
         'User/kernel boundary safety: validating user pointers (copy_from_user / copy_to_user) and SMAP/SMEP',
         'Core POSIX primitives: fork, execve, waitpid, open/read/write/close, mmap, and ioctl',
       ],
-      dependsOn: [],
+      dependsOn: ['os-c-assembly-rust-lang'],
       languages: ['c', 'rust'],
       resources: [
         {

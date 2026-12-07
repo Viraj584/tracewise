@@ -1,19 +1,22 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Cpu, ExternalLink, Scale, ShieldCheck, Sparkles } from 'lucide-react'
 import { CodeBlock } from '@/components/ui/code-block'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { LevelTag, Tag } from '@/components/ui/tag'
 import { useAlgo } from '@/content/algorithms'
 import { ALGO_CATEGORIES, ALGO_LANGS, ALGORITHMS, algoKey } from '@/content/algorithms/catalog'
 import type { AlgoLang } from '@/content/schema'
-import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { cn } from '@/lib/utils'
 import { LinkRow } from '../curriculum/Guide'
 import { Rich } from '../curriculum/Rich'
 import NotFound from '../pages/NotFound'
+import { PersonalNoteBox, RecallCheckpoint } from '../study/StudyTools'
 import { AlgoPlayer } from './Player'
+import { TEXTBOOK_LIBRARY, getTextbookDeepDive } from './textbook-notes'
 import { hasTracer } from './tracers'
+
+const BOOK_BY_CODE = new Map(TEXTBOOK_LIBRARY.map((b) => [b.code, b]))
 
 const byId = new Map(ALGORITHMS.map((a) => [a.id, a]))
 const LANG_KEY = 'tracewise-algo-lang'
@@ -33,6 +36,7 @@ export default function AlgorithmPage() {
   const [lang, setLang] = useState<AlgoLang>(readLang)
   if (!meta) return <NotFound what="algorithm" />
   const cat = ALGO_CATEGORIES.find((c) => c.id === meta.category)!
+  const { primer, deepDive } = getTextbookDeepDive(id, meta.category)
   const idx = ALGORITHMS.indexOf(meta)
   const prev = ALGORITHMS[idx - 1]
   const next = ALGORITHMS[idx + 1]
@@ -47,7 +51,7 @@ export default function AlgorithmPage() {
 
   return (
     <article className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <nav aria-label="Breadcrumb" className="pt-8 text-[14px] text-silk-dim">
+      <nav aria-label="Breadcrumb" className="pt-5 text-[14px] text-silk-dim">
         <Link to="/dsa" className="hover:text-silk">DSA</Link>
         <span className="mx-2">/</span>
         <Link to="/dsa/algorithms" className="hover:text-silk">Algorithm atlas</Link>
@@ -55,51 +59,48 @@ export default function AlgorithmPage() {
         <Link to={`/dsa/algorithms#cat-${cat.id}`} className="hover:text-silk">{cat.label}</Link>
       </nav>
 
-      <header className="relative pb-8 pt-4">
-        <LithoFiducial
-          code={`ATLAS // ${cat.label.toUpperCase()} · TRACER ${String(idx + 1).padStart(2, '0')}/${String(ALGORITHMS.length).padStart(2, '0')}`}
-          className="mb-3"
-        />
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-[70ch]">
-            <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-[750] tracking-[-0.028em] [font-stretch:82%]">{meta.name}</h1>
-            {d && <p className="mt-3 text-[18px] text-silk-dim">{d.summary}</p>}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <LevelTag level={meta.level} />
-              {d && <Tag className="font-mono">{d.complexity.worst} time</Tag>}
-              {d && <Tag className="font-mono">{d.complexity.space} space</Tag>}
-              {meta.prereqs.length > 0 && (
-                <span className="text-[14px] text-silk-dim">
-                  Learn first:{' '}
-                  {meta.prereqs.map((p, i) => (
-                    <span key={p}>
-                      {i > 0 && ', '}
-                      <Link to={`/dsa/algorithms/${p}`} className="text-silk underline decoration-copper/50 underline-offset-4 hover:decoration-copper">
-                        {byId.get(p)?.name ?? p}
-                      </Link>
-                    </span>
-                  ))}
-                </span>
-              )}
-            </div>
+      <header className="flex flex-wrap items-end justify-between gap-5 pb-5 pt-3">
+        <div className="max-w-[70ch]">
+          <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-[750] tracking-[-0.02em] [font-stretch:80%]">{meta.name}</h1>
+          {d && <p className="mt-3 text-[18px] text-silk-dim">{d.summary}</p>}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <LevelTag level={meta.level} />
+            {d && <Tag className="font-mono">{d.complexity.worst} time</Tag>}
+            {d && <Tag className="font-mono">{d.complexity.space} space</Tag>}
+            {meta.prereqs.length > 0 && (
+              <span className="text-[14px] text-silk-dim">
+                Learn first:{' '}
+                {meta.prereqs.map((p, i) => (
+                  <span key={p}>
+                    {i > 0 && ', '}
+                    <Link to={`/dsa/algorithms/${p}`} className="text-silk underline decoration-copper/50 underline-offset-4 hover:decoration-copper">
+                      {byId.get(p)?.name ?? p}
+                    </Link>
+                  </span>
+                ))}
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-3 border-y border-line px-1 py-2.5 text-[15px] transition-colors hover:border-copper/60">
-            <SolderPad id={algoKey(id)} label={meta.name} />
-            I have learned this
-          </div>
+        </div>
+        <div className="flex items-center gap-3 rounded-[6px] border border-line px-3 py-2 text-[15px]">
+          <SolderPad id={algoKey(id)} label={meta.name} />
+          I have learned this
         </div>
       </header>
 
       {hasTracer(id) ? (
         <AlgoPlayer id={id} />
       ) : (
-        <p className="flex items-center gap-3 border-y border-line px-4 py-4 text-silk-dim">
-          <LithoFiducial code="TRACER // PENDING" className="text-silk-dim" />
-          <span>The animation for this one is still being built.</span>
-        </p>
+        <p className="rounded-[8px] border border-dashed border-line-strong p-6 text-silk-dim">The animation for this one is still being built.</p>
       )}
+      <PersonalNoteBox
+        studyKey={algoKey(id)}
+        title={`Personal notes · ${meta.name}`}
+        placeholder={`Edge cases, invariant trick, or complexity notes for ${meta.name}…`}
+        compact
+      />
 
-      {d === undefined && <div className="mt-10 h-64 animate-pulse border-y border-line bg-mask-raised/40" />}
+      {d === undefined && <div className="mt-10 h-64 animate-pulse rounded-[8px] bg-mask-raised/40" />}
       {d === null && <p className="mt-10 text-silk-dim">The write-up for this algorithm is still being written.</p>}
       {d && (
         <div className="mt-14 grid gap-14 xl:grid-cols-[minmax(0,1fr)_380px]">
@@ -125,12 +126,12 @@ export default function AlgorithmPage() {
               <ol className="mt-4 space-y-3">
                 {d.steps.map((s, i) => (
                   <li key={i} className="flex gap-3 text-[16px]">
-                    <span className="tnum mt-0.5 grid size-6 shrink-0 place-items-center border border-copper/60 font-mono text-[11.5px] text-copper-bright">{i + 1}</span>
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 border-copper font-mono text-[11.5px] text-copper-bright">{i + 1}</span>
                     <span><Rich text={s} /></span>
                   </li>
                 ))}
               </ol>
-              <dl className="mt-6 grid grid-cols-2 divide-x divide-line border-y border-line sm:grid-cols-4">
+              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-4">
                 {(
                   [
                     ['Best', d.complexity.best],
@@ -139,20 +140,87 @@ export default function AlgorithmPage() {
                     ['Space', d.complexity.space],
                   ] as const
                 ).map(([k, v]) => (
-                  <div key={k} className="px-4 py-3">
+                  <div key={k} className="bg-mask-raised/60 px-4 py-3">
                     <dt className="text-[12.5px] text-silk-dim">{k}</dt>
-                    <dd className="tnum font-mono text-[16px] text-silk">{v ?? '—'}</dd>
+                    <dd className="font-mono text-[16px] text-silk">{v ?? '—'}</dd>
                   </div>
                 ))}
               </dl>
               {d.complexity.note && <p className="mt-2 text-[14px] text-silk-dim"><Rich text={d.complexity.note} /></p>}
             </section>
 
+            {/* textbook deep-dive */}
+            {deepDive && (
+              <section aria-labelledby="textbook-deep-dive-h" className="space-y-4">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-copper">
+                    <BookOpen className="size-3.5" aria-hidden /> Textbook deep-dive · Proof, derivation &amp; trade-offs
+                  </p>
+                  <h2 id="textbook-deep-dive-h" className="mt-1 text-3xl font-[720] [font-stretch:84%]">
+                    Why it works &amp; complete theory
+                  </h2>
+                </div>
+
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="rounded-[6px] border border-copper/40 bg-copper/5 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper-bright">
+                      <ShieldCheck className="size-3.5" aria-hidden /> Core invariant &amp; correctness proof
+                    </h3>
+                    <p className="mt-2 text-[14.5px] font-medium leading-relaxed text-silk">{deepDive.invariant}</p>
+                    <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.proofSketch}</p>
+                  </div>
+
+                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
+                      <Cpu className="size-3.5" aria-hidden /> Complexity &amp; memory derivation
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.complexityDerivation}</p>
+                    <p className="mt-2.5 border-t border-line pt-2 text-[13px] leading-relaxed text-silk-dim">
+                      <strong className="text-silk">Hardware &amp; cache behavior ({cat.label}):</strong> {primer.memoryAndHardware}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
+                      <Scale className="size-3.5" aria-hidden /> Design trade-offs &amp; alternatives (Skiena)
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.tradeoffs}</p>
+                  </div>
+
+                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                    <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
+                      <Sparkles className="size-3.5" aria-hidden /> Classic interview &amp; contest twists
+                    </h3>
+                    <ul className="mt-2 space-y-1.5 text-[14px] text-silk-dim">
+                      {deepDive.variations.map((v, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-copper" />
+                          <span>{v}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <details className="rounded-[6px] border border-line bg-mask-sunken/55 px-4 py-3 text-[13.5px]">
+                  <summary className="cursor-pointer font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper hover:text-copper-bright">
+                    Family foundation · {cat.label} mental model &amp; proof toolkit
+                  </summary>
+                  <div className="mt-2.5 space-y-2 text-silk-dim">
+                    <p><strong className="text-silk">Mental model:</strong> {primer.mentalModel}</p>
+                    <p><strong className="text-silk">Primary proof tool:</strong> {primer.coreProofTool}</p>
+                  </div>
+                </details>
+              </section>
+            )}
+
             {/* code */}
             <section>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <h2 className="text-3xl font-[720] [font-stretch:84%]">In your language</h2>
-                <div role="tablist" aria-label="Language" className="flex flex-wrap border-b border-line">
+                <div role="tablist" aria-label="Language" className="flex flex-wrap gap-1 rounded-[6px] border border-line p-1">
                   {ALGO_LANGS.map((l) => (
                     <button
                       key={l.id}
@@ -160,12 +228,7 @@ export default function AlgorithmPage() {
                       type="button"
                       aria-selected={lang === l.id}
                       onClick={() => pick(l.id)}
-                      className={cn(
-                        '-mb-px border-b-2 px-3 py-1.5 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright',
-                        lang === l.id
-                          ? 'border-copper text-copper-bright'
-                          : 'border-transparent text-silk-dim hover:text-silk',
-                      )}
+                      className={cn('rounded-[4px] px-3 py-1 text-[14px] transition-colors', lang === l.id ? 'bg-copper text-mask' : 'text-silk-dim hover:text-silk')}
                     >
                       {l.label}
                     </button>
@@ -185,19 +248,52 @@ export default function AlgorithmPage() {
             {/* pitfalls */}
             <section>
               <h2 className="text-3xl font-[720] [font-stretch:84%]">Bugs people write</h2>
-              <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
+              <ul className="mt-4 grid gap-3 md:grid-cols-2">
                 {d.pitfalls.map((p, i) => (
-                  <li key={i} className="flex gap-3 border-b border-line py-3 text-[15.5px] last:border-b-0 md:last:border-b-0">
-                    <span aria-hidden className="tnum mt-0.5 shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-copper">{String(i + 1).padStart(2, '0')}</span>
-                    <span><Rich text={p} /></span>
+                  <li key={i} className="rounded-[6px] border border-line p-4 text-[15.5px]">
+                    <Rich text={p} />
                   </li>
                 ))}
               </ul>
             </section>
+
+            {/* active recall checkpoint */}
+            {deepDive && deepDive.recall.length > 0 && (
+              <section aria-label="Active recall checkpoint">
+                <RecallCheckpoint
+                  key={id}
+                  studyKey={algoKey(id)}
+                  heading={`Active recall check · ${meta.name}`}
+                  cards={deepDive.recall}
+                />
+              </section>
+            )}
           </div>
 
-          {/* side: learn + practice */}
+          {/* side: learn + textbook chapters + practice */}
           <aside className="min-w-0 space-y-10 xl:sticky xl:top-24 xl:self-start">
+            {deepDive && deepDive.chapters.length > 0 && (
+              <section className="rounded-[6px] border border-copper/40 bg-mask-raised/45 p-4">
+                <h2 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
+                  <BookOpen className="size-3.5" aria-hidden /> Exact chapters in your 5 books
+                </h2>
+                <ul className="mt-3 space-y-2.5">
+                  {deepDive.chapters.map((ref) => {
+                    const book = BOOK_BY_CODE.get(ref.book)
+                    return (
+                      <li key={`${ref.book}-${ref.chapter}`} className="border-b border-line pb-2.5 last:border-0 last:pb-0">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="font-mono text-[12px] font-semibold text-copper-bright">{book?.short ?? ref.book}</span>
+                          <span className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 font-mono text-[11px] text-silk">{ref.chapter}</span>
+                        </div>
+                        <p className="mt-1 text-[13px] leading-snug text-silk-dim">{ref.focus}</p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            )}
+
             <section>
               <h2 className="font-display text-[22px] font-[720] [font-stretch:84%]">Where to learn it</h2>
               <ul className="-mx-2 mt-2">
@@ -229,13 +325,9 @@ export default function AlgorithmPage() {
             {!!d.related?.length && (
               <section>
                 <h2 className="font-display text-[22px] font-[720] [font-stretch:84%]">Related</h2>
-                <div className="mt-3 flex flex-wrap border-b border-line">
+                <div className="mt-3 flex flex-wrap gap-2">
                   {d.related.map((r) => (
-                    <Link
-                      key={r}
-                      to={`/dsa/algorithms/${r}`}
-                      className="-mb-px border-b-2 border-transparent px-2.5 py-1 text-[14px] text-silk-dim transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright"
-                    >
+                    <Link key={r} to={`/dsa/algorithms/${r}`} className="rounded-[4px] border border-line px-2.5 py-1 text-[14px] hover:border-copper hover:text-copper-bright">
                       {byId.get(r)?.name ?? r}
                     </Link>
                   ))}

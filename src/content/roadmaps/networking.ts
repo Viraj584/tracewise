@@ -8,6 +8,39 @@ export const roadmap: Roadmap = {
   outcome: 'Network engineer, infrastructure engineer, or cloud networking specialist',
   nodes: [
     {
+      "id": "networking-automation-languages",
+      "title": "Python, Go & Bash for network engineering",
+      "level": "foundation",
+      "summary": "Modern network engineers automate routers, parse packets, and build custom probes with code. Python (Scapy, Netmiko, sockets) handles automation and prototyping, Bash drives Linux ip/tcpdump diagnostics, and Go or C powers high-throughput proxies and eBPF.",
+      "topics": [
+        "Python socket programming, struct byte packing, and network automation scripts",
+        "Bash CLI diagnostics with ip, ss, dig, curl, and tcpdump filters",
+        "Go net/netip and concurrent TCP/UDP servers for high-throughput network tools",
+        "Bitwise operations for CIDR masks, flags, and packet header fields"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "go",
+        "bash",
+        "c"
+      ],
+      "resources": [
+        {
+          "title": "Python Socket Programming HOWTO",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/howto/sockets.html",
+          "free": true
+        },
+        {
+          "title": "A Tour of Go",
+          "kind": "docs",
+          "url": "https://go.dev/tour/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'osi-tcpip-encapsulation',
       title: 'Layering, encapsulation & packet anatomy',
       level: 'foundation',
@@ -109,7 +142,7 @@ export const roadmap: Roadmap = {
         'Wireshark display filters, TCP stream graphs, IO graphs, and decrypting TLS with SSLKEYLOGFILE',
         'End-to-end path testing with ping, traceroute, mtr, and why routers deprioritize ICMP replies',
       ],
-      dependsOn: ['arp-ndp-local-delivery'],
+      dependsOn: ['networking-automation-languages', 'arp-ndp-local-delivery'],
       languages: ['bash', 'python'],
       resources: [
         {

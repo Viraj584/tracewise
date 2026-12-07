@@ -1,4 +1,4 @@
-import { books, certifications, distros, languages, lessonCount, roadmaps, tracks } from '@/content'
+import { books, certifications, distros, languageCatalog, lessonCount, roadmapCatalog, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { chips, nets, type ChipDef } from '@/features/board/layout'
@@ -49,7 +49,7 @@ export const VISUAL_COUNT = Object.keys(visualMods).filter(
 
 const SUBJECT_SUMMARIES: Record<string, string> = {
   coa: 'Transistors, gates, pipelined CPUs, virtual memory & syscalls as one machine.',
-  languages: `${languages.length} programming languages with staged curricula & idioms.`,
+  languages: `${languageCatalog.length} programming languages with staged curricula & idioms.`,
   linux: `Shell, permissions, systemd, networking & ${distros.length} distro guides.`,
   hardware: 'Digital electronics, microcontrollers, I2C/SPI/UART buses & PCB design.',
   dsa: `Core data structures, proofs & ${ALGORITHMS.length} animated algorithms in 6 languages.`,
@@ -63,7 +63,7 @@ const SUBJECT_SUMMARIES: Record<string, string> = {
   devops: 'Containers, Kubernetes, CI/CD, IaC & production observability.',
   cybersecurity: 'Threat modeling, TLS cryptography, network defense & hardening.',
   'machine-learning': 'Gradient descent, neural nets, attention & production MLOps.',
-  roadmaps: `${roadmaps.length} dependency-mapped engineering roadmaps across every track.`,
+  roadmaps: `${roadmapCatalog.length} dependency-mapped engineering roadmaps across every track.`,
 }
 
 const byChipId = new Map(chips.map((c) => [c.id, c]))
@@ -80,11 +80,11 @@ export function computeChipTotals(): Record<string, number> {
     return t ? lessonCount(t.stages) : 0
   }
   const rmTotal = (pred: (id: string) => boolean) =>
-    roadmaps.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodes.length, 0)
+    roadmapCatalog.filter((r) => pred(r.id)).reduce((n, r) => n + r.nodeCount, 0)
 
   const totals: Record<string, number> = {
     coa: coaLessons,
-    languages: languages.reduce((n, l) => n + lessonCount(l.stages), 0),
+    languages: languageCatalog.reduce((n, l) => n + l.lessonCount, 0),
     linux: trackTotal('linux') + distros.reduce((n, d) => n + lessonCount([d.install, ...d.mastery]), 0),
     hardware: trackTotal('hardware'),
     dsa: trackTotal('dsa'),
@@ -106,9 +106,9 @@ function buildSubject(id: string, totals: Record<string, number>): StratumSubjec
     id === 'dsa'
       ? `${ALGORITHMS.length} algos · ${count} lessons`
       : id === 'languages'
-        ? `${languages.length} langs · ${count} lessons`
+        ? `${languageCatalog.length} langs · ${count} lessons`
         : id === 'roadmaps'
-          ? `${roadmaps.length} roadmaps · ${count} nodes`
+          ? `${roadmapCatalog.length} roadmaps · ${count} nodes`
           : `${count} units`
   return {
     chip,
@@ -119,12 +119,15 @@ function buildSubject(id: string, totals: Record<string, number>): StratumSubjec
 }
 
 export const REFERENCE_ATLAS_LINKS: AtlasRefLink[] = [
-  { id: 'repos', code: 'REF.01', title: 'Repositories', href: '/repos', meta: `${repoData.repos.length} verified GitHub repos` },
-  { id: 'algorithms', code: 'REF.02', title: 'Algorithm Atlas', href: '/dsa/algorithms', meta: `${ALGORITHMS.length} animated tracers · 6 langs` },
-  { id: 'library', code: 'REF.03', title: 'Library', href: '/library', meta: `${books.length} foundational books` },
-  { id: 'certifications', code: 'REF.04', title: 'Certifications', href: '/certifications', meta: `${certifications.length} technical credentials` },
-  { id: 'projects', code: 'REF.05', title: 'Projects', href: '/projects', meta: 'Hands-on engineering build briefs' },
-  { id: 'visuals', code: 'REF.06', title: 'Visual Lab', href: '/lab/visuals', meta: `${VISUAL_COUNT} interactive CS instruments` },
+  { id: 'stacks', code: 'REF.01', title: 'Tech Stack Atlas', href: '/stacks', meta: '36 production stacks & decision wizard' },
+  { id: 'repos', code: 'REF.02', title: 'Repositories', href: '/repos', meta: `${repoData.repos.length} verified GitHub repos` },
+  { id: 'algorithms', code: 'REF.03', title: 'Algorithm Atlas', href: '/dsa/algorithms', meta: `${ALGORITHMS.length} animated tracers · 6 langs` },
+  { id: 'dsa-hub', code: 'REF.04', title: 'DSA Practice Hub', href: '/dsa/practice', meta: '60-day plan, Race & Pathfinding labs' },
+  { id: 'coa-lab', code: 'REF.05', title: 'Hardware Lab', href: '/coa/lab', meta: 'ALU, Cache, IEEE-754, TLB & Pipeline' },
+  { id: 'library', code: 'REF.06', title: 'Library', href: '/library', meta: `${books.length} foundational books` },
+  { id: 'certifications', code: 'REF.07', title: 'Certifications', href: '/certifications', meta: `${certifications.length} technical credentials` },
+  { id: 'projects', code: 'REF.08', title: 'Projects', href: '/projects', meta: 'Hands-on engineering build briefs' },
+  { id: 'visuals', code: 'REF.09', title: 'Visual Lab', href: '/lab/visuals', meta: `${VISUAL_COUNT} interactive CS instruments` },
 ]
 
 const atlasById = new Map(REFERENCE_ATLAS_LINKS.map((r) => [r.id, r]))
@@ -188,7 +191,7 @@ export function buildProcessorLayers(): {
       title: 'Systems, Cloud & Defense',
       thesis: 'Scale single-machine programs into resilient backends, cloud infrastructure, DevOps, and security.',
       subjects: ['backend', 'cloud', 'devops', 'cybersecurity'].map((id) => buildSubject(id, totals)),
-      atlasLinks: [atlasById.get('certifications')!],
+      atlasLinks: [atlasById.get('stacks')!, atlasById.get('certifications')!],
     },
     {
       index: 4,
@@ -210,8 +213,8 @@ export function buildProcessorLayers(): {
       algorithms: ALGORITHMS.length,
       repos: repoData.repos.length,
       visuals: VISUAL_COUNT,
-      languages: languages.length,
-      roadmaps: roadmaps.length,
+      languages: languageCatalog.length,
+      roadmaps: roadmapCatalog.length,
       books: books.length,
       certifications: certifications.length,
     },

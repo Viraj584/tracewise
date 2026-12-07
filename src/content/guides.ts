@@ -1,16 +1,32 @@
 import { useEffect, useState } from 'react'
 import type { SubjectGuide } from './schema'
 
-// Guides are ~1 MB of text, so they load on demand in their own chunk.
-let all: Promise<Record<string, SubjectGuide>> | null = null
-const load = () => (all ??= import('./guides.json').then((m) => m.default as unknown as Record<string, SubjectGuide>))
+// Each of the 110 subject guides is split into its own tiny lazy chunk (~15 kB each).
+const guideMods = import.meta.glob<{ default: SubjectGuide }>('./guides/*.json')
+const cache = new Map<string, SubjectGuide | null>()
+
+async function loadGuide(key: string): Promise<SubjectGuide | null> {
+  if (cache.has(key)) return cache.get(key) ?? null
+  const safe = key.replace(/:/g, '__')
+  const loader = guideMods[`./guides/${safe}.json`]
+  if (!loader) {
+    cache.set(key, null)
+    return null
+  }
+  const mod = await loader()
+  const guide = (mod.default ?? mod) as SubjectGuide
+  cache.set(key, guide)
+  return guide
+}
 
 /** The completion guide for a subject key, or null while loading / if none exists yet. */
 export function useGuide(key: string) {
-  const [g, setG] = useState<SubjectGuide | null>(null)
+  const [g, setG] = useState<SubjectGuide | null>(() => cache.get(key) ?? null)
   useEffect(() => {
     let live = true
-    load().then((m) => live && setG(m[key] ?? null))
+    void loadGuide(key).then((val) => {
+      if (live) setG(val)
+    })
     return () => {
       live = false
     }

@@ -8,6 +8,39 @@ export const roadmap: Roadmap = {
   outcome: 'SOC analyst, detection engineer, incident responder, or security engineer',
   nodes: [
     {
+      "id": "blue-team-scripting-languages",
+      "title": "Python, Bash & PowerShell scripting",
+      "level": "foundation",
+      "summary": "Defenders parse gigabytes of logs, automate IOC enrichment, and write live-response triage scripts across Linux and Windows fleets. Fluency in Bash, PowerShell, Python, and SQL turns manual alert fatigue into fast, repeatable detection engineering.",
+      "topics": [
+        "Bash pipelines for Linux log analysis (/var/log, journald, grep, awk, jq)",
+        "PowerShell cmdlets, pipelines, and Windows Event Log / WMI inspection",
+        "Python scripting for API enrichment, PCAP/JSON parsing, and detection automation",
+        "SQL fundamentals for SIEM/data-lake threat hunting queries"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "bash",
+        "powershell",
+        "sql"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "PowerShell Official Documentation",
+          "kind": "docs",
+          "url": "https://learn.microsoft.com/en-us/powershell/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'security-foundations-risk',
       title: 'Security principles & risk',
       level: 'foundation',
@@ -63,7 +96,7 @@ export const roadmap: Roadmap = {
         'Process parent-child lineages and living-off-the-land binaries (LOLBins / GTFOBins)',
         'Host auditing primitives: Linux auditd/journald and Windows Sysmon configuration',
       ],
-      dependsOn: [],
+      dependsOn: ['blue-team-scripting-languages'],
       languages: ['bash', 'powershell'],
       resources: [
         {

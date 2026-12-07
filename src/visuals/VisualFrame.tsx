@@ -5,10 +5,11 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
+import { ChevronDown, Info, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
 import type { VisualId } from '@/content/schema'
 import { cn, prefersReducedMotion } from '@/lib/utils'
 import { VisualFrameContext } from './context'
+import { VISUAL_GUIDES } from './explain'
 import { VISUAL_META } from './meta'
 import { visuals } from './registry'
 import type { VisualController } from './types'
@@ -43,6 +44,7 @@ export function VisualFrame({
 }: VisualFrameProps) {
   const resolvedId = id ?? visual
   const meta = resolvedId ? VISUAL_META[resolvedId] : undefined
+  const guide = resolvedId ? VISUAL_GUIDES[resolvedId] : undefined
   const heading = title ?? meta?.title ?? 'Interactive visual'
   const refDesignator = designator ?? meta?.designator
 
@@ -50,6 +52,7 @@ export function VisualFrame({
     prefersReducedMotion() ? false : defaultPlaying,
   )
   const [controller, setController] = useState<VisualController | null>(null)
+  const [guideOpen, setGuideOpen] = useState(!compact)
 
   const syncController = useCallback((next: VisualController | null) => {
     setController(next)
@@ -67,24 +70,29 @@ export function VisualFrame({
 
   const LazyVisual = resolvedId ? visuals[resolvedId] : null
   const ariaLabel = typeof heading === 'string' ? heading : (meta?.title ?? 'Interactive visual')
+  const rawStepText = controller
+    ? (controller.steps[controller.currentStep] ?? controller.caption)
+    : (meta?.summary ?? 'Ready.')
 
   return (
     <VisualFrameContext.Provider value={ctxValue}>
       <section
         aria-label={ariaLabel}
-        className={cn('relative w-full border-y border-line bg-transparent', className)}
+        className={cn(
+          'flex w-full flex-col overflow-hidden rounded-[6px] border border-line-strong bg-mask-raised',
+          className,
+        )}
       >
-        <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 top-0 h-px opacity-60" />
-        {/* Instrument datum header */}
+        {/* Instrument top bezel */}
         <header
           className={cn(
-            'flex items-center justify-between gap-2 border-b border-line',
+            'flex items-center justify-between gap-2 border-b border-line bg-mask-sunken',
             compact ? 'px-2.5 py-1.5' : 'px-3 py-2',
           )}
         >
           <div className="flex min-w-0 items-center gap-2">
             {refDesignator && (
-              <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-copper">
+              <span className="shrink-0 rounded-[3px] border border-line-strong bg-mask-raised px-1.5 py-0.5 font-mono text-[10px] font-semibold text-copper">
                 {refDesignator}
               </span>
             )}
@@ -145,6 +153,16 @@ export function VisualFrame({
           </fieldset>
         </header>
 
+        {/* Plain-English overview so beginners immediately know what the diagram is showing */}
+        {guide && (
+          <div className={cn('border-b border-line bg-mask-raised/85', compact ? 'px-2.5 py-2' : 'px-3.5 py-2.5')}>
+            <p className={cn('m-0 text-silk', compact ? 'text-[12.5px] leading-[1.4]' : 'text-[13.5px] leading-[1.45]')}>
+              <span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-copper">What this shows:</span>
+              {guide.whatItShows}
+            </p>
+          </div>
+        )}
+
         {/* 4:3 visual viewport */}
         <div className="relative w-full bg-mask">
           <Suspense
@@ -158,61 +176,96 @@ export function VisualFrame({
           </Suspense>
         </div>
 
-        {/* Step rail & narrated caption */}
+        {/* Interactive step buttons + prominent "Happening now" narration + plain-English box legend */}
         <footer
           className={cn(
-            'flex flex-col gap-1.5 border-t border-line',
-            compact ? 'px-2.5 py-2' : 'px-3 py-2.5',
+            'flex flex-col gap-2.5 border-t border-line bg-mask-raised',
+            compact ? 'px-2.5 py-2.5' : 'px-3.5 py-3',
           )}
         >
-          {controller && controller.stepCount > 1 && (
-            <div className="flex items-center gap-2">
-              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-silk-dim">
-                <span className="tnum text-copper-bright">
-                  {String(controller.currentStep + 1).padStart(2, '0')}
-                </span>
-                <span className="tnum">/{String(controller.stepCount).padStart(2, '0')}</span>
+          {/* Prominent active-step callout */}
+          <div className="rounded-[5px] border border-copper/45 bg-mask-sunken/85 px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-copper-bright">
+                <span className={cn('size-1.5 rounded-full', playing ? 'tw-led-live bg-ok' : 'bg-copper')} aria-hidden />
+                {controller ? `Step ${controller.currentStep + 1} of ${controller.stepCount} · Happening now` : 'Overview'}
               </span>
-              <div
-                className="flex flex-1 items-stretch gap-px"
-                role="tablist"
-                aria-label="Animation steps"
+              {controller && controller.stepCount > 1 && (
+                <div className="flex items-center gap-1" role="tablist" aria-label="Jump to animation step">
+                  {controller.steps.map((stepText, idx) => {
+                    const active = idx === controller.currentStep
+                    const passed = idx < controller.currentStep
+                    return (
+                      <button
+                        key={stepText}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`Step ${idx + 1} of ${controller.stepCount}: ${stepText}`}
+                        title={`Step ${idx + 1}: ${stepText}`}
+                        onClick={() => controller.goToStep(idx)}
+                        className={cn(
+                          'grid size-5 place-items-center rounded-[3px] border font-mono text-[10.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-copper-bright',
+                          active
+                            ? 'border-copper-bright bg-copper text-mask'
+                            : passed
+                              ? 'border-tin/50 bg-mask-raised text-silk hover:border-copper'
+                              : 'border-line text-silk-dim hover:border-copper/60 hover:text-silk',
+                        )}
+                      >
+                        {idx + 1}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+            <p
+              aria-live="polite"
+              className={cn(
+                'm-0 mt-1.5 font-body font-medium text-silk',
+                compact ? 'text-[12.5px] leading-[1.4]' : 'text-[13.5px] leading-[1.45]',
+              )}
+            >
+              {rawStepText}
+            </p>
+          </div>
+
+          {/* Beginner diagram key / box legend & why it matters */}
+          {guide && (
+            <div className="rounded-[5px] border border-line bg-mask-sunken/50">
+              <button
+                type="button"
+                aria-expanded={guideOpen}
+                onClick={() => setGuideOpen((o) => !o)}
+                className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[12px] font-semibold text-silk-dim transition-colors hover:text-silk"
               >
-                {controller.steps.map((stepText, idx) => {
-                  const active = idx === controller.currentStep
-                  const passed = idx < controller.currentStep
-                  return (
-                    <button
-                      key={stepText}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-label={`Step ${idx + 1} of ${controller.stepCount}: ${stepText}`}
-                      onClick={() => controller.goToStep(idx)}
-                      className={cn(
-                        'h-1 flex-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright',
-                        active
-                          ? 'bg-copper-bright'
-                          : passed
-                            ? 'bg-tin/70 hover:bg-tin'
-                            : 'bg-line-strong hover:bg-copper/60',
-                      )}
-                    />
-                  )
-                })}
-              </div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.07em] text-copper">
+                  <Info className="size-3.5" aria-hidden />
+                  How to read this diagram ({guide.legend.length} terms)
+                </span>
+                <ChevronDown className={cn('size-3.5 transition-transform', guideOpen && 'rotate-180')} aria-hidden />
+              </button>
+              {guideOpen && (
+                <div className="space-y-2 border-t border-line px-3 py-2.5">
+                  <dl className="m-0 space-y-1.5">
+                    {guide.legend.map(([term, meaning]) => (
+                      <div key={term} className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-2 text-[12.5px] leading-[1.35]">
+                        <dt className="rounded-[3px] border border-line bg-mask-raised px-1.5 py-0.5 font-mono text-[11px] font-semibold text-copper-bright">
+                          {term}
+                        </dt>
+                        <dd className="m-0 text-silk-dim">{meaning}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="m-0 border-t border-line/70 pt-2 text-[12.5px] leading-[1.4] text-silk-dim">
+                    <span className="font-semibold text-silk">Why it matters: </span>
+                    {guide.whyItMatters}
+                  </p>
+                </div>
+              )}
             </div>
           )}
-
-          <p
-            aria-live="polite"
-            className={cn(
-              'm-0 min-h-[2.4em] font-body text-silk-dim',
-              compact ? 'text-[12px] leading-[1.35]' : 'text-[13px] leading-[1.4]',
-            )}
-          >
-            {controller ? controller.caption : (meta?.summary ?? 'Ready.')}
-          </p>
         </footer>
       </section>
     </VisualFrameContext.Provider>
@@ -246,11 +299,11 @@ function ControlButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright disabled:pointer-events-none disabled:opacity-35',
+        'inline-flex items-center justify-center rounded-[3px] border transition-colors disabled:pointer-events-none disabled:opacity-35',
         compact ? 'size-6' : 'size-7',
         accent
-          ? 'text-copper-bright hover:bg-copper/15 hover:text-copper-bright'
-          : 'text-silk-dim hover:bg-mask-raised hover:text-silk',
+          ? 'border-copper/60 bg-copper/15 text-copper-bright hover:border-copper-bright hover:bg-copper/25'
+          : 'border-transparent text-silk-dim hover:border-line-strong hover:bg-mask-raised hover:text-silk',
       )}
     >
       {children}

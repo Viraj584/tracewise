@@ -2,7 +2,7 @@ import { ArrowUpRight, Compass, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useMemo } from 'react'
 import { Link, useLocation } from 'react-router'
-import { books, certifications, distros, languages, roadmaps, tracks } from '@/content'
+import { books, certifications, distros, languageCatalog, roadmapCatalog, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { useProgress } from '@/lib/progress'
@@ -31,9 +31,9 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
     const totals = computeChipTotals()
     const totalProjects =
       tracks.reduce((n, t) => n + t.projects.length, 0) +
-      languages.reduce((n, l) => n + l.projects.length, 0) +
-      roadmaps.reduce((n, r) => n + r.projects.length, 0) +
-      distros.reduce((n, d) => n + d.projects.length, 0)
+      distros.reduce((n, d) => n + d.projects.length, 0) +
+      languageCatalog.length * 4 +
+      roadmapCatalog.length * 3
 
     const layers: ProcessorIndexLayer[] = [
       {
@@ -82,7 +82,7 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
             code: 'U02',
             title: 'Languages',
             to: '/languages',
-            meta: `${languages.length} staged languages`,
+            meta: `${languageCatalog.length} staged languages`,
             prefixes: ['lang:'],
             total: totals.languages,
           },
@@ -140,6 +140,13 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
             meta: 'DOM, CSS & browser perf',
             prefixes: ['roadmap:frontend:'],
             total: totals.frontend,
+          },
+          {
+            code: 'R01B',
+            title: 'DSA Practice Hub',
+            to: '/dsa/practice',
+            meta: '60-day plan, Race & Pathfinding',
+            referenceLabel: 'LABS',
           },
           {
             code: 'R06',
@@ -204,7 +211,7 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
             code: 'U16',
             title: 'All Roadmaps',
             to: '/roadmaps',
-            meta: `${roadmaps.length} dependency maps`,
+            meta: `${roadmapCatalog.length} dependency maps`,
             prefixes: ['roadmap:'],
             total: totals.roadmaps,
             exactMatch: true,
@@ -229,6 +236,41 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
             to: '/certifications',
             meta: 'Worth-it credential guide',
             referenceLabel: `${certifications.length} CERTS`,
+          },
+          {
+            code: 'S01',
+            title: 'Tech Stack Atlas',
+            to: '/stacks',
+            meta: '36 production stacks & decision wizard',
+            referenceLabel: '36 STACKS',
+          },
+          {
+            code: 'S02',
+            title: 'Hardware Lab',
+            to: '/coa/lab',
+            meta: 'ALU, Cache, IEEE-754, TLB & Pipeline',
+            referenceLabel: '5 LABS',
+          },
+          {
+            code: 'S03',
+            title: 'Mock Drills',
+            to: '/drills',
+            meta: 'Timed self-graded recall tests',
+            referenceLabel: 'DRILLS',
+          },
+          {
+            code: 'S04',
+            title: 'Notes Vault',
+            to: '/notes',
+            meta: 'Saved scratchpads & bookmarks',
+            referenceLabel: 'VAULT',
+          },
+          {
+            code: 'S05',
+            title: 'Portfolio',
+            to: '/portfolio',
+            meta: 'Proof-of-work engineering log',
+            referenceLabel: 'LOG',
           },
           {
             code: 'R05',

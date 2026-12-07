@@ -8,6 +8,44 @@ export const roadmap: Roadmap = {
   outcome: 'DevOps engineer, platform engineer, or release engineer',
   nodes: [
     {
+      "id": "devops-scripting-languages",
+      "title": "Bash, Python & Go scripting basics",
+      "level": "foundation",
+      "summary": "DevOps engineers glue Linux hosts, CI pipelines, and cloud APIs together with code. Start with Bash for shell pipelines, add Python for API automation and glue scripts, and learn Go when building fast single-binary CLIs or Kubernetes operators.",
+      "topics": [
+        "Bash syntax, variables, pipes, exit codes, loops, and defensive quoting",
+        "Python scripting for REST APIs, YAML/JSON parsing, and cloud SDKs",
+        "Go basics for reading Kubernetes/Terraform tooling and writing static CLI utilities",
+        "Formatting, linting (ShellCheck / ruff), and version-controlling scripts"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "bash",
+        "python",
+        "go"
+      ],
+      "resources": [
+        {
+          "title": "Greg’s Wiki: BashGuide",
+          "kind": "docs",
+          "url": "https://mywiki.wooledge.org/BashGuide",
+          "free": true
+        },
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        },
+        {
+          "title": "A Tour of Go",
+          "kind": "docs",
+          "url": "https://go.dev/tour/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'linux-sysadmin-fundamentals',
       title: 'Linux administration & systemd',
       level: 'foundation',
@@ -93,7 +131,7 @@ export const roadmap: Roadmap = {
         'Structured CLI automation in Python/Go: HTTP retries, JSON/YAML parsing (jq/yq), idempotency',
         'Task runners (Make, just) providing identical local and CI command entry points',
       ],
-      dependsOn: ['linux-sysadmin-fundamentals'],
+      dependsOn: ['devops-scripting-languages', 'linux-sysadmin-fundamentals'],
       languages: ['bash', 'python', 'go'],
       resources: [
         {

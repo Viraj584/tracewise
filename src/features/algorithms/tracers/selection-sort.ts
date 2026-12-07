@@ -1,7 +1,7 @@
 import { recorder, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const vals = [7, 3, 9, 2, 6, 4, 1]
+export const trace: Tracer = (input) => {
+  const vals = input?.array?.length ? [...input.array] : [7, 3, 9, 2, 6, 4, 1]
   let items = vals.map((v, id) => ({ v, id }))
   const n = items.length
   const { frames, rec } = recorder()

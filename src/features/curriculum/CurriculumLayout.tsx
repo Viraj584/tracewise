@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ProjectIdea, Resource, Stage, VisualId } from '@/content/schema'
 import { Instrument } from './Instrument'
@@ -44,10 +44,17 @@ export function CurriculumLayout({
   const [tab, setTab] = useState('curriculum')
   const [opened, setOpened] = useState(() => new Set(['curriculum']))
   const [activeStage, setActiveStage] = useState(0)
-  const onTab = (v: string) => {
+  const onTab = useCallback((v: string) => {
     setTab(v)
     setOpened((o) => (o.has(v) ? o : new Set(o).add(v)))
-  }
+  }, [])
+  const jumpToStage = useCallback((stageIdx: number) => {
+    setTab('curriculum')
+    setOpened((o) => (o.has('curriculum') ? o : new Set(o).add('curriculum')))
+    requestAnimationFrame(() => {
+      document.getElementById(`stage-${stageIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [])
   // Follow the stage the reader is actually in, so the animation explains the current topic.
   useEffect(() => {
     if (tab !== 'curriculum' || typeof IntersectionObserver === 'undefined') return
@@ -70,7 +77,7 @@ export function CurriculumLayout({
   const activeVisual = stages[activeStage] ? visualForStage(visual, stages[activeStage]) : visual
   const activeTitle = visualTitle ?? (stages[activeStage] ? `Stage ${activeStage + 1} · ${stages[activeStage].title}` : undefined)
   const keep = (v: string) => (opened.has(v) ? ({ forceMount: true } as const) : {})
-  const ctx = useMemo(() => ({ name, docsUrl, guide }), [name, docsUrl, guide])
+  const ctx = useMemo(() => ({ scope, name, docsUrl, guide, resources }), [scope, name, docsUrl, guide, resources])
   // Stable panel elements: switching tabs re-renders only the tab bar, not every mounted panel.
   const panels = useMemo(
     () => ({
@@ -92,12 +99,12 @@ export function CurriculumLayout({
           </div>
         </div>
       ),
-      path: guide ? <PathTab guide={guide} scope={scope} stages={stages} /> : null,
+      path: guide ? <PathTab guide={guide} scope={scope} stages={stages} onJumpStage={jumpToStage} /> : null,
       projects: <ProjectList scope={scope} projects={projects} />,
       media: <MediaShelf mediaKey={scope} />,
       resources: <ResourceList items={resources} />,
     }),
-    [scope, stages, activeVisual, activeTitle, aside, guide, projects, resources],
+    [scope, stages, activeVisual, activeTitle, aside, guide, projects, resources, jumpToStage],
   )
   return (
     <SubjectCtx.Provider value={ctx}>
@@ -114,7 +121,7 @@ export function CurriculumLayout({
             </TabsTrigger>
           ))}
           {media > 0 && <TabsTrigger value="media">Courses and videos ({media})</TabsTrigger>}
-          <TabsTrigger value="resources">Books and docs</TabsTrigger>
+          {resources.length > 0 && <TabsTrigger value="resources">Books and docs ({resources.length})</TabsTrigger>}
         </TabsList>
 
         <TabsContent value="curriculum" {...keep('curriculum')} className="pt-8">
@@ -138,9 +145,11 @@ export function CurriculumLayout({
             {panels.media}
           </TabsContent>
         )}
-        <TabsContent value="resources" {...keep('resources')} className="pt-6">
-          {panels.resources}
-        </TabsContent>
+        {resources.length > 0 && (
+          <TabsContent value="resources" {...keep('resources')} className="pt-6">
+            {panels.resources}
+          </TabsContent>
+        )}
       </Tabs>
     </div>
     </SubjectCtx.Provider>
@@ -148,14 +157,24 @@ export function CurriculumLayout({
 }
 
 /** Only this panel needs every stage's progress, so only it subscribes to the progress store. */
-function PathTab({ guide, scope, stages }: { guide: NonNullable<ReturnType<typeof useGuide>>; scope: string; stages: Stage[] }) {
+function PathTab({
+  guide,
+  scope,
+  stages,
+  onJumpStage,
+}: {
+  guide: NonNullable<ReturnType<typeof useGuide>>
+  scope: string
+  stages: Stage[]
+  onJumpStage: (stageIdx: number) => void
+}) {
   const done = useProgress((st) => st.done)
   const pathStages = stages.map((st, i) => ({
     title: st.title,
     href: `#stage-${i}`,
     progress: st.lessons.length ? st.lessons.filter((l) => lessonKey(scope, i, l.id) in done).length / st.lessons.length : 0,
   }))
-  return <ExpertPath guide={guide} scope={scope} stages={pathStages} />
+  return <ExpertPath guide={guide} scope={scope} stages={pathStages} onJumpStage={onJumpStage} />
 }
 
 export function Cheatsheet({ rows }: { rows: { task: string; command: string }[] }) {

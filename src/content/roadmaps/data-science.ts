@@ -8,6 +8,31 @@ export const roadmap: Roadmap = {
   outcome: 'Data scientist, product analyst, or applied statistician',
   nodes: [
     {
+      "id": "python-ds-foundations",
+      "title": "Python programming fundamentals",
+      "level": "foundation",
+      "summary": "Every data science workflow—from NumPy arrays and pandas DataFrames to scikit-learn models—is written in Python (with R as a strong statistical secondary). Building solid core Python habits first prevents brittle notebook spaghetti and makes data cleaning scripts reproducible.",
+      "topics": [
+        "Core Python syntax, functions, list/dict comprehensions, and file I/O (CSV/JSON)",
+        "Error handling, modules, virtual environments, and Jupyter notebook hygiene",
+        "Clean reusable helper functions vs copy-pasted notebook cells",
+        "Optional: R language basics for statistical modeling and ggplot2"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "python",
+        "r"
+      ],
+      "resources": [
+        {
+          "title": "The Official Python Tutorial",
+          "kind": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'question-framing-metrics',
       title: 'Problem framing & estimands',
       level: 'foundation',
@@ -41,7 +66,7 @@ export const roadmap: Roadmap = {
         'Reproducible environments with virtualenvs, pinned lockfiles, and clean Git repos',
         'Structuring analysis: notebooks for exploration vs tested Python modules for transforms',
       ],
-      dependsOn: [],
+      dependsOn: ['python-ds-foundations'],
       languages: ['python'],
       resources: [
         {

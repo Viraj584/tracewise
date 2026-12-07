@@ -2,7 +2,7 @@ import { Component, lazy, Suspense, type ComponentType, type LazyExoticComponent
 import type { VisualId } from '@/content/schema'
 
 type VP = { playing?: boolean; compact?: boolean; className?: string }
-type FrameProps = { id?: VisualId; title?: ReactNode; children?: ReactNode }
+type FrameProps = { id?: VisualId; title?: ReactNode; compact?: boolean; children?: ReactNode }
 type Registry = { visuals?: Record<string, LazyExoticComponent<ComponentType<VP>>> }
 type FrameMod = { default?: ComponentType<FrameProps>; VisualFrame?: ComponentType<FrameProps> }
 
@@ -25,7 +25,7 @@ function getPanel(visual: VisualId) {
       const V = reg.visuals?.[visual]
       const Panel = ({ title, compact }: { title?: string; compact?: boolean }) => {
         const body = V ? <V compact={compact} /> : <Placeholder visual={visual} />
-        return Frame ? <Frame id={visual} title={title}>{body}</Frame> : <Plain title={title}>{body}</Plain>
+        return Frame ? <Frame id={visual} title={title} compact={compact}>{body}</Frame> : <Plain title={title}>{body}</Plain>
       }
       return { default: Panel }
     })

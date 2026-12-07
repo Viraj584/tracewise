@@ -4,11 +4,11 @@ import type { VisualProps } from './types'
 import { useVisualTimeline } from './useVisualTimeline'
 
 const STEPS = [
-  'Single root directory (/) anchors the entire Unix hierarchy',
-  'Lookup /home/dev/app traverses directory dentries step by step',
-  'Dentry maps "app" to inode #4821 in the inode table',
-  'Inode #4821 holds metadata and points to disk data blocks',
-  'Symbolic link /bin/sh redirects lookup to /bin/dash',
+  'Step 1: Every Linux file path starts at one top root folder (/) — there are no C: or D: drives.',
+  'Step 2: Opening /home/dev/app walks folder by folder down the tree: / → /home → dev/ → app.',
+  'Step 3: The folder does not hold the file bytes — it maps the name "app" to ID card Inode #4821.',
+  'Step 4: Inode #4821 stores permissions, owner, size, and pointers to raw 4 KiB disk blocks (b12, b13).',
+  'Step 5: A symlink (sh @) is a shortcut: opening /bin/sh automatically redirects to /bin/dash.',
 ] as const
 
 export default function FilesystemTree({ playing, compact, className }: VisualProps) {

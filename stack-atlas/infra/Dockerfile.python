@@ -1,0 +1,46 @@
+# syntax=docker/dockerfile:1
+#
+# Multi-stage Python 3.12 image.
+#   build:   installs pinned runtime dependencies into an isolated venv
+#   runtime: copies only the venv and application, runs as an unprivileged user
+#
+# Build (from stack-atlas/infra):
+#   docker build -f Dockerfile.python -t tracewise-api-python:lab .
+
+FROM python:3.12-slim AS build
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY app/requirements.txt ./
+RUN python -m venv /opt/venv \
+ && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+
+COPY app/main.py ./
+RUN /opt/venv/bin/python -m py_compile main.py
+
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PATH="/opt/venv/bin:$PATH" \
+    PORT=8000
+
+WORKDIR /app
+
+RUN groupadd --system --gid 10001 app \
+ && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+
+COPY --from=build --chown=app:app /opt/venv /opt/venv
+COPY --from=build --chown=app:app /app/main.py ./main.py
+
+USER app
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=3)"
+
+CMD ["python", "main.py"]

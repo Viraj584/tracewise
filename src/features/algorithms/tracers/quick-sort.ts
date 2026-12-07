@@ -1,7 +1,7 @@
 import { recorder, type Tone, type Tracer } from '../trace'
 
-export const trace: Tracer = () => {
-  const vals = [6, 3, 8, 2, 7, 1, 5, 4]
+export const trace: Tracer = (input) => {
+  const vals = input?.array?.length ? [...input.array] : [6, 3, 8, 2, 7, 1, 5, 4]
   let items = vals.map((v, id) => ({ v, id }))
   const n = items.length
   const locked = new Set<number>()

@@ -9,6 +9,38 @@ export const roadmap: Roadmap = {
   outcome: 'Quality engineer, SDET (Software Development Engineer in Test), or QA architect',
   nodes: [
     {
+      "id": "qa-automation-language",
+      "title": "Test automation language (TypeScript or Python)",
+      "level": "foundation",
+      "summary": "Modern QA and SDET roles write reliable automated test suites—not just manual checklists. Master TypeScript (Playwright, Vitest, Cypress) or Python (pytest, API testing) so your test harnesses are clean, fast, and flake-free.",
+      "topics": [
+        "TypeScript or Python fundamentals: functions, async/await, assertions, and fixtures",
+        "HTTP requests, JSON schema validation, and mocking external dependencies",
+        "Clean Page Object / helper abstractions without brittle sleep() timers",
+        "Running test suites in CI with artifacts, traces, and exit codes"
+      ],
+      "dependsOn": [],
+      "languages": [
+        "typescript",
+        "python",
+        "java"
+      ],
+      "resources": [
+        {
+          "title": "TypeScript Handbook",
+          "kind": "docs",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "free": true
+        },
+        {
+          "title": "pytest Official Documentation",
+          "kind": "docs",
+          "url": "https://docs.pytest.org/",
+          "free": true
+        }
+      ]
+    },
+    {
       id: 'risk-based-test-strategy',
       title: 'Risk analysis, test levels & feedback loops',
       level: 'foundation',
@@ -116,7 +148,7 @@ export const roadmap: Roadmap = {
         'Evaluating tests across four pillars: regression protection, refactoring resistance, fast feedback, maintainability',
         'Modern test runners: Vitest/Jest (TypeScript), pytest (Python), JUnit 5 (Java), and `go test`',
       ],
-      dependsOn: ['black-box-test-design'],
+      dependsOn: ['qa-automation-language', 'black-box-test-design'],
       languages: ['typescript', 'python', 'java', 'go'],
       resources: [
         {

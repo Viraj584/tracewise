@@ -16,22 +16,31 @@ export default function TrackPage({ id }: { id: string }) {
     extra.unshift({ id: 'distros', label: `Distros (${distros.length})`, content: <DistroCatalog /> })
   return (
     <CurriculumLayout
+      key={t.id}
       name={t.title.replace(/ mastery$/i, '')}
       scope={`track:${t.id}`}
       header={
         <PageHeader
           title={t.title}
           lede={t.summary}
-          code="DIE-TRK"
           aside={
             id === 'dsa' ? (
-              <Link to="/dsa/algorithms" className="group flex min-h-11 items-center gap-4 border-y border-line py-4 transition-colors hover:border-copper">
-                <span>
-                  <span className="block font-display text-[22px] font-[720] [font-stretch:84%] group-hover:text-copper-bright">Algorithm atlas</span>
-                  <span className="block text-[14px] text-silk-dim">{ALGORITHMS.length} animated algorithms in 6 languages, with where to learn and practise each</span>
-                </span>
-                <ArrowRight aria-hidden className="size-5 shrink-0 text-copper" />
-              </Link>
+              <div className="flex flex-col gap-2.5">
+                <Link to="/dsa/practice" className="group flex items-center justify-between gap-4 rounded-[8px] border border-copper bg-copper/10 px-4 py-3 transition-colors hover:border-copper-bright hover:bg-copper/15">
+                  <span>
+                    <span className="block font-display text-[19px] font-[740] [font-stretch:84%] text-copper-bright">2-Month DSA &amp; LeetCode Hub</span>
+                    <span className="block text-[13.5px] text-silk-dim">LeetCode, Codeforces, AtCoder, CSES + 8-week schedule &amp; problem counter</span>
+                  </span>
+                  <ArrowRight aria-hidden className="size-5 shrink-0 text-copper-bright" />
+                </Link>
+                <Link to="/dsa/algorithms" className="group flex items-center justify-between gap-4 rounded-[8px] border border-copper/50 bg-mask-raised/60 px-4 py-3 transition-colors hover:border-copper hover:bg-mask-raised">
+                  <span>
+                    <span className="block font-display text-[19px] font-[720] [font-stretch:84%] group-hover:text-copper-bright">Algorithm atlas</span>
+                    <span className="block text-[13.5px] text-silk-dim">{ALGORITHMS.length} animated algorithms in 6 languages, with custom inputs</span>
+                  </span>
+                  <ArrowRight aria-hidden className="size-5 shrink-0 text-copper" />
+                </Link>
+              </div>
             ) : undefined
           }
         />

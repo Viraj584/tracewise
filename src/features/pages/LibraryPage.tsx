@@ -4,6 +4,7 @@ import { SectionRule } from '@/components/ui/board'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag, Tag } from '@/components/ui/tag'
 import { books, languages, roadmaps, tracks } from '@/content'
+import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { cn } from '@/lib/utils'
 
 const topicName = (id: string) =>
@@ -16,7 +17,7 @@ export default function LibraryPage() {
   const topics = useMemo(() => {
     const counts = new Map<string, number>()
     books.forEach((b) => b.topics.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)))
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])
   }, [])
   const order = { foundation: 0, core: 1, advanced: 2, expert: 3 }
   const list = (topic === 'all' ? books : books.filter((b) => b.topics.includes(topic))).toSorted(
@@ -25,35 +26,58 @@ export default function LibraryPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <PageHeader title="Library" lede={`${books.length} books that working engineers actually recommend, sorted by what they teach.`} />
+      <PageHeader
+        code="DIE // REFERENCE LIBRARY"
+        title="Library"
+        lede={`${books.length} books that working engineers actually recommend, sorted by what they teach.`}
+      />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <nav aria-label="Topics" className="lg:sticky lg:top-24 lg:self-start">
-          <ul className="flex flex-wrap gap-1.5 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto">
-            {['all', ...topics].map((t) => (
-              <li key={t}>
+        <nav aria-label="Topics" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <LithoFiducial code="INDEX // TOPICS" className="mb-3" />
+          <ul className="-mx-4 flex gap-3 overflow-x-auto border-b border-line px-4 lg:mx-0 lg:max-h-[72vh] lg:flex-col lg:gap-0 lg:overflow-x-visible lg:overflow-y-auto lg:border-b-0 lg:px-0">
+            {([['all', books.length], ...topics] as [string, number][]).map(([t, count]) => (
+              <li key={t} className="shrink-0">
                 <button
                   type="button"
                   aria-pressed={topic === t}
                   onClick={() => setTopic(t)}
-                  className={cn('w-full rounded-[3px] px-2.5 py-1 text-left text-[15px] capitalize', topic === t ? 'bg-copper text-mask' : 'text-silk-dim hover:bg-mask-raised hover:text-silk')}
+                  className={cn(
+                    '-mb-px flex w-full items-baseline justify-between gap-3 whitespace-nowrap border-b-2 px-1 py-2 text-left text-[14.5px] capitalize transition-colors lg:mb-0 lg:whitespace-normal lg:border-b-0 lg:border-l-2 lg:px-3 lg:py-1.5',
+                    topic === t
+                      ? 'border-copper font-medium text-copper lg:border-copper'
+                      : 'border-transparent text-silk-dim hover:text-silk lg:border-line lg:hover:border-line-strong',
+                  )}
                 >
-                  {t === 'all' ? 'Everything' : topicName(t)}
+                  <span>{t === 'all' ? 'Everything' : topicName(t)}</span>
+                  <span className="tnum font-mono text-[11.5px] text-silk-dim">{count}</span>
                 </button>
               </li>
             ))}
           </ul>
         </nav>
-        <section>
+        <section className="min-w-0">
+          <LithoFiducial
+            code={topic === 'all' ? 'SHELF // ALL VOLUMES' : `SHELF // ${topic.toUpperCase()}`}
+            className="mb-2"
+          />
           <SectionRule title={topic === 'all' ? 'All books' : topicName(topic)} note={list.length + ' books'} className="mb-3" />
           <ol className="grid gap-x-10 xl:grid-cols-2">
             {list.map((b) => (
-              <li key={b.id} className={cn('group relative flex gap-4 border-t border-line py-5', focus === b.id && 'rounded-[4px] bg-mask-raised px-3')}>
+              <li
+                key={b.id}
+                className={cn(
+                  'group relative flex gap-4 border-t border-line py-5 transition-colors hover:bg-mask-raised/30',
+                  focus === b.id && 'border-t-copper bg-mask-raised/45 pl-3',
+                )}
+              >
                 <Spine title={b.title} />
                 <div className="min-w-0 before:absolute before:-left-4 before:inset-y-5 before:w-px before:bg-copper/0 before:transition-colors group-hover:before:bg-copper/45 group-focus-within:before:bg-copper/45">
                   <h2 className="text-[20px] font-[700] leading-snug [font-stretch:90%]">
-                    {b.url ? <a href={b.url} target="_blank" rel="noreferrer" className="hover:text-copper-bright">{b.title}</a> : b.title}
+                    {b.url ? <a href={b.url} target="_blank" rel="noreferrer" className="transition-colors hover:text-copper-bright">{b.title}</a> : b.title}
                   </h2>
-                  <p className="text-[15px] text-silk-dim">{b.authors}, {b.year}</p>
+                  <p className="text-[15px] text-silk-dim">
+                    {b.authors}, <span className="tnum font-mono text-[13.5px]">{b.year}</span>
+                  </p>
                   <p className="mt-2 max-w-[60ch] text-[15.5px]">{b.why}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <LevelTag level={b.level} />

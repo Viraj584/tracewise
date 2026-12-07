@@ -26,12 +26,18 @@ export function CodeBlock({ snippet, className }: { snippet: Snippet; className?
   }, [snippet.code, snippet.lang])
 
   return (
-    <figure className={cn('my-4 overflow-hidden rounded-[6px] border border-line bg-mask-sunken', className)}>
-      <div className="flex items-center justify-between border-b border-line px-3 py-1.5 font-mono text-[12px] text-silk-dim">
-        <span>{snippet.lang}</span>
+    <figure className={cn('relative my-4 border-y border-line bg-mask-sunken', className)}>
+      <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 top-0 h-px opacity-60" />
+      <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-1.5">
+        <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-silk-dim">
+          <svg aria-hidden width="9" height="9" viewBox="0 0 9 9" className="shrink-0 text-copper">
+            <rect x="2.5" y="2.5" width="4" height="4" transform="rotate(45 4.5 4.5)" fill="none" stroke="currentColor" strokeWidth="1" />
+          </svg>
+          {snippet.lang}
+        </span>
         <button
           type="button"
-          className="hover:text-copper-bright"
+          className="font-mono text-[11px] uppercase tracking-[0.12em] text-silk-dim transition-colors hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-bright"
           onClick={() => navigator.clipboard?.writeText(snippet.code)}
         >
           Copy

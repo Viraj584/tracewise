@@ -22,9 +22,10 @@ export default function TrackPage({ id }: { id: string }) {
         <PageHeader
           title={t.title}
           lede={t.summary}
+          code="DIE-TRK"
           aside={
             id === 'dsa' ? (
-              <Link to="/dsa/algorithms" className="group flex items-center gap-4 rounded-[8px] border border-copper/60 bg-mask-raised/60 px-5 py-4 transition-colors hover:border-copper hover:bg-mask-raised">
+              <Link to="/dsa/algorithms" className="group flex min-h-11 items-center gap-4 border-y border-line py-4 transition-colors hover:border-copper">
                 <span>
                   <span className="block font-display text-[22px] font-[720] [font-stretch:84%] group-hover:text-copper-bright">Algorithm atlas</span>
                   <span className="block text-[14px] text-silk-dim">{ALGORITHMS.length} animated algorithms in 6 languages, with where to learn and practise each</span>

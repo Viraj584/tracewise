@@ -1,72 +1,231 @@
-/* Tracewise design tokens. Owned by the lead. See BRIEF.md. */
-:root {
+/* Tracewise Multi-Palette Theme System — 5 Verified Sanzo Wada Engineering Palettes.
+ * Palettes: silicon (SW-140), glacial (SW-139), wafer (SW-149), blueprint (SW-155), cleanroom (SW-140 Light).
+ */
+:root,
+:root[data-palette='silicon'] {
   color-scheme: dark;
-  --mask: #0a1f3d;
-  --mask-raised: #102b52;
-  --mask-sunken: #06162d;
-  --silk: #e8eef7;
-  --silk-dim: #9fb3cf;
-  --copper: #d4893a;
-  --copper-bright: #f2b36b;
-  --tin: #b7c0bc;
-  --led: #ff4a3d;
-  --ok: #4fd08a;
-  --line: rgba(232, 238, 247, 0.12);
-  --line-strong: rgba(232, 238, 247, 0.24);
-  --chip: #121a26;           /* epoxy IC package body */
-  --chip-edge: #2a3850;
-  --chip-ink: #dde5f0;
 
-  /* Fabrication detail: substrate depth, copper pours, etched silkscreen. */
-  --mask-deep: #071426;      /* drill holes and board vignette */
-  --mask-raised-hi: #14315c; /* top of a raised panel, so the face catches light */
-  --silk-faint: #c6d4e6;
-  --copper-deep: #8a5320;
-  --copper-soft: rgba(212, 137, 58, 0.14);
-  --copper-glow: rgba(242, 179, 107, 0.32);
-  --tin-hi: #e6ece9;
-  --bevel-hi: rgba(255, 255, 255, 0.06);
-  --bevel-lo: rgba(0, 0, 0, 0.45);
-  --drill: rgba(232, 238, 247, 0.055);
-  --etch: rgba(232, 238, 247, 0.09);
-  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 28px 64px -44px #000;
+  --ground: #080d12;
+  --elevated: #0f171f;
+  --border: rgba(52, 69, 76, 0.58);
+  --ink: #eef2f5;
+  --accent-1: #f3a257;
+  --accent-2: #007190;
+
+  --mask: #080d12;
+  --mask-raised: #0f171f;
+  --mask-sunken: #05090d;
+  --mask-deep: #04070a;
+  --mask-raised-hi: #15212d;
+
+  --silk: #eef2f5;
+  --silk-dim: #93a5b1;
+  --silk-faint: #bdcbd4;
+
+  --copper: #f3a257;
+  --copper-bright: #ffbe7d;
+  --copper-deep: #9c5b1e;
+  --copper-soft: rgba(243, 162, 87, 0.12);
+  --copper-glow: rgba(243, 162, 87, 0.36);
+
+  --tin: #007190;
+  --tin-hi: #2fa7c8;
+  --signal: #2fa7c8;
+  --ok: #4fd495;
+  --led: #e0584d;
+
+  --line: rgba(52, 69, 76, 0.58);
+  --line-strong: rgba(104, 132, 144, 0.55);
+
+  --chip: #0d151d;
+  --chip-edge: #34454c;
+  --chip-ink: #eef2f5;
+
+  --bevel-hi: rgba(243, 162, 87, 0.12);
+  --bevel-lo: rgba(0, 0, 0, 0.5);
+  --drill: rgba(52, 69, 76, 0.24);
+  --etch: rgba(52, 69, 76, 0.32);
+  --plate-shadow: none;
 
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
+  --ease-out-micro: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-ui: cubic-bezier(0.18, 0.8, 0.24, 1);
+  --ease-in-out-layout: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.9, 0.2, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --mask: #f1f4f9;
-  --mask-raised: #e3e9f3;
-  --mask-sunken: #ffffff;
-  --silk: #0f2e5c;
-  --silk-dim: #4b5f80;
-  --copper: #b0661f;
-  --copper-bright: #d4893a;
-  --tin: #8a9792;
-  --led: #d8332a;
-  --ok: #1f8a50;
-  --line: rgba(15, 46, 92, 0.14);
-  --line-strong: rgba(15, 46, 92, 0.28);
-  --chip: #1a2333;
-  --chip-edge: #38475f;
-  --chip-ink: #e8eef7;
+/* SW-139 Igloo Cryo (Salvia Blue #97acc8, Deep Indigo #051230, Neutral Gray #b6bfc1) */
+:root[data-palette='glacial'] {
+  color-scheme: dark;
+  --ground: #060b14;
+  --elevated: #0d1726;
+  --border: rgba(151, 172, 200, 0.22);
+  --ink: #edf3fa;
+  --accent-1: #a8c7ea;
+  --accent-2: #97acc8;
 
-  --mask-deep: #dfe6ef;
-  --mask-raised-hi: #f7f9fc;
-  --silk-faint: #24405f;
-  --copper-deep: #8f4f12;
-  --copper-soft: rgba(176, 102, 31, 0.1);
-  --copper-glow: rgba(212, 137, 58, 0.24);
-  --tin-hi: #f4f7f5;
-  --bevel-hi: rgba(255, 255, 255, 0.9);
-  --bevel-lo: rgba(15, 46, 92, 0.1);
-  --drill: rgba(15, 46, 92, 0.07);
-  --etch: rgba(15, 46, 92, 0.1);
-  --plate-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), 0 24px 48px -40px var(--silk-faint);
+  --mask: #060b14;
+  --mask-raised: #0d1726;
+  --mask-sunken: #04080f;
+  --mask-deep: #02050a;
+  --mask-raised-hi: #142238;
+
+  --silk: #edf3fa;
+  --silk-dim: #9ab0c9;
+  --silk-faint: #c4d5e8;
+
+  --copper: #a8c7ea;
+  --copper-bright: #dcebff;
+  --copper-deep: #527094;
+  --copper-soft: rgba(168, 199, 234, 0.13);
+  --copper-glow: rgba(220, 235, 255, 0.35);
+
+  --tin: #97acc8;
+  --tin-hi: #cfe2f7;
+  --signal: #97acc8;
+  --ok: #58d99c;
+  --led: #e06055;
+
+  --line: rgba(151, 172, 200, 0.22);
+  --line-strong: rgba(168, 199, 234, 0.42);
+  --chip: #0a1424;
+  --chip-edge: #283c59;
+  --chip-ink: #edf3fa;
+  --drill: rgba(151, 172, 200, 0.1);
+  --etch: rgba(151, 172, 200, 0.16);
+}
+
+/* SW-149 Emerald Fab (Olive Ocher #d6b43e, Orange #f37420, Deep Slate Green #112f2c) */
+:root[data-palette='wafer'] {
+  color-scheme: dark;
+  --ground: #071311;
+  --elevated: #0d201d;
+  --border: rgba(79, 212, 149, 0.2);
+  --ink: #eaf5f1;
+  --accent-1: #d6b43e;
+  --accent-2: #4fd495;
+
+  --mask: #071311;
+  --mask-raised: #0d201d;
+  --mask-sunken: #040c0b;
+  --mask-deep: #030807;
+  --mask-raised-hi: #132c28;
+
+  --silk: #eaf5f1;
+  --silk-dim: #8db3a7;
+  --silk-faint: #bdd9d0;
+
+  --copper: #d6b43e;
+  --copper-bright: #f2d36b;
+  --copper-deep: #8a7120;
+  --copper-soft: rgba(214, 180, 62, 0.12);
+  --copper-glow: rgba(242, 211, 107, 0.34);
+
+  --tin: #1f8a68;
+  --tin-hi: #4fd495;
+  --signal: #4fd495;
+  --ok: #5de0a4;
+  --led: #f37420;
+
+  --line: rgba(79, 212, 149, 0.2);
+  --line-strong: rgba(214, 180, 62, 0.44);
+  --chip: #0a1c19;
+  --chip-edge: #1e423a;
+  --chip-ink: #eaf5f1;
+  --drill: rgba(79, 212, 149, 0.09);
+  --etch: rgba(79, 212, 149, 0.15);
+}
+
+/* SW-155 Avionics Cobalt (Jasper Red #eb5324, Benzol Green #00978d, Deep Indigo #051230) */
+:root[data-palette='blueprint'] {
+  color-scheme: dark;
+  --ground: #040b1c;
+  --elevated: #0b1633;
+  --border: rgba(0, 184, 172, 0.24);
+  --ink: #eff4fc;
+  --accent-1: #f06538;
+  --accent-2: #00b8ac;
+
+  --mask: #040b1c;
+  --mask-raised: #0b1633;
+  --mask-sunken: #020713;
+  --mask-deep: #01050e;
+  --mask-raised-hi: #122147;
+
+  --silk: #eff4fc;
+  --silk-dim: #92a8cc;
+  --silk-faint: #c1d1eb;
+
+  --copper: #f06538;
+  --copper-bright: #ff8a63;
+  --copper-deep: #a13414;
+  --copper-soft: rgba(235, 83, 36, 0.13);
+  --copper-glow: rgba(255, 138, 99, 0.36);
+
+  --tin: #00978d;
+  --tin-hi: #00c4b8;
+  --signal: #00c4b8;
+  --ok: #4ad8a2;
+  --led: #ff5b4d;
+
+  --line: rgba(78, 114, 178, 0.32);
+  --line-strong: rgba(0, 196, 184, 0.45);
+  --chip: #08132d;
+  --chip-edge: #213766;
+  --chip-ink: #eff4fc;
+  --drill: rgba(78, 114, 178, 0.14);
+  --etch: rgba(0, 196, 184, 0.16);
+}
+
+/* SW-140 Cleanroom Light (Photolithography Mineral Sheet) */
+:root[data-theme='light'],
+:root[data-palette='cleanroom'] {
+  color-scheme: light;
+
+  --ground: #f4f6f8;
+  --elevated: #e9eef2;
+  --border: rgba(52, 69, 76, 0.22);
+  --ink: #111a20;
+  --accent-1: #b3621a;
+  --accent-2: #007190;
+
+  --mask: #f4f6f8;
+  --mask-raised: #e9eef2;
+  --mask-sunken: #e1e7ec;
+  --mask-deep: #d5dee5;
+  --mask-raised-hi: #ffffff;
+
+  --silk: #111a20;
+  --silk-dim: #34454c;
+  --silk-faint: #25343b;
+
+  --copper: #b3621a;
+  --copper-bright: #964c0c;
+  --copper-deep: #7a3e09;
+  --copper-soft: rgba(179, 98, 26, 0.08);
+  --copper-glow: rgba(243, 162, 87, 0.3);
+
+  --tin: #007190;
+  --tin-hi: #005b74;
+  --signal: #007190;
+  --ok: #1a7f52;
+  --led: #c8372d;
+
+  --line: rgba(52, 69, 76, 0.22);
+  --line-strong: rgba(52, 69, 76, 0.45);
+
+  --chip: #162028;
+  --chip-edge: #34454c;
+  --chip-ink: #eef2f5;
+
+  --bevel-hi: rgba(255, 255, 255, 0.85);
+  --bevel-lo: rgba(17, 26, 32, 0.08);
+  --drill: rgba(52, 69, 76, 0.08);
+  --etch: rgba(52, 69, 76, 0.12);
+  --plate-shadow: none;
 }

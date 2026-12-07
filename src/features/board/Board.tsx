@@ -99,18 +99,26 @@ export function Board() {
       aria-label="Study board: each chip is a subject; traces show the order to learn them in"
     >
       <defs>
-        <pattern id="tw-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.8" fill="var(--line)" />
+        <pattern id="tw-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 12 0 V 24 M 0 12 H 24" fill="none" stroke="var(--etch)" strokeWidth="0.75" />
+          <path d="M 10 12 H 14 M 12 10 V 14" fill="none" stroke="var(--line-strong)" strokeWidth="0.85" opacity="0.5" />
         </pattern>
+        <linearGradient id="tw-copper-edge" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="var(--copper-bright)" stopOpacity="0" />
+          <stop offset="0.22" stopColor="var(--copper)" stopOpacity="0.5" />
+          <stop offset="0.5" stopColor="var(--copper-bright)" stopOpacity="0.9" />
+          <stop offset="0.78" stopColor="var(--copper)" stopOpacity="0.5" />
+          <stop offset="1" stopColor="var(--copper-bright)" stopOpacity="0" />
+        </linearGradient>
         <linearGradient id="tw-gold" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#f6d58b" />
-          <stop offset="0.55" stopColor="#d1a24a" />
-          <stop offset="1" stopColor="#9c7428" />
+          <stop offset="0" stopColor="#ffbe7d" />
+          <stop offset="0.55" stopColor="#f3a257" />
+          <stop offset="1" stopColor="#9c5b1e" />
         </linearGradient>
         <radialGradient id="tw-solder" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.45" stopColor="var(--tin)" />
-          <stop offset="1" stopColor="#6f7a76" />
+          <stop offset="0" stopColor="#eef2f5" />
+          <stop offset="0.48" stopColor="var(--ok)" />
+          <stop offset="1" stopColor="#007190" />
         </radialGradient>
         <filter id="tw-glow" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="7" />
@@ -127,9 +135,10 @@ export function Board() {
         `}</style>
       </defs>
 
-      {/* board outline with rounded corners and mounting holes */}
-      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} rx="14" fill="var(--mask)" stroke="var(--line-strong)" />
-      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} rx="14" fill="url(#tw-grid)" />
+      {/* open transparent substrate with ultra-clean hairline datum boundary & registration mounts */}
+      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} fill="url(#tw-grid)" opacity="0.5" />
+      <rect x="1" y="1" width={BOARD.w - 2} height={BOARD.h - 60} fill="none" stroke="var(--line)" strokeWidth="1" />
+      <line x1="28" y1="1" x2={BOARD.w - 28} y2="1" stroke="url(#tw-copper-edge)" strokeWidth="1.25" aria-hidden />
       {[
         [22, 22],
         [BOARD.w - 22, 22],
@@ -137,8 +146,9 @@ export function Board() {
         [BOARD.w - 22, BOARD.h - 82],
       ].map(([x, y]) => (
         <g key={`${x}-${y}`} aria-hidden>
-          <circle cx={x} cy={y} r="9" fill="none" stroke="var(--copper)" strokeWidth="3" opacity="0.6" />
-          <circle cx={x} cy={y} r="5.5" fill="var(--mask-sunken)" />
+          <circle cx={x} cy={y} r="8.5" fill="none" stroke="var(--copper)" strokeWidth="1.25" opacity="0.55" />
+          <circle cx={x} cy={y} r="4" fill="none" stroke="var(--signal)" strokeWidth="1" opacity="0.7" />
+          <path d={`M ${x - 13} ${y} H ${x - 10} M ${x + 10} ${y} H ${x + 13} M ${x} ${y - 13} V ${y - 10} M ${x} ${y + 10} V ${y + 13}`} stroke="var(--copper-bright)" strokeWidth="0.9" opacity="0.55" />
         </g>
       ))}
       {/* fiducials */}
@@ -146,10 +156,13 @@ export function Board() {
         [60, 22],
         [BOARD.w - 60, 22],
       ].map(([x, y]) => (
-        <circle key={`f${x}`} cx={x} cy={y} r="4" fill="url(#tw-solder)" aria-hidden />
+        <g key={`f${x}`} aria-hidden>
+          <circle cx={x} cy={y} r="3.5" fill="url(#tw-solder)" />
+          <circle cx={x} cy={y} r="6.5" fill="none" stroke="var(--line-strong)" strokeWidth="0.75" opacity="0.6" />
+        </g>
       ))}
-      <text x={BOARD.w - 40} y={BOARD.h - 74} textAnchor="end" className="font-mono" fontSize="11" fill="var(--silk-dim)" aria-hidden>
-        tracewise rev 1 · your study board
+      <text x={BOARD.w - 40} y={BOARD.h - 74} textAnchor="end" className="font-mono" fontSize="11" letterSpacing="0.06em" fill="var(--silk-dim)" aria-hidden>
+        TRACEWISE REV 3.0 · SW-140 SILICON SCHEMATIC
       </text>
 
       {/* traces */}
@@ -226,9 +239,9 @@ export function Board() {
         />
       ))}
 
-      {/* gold-finger edge connector */}
+      {/* silicon copper edge connector */}
       <g>
-        <path d={`M${fingers[0].x - 30} ${BOARD.h - 59} V${BOARD.h - 4} H${fingers[2].x + fingers[2].w + 30} V${BOARD.h - 59}`} fill="var(--mask)" stroke="var(--line-strong)" />
+        <path d={`M${fingers[0].x - 30} ${BOARD.h - 59} V${BOARD.h - 4} H${fingers[2].x + fingers[2].w + 30} V${BOARD.h - 59}`} fill="none" stroke="var(--line)" />
         {fingers.map((f) => (
           <g
             key={f.id}
@@ -241,12 +254,12 @@ export function Board() {
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), navigate(f.href))}
           >
             {Array.from({ length: 14 }, (_, i) => (
-              <rect key={i} x={f.x + 4 + i * 16} y={BOARD.h - 46} width="10" height="38" rx="1.5" fill="url(#tw-gold)" opacity="0.92" />
+              <rect key={i} x={f.x + 4 + i * 16} y={BOARD.h - 46} width="10" height="38" rx="1" fill="url(#tw-gold)" opacity="0.92" />
             ))}
             <text x={f.x + f.w / 2} y={BOARD.h - 68} textAnchor="middle" fontSize="14" fill="var(--silk)" className="font-display" fontWeight="650">
               {f.title}
             </text>
-            <rect className="ring" x={f.x - 4} y={BOARD.h - 70} width={f.w + 4} height="66" rx="4" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
+            <rect className="ring" x={f.x - 4} y={BOARD.h - 70} width={f.w + 4} height="66" rx="3" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
           </g>
         ))}
       </g>
@@ -323,26 +336,27 @@ function Chip({
         </g>
       )}
       {/* package body */}
-      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="3" fill="var(--chip)" stroke="var(--chip-edge)" />
-      <rect x={c.x + 1.5} y={c.y + 1.5} width={c.w - 3} height={c.h - 3} rx="2" fill="none" stroke="rgba(255,255,255,.06)" />
+      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="2" fill="var(--chip)" stroke="var(--chip-edge)" />
+      <rect x={c.x + 1.5} y={c.y + 1.5} width={c.w - 3} height={c.h - 3} rx="1.5" fill="none" stroke="var(--bevel-hi)" />
+      <line x1={c.x + 10} y1={c.y + 1} x2={c.x + c.w - 10} y2={c.y + 1} stroke="var(--copper-bright)" strokeOpacity="0.34" strokeWidth="1" />
       {/* pin-1 dot */}
-      <circle cx={c.x + 12} cy={c.y + 12} r="3.5" fill="var(--mask-sunken)" stroke="rgba(255,255,255,.08)" />
+      <circle cx={c.x + 12} cy={c.y + 12} r="3.5" fill="var(--mask-sunken)" stroke="var(--signal)" strokeOpacity="0.55" />
       {/* silkscreen refdes outside the package */}
-      <text x={c.x} y={c.y - (c.kind === 'qfp' ? 15 : 14)} fontSize="11.5" fill="var(--silk-dim)" className="font-mono">
+      <text x={c.x} y={c.y - (c.kind === 'qfp' ? 15 : 14)} fontSize="11.5" fill="var(--silk-dim)" className="tnum font-mono">
         {c.ref}
       </text>
       {/* laser-etched marking on the package */}
       <text x={c.x + 18} y={c.y + (big ? 52 : c.h / 2 + 2)} fontSize={big ? 30 : 19} fill="var(--chip-ink)" className="font-display" fontWeight="760" style={{ fontStretch: '78%' }}>
         {c.title}
       </text>
-      <text x={c.x + 18} y={c.y + (big ? 74 : c.h / 2 + 22)} fontSize="12" fill="var(--chip-ink)" opacity="0.55" className="font-mono">
+      <text x={c.x + 18} y={c.y + (big ? 74 : c.h / 2 + 22)} fontSize="12" fill="var(--chip-ink)" opacity="0.6" className="tnum font-mono">
         {total ? `${pct}% soldered` : 'not loaded yet'}
       </text>
       {big && <ChipDetail chip={c} />}
       {litAt !== null && (
         <rect key={`edge-${litKey}`} className="tw-wake" style={{ animationDelay: `${litAt}s` }} x={c.x + 0.75} y={c.y + 0.75} width={c.w - 1.5} height={c.h - 1.5} rx="3" fill="none" stroke="var(--copper-bright)" strokeWidth="1.5" aria-hidden />
       )}
-      <rect className="ring" x={c.x - 14} y={c.y - 14} width={c.w + 28} height={c.h + 28} rx="6" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
+      <rect className="ring" x={c.x - 14} y={c.y - 14} width={c.w + 28} height={c.h + 28} rx="4" fill="none" stroke="var(--copper-bright)" strokeWidth="2" opacity="0" />
     </g>
   )
 }

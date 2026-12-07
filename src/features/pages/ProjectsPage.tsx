@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/ui/page'
 import { distros, languages, roadmaps, tracks } from '@/content'
 import type { Level, ProjectIdea } from '@/content/schema'
 import { ProjectList } from '@/features/curriculum/Projects'
+import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { cn } from '@/lib/utils'
 
 type Source = { scope: string; title: string; kind: string; projects: ProjectIdea[] }
@@ -28,36 +29,81 @@ export default function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <PageHeader title="Projects" lede={`${total} project ideas, from weekend builds to portfolio pieces. Pick something one step past what feels comfortable.`} />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div role="group" aria-label="Source" className="flex flex-wrap gap-1">
+      <PageHeader
+        code="DIE // BUILD LEDGER"
+        title="Projects"
+        lede={`${total} project ideas, from weekend builds to portfolio pieces. Pick something one step past what feels comfortable.`}
+      />
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-line">
+        <fieldset className="m-0 flex flex-wrap items-center gap-x-5 gap-y-1 border-0 p-0">
+          <legend className="sr-only">Source</legend>
+          <span aria-hidden className="pb-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-silk-dim/80">Source</span>
           {['Track', 'Language', 'Roadmap', 'Linux'].map((k) => (
-            <button key={k} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); setSrc('') }} className={cn('rounded-[4px] px-3 py-1 text-sm', kind === k ? 'bg-copper text-mask' : 'text-silk-dim hover:text-silk')}>
+            <button
+              key={k}
+              type="button"
+              aria-pressed={kind === k}
+              onClick={() => { setKind(k); setSrc('') }}
+              className={cn(
+                '-mb-px border-b-2 pb-2.5 pt-1 text-[14.5px] transition-colors',
+                kind === k
+                  ? 'border-copper font-medium text-silk'
+                  : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+              )}
+            >
               {k === 'Track' ? 'Tracks' : k === 'Linux' ? 'Linux distros' : `${k}s`}
             </button>
           ))}
-        </div>
-        <div role="group" aria-label="Level" className="flex flex-wrap gap-1">
+        </fieldset>
+        <fieldset className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 border-0 p-0">
+          <legend className="sr-only">Level</legend>
+          <span aria-hidden className="pb-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-silk-dim/80">Level</span>
           {(['all', 'foundation', 'core', 'advanced', 'expert'] as const).map((l) => (
-            <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)} className={cn('rounded-[4px] border px-3 py-1 text-sm capitalize', level === l ? 'border-copper text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}>
+            <button
+              key={l}
+              type="button"
+              aria-pressed={level === l}
+              onClick={() => setLevel(l)}
+              className={cn(
+                '-mb-px border-b-2 pb-2.5 pt-1 text-[14px] capitalize transition-colors',
+                level === l
+                  ? 'border-copper font-medium text-copper-bright'
+                  : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+              )}
+            >
               {l === 'all' ? 'Any level' : l}
             </button>
           ))}
-        </div>
+        </fieldset>
       </div>
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <ul className="flex flex-wrap gap-1 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto lg:border-l lg:border-line lg:pl-2">
-          {visible.map((s) => (
-            <li key={s.scope}>
-              <button type="button" aria-pressed={current?.scope === s.scope} onClick={() => setSrc(s.scope)} className={cn('relative w-full rounded-[3px] px-2.5 py-1 text-left text-[15px]', current?.scope === s.scope ? 'bg-mask-raised text-silk before:absolute before:-left-2.5 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:rounded-full before:bg-copper' : 'text-silk-dim hover:text-silk')}>
-                {s.title} <span className="text-silk-dim">({s.projects.length})</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[232px_minmax(0,1fr)]">
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <LithoFiducial code={`INDEX // ${kind.toUpperCase()}`} className="mb-3" />
+          <ul className="-mx-4 flex gap-3 overflow-x-auto border-b border-line px-4 lg:mx-0 lg:max-h-[72vh] lg:flex-col lg:gap-0 lg:overflow-x-visible lg:overflow-y-auto lg:border-b-0 lg:px-0">
+            {visible.map((s) => (
+              <li key={s.scope} className="shrink-0">
+                <button
+                  type="button"
+                  aria-pressed={current?.scope === s.scope}
+                  onClick={() => setSrc(s.scope)}
+                  className={cn(
+                    '-mb-px flex w-full items-baseline justify-between gap-3 whitespace-nowrap border-b-2 px-1 py-2 text-left text-[14.5px] transition-colors lg:mb-0 lg:whitespace-normal lg:border-b-0 lg:border-l-2 lg:px-3 lg:py-1.5',
+                    current?.scope === s.scope
+                      ? 'border-copper font-medium text-silk lg:border-copper'
+                      : 'border-transparent text-silk-dim hover:text-silk lg:border-line lg:hover:border-line-strong',
+                  )}
+                >
+                  <span>{s.title}</span>
+                  <span className="tnum font-mono text-[11.5px] text-silk-dim">{s.projects.length}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
         <div className="min-w-0">
           {current ? (
             <>
+              <LithoFiducial code={`BUILD // ${current.kind.toUpperCase()} · ${level.toUpperCase()}`} className="mb-2" />
               <SectionRule title={current.title} note={filtered.length + ' projects'} />
               <ProjectList scope={current.scope} projects={filtered} />
             </>

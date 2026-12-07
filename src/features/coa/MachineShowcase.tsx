@@ -2,6 +2,7 @@ import { ArrowRight, Boxes, Orbit } from 'lucide-react'
 import { Link } from 'react-router'
 import { BoardPanel, SectionRule } from '@/components/ui/board'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { SceneSlot } from './SceneSlot'
 
 interface ExplainScene {
@@ -115,83 +116,118 @@ const EXPLAINERS: readonly ExplainScene[] = [
 export function MachineShowcase() {
   return (
     <section aria-labelledby="machine-showcase-title" className="mt-10">
+      <div className="mb-2 flex items-center justify-between gap-4">
+        <LithoFiducial code="COA // WALKTHROUGH DECK" />
+        <span className="tnum hidden font-mono text-[10.5px] uppercase tracking-[0.14em] text-silk-dim sm:inline">
+          01 — 06 INTERACTIVE SCENES
+        </span>
+      </div>
       <SectionRule
         id="machine-showcase-title"
         title="How the machine works"
         note="Six 3D walkthroughs · pick a question"
       />
-      <BoardPanel className="p-3 md:p-4">
-        <Tabs defaultValue={EXPLAINERS[0].id} orientation="vertical" className="grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <BoardPanel className="py-5 md:py-6">
+        <Tabs defaultValue={EXPLAINERS[0].id} orientation="vertical" className="grid min-w-0 gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <TabsList
             aria-label="3D machine walkthroughs"
-            className="flex h-auto flex-row gap-1.5 overflow-x-auto border-b-0 pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+            className="flex h-auto min-w-0 flex-row gap-1 overflow-x-auto border-b border-line pb-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-b-0 lg:border-r lg:border-line lg:pr-5"
           >
-            {EXPLAINERS.map((e) => (
+            {EXPLAINERS.map((e, idx) => (
               <TabsTrigger
                 key={e.id}
                 value={e.id}
-                className="group mb-0 shrink-0 rounded-[4px] border border-line bg-mask-sunken px-3 py-2 text-left text-silk-dim data-[state=active]:border-copper data-[state=active]:bg-mask-raised data-[state=active]:text-silk lg:w-full"
+                className="group mb-0 flex min-w-0 shrink-0 flex-col items-start whitespace-normal break-words border-0 border-b-2 border-b-transparent px-3 py-2.5 text-left font-body tracking-normal text-silk-dim transition-colors hover:bg-mask-raised/35 hover:text-silk data-[state=active]:border-transparent data-[state=active]:border-b-copper data-[state=active]:bg-mask-raised/45 data-[state=active]:text-silk lg:w-full lg:shrink lg:border-b lg:border-b-line lg:border-l-2 lg:border-l-transparent lg:px-3.5 lg:py-3.5 lg:last:border-b-0 lg:data-[state=active]:border-b-line lg:data-[state=active]:border-l-copper"
               >
-                <span className="block text-[14.5px] font-semibold">{e.tab}</span>
-                <span className="hidden text-[12.5px] text-silk-dim lg:block">{e.question}</span>
+                <span className="flex w-full min-w-0 items-baseline gap-2.5">
+                  <span className="tnum shrink-0 font-mono text-[11px] font-medium tracking-[0.08em] text-copper/80 group-data-[state=active]:text-copper">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="min-w-0 font-display text-[15px] font-[700] leading-snug tracking-[-0.01em] text-current">
+                    {e.tab}
+                  </span>
+                </span>
+                <span className="mt-1 hidden w-full min-w-0 break-words pl-[26px] text-[12.5px] leading-snug text-silk-dim lg:block">
+                  {e.question}
+                </span>
               </TabsTrigger>
             ))}
           </TabsList>
 
-          {EXPLAINERS.map((e) => (
+          {EXPLAINERS.map((e, idx) => (
             <TabsContent key={e.id} value={e.id} className="min-w-0">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="max-w-[62ch]">
-                  <h3 className="font-display text-[clamp(1.25rem,2.2vw,1.6rem)] font-[720] [font-stretch:86%]">{e.question}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-silk-dim">{e.blurb}</p>
+              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 border-b border-line pb-4">
+                <div className="min-w-0 max-w-[60ch]">
+                  <LithoFiducial
+                    code={`SCENE ${String(idx + 1).padStart(2, '0')} // ${e.scene.toUpperCase()}`}
+                    className="mb-2"
+                  />
+                  <h3 className="font-display text-[clamp(1.25rem,2.2vw,1.6rem)] font-[720] [font-stretch:86%]">
+                    {e.question}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-silk-dim">{e.blurb}</p>
                 </div>
-                <div className="flex shrink-0 flex-wrap gap-1.5">
+                <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 pt-1">
                   {e.board && (
                     <Link
                       to={`/coa/explore?journey=${e.board}`}
-                      className="inline-flex items-center gap-1.5 rounded-[4px] border border-line px-2.5 py-1.5 text-[13.5px] text-silk-dim transition-colors hover:border-copper hover:text-copper-bright"
+                      className="ta-track-breathe inline-flex items-center gap-1.5 border-b border-line-strong pb-1 text-[13.5px] text-silk-dim transition-colors hover:border-copper hover:text-copper-bright"
                     >
-                      <Orbit aria-hidden className="size-3.5" />
+                      <Orbit aria-hidden className="size-3.5 text-copper" />
                       Watch on the board
                     </Link>
                   )}
                   <Link
                     to={e.chapter.to}
-                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-line px-2.5 py-1.5 text-[13.5px] text-silk transition-colors hover:border-copper hover:text-copper-bright"
+                    className="ta-track-breathe inline-flex items-center gap-1.5 border-b border-copper/70 pb-1 text-[13.5px] font-medium text-silk transition-colors hover:border-copper-bright hover:text-copper-bright"
                   >
-                    Go deeper <ArrowRight aria-hidden className="size-3.5" />
+                    Go deeper <ArrowRight aria-hidden className="size-3.5 text-copper" />
                   </Link>
                 </div>
               </div>
 
-              <div className="mt-3">
+              <div className="mt-4">
                 <SceneSlot id={e.scene} compact />
               </div>
 
-              <ul className="mt-3 grid gap-1.5 sm:grid-cols-3">
-                {e.notes.map((n) => (
-                  <li key={n} className="flex items-start gap-2 rounded-[4px] border border-line/70 bg-mask-sunken/60 px-2.5 py-2 text-[13px] leading-snug text-silk-dim">
-                    <span aria-hidden className="mt-1 size-1.5 shrink-0 rounded-full bg-copper" />
-                    {n}
+              <ul className="mt-4 grid border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
+                {e.notes.map((n, noteIdx) => (
+                  <li
+                    key={n}
+                    className="flex items-start gap-2.5 border-b border-line py-3 text-[13px] leading-snug text-silk-dim sm:border-b-0 sm:px-3.5 sm:first:pl-0 sm:last:pr-0"
+                  >
+                    <span
+                      aria-hidden
+                      className="tnum mt-0.5 shrink-0 font-mono text-[10.5px] tracking-[0.06em] text-copper"
+                    >
+                      {String(noteIdx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{n}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[12.5px] text-silk-dim">{e.chapter.label}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-silk-dim/80">
+                  Chapter reference
+                </span>
+                <p className="text-[13px] text-silk-dim">{e.chapter.label}</p>
+              </div>
             </TabsContent>
           ))}
         </Tabs>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <p className="flex items-center gap-2 text-[13.5px] text-silk-dim">
             <Boxes aria-hidden className="size-4 text-copper" />
             Every scene is a real geometry model, not a video.
           </p>
           <Link
             to="/coa/explore"
-            className="inline-flex items-center gap-2 rounded-[4px] border border-line-strong px-3 py-1.5 text-[13.5px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
+            className="ta-track-breathe inline-flex items-center gap-2 border-b border-line-strong pb-1 text-[13.5px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
           >
             <Orbit aria-hidden className="size-4 text-copper" />
             Orbit the whole board
+            <ArrowRight aria-hidden className="size-3.5 text-copper" />
           </Link>
         </div>
       </BoardPanel>

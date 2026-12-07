@@ -11,15 +11,15 @@
 .coa-layout { display: grid; gap: clamp(1.25rem, 5vw, 4rem); grid-template-columns: minmax(0, 2.25fr) minmax(14rem, 1fr); align-items: start; }
 .coa-rail { margin: 1.5rem 0 0 .4rem; padding: 0; list-style: none; border-inline-start: 1px solid var(--copper); }
 .coa-rail li { position: relative; padding: 0 0 1.65rem 1.6rem; }
-.coa-rail li::before { content: ''; position: absolute; top: .45rem; left: -.37rem; width: .68rem; height: .68rem; background: var(--mask); border: 2px solid var(--copper); border-radius: 50%; }
-.coa-rail li[data-done=true]::before { background: var(--tin); border-color: var(--tin); }
+.coa-rail li::before { content: ''; position: absolute; top: .5rem; left: -.34rem; width: .6rem; height: .6rem; background: var(--mask); border: 1.5px solid var(--copper-bright); border-radius: 1px; transform: rotate(45deg); }
+.coa-rail li[data-done=true]::before { background: var(--ok); border-color: var(--ok); }
 .coa-rail a { display: block; text-decoration: none; }
 .coa-rail a:hover h3 { text-decoration: underline; text-decoration-color: var(--copper); }
 .coa-count,.coa-rail p,.coa-instruments p { font-size: .92rem; color: var(--silk-dim); }
 .coa-count span { padding-inline: .2rem; }
 .coa-rail h3 { margin: .3rem 0; }
 
-.coa-instruments { background: var(--mask-raised); border: 1px solid var(--line); border-radius: 6px; padding: 1.15rem 1.35rem; margin-top: 1.5rem; }
+.coa-instruments { background: var(--mask-raised); border: 1px solid var(--line); border-radius: 3px; padding: 1.15rem 1.35rem; margin-top: 1.5rem; }
 .coa-instruments h2:first-child { margin-top: 0; }
 .coa-instruments a { display: block; padding: .56rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .coa-instruments a:hover,.coa-instruments a[aria-current] { text-decoration: underline; text-decoration-color: var(--copper); }
@@ -54,19 +54,20 @@
 .coa-fields textarea { resize: vertical; line-height: 1.4; }
 .coa-output { min-width: 0; }
 
-/* PCB substrate grid & corner mounting vias */
+/* Architectural grid & crystalline corner ticks */
 .coa-board {
-  background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 .coa-corner-via {
   position: absolute;
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--copper);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  border: 1px solid var(--copper-bright);
   background: var(--mask-sunken);
-  opacity: .55;
+  opacity: .6;
   pointer-events: none;
   z-index: 2;
 }

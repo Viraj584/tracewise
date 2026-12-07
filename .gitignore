@@ -3,3 +3,5 @@ dist
 .design-skills
 tasks/logs/
 .vercel
+.aider*
+.one-brain/

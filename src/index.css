@@ -2,6 +2,8 @@
 @import './styles/tokens.css';
 
 @theme inline {
+  --color-ground: var(--ground);
+  --color-elevated: var(--elevated);
   --color-mask: var(--mask);
   --color-mask-raised: var(--mask-raised);
   --color-mask-sunken: var(--mask-sunken);
@@ -11,6 +13,7 @@
   --color-copper: var(--copper);
   --color-copper-bright: var(--copper-bright);
   --color-tin: var(--tin);
+  --color-signal: var(--signal);
   --color-led: var(--led);
   --color-ok: var(--ok);
   --color-line: var(--line);
@@ -24,23 +27,34 @@
 }
 
 @layer base {
-  html { background: var(--mask); color: var(--silk); }
+  html {
+    background: var(--mask);
+    color: var(--silk);
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     font-family: var(--font-body);
     font-size: 17px;
     line-height: 1.6;
     background-color: var(--mask);
-    /* Substrate: a copper pour bleeding in from the top edge, then the drill grid. */
+    /* Open machined substrate: quiet top copper ambiance + ultra-faint lithography grid (no sticky-breaking overflow!) */
     background-image:
-      radial-gradient(1200px 520px at 50% -14%, var(--copper-soft), transparent 68%),
-      radial-gradient(circle at 1px 1px, var(--drill) 1px, transparent 0);
-    background-size: auto, 22px 22px;
-    background-attachment: fixed;
+      radial-gradient(980px 420px at 68% -8%, var(--copper-soft), transparent 70%),
+      linear-gradient(to right, var(--drill) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--drill) 1px, transparent 1px);
+    background-size: auto, 80px 80px, 80px 80px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
   p { text-wrap: pretty; }
   ::selection { background: var(--copper); color: var(--mask); }
   :focus-visible { outline: 2px solid var(--copper-bright); outline-offset: 2px; border-radius: 2px; }
@@ -49,42 +63,129 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Copper current pulse along a trace (board, roadmaps) */
+/* Signal flow pulse along schematic traces (Board, Roadmaps) */
 @keyframes tw-flow { to { stroke-dashoffset: -96; } }
-.tw-pulse { stroke-dasharray: 10 86; animation: tw-flow 1.1s linear infinite; }
+.tw-pulse { stroke-dasharray: 10 86; animation: tw-flow 1.15s linear infinite; }
 .tw-pulse-slow { stroke-dasharray: 6 140; animation: tw-flow 3.2s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .tw-pulse, .tw-pulse-slow { animation: none; stroke-dasharray: none; opacity: .5 } }
+@media (prefers-reduced-motion: reduce) {
+  .tw-pulse, .tw-pulse-slow { animation: none; stroke-dasharray: none; opacity: 0.55; }
+}
 
-/* --- Fabrication surfaces ------------------------------------------------ */
-/* A raised board panel: lit top bevel, dark bottom bevel, one soft cast shadow. */
+/* --- Open-Air Architectural Datum Rules (Zero-Box System) ---------------- */
 .board-panel {
-  background: linear-gradient(180deg, var(--mask-raised-hi), var(--mask-raised));
-  box-shadow: var(--plate-shadow);
-}
-/* The drill grid etched into the top of a panel, fading before it reaches the text. */
-.board-drill {
-  background-image: radial-gradient(circle at 1px 1px, var(--drill) 1px, transparent 0);
-  background-size: 16px 16px;
-  -webkit-mask-image: linear-gradient(180deg, black 0%, transparent 92%);
-  mask-image: linear-gradient(180deg, black 0%, transparent 92%);
-}
-/* Sparse 45-degree hatch, the way a copper pour is drawn on a fab layer. */
-.board-hatch {
-  background-image: repeating-linear-gradient(45deg, var(--etch) 0 1px, transparent 1px 8px);
-  opacity: 0.55;
-}
-/* A bus: bright copper in the middle, dimming out at both edges. */
-.copper-bus {
-  background: linear-gradient(90deg, transparent, var(--copper-glow) 12%, var(--copper) 50%, var(--copper-glow) 88%, transparent);
+  background: transparent;
+  box-shadow: none;
 }
 
-/* Navigation is an action, so a page may enter; it is the only page-level motion. */
-@keyframes tw-page-in { from { opacity: 0; transform: translateY(5px); } }
-.tw-page-in { animation: tw-page-in 0.3s var(--ease-out) both; }
+.board-drill {
+  display: none;
+}
+
+.board-hatch {
+  background-image: repeating-linear-gradient(45deg, var(--etch) 0 1px, transparent 1px 10px);
+  opacity: 0.45;
+}
+
+.copper-bus,
+.glacial-bus {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--copper-glow) 18%,
+    var(--copper) 50%,
+    var(--copper-glow) 82%,
+    transparent
+  );
+}
+
+/* Unboxed hairline signal row — zero 4-sided card box, clean horizontal sweep on hover */
+.signal-row,
+.igloo-card {
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  transition: background-color 160ms var(--ease-out-micro), border-color 160ms var(--ease-out-micro);
+}
+@media (hover: hover) {
+  .signal-row:hover,
+  .igloo-card:hover {
+    border-bottom-color: var(--copper);
+    background: color-mix(in oklab, var(--mask-raised) 52%, transparent);
+  }
+}
+
+/* Tabular telemetry helper */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Opacity-only route settle — NEVER uses transform so position: sticky always works reliably! */
+@keyframes tw-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.tw-page-in { animation: tw-page-in 0.24s var(--ease-out-ui) backwards; }
 @media (prefers-reduced-motion: reduce) { .tw-page-in { animation: none; } }
 
-html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+/* TA-27 subtle kinetic tracking breathe on unboxed primary links/actions */
+.ta-track-breathe {
+  transition: letter-spacing 220ms var(--ease-out-ui), color 180ms var(--ease-out-micro);
+}
+@media (hover: hover) {
+  .ta-track-breathe:hover { letter-spacing: 0.04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta-track-breathe:hover { letter-spacing: inherit; }
+}
 
+/* Subtle layer enter transition (TA-11) */
+@keyframes tw-layer-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tw-layer-enter { animation: tw-layer-enter 320ms var(--ease-out-ui) backwards; }
+@media (prefers-reduced-motion: reduce) { .tw-layer-enter { animation: none; } }
+
+/* MD-06 Silicon Shutter: 220ms directional lithography scanline on route dive (zero sticky side effects) */
+@keyframes silicon-shutter-sweep {
+  0% { transform: scaleX(0); transform-origin: left center; opacity: 0.95; }
+  58% { transform: scaleX(1); transform-origin: left center; opacity: 0.95; }
+  100% { transform: scaleX(0); transform-origin: right center; opacity: 0; }
+}
+.silicon-shutter {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--signal) 22%,
+    var(--copper-bright) 68%,
+    var(--copper) 100%
+  );
+  animation: silicon-shutter-sweep 240ms var(--ease-out-ui) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .silicon-shutter { animation: none; opacity: 0; }
+}
+
+/* Subtle dark-mode atmospheric edge vignette & micro-grain framing over the 3D processor stage */
+.silicon-vignette {
+  background:
+    radial-gradient(ellipse 78% 72% at 58% 50%, transparent 46%, color-mix(in oklab, var(--mask) 76%, transparent) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 2px,
+      color-mix(in oklab, var(--silk) 2.2%, transparent) 2px 3px
+    );
+}
+@media (prefers-reduced-motion: reduce) {
+  .silicon-vignette { display: none; }
+}
+
+html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }

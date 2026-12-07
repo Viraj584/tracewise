@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
 import { languages, lessonCount } from '@/content'
 import type { Language, LanguageFamily } from '@/content/schema'
+import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { PinMeter } from './catalog-ui'
@@ -67,29 +68,49 @@ export default function LanguagesPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader
+        code="DIE // LANGUAGE ATLAS"
         title="Languages"
         lede={`${languages.length} languages, each taken from a first program to expert-level internals, with projects to build at every stage.`}
       />
 
       {!query && (
         <section aria-labelledby="start-here" className="mb-14">
-          <h2 id="start-here" className="mb-4 text-sm text-silk-dim">
-            Not sure where to begin? Start with one of these.
-          </h2>
-          <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            {START_HERE.map(({ id, why }) => {
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="start-here" className="text-sm text-silk-dim">
+              Not sure where to begin? Start with one of these.
+            </h2>
+            <LithoFiducial code="ENTRY // 04 RECOMMENDED" />
+          </div>
+          <ul className="grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
+            {START_HERE.map(({ id, why }, idx) => {
               const l = byId.get(id)
               if (!l) return null
               return (
-                <li key={id}>
+                <li
+                  key={id}
+                  className={cn(
+                    'sm:border-line',
+                    idx < 2 && 'sm:border-b xl:border-b-0',
+                    idx % 2 === 0 && 'sm:border-r xl:border-r-0',
+                  )}
+                >
                   <Link
                     to={`/languages/${id}`}
-                    className="group relative flex h-full items-center gap-3 rounded-[6px] border border-line-strong bg-mask-raised p-3 sm:gap-4 sm:p-4 transition-colors hover:border-copper"
+                    className="group relative flex h-full items-center gap-4 px-3 py-5 transition-colors hover:bg-mask-raised/45 sm:px-5"
                   >
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 -top-px h-[2px] origin-left scale-x-0 bg-copper transition-transform duration-300 group-hover:scale-x-100"
+                    />
                     <Chip label={code(l)} size="lg" />
                     <span className="min-w-0">
-                      <span className="block font-display text-[20px] sm:text-[24px] font-[740] leading-tight [font-stretch:82%] group-hover:text-copper-bright">{l.name}</span>
-                      <span className="hidden text-[14px] text-silk-dim sm:block">{why}</span>
+                      <span className="tnum block font-mono text-[10.5px] uppercase tracking-[0.12em] text-copper/80">
+                        0{idx + 1} // {l.year}
+                      </span>
+                      <span className="mt-0.5 block font-display text-[21px] font-[740] leading-tight [font-stretch:82%] transition-colors group-hover:text-copper-bright sm:text-[23px]">
+                        {l.name}
+                      </span>
+                      <span className="mt-1 block text-[13.5px] leading-snug text-silk-dim">{why}</span>
                     </span>
                   </Link>
                 </li>
@@ -102,30 +123,32 @@ export default function LanguagesPage() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[208px_minmax(0,1fr)]">
         {/* family index: sticky rail on desktop, scrollable strip on mobile */}
         <nav aria-label="Language families" className="min-w-0 lg:sticky lg:top-20 lg:self-start">
-          <label className="relative mb-4 block">
+          <label className="relative mb-5 block">
             <span className="sr-only">Filter languages</span>
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" aria-hidden />
+            <Search className="pointer-events-none absolute left-0.5 top-1/2 size-4 -translate-y-1/2 text-silk-dim" aria-hidden />
             <input
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Filter by name or use"
-              className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-3 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+              className="w-full rounded-none border-0 border-b border-line-strong bg-transparent py-2 pl-7 pr-2 text-[15px] text-silk placeholder:text-silk-dim focus:border-copper focus:outline-none"
             />
           </label>
-          <ol className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:block lg:overflow-visible lg:px-0">
+          <ol className="-mx-4 flex gap-3 overflow-x-auto border-b border-line px-4 lg:mx-0 lg:block lg:gap-0 lg:overflow-visible lg:border-b-0 lg:px-0">
             {groups.map((g) => (
               <li key={g.id} className="shrink-0">
                 <a
                   href={`#fam-${g.id}`}
                   aria-current={active === `fam-${g.id}` ? 'location' : undefined}
                   className={cn(
-                    'flex items-center justify-between gap-3 whitespace-nowrap rounded-[4px] px-3 py-1.5 text-[15px] transition-colors lg:border-l-2 lg:rounded-none',
-                    active === `fam-${g.id}` ? 'bg-mask-raised text-silk lg:border-copper lg:bg-transparent' : 'text-silk-dim hover:text-silk lg:border-line',
+                    '-mb-px flex items-center justify-between gap-3 whitespace-nowrap border-b-2 px-1 py-2 text-[14.5px] transition-colors lg:mb-0 lg:border-b-0 lg:border-l-2 lg:px-3 lg:py-1.5',
+                    active === `fam-${g.id}`
+                      ? 'border-copper font-medium text-silk lg:border-copper'
+                      : 'border-transparent text-silk-dim hover:text-silk lg:border-line lg:hover:border-line-strong',
                   )}
                 >
                   {g.label}
-                  <span className="font-mono text-[12px] text-silk-dim">{g.items.length}</span>
+                  <span className="tnum font-mono text-[11.5px] text-silk-dim">{g.items.length}</span>
                 </a>
               </li>
             ))}
@@ -138,23 +161,31 @@ export default function LanguagesPage() {
               {shown ? `${shown} language${shown === 1 ? '' : 's'} match “${q.trim()}”.` : `Nothing matches “${q.trim()}”. Try a use like “games” or “embedded”.`}
             </p>
           )}
-          {groups.map((g) => (
+          {groups.map((g, gIdx) => (
             <section key={g.id} id={`fam-${g.id}`} aria-labelledby={`fam-${g.id}-h`} className="mb-14 scroll-mt-24">
-              <header className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line-strong pb-3">
-                <h2 id={`fam-${g.id}-h`} className="font-display text-[30px] font-[750] tracking-[-0.01em] [font-stretch:80%]">
-                  {g.label}
-                </h2>
-                <p className="text-[15px] text-silk-dim">{g.blurb}</p>
+              <header className="mb-2 border-b border-line-strong pb-3">
+                <div className="mb-1.5 flex items-center justify-between gap-4">
+                  <LithoFiducial code={`FAM ${String(gIdx + 1).padStart(2, '0')} // ${g.id.toUpperCase()}`} />
+                  <span className="tnum font-mono text-[11px] uppercase tracking-[0.12em] text-silk-dim">
+                    {g.items.length} {g.items.length === 1 ? 'lang' : 'langs'}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h2 id={`fam-${g.id}-h`} className="font-display text-[30px] font-[750] tracking-[-0.01em] [font-stretch:80%]">
+                    {g.label}
+                  </h2>
+                  <p className="text-[15px] text-silk-dim">{g.blurb}</p>
+                </div>
               </header>
               <ul className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 md:gap-x-8">
                 {g.items.map((l) => (
                   <li key={l.id} className="border-b border-line">
-                    <Link to={`/languages/${l.id}`} className="group -mx-2 flex items-center gap-4 rounded-[4px] px-2 py-3.5 transition-colors hover:bg-mask-raised">
+                    <Link to={`/languages/${l.id}`} className="group flex items-center gap-4 px-1.5 py-3.5 transition-colors hover:bg-mask-raised/45">
                       <Chip label={code(l)} />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-2.5">
-                          <span className="font-display text-[20px] font-[720] leading-tight [font-stretch:84%] group-hover:text-copper-bright">{l.name}</span>
-                          <span className="font-mono text-[12px] text-silk-dim">{l.year}</span>
+                          <span className="font-display text-[20px] font-[720] leading-tight [font-stretch:84%] transition-colors group-hover:text-copper-bright">{l.name}</span>
+                          <span className="tnum font-mono text-[12px] text-silk-dim">{l.year}</span>
                         </span>
                         <span className="mt-0.5 block truncate text-[14px] text-silk-dim" title={l.tagline}>
                           {l.tagline}
@@ -181,19 +212,21 @@ function Chip({ label, size = 'md' }: { label: string; size?: 'md' | 'lg' }) {
       <span className="absolute inset-x-1.5 inset-y-0 flex flex-col justify-evenly">
         {[0, 1, 2].map((i) => (
           <span key={i} className="flex justify-between">
-            <span className="-ml-1.5 h-[3px] w-1.5 bg-copper/70" />
-            <span className="-mr-1.5 h-[3px] w-1.5 bg-copper/70" />
+            <span className="-ml-1.5 h-[2.5px] w-1.5 bg-copper/60 transition-colors group-hover:bg-copper" />
+            <span className="-mr-1.5 h-[2.5px] w-1.5 bg-copper/60 transition-colors group-hover:bg-copper" />
           </span>
         ))}
       </span>
       <span
         className={cn(
-          'relative grid place-items-center rounded-[3px] border border-chip-edge bg-chip font-mono font-semibold text-chip-ink transition-colors group-hover:border-copper',
+          'relative grid place-items-center overflow-hidden rounded-[2px] border border-chip-edge bg-chip font-mono font-semibold text-chip-ink transition-colors group-hover:border-copper',
           lg ? 'h-14 w-11 text-[15px]' : 'h-11 w-9 text-[12.5px]',
         )}
       >
-        {label}
-        <span className="absolute left-1 top-1 size-1 rounded-full bg-mask-sunken" />
+        <span className="board-hatch pointer-events-none absolute inset-0" />
+        <span className="relative z-[1]">{label}</span>
+        <span className="absolute left-1 top-1 size-1 rounded-full bg-signal/70 transition-colors group-hover:bg-copper" />
+        <span className="absolute bottom-0.5 right-0.5 size-1.5 border-b border-r border-copper/50 transition-colors group-hover:border-copper" />
       </span>
     </span>
   )

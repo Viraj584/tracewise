@@ -16,6 +16,7 @@ import { useGuide } from '@/content/guides'
 import { layoutRoadmap, NH, NW } from './roadmap-layout'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
+import { DatumRule, LithoFiducial, WaferCornerWatermark } from '@/features/igloo/SiliconDecor'
 import NotFound from './NotFound'
 
 export default function RoadmapPage() {
@@ -43,24 +44,30 @@ function RoadmapView({ r }: { r: Roadmap }) {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <header className="grid gap-8 pb-6 pt-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div>
-          <Link to="/roadmaps" className="text-sm text-silk-dim hover:text-copper-bright">Roadmaps</Link>
+      <header className="relative grid gap-8 border-y border-line py-7 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <WaferCornerWatermark className="pointer-events-none absolute right-0 top-2 hidden h-24 w-44 opacity-55 lg:block" />
+        <div className="relative">
+          <div className="mb-3 flex items-center gap-2.5">
+            <LithoFiducial code="DIE-MAP" />
+            <span aria-hidden className="font-mono text-[11px] text-line-strong">/</span>
+            <Link to="/roadmaps" className="font-mono text-[11px] uppercase tracking-[0.1em] text-silk-dim hover:text-copper-bright">Roadmaps</Link>
+          </div>
           <h1 className="mt-1 text-[clamp(2.6rem,6vw,4.6rem)] font-[790] leading-[0.95] tracking-[-0.03em] [font-stretch:76%]">{r.title}</h1>
           <p className="mt-3 max-w-[60ch] text-[18px] text-silk-dim">{r.summary}</p>
           <p className="mt-3 text-[15px]">
             <span className="text-silk-dim">Where it leads: </span>
             {r.outcome}
           </p>
-          <p className="mt-1 text-[15px] text-silk-dim">
+          <p className="mt-1 text-[15px] text-silk-dim tabular-nums">
             {r.nodes.filter((n) => `roadmap:${r.id}:${n.id}` in done).length} of {r.nodes.length} nodes soldered. Select a node to study it.
           </p>
         </div>
         <Instrument visual={activeVisual} title={activeTitle} compact />
+        <DatumRule className="lg:col-span-2" accentWidth="36%" />
       </header>
 
       {/* desktop: routed graph */}
-      <div className="relative hidden overflow-x-auto rounded-[6px] border border-line bg-mask-sunken md:block">
+      <div className="relative hidden overflow-x-auto border-y border-line py-4 md:block">
         <div className="relative mx-auto" style={{ width, height }}>
           <svg width={width} height={height} className="absolute inset-0" aria-hidden>
             {edges.map((e) => {
@@ -100,20 +107,21 @@ function RoadmapView({ r }: { r: Roadmap }) {
                 aria-pressed={selected?.id === n.id}
                 style={{ left: p.x, top: p.y, width: NW, height: NH }}
                 className={cn(
-                  'absolute flex items-center gap-2.5 rounded-[3px] border px-3 text-left text-[14.5px] leading-tight transition-colors',
-                  'bg-chip text-chip-ink hover:border-copper-bright',
-                  selected?.id === n.id ? 'border-copper-bright' : 'border-chip-edge',
-                  n.optional && 'border-dashed',
+                  'absolute flex items-center gap-2.5 border-b-2 border-transparent px-3 text-left text-[14.5px] leading-tight text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper',
+                  selected?.id === n.id && 'border-copper-bright text-copper-bright',
                 )}
               >
                 <span
                   aria-hidden
                   className={cn(
                     'size-3.5 shrink-0 rounded-full border-2',
-                    isDone ? 'border-transparent bg-[radial-gradient(circle_at_35%_30%,#fff_0,var(--tin)_45%,#6f7a76_100%)]' : 'border-copper',
+                    isDone ? 'border-transparent bg-tin' : 'border-copper',
                   )}
                 />
-                <span className="line-clamp-2">{n.title}</span>
+                <span className="line-clamp-2">
+                  {n.title}
+                  {n.optional && <span className="text-[12px] text-silk-dim"> (optional)</span>}
+                </span>
               </button>
             )
           })}
@@ -121,15 +129,23 @@ function RoadmapView({ r }: { r: Roadmap }) {
       </div>
 
       {/* mobile: ordered layers */}
-      <ol className="space-y-6 md:hidden">
+      <ol className="divide-y divide-line border-y border-line md:hidden">
         {cols.map((c, i) => (
-          <li key={i}>
-            <p className="text-sm text-silk-dim">Step {i + 1}</p>
-            <ul className="mt-1 space-y-1.5">
+          <li key={i} className="py-4">
+            <p className="text-sm text-silk-dim tabular-nums">Step {i + 1}</p>
+            <ul className="mt-1 divide-y divide-line">
               {c.map((nid) => r.nodes.find((x) => x.id === nid)!).map((n) => (
                 <li key={n.id}>
-                  <button type="button" onClick={() => select(n.id)} className="w-full rounded-[3px] border border-chip-edge bg-chip px-3 py-2.5 text-left text-chip-ink">
-                    {n.title}
+                  <button
+                    type="button"
+                    onClick={() => select(n.id)}
+                    aria-pressed={selected?.id === n.id}
+                    className={cn(
+                      'min-h-11 w-full border-b-2 border-transparent px-2 py-3 text-left text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper',
+                      selected?.id === n.id && 'border-copper-bright text-copper-bright',
+                    )}
+                  >
+                    {n.title}{n.optional && <span className="text-[12px] text-silk-dim"> (optional)</span>}
                   </button>
                 </li>
               ))}
@@ -166,7 +182,11 @@ function RoadmapView({ r }: { r: Roadmap }) {
                             <button
                               type="button"
                               onClick={() => select(nid)}
-                              className={cn('rounded-[3px] border px-2.5 py-1 text-[14px] transition-colors hover:border-copper', isDone ? 'border-tin/60 text-silk-dim line-through decoration-tin/60' : 'border-chip-edge bg-chip text-chip-ink')}
+                              className={cn(
+                                'border-b-2 border-transparent px-1 py-1 text-[14px] transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper',
+                                selected?.id === nid && 'border-copper-bright text-copper-bright',
+                                isDone && 'text-silk-dim line-through decoration-tin/60',
+                              )}
                             >
                               {n.title}
                             </button>

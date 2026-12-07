@@ -53,8 +53,8 @@ export default function LibraryPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <PageHeader title="Library" lede={`${books.length} books that working engineers actually recommend, sorted by what they teach.`} />
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      <PageHeader title="Library" code="DIE-LIB" lede={`${books.length} books that working engineers actually recommend, sorted by what they teach.`} />
+      <div className="mb-6 flex flex-wrap items-end gap-x-6 gap-y-3 border-b border-line pb-4">
         <label className="relative min-w-[240px] flex-1 max-w-sm">
           <span className="sr-only">Filter books</span>
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" />
@@ -63,7 +63,7 @@ export default function LibraryPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter by title, author, or topic"
-            className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+            className="w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
           />
           {q && (
             <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-silk-dim hover:text-silk">
@@ -71,14 +71,17 @@ export default function LibraryPage() {
             </button>
           )}
         </label>
-        <div role="group" aria-label="Level" className="flex flex-wrap gap-1">
+        <div role="group" aria-label="Level" className="flex flex-wrap gap-4">
           {(['all', 'foundation', 'core', 'advanced', 'expert'] as const).map((l) => (
             <button
               key={l}
               type="button"
               aria-pressed={level === l}
               onClick={() => setLevel(l)}
-              className={cn('rounded-[4px] border px-3 py-1 text-sm capitalize', level === l ? 'border-copper bg-copper/12 text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}
+              className={cn(
+                'border-b-2 px-0.5 pb-1 pt-0.5 text-sm capitalize transition-colors',
+                level === l ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+              )}
             >
               {l === 'all' ? 'Any level' : l}
             </button>
@@ -88,21 +91,27 @@ export default function LibraryPage() {
           type="button"
           aria-pressed={freeOnly}
           onClick={() => setFreeOnly((f) => !f)}
-          className={cn('rounded-[4px] border px-3 py-1 text-sm', freeOnly ? 'border-ok bg-ok/12 text-ok' : 'border-line text-silk-dim hover:text-silk')}
+          className={cn(
+            'border-b-2 px-0.5 pb-1 pt-0.5 text-sm transition-colors',
+            freeOnly ? 'border-ok text-ok' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+          )}
         >
           Free to read only
         </button>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav aria-label="Topics" className="lg:sticky lg:top-24 lg:self-start">
-          <ul className="flex flex-wrap gap-1.5 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:overflow-y-auto">
+          <ul className="flex flex-wrap gap-1.5 lg:max-h-[75vh] lg:flex-col lg:flex-nowrap lg:gap-0 lg:overflow-y-auto">
             {['all', ...topics].map((t) => (
               <li key={t}>
                 <button
                   type="button"
                   aria-pressed={topic === t}
                   onClick={() => setTopic(t)}
-                  className={cn('w-full rounded-[3px] px-2.5 py-1 text-left text-[15px] capitalize', topic === t ? 'bg-copper text-mask' : 'text-silk-dim hover:bg-mask-raised hover:text-silk')}
+                  className={cn(
+                    'w-full border-l-2 px-0 py-1 pl-3 text-left text-[15px] capitalize transition-colors lg:text-[14.5px]',
+                    topic === t ? 'border-copper text-silk' : 'border-transparent text-silk-dim hover:text-silk',
+                  )}
                 >
                   {t === 'all' ? 'Everything' : topicName(t)}
                 </button>
@@ -115,12 +124,15 @@ export default function LibraryPage() {
           {list.length === 0 ? (
             <p className="py-8 text-silk-dim">No books match those filters.</p>
           ) : (
-            <ol className="grid gap-x-10 xl:grid-cols-2">
+            <ol className="grid border-b border-line gap-x-10 xl:grid-cols-2">
               {list.map((b) => (
                 <li
                   key={b.id}
                   id={`book-${b.id}`}
-                  className={cn('group relative flex scroll-mt-28 gap-4 border-t border-line py-5', focus === b.id && 'rounded-[4px] border border-copper/50 bg-mask-raised px-3')}
+                  className={cn(
+                    'group relative flex scroll-mt-28 gap-4 border-t border-line py-5',
+                    focus === b.id && 'bg-copper/[0.045] shadow-[inset_2px_0_0_var(--copper)]',
+                  )}
                 >
                   <Spine title={b.title} />
                   <div className="min-w-0 before:absolute before:-left-4 before:inset-y-5 before:w-px before:bg-copper/0 before:transition-colors group-hover:before:bg-copper/45 group-focus-within:before:bg-copper/45">

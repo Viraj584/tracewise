@@ -132,7 +132,7 @@ export function DsaFoundationsSection() {
   const [tab, setTab] = useState<TabId>('complexity')
 
   return (
-    <section aria-labelledby="dsa-foundations-h" className="mb-12 rounded-[8px] border border-line bg-mask-raised/35 p-5 sm:p-6">
+    <section aria-labelledby="dsa-foundations-h" className="mb-12 border-y border-line py-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
         <div>
           <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-copper">
@@ -145,12 +145,12 @@ export function DsaFoundationsSection() {
             Master the core theory before drilling code: asymptotic bounds, constraint-to-complexity mapping, Master Theorem, data-structure trade-offs, and algorithm design paradigms. Open any algorithm below for its exact loop invariant, proof sketch, and book chapters.
           </p>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-copper-bright">
           {TEXTBOOK_LIBRARY.map((b) => (
             <span
               key={b.code}
               title={`${b.title} — ${b.authors}`}
-              className="rounded-[3px] border border-copper/40 bg-copper/10 px-2 py-0.5 font-mono text-[11px] text-copper-bright"
+              className="border-b border-copper/40 pb-0.5"
             >
               {b.short}
             </span>
@@ -158,8 +158,8 @@ export function DsaFoundationsSection() {
         </div>
       </div>
 
-      {/* Tabs */}
-      <div role="tablist" aria-label="DSA Textbook Foundations" className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Borderless hairline underline tabs */}
+      <div role="tablist" aria-label="DSA Textbook Foundations" className="mt-2 grid border-b border-line sm:grid-cols-2 lg:grid-cols-4">
         {TABS.map((t) => {
           const Icon = t.icon
           const active = tab === t.id
@@ -171,10 +171,10 @@ export function DsaFoundationsSection() {
               aria-selected={active}
               onClick={() => setTab(t.id)}
               className={cn(
-                'flex items-start gap-2.5 rounded-[6px] border px-3.5 py-2.5 text-left transition-colors',
+                'flex items-start gap-2.5 border-b-2 px-3 py-3 text-left transition-colors',
                 active
-                  ? 'border-copper bg-copper/15 text-silk'
-                  : 'border-line bg-mask-sunken/50 text-silk-dim hover:border-copper/50 hover:text-silk',
+                  ? 'border-copper text-silk'
+                  : 'border-transparent text-silk-dim hover:border-copper/40 hover:text-silk',
               )}
             >
               <Icon className={cn('mt-0.5 size-4 shrink-0', active ? 'text-copper-bright' : 'text-silk-dim')} aria-hidden />
@@ -189,21 +189,21 @@ export function DsaFoundationsSection() {
 
       {/* Tab Panel 1: Complexity, Constraints & Recurrences */}
       {tab === 'complexity' && (
-        <div role="tabpanel" className="mt-5 space-y-5">
-          <div className="grid gap-3 md:grid-cols-3">
-            <div className="rounded-[6px] border border-line bg-mask/75 p-4">
+        <div role="tabpanel" className="mt-6 space-y-6">
+          <div className="grid divide-y divide-line border-b border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="py-4 md:pr-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-copper">Big-O · O(g(n))</p>
               <p className="mt-1 text-[14px] text-silk-dim">
                 <strong className="text-silk">Asymptotic upper bound</strong> (at most c·g(n) for large n). Used to guarantee worst-case runtime will never blow past the time limit.
               </p>
             </div>
-            <div className="rounded-[6px] border border-line bg-mask/75 p-4">
+            <div className="py-4 md:px-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-copper">Big-Theta · Θ(g(n))</p>
               <p className="mt-1 text-[14px] text-silk-dim">
                 <strong className="text-silk">Tight bound</strong> (both O and Ω). Merge Sort is Θ(n log n) because every input takes proportional to n log n work.
               </p>
             </div>
-            <div className="rounded-[6px] border border-line bg-mask/75 p-4">
+            <div className="py-4 md:pl-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-copper">Big-Omega · Ω(g(n))</p>
               <p className="mt-1 text-[14px] text-silk-dim">
                 <strong className="text-silk">Asymptotic lower bound</strong> (at least c·g(n)). Decision trees prove every comparison sort requires Ω(n log n) worst-case comparisons.
@@ -212,8 +212,8 @@ export function DsaFoundationsSection() {
           </div>
 
           {/* Input Constraint Table */}
-          <div className="overflow-hidden rounded-[6px] border border-line bg-mask/80">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-mask-sunken/70 px-4 py-2.5">
+          <div className="border-b border-line pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
               <span className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
                 LeetCode &amp; Codeforces Rule of Thumb (~10⁸ ops / second)
               </span>
@@ -223,17 +223,17 @@ export function DsaFoundationsSection() {
               <table className="w-full text-left text-[13.5px]">
                 <thead>
                   <tr className="border-b border-line font-mono text-[11px] uppercase tracking-[0.06em] text-silk-dim">
-                    <th className="px-4 py-2">Input Size N</th>
+                    <th className="py-2 pr-4">Input Size N</th>
                     <th className="px-4 py-2">Max Safe Complexity</th>
-                    <th className="px-4 py-2">Typical Algorithms &amp; Patterns</th>
+                    <th className="py-2 pl-4">Typical Algorithms &amp; Patterns</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {CONSTRAINT_TABLE.map((row) => (
                     <tr key={row.n} className="hover:bg-mask-raised/40">
-                      <td className="whitespace-nowrap px-4 py-2 font-mono font-semibold text-copper-bright">{row.n}</td>
-                      <td className="whitespace-nowrap px-4 py-2 font-mono text-silk">{row.complexity}</td>
-                      <td className="px-4 py-2 text-silk-dim">{row.patterns}</td>
+                      <td className="tnum whitespace-nowrap py-2 pr-4 font-mono font-semibold text-copper-bright">{row.n}</td>
+                      <td className="tnum whitespace-nowrap px-4 py-2 font-mono text-silk">{row.complexity}</td>
+                      <td className="py-2 pl-4 text-silk-dim">{row.patterns}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -242,17 +242,17 @@ export function DsaFoundationsSection() {
           </div>
 
           {/* Master Theorem + Amortized Analysis */}
-          <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-[6px] border border-line bg-mask/80 p-4">
+          <div className="grid gap-8 lg:grid-cols-2">
+            <div>
               <h3 className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
                 Master Theorem · T(n) = a·T(n/b) + f(n) (CLRS Ch. 4.5)
               </h3>
               <p className="mt-1 text-[13.5px] text-silk-dim">
                 Compare leaf work <code className="font-mono text-silk">n^(log_b a)</code> against combine work <code className="font-mono text-silk">f(n)</code>:
               </p>
-              <ul className="mt-3 space-y-2.5 text-[13.5px]">
+              <ul className="mt-3 divide-y divide-line border-t border-line text-[13.5px]">
                 {MASTER_THEOREM.map((m) => (
-                  <li key={m.caseName} className="rounded-[4px] border border-line bg-mask-sunken/50 p-2.5">
+                  <li key={m.caseName} className="py-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-semibold text-silk">{m.caseName}</span>
                       <span className="font-mono text-[12px] text-copper-bright">{m.result}</span>
@@ -264,21 +264,21 @@ export function DsaFoundationsSection() {
               </ul>
             </div>
 
-            <div className="rounded-[6px] border border-line bg-mask/80 p-4">
+            <div>
               <h3 className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
                 Amortized Analysis · Why Rare Spikes Still Average O(1) (CLRS Ch. 16)
               </h3>
               <p className="mt-1 text-[13.5px] text-silk-dim">
                 Worst-case single-op bounds can be misleading when expensive steps cannot happen back-to-back. Three textbook tools prove tight sequence bounds:
               </p>
-              <ul className="mt-3 space-y-2.5 text-[13.5px]">
-                <li className="rounded-[4px] border border-line bg-mask-sunken/50 p-2.5">
+              <ul className="mt-3 divide-y divide-line border-t border-line text-[13.5px]">
+                <li className="py-3">
                   <strong className="text-silk">1. Aggregate Method:</strong> Bound total work of <em>m</em> operations, then divide by <em>m</em>. Example: Monotonic Stack pushes each element once and pops at most once ⇒ ≤ 2n ops ⇒ O(1) amortized per element.
                 </li>
-                <li className="rounded-[4px] border border-line bg-mask-sunken/50 p-2.5">
+                <li className="py-3">
                   <strong className="text-silk">2. Accounting (Banker’s) Method:</strong> Pre-pay extra "credits" on cheap ops to pay for rare expensive ops. Example: Charge 3 credits per dynamic-array push (1 to insert, 2 saved to later copy itself and an older item on doubling).
                 </li>
-                <li className="rounded-[4px] border border-line bg-mask-sunken/50 p-2.5">
+                <li className="py-3">
                   <strong className="text-silk">3. Potential Method (Φ):</strong> Define stored energy Φ(D) ≥ Φ(D₀). Amortized cost = actual + ΔΦ. Proves KMP (Φ = j), Dynamic Tables (Φ = 2·size − cap), Splay Trees, and Union-Find.
                 </li>
               </ul>
@@ -289,8 +289,8 @@ export function DsaFoundationsSection() {
 
       {/* Tab Panel 2: Data Structures Matrix */}
       {tab === 'structures' && (
-        <div role="tabpanel" className="mt-5 overflow-hidden rounded-[6px] border border-line bg-mask/80">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-mask-sunken/70 px-4 py-2.5">
+        <div role="tabpanel" className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
             <span className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
               Skiena’s Data Structure Trade-Off Matrix (* = amortized / sorted)
             </span>
@@ -300,25 +300,25 @@ export function DsaFoundationsSection() {
             <table className="w-full text-left text-[13px]">
               <thead>
                 <tr className="border-b border-line font-mono text-[10.5px] uppercase tracking-[0.06em] text-silk-dim">
-                  <th className="px-3.5 py-2">Structure</th>
+                  <th className="py-2 pr-3.5">Structure</th>
                   <th className="px-3.5 py-2">Access</th>
                   <th className="px-3.5 py-2">Search</th>
                   <th className="px-3.5 py-2">Insert / Delete</th>
                   <th className="px-3.5 py-2">Ordered?</th>
                   <th className="px-3.5 py-2">Cache</th>
-                  <th className="px-3.5 py-2">Reach for it when…</th>
+                  <th className="py-2 pl-3.5">Reach for it when…</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {DS_MATRIX.map((d) => (
                   <tr key={d.name} className="hover:bg-mask-raised/40">
-                    <td className="whitespace-nowrap px-3.5 py-2 font-semibold text-silk">{d.name}</td>
-                    <td className="whitespace-nowrap px-3.5 py-2 font-mono text-[12px] text-silk-dim">{d.access}</td>
-                    <td className="whitespace-nowrap px-3.5 py-2 font-mono text-[12px] text-copper-bright">{d.search}</td>
-                    <td className="whitespace-nowrap px-3.5 py-2 font-mono text-[12px] text-silk">{d.mutate}</td>
-                    <td className="whitespace-nowrap px-3.5 py-2 text-silk-dim">{d.ordered}</td>
-                    <td className="whitespace-nowrap px-3.5 py-2 font-mono text-[11.5px] text-silk-dim">{d.cache}</td>
-                    <td className="min-w-[260px] px-3.5 py-2 text-silk-dim">{d.useWhen}</td>
+                    <td className="whitespace-nowrap py-2.5 pr-3.5 font-semibold text-silk">{d.name}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 font-mono text-[12px] text-silk-dim">{d.access}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 font-mono text-[12px] text-copper-bright">{d.search}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 font-mono text-[12px] text-silk">{d.mutate}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 text-silk-dim">{d.ordered}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 font-mono text-[11.5px] text-silk-dim">{d.cache}</td>
+                    <td className="min-w-[260px] py-2.5 pl-3.5 text-silk-dim">{d.useWhen}</td>
                   </tr>
                 ))}
               </tbody>
@@ -329,9 +329,9 @@ export function DsaFoundationsSection() {
 
       {/* Tab Panel 3: 6 Algorithm Design Paradigms */}
       {tab === 'paradigms' && (
-        <div role="tabpanel" className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div role="tabpanel" className="mt-6 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
           {PARADIGMS.map((p) => (
-            <div key={p.name} className="flex flex-col rounded-[6px] border border-line bg-mask/80 p-4">
+            <div key={p.name} className="flex flex-col border-b border-line py-5">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.07em] text-copper">{p.source}</p>
               <h3 className="mt-1 font-display text-[19px] font-[730] [font-stretch:86%] text-silk">{p.name}</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-silk-dim">
@@ -340,7 +340,7 @@ export function DsaFoundationsSection() {
               <p className="mt-2 text-[13px] leading-relaxed text-silk-dim">
                 <strong className="text-silk">Correctness check:</strong> {p.proof}
               </p>
-              <p className="mt-auto border-t border-line pt-2.5 font-mono text-[11.5px] text-copper-bright">
+              <p className="mt-auto border-l-2 border-copper/60 pl-2.5 pt-2 font-mono text-[11.5px] text-copper-bright">
                 {p.examples}
               </p>
             </div>
@@ -350,14 +350,14 @@ export function DsaFoundationsSection() {
 
       {/* Tab Panel 4: Problem-Solving Blueprint & 5-Book Shelf */}
       {tab === 'blueprint' && (
-        <div role="tabpanel" className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <div className="rounded-[6px] border border-line bg-mask/80 p-4">
+        <div role="tabpanel" className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div>
             <h3 className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
               6-Step Textbook Blueprint for Unseen Problems
             </h3>
-            <ol className="mt-3 space-y-2.5">
+            <ol className="mt-3 divide-y divide-line border-t border-line">
               {SOLVE_STEPS.map((s) => (
-                <li key={s.step} className="rounded-[4px] border border-line bg-mask-sunken/50 p-3">
+                <li key={s.step} className="py-3">
                   <p className="font-semibold text-silk">{s.step}</p>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-silk-dim">{s.detail}</p>
                 </li>
@@ -365,19 +365,19 @@ export function DsaFoundationsSection() {
             </ol>
           </div>
 
-          <div className="rounded-[6px] border border-line bg-mask/80 p-4">
+          <div>
             <h3 className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
               How the 5 Textbooks Fit Together
             </h3>
             <p className="mt-1 text-[13.5px] text-silk-dim">
               Every algorithm page below synthesizes exact chapter references, proofs, trade-offs, and twists across these five references:
             </p>
-            <ul className="mt-3 space-y-2.5">
+            <ul className="mt-3 divide-y divide-line border-t border-line">
               {TEXTBOOK_LIBRARY.map((b) => (
-                <li key={b.code} className="rounded-[4px] border border-line bg-mask-sunken/50 p-3">
+                <li key={b.code} className="py-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="font-semibold text-silk">{b.title}</span>
-                    <span className="rounded-[3px] border border-copper/40 bg-copper/10 px-1.5 py-0.5 font-mono text-[10.5px] text-copper-bright">
+                    <span className="font-mono text-[10.5px] text-copper-bright">
                       {b.short}
                     </span>
                   </div>

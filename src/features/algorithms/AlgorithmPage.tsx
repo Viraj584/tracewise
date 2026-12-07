@@ -7,6 +7,7 @@ import { LevelTag, Tag } from '@/components/ui/tag'
 import { useAlgo } from '@/content/algorithms'
 import { ALGO_CATEGORIES, ALGO_LANGS, ALGORITHMS, algoKey } from '@/content/algorithms/catalog'
 import type { AlgoLang } from '@/content/schema'
+import { DatumRule } from '@/features/igloo/SiliconDecor'
 import { cn } from '@/lib/utils'
 import { LinkRow } from '../curriculum/Guide'
 import { Rich } from '../curriculum/Rich'
@@ -82,16 +83,17 @@ export default function AlgorithmPage() {
             )}
           </div>
         </div>
-        <div className="flex items-center gap-3 rounded-[6px] border border-line px-3 py-2 text-[15px]">
+        <div className="flex items-center gap-3 border-y border-line px-0 py-2.5 text-[15px]">
           <SolderPad id={algoKey(id)} label={meta.name} />
           I have learned this
         </div>
       </header>
+      <DatumRule accentWidth="22%" className="mt-5" />
 
       {hasTracer(id) ? (
         <AlgoPlayer id={id} />
       ) : (
-        <p className="rounded-[8px] border border-dashed border-line-strong p-6 text-silk-dim">The animation for this one is still being built.</p>
+        <p className="border-y border-line py-6 text-silk-dim">The animation for this one is still being built.</p>
       )}
       <PersonalNoteBox
         studyKey={algoKey(id)}
@@ -100,7 +102,7 @@ export default function AlgorithmPage() {
         compact
       />
 
-      {d === undefined && <div className="mt-10 h-64 animate-pulse rounded-[8px] bg-mask-raised/40" />}
+      {d === undefined && <div className="mt-10 h-64 animate-pulse border-y border-line bg-mask-raised/25" />}
       {d === null && <p className="mt-10 text-silk-dim">The write-up for this algorithm is still being written.</p>}
       {d && (
         <div className="mt-14 grid gap-14 xl:grid-cols-[minmax(0,1fr)_380px]">
@@ -131,7 +133,7 @@ export default function AlgorithmPage() {
                   </li>
                 ))}
               </ol>
-              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-4">
+              <dl className="mt-6 grid grid-cols-2 border-y border-line sm:grid-cols-4">
                 {(
                   [
                     ['Best', d.complexity.best],
@@ -140,9 +142,9 @@ export default function AlgorithmPage() {
                     ['Space', d.complexity.space],
                   ] as const
                 ).map(([k, v]) => (
-                  <div key={k} className="bg-mask-raised/60 px-4 py-3">
+                  <div key={k} className="border-b border-line px-4 py-3 first:pl-0 sm:border-b-0">
                     <dt className="text-[12.5px] text-silk-dim">{k}</dt>
-                    <dd className="font-mono text-[16px] text-silk">{v ?? '—'}</dd>
+                    <dd className="tnum font-mono text-[16px] text-silk">{v ?? '—'}</dd>
                   </div>
                 ))}
               </dl>
@@ -161,8 +163,8 @@ export default function AlgorithmPage() {
                   </h2>
                 </div>
 
-                <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-[6px] border border-copper/40 bg-copper/5 p-4">
+                <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+                  <div className="border-t-2 border-copper pt-4">
                     <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper-bright">
                       <ShieldCheck className="size-3.5" aria-hidden /> Core invariant &amp; correctness proof
                     </h3>
@@ -170,7 +172,7 @@ export default function AlgorithmPage() {
                     <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.proofSketch}</p>
                   </div>
 
-                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                  <div className="border-t border-line pt-4">
                     <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
                       <Cpu className="size-3.5" aria-hidden /> Complexity &amp; memory derivation
                     </h3>
@@ -181,15 +183,15 @@ export default function AlgorithmPage() {
                   </div>
                 </div>
 
-                <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+                  <div className="border-t border-line pt-4">
                     <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
                       <Scale className="size-3.5" aria-hidden /> Design trade-offs &amp; alternatives (Skiena)
                     </h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-silk-dim">{deepDive.tradeoffs}</p>
                   </div>
 
-                  <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
+                  <div className="border-t border-line pt-4">
                     <h3 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper">
                       <Sparkles className="size-3.5" aria-hidden /> Classic interview &amp; contest twists
                     </h3>
@@ -204,7 +206,7 @@ export default function AlgorithmPage() {
                   </div>
                 </div>
 
-                <details className="rounded-[6px] border border-line bg-mask-sunken/55 px-4 py-3 text-[13.5px]">
+                <details className="border-t border-line px-0 py-3 text-[13.5px]">
                   <summary className="cursor-pointer font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper hover:text-copper-bright">
                     Family foundation · {cat.label} mental model &amp; proof toolkit
                   </summary>
@@ -220,7 +222,7 @@ export default function AlgorithmPage() {
             <section>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <h2 className="text-3xl font-[720] [font-stretch:84%]">In your language</h2>
-                <div role="tablist" aria-label="Language" className="flex flex-wrap gap-1 rounded-[6px] border border-line p-1">
+                <div role="tablist" aria-label="Language" className="flex flex-wrap gap-1">
                   {ALGO_LANGS.map((l) => (
                     <button
                       key={l.id}
@@ -228,7 +230,10 @@ export default function AlgorithmPage() {
                       type="button"
                       aria-selected={lang === l.id}
                       onClick={() => pick(l.id)}
-                      className={cn('rounded-[4px] px-3 py-1 text-[14px] transition-colors', lang === l.id ? 'bg-copper text-mask' : 'text-silk-dim hover:text-silk')}
+                      className={cn(
+                        'border-b-2 px-2.5 py-1 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                        lang === l.id ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+                      )}
                     >
                       {l.label}
                     </button>
@@ -248,9 +253,9 @@ export default function AlgorithmPage() {
             {/* pitfalls */}
             <section>
               <h2 className="text-3xl font-[720] [font-stretch:84%]">Bugs people write</h2>
-              <ul className="mt-4 grid gap-3 md:grid-cols-2">
+              <ul className="mt-4 grid gap-0 border-y border-line md:grid-cols-2 md:gap-x-10">
                 {d.pitfalls.map((p, i) => (
-                  <li key={i} className="rounded-[6px] border border-line p-4 text-[15.5px]">
+                  <li key={i} className="border-b border-line py-4 text-[15.5px] last:border-0 md:last:border-b md:[&:nth-last-child(2)]:border-0">
                     <Rich text={p} />
                   </li>
                 ))}
@@ -273,18 +278,18 @@ export default function AlgorithmPage() {
           {/* side: learn + textbook chapters + practice */}
           <aside className="min-w-0 space-y-10 xl:sticky xl:top-24 xl:self-start">
             {deepDive && deepDive.chapters.length > 0 && (
-              <section className="rounded-[6px] border border-copper/40 bg-mask-raised/45 p-4">
+              <section className="border-t-2 border-copper/70 pt-4">
                 <h2 className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
                   <BookOpen className="size-3.5" aria-hidden /> Exact chapters in your 5 books
                 </h2>
-                <ul className="mt-3 space-y-2.5">
+                <ul className="mt-3 divide-y divide-line">
                   {deepDive.chapters.map((ref) => {
                     const book = BOOK_BY_CODE.get(ref.book)
                     return (
-                      <li key={`${ref.book}-${ref.chapter}`} className="border-b border-line pb-2.5 last:border-0 last:pb-0">
+                      <li key={`${ref.book}-${ref.chapter}`} className="py-2.5">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <span className="font-mono text-[12px] font-semibold text-copper-bright">{book?.short ?? ref.book}</span>
-                          <span className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 font-mono text-[11px] text-silk">{ref.chapter}</span>
+                          <span className="tnum font-mono text-[11px] text-silk">{ref.chapter}</span>
                         </div>
                         <p className="mt-1 text-[13px] leading-snug text-silk-dim">{ref.focus}</p>
                       </li>
@@ -325,13 +330,15 @@ export default function AlgorithmPage() {
             {!!d.related?.length && (
               <section>
                 <h2 className="font-display text-[22px] font-[720] [font-stretch:84%]">Related</h2>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                   {d.related.map((r) => (
-                    <Link key={r} to={`/dsa/algorithms/${r}`} className="rounded-[4px] border border-line px-2.5 py-1 text-[14px] hover:border-copper hover:text-copper-bright">
-                      {byId.get(r)?.name ?? r}
-                    </Link>
+                    <li key={r}>
+                      <Link to={`/dsa/algorithms/${r}`} className="border-b-2 border-transparent pb-0.5 text-[14px] text-silk transition-colors hover:border-copper hover:text-copper-bright">
+                        {byId.get(r)?.name ?? r}
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             )}
           </aside>

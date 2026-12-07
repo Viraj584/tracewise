@@ -95,16 +95,17 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader
         title="Projects"
+        code="DIE-PROJ"
         lede={`${total} project ideas, from weekend builds to portfolio pieces. Pick something one step past what feels comfortable.`}
         aside={
-          <div className="min-w-[190px] rounded-[4px] border border-line bg-mask-sunken/70 px-3.5 py-2">
+          <div className="min-w-[190px]">
             <LegendRow label="catalog" value={total} />
             <LegendRow label="built" value={solderedProjects} />
           </div>
         }
       />
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3 border-b border-line pb-4">
         <label className="relative min-w-[230px] flex-1 max-w-sm">
           <span className="sr-only">Search all projects</span>
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" />
@@ -113,7 +114,7 @@ export default function ProjectsPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search all projects, skills, or parts"
-            className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+            className="w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
           />
           {q && (
             <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-silk-dim hover:text-silk">
@@ -123,7 +124,7 @@ export default function ProjectsPage() {
         </label>
 
         {!dq && (
-          <div role="group" aria-label="Source" className="flex flex-wrap gap-1">
+          <div role="group" aria-label="Source" className="flex flex-wrap gap-4">
             {(['Track', 'Language', 'Roadmap', 'Linux'] as const).map((k) => (
               <button
                 key={k}
@@ -134,7 +135,10 @@ export default function ProjectsPage() {
                   setSrc('')
                   setParams({}, { replace: true })
                 }}
-                className={cn('rounded-[4px] px-3 py-1 text-sm', kind === k ? 'bg-copper text-mask' : 'text-silk-dim hover:text-silk')}
+                className={cn(
+                  'border-b-2 px-0.5 pb-1 pt-0.5 text-sm transition-colors',
+                  kind === k ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+                )}
               >
                 {k === 'Track' ? 'Tracks' : k === 'Linux' ? 'Linux distros' : `${k}s`}
               </button>
@@ -142,14 +146,17 @@ export default function ProjectsPage() {
           </div>
         )}
 
-        <div role="group" aria-label="Level" className="flex flex-wrap gap-1">
+        <div role="group" aria-label="Level" className="flex flex-wrap gap-4">
           {(['all', 'foundation', 'core', 'advanced', 'expert'] as const).map((l) => (
             <button
               key={l}
               type="button"
               aria-pressed={level === l}
               onClick={() => setLevel(l)}
-              className={cn('rounded-[4px] border px-3 py-1 text-sm capitalize', level === l ? 'border-copper bg-copper/12 text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}
+              className={cn(
+                'border-b-2 px-0.5 pb-1 pt-0.5 text-sm capitalize transition-colors',
+                level === l ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+              )}
             >
               {l === 'all' ? 'Any level' : l}
             </button>
@@ -186,13 +193,13 @@ export default function ProjectsPage() {
                   aria-pressed={current?.scope === s.scope}
                   onClick={() => pickSource(s.scope)}
                   className={cn(
-                    'relative w-full rounded-[3px] px-2.5 py-1 text-left text-[15px]',
+                    'relative w-full px-2.5 py-1 text-left text-[15px] transition-colors',
                     current?.scope === s.scope
-                      ? 'bg-mask-raised text-silk before:absolute before:-left-2.5 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:rounded-full before:bg-copper'
+                      ? 'text-copper-bright before:absolute before:-left-2.5 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:rounded-full before:bg-copper'
                       : 'text-silk-dim hover:text-silk',
                   )}
                 >
-                  {s.title} <span className="text-silk-dim">({s.projects.length})</span>
+                  {s.title} <span className="tnum text-silk-dim">({s.projects.length})</span>
                 </button>
               </li>
             ))}

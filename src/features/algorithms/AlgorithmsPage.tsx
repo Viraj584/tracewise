@@ -3,6 +3,7 @@ import { ArrowRight, Clapperboard } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
 import { LevelTag } from '@/components/ui/tag'
 import { ALGO_CATEGORIES, ALGORITHMS, START_ROUTE, algoKey } from '@/content/algorithms/catalog'
+import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { useScrollSpy } from '../pages/use-scroll-spy'
@@ -81,10 +82,10 @@ export default function AlgorithmsPage() {
       />
 
       {/* Interactive Sandboxes: 2-Month DSA Hub, Algorithm Race & Pathfinding Grid */}
-      <div className="mb-8 grid gap-3 lg:grid-cols-3">
+      <div className="mb-12 grid divide-y divide-line border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         <Link
           to="/dsa/practice"
-          className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper bg-copper/10 p-4 hover:border-copper-bright hover:bg-copper/15"
+          className="group flex items-center justify-between gap-4 px-0 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0"
         >
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper-bright">LeetCode · Codeforces · 60-Day Plan</p>
@@ -99,11 +100,11 @@ export default function AlgorithmsPage() {
         </Link>
         <Link
           to="/dsa/algorithms/race"
-          className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper/45 bg-mask-raised/65 p-4 hover:border-copper"
+          className="group flex items-center justify-between gap-4 px-0 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0"
         >
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">Live comparison sandbox</p>
-            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] group-hover:text-copper-bright">
+            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] text-silk group-hover:text-copper-bright">
               Side-by-Side Algorithm Race
             </h2>
             <p className="mt-1 text-[13.5px] text-silk-dim">
@@ -114,11 +115,11 @@ export default function AlgorithmsPage() {
         </Link>
         <Link
           to="/dsa/algorithms/pathfinding"
-          className="chip-card group flex items-center justify-between gap-4 rounded-[6px] border border-copper/45 bg-mask-raised/65 p-4 hover:border-copper"
+          className="group flex items-center justify-between gap-4 px-0 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0"
         >
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">BFS · DFS · Dijkstra · A*</p>
-            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] group-hover:text-copper-bright">
+            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] text-silk group-hover:text-copper-bright">
               Interactive Pathfinding Grid
             </h2>
             <p className="mt-1 text-[13.5px] text-silk-dim">
@@ -176,13 +177,13 @@ export default function AlgorithmsPage() {
       <section aria-labelledby="sites" className="py-12">
         <h2 id="sites" className="text-3xl font-[720] [font-stretch:84%]">Which site for what</h2>
         <p className="mt-1 text-silk-dim">Every algorithm page links the exact article, video and problems. These are the sites they come from.</p>
-        <div className="mt-6 grid gap-px overflow-hidden rounded-[8px] border border-line bg-line md:grid-cols-2">
+        <div className="mt-6 grid divide-y divide-line border-y border-line md:grid-cols-2 md:divide-x">
           {SITES.map((g) => (
-            <div key={g.use} className="bg-mask p-5">
-              <h3 className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-copper">{g.use}</h3>
-              <ul className="mt-3 space-y-3">
+            <div key={g.use} className="px-0 py-5 md:px-6 md:first:pl-0 md:last:pr-0">
+              <LithoFiducial code={g.use} className="mb-3" />
+              <ul className="space-y-3">
                 {g.sites.map((s) => (
-                  <li key={s.name}>
+                  <li key={s.name} className="border-b border-line pb-3 last:border-0 last:pb-0">
                     <a href={s.url} target="_blank" rel="noreferrer" className="group block">
                       <span className="font-semibold text-silk group-hover:text-copper-bright">{s.name}</span>
                       <span className="block text-[14.5px] text-silk-dim">{s.why}</span>
@@ -208,12 +209,12 @@ export default function AlgorithmsPage() {
                     href={`#cat-${c.id}`}
                     aria-current={active === `cat-${c.id}` ? 'location' : undefined}
                     className={cn(
-                      'flex items-baseline justify-between gap-3 whitespace-nowrap rounded-[4px] px-3 py-1.5 text-[15px] transition-colors',
-                      active === `cat-${c.id}` ? 'bg-mask-raised text-silk' : 'text-silk-dim hover:text-silk',
+                      'flex items-baseline justify-between gap-3 whitespace-nowrap border-b-2 px-3 py-1.5 text-[15px] transition-colors lg:border-b-0 lg:border-l-2 lg:py-1.5 lg:pl-3.5 lg:pr-0',
+                      active === `cat-${c.id}` ? 'border-copper text-silk' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
                     )}
                   >
                     {c.label}
-                    <span className="font-mono text-[11.5px] text-silk-dim">
+                    <span className="tnum font-mono text-[11.5px] text-silk-dim">
                       {n ? `${n}/` : ''}
                       {list.length}
                     </span>
@@ -230,6 +231,7 @@ export default function AlgorithmsPage() {
             return (
               <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`cat-${c.id}-h`} className="mb-14 scroll-mt-32">
                 <header className="mb-2 border-b border-line-strong pb-3">
+                  <LithoFiducial code={`DIE-ALGO // ${c.label.toUpperCase()}`} className="mb-2.5" />
                   <h2 id={`cat-${c.id}-h`} className="font-display text-[30px] font-[750] tracking-[-0.01em] [font-stretch:80%]">
                     {c.label}
                   </h2>
@@ -238,7 +240,7 @@ export default function AlgorithmsPage() {
                 <ul className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 md:gap-x-8">
                   {list.map((a) => (
                     <li key={a.id} className="border-b border-line">
-                      <Link to={`/dsa/algorithms/${a.id}`} className="group -mx-2 flex items-center gap-3 rounded-[4px] px-2 py-3 transition-colors hover:bg-mask-raised">
+                      <Link to={`/dsa/algorithms/${a.id}`} className="signal-row group flex min-h-[52px] items-center gap-3 px-0 py-3">
                         <span
                           aria-label={isDone(a.id) ? 'learned' : undefined}
                           className={cn('size-3 shrink-0 rounded-full border-2', isDone(a.id) ? 'border-tin bg-tin' : 'border-copper/70')}

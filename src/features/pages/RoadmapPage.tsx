@@ -23,8 +23,8 @@ export default function RoadmapPage() {
   if (r === undefined) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-14 md:px-8">
-        <div className="h-44 animate-pulse rounded-[8px] border border-line bg-mask-raised/40" />
-        <div className="mt-8 h-96 animate-pulse rounded-[8px] border border-line bg-mask-sunken/40" />
+        <div className="h-44 animate-pulse border-y border-line bg-mask-raised/40" />
+        <div className="mt-8 h-96 animate-pulse border-b border-line bg-mask-sunken/40" />
       </div>
     )
   }
@@ -85,31 +85,30 @@ function RoadmapView({ r }: { r: Roadmap }) {
           </p>
 
           {reqLangs.length > 0 && (
-            <div className="mt-4 rounded-[6px] border border-line bg-mask-raised/55 p-3.5">
+            <div className="mt-4 border-y border-line py-3.5">
               <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
                 <Code2 className="size-3.5" aria-hidden /> Required programming languages · Start here
               </p>
-              <ul className="mt-2.5 flex flex-wrap gap-2">
+              <ul className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[12px]">
                 {reqLangs.map((lang, idx) => {
                   const completed = Object.keys(done).filter((k) => k.startsWith(`lang:${lang.id}:`)).length
                   return (
-                    <li key={lang.id}>
+                    <li key={lang.id} className="flex items-center gap-3">
+                      {idx > 0 && <span aria-hidden className="h-3.5 w-px bg-line" />}
                       <Link
                         to={`/languages/${lang.id}`}
                         className={cn(
-                          'group inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1.5 font-mono text-[12px] transition-colors',
-                          idx === 0
-                            ? 'border-copper/70 bg-copper/15 font-semibold text-copper-bright hover:border-copper-bright hover:bg-copper/25'
-                            : 'border-line bg-mask-sunken/70 text-silk hover:border-copper/60 hover:text-copper-bright',
+                          'group inline-flex items-baseline gap-2 transition-colors',
+                          idx === 0 ? 'font-semibold text-copper-bright hover:text-copper' : 'text-silk hover:text-copper-bright',
                         )}
                       >
                         <span>{lang.name}</span>
                         {idx === 0 && (
-                          <span className="rounded-[2px] bg-copper px-1 py-0.2 text-[9.5px] font-bold uppercase text-mask">
+                          <span className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-copper">
                             Primary
                           </span>
                         )}
-                        <span className="text-[11px] text-silk-dim tabular-nums">
+                        <span className="tnum text-[11px] text-silk-dim">
                           {completed}/{lang.lessonCount}
                         </span>
                       </Link>
@@ -120,21 +119,22 @@ function RoadmapView({ r }: { r: Roadmap }) {
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <button
               type="button"
               onClick={() => setGoal({ roadmapId: isPinned ? null : r.id })}
+              aria-pressed={isPinned}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-mono text-[12px] transition-colors',
+                'inline-flex items-center gap-1.5 border-b-2 pb-0.5 font-mono text-[12px] transition-colors',
                 isPinned
-                  ? 'border-copper bg-copper font-semibold text-mask hover:bg-copper-bright'
-                  : 'border-line-strong bg-mask-sunken text-silk hover:border-copper hover:text-copper-bright',
+                  ? 'border-copper font-semibold text-copper-bright'
+                  : 'border-transparent text-silk-dim hover:border-copper hover:text-copper-bright',
               )}
             >
               <Pin className="size-3.5" aria-hidden />
               {isPinned ? 'Pinned to Home Study Planner' : 'Pin this roadmap to Home'}
             </button>
-            <span className="font-mono text-[12px] text-silk-dim">
+            <span className="tnum font-mono text-[12px] text-silk-dim">
               {r.nodes.length} skills · {r.projects.length} projects · {certs.length} certifications
             </span>
           </div>
@@ -142,10 +142,10 @@ function RoadmapView({ r }: { r: Roadmap }) {
         <Instrument visual={r.visual} title={`${r.title} · full path`} compact />
       </header>
 
-      {/* Live Signal Probe telemetry bar above the PCB (fixed min-height so hover never shifts the board) */}
+      {/* Live Signal Probe telemetry datum above the PCB (fixed min-height so hover never shifts the board) */}
       <div
         aria-live="polite"
-        className="mb-3 flex min-h-[42px] flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-[5px] border border-line bg-mask-sunken/75 px-4 py-2 font-mono text-[12px]"
+        className="mb-3 flex min-h-[42px] flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y border-line px-1 py-2 font-mono text-[12px]"
       >
         {activeNode ? (
           <>
@@ -169,8 +169,8 @@ function RoadmapView({ r }: { r: Roadmap }) {
         )}
       </div>
 
-      {/* desktop: routed PCB graph */}
-      <div className="relative hidden overflow-x-auto rounded-[6px] border border-line bg-mask-sunken md:block">
+      {/* desktop: routed PCB graph on an open datum band */}
+      <div className="relative hidden overflow-x-auto border-y border-line py-6 md:block">
         <div className="relative mx-auto" style={{ width, height }}>
           <svg width={width} height={height} className="pointer-events-none absolute inset-0" aria-hidden>
             {edges.map((e) => {
@@ -283,7 +283,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
                       Phase {i + 1} of {guide.phases!.length}
                     </p>
                     <h3 className="mt-1 text-[clamp(1.4rem,2.6vw,1.9rem)] font-[720] [font-stretch:85%]">{p.title}</h3>
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                       {p.nodes.map((nid) => {
                         const n = r.nodes.find((x) => x.id === nid)
                         if (!n) return null
@@ -293,8 +293,8 @@ function RoadmapView({ r }: { r: Roadmap }) {
                             <Link
                               to={`/roadmaps/${r.id}/${nid}`}
                               className={cn(
-                                'inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1 text-[14px] transition-colors hover:border-copper',
-                                isDone ? 'border-tin/60 text-silk-dim line-through decoration-tin/60' : 'border-chip-edge bg-chip text-chip-ink',
+                                'inline-flex items-center gap-1.5 border-b border-transparent pb-0.5 text-[14px] transition-colors hover:border-copper hover:text-copper-bright',
+                                isDone && 'text-silk-dim line-through decoration-tin/60',
                               )}
                             >
                               <span>{n.title}</span>

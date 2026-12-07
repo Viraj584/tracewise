@@ -21,11 +21,12 @@ export function StackSignalDiagram({ refCode, name, layers }: StackSignalDiagram
   const totalH = 132
 
   return (
-    <div className="overflow-x-auto rounded-[6px] border border-line bg-mask-sunken p-3">
+    <div className="overflow-x-auto border-y border-line py-3">
       <svg
         role="img"
         viewBox={`0 0 ${totalW} ${totalH}`}
-        className="h-auto min-w-[540px] w-full"
+        className="h-auto w-full"
+        style={{ minWidth: totalW }}
         aria-label={`${refCode} ${name} architecture signal flow`}
       >
         <title>{`${refCode} ${name} layer pipeline: ${layers.map((l) => `${l.role} (${l.tech})`).join(' -> ')}`}</title>
@@ -74,25 +75,7 @@ export function StackSignalDiagram({ refCode, name, layers }: StackSignalDiagram
           const roleShort = layer.role.toUpperCase()
           return (
             <g key={`${layer.role}-${idx}`}>
-              {/* Top & bottom IC pins */}
-              <line x1={x + 28} y1={topY - 5} x2={x + 28} y2={topY} stroke="var(--tin)" strokeWidth="2" />
-              <line x1={x + nodeW / 2} y1={topY - 5} x2={x + nodeW / 2} y2={topY} stroke="var(--tin)" strokeWidth="2" />
-              <line x1={x + nodeW - 28} y1={topY - 5} x2={x + nodeW - 28} y2={topY} stroke="var(--tin)" strokeWidth="2" />
-              <line x1={x + 28} y1={topY + nodeH} x2={x + 28} y2={topY + nodeH + 5} stroke="var(--tin)" strokeWidth="2" />
-              <line x1={x + nodeW / 2} y1={topY + nodeH} x2={x + nodeW / 2} y2={topY + nodeH + 5} stroke="var(--tin)" strokeWidth="2" />
-              <line x1={x + nodeW - 28} y1={topY + nodeH} x2={x + nodeW - 28} y2={topY + nodeH + 5} stroke="var(--tin)" strokeWidth="2" />
-
-              {/* IC Body */}
-              <rect
-                x={x}
-                y={topY}
-                width={nodeW}
-                height={nodeH}
-                rx="3"
-                fill="var(--chip)"
-                stroke={idx === 0 ? 'var(--copper)' : 'var(--chip-edge)'}
-                strokeWidth={idx === 0 ? '1.6' : '1.2'}
-              />
+              <line x1={x} y1={topY} x2={x + nodeW} y2={topY} stroke="var(--line-strong)" />
 
               {/* Pin-1 dot */}
               <circle cx={x + 9} cy={topY + 10} r="2" fill="var(--copper-bright)" />
@@ -113,7 +96,7 @@ export function StackSignalDiagram({ refCode, name, layers }: StackSignalDiagram
               <text
                 x={x + 10}
                 y={topY + 35}
-                fill="var(--chip-ink)"
+                fill="var(--silk)"
                 fontSize="11.5"
                 fontWeight="600"
                 fontFamily="var(--font-body)"

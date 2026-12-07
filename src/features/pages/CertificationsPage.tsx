@@ -57,9 +57,10 @@ export default function CertificationsPage() {
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader
         title="Certifications"
+        code="DIE-CERT"
         lede="Which certificates are worth your time and money, and which are just badges. Costs are approximate and change often; check the issuer's page before you book."
         aside={
-          <div className="min-w-[210px] rounded-[4px] border border-line bg-mask-sunken/70 px-3.5 py-2">
+          <div className="min-w-[210px]">
             <LegendRow label="tracked" value={certifications.length} />
             <LegendRow label="planned" value={plannedList.length} />
             <LegendRow label="earned" value={earnedList.length} />
@@ -68,7 +69,7 @@ export default function CertificationsPage() {
         }
       />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3 border-b border-line pb-4">
         <label className="relative min-w-[230px] flex-1 max-w-sm">
           <span className="sr-only">Filter certifications</span>
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-silk-dim" />
@@ -77,7 +78,7 @@ export default function CertificationsPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter by name, issuer, or domain"
-            className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+            className="w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
           />
           {q && (
             <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-silk-dim hover:text-silk">
@@ -91,7 +92,7 @@ export default function CertificationsPage() {
           <select
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
-            className="rounded-[4px] border border-line bg-mask-sunken px-3 py-2 text-sm text-silk focus:border-copper focus:outline-none"
+            className="rounded-none border-x-0 border-t-0 border-b border-line bg-transparent px-1 py-2 text-sm text-silk focus:border-copper focus:outline-none"
           >
             <option value="all">All domains</option>
             {domains.map((d) => (
@@ -102,28 +103,34 @@ export default function CertificationsPage() {
           </select>
         </label>
 
-        <div role="group" aria-label="Level" className="flex flex-wrap gap-1">
+        <div role="group" aria-label="Level" className="flex flex-wrap gap-4">
           {(['all', 'foundation', 'core', 'advanced', 'expert'] as const).map((l) => (
             <button
               key={l}
               type="button"
               aria-pressed={level === l}
               onClick={() => setLevel(l)}
-              className={cn('rounded-[4px] border px-2.5 py-1 text-sm capitalize', level === l ? 'border-copper bg-copper/12 text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}
+              className={cn(
+                'border-b-2 px-0.5 pb-1 pt-0.5 text-sm capitalize transition-colors',
+                level === l ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+              )}
             >
               {l === 'all' ? 'Any level' : l}
             </button>
           ))}
         </div>
 
-        <div role="group" aria-label="Tracking status" className="flex flex-wrap gap-1">
+        <div role="group" aria-label="Tracking status" className="flex flex-wrap gap-4">
           {(['all', 'planned', 'earned'] as const).map((st) => (
             <button
               key={st}
               type="button"
               aria-pressed={statusFilter === st}
               onClick={() => setStatusFilter(st)}
-              className={cn('rounded-[4px] border px-2.5 py-1 text-sm capitalize', statusFilter === st ? 'border-copper bg-copper/12 text-copper-bright' : 'border-line text-silk-dim hover:text-silk')}
+              className={cn(
+                'border-b-2 px-0.5 pb-1 pt-0.5 text-sm capitalize transition-colors',
+                statusFilter === st ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
+              )}
             >
               {st === 'all' ? 'All status' : st}
             </button>
@@ -139,10 +146,10 @@ export default function CertificationsPage() {
         return (
           <section key={g.value} className="mt-10">
             <SectionRule title={g.title} note={`${list.length} · ${g.note}`} titleClassName="text-3xl font-[730] [font-stretch:84%]" />
-            <div className="mt-4 overflow-x-auto rounded-[4px] border border-line/70 bg-mask-sunken/30">
+            <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[900px] border-collapse text-[15px]">
                 <thead>
-                  <tr className="border-b border-line-strong text-left text-silk-dim">
+                  <tr className="border-y border-line text-left text-silk-dim">
                     <th className="py-2.5 pl-4 pr-4 font-semibold">Certification</th>
                     <th className="py-2.5 pr-4 font-semibold">Level</th>
                     <th className="py-2.5 pr-4 font-semibold">Cost</th>
@@ -162,7 +169,7 @@ export default function CertificationsPage() {
                           <span className="block text-silk-dim">{c.issuer}</span>
                         </td>
                         <td className="py-3 pr-4"><LevelTag level={c.level} /></td>
-                        <td className="whitespace-nowrap py-3 pr-4 font-mono text-[13.5px]">
+                        <td className="tnum whitespace-nowrap py-3 pr-4 font-mono text-[13.5px]">
                           {c.costUSD ?? 'varies'}
                           {c.validity && <span className="block font-body text-[13px] text-silk-dim">{c.validity}</span>}
                         </td>
@@ -182,8 +189,8 @@ export default function CertificationsPage() {
                               aria-pressed={planned}
                               onClick={() => toggle(certPlanKey(c.id))}
                               className={cn(
-                                'inline-flex items-center gap-1 rounded-[3px] border px-2 py-1 text-xs font-mono transition-colors',
-                                planned ? 'border-copper bg-copper/15 text-copper-bright' : 'border-line text-silk-dim hover:border-line-strong hover:text-silk',
+                                'inline-flex items-center gap-1 border-b-2 px-0.5 pb-0.5 text-xs font-mono transition-colors',
+                                planned ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
                               )}
                             >
                               <Bookmark className="size-3" aria-hidden />
@@ -198,8 +205,8 @@ export default function CertificationsPage() {
                                 if (next && planned) setKey(certPlanKey(c.id), false)
                               }}
                               className={cn(
-                                'inline-flex items-center gap-1 rounded-[3px] border px-2 py-1 text-xs font-mono transition-colors',
-                                earned ? 'border-ok bg-ok/15 text-ok' : 'border-line text-silk-dim hover:border-line-strong hover:text-silk',
+                                'inline-flex items-center gap-1 border-b-2 px-0.5 pb-0.5 text-xs font-mono transition-colors',
+                                earned ? 'border-ok text-ok' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
                               )}
                             >
                               {earned ? <Check className="size-3" aria-hidden /> : <Award className="size-3" aria-hidden />}

@@ -141,15 +141,25 @@ export function CodeBlock({ snippet, className }: { snippet: Snippet; className?
   }
 
   return (
-    <figure className={cn('my-4 overflow-hidden rounded-[6px] border border-line bg-mask-sunken shadow-[inset_0_1px_0_var(--bevel-hi)]', className)}>
-      <div className="flex items-center justify-between border-b border-line bg-mask-raised/35 px-3 py-1.5 font-mono text-[12px] text-silk-dim">
+    <figure className={cn('relative my-4 overflow-hidden border-y border-line bg-mask-sunken', className)}>
+      <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 top-0 z-10 h-px opacity-90" />
+      <div className="flex items-center justify-between border-b border-line bg-transparent px-3 py-1.5 font-mono text-[12px] text-silk-dim">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="size-1.5 rounded-full bg-copper/80" />
+          <svg
+            role="img"
+            aria-label="Code sample fiducial"
+            viewBox="0 0 14 14"
+            className="size-3.5 shrink-0 text-copper"
+          >
+            <title>Code sample fiducial</title>
+            <path d="M7 0v3M7 11v3M0 7h3M11 7h3" stroke="currentColor" strokeWidth="1" />
+            <rect x="4.5" y="4.5" width="5" height="5" transform="rotate(45 7 7)" fill="none" stroke="var(--signal)" strokeWidth="1" />
+          </svg>
           <span>{snippet.lang}</span>
         </span>
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 rounded-[3px] px-1.5 py-0.5 transition-colors hover:bg-mask-raised hover:text-copper-bright"
+          className="inline-flex items-center gap-1.5 px-1.5 py-0.5 transition-colors hover:text-copper-bright"
           onClick={copy}
         >
           {copied ? <Check className="size-3.5 text-ok" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}

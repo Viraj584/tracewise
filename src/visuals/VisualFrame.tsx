@@ -79,20 +79,21 @@ export function VisualFrame({
       <section
         aria-label={ariaLabel}
         className={cn(
-          'flex w-full flex-col overflow-hidden rounded-[6px] border border-line-strong bg-mask-raised',
+          'relative flex w-full flex-col overflow-hidden border-y border-line',
           className,
         )}
       >
+        <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 top-0 z-10 h-px opacity-90" />
         {/* Instrument top bezel */}
         <header
           className={cn(
-            'flex items-center justify-between gap-2 border-b border-line bg-mask-sunken',
+            'flex items-center justify-between gap-2 border-b border-line bg-transparent',
             compact ? 'px-2.5 py-1.5' : 'px-3 py-2',
           )}
         >
           <div className="flex min-w-0 items-center gap-2">
             {refDesignator && (
-              <span className="shrink-0 rounded-[3px] border border-line-strong bg-mask-raised px-1.5 py-0.5 font-mono text-[10px] font-semibold text-copper">
+              <span className="shrink-0 font-mono text-[10px] font-semibold text-copper">
                 {refDesignator}
               </span>
             )}
@@ -155,7 +156,7 @@ export function VisualFrame({
 
         {/* Plain-English overview so beginners immediately know what the diagram is showing */}
         {guide && (
-          <div className={cn('border-b border-line bg-mask-raised/85', compact ? 'px-2.5 py-2' : 'px-3.5 py-2.5')}>
+          <div className={cn('border-b border-line bg-transparent', compact ? 'px-2.5 py-2' : 'px-3.5 py-2.5')}>
             <p className={cn('m-0 text-silk', compact ? 'text-[12.5px] leading-[1.4]' : 'text-[13.5px] leading-[1.45]')}>
               <span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-copper">What this shows:</span>
               {guide.whatItShows}
@@ -176,15 +177,15 @@ export function VisualFrame({
           </Suspense>
         </div>
 
-        {/* Interactive step buttons + prominent "Happening now" narration + plain-English box legend */}
+        {/* Interactive step buttons + prominent "Happening now" narration + plain-English diagram legend */}
         <footer
           className={cn(
-            'flex flex-col gap-2.5 border-t border-line bg-mask-raised',
+            'flex flex-col gap-2.5 border-t border-line bg-transparent',
             compact ? 'px-2.5 py-2.5' : 'px-3.5 py-3',
           )}
         >
           {/* Prominent active-step callout */}
-          <div className="rounded-[5px] border border-copper/45 bg-mask-sunken/85 px-3 py-2">
+          <div className="border-b border-line/70 px-1 pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-copper-bright">
                 <span className={cn('size-1.5 rounded-full', playing ? 'tw-led-live bg-ok' : 'bg-copper')} aria-hidden />
@@ -205,12 +206,12 @@ export function VisualFrame({
                         title={`Step ${idx + 1}: ${stepText}`}
                         onClick={() => controller.goToStep(idx)}
                         className={cn(
-                          'grid size-5 place-items-center rounded-[3px] border font-mono text-[10.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-copper-bright',
+                          'grid size-5 place-items-center border-b-2 border-transparent font-mono text-[10.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-copper-bright',
                           active
-                            ? 'border-copper-bright bg-copper text-mask'
+                            ? 'border-copper-bright text-copper-bright'
                             : passed
-                              ? 'border-tin/50 bg-mask-raised text-silk hover:border-copper'
-                              : 'border-line text-silk-dim hover:border-copper/60 hover:text-silk',
+                              ? 'text-silk hover:border-copper'
+                              : 'text-silk-dim hover:border-copper/60 hover:text-silk',
                         )}
                       >
                         {idx + 1}
@@ -231,9 +232,9 @@ export function VisualFrame({
             </p>
           </div>
 
-          {/* Beginner diagram key / box legend & why it matters */}
+          {/* Beginner diagram key & why it matters */}
           {guide && (
-            <div className="rounded-[5px] border border-line bg-mask-sunken/50">
+            <div className="border-b border-line/70">
               <button
                 type="button"
                 aria-expanded={guideOpen}
@@ -251,7 +252,7 @@ export function VisualFrame({
                   <dl className="m-0 space-y-1.5">
                     {guide.legend.map(([term, meaning]) => (
                       <div key={term} className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-2 text-[12.5px] leading-[1.35]">
-                        <dt className="rounded-[3px] border border-line bg-mask-raised px-1.5 py-0.5 font-mono text-[11px] font-semibold text-copper-bright">
+                        <dt className="border-b border-line/70 font-mono text-[11px] font-semibold text-copper-bright">
                           {term}
                         </dt>
                         <dd className="m-0 text-silk-dim">{meaning}</dd>
@@ -299,11 +300,11 @@ function ControlButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex items-center justify-center rounded-[3px] border transition-colors disabled:pointer-events-none disabled:opacity-35',
+        'inline-flex items-center justify-center transition-colors disabled:pointer-events-none disabled:opacity-35',
         compact ? 'size-6' : 'size-7',
         accent
-          ? 'border-copper/60 bg-copper/15 text-copper-bright hover:border-copper-bright hover:bg-copper/25'
-          : 'border-transparent text-silk-dim hover:border-line-strong hover:bg-mask-raised hover:text-silk',
+          ? 'text-copper-bright hover:text-silk'
+          : 'text-silk-dim hover:text-silk',
       )}
     >
       {children}

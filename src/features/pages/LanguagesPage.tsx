@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/ui/page'
 import { languageCatalog, type LanguageMeta } from '@/content'
 import type { LanguageFamily } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
+import { LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { cn } from '@/lib/utils'
 import { PinMeter } from './catalog-ui'
 import { useScrollSpy } from './use-scroll-spy'
@@ -68,6 +69,7 @@ export default function LanguagesPage() {
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
       <PageHeader
         title="Languages"
+        code="DIE-LANG"
         lede={`${languageCatalog.length} languages, each taken from a first program to expert-level internals, with projects to build at every stage.`}
       />
 
@@ -76,15 +78,15 @@ export default function LanguagesPage() {
           <h2 id="start-here" className="mb-4 text-sm text-silk-dim">
             Not sure where to begin? Start with one of these.
           </h2>
-          <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2 xl:grid-cols-4">
             {START_HERE.map(({ id, why }) => {
               const l = byId.get(id)
               if (!l) return null
               return (
-                <li key={id}>
+                <li key={id} className="border-b border-line">
                   <Link
                     to={`/languages/${id}`}
-                    className="group relative flex h-full items-center gap-3 rounded-[6px] border border-line-strong bg-mask-raised p-3 sm:gap-4 sm:p-4 transition-colors hover:border-copper"
+                    className="signal-row group flex h-full items-center gap-3 px-1 py-4 sm:gap-4"
                   >
                     <Chip label={code(l)} size="lg" />
                     <span className="min-w-0">
@@ -110,7 +112,7 @@ export default function LanguagesPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Filter by name or use"
-              className="w-full rounded-[4px] border border-line bg-mask-sunken py-2 pl-9 pr-3 text-[15px] placeholder:text-silk-dim focus:border-copper focus:outline-none"
+              className="w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent py-2 pl-9 pr-3 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
             />
           </label>
           <ol className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:block lg:overflow-visible lg:px-0">
@@ -120,12 +122,12 @@ export default function LanguagesPage() {
                   href={`#fam-${g.id}`}
                   aria-current={active === `fam-${g.id}` ? 'location' : undefined}
                   className={cn(
-                    'flex items-center justify-between gap-3 whitespace-nowrap rounded-[4px] px-3 py-1.5 text-[15px] transition-colors lg:border-l-2 lg:rounded-none',
-                    active === `fam-${g.id}` ? 'bg-mask-raised text-silk lg:border-copper lg:bg-transparent' : 'text-silk-dim hover:text-silk lg:border-line',
+                    'flex items-center justify-between gap-3 whitespace-nowrap border-b-2 px-1 py-1.5 text-[15px] transition-colors lg:rounded-none lg:border-b-0 lg:border-l-2 lg:pl-3',
+                    active === `fam-${g.id}` ? 'border-copper text-silk lg:border-copper' : 'border-transparent text-silk-dim hover:text-silk lg:border-line',
                   )}
                 >
                   {g.label}
-                  <span className="font-mono text-[12px] text-silk-dim">{g.items.length}</span>
+                  <span className="tnum font-mono text-[12px] text-silk-dim">{g.items.length}</span>
                 </a>
               </li>
             ))}
@@ -140,21 +142,22 @@ export default function LanguagesPage() {
           )}
           {groups.map((g) => (
             <section key={g.id} id={`fam-${g.id}`} aria-labelledby={`fam-${g.id}-h`} className="mb-14 scroll-mt-24">
-              <header className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line-strong pb-3">
+              <header className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-copper pb-3">
                 <h2 id={`fam-${g.id}-h`} className="font-display text-[30px] font-[750] tracking-[-0.01em] [font-stretch:80%]">
                   {g.label}
                 </h2>
                 <p className="text-[15px] text-silk-dim">{g.blurb}</p>
+                <LithoFiducial code={`FAM-${g.id.slice(0, 3).toUpperCase()}`} className="ml-auto hidden sm:inline-flex" />
               </header>
               <ul className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 md:gap-x-8">
                 {g.items.map((l) => (
                   <li key={l.id} className="border-b border-line">
-                    <Link to={`/languages/${l.id}`} className="group -mx-2 flex items-center gap-4 rounded-[4px] px-2 py-3.5 transition-colors hover:bg-mask-raised">
+                    <Link to={`/languages/${l.id}`} className="signal-row group -mx-2 flex items-center gap-4 px-2 py-3.5">
                       <Chip label={code(l)} />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-2.5">
                           <span className="font-display text-[20px] font-[720] leading-tight [font-stretch:84%] group-hover:text-copper-bright">{l.name}</span>
-                          <span className="font-mono text-[12px] text-silk-dim">{l.year}</span>
+                          <span className="tnum font-mono text-[12px] text-silk-dim">{l.year}</span>
                         </span>
                         <span className="mt-0.5 block truncate text-[14px] text-silk-dim" title={l.tagline}>
                           {l.tagline}

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { BoardPanel, LegendRow, SectionRule } from '@/components/ui/board'
+import { SectionRule } from '@/components/ui/board'
 import {
   COMPATIBILITY_RULES,
   getStackById,
@@ -29,6 +29,7 @@ import {
   type StackDifficulty,
   type StackScale,
 } from '@/content/stacks'
+import { DatumRule, LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { PinMeter } from '@/features/pages/catalog-ui'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
@@ -52,17 +53,17 @@ const VERDICT_META: Record<
 > = {
   golden: {
     label: 'Golden pair',
-    badgeClass: 'border-ok/40 bg-ok/15 text-ok',
+    badgeClass: 'text-ok',
     borderClass: 'border-ok/35',
   },
   caution: {
     label: 'Use with caution',
-    badgeClass: 'border-copper/45 bg-copper-soft text-copper-bright',
+    badgeClass: 'text-copper-bright',
     borderClass: 'border-copper/40',
   },
   'anti-pattern': {
     label: 'Broken / anti-pattern',
-    badgeClass: 'border-led/45 bg-led/15 text-led',
+    badgeClass: 'text-led',
     borderClass: 'border-led/40',
   },
 }
@@ -189,44 +190,48 @@ export default function StacksPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      {/* Header Board Panel */}
-      <BoardPanel className="mt-8">
-        <div className="grid gap-6 px-5 py-7 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:px-8">
-          <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-copper">
-              <span className="size-1.5 rounded-full bg-copper" aria-hidden />
-              Architecture workbench · 8 target domains
-            </p>
-            <h1 className="mt-2 max-w-[26ch] text-[clamp(1.9rem,3.6vw,3rem)] font-[780] tracking-[-0.025em] [font-stretch:80%]">
-              Tech Stack Atlas: choose, trace, and compare real architectures.
-            </h1>
-            <p className="mt-3 max-w-[64ch] text-[15.5px] leading-[1.6] text-silk-dim">
-              A stack is how one user action becomes durable state—whether in the browser, on an Android device, or across an HTTP server, database, and reverse proxy. Explore{' '}
-              {STACK_BLUEPRINTS.length} production-tested combinations across websites, web apps, Android & mobile, backend APIs, databases, DevOps servers, realtime/AI, and desktop/IoT.
-            </p>
-          </div>
-
-          <div className="rounded-[4px] border border-line bg-mask-sunken/80 px-4 py-3">
-            <LegendRow label="stack blueprints" value={STACK_BLUEPRINTS.length} />
-            <LegendRow label="target domains" value={STACK_CATEGORIES.length} />
-            <LegendRow label="runnable repo labs" value={`${LAB_COUNT} labs`} />
-            <LegendRow label="compat rules" value={COMPATIBILITY_RULES.length} />
-            <div className="mt-2 flex items-center justify-between border-t border-line/70 pt-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-silk-dim">studied</span>
-              <PinMeter
-                ratio={STACK_BLUEPRINTS.length ? studiedCount / STACK_BLUEPRINTS.length : 0}
-                label="Studied tech stacks"
-                pins={10}
-              />
-            </div>
-          </div>
+      <header className="mt-8 space-y-5">
+        <DatumRule />
+        <div>
+          <p className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-copper">
+            <LithoFiducial />
+            Architecture workbench · 8 target domains
+          </p>
+          <h1 className="mt-2 max-w-[26ch] text-[clamp(1.9rem,3.6vw,3rem)] font-[780] tracking-[-0.025em] [font-stretch:80%]">
+            Tech Stack Atlas: choose, trace, and compare real architectures.
+          </h1>
+          <p className="mt-3 max-w-[64ch] text-[15.5px] leading-[1.6] text-silk-dim">
+            A stack is how one user action becomes durable state—whether in the browser, on an Android device, or across an HTTP server, database, and reverse proxy. Explore{' '}
+            {STACK_BLUEPRINTS.length} production-tested combinations across websites, web apps, Android & mobile, backend APIs, databases, DevOps servers, realtime/AI, and desktop/IoT.
+          </p>
         </div>
-      </BoardPanel>
+
+        <dl className="grid grid-cols-5 divide-x divide-line border-y border-line py-3">
+          {[
+            ['Stack blueprints', STACK_BLUEPRINTS.length],
+            ['Target domains', STACK_CATEGORIES.length],
+            ['Runnable labs', LAB_COUNT],
+            ['Compatibility rules', COMPATIBILITY_RULES.length],
+          ].map(([label, value]) => (
+            <div key={label} className="px-1.5 first:pl-0 sm:px-4">
+              <dt className="text-xs text-silk-dim [overflow-wrap:anywhere]">{label}</dt>
+              <dd className="font-mono text-lg tabular-nums text-silk">{value}</dd>
+            </div>
+          ))}
+          <div className="min-w-0 pl-1.5 sm:pl-4">
+            <dt className="text-xs text-silk-dim">Studied</dt>
+            <dd className="font-mono text-lg tabular-nums text-silk">{studiedCount}</dd>
+            <dd className="hidden lg:block">
+              <PinMeter ratio={studiedCount / STACK_BLUEPRINTS.length} label="Studied tech stacks" pins={10} />
+            </dd>
+          </div>
+        </dl>
+      </header>
 
       {/* Workspace Mode Switcher */}
       <nav
         aria-label="Stack Atlas workspaces"
-        className="mt-6 flex flex-wrap items-center gap-2 border-b border-line pb-4"
+        className="mt-6 flex flex-wrap items-center gap-x-5 border-b border-line"
       >
         {(
           [
@@ -244,18 +249,18 @@ export default function StacksPage() {
               onClick={() => setTab(id)}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'inline-flex items-center gap-2 rounded-[4px] border px-3.5 py-2 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                'inline-flex items-center gap-2 border-b-2 px-3.5 py-2 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                 active
-                  ? 'border-copper bg-copper text-mask'
-                  : 'border-line-strong bg-mask-raised text-silk hover:border-copper hover:text-copper-bright',
+                  ? 'border-copper text-copper-bright'
+                  : 'border-transparent text-silk hover:border-copper hover:text-copper-bright',
               )}
             >
               <Icon className="size-4" aria-hidden />
               <span>{label}</span>
               <span
                 className={cn(
-                  'rounded-[3px] px-1.5 py-0.5 font-mono text-[11px] [font-variant-numeric:tabular-nums]',
-                  active ? 'bg-mask/20 text-mask' : 'bg-mask-sunken text-silk-dim',
+                  'font-mono text-[11px] [font-variant-numeric:tabular-nums]',
+                  active ? 'text-copper-bright' : 'text-silk-dim',
                 )}
               >
                 {count}
@@ -275,10 +280,10 @@ export default function StacksPage() {
               onClick={() => setCategory('all')}
               aria-pressed={category === 'all'}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                'inline-flex items-center gap-1.5 border-b-2 px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                 category === 'all'
-                  ? 'border-copper bg-copper-soft text-copper-bright'
-                  : 'border-line bg-mask-raised text-silk-dim hover:border-line-strong hover:text-silk',
+                  ? 'border-copper text-copper-bright'
+                  : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
               )}
             >
               <span>All domains</span>
@@ -295,10 +300,10 @@ export default function StacksPage() {
                   onClick={() => setCategory(cat.id)}
                   aria-pressed={active}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                    'inline-flex items-center gap-1.5 border-b-2 px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                     active
-                      ? 'border-copper bg-copper-soft text-copper-bright'
-                      : 'border-line bg-mask-raised text-silk-dim hover:border-line-strong hover:text-silk',
+                      ? 'border-copper text-copper-bright'
+                      : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
                   )}
                 >
                   <span className="font-mono text-[10.5px] text-copper">{cat.refCode}</span>
@@ -311,7 +316,7 @@ export default function StacksPage() {
 
           {/* Active category mental model banner */}
           {category !== 'all' && categoryById[category] && (
-            <div className="rounded-[6px] border border-copper/40 bg-mask-raised/90 px-4 py-3">
+            <div className="border-y border-copper/40 px-4 py-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="text-[16px] font-[720] text-silk">
                   <span className="mr-2 font-mono text-[12px] text-copper-bright">{categoryById[category].refCode}</span>
@@ -326,7 +331,7 @@ export default function StacksPage() {
           )}
 
           {/* Filter & Search controls */}
-          <div className="grid gap-3 rounded-[6px] border border-line bg-mask-raised p-4 md:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))]">
+          <div className="grid gap-3 border-y border-line py-4 md:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))]">
             <label className="relative flex items-center">
               <Search className="pointer-events-none absolute left-3 size-4 text-silk-dim" aria-hidden />
               <input
@@ -335,7 +340,7 @@ export default function StacksPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search React, Kotlin, Compose, Postgres, Go, Caddy…"
                 aria-label="Search tech stacks"
-                className="w-full rounded-[4px] border border-line-strong bg-mask-sunken py-2 pl-9 pr-3 text-[13.5px] text-silk placeholder:text-silk-dim focus:border-copper focus:outline-none"
+                className="w-full border-b border-line-strong py-2 pl-9 pr-3 text-[13.5px] text-silk placeholder:text-silk-dim focus:border-copper focus-visible:outline-2 focus-visible:outline-copper"
               />
             </label>
 
@@ -343,7 +348,7 @@ export default function StacksPage() {
               aria-label="Filter by team scale"
               value={scale}
               onChange={(e) => setScale(e.target.value as StackScale | 'all')}
-              className="rounded-[4px] border border-line-strong bg-mask-sunken px-3 py-2 text-[13px] text-silk focus:border-copper focus:outline-none"
+              className="min-w-0 bg-transparent border-b border-line-strong px-3 py-2 text-[13px] text-silk [&>option]:bg-mask focus:border-copper focus-visible:outline-2 focus-visible:outline-copper"
             >
               <option value="all">Scale: All</option>
               <option value="solo">Solo / Indie</option>
@@ -355,7 +360,7 @@ export default function StacksPage() {
               aria-label="Filter by difficulty"
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value as StackDifficulty | 'all')}
-              className="rounded-[4px] border border-line-strong bg-mask-sunken px-3 py-2 text-[13px] text-silk focus:border-copper focus:outline-none"
+              className="min-w-0 bg-transparent border-b border-line-strong px-3 py-2 text-[13px] text-silk [&>option]:bg-mask focus:border-copper focus-visible:outline-2 focus-visible:outline-copper"
             >
               <option value="all">Difficulty: All</option>
               <option value="beginner">Beginner</option>
@@ -367,7 +372,7 @@ export default function StacksPage() {
               aria-label="Filter by offline support"
               value={offline}
               onChange={(e) => setOffline(e.target.value as OfflineSupport | 'all')}
-              className="rounded-[4px] border border-line-strong bg-mask-sunken px-3 py-2 text-[13px] text-silk focus:border-copper focus:outline-none"
+              className="min-w-0 bg-transparent border-b border-line-strong px-3 py-2 text-[13px] text-silk [&>option]:bg-mask focus:border-copper focus-visible:outline-2 focus-visible:outline-copper"
             >
               <option value="all">Offline: Any</option>
               <option value="full">Full offline</option>
@@ -379,7 +384,7 @@ export default function StacksPage() {
               aria-label="Filter by cost profile"
               value={cost}
               onChange={(e) => setCost(e.target.value as CostProfile | 'all')}
-              className="rounded-[4px] border border-line-strong bg-mask-sunken px-3 py-2 text-[13px] text-silk focus:border-copper focus:outline-none"
+              className="min-w-0 bg-transparent border-b border-line-strong px-3 py-2 text-[13px] text-silk [&>option]:bg-mask focus:border-copper focus-visible:outline-2 focus-visible:outline-copper"
             >
               <option value="all">Cost: Any</option>
               <option value="free-tier">Free tier</option>
@@ -407,7 +412,7 @@ export default function StacksPage() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-mask-sunken px-2.5 py-1 text-[12px] text-copper-bright hover:border-copper"
+                    className="inline-flex items-center gap-1 border-b border-line px-2.5 py-1 text-[12px] text-copper-bright hover:border-copper"
                   >
                     <X className="size-3.5" aria-hidden />
                     Clear filters
@@ -423,18 +428,18 @@ export default function StacksPage() {
 
           {/* Stack IC Grid */}
           {filteredStacks.length === 0 ? (
-            <div className="rounded-[6px] border border-line bg-mask-raised p-8 text-center">
+            <div className="border-y border-line py-8 text-center">
               <p className="text-[15px] text-silk">No stack blueprints match those filters.</p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-3 rounded-[4px] border border-copper bg-copper-soft px-3.5 py-1.5 text-[13px] font-semibold text-copper-bright hover:bg-copper hover:text-mask"
+                className="mt-3 border-b border-copper px-3.5 py-1.5 text-[13px] font-semibold text-copper-bright hover:text-silk"
               >
                 Reset all filters
               </button>
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="border-t border-line">
               {filteredStacks.map((stack) => {
                 const studied = Boolean(done[`stack:${stack.id}`])
                 const compared = compareIds.includes(stack.id)
@@ -443,36 +448,69 @@ export default function StacksPage() {
                   <article
                     key={stack.id}
                     className={cn(
-                      'flex flex-col rounded-[6px] border bg-mask-raised p-4 transition-colors',
+                      'grid items-start gap-4 border-b py-5 hover:bg-mask-raised/25 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_8rem]',
                       studied ? 'border-ok/45' : 'border-line hover:border-copper/75',
                     )}
                   >
-                    {/* Card top row */}
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-[3px] border border-copper/45 bg-copper-soft px-1.5 py-0.5 font-mono text-[11px] font-semibold text-copper-bright">
+                        <span className="font-mono text-[11px] font-semibold text-copper-bright">
                           {stack.refCode}
                         </span>
                         {cat && (
-                          <span className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 text-[11.5px] text-silk-dim">
+                          <span className="text-[11.5px] text-silk-dim">
                             {cat.shortLabel}
                           </span>
                         )}
-                        <span className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 text-[11.5px] capitalize text-silk-dim">
+                        <span className="text-[11.5px] capitalize text-silk-dim">
                           {stack.difficulty}
                         </span>
                       </div>
 
+                      <h3 className="mt-2.5 text-[16.5px] font-[730] leading-[1.3] text-silk">
+                        <button
+                          type="button"
+                          onClick={() => openStack(stack)}
+                          className="text-left transition-colors hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
+                        >
+                          {stack.name}
+                        </button>
+                      </h3>
+                      <p className="mt-1 text-[13.5px] leading-[1.5] text-silk-dim">{stack.tagline}</p>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="border-l-2 border-copper/75 pl-3 font-mono text-xs leading-relaxed text-silk-dim">
+                        {stack.pipeline}
+                      </div>
+
+                      <p className="mt-3 text-[13.5px] leading-[1.55] text-silk/90">{stack.chooseBecause}</p>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {stack.primaryLanguages.slice(0, 3).map((lang) => (
+                          <span key={lang} className="font-mono text-[11px] text-silk-dim">
+                            {lang}
+                          </span>
+                        ))}
+                        {stack.localLabPath && (
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-copper-bright">
+                            <FlaskConical className="size-3" aria-hidden />
+                            Lab included
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    {/* Stack actions */}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:flex-col lg:items-start">
                       <button
                         type="button"
                         onClick={() => toggleProgress(`stack:${stack.id}`)}
                         aria-pressed={studied}
                         title={studied ? 'Marked as studied' : 'Mark stack as studied'}
                         className={cn(
-                          'inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 font-mono text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                          'inline-flex items-center gap-1 border-b px-2 py-0.5 font-mono text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                           studied
-                            ? 'border-ok/50 bg-ok/15 text-ok'
-                            : 'border-line bg-mask-sunken text-silk-dim hover:border-copper hover:text-silk',
+                            ? 'border-ok/50 text-ok'
+                            : 'border-transparent text-silk-dim hover:border-copper hover:text-silk',
                         )}
                       >
                         <span
@@ -481,55 +519,16 @@ export default function StacksPage() {
                         />
                         {studied ? 'Studied' : 'Solder'}
                       </button>
-                    </div>
-
-                    {/* Title + tagline */}
-                    <h3 className="mt-2.5 text-[16.5px] font-[730] leading-[1.3] text-silk">
-                      <button
-                        type="button"
-                        onClick={() => openStack(stack)}
-                        className="text-left transition-colors hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
-                      >
-                        {stack.name}
-                      </button>
-                    </h3>
-                    <p className="mt-1 text-[13.5px] leading-[1.5] text-silk-dim">{stack.tagline}</p>
-
-                    {/* Pipeline mono bar */}
-                    <div className="mt-3 rounded-[4px] border border-line bg-mask-sunken px-2.5 py-2 font-mono text-[11.5px] leading-[1.45] text-copper-bright">
-                      {stack.pipeline}
-                    </div>
-
-                    {/* Key reason */}
-                    <p className="mt-3 flex-1 text-[13.5px] leading-[1.55] text-silk/90">{stack.chooseBecause}</p>
-
-                    {/* Metadata chips */}
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {stack.primaryLanguages.slice(0, 3).map((lang) => (
-                        <span key={lang} className="rounded-[3px] border border-line bg-mask-sunken/70 px-1.5 py-0.5 font-mono text-[11px] text-silk-dim">
-                          {lang}
-                        </span>
-                      ))}
-                      {stack.localLabPath && (
-                        <span className="inline-flex items-center gap-1 rounded-[3px] border border-copper/45 bg-copper-soft px-1.5 py-0.5 font-mono text-[11px] text-copper-bright">
-                          <FlaskConical className="size-3" aria-hidden />
-                          Lab included
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Footer actions */}
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
                       <button
                         type="button"
                         onClick={() => toggleCompare(stack.id)}
                         disabled={!compared && compareIds.length >= 3}
                         aria-pressed={compared}
                         className={cn(
-                          'inline-flex items-center gap-1 rounded-[4px] border px-2.5 py-1 text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper disabled:cursor-not-allowed disabled:opacity-45',
+                          'inline-flex items-center gap-1 border-b-2 px-2.5 py-1 text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper disabled:cursor-not-allowed disabled:opacity-45',
                           compared
-                            ? 'border-copper bg-copper-soft text-copper-bright'
-                            : 'border-line bg-mask-sunken text-silk-dim hover:border-line-strong hover:text-silk',
+                            ? 'border-copper text-copper-bright'
+                            : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
                         )}
                       >
                         <GitCompareArrows className="size-3.5" aria-hidden />
@@ -539,7 +538,7 @@ export default function StacksPage() {
                       <button
                         type="button"
                         onClick={() => openStack(stack)}
-                        className="rounded-[4px] border border-line-strong bg-mask-sunken px-3 py-1 text-[12.5px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
+                        className="border-b border-line-strong px-3 py-1 text-[12.5px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
                       >
                         Inspect blueprint
                       </button>
@@ -602,10 +601,10 @@ export default function StacksPage() {
                   onClick={() => setRuleFilter(item.id)}
                   aria-pressed={ruleFilter === item.id}
                   className={cn(
-                    'rounded-[4px] border px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                    'border-b-2 px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                     ruleFilter === item.id
-                      ? 'border-copper bg-copper-soft text-copper-bright'
-                      : 'border-line bg-mask-raised text-silk-dim hover:text-silk',
+                      ? 'border-copper text-copper-bright'
+                      : 'border-transparent text-silk-dim hover:text-silk',
                   )}
                 >
                   {item.label}
@@ -619,10 +618,10 @@ export default function StacksPage() {
                 return (
                   <article
                     key={rule.id}
-                    className={cn('rounded-[6px] border bg-mask-raised p-4', meta.borderClass)}
+                    className={cn('border-b py-4', meta.borderClass)}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className={cn('inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 font-mono text-[11px] font-semibold', meta.badgeClass)}>
+                      <span className={cn('inline-flex items-center gap-1 font-mono text-[11px] font-semibold', meta.badgeClass)}>
                         {rule.verdict === 'golden' && <CheckCircle2 className="size-3.5" aria-hidden />}
                         {rule.verdict === 'caution' && <AlertTriangle className="size-3.5" aria-hidden />}
                         {rule.verdict === 'anti-pattern' && <ShieldAlert className="size-3.5" aria-hidden />}
@@ -632,7 +631,7 @@ export default function StacksPage() {
                     </div>
                     <h3 className="mt-2.5 text-[15.5px] font-[720] text-silk">{rule.title}</h3>
                     <p className="mt-1.5 text-[13.5px] leading-[1.55] text-silk-dim">{rule.explanation}</p>
-                    <p className="mt-2.5 rounded-[4px] border border-line bg-mask-sunken px-3 py-2 text-[13px] text-silk">
+                    <p className="mt-2.5 border-l-2 border-copper/75 pl-3 text-[13px] text-silk">
                       <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-copper-bright">
                         Recommendation:{' '}
                       </span>
@@ -653,7 +652,7 @@ export default function StacksPage() {
             />
             <div className="grid gap-3 md:grid-cols-3">
               {LAYER_CONCEPTS.map((concept, idx) => (
-                <article key={concept.id} className="rounded-[6px] border border-line bg-mask-raised p-4">
+                <article key={concept.id} className="border-y border-line py-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-mono text-[11px] uppercase tracking-[0.07em] text-copper-bright">
                       Layer {idx + 1}
@@ -663,7 +662,7 @@ export default function StacksPage() {
                   <p className="mt-1 text-[13.5px] text-silk-dim">{concept.question}</p>
                   <div className="mt-2.5 flex flex-wrap gap-1">
                     {concept.options.map((opt) => (
-                      <span key={opt} className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 font-mono text-[11px] text-silk">
+                      <span key={opt} className="font-mono text-[11px] text-silk">
                         {opt}
                       </span>
                     ))}
@@ -687,10 +686,10 @@ export default function StacksPage() {
               {STACK_LEARNING_STAGES.map((stage) => (
                 <li
                   key={stage.id}
-                  className="grid gap-4 rounded-[6px] border border-line bg-mask-raised p-5 md:grid-cols-[88px_minmax(0,1fr)]"
+                  className="grid gap-4 border-y border-line py-5 md:grid-cols-[88px_minmax(0,1fr)]"
                 >
                   <div className="flex items-start md:flex-col">
-                    <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-copper/50 bg-copper-soft px-2.5 py-1 font-mono text-[12px] font-bold text-copper-bright [font-variant-numeric:tabular-nums]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-bold text-copper-bright [font-variant-numeric:tabular-nums]">
                       <Sparkles className="size-3.5" aria-hidden />
                       Stage {stage.step}
                     </span>
@@ -699,7 +698,7 @@ export default function StacksPage() {
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="text-[17px] font-[730] text-silk">{stage.title}</h3>
                       {stage.localLabPath && (
-                        <code className="rounded-[3px] border border-copper/45 bg-mask-sunken px-2 py-0.5 font-mono text-[12px] text-copper-bright">
+                        <code className="font-mono text-[12px] text-copper-bright">
                           {stage.localLabPath}
                         </code>
                       )}
@@ -718,7 +717,7 @@ export default function StacksPage() {
                             key={id}
                             type="button"
                             onClick={() => openStack(blueprint)}
-                            className="inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask-sunken px-2.5 py-1 text-[12.5px] font-medium text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
+                            className="inline-flex items-center gap-1.5 border-b border-line-strong px-2.5 py-1 text-[12.5px] font-medium text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
                           >
                             <span className="font-mono text-[11px] text-copper-bright">{blueprint.refCode}</span>
                             <span>{blueprint.name}</span>

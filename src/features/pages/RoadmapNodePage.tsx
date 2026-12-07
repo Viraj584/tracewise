@@ -71,8 +71,8 @@ export default function RoadmapNodePage() {
   if (r === undefined) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-14 md:px-8">
-        <div className="h-44 animate-pulse rounded-[8px] border border-line bg-mask-raised/40" />
-        <div className="mt-8 h-96 animate-pulse rounded-[8px] border border-line bg-mask-sunken/40" />
+        <div className="h-44 animate-pulse border-y border-line bg-mask-raised/40" />
+        <div className="mt-8 h-96 animate-pulse border-b border-line bg-mask-sunken/40" />
       </div>
     )
   }
@@ -159,8 +159,8 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
             </h1>
             <p className="mt-3 max-w-[68ch] text-[17.5px] leading-relaxed text-silk-dim">{n.summary}</p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-3 rounded-[5px] border border-copper/60 bg-mask-sunken/80 px-3.5 py-2 transition-colors hover:border-copper-bright">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <label className="inline-flex cursor-pointer items-center gap-3 border-b-2 border-copper/60 pb-1.5 transition-colors hover:border-copper-bright">
                 <SolderPad id={nodeKey} label={n.title} />
                 <span className="text-[15px] font-semibold text-silk">
                   {isNodeDone ? 'Skill soldered (complete)' : 'Mark this skill complete'}
@@ -171,7 +171,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                 <button
                   type="button"
                   onClick={completeAllTopicsAndNode}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-line px-3 py-2 text-[13.5px] text-silk-dim transition-colors hover:border-copper hover:text-copper-bright"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] text-silk-dim underline-offset-4 transition-colors hover:text-copper-bright hover:underline"
                 >
                   <CheckCircle2 className="size-4" aria-hidden />
                   Complete all {n.topics.length} sub-topics
@@ -180,7 +180,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
             </div>
           </div>
 
-          <div className="rounded-[4px] border border-line bg-mask-sunken/75 px-3.5 py-2.5">
+          <div className="border-l border-line pl-4">
             <LegendRow label="roadmap" value={r.title} />
             <LegendRow label="sub-topics" value={`${topicsDone}/${n.topics.length}`} />
             <LegendRow label="direct resources" value={(n.resources?.length ?? 0) + (stageGuide?.learn.length ?? 0)} />
@@ -201,10 +201,10 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
           <div>
             <Link
               to={`/roadmaps/${r.id}`}
-              className="inline-flex items-center gap-2 rounded-[4px] border border-line bg-mask-raised/60 px-3 py-2 text-[14px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-silk transition-colors hover:text-copper-bright"
             >
               <ArrowLeft className="size-4 text-copper" aria-hidden />
-              Back to PCB roadmap
+              Back to {r.title} route
             </Link>
           </div>
 
@@ -283,19 +283,19 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
               title="What you need to learn"
               note={`${topicsDone} of ${n.topics.length} sub-topics soldered`}
             />
-            <ol className="divide-y divide-line rounded-[6px] border border-line bg-mask-raised/45">
+            <ol className="divide-y divide-line border-y border-line">
               {n.topics.map((topic, idx) => {
                 const tk = roadmapTopicKey(r.id, n.id, idx)
                 const checked = tk in done
                 return (
-                  <li key={topic} className="flex items-start gap-3.5 px-4 py-3.5">
+                  <li key={topic} className="signal-row flex items-start gap-3.5 px-1 py-3.5">
                     <SolderPad id={tk} label={topic} className="mt-0.5" />
                     <div className="min-w-0 flex-1">
                       <p className={cn('text-[16px] leading-snug', checked && 'text-silk-dim line-through decoration-tin/60')}>
                         {topic}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] text-silk-dim">T{idx + 1}</span>
+                    <span className="tnum shrink-0 font-mono text-[11px] text-silk-dim">T{idx + 1}</span>
                   </li>
                 )
               })}
@@ -316,38 +316,44 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                 <h3 className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
                   Official docs & primary references for {n.title}
                 </h3>
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul className="divide-y divide-line border-y border-line">
                   {n.resources.map((res) => (
-                    <li key={res.title} className="min-w-0">
+                    <li key={res.title}>
                       {res.url ? (
                         <a
                           href={res.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="chip-card group flex h-full flex-col gap-2 rounded-[6px] border border-copper/45 bg-mask-raised/70 p-4 hover:border-copper-bright"
+                          className="signal-row group flex items-start gap-4 px-1 py-3.5"
                         >
-                          <span className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-copper-bright">
-                              <BookOpen className="size-3.5" aria-hidden />
-                              {RES_KIND_LABEL[res.kind]}
-                              {res.free && <span className="rounded-[2px] bg-ok/15 px-1.5 py-0.5 text-[10px] text-ok">Free</span>}
+                          <span className="inline-flex w-20 shrink-0 items-center gap-1.5 pt-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper-bright">
+                            <BookOpen className="size-3.5" aria-hidden />
+                            {RES_KIND_LABEL[res.kind]}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex flex-wrap items-center gap-2">
+                              <span className="font-display text-[18px] font-[720] leading-snug text-silk [font-stretch:86%] group-hover:text-copper-bright">
+                                {res.title}
+                              </span>
+                              {res.free && <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ok">Free</span>}
                             </span>
-                            <ArrowUpRight className="size-4 text-silk-dim transition-colors group-hover:text-copper-bright" aria-hidden />
+                            {res.note && <span className="mt-0.5 block text-[14px] leading-snug text-silk-dim">{res.note}</span>}
+                            <span className="tnum mt-1 block font-mono text-[12px] text-silk-dim">
+                              {[res.author, hostOf(res.url)].filter(Boolean).join(' · ')}
+                            </span>
                           </span>
-                          <span className="font-display text-[18px] font-[720] leading-snug text-silk [font-stretch:86%] group-hover:text-copper-bright">
-                            {res.title}
-                          </span>
-                          {res.note && <span className="text-[14px] leading-snug text-silk-dim">{res.note}</span>}
-                          <span className="mt-auto pt-1 font-mono text-[12px] text-silk-dim">
-                            {[res.author, hostOf(res.url)].filter(Boolean).join(' · ')}
-                          </span>
+                          <ArrowUpRight className="mt-1 size-4 shrink-0 text-silk-dim transition-colors group-hover:text-copper-bright" aria-hidden />
                         </a>
                       ) : (
-                        <div className="flex h-full flex-col gap-1.5 rounded-[6px] border border-line bg-mask-raised/45 p-4">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper">{RES_KIND_LABEL[res.kind]}</span>
-                          <span className="font-display text-[18px] font-[720] leading-snug">{res.title}</span>
-                          {res.author && <span className="text-[13.5px] text-silk-dim">{res.author}</span>}
-                          {res.note && <span className="text-[14px] text-silk-dim">{res.note}</span>}
+                        <div className="flex items-start gap-4 px-1 py-3.5">
+                          <span className="inline-flex w-20 shrink-0 items-center gap-1.5 pt-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper">
+                            {RES_KIND_LABEL[res.kind]}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-display text-[18px] font-[720] leading-snug [font-stretch:86%]">{res.title}</span>
+                            {res.author && <span className="mt-0.5 block text-[13.5px] text-silk-dim">{res.author}</span>}
+                            {res.note && <span className="mt-0.5 block text-[14px] leading-snug text-silk-dim">{res.note}</span>}
+                          </span>
                         </div>
                       )}
                     </li>
@@ -367,41 +373,43 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                     <Clock className="size-3.5" aria-hidden />≈ {Math.round(stageGuide.hours)} h for this phase
                   </span>
                 </div>
-                <ol className="grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
+                <ol className="divide-y divide-line border-y border-line">
                   {stageGuide.learn.map((l, i) => {
                     const K = KIND_META[l.kind] ?? KIND_META.read
                     return (
-                      <li key={l.url + (l.part ?? '')} className="min-w-0 bg-mask">
+                      <li key={l.url + (l.part ?? '')}>
                         <a
                           href={l.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="group flex h-full flex-col gap-1.5 p-4 transition-colors hover:bg-mask-raised"
+                          className="signal-row group flex items-start gap-4 px-1 py-3.5"
                         >
-                          <span className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper">
-                              <K.icon aria-hidden className="size-3.5" />
-                              {K.label}
+                          <span className="inline-flex w-20 shrink-0 items-center gap-1.5 pt-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-copper">
+                            <K.icon aria-hidden className="size-3.5" />
+                            {K.label}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex flex-wrap items-center gap-2">
+                              <span className="text-[15.5px] font-semibold leading-snug text-silk group-hover:text-copper-bright">
+                                {l.title}
+                              </span>
+                              {i === 0 && (
+                                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-copper-bright">
+                                  Start here
+                                </span>
+                              )}
                             </span>
-                            {i === 0 && (
-                              <span className="rounded-[3px] bg-copper px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-mask">
-                                Start here
+                            {l.part && (
+                              <span className="mt-0.5 block text-[13.5px] leading-snug text-silk-dim">
+                                <span className="font-semibold text-silk">Use: </span>
+                                <Rich text={l.part} />
                               </span>
                             )}
-                            <ArrowUpRight aria-hidden className="ml-auto size-3.5 shrink-0 text-silk-dim group-hover:text-copper-bright" />
-                          </span>
-                          <span className="text-[15.5px] font-semibold leading-snug text-silk group-hover:text-copper-bright">
-                            {l.title}
-                          </span>
-                          {l.part && (
-                            <span className="text-[13.5px] leading-snug text-silk-dim">
-                              <span className="font-semibold text-silk">Use: </span>
-                              <Rich text={l.part} />
+                            <span className="tnum mt-1 block text-[12px] text-silk-dim">
+                              {[l.by, hostOf(l.url)].filter(Boolean).join(' · ')}
                             </span>
-                          )}
-                          <span className="mt-auto pt-1 text-[12px] text-silk-dim">
-                            {[l.by, hostOf(l.url)].filter(Boolean).join(' · ')}
                           </span>
+                          <ArrowUpRight aria-hidden className="mt-1 size-3.5 shrink-0 text-silk-dim group-hover:text-copper-bright" />
                         </a>
                       </li>
                     )
@@ -416,14 +424,14 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                 <h3 className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
                   Additional verified manuals &amp; interactive references
                 </h3>
-                <ul className="grid gap-2.5 sm:grid-cols-2">
+                <ul className="divide-y divide-line border-y border-line">
                   {extraOfficialRefs.map((ref) => (
-                    <li key={ref.url} className="min-w-0">
+                    <li key={ref.url}>
                       <a
                         href={ref.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="chip-card group flex h-full items-start gap-2.5 rounded-[5px] border border-line bg-mask-raised/55 p-3.5 hover:border-copper"
+                        className="signal-row group flex items-start gap-3 px-1 py-3"
                       >
                         <FileText className="mt-0.5 size-4 shrink-0 text-copper" aria-hidden />
                         <span className="min-w-0 flex-1">
@@ -431,7 +439,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                             {ref.title}
                           </span>
                           {ref.note && <span className="mt-0.5 block text-[13px] leading-snug text-silk-dim">{ref.note}</span>}
-                          <span className="mt-1 block font-mono text-[11px] text-silk-dim">
+                          <span className="tnum mt-1 block font-mono text-[11px] text-silk-dim">
                             {[ref.by, hostOf(ref.url)].filter(Boolean).join(' · ')}
                           </span>
                         </span>
@@ -452,9 +460,9 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                 title="How to complete it"
                 note={`${stageGuide.steps.length} ordered steps · ${exitChecked}/${stageGuide.doneWhen.length} exit checks`}
               />
-              <div className="overflow-hidden rounded-[6px] border border-line">
-                <div className="grid gap-px bg-line md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-                  <div className="bg-mask p-5">
+              <div className="border-y border-line">
+                <div className="grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:divide-x md:divide-line">
+                  <div className="py-5 md:pr-6">
                     <h3 className="flex items-center gap-2 font-display text-[19px] font-[720] [font-stretch:86%]">
                       <ListChecks className="size-4 text-copper" aria-hidden />
                       Do this, in order
@@ -473,7 +481,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                     </ol>
                   </div>
 
-                  <div className="bg-mask p-5">
+                  <div className="py-5 md:pl-6">
                     <h3 className="flex items-baseline justify-between gap-2 font-display text-[19px] font-[720] [font-stretch:86%]">
                       <span>Done when</span>
                       <span className={cn('font-mono text-[12px]', exitChecked === stageGuide.doneWhen.length ? 'text-ok' : 'text-silk-dim')}>

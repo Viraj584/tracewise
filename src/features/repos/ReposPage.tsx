@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Check, ChevronDown, Copy, Search, X } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
+import { DatumRule, LithoFiducial } from '@/features/igloo/SiliconDecor'
 import { repoData, type RepoSection } from '@/content/repos'
 import type { RepoEntry } from '@/content/schema'
 import { cn } from '@/lib/utils'
@@ -53,14 +54,14 @@ export default function ReposPage() {
               value={q}
               onChange={(e) => updateQ(e.target.value)}
               placeholder="Filter, e.g. mcp, rust, interview"
-              className="w-full rounded-[6px] border border-line bg-mask-sunken py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
+              className="w-full border-0 border-b border-line bg-transparent py-2 pl-9 pr-8 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
             />
             {q && (
               <button
                 type="button"
                 aria-label="Clear repository filter"
                 onClick={() => updateQ('')}
-                className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-[3px] text-silk-dim hover:text-silk"
+                className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-silk-dim hover:text-silk"
               >
                 <X className="size-3.5" aria-hidden />
               </button>
@@ -80,8 +81,8 @@ export default function ReposPage() {
                           href={`#repo-${s.id}`}
                           aria-current={active === `repo-${s.id}` ? 'location' : undefined}
                           className={cn(
-                            'flex justify-between gap-3 whitespace-nowrap rounded-[4px] px-3 py-1 text-[14.5px] transition-colors',
-                            active === `repo-${s.id}` ? 'bg-mask-raised text-silk' : 'text-silk-dim hover:text-silk',
+                            'flex justify-between gap-3 whitespace-nowrap border-l-2 px-3 py-1 text-[14.5px] transition-colors',
+                            active === `repo-${s.id}` ? 'border-copper text-silk' : 'border-transparent text-silk-dim hover:text-silk',
                           )}
                         >
                           {s.label}
@@ -103,15 +104,17 @@ export default function ReposPage() {
             if (!secs.length) return null
             return (
               <div key={g.id} className="mb-16">
-                <header className="mb-8 border-b-2 border-copper pb-4">
+                <header className="mb-8">
+                  <LithoFiducial code={g.tag} className="mb-3" />
                   <h2 className="font-display text-[clamp(1.9rem,3.6vw,2.6rem)] font-[750] tracking-[-0.015em] [font-stretch:80%]">{g.label}</h2>
                   <p className="mt-1 max-w-[70ch] text-silk-dim">{g.lede}</p>
+                  <DatumRule accentWidth="24%" className="mt-5" />
                 </header>
                 {secs.map((s) => (
                   <section key={s.id} id={`repo-${s.id}`} aria-labelledby={`repo-${s.id}-h`} className="mb-12 scroll-mt-32">
                     <h3 id={`repo-${s.id}-h`} className="font-display text-[26px] font-[740] [font-stretch:82%]">{s.label}</h3>
                     <p className="text-[15px] text-silk-dim">{s.blurb}</p>
-                    <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-2">
+                    <ul className="mt-4">
                       {s.items.map((r) => (
                         <RepoCard key={r.repo} r={r} />
                       ))}
@@ -132,12 +135,12 @@ function RepoCard({ r }: { r: RepoEntry }) {
   const [imgFailed, setImgFailed] = useState(false)
   const initials = owner.slice(0, 2).toUpperCase()
   return (
-    <li className="chip-card flex flex-col rounded-[6px] border border-line bg-mask-raised/55 transition-colors hover:border-copper/60">
-      <div className="flex gap-3 p-4 pb-3">
+    <li className="signal-row flex flex-col border-b border-line py-5">
+      <div className="flex gap-3 pb-2">
         {imgFailed ? (
           <span
             aria-hidden
-            className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-chip-edge bg-chip font-mono text-[12px] font-semibold text-copper-bright"
+            className="grid size-9 shrink-0 place-items-center font-mono text-[12px] font-semibold text-copper-bright"
           >
             {initials}
           </span>
@@ -149,7 +152,7 @@ function RepoCard({ r }: { r: RepoEntry }) {
             width={36}
             height={36}
             onError={() => setImgFailed(true)}
-            className="size-9 shrink-0 rounded-[5px] border border-line bg-mask-sunken"
+            className="size-9 shrink-0"
           />
         )}
         <div className="min-w-0 flex-1">
@@ -159,13 +162,13 @@ function RepoCard({ r }: { r: RepoEntry }) {
           </a>
         </div>
       </div>
-      <div className="flex flex-1 flex-col px-4 pb-4">
+      <div className="flex flex-1 flex-col">
         <p className="text-[15px]"><Rich text={r.what} /></p>
         <p className="mt-2 text-[13.5px] text-silk-dim">Best for {r.bestFor.replace(/^[A-Z]/, (c) => c.toLowerCase())}</p>
         {!!r.highlights?.length && (
-          <ul className="mt-3 flex flex-wrap gap-1.5">
+          <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
             {r.highlights.map((h) => (
-              <li key={h} className="max-w-full break-words rounded-[3px] border border-line px-1.5 py-0.5 font-mono text-[11.5px] text-silk-dim">
+              <li key={h} className="max-w-full break-words border-b border-line/70 font-mono text-[12px] text-copper-bright/90">
                 {h}
               </li>
             ))}
@@ -195,7 +198,7 @@ function InstallLine({ cmd }: { cmd: string }) {
   const [copied, setCopied] = useState(false)
   const text = cmd.replace(/^`|`$/g, '')
   return (
-    <div className="mt-3 flex items-center gap-2 rounded-[4px] border border-line bg-mask-sunken py-1 pl-3 pr-1">
+    <div className="mt-3 flex items-center gap-2 border-b border-line py-1">
       <code className="min-w-0 flex-1 truncate font-mono text-[12.5px] text-silk" title={text}>
         {text}
       </code>
@@ -207,7 +210,7 @@ function InstallLine({ cmd }: { cmd: string }) {
           setCopied(true)
           setTimeout(() => setCopied(false), 1400)
         }}
-        className="grid size-7 shrink-0 place-items-center rounded-[3px] text-silk-dim hover:bg-mask-raised hover:text-silk"
+        className="grid size-7 shrink-0 place-items-center text-silk-dim hover:text-silk"
       >
         {copied ? <Check className="size-3.5 text-ok" /> : <Copy className="size-3.5" />}
       </button>

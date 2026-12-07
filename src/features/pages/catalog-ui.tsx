@@ -12,7 +12,7 @@ export function PinMeter({ ratio, label, pins = 8 }: { ratio: number; label: str
           <span key={i} className={i < filled ? 'h-2.5 w-[5px] rounded-[1px] bg-tin' : 'h-2.5 w-[5px] rounded-[1px] border border-copper/60'} />
         ))}
       </span>
-      <span className="w-8 text-right font-mono text-[12px] text-silk-dim" aria-hidden>
+      <span className="tnum w-9 text-right font-mono text-[12px] text-silk-dim" aria-hidden>
         {pct}%
       </span>
     </span>

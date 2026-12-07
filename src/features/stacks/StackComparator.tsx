@@ -55,15 +55,15 @@ export function StackComparator({
   return (
     <div className="space-y-5">
       {/* Slot selectors */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-line bg-mask-raised p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line py-4">
         <div className="flex flex-wrap items-center gap-2.5">
           {selected.map((stack, idx) => (
-            <div key={stack.id} className="flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask-sunken px-2.5 py-1">
+            <div key={stack.id} className="flex items-center gap-1.5 border-b border-line-strong px-2.5 py-1">
               <select
                 aria-label={`Select stack slot ${idx + 1}`}
                 value={stack.id}
                 onChange={(e) => replaceSlot(idx, e.target.value)}
-                className="max-w-[210px] bg-transparent text-[13px] text-silk focus:outline-none"
+                className="min-w-0 max-w-[210px] bg-transparent text-[13px] text-silk focus-visible:outline-2 focus-visible:outline-copper"
               >
                 {allStacks.map((opt) => (
                   <option
@@ -81,7 +81,7 @@ export function StackComparator({
                   type="button"
                   onClick={() => removeSlot(stack.id)}
                   aria-label={`Remove ${stack.name} from comparison`}
-                  className="rounded p-1 text-silk-dim hover:text-led focus-visible:outline-2 focus-visible:outline-copper"
+                  className="p-1 text-silk-dim hover:text-led focus-visible:outline-2 focus-visible:outline-copper"
                 >
                   <Trash2 className="size-3.5" aria-hidden />
                 </button>
@@ -93,7 +93,7 @@ export function StackComparator({
             <button
               type="button"
               onClick={addSlot}
-              className="inline-flex items-center gap-1.5 rounded-[4px] border border-dashed border-copper/60 px-3 py-1.5 text-[13px] font-medium text-copper-bright transition-colors hover:bg-copper-soft focus-visible:outline-2 focus-visible:outline-copper"
+              className="inline-flex items-center gap-1.5 border-b border-copper/60 px-3 py-1.5 text-[13px] font-medium text-copper-bright transition-colors focus-visible:outline-2 focus-visible:outline-copper"
             >
               <Plus className="size-3.5" aria-hidden />
               Add stack ({selected.length}/3)
@@ -107,10 +107,10 @@ export function StackComparator({
       </div>
 
       {/* Comparison Matrix */}
-      <div className="overflow-x-auto rounded-[6px] border border-line bg-mask-raised">
+      <div className="overflow-x-auto border-y border-line">
         <table className="w-full min-w-[680px] border-collapse text-left text-[13.5px]">
           <thead>
-            <tr className="border-b border-line-strong bg-mask-sunken">
+            <tr className="border-b border-line-strong">
               <th className="w-[170px] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.07em] text-silk-dim">
                 Dimension
               </th>
@@ -196,8 +196,8 @@ export function StackComparator({
                             <span
                               key={i}
                               className={cn(
-                                'h-1.5 rounded-[1px]',
-                                i < val ? 'bg-copper' : 'border border-line bg-mask-sunken',
+                                'h-1.5',
+                                i < val ? 'bg-copper' : 'bg-line',
                               )}
                             />
                           ))}
@@ -243,7 +243,7 @@ export function StackComparator({
               <th className="px-4 py-3 font-mono text-[11.5px] uppercase text-silk-dim">First command</th>
               {selected.map((s) => (
                 <td key={s.id} className="px-4 py-3 align-top">
-                  <code className="block overflow-x-auto rounded-[4px] border border-line bg-mask-sunken px-2.5 py-1.5 font-mono text-[11.5px] text-copper-bright">
+                  <code className="block overflow-x-auto border-b border-line px-2.5 py-1.5 font-mono text-[11.5px] text-copper-bright">
                     {s.starterCommands[0]}
                   </code>
                 </td>

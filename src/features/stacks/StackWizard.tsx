@@ -150,7 +150,7 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]">
       {/* Questions panel */}
-      <div className="space-y-5 rounded-[6px] border border-line bg-mask-raised p-5">
+      <div className="space-y-5 border-y border-line py-5">
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper-bright">Decision wizard</p>
@@ -159,7 +159,7 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
           <button
             type="button"
             onClick={() => setAnswers(DEFAULT_ANSWERS)}
-            className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-mask-sunken px-2.5 py-1 text-[12.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
+            className="inline-flex items-center gap-1 border-b border-line px-2.5 py-1 text-[12.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
           >
             <RotateCcw className="size-3.5" aria-hidden />
             Reset
@@ -179,10 +179,10 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
                   onClick={() => setAnswers((a) => ({ ...a, target: opt.value }))}
                   aria-pressed={active}
                   className={cn(
-                    'rounded-[4px] border px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                    'border-b-2 px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                     active
-                      ? 'border-copper bg-copper-soft text-silk'
-                      : 'border-line bg-mask-sunken/80 text-silk-dim hover:border-line-strong hover:text-silk',
+                      ? 'border-copper text-silk'
+                      : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
                   )}
                 >
                   <span className="block text-[13px] font-semibold">{opt.label}</span>
@@ -204,10 +204,10 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
                 onClick={() => setAnswers((a) => ({ ...a, offline: opt.value }))}
                 aria-pressed={answers.offline === opt.value}
                 className={cn(
-                  'rounded-[4px] border px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                  'border-b-2 px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                   answers.offline === opt.value
-                    ? 'border-copper bg-copper-soft font-medium text-copper-bright'
-                    : 'border-line bg-mask-sunken text-silk-dim hover:text-silk',
+                    ? 'border-copper font-medium text-copper-bright'
+                    : 'border-transparent text-silk-dim hover:text-silk',
                 )}
               >
                 {opt.label}
@@ -227,10 +227,10 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
                 onClick={() => setAnswers((a) => ({ ...a, scale: opt.value }))}
                 aria-pressed={answers.scale === opt.value}
                 className={cn(
-                  'rounded-[4px] border px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                  'border-b-2 px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                   answers.scale === opt.value
-                    ? 'border-copper bg-copper-soft font-medium text-copper-bright'
-                    : 'border-line bg-mask-sunken text-silk-dim hover:text-silk',
+                    ? 'border-copper font-medium text-copper-bright'
+                    : 'border-transparent text-silk-dim hover:text-silk',
                 )}
               >
                 {opt.label}
@@ -250,10 +250,10 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
                 onClick={() => setAnswers((a) => ({ ...a, language: opt.value }))}
                 aria-pressed={answers.language === opt.value}
                 className={cn(
-                  'rounded-[4px] border px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                  'border-b-2 px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                   answers.language === opt.value
-                    ? 'border-copper bg-copper-soft font-medium text-copper-bright'
-                    : 'border-line bg-mask-sunken text-silk-dim hover:text-silk',
+                    ? 'border-copper font-medium text-copper-bright'
+                    : 'border-transparent text-silk-dim hover:text-silk',
                 )}
               >
                 {opt.label}
@@ -273,10 +273,10 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
                 onClick={() => setAnswers((a) => ({ ...a, cost: opt.value }))}
                 aria-pressed={answers.cost === opt.value}
                 className={cn(
-                  'rounded-[4px] border px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                  'border-b-2 px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                   answers.cost === opt.value
-                    ? 'border-copper bg-copper-soft font-medium text-copper-bright'
-                    : 'border-line bg-mask-sunken text-silk-dim hover:text-silk',
+                    ? 'border-copper font-medium text-copper-bright'
+                    : 'border-transparent text-silk-dim hover:text-silk',
                 )}
               >
                 {opt.label}
@@ -288,7 +288,7 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
 
       {/* Live ranked results */}
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-line bg-mask-raised px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line px-4 py-3">
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-copper" aria-hidden />
             <span className="text-[14.5px] font-semibold text-silk">
@@ -298,26 +298,26 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
           <button
             type="button"
             onClick={() => onPinForCompare(topThreeIds)}
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-copper bg-copper-soft px-3 py-1.5 text-[12.5px] font-semibold text-copper-bright transition-colors hover:bg-copper hover:text-mask focus-visible:outline-2 focus-visible:outline-copper"
+            className="inline-flex items-center gap-1.5 border-b border-copper px-3 py-1.5 text-[12.5px] font-semibold text-copper-bright transition-colors hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
           >
             <GitCompareArrows className="size-3.5" aria-hidden />
             Compare top 3 side-by-side
           </button>
         </div>
 
-        <div className="space-y-3">
+        <div className="border-t border-line">
           {ranked.map(({ stack, pct, reasons }, index) => (
             <article
               key={stack.id}
               className={cn(
-                'rounded-[6px] border bg-mask-raised p-4 transition-colors',
+                'border-b py-4 transition-colors hover:bg-mask-raised/25',
                 index === 0 ? 'border-copper/75' : 'border-line hover:border-line-strong',
               )}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-[3px] border border-copper/50 bg-copper-soft px-1.5 py-0.5 font-mono text-[11px] font-semibold text-copper-bright">
+                    <span className="font-mono text-[11px] font-semibold text-copper-bright">
                       #{index + 1} · {stack.refCode}
                     </span>
                     <h4 className="text-[16.5px] font-[720] text-silk">{stack.name}</h4>
@@ -339,12 +339,12 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {reasons.map((r) => (
-                    <span key={r} className="rounded-[3px] border border-ok/35 bg-ok/10 px-2 py-0.5 text-[11.5px] text-ok">
+                    <span key={r} className="text-[11.5px] text-ok">
                       {r}
                     </span>
                   ))}
                   {stack.localLabPath && (
-                    <span className="rounded-[3px] border border-copper/45 bg-mask-sunken px-2 py-0.5 font-mono text-[11px] text-copper-bright">
+                    <span className="font-mono text-[11px] text-copper-bright">
                       Lab: {stack.localLabPath}
                     </span>
                   )}
@@ -353,7 +353,7 @@ export function StackWizard({ stacks, compareIds, onSelectStack, onPinForCompare
                 <button
                   type="button"
                   onClick={() => onSelectStack(stack)}
-                  className="rounded-[4px] border border-line-strong bg-mask-sunken px-3 py-1.5 text-[13px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
+                  className="border-b border-line-strong px-3 py-1.5 text-[13px] font-semibold text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
                 >
                   Inspect blueprint
                 </button>

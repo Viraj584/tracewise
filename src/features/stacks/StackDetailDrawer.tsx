@@ -91,24 +91,24 @@ export function StackDetailDrawer({
       />
       <div className="relative z-10 flex h-full w-full max-w-[780px] flex-col overflow-hidden border-l border-line-strong bg-mask text-silk">
         {/* Top bar */}
-        <div className="flex items-start justify-between gap-4 border-b border-line bg-mask-raised px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-[3px] border border-copper/50 bg-copper-soft px-2 py-0.5 font-mono text-[11.5px] font-semibold text-copper-bright">
+              <span className="font-mono text-[11.5px] font-semibold text-copper-bright">
                 {stack.refCode}
               </span>
               {categoryMeta && (
-                <span className="rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 text-[12px] text-silk-dim">
+                <span className="text-[12px] text-silk-dim">
                   {categoryMeta.label}
                 </span>
               )}
-              <span className="rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 text-[12px] capitalize text-silk-dim">
+              <span className="text-[12px] capitalize text-silk-dim">
                 {stack.difficulty}
               </span>
-              <span className="rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 text-[12px] text-silk-dim">
+              <span className="text-[12px] text-silk-dim">
                 {OFFLINE_LABELS[stack.offline]}
               </span>
-              <span className="rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 text-[12px] text-silk-dim">
+              <span className="text-[12px] text-silk-dim">
                 {COST_LABELS[stack.cost]}
               </span>
             </div>
@@ -123,14 +123,14 @@ export function StackDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close stack blueprint inspector"
-            className="shrink-0 rounded-[4px] border border-line bg-mask-sunken p-2 text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
+            className="shrink-0 border-b border-line p-2 text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
           >
             <X className="size-4" aria-hidden />
           </button>
         </div>
 
         {/* Action bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-mask-sunken/70 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
           <p className="font-mono text-[12px] text-copper-bright">{stack.pipeline}</p>
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -139,10 +139,10 @@ export function StackDetailDrawer({
               disabled={!compared && compareLimitReached}
               aria-pressed={compared}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper disabled:cursor-not-allowed disabled:opacity-45',
+                'inline-flex items-center gap-1.5 border-b-2 px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-copper disabled:cursor-not-allowed disabled:opacity-45',
                 compared
-                  ? 'border-copper bg-copper-soft text-copper-bright'
-                  : 'border-line-strong bg-mask-raised text-silk hover:border-copper',
+                  ? 'border-copper text-copper-bright'
+                  : 'border-transparent text-silk hover:border-copper',
               )}
             >
               <GitCompareArrows className="size-3.5" aria-hidden />
@@ -154,15 +154,15 @@ export function StackDetailDrawer({
               onClick={() => onToggleStudied(stack.id)}
               aria-pressed={studied}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-copper',
+                'inline-flex items-center gap-1.5 border-b-2 px-3 py-1.5 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-copper',
                 studied
-                  ? 'border-ok/60 bg-ok/15 text-ok'
-                  : 'border-copper bg-copper text-mask hover:bg-copper-bright',
+                  ? 'border-ok/60 text-ok'
+                  : 'border-copper text-copper-bright hover:text-silk',
               )}
             >
               <span
                 aria-hidden
-                className={cn('size-2 rounded-full', studied ? 'bg-ok' : 'border border-mask bg-transparent')}
+                className={cn('size-2 rounded-full', studied ? 'bg-ok' : 'border border-copper')}
               />
               {studied ? 'Soldered (Studied)' : 'Mark Studied'}
             </button>
@@ -176,13 +176,13 @@ export function StackDetailDrawer({
 
           {/* Local runnable lab callout */}
           {stack.localLabPath && (
-            <div className="rounded-[6px] border border-copper/45 bg-copper-soft px-4 py-3">
+            <div className="border-y border-copper/45 px-4 py-3">
               <p className="font-mono text-[11.5px] uppercase tracking-[0.07em] text-copper-bright">
                 Runnable repo lab included
               </p>
               <p className="mt-1 text-[14px] text-silk">
                 Practice this architecture hands-on in{' '}
-                <code className="rounded-[3px] border border-line bg-mask-sunken px-1.5 py-0.5 font-mono text-[12.5px] text-copper-bright">
+                <code className="font-mono text-[12.5px] text-copper-bright">
                   {stack.localLabPath}
                 </code>{' '}
                 inside the Tracewise GitHub repository — includes runnable code, README exercises, and automated tests.
@@ -203,7 +203,7 @@ export function StackDetailDrawer({
             <h3 id="layers-heading" className="mb-2.5 text-[15px] font-semibold text-silk">
               Layer-by-layer breakdown
             </h3>
-            <div className="divide-y divide-line rounded-[6px] border border-line bg-mask-raised/70">
+            <div className="divide-y divide-line border-y border-line">
               {stack.layers.map((layer, idx) => (
                 <div key={`${layer.role}-${idx}`} className="grid gap-2 px-4 py-3 sm:grid-cols-[150px_190px_minmax(0,1fr)] sm:items-baseline">
                   <span className="font-mono text-[11.5px] uppercase tracking-[0.05em] text-copper-bright">
@@ -221,10 +221,10 @@ export function StackDetailDrawer({
             <h3 id="trace-heading" className="mb-2.5 text-[15px] font-semibold text-silk">
               Follow one write (request lifecycle)
             </h3>
-            <ol className="space-y-2 rounded-[6px] border border-line bg-mask-sunken p-4">
+            <ol className="space-y-2 border-y border-line py-4">
               {stack.requestTrace.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-[14px] leading-[1.55] text-silk">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-copper/60 bg-mask-raised font-mono text-[11px] text-copper-bright [font-variant-numeric:tabular-nums]">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-copper/60 font-mono text-[11px] text-copper-bright [font-variant-numeric:tabular-nums]">
                     {idx + 1}
                   </span>
                   <span>{step}</span>
@@ -235,15 +235,15 @@ export function StackDetailDrawer({
 
           {/* Decision tradeoffs */}
           <section aria-labelledby="tradeoffs-heading" className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[6px] border border-ok/35 bg-mask-raised/75 p-3.5">
+            <div className="border-y border-ok/35 py-3.5">
               <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-ok">Choose because</p>
               <p className="mt-1.5 text-[13.5px] leading-[1.55] text-silk">{stack.chooseBecause}</p>
             </div>
-            <div className="rounded-[6px] border border-copper/40 bg-mask-raised/75 p-3.5">
+            <div className="border-y border-copper/40 py-3.5">
               <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-copper-bright">Switch when</p>
               <p className="mt-1.5 text-[13.5px] leading-[1.55] text-silk">{stack.switchWhen}</p>
             </div>
-            <div className="rounded-[6px] border border-led/40 bg-mask-raised/75 p-3.5">
+            <div className="border-y border-led/40 py-3.5">
               <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-led">Avoid if</p>
               <p className="mt-1.5 text-[13.5px] leading-[1.55] text-silk">{stack.avoidIf}</p>
             </div>
@@ -251,7 +251,7 @@ export function StackDetailDrawer({
 
           {/* Best for & Scores */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <section className="rounded-[6px] border border-line bg-mask-raised/70 p-4">
+            <section className="border-y border-line py-4">
               <h3 className="text-[14.5px] font-semibold text-silk">Best suited for</h3>
               <ul className="mt-2.5 space-y-1.5">
                 {stack.bestFor.map((item) => (
@@ -263,14 +263,14 @@ export function StackDetailDrawer({
               </ul>
               <div className="mt-3.5 flex flex-wrap gap-1.5">
                 {stack.primaryLanguages.map((lang) => (
-                  <span key={lang} className="rounded-[3px] border border-line bg-mask-sunken px-2 py-0.5 font-mono text-[11.5px] text-silk">
+                  <span key={lang} className="font-mono text-[11.5px] text-silk">
                     {lang}
                   </span>
                 ))}
               </div>
             </section>
 
-            <section className="rounded-[6px] border border-line bg-mask-raised/70 p-4">
+            <section className="border-y border-line py-4">
               <h3 className="text-[14.5px] font-semibold text-silk">Engineering profile</h3>
               <div className="mt-2.5 space-y-2.5">
                 {SCORE_ROWS.map(({ key, label }) => {
@@ -286,8 +286,8 @@ export function StackDetailDrawer({
                           <span
                             key={i}
                             className={cn(
-                              'h-1.5 rounded-[1px]',
-                              i < val ? 'bg-copper' : 'border border-line bg-mask-sunken',
+                              'h-1.5',
+                              i < val ? 'bg-copper' : 'bg-line',
                             )}
                           />
                         ))}
@@ -309,13 +309,13 @@ export function StackDetailDrawer({
               <button
                 type="button"
                 onClick={() => handleCopy(stack.starterCommands.join('\n'), 'all-cmds')}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-mask-raised px-2.5 py-1 font-mono text-[11.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
+                className="inline-flex items-center gap-1 border-b border-line px-2.5 py-1 font-mono text-[11.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
               >
                 {copiedKey === 'all-cmds' ? <Check className="size-3.5 text-ok" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
                 {copiedKey === 'all-cmds' ? 'Copied' : 'Copy all'}
               </button>
             </div>
-            <pre className="overflow-x-auto rounded-[6px] border border-line bg-mask-sunken p-3.5 font-mono text-[12.5px] leading-[1.6] text-silk">
+            <pre className="overflow-x-auto border-y border-line py-3.5 font-mono text-[12.5px] leading-[1.6] text-silk">
               <code>{stack.starterCommands.join('\n')}</code>
             </pre>
           </section>
@@ -330,13 +330,13 @@ export function StackDetailDrawer({
               <button
                 type="button"
                 onClick={() => handleCopy(stack.folderTree, 'tree')}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-mask-raised px-2.5 py-1 font-mono text-[11.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
+                className="inline-flex items-center gap-1 border-b border-line px-2.5 py-1 font-mono text-[11.5px] text-silk-dim transition-colors hover:border-copper hover:text-silk focus-visible:outline-2 focus-visible:outline-copper"
               >
                 {copiedKey === 'tree' ? <Check className="size-3.5 text-ok" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
                 {copiedKey === 'tree' ? 'Copied' : 'Copy tree'}
               </button>
             </div>
-            <pre className="overflow-x-auto rounded-[6px] border border-line bg-mask-sunken p-3.5 font-mono text-[12.5px] leading-[1.55] text-silk-dim">
+            <pre className="overflow-x-auto border-y border-line py-3.5 font-mono text-[12.5px] leading-[1.55] text-silk-dim">
               <code>{stack.folderTree}</code>
             </pre>
           </section>
@@ -353,7 +353,7 @@ export function StackDetailDrawer({
                   href={doc.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-mask-raised px-3 py-1.5 text-[13.5px] text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
+                  className="inline-flex items-center gap-1.5 border-b border-line-strong px-3 py-1.5 text-[13.5px] text-silk transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline-2 focus-visible:outline-copper"
                 >
                   {doc.label}
                   <ExternalLink className="size-3.5 text-copper" aria-hidden />

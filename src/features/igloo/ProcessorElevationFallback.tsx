@@ -203,7 +203,7 @@ export function ProcessorElevationFallback({
   const spineBottomOffsets: readonly number[] = [506 - 72, 506, 506 + 72, 506]
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center select-none">
+    <div className="processor-fallback relative flex h-full w-full items-center justify-center select-none">
       <svg
         viewBox="0 0 660 620"
         className="h-full max-h-[640px] w-full max-w-[660px]"

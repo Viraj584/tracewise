@@ -6,6 +6,7 @@ import { languageCatalog, type LanguageMeta } from '@/content'
 import type { LanguageFamily } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
 import { LithoFiducial } from '@/features/igloo/SiliconDecor'
+import { DomainPractice } from '@/features/paths/DomainPractice'
 import { cn } from '@/lib/utils'
 import { PinMeter } from './catalog-ui'
 import { useScrollSpy } from './use-scroll-spy'
@@ -98,6 +99,7 @@ export default function LanguagesPage() {
               )
             })}
           </ul>
+          <DomainPractice domain="languages" />
         </section>
       )}
 

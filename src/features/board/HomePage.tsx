@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, Keyboard, Layers, Orbit, Plus, Terminal, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Keyboard, Layers, Orbit, Plus, Terminal, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { languageCatalog, roadmapCatalog } from '@/content'
@@ -25,6 +25,7 @@ import {
 import { useProgress } from '@/lib/progress'
 import { getPaletteSpec, useTheme } from '@/lib/theme'
 import { cn, prefersReducedMotion } from '@/lib/utils'
+import { ResumePath } from '@/features/paths/ResumePath'
 import { Board } from './Board'
 
 const VIEW_MODES: readonly { id: ProcessorViewMode; label: string }[] = [
@@ -32,6 +33,33 @@ const VIEW_MODES: readonly { id: ProcessorViewMode; label: string }[] = [
   { id: 'xray', label: 'X-RAY' },
   { id: 'thermal', label: 'THERMAL' },
 ]
+
+function DiagnosticMode({ compact = false }: { compact?: boolean }) {
+  const mode = useWorldStore((s) => s.viewMode)
+  const setMode = useWorldStore((s) => s.setViewMode)
+  return (
+    <fieldset aria-label="3D silicon diagnostic view mode" className={cn('inline-flex items-center',
+      compact ? 'gap-3' : 'rounded-full border border-line bg-mask-raised/70 p-1')}>
+      {VIEW_MODES.map(({ id, label }) => (
+        <label key={id} className={cn(
+          'relative inline-flex min-h-11 min-w-11 items-center justify-center transition-colors',
+          compact ? 'border-b-2 px-0.5' : 'rounded-full px-3',
+          mode === id
+            ? compact ? 'border-copper font-semibold text-copper' : 'bg-copper font-semibold text-mask'
+            : 'border-transparent text-silk-dim hover:text-silk',
+        )}>
+          <input type="radio" name="diagnostic" value={id} checked={mode === id}
+            className="absolute inset-0 size-full cursor-pointer appearance-none rounded-[inherit]"
+            onChange={() => {
+              setMode(id)
+              if (useWorldStore.getState().soundEnabled) playPaletteTick()
+            }} />
+          {label}
+        </label>
+      ))}
+    </fieldset>
+  )
+}
 
 const ProcessorWorld = lazy(() =>
   import('@/features/igloo/ProcessorWorld').then((m) => ({ default: m.ProcessorWorld })),
@@ -75,8 +103,6 @@ export default function HomePage() {
   const setActiveLayer = useWorldStore((s) => s.setActiveLayer)
   const setHoveredLayer = useWorldStore((s) => s.setHoveredLayer)
   const ambientPaused = useWorldStore((s) => s.ambientPaused)
-  const viewMode = useWorldStore((s) => s.viewMode)
-  const setViewMode = useWorldStore((s) => s.setViewMode)
   const freeOrbit = useWorldStore((s) => s.freeOrbit)
   const toggleFreeOrbit = useWorldStore((s) => s.toggleFreeOrbit)
   const soundEnabled = useWorldStore((s) => s.soundEnabled)
@@ -85,21 +111,22 @@ export default function HomePage() {
   const isPinned = useDesktopPinMode(reduced)
 
   const { layers, totals, atlasCounts } = useMemo(() => buildProcessorLayers(), [])
-  const completedCount = Object.keys(done).length
+  const viewerRef = useRef<HTMLDivElement>(null)
 
   const trackRef = useRef<HTMLElement>(null)
   const [stageVisible, setStageVisible] = useState(true)
   const [explodePct, setExplodePct] = useState(18)
   /** Igloo.inc interaction-gated detail reveal: null while scrolling, unfolds cleanly on wafer/button interaction */
-  const [inspectedLayer, setInspectedLayer] = useState<number | null>(null)
+  const [inspectedLayer, inspect] = useState<number | null>(null)
   const [hoveredPinLabel, setHoveredPinLabel] = useState<string | null>(null)
   const [keysLegendOpen, setKeysLegendOpen] = useState(false)
-  const [directoryView, setDirectoryView] = useState<'schematic' | 'ledger'>('schematic')
+  const [directoryView, setDirectoryView] = useState<'schematic' | 'ledger'>(() => window.innerWidth < 768 ? 'ledger' : 'schematic')
 
   const lastPctRef = useRef(18)
-  const lastLayerRef = useRef(0)
+  const lastLayerRef = useRef(activeLayer)
   const prevLayerProgressRef = useRef<[number, number, number, number, number]>([0, 0, 0, 0, 0])
-  const scrollLockUntilRef = useRef(0)
+  const targetLayer = useRef<number | null>(null)
+  const manualSeparation = useRef<number | null>(null)
   const lastScrollYRef = useRef(0)
   const lastScrollTimeRef = useRef(0)
 
@@ -155,6 +182,12 @@ export default function HomePage() {
     }
   }, [explodePct, soundEnabled, stageVisible, ambientPaused, reduced])
 
+  const setInspectedLayer = useCallback((layer: number | null) => {
+    worldMotion.hoveredSubjectIdx = -1
+    setHoveredPinLabel(null)
+    inspect(layer)
+  }, [])
+
   // Close inspected detail tray on Escape
   useEffect(() => {
     if (inspectedLayer === null) return
@@ -163,11 +196,11 @@ export default function HomePage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [inspectedLayer])
+  }, [inspectedLayer, setInspectedLayer])
 
   // Pause 3D WebGL stage offscreen when browsing #directory / footer
   useEffect(() => {
-    const el = trackRef.current
+    const el = isPinned ? trackRef.current : viewerRef.current
     if (!el || typeof IntersectionObserver === 'undefined') return
     const io = new IntersectionObserver(
       ([entry]) => setStageVisible(Boolean(entry?.isIntersecting)),
@@ -175,112 +208,105 @@ export default function HomePage() {
     )
     io.observe(el)
     return () => io.disconnect()
+  }, [isPinned])
+
+  const separate = useCallback((amount: number) => {
+    worldMotion.explode = amount
+    const pct = Math.round(amount * 100)
+    if (lastPctRef.current !== pct) {
+      lastPctRef.current = pct
+      setExplodePct(pct)
+    }
   }, [])
 
-  // Smooth continuous scroll + scroll velocity feeding 3D physics & GPU ion particles
+  // A deliberate selection owns the camera until scrolling resumes. Don't fight
+  // native smooth scrolling by selecting all the intervening layers in turn.
   useEffect(() => {
-    const updateFromScroll = () => {
+    const track = trackRef.current
+    if (!track || !isPinned) {
+      worldMotion.scroll = lastLayerRef.current / 4
+      separate(0.88)
+      return
+    }
+    const update = () => {
       const now = performance.now()
       const dy = window.scrollY - lastScrollYRef.current
       const dt = Math.max(8, now - lastScrollTimeRef.current)
       lastScrollYRef.current = window.scrollY
       lastScrollTimeRef.current = now
       worldMotion.scrollVelocity = Math.max(-3.5, Math.min(3.5, (dy / dt) * 1.4))
-
-      const track = trackRef.current
-      if (!track || !isPinned) {
-        worldMotion.scroll = lastLayerRef.current / 4
-        worldMotion.explode = 0.88
-        return
-      }
       const rect = track.getBoundingClientRect()
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight)
-      const progress = Math.max(0, Math.min(1, -rect.top / scrollable))
+      const progress = Math.max(0, Math.min(1, (56 - rect.top) / Math.max(1, rect.height - window.innerHeight + 56)))
       worldMotion.scroll = progress
-      // Smooth continuous explosion ramp across scroll
-      const t = Math.min(1, progress / 0.25)
-      const smooth = t * t * (3 - 2 * t)
-      const explode = 0.16 + 0.84 * smooth
-      worldMotion.explode = explode
+      if (targetLayer.current !== null) return
+      if (dy) manualSeparation.current = null
+      separate(manualSeparation.current ?? 0.18 + 0.82 * progress * (2 - progress))
 
-      const pct = Math.round(explode * 100)
-      if (Math.abs(pct - lastPctRef.current) >= 2) {
-        lastPctRef.current = pct
-        setExplodePct(pct)
-      }
-
-      if (now < scrollLockUntilRef.current) return
-
-      const nextLayer = Math.min(4, Math.max(0, Math.floor(progress * 5 - 0.0001)))
-      if (nextLayer !== lastLayerRef.current) {
-        lastLayerRef.current = nextLayer
-        setActiveLayer(nextLayer)
-        if (useWorldStore.getState().soundEnabled) {
-          playWaferDetent(nextLayer)
-        }
-        // Auto-collapse detail tray on passive scroll to next wafer (Igloo.inc minimalism)
-        setInspectedLayer((cur) => (cur !== null && cur !== nextLayer ? null : cur))
+      const next = Math.min(4, Math.floor(progress * 5))
+      if (next !== lastLayerRef.current) {
+        lastLayerRef.current = next
+        setActiveLayer(next)
+        setInspectedLayer(null)
+        if (useWorldStore.getState().soundEnabled) playWaferDetent(next)
       }
     }
-
-    let lastX = 0
-    let lastY = 0
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || reduced) return
-      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1
-      const ny = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1
-      const dx = nx - lastX
-      const dy = ny - lastY
-      lastX = nx
-      lastY = ny
-      worldMotion.pointerX = nx
-      worldMotion.pointerY = ny
-      worldMotion.pointerVelocity = Math.min(2, Math.hypot(dx, dy) * 20)
+    const release = () => { targetLayer.current = null }
+    const settle = () => {
+      if (targetLayer.current === null) return
+      release()
+      update()
     }
-
-    updateFromScroll()
-    window.addEventListener('scroll', updateFromScroll, { passive: true })
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    const interrupt = (e: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) release()
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('scrollend', settle)
+    window.addEventListener('wheel', release, { passive: true })
+    window.addEventListener('pointerdown', release)
+    window.addEventListener('keydown', interrupt)
     return () => {
-      window.removeEventListener('scroll', updateFromScroll)
-      window.removeEventListener('pointermove', onPointerMove)
+      release()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('scrollend', settle)
+      window.removeEventListener('wheel', release)
+      window.removeEventListener('pointerdown', release)
+      window.removeEventListener('keydown', interrupt)
     }
-  }, [isPinned, reduced, setActiveLayer])
+  }, [isPinned, setActiveLayer, setInspectedLayer, separate])
 
-  /**
-   * User explicitly interacted with a silicon wafer (3D click or edge scrubber):
-   * triggers spring-mass shockwave impulse, scrolls cleanly to that layer, and reveals details!
-   */
   const interactLayer = useCallback(
     (idx: number, openDetails = true) => {
-      const clamped = Math.max(0, Math.min(4, idx))
-      lastLayerRef.current = clamped
-      scrollLockUntilRef.current = performance.now() + 800
-      setActiveLayer(clamped)
-      triggerWaferImpulse(clamped, 1.35)
-      if (useWorldStore.getState().soundEnabled) {
-        playShockwaveRipple(clamped)
-      }
-      if (openDetails) {
-        setInspectedLayer((cur) => (cur === clamped ? null : clamped))
-      }
-      worldMotion.explode = clamped === 0 && !openDetails ? 0.2 : 1.0
-      setExplodePct(clamped === 0 && !openDetails ? 20 : 100)
-
-      if (isPinned && trackRef.current) {
-        const trackTop = trackRef.current.getBoundingClientRect().top + window.scrollY
-        const scrollable = Math.max(1, trackRef.current.offsetHeight - window.innerHeight)
-        const targetRatio = clamped === 0 ? 0.02 : (clamped + 0.16) / 5
-        window.scrollTo({
-          top: trackTop + targetRatio * scrollable,
-          behavior: reduced ? 'auto' : 'smooth',
-        })
+      const next = Math.max(0, Math.min(4, idx))
+      const opening = openDetails && inspectedLayer !== next
+      setInspectedLayer(opening ? next : null)
+      setActiveLayer(next)
+      lastLayerRef.current = next
+      triggerWaferImpulse(next, 1.35)
+      if (useWorldStore.getState().soundEnabled) playShockwaveRipple(next)
+      const track = trackRef.current
+      if (isPinned && track) {
+        const rect = track.getBoundingClientRect()
+        const ratio = (next + 0.28) / 5
+        const offset = rect.top - 56 + ratio * (rect.height - window.innerHeight + 56)
+        manualSeparation.current = opening ? 1 : 0.18 + 0.82 * ratio * (2 - ratio)
+        separate(manualSeparation.current)
+        if (Math.abs(offset) > 1) {
+          targetLayer.current = next
+          window.scrollBy({ top: offset, behavior: 'smooth' })
+        }
       } else {
-        const el = document.getElementById(`layer-section-${clamped}`)
-        if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+        worldMotion.scroll = next / 4
+        if (opening) requestAnimationFrame(() => {
+          document.getElementById(`layer-section-${next}`)?.scrollIntoView({
+            behavior: reduced ? 'instant' : 'smooth', block: 'nearest',
+          })
+        })
       }
     },
-    [isPinned, reduced, setActiveLayer],
+    [isPinned, inspectedLayer, reduced, setActiveLayer, setInspectedLayer, separate],
   )
 
   const jumpToDirectory = useCallback(() => {
@@ -289,22 +315,10 @@ export default function HomePage() {
   }, [reduced])
 
   const toggleExplodeState = useCallback(() => {
-    const nextExploded = worldMotion.explode < 0.65
-    worldMotion.explode = nextExploded ? 1.0 : 0.16
-    lastPctRef.current = nextExploded ? 100 : 16
-    setExplodePct(nextExploded ? 100 : 16)
+    manualSeparation.current = worldMotion.explode < 0.65 ? 1 : 0.18
+    separate(manualSeparation.current)
     triggerWaferImpulse(activeLayer, 0.9)
-    if (isPinned && trackRef.current) {
-      const trackTop = trackRef.current.getBoundingClientRect().top + window.scrollY
-      const scrollable = Math.max(1, trackRef.current.offsetHeight - window.innerHeight)
-      const targetRatio = nextExploded ? Math.max(0.28, (activeLayer + 0.16) / 5) : 0
-      scrollLockUntilRef.current = performance.now() + 700
-      window.scrollTo({
-        top: trackTop + targetRatio * scrollable,
-        behavior: reduced ? 'auto' : 'smooth',
-      })
-    }
-  }, [activeLayer, isPinned, reduced])
+  }, [activeLayer, separate])
 
   useBenchKeyboard({
     enabled: stageVisible,
@@ -321,6 +335,11 @@ export default function HomePage() {
 
   const currentLayer = layers[activeLayer] ?? layers[0]
   const isInspected = inspectedLayer === currentLayer.index
+  const pathAction = (
+    <Link viewTransition to="/roadmaps" className="trace-action">
+      Find my path <ArrowRight className="size-4" aria-hidden />
+    </Link>
+  )
 
   return (
     <div className="relative">
@@ -330,16 +349,16 @@ export default function HomePage() {
       </div>
 
       {/* =====================================================================
-          DESKTOP PINNED 540VH IGLOO-STYLE EXPLODED PROCESSOR STAGE
+          DESKTOP PINNED 360VH IGLOO-STYLE EXPLODED PROCESSOR STAGE
           Scroll orbits & explodes quietly; details unfold ONLY on interaction!
       ===================================================================== */}
       {isPinned ? (
         <section
           ref={trackRef}
           aria-label="Interactive 5-layer exploded silicon processor"
-          className="relative h-[540vh]"
+          className="relative h-[360vh]"
         >
-          <div className="sticky top-14 flex h-[calc(100dvh-56px)] flex-col overflow-hidden">
+          <div className="processor-stage sticky top-14 flex h-[calc(100dvh-56px)] flex-col overflow-hidden">
             {/* Full-bleed 3D Exploded Processor + Physics + GPU Ion Particles */}
             <div className="absolute inset-0 z-0">
               <Suspense
@@ -372,7 +391,7 @@ export default function HomePage() {
               explodePct={explodePct / 100}
               isLight={theme === 'light'}
               reduced={reduced}
-              active={stageVisible}
+              active={stageVisible && isInspected && !ambientPaused}
               inspected={isInspected}
             />
 
@@ -388,44 +407,14 @@ export default function HomePage() {
             />
 
             {/* Top Minimal Peripheral Coordinate Datum + Diagnostic Modes & 360 Orbit */}
-            <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 border-b border-line/80 px-8 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-silk-dim">
+            <div className="relative z-10 flex w-full items-center justify-between gap-4 px-[4vw] py-3 font-mono text-[11px] tracking-[0.06em] text-silk-dim">
               <div className="flex min-w-0 items-center gap-4">
-                <LithoFiducial code={`${currentLayer.code} · ${currentLayer.physicalRole}`} />
-                {hoveredPinLabel && (
-                  <span className="hidden items-center gap-2 text-copper xl:inline-flex">
-                    <span aria-hidden className="h-px w-5 bg-copper" />
-                    <span>PIN // {hoveredPinLabel}</span>
-                  </span>
-                )}
+                <LithoFiducial code={hoveredPinLabel ? `Pin ${hoveredPinLabel}` : currentLayer.code} />
               </div>
 
-              <div className="flex shrink-0 items-center gap-4">
-                {/* Borderless diagnostic render mode selector: SOLID · X-RAY · THERMAL */}
-                <div role="radiogroup" aria-label="3D silicon diagnostic view mode" className="flex items-center gap-3">
-                  {VIEW_MODES.map((m) => {
-                    const active = viewMode === m.id
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => {
-                          setViewMode(m.id)
-                          if (soundEnabled) playPaletteTick()
-                        }}
-                        className={cn(
-                          'min-h-[36px] border-b-2 px-0.5 transition-colors',
-                          active
-                            ? 'border-copper font-semibold text-copper'
-                            : 'border-transparent text-silk-dim hover:text-silk',
-                        )}
-                      >
-                        {m.label}
-                      </button>
-                    )
-                  })}
-                </div>
+              <div className="flex shrink-0 items-center gap-3">
+                {/* Segmented diagnostic render mode selector: SOLID · X-RAY · THERMAL */}
+                <DiagnosticMode />
 
                 <span aria-hidden className="h-3 w-px bg-line" />
 
@@ -439,7 +428,7 @@ export default function HomePage() {
                   aria-pressed={freeOrbit}
                   title={freeOrbit ? 'Exit free 360° orbit (drag canvas to rotate)' : 'Unlock free 360° drag orbit'}
                   className={cn(
-                    'inline-flex min-h-[36px] items-center gap-1.5 border-b-2 transition-colors',
+                    'inline-flex min-h-[44px] items-center gap-1.5 border-b-2 transition-colors',
                     freeOrbit
                       ? 'border-signal font-semibold text-signal'
                       : 'border-transparent text-silk-dim hover:text-silk',
@@ -449,75 +438,52 @@ export default function HomePage() {
                   <span>360°</span>
                 </button>
 
-                <span aria-hidden className="hidden h-3 w-px bg-line xl:inline-block" />
-                <span className="tnum hidden xl:inline">
-                  {paletteSpec.wadaId} · {String(explodePct).padStart(3, '0')}%
-                </span>
                 <span aria-hidden className="hidden h-3 w-px bg-line lg:inline-block" />
                 <button
                   type="button"
                   onClick={jumpToDirectory}
-                  className="ta-track-breathe inline-flex min-h-[36px] items-center gap-1.5 text-silk transition-colors hover:text-copper"
+                  className="ta-track-breathe inline-flex min-h-[44px] items-center gap-1.5 text-silk transition-colors hover:text-copper"
                 >
-                  Skip to schematic
+                  All subjects
                   <ArrowDown className="size-3.5 text-copper" aria-hidden />
                 </button>
               </div>
             </div>
 
-            {/* Center Open-Air Minimal Igloo Layer Focus + Right 5-Wafer Scrubber */}
-            <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-between px-8 py-4">
-              {/* Left Minimal Sculptural Focus — Details Reveal ONLY When Interacted */}
-              <div className="pointer-events-auto flex max-w-[520px] flex-col">
-                <div className="flex items-baseline gap-3.5 font-mono">
-                  <span className="tnum font-display text-[clamp(2.5rem,3.8vw,3.5rem)] font-[760] leading-none tracking-[-0.04em] text-copper">
-                    0{currentLayer.index + 1}
-                  </span>
-                  <span className="tnum text-[11px] uppercase tracking-[0.14em] text-silk-dim">
-                    / 05 · {currentLayer.shortLabel}
-                  </span>
+            <div className="pointer-events-none relative z-10 flex min-h-0 flex-1 items-center justify-between pl-[5vw] pr-[2.5vw]">
+              <div className={cn('pointer-events-auto max-h-full overflow-y-auto overscroll-contain py-3 pr-2',
+                isInspected ? 'w-[42vw]' : 'w-[35vw]')}>
+                <div key={currentLayer.index} className="path-signal">
+                  <div className="flex items-center gap-3 font-mono text-xs text-silk-dim">
+                    <span className="text-copper-bright">0{currentLayer.index + 1} / 05</span>
+                    <span aria-hidden className="h-px w-10 bg-copper" />
+                    {currentLayer.shortLabel}
+                  </div>
+                  <h1 className={cn('my-5 font-display font-[750] leading-[.98] tracking-[-.03em] [font-stretch:84%]',
+                    isInspected ? 'text-[clamp(2rem,3vw,3.6rem)]' : 'text-[clamp(3.1rem,5.9vw,7.5rem)]')}>
+                    {currentLayer.index === 0 && !isInspected ? <>Inside the<br />machine<span className="text-copper">.</span></> : currentLayer.title}
+                  </h1>
+                  {!isInspected && <p className="max-w-[35ch] text-[clamp(1.05rem,1.38vw,1.32rem)] leading-[1.46] text-silk-dim">
+                    {currentLayer.index === 0
+                      ? 'Learn computer engineering, from your first bit to the systems behind modern software.'
+                      : currentLayer.thesis}
+                  </p>}
                 </div>
-
-                <h1 className="mt-2.5 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-[760] leading-[1.03] tracking-[-0.03em] text-silk [font-stretch:82%]">
-                  {currentLayer.index === 0 ? 'Everything an engineer learns, layered like silicon.' : currentLayer.title}
-                </h1>
-
-                <p className="mt-3 max-w-[44ch] text-[15.5px] leading-relaxed text-silk-dim">
-                  {currentLayer.thesis}
-                </p>
-
-                {/* Primary Igloo Interaction Trigger: unfolds or collapses this wafer's modules */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px] uppercase tracking-[0.09em]">
-                  <button
-                    type="button"
-                    onClick={() => interactLayer(currentLayer.index, true)}
-                    aria-expanded={isInspected}
-                    aria-controls="layer-detail-tray"
-                    className="ta-track-breathe group inline-flex min-h-[44px] items-center gap-2.5 border-b border-copper pb-1 font-semibold text-copper transition-colors hover:border-copper-bright hover:text-copper-bright"
-                  >
-                    {isInspected ? (
-                      <>
-                        <X className="size-3.5" aria-hidden />
-                        Hide L{currentLayer.index} modules
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="size-3.5 transition-transform group-hover:rotate-90" aria-hidden />
-                        Inspect L{currentLayer.index} · {currentLayer.subjects.length} modules
-                      </>
-                    )}
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  {!isInspected && pathAction}
+                  <button type="button" onClick={() => interactLayer(currentLayer.index, true)}
+                    aria-expanded={isInspected} aria-controls="layer-detail-tray"
+                    className="group inline-flex min-h-11 items-center gap-2 text-base font-semibold transition-colors hover:text-copper">
+                    {isInspected ? <X className="size-4 text-copper" aria-hidden /> :
+                      <Plus className="size-4 text-copper transition-transform group-hover:rotate-90" aria-hidden />}
+                    {isInspected ? 'Close subjects' : 'Inspect layer'}
                   </button>
-
-                  {!isInspected && (
-                    <span className="text-[11px] tracking-[0.1em] text-silk-dim/80">
-                      OR CLICK ANY 3D SILICON WAFER
-                    </span>
-                  )}
                 </div>
+                {!isInspected && <ResumePath />}
 
                 {/* Interaction-Gated Smooth Unfolding Module Detail Tray (MD-28 Grid Row Spring, ZERO BOXES) */}
                 <div
-                  id="layer-detail-tray"
+                  id="layer-detail-tray" inert={!isInspected}
                   className={cn(
                     'grid transition-[grid-template-rows,opacity,margin] duration-300 ease-[cubic-bezier(0.18,0.8,0.24,1)]',
                     isInspected ? 'mt-5 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0',
@@ -562,18 +528,11 @@ export default function HomePage() {
                       aria-expanded={isExpandedHere}
                       className="group flex min-h-[44px] items-center gap-3 py-1 pl-4 text-right font-mono transition-colors"
                     >
-                      <span
-                        className={cn(
-                          'text-[11px] uppercase tracking-[0.1em] transition-opacity duration-200',
-                          isActive ? 'text-silk opacity-100' : 'text-silk-dim opacity-0 group-hover:opacity-100',
-                        )}
-                      >
-                        {l.shortLabel}
-                      </span>
+                      <span className="sr-only">{l.shortLabel}</span>
                       <span
                         className={cn(
                           'tnum text-[11px] tracking-[0.08em]',
-                          isActive ? 'font-semibold text-copper' : 'text-silk-dim group-hover:text-silk',
+                          isActive ? 'font-semibold text-copper' : 'font-medium text-silk group-hover:text-copper-bright',
                         )}
                       >
                         L{l.index}
@@ -583,10 +542,10 @@ export default function HomePage() {
                         className={cn(
                           'block transition-all duration-200',
                           isExpandedHere
-                            ? 'h-[3px] w-12 bg-copper-bright'
+                            ? 'h-[3px] w-6 shrink-0 bg-copper-bright'
                             : isActive
-                              ? 'h-[3px] w-9 bg-copper'
-                              : 'h-[2px] w-5 bg-line-strong group-hover:w-7 group-hover:bg-signal',
+                              ? 'h-[3px] w-6 shrink-0 bg-copper'
+                              : 'h-[2px] w-5 shrink-0 bg-line-strong group-hover:w-6 group-hover:bg-signal',
                         )}
                       />
                     </button>
@@ -596,7 +555,7 @@ export default function HomePage() {
             </div>
 
             {/* Bottom Open-Air Architectural Edge Ruler + Collapsible Bench Operator Keymap */}
-            <div className="relative z-10 mx-auto w-full max-w-[1440px] border-t border-line/80 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-silk-dim">
+            <div className="relative z-10 w-full px-[4vw] py-3 font-mono text-xs text-silk-dim">
               {keysLegendOpen && (
                 <div
                   aria-label="Bench operator keyboard shortcuts"
@@ -621,24 +580,20 @@ export default function HomePage() {
               )}
 
               <div className="flex items-center justify-between gap-6">
-                <div className="tnum flex flex-wrap items-center gap-x-5 gap-y-1">
-                  <span className="text-silk">J1 ENTRY</span>
-                  <span>{atlasCounts.subjects} MODULES</span>
-                  <span>{atlasCounts.algorithms} TRACERS</span>
-                  <span>{atlasCounts.repos} REPOS</span>
-                  <span>{atlasCounts.visuals} VISUALS</span>
-                  <span className={completedCount > 0 ? 'text-ok' : 'text-silk-dim'}>
-                    {completedCount} COMPLETED
-                  </span>
-                </div>
+                <button type="button" onClick={toggleExplodeState} aria-pressed={explodePct >= 65}
+                  className="inline-flex min-h-11 items-center gap-3 text-silk hover:text-copper">
+                  <Layers className="size-4 text-copper" aria-hidden />
+                  {explodePct >= 65 ? 'Assemble' : 'Separate layers'}
+                  <span className="tnum text-silk-dim">{explodePct}%</span>
+                </button>
                 <div className="flex shrink-0 items-center gap-4">
                   <span className="inline-flex items-center gap-2 text-copper">
-                    <Layers className="size-3.5" aria-hidden />
+                    <ArrowDown className="size-3.5" aria-hidden />
                     {freeOrbit
-                      ? 'DRAG CANVAS TO ORBIT 360° · SCROLL STILL EXPLODES STACK'
+                      ? 'Drag to orbit'
                       : activeLayer < 4
-                        ? 'SCROLL TO EXPLODE · CLICK WAFER TO INSPECT'
-                        : 'SCROLL DOWN FOR SCHEMATIC & ATLAS'}
+                        ? 'Scroll through layers'
+                        : 'Scroll for all subjects'}
                   </span>
                   <span aria-hidden className="h-3 w-px bg-line" />
                   <button
@@ -669,52 +624,30 @@ export default function HomePage() {
           className="mx-auto max-w-[1440px] px-4 pt-6 md:px-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 font-mono text-[11px] uppercase tracking-[0.1em] text-silk-dim">
-            <LithoFiducial code="SILICON STACK // L0 → L4" />
+            <LithoFiducial code="L0 – L4" />
             <button
               type="button"
               onClick={jumpToDirectory}
-              className="inline-flex min-h-[36px] items-center gap-1 text-silk hover:text-copper"
+              className="inline-flex min-h-[44px] items-center gap-1 text-silk hover:text-copper"
             >
-              Skip to schematic <ArrowDown className="size-3.5 text-copper" aria-hidden />
+              All subjects <ArrowDown className="size-3.5 text-copper" aria-hidden />
             </button>
           </div>
 
-          <div className="pt-6">
-            <h1 className="max-w-[18ch] font-display text-[clamp(2.15rem,7vw,3.4rem)] font-[760] leading-[1.04] tracking-[-0.03em] text-silk [font-stretch:82%]">
-              Everything an engineer learns, layered like silicon.
+          <div className="path-signal pt-5">
+            <h1 className="font-display text-[clamp(2.25rem,10vw,4.4rem)] font-[750] leading-none tracking-[-.03em] [font-stretch:82%]">
+              Inside the machine<span className="text-copper">.</span>
             </h1>
-            <p className="mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-silk-dim">
-              Tap any silicon wafer below to expand its engineering modules, or explore all {atlasCounts.algorithms}{' '}
-              animated algorithms and {atlasCounts.repos} verified repositories.
+            <p className="mt-3 max-w-[42ch] text-base leading-snug text-silk-dim">
+              Learn computer engineering, one layer at a time. Pick a path or tap a layer to explore.
             </p>
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-5">{pathAction}<ResumePath /></div>
           </div>
 
           {/* Interactive Non-Pinned 3D / Static Isometric Elevation Viewer */}
           {!reduced && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-line py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-silk-dim">
-              <div role="radiogroup" aria-label="3D silicon diagnostic view mode" className="flex items-center gap-3">
-                {VIEW_MODES.map((m) => {
-                  const active = viewMode === m.id
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => {
-                        setViewMode(m.id)
-                        if (soundEnabled) playPaletteTick()
-                      }}
-                      className={cn(
-                        'min-h-[36px] border-b-2 px-0.5 transition-colors',
-                        active ? 'border-copper font-semibold text-copper' : 'border-transparent text-silk-dim',
-                      )}
-                    >
-                      {m.label}
-                    </button>
-                  )
-                })}
-              </div>
+              <DiagnosticMode compact />
               <button
                 type="button"
                 onClick={() => {
@@ -723,7 +656,7 @@ export default function HomePage() {
                 }}
                 aria-pressed={freeOrbit}
                 className={cn(
-                  'inline-flex min-h-[36px] items-center gap-1.5 border-b-2 transition-colors',
+                  'inline-flex min-h-[44px] items-center gap-1.5 border-b-2 transition-colors',
                   freeOrbit ? 'border-signal font-semibold text-signal' : 'border-transparent text-silk-dim',
                 )}
               >
@@ -733,7 +666,7 @@ export default function HomePage() {
             </div>
           )}
 
-          <div className="relative my-5 h-[290px] w-full sm:h-[340px]">
+          <div ref={viewerRef} className="relative my-5 h-[290px] w-full sm:h-[340px]">
             {reduced ? (
               <ProcessorElevationFallback
                 activeLayer={activeLayer}
@@ -807,9 +740,9 @@ export default function HomePage() {
       <div id="directory" className="mx-auto max-w-[1440px] scroll-mt-16 px-4 pb-20 pt-20 md:px-8 md:pt-28">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
           <div>
-            <LithoFiducial code="INTERCONNECT DIRECTORY // 16 MODULES" className="mb-2" />
+            <LithoFiducial code="SUBJECT DIRECTORY" className="mb-2" />
             <h2 className="font-display text-[clamp(1.7rem,3vw,2.4rem)] font-[740] tracking-[-0.02em] text-silk [font-stretch:84%]">
-              Full dependency trace &amp; signal ledger
+              Explore by subject
             </h2>
           </div>
 
@@ -825,7 +758,7 @@ export default function HomePage() {
                   : 'border-transparent text-silk-dim hover:text-silk',
               )}
             >
-              01 // PCB Schematic
+              Circuit board
             </button>
             <button
               type="button"
@@ -838,7 +771,7 @@ export default function HomePage() {
                   : 'border-transparent text-silk-dim hover:text-silk',
               )}
             >
-              02 // Signal Ledger
+              Subject list
             </button>
           </div>
         </div>
@@ -860,7 +793,7 @@ export default function HomePage() {
               />
             </div>
             <p className="mt-2 font-mono text-[11.5px] text-silk-dim md:hidden">
-              ⟷ Swipe sideways to follow the traces. Switch to 02 // Signal Ledger for a linear view.
+              ⟷ Swipe to follow the connections, or switch to the subject list.
             </p>
           </div>
         ) : (
@@ -907,7 +840,7 @@ export default function HomePage() {
 
           <div className="mt-6 grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {REFERENCE_ATLAS_LINKS.map((item) => (
-              <Link
+              <Link viewTransition
                 key={item.id}
                 to={item.href}
                 className="signal-row group flex min-h-[76px] flex-col justify-between px-3 py-4 sm:px-4"
@@ -973,7 +906,7 @@ function LayerSignalRows({
           const pct = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0
           return (
             <li key={chip.id} className="relative">
-              <Link
+              <Link viewTransition
                 to={chip.href}
                 tabIndex={interactive ? 0 : -1}
                 onMouseEnter={() => {
@@ -1032,11 +965,11 @@ function LayerSignalRows({
       {layer.atlasLinks.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11.5px]">
           {layer.atlasLinks.map((ref) => (
-            <Link
+            <Link viewTransition
               key={ref.id}
               to={ref.href}
               tabIndex={interactive ? 0 : -1}
-              className="group inline-flex min-h-[36px] items-center gap-1.5 text-signal transition-colors hover:text-copper"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 text-signal transition-colors hover:text-copper"
             >
               <span>{ref.code}</span>
               <span aria-hidden className="text-line-strong">//</span>
@@ -1063,12 +996,12 @@ function Recent() {
         <p className="max-w-[70ch] text-[15.5px] text-silk-dim">
           <span className="mr-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-copper">FIRST CIRCUIT</span>
           Nothing completed yet. Start with{' '}
-          <Link className="text-copper hover:underline" to="/coa">
+          <Link viewTransition className="text-copper hover:underline" to="/coa">
             number systems in Architecture
           </Link>
           ,{' '}
           {languageCatalog.some((l) => l.id === 'c') ? (
-            <Link className="text-copper hover:underline" to="/languages/c">
+            <Link viewTransition className="text-copper hover:underline" to="/languages/c">
               C foundations
             </Link>
           ) : (
@@ -1076,7 +1009,7 @@ function Recent() {
           )}
           , and{' '}
           {roadmapCatalog.length ? (
-            <Link className="text-copper hover:underline" to="/linux">
+            <Link viewTransition className="text-copper hover:underline" to="/linux">
               your first week on Linux
             </Link>
           ) : (

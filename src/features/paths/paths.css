@@ -1,0 +1,96 @@
+/* A single circuit connects the step list. Keep reading pages on a still surface. */
+.path-steps {
+  padding-inline-start: 5px;
+}
+.path-steps > li {
+  position: relative;
+  padding-inline-start: 1.4rem;
+}
+.path-steps > li::before,
+.path-steps > li::after {
+  content: '';
+  position: absolute;
+  background: var(--line-strong);
+  left: 0;
+  top: 22px;
+}
+.path-steps > li:not(:last-child)::before {
+  width: 1px;
+  height: 100%;
+}
+.path-steps > li::after {
+  height: 8px;
+  width: 8px;
+  border: 1px solid var(--copper);
+  background: var(--mask);
+  transform: translate(-45%, -50%);
+  border-radius: 50%;
+}
+.path-steps > li:first-child::after,
+.path-steps > li:is(:hover, :focus-within)::after {
+  background: var(--copper);
+  box-shadow: 0 0 0 4px var(--copper-soft);
+}
+
+.trace-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: .8rem 1.4rem;
+  color: var(--mask);
+  background: var(--copper);
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.4;
+  border-radius: 3rem;
+  min-height: 48px;
+  transition: background 200ms;
+}
+.trace-action:hover { background: var(--copper-bright); }
+.trace-action svg { transition: transform 280ms var(--ease-out-ui); }
+.trace-action:is(:hover,:focus-visible) svg { transform: translateX(4px); }
+.processor-stage {
+  background:
+    radial-gradient(ellipse 35% 57% at 68% 47%, color-mix(in oklab, var(--signal) 13%, transparent), transparent),
+    radial-gradient(ellipse 29% 31% at 61% 68%, var(--copper-soft), transparent);
+}
+.processor-stage .path-signal h1 { overflow-wrap: anywhere; }
+.processor-stage .processor-fallback { width: 53%; margin-left: 39%; }
+@media (min-width: 375px) and (max-width: 430px) {
+  .trace-brand { font-size: 17px; }
+  .trace-utilities > span[aria-hidden] { display: none; }
+  .trace-utilities button[aria-haspopup=menu] { padding-inline: 2px; }
+}
+@media (max-width: 374px) {
+  .trace-brand { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .trace-utilities > span[aria-hidden] { display: none; }
+  .trace-utilities button[aria-haspopup=menu] { padding-inline: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .path-signal { animation: trace-rise 480ms cubic-bezier(.19, 1, .26, 1) both; }
+  .processor-stage .path-signal h1 {
+    animation: trace-mask 620ms cubic-bezier(.19, 1, .26, 1) backwards;
+  }
+  ::view-transition-old(root) { animation: trace-out 340ms ease-out both; }
+  ::view-transition-new(root) { animation: trace-enter 480ms cubic-bezier(.22,.82,.22,1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none; }
+}
+@keyframes trace-rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes trace-mask {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(12px); }
+  to { clip-path: inset(-8% -4% -8% -4%); transform: none; }
+}
+@keyframes trace-enter {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%); }
+}
+@keyframes trace-out { to { opacity: .4; transform: scale(.985); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace-index[data-state='open'] { animation: trace-rise 320ms cubic-bezier(.19, 1, .26, 1); }
+}

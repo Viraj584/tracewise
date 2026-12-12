@@ -13,10 +13,11 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
+import '@/features/paths/paths.css'
 import { AtlasIndexDrawer } from '@/features/igloo/AtlasIndexDrawer'
 import { disposeAudio, playPaletteTick, setAudioMuted } from '@/features/igloo/sound-engine'
 import { useWorldStore } from '@/features/igloo/world-store'
-import { applyTheme, getPaletteSpec, PALETTES, type PaletteId, useTheme } from '@/lib/theme'
+import { applyTheme, getPaletteSpec, PALETTES, useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { BackupDialog } from './BackupDialog'
 import { CommandPalette } from './CommandPalette'
@@ -56,14 +57,6 @@ const CHORD_ROUTES: Record<string, string> = {
   n: '/notes',
   p: '/portfolio',
   d: '/drills',
-}
-
-const PALETTE_SHORT: Record<PaletteId, string> = {
-  silicon: 'Silicon',
-  glacial: 'Glacial',
-  wafer: 'Wafer',
-  blueprint: 'Blueprint',
-  cleanroom: 'Cleanroom',
 }
 
 function getRouteCoord(pathname: string): string {
@@ -124,7 +117,7 @@ export function Shell() {
     const routeMeta = (): [string, string] => {
       if (segs.length === 0)
         return [
-          'Tracewise — Exploded Silicon Engineering Atlas',
+          'Tracewise — Computer engineering learning paths',
           'Offline-first computer engineering study atlas: 56 languages, 27 roadmaps, 36 tech stacks, 77 algorithms, and 3D architecture.',
         ]
       if (segs[0] === 'stacks')
@@ -279,22 +272,14 @@ export function Shell() {
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-4 md:px-8">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <NavLink
-              to="/"
+              viewTransition to="/"
               className="group flex min-h-[40px] shrink-0 items-center gap-2.5 pr-0.5 transition-colors"
               aria-label="Tracewise home"
             >
               <Logo />
-              <span className="font-display text-[15.5px] font-[760] uppercase tracking-[0.06em] text-silk transition-colors group-hover:text-copper sm:text-[16px]">
-                TRACEWISE
+              <span className="trace-brand font-display text-[22px] font-[730] tracking-[-.04em] text-silk transition-colors group-hover:text-copper">
+                Tracewise
               </span>
-              {isHome && (
-                <span
-                  aria-hidden
-                  className="tnum hidden font-mono text-[10.5px] tracking-[0.08em] text-silk-dim lg:inline"
-                >
-                  // 2.0
-                </span>
-              )}
             </NavLink>
 
             {!isHome && routeCoord && (
@@ -311,7 +296,7 @@ export function Shell() {
                 </span>
                 <span aria-hidden className="hidden h-4 w-px shrink-0 bg-line sm:block" />
                 <Link
-                  to="/"
+                  viewTransition to="/"
                   className="hidden min-h-[40px] shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-silk-dim transition-colors hover:text-copper sm:inline-flex"
                   aria-label="Back to 3D processor stack"
                 >
@@ -333,7 +318,10 @@ export function Shell() {
           </div>
 
           {/* Borderless utility rail separated by 1px datum hairlines */}
-          <div className="ml-auto flex shrink-0 items-center">
+          <div className="trace-utilities ml-auto flex shrink-0 items-center">
+            <Link viewTransition to="/roadmaps" className="mr-3 hidden min-h-11 items-center gap-2 text-[15px] font-semibold text-silk hover:text-copper xl:inline-flex">
+              Learning paths
+            </Link>
             {!isHome && (
               <>
                 <div className="hidden items-center lg:flex">
@@ -359,7 +347,7 @@ export function Shell() {
                 aria-controls="tracewise-palette-menu"
                 title={`Palette: ${activePalette.name} (${activePalette.wadaId})`}
                 className={cn(
-                  'inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-2 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:px-2.5',
+                  'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:px-2.5',
                   paletteOpen && 'text-copper',
                 )}
               >
@@ -373,8 +361,8 @@ export function Shell() {
                     style={{ backgroundColor: activePalette.swatches[2] }}
                   />
                 </span>
-                <span className="ta-track-breathe hidden font-mono text-[11px] uppercase tracking-[0.08em] sm:inline">
-                  {PALETTE_SHORT[activePalette.id]}
+                <span className="ta-track-breathe hidden font-mono text-[11px] uppercase tracking-[0.08em] lg:inline">
+                  {activePalette.name}
                 </span>
                 <ChevronDown
                   className={cn(
@@ -462,12 +450,12 @@ export function Shell() {
               aria-haspopup="dialog"
               aria-expanded={indexOpen}
               className={cn(
-                'inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:px-2.5',
+                'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:px-2.5',
                 indexOpen && 'text-copper',
               )}
             >
               <LayoutGrid className="size-4 shrink-0" aria-hidden />
-              <span className="ta-track-breathe hidden font-mono text-[11px] uppercase tracking-[0.08em] sm:inline">
+              <span className="ta-track-breathe hidden font-mono text-[11px] uppercase tracking-[0.08em] md:inline">
                 Index
               </span>
             </button>
@@ -484,7 +472,7 @@ export function Shell() {
               }}
               aria-label="Search Tracewise"
               className={cn(
-                'group inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-2 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:px-2.5',
+                'group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:px-2.5',
                 open && 'text-copper',
               )}
             >
@@ -510,7 +498,7 @@ export function Shell() {
               aria-label="Backup & sync study data"
               title="Backup & sync progress"
               className={cn(
-                'hidden min-h-[40px] min-w-[40px] place-items-center border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:grid',
+                'hidden min-h-11 min-w-11 place-items-center border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper sm:grid',
                 backupOpen && 'text-copper',
               )}
             >
@@ -531,7 +519,7 @@ export function Shell() {
               aria-pressed={soundEnabled}
               title={soundEnabled ? 'Tactile audio on — click to mute' : 'Enable subtle tactile audio'}
               className={cn(
-                'inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper',
+                'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper',
                 soundEnabled && 'text-copper',
               )}
             >
@@ -541,7 +529,7 @@ export function Shell() {
                 <VolumeX className="size-4 shrink-0" aria-hidden />
               )}
               <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.08em] xl:inline">
-                {soundEnabled ? 'Sound' : 'Muted'}
+                {soundEnabled ? 'Sound' : 'Unmute'}
               </span>
             </button>
 
@@ -554,7 +542,7 @@ export function Shell() {
               aria-pressed={ambientPaused}
               title={ambientPaused ? 'Resume 3D motion' : 'Pause 3D motion'}
               className={cn(
-                'grid min-h-[40px] min-w-[40px] place-items-center border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper',
+                'grid min-h-11 min-w-11 place-items-center border-0 bg-transparent px-2 text-silk-dim transition-colors hover:text-copper',
                 ambientPaused && 'text-copper',
               )}
             >

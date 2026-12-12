@@ -1,6 +1,9 @@
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ErrorInfo, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import * as THREE from 'three'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { ProcessorContacts } from './ProcessorContacts'
+import { createFraming, frameProcessor, WAFER_RADII, WAFER_TOPS } from './processorFraming'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
@@ -96,7 +99,7 @@ interface PaletteColorTargets {
   hemiGround: THREE.Color
 }
 
-const WHITE = new THREE.Color('#ffffff')
+const WHITE = new THREE.Color(1, 1, 1)
 
 function populatePaletteTargets(target: PaletteColorTargets, spec: PaletteSpec) {
   const { three, mode } = spec
@@ -405,20 +408,22 @@ function createDieLithoMap(): THREE.CanvasTexture {
 }
 
 function createBrushedTitaniumMap(): THREE.CanvasTexture {
-  const size = 256
+  const size = 512
   const canvas = document.createElement('canvas')
   canvas.width = size
   canvas.height = size
   const ctx = canvas.getContext('2d')
 
   if (ctx) {
+    ctx.scale(2, 2)
+    const span = size / 2
     // Satin metallic neutral titanium base
-    const grad = ctx.createLinearGradient(0, 0, size, size)
+    const grad = ctx.createLinearGradient(0, 0, span, span)
     grad.addColorStop(0, '#d2d9df')
     grad.addColorStop(0.5, '#bdc6ce')
     grad.addColorStop(1, '#a6b1bb')
     ctx.fillStyle = grad
-    ctx.fillRect(0, 0, size, size)
+    ctx.fillRect(0, 0, span, span)
 
     // Deterministic horizontal brushed anodized titanium grain
     let seed = 1337
@@ -427,16 +432,16 @@ function createBrushedTitaniumMap(): THREE.CanvasTexture {
       return seed / 4294967296
     }
 
-    for (let y = 0; y < size; y++) {
+    for (let y = 0; y < span; y++) {
       const v = 172 + Math.floor((nextRand() - 0.5) * 34)
       ctx.fillStyle = `rgba(${v}, ${v + 4}, ${v + 8}, 0.24)`
-      ctx.fillRect(0, y, size, 1)
+      ctx.fillRect(0, y, span, 1)
     }
 
     // Subtle specular brush streaks
     for (let i = 0; i < 120; i++) {
-      const y = Math.floor(nextRand() * size)
-      const x = Math.floor(nextRand() * size * 0.6)
+      const y = Math.floor(nextRand() * span)
+      const x = Math.floor(nextRand() * span * 0.6)
       const w = 40 + Math.floor(nextRand() * 140)
       ctx.fillStyle = i % 2 === 0 ? 'rgba(248, 250, 252, 0.16)' : 'rgba(24, 32, 40, 0.14)'
       ctx.fillRect(x, y, w, 1)
@@ -445,27 +450,46 @@ function createBrushedTitaniumMap(): THREE.CanvasTexture {
     // Machined bezel datum line
     ctx.strokeStyle = 'rgba(22, 32, 40, 0.36)'
     ctx.lineWidth = 1.5
-    ctx.strokeRect(10, 10, size - 20, size - 20)
+    ctx.strokeRect(10, 10, span - 20, span - 20)
 
     // Pin-1 corner orientation triangle (bottom-left bezel, etched metallic)
     ctx.fillStyle = 'rgba(248, 250, 252, 0.88)'
     ctx.beginPath()
-    ctx.moveTo(16, size - 16)
-    ctx.lineTo(30, size - 16)
-    ctx.lineTo(16, size - 30)
+    ctx.moveTo(16, span - 16)
+    ctx.lineTo(30, span - 16)
+    ctx.lineTo(16, span - 30)
     ctx.closePath()
     ctx.fill()
 
-    // Laser-etched TW-03 fiducial mark on bottom-right IHS bezel
+    // Laser-etched TW-05 fiducial mark on bottom-right IHS bezel
     ctx.fillStyle = 'rgba(18, 26, 34, 0.72)'
     ctx.font = '600 13px monospace'
     ctx.textAlign = 'right'
-    ctx.fillText('TW-03', size - 18, size - 18)
+    ctx.fillText('TW-05', span - 18, span - 18)
 
     ctx.fillStyle = 'rgba(18, 26, 34, 0.48)'
     ctx.font = '500 9px monospace'
     ctx.textAlign = 'left'
     ctx.fillText('TRACEWISE // 5L', 18, 26)
+
+    // Recessed optical alignment targets, scribe marks and serial bars.
+    ctx.strokeStyle = 'rgba(38,46,57,0.55)'
+    ctx.lineWidth = 0.7
+    ctx.strokeRect(45, 45, span - 90, span - 90)
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath()
+      ctx.arc(18, 37, 3.3, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.fillRect(16.6, 35.6, 2.8, 2.8)
+      for (let j = 0; j < 29; j++) {
+        ctx.fillRect(72 + j * 4, 12, 0.65, j % 4 === 0 ? 4 : 1.7)
+      }
+      ctx.translate(span, 0)
+      ctx.rotate(Math.PI / 2)
+    }
+    for (let i = 0; i < 34; i++) {
+      ctx.fillRect(157 + i * 1.9, 20, nextRand() < 0.5 ? 1.2 : 0.55, 9)
+    }
   }
 
   const texture = new THREE.CanvasTexture(canvas)
@@ -501,7 +525,7 @@ function drawRegistry(surface: ReturnType<typeof createEtchSurface>, entries: st
     ctx.fillText(entries[i], 20 + (i % 4) * column, source.height - 34 + Math.floor(i / 4) * 10, column - 3)
   }
   if (entries.length > 8) ctx.fillText('REV C', 20, source.height - 13)
-  if (serial) ctx.fillText(serial, 18, 40, source.width - 36)
+  if (serial) ctx.fillText(serial, 57, 74, source.width - 114)
   texture.needsUpdate = true
 }
 
@@ -546,8 +570,6 @@ function createDatumMap(spec: PaletteSpec) {
 
 const COPPER_FINISH = new THREE.Color(getPaletteSpec('silicon').three.primary)
 const COAT_BASE = [0.12, 0.78, 0.55, 0.80, 0.18]
-const WAFER_RADII = [1.75, 1.575, 1.325, 1.436, 1.691]
-const WAFER_TOPS = [0.07, 0.04, 0.055, 0.046, 0.076]
 const clamp = THREE.MathUtils.clamp
 
 function publishAnchor(layer: number, group: THREE.Group, camera: THREE.Camera, point: THREE.Vector3) {
@@ -714,6 +736,8 @@ function createIonParticleSystem(initialSpec: PaletteSpec): IonParticleSystem {
     blending: THREE.NormalBlending,
     uniforms: {
       uTime: { value: 0 },
+      uBusPhase: { value: 0 },
+      uOrbitPhase: { value: 0 },
       uExplode: { value: worldMotion.explode },
       uScrollVel: { value: 0 },
       uImpulse: { value: 0 },
@@ -728,6 +752,8 @@ function createIonParticleSystem(initialSpec: PaletteSpec): IonParticleSystem {
       attribute vec4 aSeed;
 
       uniform float uTime;
+      uniform float uBusPhase;
+      uniform float uOrbitPhase;
       uniform float uExplode;
       uniform float uScrollVel;
       uniform float uImpulse;
@@ -750,8 +776,8 @@ function createIonParticleSystem(initialSpec: PaletteSpec): IonParticleSystem {
           float yMax = mix(0.58, 2.05, uExplode);
 
           float surge = clamp(uScrollVel * 0.75 + uImpulse * 1.1, 0.0, 3.2);
-          float speed = (0.20 + aSeed.y * 0.19) * (1.0 + surge);
-          float prog = fract(position.y + uTime * speed + aSeed.x);
+          float speed = 0.20 + aSeed.y * 0.19;
+          float prog = fract(position.y + uBusPhase * speed + aSeed.x);
 
           // Fade cleanly at L0/L4 entry & exit and fade away when stack is compact
           float edgeFade = smoothstep(0.0, 0.15, prog) * (1.0 - smoothstep(0.85, 1.0, prog));
@@ -774,10 +800,10 @@ function createIonParticleSystem(initialSpec: PaletteSpec): IonParticleSystem {
           // 500 Ambient Orbital Silicon Dust Motes
           float radius = position.x;
           float dir = aSeed.x > 0.5 ? 1.0 : -1.0;
-          float orbitalSpeed = (0.045 + aSeed.y * 0.065) * (1.0 + uScrollVel * 0.25);
-          float angle = position.z + uTime * orbitalSpeed * dir;
+          float orbitalSpeed = 0.045 + aSeed.y * 0.065;
+          float angle = position.z + uOrbitPhase * orbitalSpeed * dir;
 
-          float pulseR = radius * (1.0 + uImpulse * 0.055 * smoothstep(4.8, 2.2, radius));
+          float pulseR = radius * (1.0 + uImpulse * 0.055 * (1.0 - smoothstep(2.2, 4.8, radius)));
           float driftY = position.y + sin(uTime * (0.42 + aSeed.y * 0.34) + aSeed.x * 6.28318) * 0.26;
 
           pos = vec3(
@@ -790,14 +816,14 @@ function createIonParticleSystem(initialSpec: PaletteSpec): IonParticleSystem {
           vec3 pointer3D = vec3(uPointer.x * 3.1, -uPointer.y * 2.4, 1.6);
           vec3 away = pos - pointer3D;
           float dist = length(away);
-          float repel = smoothstep(2.5, 0.0, dist) * 0.68;
+          float repel = (1.0 - smoothstep(0.0, 2.5, dist)) * 0.68;
           pos += normalize(away + vec3(0.0001)) * repel;
 
           float twinkle = 0.65 + 0.35 * sin(uTime * (1.6 + aSeed.y * 1.4) + aSeed.x * 18.8495);
-          float radialFade = smoothstep(4.85, 2.5, radius);
+          float radialFade = 1.0 - smoothstep(2.5, 4.85, radius);
 
           boost = clamp(repel * 0.75 + uImpulse * 0.45, 0.0, 1.1);
-          alpha = (0.28 + 0.36 * radialFade) * twinkle * (1.0 + uImpulse * 0.3);
+          alpha = (0.12 + 0.28 * radialFade) * twinkle * (1.0 + uImpulse * 0.3);
           sizeScale *= (0.85 + repel * 0.45);
         }
 
@@ -824,15 +850,15 @@ function createIonParticleSystem(initialSpec: PaletteSpec): IonParticleSystem {
       void main() {
         vec2 p = gl_PointCoord - 0.5;
 
-        // Crisp faceted diamond geometry (never muddy blobs)
-        float diamond = abs(p.x) + abs(p.y);
+        // Compact, slightly faceted glints
+        float diamond = mix(length(p), abs(p.x) + abs(p.y), 0.28);
         if (diamond > 0.48) discard;
 
         float outerFacet = 1.0 - smoothstep(0.22, 0.48, diamond);
         float innerCore = 1.0 - smoothstep(0.06, 0.21, diamond);
         float glintX = (1.0 - smoothstep(0.0, 0.07, abs(p.x))) * outerFacet;
         float glintY = (1.0 - smoothstep(0.0, 0.07, abs(p.y))) * outerFacet;
-        float crossGlint = max(glintX, glintY) * 0.38;
+        float crossGlint = max(glintX, glintY) * 0.23;
 
         vec3 baseColor = mix(uColorA, uColorB, vColorMix);
         // Lift core luminance in dark themes; preserve crisp rich pigment in cleanroom light theme
@@ -883,10 +909,12 @@ function ProcessorScene({
   const isLight = paletteSpec.mode === 'light'
 
   const canvas = useThree((s) => s.gl.domElement)
+  const hoveredLayer = useWorldStore((s) => s.hoveredLayer)
   const hoveredSubject = useWorldStore((s) => s.hoveredSubject)
   const viewMode = useWorldStore((s) => s.viewMode)
   const freeOrbit = useWorldStore((s) => s.freeOrbit)
   const thermal = viewMode === 'thermal'
+  const framing = useMemo(() => createFraming(), [])
   const haloRef = useRef<THREE.Mesh>(null)
   const orbitRef = useRef({ yaw: 0, pitch: ORBIT_REST_PITCH })
   useEffect(() => {
@@ -896,7 +924,7 @@ function ProcessorScene({
   // Trigger a render whenever discrete visual inputs change (crucial under frameloop="demand")
   useEffect(() => {
     invalidate()
-  }, [activeLayer, palette, compact, expanded, shouldAnimate, visible, freeOrbit, hoveredSubject, invalidate])
+  }, [activeLayer, palette, compact, expanded, shouldAnimate, visible, freeOrbit, hoveredLayer, hoveredSubject, invalidate])
 
   useEffect(() => {
     if (!freeOrbit) return
@@ -951,14 +979,14 @@ function ProcessorScene({
 
   // Procedural BufferGeometries (all disposed on unmount)
   const geometries = useMemo(() => {
-    const l0Slab = new THREE.BoxGeometry(3.5, 0.14, 3.5)
+    const l0Slab = new RoundedBoxGeometry(3.5, 0.14, 3.5, 1, 0.025)
     const l0Bga = new THREE.SphereGeometry(0.052, 10, 8)
 
-    const l1Interposer = new THREE.BoxGeometry(3.15, 0.08, 3.15)
+    const l1Interposer = new RoundedBoxGeometry(3.15, 0.08, 3.15, 1, 0.015)
     const l1Tsv = new THREE.CylinderGeometry(0.03, 0.03, 0.14, 8)
 
-    const l2Die = new THREE.BoxGeometry(2.65, 0.11, 2.65)
-    const l2Alu = new THREE.BoxGeometry(0.46, 0.055, 0.42)
+    const l2Die = new RoundedBoxGeometry(2.65, 0.11, 2.65, 1, 0.022)
+    const l2Alu = new RoundedBoxGeometry(0.46, 0.055, 0.42, 1, 0.008)
     const l2Bus = new THREE.BoxGeometry(0.06, 0.026, 0.92)
 
     const l3Frame = createCutawayFrameGeometry(2.85, 1.98, 0.07, 0.011)
@@ -966,8 +994,8 @@ function ProcessorScene({
     const l3Waveguide = new THREE.BoxGeometry(0.38, 0.028, 0.045)
 
     const l4IhsFrame = createCutawayFrameGeometry(3.35, 1.96, 0.12, 0.016)
-    const l4Carrier = new THREE.BoxGeometry(2.04, 0.036, 2.04)
-    const l4TensorTile = new THREE.BoxGeometry(0.35, 0.056, 0.35)
+    const l4Carrier = new RoundedBoxGeometry(2.04, 0.036, 2.04, 1, 0.006)
+    const l4TensorTile = new RoundedBoxGeometry(0.35, 0.056, 0.35, 1, 0.009)
 
     // 4 Corner Optical Alignment Spines (unit height [-1..+1], scaled smoothly in useFrame)
     const c = 1.68
@@ -1011,6 +1039,14 @@ function ProcessorScene({
   // Procedural Materials (memoized once, smoothly color-morphed in useFrame, disposed on unmount)
   const materials = useMemo(() => {
     const init = createPaletteTargets(initialSpec)
+
+    const plating = new THREE.MeshStandardMaterial({
+      color: init.primary.clone(),
+      metalness: 0.86,
+      roughness: 0.28,
+      emissive: init.primary.clone(),
+      emissiveIntensity: 0.16,
+    })
 
     const l0Slab = new THREE.MeshStandardMaterial({
       color: init.slab.clone(),
@@ -1066,6 +1102,9 @@ function ProcessorScene({
     })
 
     const l2Alu = new THREE.MeshPhysicalMaterial({
+      emissiveMap: textures.layers[2].texture,
+      bumpMap: textures.layers[2].texture,
+      bumpScale: 0.006,
       color: init.alu.clone(),
       metalness: 0.88,
       roughness: 0.18,
@@ -1128,7 +1167,13 @@ function ProcessorScene({
       emissiveIntensity: 0.2,
     })
 
+    // Reuse the etched mask on the raised cores so glancing highlights
+    // reveal the circuit pattern without an extra texture or draw call.
     const l4Tensor = new THREE.MeshStandardMaterial({
+      map: textures.layers[4].texture,
+      emissiveMap: textures.layers[4].texture,
+      bumpMap: textures.layers[4].texture,
+      bumpScale: 0.004,
       color: init.primary.clone(),
       metalness: 0.92,
       roughness: 0.2,
@@ -1144,6 +1189,7 @@ function ProcessorScene({
     })
 
     return {
+      plating,
       coreThermal: createThermalMaterial(0.24),
       lidThermal: createThermalMaterial(0.16),
       halo: new THREE.ShaderMaterial({
@@ -1556,6 +1602,8 @@ function ProcessorScene({
       stillSettling = true
     }
 
+    mats.plating.color.lerp(targets.primary, colorAlpha)
+    mats.plating.emissive.lerp(targets.primary, colorAlpha)
     mats.l0Slab.color.lerp(targets.slab, colorAlpha)
     mats.l0Slab.emissive.lerp(targets.primary, colorAlpha)
     mats.l0Bga.color.lerp(targets.primary, colorAlpha)
@@ -1723,21 +1771,19 @@ function ProcessorScene({
     // 4. Whole-Assembly Framing (Expanded Tray Clearance vs Heroic Centered Composition)
     const assembly = assemblyRef.current
     if (assembly) {
-      const targetX = compact ? 0 : expanded ? 1.35 : 0.65
       const idleFloat = shouldAnimate ? Math.sin(t * 0.85) * 0.055 : 0
       const idleYaw = shouldAnimate ? Math.sin(t * 0.32) * 0.075 : 0
-      const scrollOrbitYaw = scrollSmooth * 0.34
+      const scrollOrbitYaw = scrollSmooth * 0.96
       const targetYaw =
-        -0.34 + scrollOrbitYaw + idleYaw + (freeOrbit ? 0 : worldMotion.dragYaw) + smoothPointerRef.current.x * 0.12
+        -0.42 + scrollOrbitYaw + idleYaw + (freeOrbit ? 0 : worldMotion.dragYaw) + smoothPointerRef.current.x * 0.12
       const targetPitch = 0.06 + (freeOrbit ? 0 : worldMotion.dragPitch) + smoothPointerRef.current.y * 0.07
 
-      assembly.position.x = THREE.MathUtils.damp(assembly.position.x, targetX, 5.5, dt)
       assembly.position.y = THREE.MathUtils.damp(assembly.position.y, idleFloat, 6.5, dt)
       assembly.rotation.y = THREE.MathUtils.damp(assembly.rotation.y, targetYaw, 7.0, dt)
       assembly.rotation.x = THREE.MathUtils.damp(assembly.rotation.x, targetPitch, 7.0, dt)
 
       if (
-        Math.abs(assembly.position.x - targetX) > 0.002 ||
+        Math.abs(assembly.position.y - idleFloat) > 0.002 ||
         Math.abs(assembly.rotation.y - targetYaw) > 0.001 ||
         Math.abs(assembly.rotation.x - targetPitch) > 0.001
       ) {
@@ -1767,7 +1813,7 @@ function ProcessorScene({
       const aeroLagY = THREE.MathUtils.clamp(-scrollVel * (0.11 + i * 0.024), -0.26, 0.26)
 
       const targetY = baseY + buoyancy + aeroLagY + (isHovered ? 0.14 : 0)
-      const targetZ = isActive ? 0.34 : isHovered ? 0.14 : 0
+      const targetZ = (isActive ? 0.26 : isHovered ? 0.10 : 0) * nextExplode
       const targetScale = isActive ? 1.04 : isHovered ? 1.018 : 1.0
 
       const targetTiltX = isHovered
@@ -1860,6 +1906,14 @@ function ProcessorScene({
     uniforms.uExplode.value = nextExplode
     uniforms.uScrollVel.value = Math.min(3.5, Math.abs(scrollVel) * 1.4)
     uniforms.uImpulse.value = worldMotion.impulseEnergy
+    uniforms.uPixelRatio.value = state.gl.getPixelRatio()
+    // Integrate velocity, so changing scroll speed never rewinds the entire stream.
+    if (shouldAnimate) {
+      const speed = uniforms.uScrollVel.value as number
+      const surge = Math.min(3.2, speed * 0.75 + worldMotion.impulseEnergy * 1.1)
+      uniforms.uBusPhase.value += dt * (1 + surge)
+      uniforms.uOrbitPhase.value += dt * (1 + speed * 0.25)
+    }
     ;(uniforms.uPointer.value as THREE.Vector2).set(
       smoothPointerRef.current.x,
       smoothPointerRef.current.y,
@@ -1887,12 +1941,12 @@ function ProcessorScene({
 
     // 8. Smooth damped camera elevation tracking
     const baseCamX = compact ? 5.0 : 5.2
-    const baseCamY = (compact ? 3.8 : 3.7) + activeLayerY * 0.22
+    const baseCamY = compact ? 3.8 : 4.6 - nextExplode * 1.35
     const baseCamZ = compact ? 6.4 : 6.0
 
     const pivotX = assembly?.position.x ?? 0
     const radiusXZ = Math.hypot(baseCamX - pivotX, baseCamZ)
-    const restPitch = Math.atan2(baseCamY, radiusXZ)
+    const restPitch = Math.atan2(baseCamY + activeLayerY * 0.27, radiusXZ)
     const orbit = orbitRef.current
     const targetYaw = freeOrbit ? worldMotion.dragYaw : 0
     const targetPitch = freeOrbit ? ORBIT_REST_PITCH + clampOrbitOffset(worldMotion.dragPitch) : restPitch
@@ -1912,21 +1966,25 @@ function ProcessorScene({
       horizontal * Math.cos(azimuth),
     )
 
-    const targetLookX = freeOrbit ? pivotX : compact ? 0 : expanded ? 0.05 : 0.12
+    const targetLookX = pivotX
     const targetLookY = activeLayerY * 0.16
     lookAtTargetRef.current.x = THREE.MathUtils.damp(lookAtTargetRef.current.x, targetLookX, 5.0, dt)
     lookAtTargetRef.current.y = THREE.MathUtils.damp(lookAtTargetRef.current.y, targetLookY, 5.0, dt)
-    if (Math.abs(lookAtTargetRef.current.x - targetLookX) > 0.001) stillSettling = true
+    if (Math.abs(lookAtTargetRef.current.y - targetLookY) > 0.001) stillSettling = true
     state.camera.lookAt(lookAtTargetRef.current)
 
     state.camera.updateMatrixWorld()
     assembly?.updateWorldMatrix(true, false)
+    for (const layer of layerRefs.current) layer?.updateWorldMatrix(false, false)
+    if (state.camera instanceof THREE.PerspectiveCamera &&
+        frameProcessor(state.camera, layerRefs.current, framing, state.size, compact, expanded, nextExplode, dt)) {
+      stillSettling = true
+    }
     worldMotion.probeActive = false
     const probeLayer = worldMotion.hoveredLayer >= 0 ? worldMotion.hoveredLayer : activeLayer
     for (let i = 0; i < layerRefs.current.length; i++) {
       const group = layerRefs.current[i]
       if (!group) continue
-      group.updateWorldMatrix(false, false)
       publishAnchor(i, group, state.camera, scratch.point)
       if (i === probeLayer && pointerInside.current && worldMotion.waferAnchors[i].visible) {
         scratch.raycaster.setFromCamera(state.pointer, state.camera)
@@ -1972,7 +2030,7 @@ function ProcessorScene({
       {/* Procedural Studio Lighting & Reflections synchronized to active Sanzo Wada palette (ZERO external HDR files) */}
       <Environment
         key={palette}
-        resolution={256}
+        resolution={compact ? 128 : 256}
         frames={1}
         environmentIntensity={isLight ? 1.05 : 0.94}
       >
@@ -1994,14 +2052,31 @@ function ProcessorScene({
           rotation={[0, Math.PI * 0.34, 0]}
           scale={[6.5, 3.5, 1]}
         />
+        {/* Narrow reflections pick out the beveled edges as the stack turns. */}
+        <Lightformer
+          form="rect"
+          intensity={isLight ? 3.2 : 5.6}
+          color={paletteSpec.three.overheadLight}
+          position={[-3.6, 1.8, -4.2]}
+          rotation={[0, Math.PI * 0.23, -0.34]}
+          scale={[5, 0.38, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={isLight ? 2.4 : 4.2}
+          color={paletteSpec.three.particleA}
+          position={[3, 0, 4.2]}
+          rotation={[0, -Math.PI * 0.79, 0.16]}
+          scale={[0.42, 5.5, 1]}
+        />
         {/* Overhead architectural softbox lightformer */}
         <Lightformer
           form="rect"
           intensity={isLight ? 3.2 : 2.35}
           color={paletteSpec.three.overheadLight}
           position={[0, 7.5, 1.2]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={[8.5, 8.5, 1]}
+          rotation={[Math.PI / 2, 0, 0.28]}
+          scale={[9.0, 5.3, 1]}
         />
       </Environment>
 
@@ -2042,7 +2117,7 @@ function ProcessorScene({
       </mesh>
 
       {/* Exploded 5-Layer Silicon Processor Assembly */}
-      <group ref={assemblyRef} position={[compact ? 0 : expanded ? 1.35 : 0.65, 0, 0]}>
+      <group ref={assemblyRef}>
         {/* 4 Corner Optical Alignment Spines (1 draw call) */}
         <lineSegments
           ref={spinesRef}
@@ -2059,7 +2134,7 @@ function ProcessorScene({
           dispose={null}
         />
 
-        {/* L0: Package Substrate + 14x14 BGA Solder Spheres (2 draw calls) */}
+        {/* L0: Package Substrate + 14x14 BGA Solder Spheres (3 draws with plated contacts) */}
         <group
           ref={(el) => {
             layerRefs.current[0] = el
@@ -2070,6 +2145,7 @@ function ProcessorScene({
           onPointerOut={handleOut(0)}
           onClick={handleClick(0)}
         >
+          <ProcessorContacts layer={0} metal={materials.plating} />
           <mesh geometry={geometries.l0Slab} material={materials.l0Slab} dispose={null} />
           <instancedMesh
             ref={bgaRef}
@@ -2078,7 +2154,7 @@ function ProcessorScene({
           />
         </group>
 
-        {/* L1: Silicon Interposer + 8x8 TSV Micro-Pillars (2 draw calls) */}
+        {/* L1: Silicon Interposer + 8x8 TSV Micro-Pillars (3 draws with plated contacts) */}
         <group
           ref={(el) => {
             layerRefs.current[1] = el
@@ -2089,6 +2165,7 @@ function ProcessorScene({
           onPointerOut={handleOut(1)}
           onClick={handleClick(1)}
         >
+          <ProcessorContacts layer={1} metal={materials.plating} />
           <mesh geometry={geometries.l1Interposer} material={materials.l1Interposer} dispose={null} />
           <instancedMesh
             ref={tsvRef}
@@ -2097,7 +2174,7 @@ function ProcessorScene({
           />
         </group>
 
-        {/* L2: Execution Core Die + 8 ALU Chiplets + Interconnect Trace Bus (3 draw calls) */}
+        {/* L2: Execution Core Die + 8 ALU Chiplets + Interconnect Trace Bus (4 draws with plated contacts) */}
         <group
           ref={(el) => {
             layerRefs.current[2] = el
@@ -2108,6 +2185,7 @@ function ProcessorScene({
           onPointerOut={handleOut(2)}
           onClick={handleClick(2)}
         >
+          <ProcessorContacts layer={2} metal={materials.plating} />
           <mesh geometry={geometries.l2Die} material={thermal ? materials.coreThermal : materials.l2Die} dispose={null} />
           <instancedMesh
             ref={aluRef}
@@ -2122,7 +2200,7 @@ function ProcessorScene({
           />
         </group>
 
-        {/* L3: Open I/O Fabric Mesh + SerDes Bridges + Optical Waveguides (3 draw calls) */}
+        {/* L3: Open I/O Fabric Mesh + SerDes Bridges + Optical Waveguides (4 draws with plated contacts) */}
         <group
           ref={(el) => {
             layerRefs.current[3] = el
@@ -2133,6 +2211,7 @@ function ProcessorScene({
           onPointerOut={handleOut(3)}
           onClick={handleClick(3)}
         >
+          <ProcessorContacts layer={3} metal={materials.plating} />
           <mesh geometry={geometries.l3Frame} material={materials.l3Frame} dispose={null} />
           <instancedMesh
             ref={serdesRef}
@@ -2146,7 +2225,7 @@ function ProcessorScene({
           />
         </group>
 
-        {/* L4: Cutaway Brushed Titanium IHS + 4x4 Systolic Tensor Array (3 draw calls) */}
+        {/* L4: Cutaway Brushed Titanium IHS + 4x4 Systolic Tensor Array (4 draws with plated contacts) */}
         <group
           ref={(el) => {
             layerRefs.current[4] = el
@@ -2157,6 +2236,7 @@ function ProcessorScene({
           onPointerOut={handleOut(4)}
           onClick={handleClick(4)}
         >
+          <ProcessorContacts layer={4} metal={materials.plating} />
           <mesh geometry={geometries.l4IhsFrame} material={thermal ? materials.lidThermal : materials.l4Ihs} dispose={null} />
           <mesh
             geometry={geometries.l4Carrier}
@@ -2339,7 +2419,7 @@ export function ProcessorWorld({
     >
       <WebGLErrorBoundary fallback={fallback}>
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, compact ? 1.15 : 1.5]}
           camera={{
             position: compact ? [5.0, 3.8, 6.4] : [5.2, 3.7, 6.0],
             fov: compact ? 38 : 33,
@@ -2349,7 +2429,7 @@ export function ProcessorWorld({
           gl={{
             antialias: true,
             alpha: true,
-            powerPreference: 'high-performance',
+            powerPreference: compact ? 'low-power' : 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.08,
           }}

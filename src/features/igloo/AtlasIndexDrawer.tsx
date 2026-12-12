@@ -1,6 +1,6 @@
 import { ArrowUpRight, Compass, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { books, certifications, distros, languageCatalog, roadmapCatalog, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
@@ -289,8 +289,19 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
   }, [])
 }
 
+const sections = ['Subjects', 'Practice', 'Resources', 'My study'] as const
+
+function sectionFor(route: string) {
+  if (['/dsa/algorithms', '/dsa/practice', '/lab/visuals', '/coa/lab', '/drills', '/projects'].includes(route)) return 'Practice'
+  if (['/repos', '/library', '/certifications', '/stacks'].includes(route)) return 'Resources'
+  if (['/notes', '/portfolio'].includes(route)) return 'My study'
+  return 'Subjects'
+}
+
 export function AtlasIndexDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const { layers, totalRoutes } = useProcessorIndexLayers()
+  const { layers } = useProcessorIndexLayers()
+  const [section, setSection] = useState<typeof sections[number]>('Subjects')
+  const entries = layers.flatMap((layer) => layer.entries).filter((entry) => sectionFor(entry.to) === section)
   const done = useProgress((s) => s.done)
   const location = useLocation()
 
@@ -311,41 +322,18 @@ export function AtlasIndexDrawer({ open, onOpenChange }: { open: boolean; onOpen
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[color-mix(in_oklab,var(--mask)_82%,transparent)] backdrop-blur-md" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 flex max-h-[min(90dvh,880px)] w-[min(980px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[2px] border border-line-strong bg-mask-raised text-silk shadow-[0_32px_96px_-28px_rgba(0,0,0,0.88)]">
+        <Dialog.Content className="trace-index fixed left-1/2 top-1/2 z-50 flex max-h-[min(90dvh,880px)] w-[min(980px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[2px] border border-line-strong bg-mask-raised text-silk shadow-[0_32px_96px_-28px_rgba(0,0,0,0.88)]">
           {/* Copper specular datum edge */}
           <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 top-0 h-px opacity-90" />
 
-          {/* Peripheral telemetry header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-mask-sunken/70 px-5 py-4 md:px-7">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 md:px-7">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
-                <span>SILICON INDEX</span>
-                <span aria-hidden className="text-line-strong">//</span>
-                <span className="tnum text-silk-dim">
-                  {totalRoutes} ROUTES · {layers.length} LAYERS
-                </span>
-              </div>
-              <Dialog.Title className="mt-1 font-display text-[clamp(1.2rem,2vw,1.55rem)] font-[730] tracking-[-0.02em] text-silk">
-                Engineering Atlas Directory
-              </Dialog.Title>
-              <Dialog.Description className="mt-0.5 text-[13.5px] text-silk-dim">
-                Direct signal routing across all five silicon processor layers and reference atlases.
+              <Dialog.Title className="font-display text-2xl font-[730]">Explore Tracewise</Dialog.Title>
+              <Dialog.Description className="sr-only">
+                Choose a subject, a practice exercise, a resource or your personal study tools.
               </Dialog.Description>
             </div>
-
             <div className="flex items-center">
-              <div
-                className="tnum hidden items-center gap-2 pr-4 font-mono text-[11px] uppercase tracking-[0.07em] text-silk-dim sm:flex"
-                aria-label={`${totalCompleted} items completed across Tracewise`}
-              >
-                <span
-                  aria-hidden
-                  className={cn('size-1.5 rounded-full', totalCompleted > 0 ? 'bg-ok' : 'bg-copper/70')}
-                />
-                <span className="text-silk">{totalCompleted}</span>
-                <span>COMPLETED</span>
-              </div>
-              <span aria-hidden className="hidden h-4 w-px bg-line sm:block" />
               <Dialog.Close
                 aria-label="Close Atlas Index"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border-0 bg-transparent pl-3 pr-1 font-mono text-[11px] uppercase tracking-[0.08em] text-silk-dim transition-colors hover:text-copper"
@@ -356,126 +344,117 @@ export function AtlasIndexDrawer({ open, onOpenChange }: { open: boolean; onOpen
             </div>
           </div>
 
-          {/* 5 Physical Silicon Layers — borderless hairline signal rows */}
-          <div className="overflow-y-auto px-5 py-5 md:px-7 md:py-6">
-            <div className="space-y-7">
-              {layers.map((layer) => {
-                const layerCompleted = layer.entries.reduce(
-                  (sum, e) => sum + (e.prefixes ? countCompleted(e.prefixes) : 0),
-                  0,
-                )
+          <nav aria-label="Directory sections" className="flex shrink-0 gap-4 overflow-x-auto border-b border-line px-5 sm:gap-7 md:px-7">
+            {sections.map((name) => (
+              <button key={name} aria-pressed={name === section} type="button" onClick={() => setSection(name)}
+                className={cn('min-h-12 shrink-0 border-b-2 text-[15px] font-semibold',
+                  name === section ? 'border-copper text-copper-bright' : 'border-transparent text-silk-dim hover:text-silk')}>
+                {name}
+              </button>
+            ))}
+          </nav>
+          <div key={section} className="path-signal overflow-y-auto px-4 py-3 md:px-7">
+            {section === 'Subjects' && (
+              <Link viewTransition to="/roadmaps" onClick={() => onOpenChange(false)}
+                className="flex min-h-14 items-center justify-between bg-copper/10 px-3 font-semibold text-copper-bright">
+                Find my path <ArrowUpRight className="size-4" aria-hidden />
+              </Link>
+            )}
+            {section === 'My study' && <p className="my-3 text-silk-dim">{totalCompleted} items completed on this device</p>}
+            <ul className="divide-y divide-line">
+              {entries.map((entry) => {
+                const completed = countCompleted(entry.prefixes)
+                const hasTracking = Boolean(entry.prefixes?.length)
+                const total = entry.total ?? 0
+                const pct = hasTracking && total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0
+                const active = isRouteActive(entry)
+                const isRef = entry.code.startsWith('R')
+
                 return (
-                  <section key={layer.code} aria-label={layer.title}>
-                    <div className="flex items-center justify-between gap-3 border-b border-line-strong pb-2">
-                      <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-copper">
-                        {layer.code}
-                      </h3>
-                      <span className="tnum font-mono text-[10.5px] uppercase tracking-[0.07em] text-silk-dim">
-                        {layer.entries.length} ROUTES
-                        {layerCompleted > 0 ? ` · ${layerCompleted} DONE` : ''}
-                      </span>
-                    </div>
+                  <li key={entry.to}>
+                    <Link
+                      viewTransition to={entry.to}
+                      onClick={() => onOpenChange(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'group relative flex min-h-[44px] items-center justify-between gap-4 border-l-2 py-2.5 pl-3 pr-2 text-left transition-colors',
+                        active
+                          ? 'border-copper bg-mask-sunken/80'
+                          : 'border-transparent hover:border-copper/70 hover:bg-mask-sunken/45',
+                      )}
+                    >
+                      <div className="flex min-w-0 flex-1 items-baseline gap-3">
+                        <span
+                          className={cn(
+                            'tnum hidden w-9 shrink-0 sm:inline font-mono text-[11px] tracking-[0.07em]',
+                            isRef ? 'text-signal' : 'text-copper',
+                          )}
+                        >
+                          {entry.code}
+                        </span>
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                          <span
+                            className={cn(
+                              'truncate font-display text-[15px] font-[660] tracking-[-0.01em] transition-colors group-hover:text-copper',
+                              active ? 'text-copper' : 'text-silk',
+                            )}
+                          >
+                            {entry.title}
+                          </span>
+                          <span className="truncate text-[12.5px] leading-snug text-silk-dim">{entry.meta}</span>
+                        </div>
+                      </div>
 
-                    <ul className="divide-y divide-line border-b border-line">
-                      {layer.entries.map((entry) => {
-                        const completed = countCompleted(entry.prefixes)
-                        const hasTracking = Boolean(entry.prefixes?.length)
-                        const total = entry.total ?? 0
-                        const pct = hasTracking && total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0
-                        const active = isRouteActive(entry)
-                        const isRef = entry.code.startsWith('R')
+                      <div className="tnum flex shrink-0 items-center gap-2.5 font-mono text-[11px]">
+                        {hasTracking ? (
+                          <span
+                            className={cn(
+                              'inline-flex items-center gap-1.5',
+                              completed > 0 ? 'text-ok' : 'text-silk-dim',
+                            )}
+                            title={`${completed} of ${total} completed`}
+                          >
+                            {completed > 0 && <span aria-hidden className="size-1.5 rounded-full bg-ok" />}
+                            <span>
+                              {completed}
+                              {total > 0 ? `/${total}` : ''}
+                            </span>
+                          </span>
+                        ) : (
+                          <span className="hidden text-[10.5px] uppercase tracking-[0.07em] text-signal sm:inline">
+                            {entry.referenceLabel ?? `${completed} DONE`}
+                          </span>
+                        )}
+                        <ArrowUpRight
+                          className={cn(
+                            'size-3.5 shrink-0 transition-opacity',
+                            active
+                              ? 'text-copper opacity-100'
+                              : 'text-silk-dim opacity-0 group-hover:text-copper group-hover:opacity-100',
+                          )}
+                          aria-hidden
+                        />
+                      </div>
 
-                        return (
-                          <li key={entry.to}>
-                            <Link
-                              to={entry.to}
-                              onClick={() => onOpenChange(false)}
-                              aria-current={active ? 'page' : undefined}
-                              className={cn(
-                                'group relative flex min-h-[44px] items-center justify-between gap-4 border-l-2 py-2.5 pl-3 pr-2 text-left transition-colors',
-                                active
-                                  ? 'border-copper bg-mask-sunken/80'
-                                  : 'border-transparent hover:border-copper/70 hover:bg-mask-sunken/45',
-                              )}
-                            >
-                              <div className="flex min-w-0 flex-1 items-baseline gap-3">
-                                <span
-                                  className={cn(
-                                    'tnum w-9 shrink-0 font-mono text-[11px] tracking-[0.07em]',
-                                    isRef ? 'text-signal' : 'text-copper',
-                                  )}
-                                >
-                                  {entry.code}
-                                </span>
-                                <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
-                                  <span
-                                    className={cn(
-                                      'truncate font-display text-[15px] font-[660] tracking-[-0.01em] transition-colors group-hover:text-copper',
-                                      active ? 'text-copper' : 'text-silk',
-                                    )}
-                                  >
-                                    {entry.title}
-                                  </span>
-                                  <span className="truncate text-[12.5px] leading-snug text-silk-dim">{entry.meta}</span>
-                                </div>
-                              </div>
-
-                              <div className="tnum flex shrink-0 items-center gap-2.5 font-mono text-[11px]">
-                                {hasTracking ? (
-                                  <span
-                                    className={cn(
-                                      'inline-flex items-center gap-1.5',
-                                      completed > 0 ? 'text-ok' : 'text-silk-dim',
-                                    )}
-                                    title={`${completed} of ${total} completed`}
-                                  >
-                                    {completed > 0 && <span aria-hidden className="size-1.5 rounded-full bg-ok" />}
-                                    <span>
-                                      {completed}
-                                      {total > 0 ? `/${total}` : ''}
-                                    </span>
-                                  </span>
-                                ) : (
-                                  <span className="text-[10.5px] uppercase tracking-[0.07em] text-signal">
-                                    {entry.referenceLabel ?? `${completed} DONE`}
-                                  </span>
-                                )}
-                                <ArrowUpRight
-                                  className={cn(
-                                    'size-3.5 shrink-0 transition-opacity',
-                                    active
-                                      ? 'text-copper opacity-100'
-                                      : 'text-silk-dim opacity-0 group-hover:text-copper group-hover:opacity-100',
-                                  )}
-                                  aria-hidden
-                                />
-                              </div>
-
-                              {/* Flush hairline progress filament */}
-                              {hasTracking && total > 0 && pct > 0 && (
-                                <span
-                                  aria-hidden
-                                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent"
-                                >
-                                  <span className="block h-full bg-ok transition-all" style={{ width: `${pct}%` }} />
-                                </span>
-                              )}
-                            </Link>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </section>
+                      {/* Flush hairline progress filament */}
+                      {hasTracking && total > 0 && pct > 0 && (
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent"
+                        >
+                          <span className="block h-full bg-ok transition-all" style={{ width: `${pct}%` }} />
+                        </span>
+                      )}
+                    </Link>
+                  </li>
                 )
               })}
-            </div>
+            </ul>
           </div>
 
           {/* Peripheral footer bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-mask-sunken/70 px-5 py-2 md:px-7">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.07em] text-silk-dim">
-              SELECT ANY ROUTE TO JUMP · CTRL+K FOR FULL-TEXT INDEX
-            </span>
+            <span className="hidden text-sm text-silk-dim sm:inline">Search all subjects with Ctrl K</span>
             <Link
               to="/"
               onClick={() => onOpenChange(false)}
@@ -485,7 +464,7 @@ export function AtlasIndexDrawer({ open, onOpenChange }: { open: boolean; onOpen
               )}
             >
               <Compass className="size-3.5" aria-hidden />
-              <span>PROCESSOR HOME // /</span>
+              <span>Processor home</span>
             </Link>
           </div>
         </Dialog.Content>

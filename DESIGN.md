@@ -2,18 +2,24 @@
 
 > Portable visual and interaction specification. Read this file before creating or modifying any UI component, page, or stylesheet.
 
-**Design School / Reference Base:** Custom (Option 03 — Apple/Igloo Exploded Hardware Launch + Sanzo Wada `SW-140` + Zero-Box Datum Architecture)
+**Design School / Reference Base:** Custom (Options 03 + 10 — Exploded processor and guided paths with Glacial `SW-139` and Silicon `SW-140` + Zero-Box Datum Architecture)
 **Contract Reference:** `./design-contract.md`
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-12
 
 ---
+
+## First visit and return visits
+
+Lead with a direct path into computer engineering. Let learners inspect the five processor layers in any order. The compact view uses a shorter, unpinned scene. Preserve the Glacial default and all five selectable palettes. The table below describes the Silicon and Cleanroom variants.
+
+The path finder starts with four binary switches or a pinned goal. Learners can choose a field and starting level. Show the next lesson first, keep prior skills available for review and expose the full graph on demand. Level changes leave completion records alone. The index groups destinations into Subjects, Practice, Resources and My study.
 
 ## Visual Direction & Atmosphere
 
 - **Core intent:** Structure Tracewise as a precision 5-layer Exploded Silicon Processor (`L0..L4`) floating in open anodized obsidian-titanium space, with zero boxed cards or telemetry boxes — pure open-air typography, 1px hairline datum rules, interactive 3D wafer inspection, and smooth damped scroll choreography.
 - **Primary mode:** Dark-first (`data-theme="dark"` default) with full light-mode cleanroom photolithography parity (`data-theme="light"`).
 - **Surface philosophy:** Open ground (`#080d12`) structured strictly by 1px slate datum hairlines (`rgba(52,69,76,0.58)`), copper-gold active traces (`#f3a257`), and Antwarp Blue optical accents (`#007190` / `#2fa7c8`). Never wrap content in bordered card boxes unless rendering a floating modal dialog (`CommandPalette`, `AtlasIndexDrawer`).
-- **Density target:** Spacious cinematic 540vh pinned 3D scroll showcase on desktop `/` (non-pinned compact interactive viewer on `<1024px` mobile); crisp unboxed editorial hairline ledgers on inner pages.
+- **Density target:** Spacious cinematic 360vh pinned 3D scroll showcase on desktop `/` (non-pinned compact interactive viewer on `<1024px` mobile); crisp unboxed editorial hairline ledgers on inner pages.
 - **Hard bans:** Zero boxed information cards on landing or inner headers, zero violet/neon AI gradients, zero external `.hdr`/`.glb` CDN dependencies, zero scroll-wheel hijacking, zero loss of Tracewise content or routes.
 
 ## Color Tokens & Surface Elevation
@@ -44,7 +50,7 @@
 - **Header (`Shell`):** `56px` translucent top rail with single bottom hairline; borderless icon+label controls separated by `1px` vertical dividers (`h-4 w-px bg-line`).
 - **Page Headers (`PageHeader`) & Bands (`BoardPanel`):** Open full-width architectural datum bands (`border-y border-line`, zero side borders, zero rounded card backgrounds, zero drop shadows) with a leading copper-gold segment and Antwarp Blue diamond registration tick.
 - **Signal Index Rows (`HomePage`, `ReposPage`, `AlgorithmsPage`):** Full-width horizontal hairline rows (`border-b border-line`, `min-h-[48px]`), flush `2px` bottom progress filaments, left hover copper accent tick — zero rectangular card borders.
-- **Interactive 3D Processor (`ProcessorWorld`):** 5 clickable silicon wafers (`L0..L4`), pointer-drag inspection (`±0.55 rad` yaw, `±0.30 rad` pitch, zero wheel hijack), right-edge 5-wafer elevation scrubber, and `Skip to Directory` direct jump.
+- **Interactive 3D Processor (`ProcessorWorld`):** 5 clickable silicon wafers (`L0..L4`), pointer-drag inspection (`±0.55 rad` yaw, `±0.30 rad` pitch, zero wheel hijack), right-edge 5-wafer elevation scrubber, and `All subjects` direct jump.
 
 ## Depth & Motion Grammar
 

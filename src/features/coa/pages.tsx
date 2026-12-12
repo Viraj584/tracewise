@@ -17,6 +17,7 @@ import { Instrument as TopicVisual } from '@/features/curriculum/Instrument'
 import { visualForCoaSection } from './lesson-visual'
 import { useGuide } from '@/content/guides'
 import { MachineShowcase } from './MachineShowcase'
+import { DomainPractice } from '@/features/paths/DomainPractice'
 import './coa.css'
 
 const hasExplorer = Object.keys(import.meta.glob('./scenes/ExplorerPage.tsx')).length > 0
@@ -123,6 +124,7 @@ export function MapPage() {
     <PageHeader title="Computer organisation and architecture"
       lede="One modern machine, from a transistor switching to a container starting. Work through the ten chapters in order, or jump to the question you are trying to answer."/>
     <MachineShowcase/>
+    <DomainPractice domain="coa" />
 
     <div className="mt-10 rounded-[6px] border border-line bg-mask-raised px-4 py-3.5">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">

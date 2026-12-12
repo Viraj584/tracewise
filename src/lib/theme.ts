@@ -272,7 +272,7 @@ export const useTheme = create<ThemeStore>()(
   persist(
     (set, get) => ({
       theme: 'dark',
-      palette: 'silicon',
+      palette: 'glacial',
       setPalette: (palette) => {
         const spec = getPaletteSpec(palette)
         set({ palette: spec.id, theme: spec.mode })

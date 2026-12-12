@@ -1,4 +1,5 @@
 import { books, certifications, distros, loadAllLanguages, loadAllRoadmaps, tracks } from '@/content'
+import { domainResources } from '@/content/domain-resources'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { STACK_BLUEPRINTS } from '@/content/stacks'
@@ -19,7 +20,8 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
   const items: SearchItem[] = [
     { title: 'Board', kind: 'Page', href: '/' },
     { title: 'Languages', kind: 'Page', href: '/languages' },
-    { title: 'Roadmaps', kind: 'Page', href: '/roadmaps' },
+    { title: 'Roadmaps', kind: 'Page', href: '/roadmaps', hint: 'Find my path, learning paths' },
+    { title: 'Computing from scratch', kind: 'First exercise', href: '/roadmaps?path=basics', hint: 'Bit switches and binary numbers' },
     { title: 'Library', kind: 'Page', href: '/library' },
     { title: 'Certifications', kind: 'Page', href: '/certifications' },
     { title: 'Projects', kind: 'Page', href: '/projects' },
@@ -37,6 +39,15 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
     { title: 'Repositories', kind: 'Page', href: '/repos' },
     { title: 'Tech Stack Atlas', kind: 'Page', href: '/stacks', hint: '36 stacks for websites, web apps, Android, backends, databases, servers & AI' },
   ]
+  const paths = new Set(roadmaps.map((r) => r.id))
+  for (const { domain, title, level, activity } of domainResources) {
+    const base = paths.has(domain) ? `/roadmaps/${domain}` : `/${domain}`
+    items.push({
+      title, href: `${base}#practice-${level}`,
+      kind: level === 'expert' ? 'Expert challenge' : 'First exercise',
+      hint: `${domain} · ${activity}`,
+    })
+  }
   for (const c of chapters) {
     items.push({ title: c.title, kind: 'COA chapter', href: `/coa/${c.id}`, hint: c.summary })
     for (const s of c.sections) {

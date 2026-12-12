@@ -6,13 +6,13 @@
 
 **Aesthetic tags:** 3d, webgl, hardware, exploded-view, smooth-scroll, engineering-resources, borderless-editorial
 
-**Chosen direction:** Option 03 — Exploded Processor Scroll Launch (approved through the mandatory 10-direction proposal gate)
+**Chosen direction:** Options 03 + 10 — Inside the processor with guided paths (selected 2026-12-12)
 
-**User modifications / remix:** Completely remove boxed information (zero rectangular bordered telemetry boxes, zero boxed card grids); use open-air sculptural typography, 1px architectural datum hairlines, interactive clickable/draggable 5-layer 3D silicon processor explosion (`L0..L4`), smooth damped scroll choreography, and an interactive vertical 5-wafer elevation scrubber while preserving 100% of all 19 routes, 16 subjects, 77 algorithms, 56 visual lab demos, COA machine, repos, books, certifications, projects, search, and progress state.
+**User modifications / remix:** Completely remove boxed information (zero rectangular bordered telemetry boxes, zero boxed card grids); use open-air sculptural typography, 1px architectural datum hairlines, interactive clickable/draggable 5-layer 3D silicon processor explosion (`L0..L4`), smooth damped scroll choreography, and an interactive vertical 5-wafer elevation scrubber while preserving 100% of all existing routes, 16 subjects, 77 algorithms, 56 visual lab demos, COA machine, repos, books, certifications, projects, search, and progress state.
 
 **Color system:** Sanzo Wada SW-140 (Golden Yellow `#f3a257`, Antwarp Blue `#007190`, Slate Color `#34454c`)
 
-**References sampled:** P-01 (Apple scroll-scrubbed hardware launch), T-05 (Igloo Inc. peripheral telemetry), V-01 (Sanzo Wada 348) (see `references/ui-inspiration-dataset.md`)
+**References sampled:** T-01 (Lusion spatial storytelling), T-05 (Igloo Inc. peripheral telemetry), V-01 (Sanzo Wada 348) (see `references/ui-inspiration-dataset.md`)
 
 ---
 
@@ -72,12 +72,12 @@
 
 | Slot / surface | Chosen ID | Trigger | Stack / GPU tier | Static / reduced-motion fallback |
 |:---|:---|:---|:---|:---|
-| Hero / signature 540vh pinned stage | `FX-22` | Scroll progress, wafer click & pointer drag | Three.js + R3F + Drei (`InstancedMesh` ≤15 draw calls, procedural `CanvasTexture` lithography/trace/brushed-titanium maps, procedural `<Lightformer>` lighting, `THREE.MathUtils.damp` exponential smoothing) / High (DPR capped `[1, 1.5]`, `frameloop="demand"` offscreen) | Interactive static isometric 5-layer SVG elevation diagram (`ProcessorElevationFallback.tsx`) + linear 5-layer stack |
+| Hero / signature 360vh pinned stage | `FX-22` | Scroll progress, wafer click & pointer drag | Three.js + R3F + Drei (`InstancedMesh` ≤15 draw calls, procedural `CanvasTexture` lithography/trace/brushed-titanium maps, procedural `<Lightformer>` lighting, `THREE.MathUtils.damp` exponential smoothing) / High (DPR capped `[1, 1.5]`, `frameloop="demand"` offscreen) | Interactive static isometric 5-layer SVG elevation diagram (`ProcessorElevationFallback.tsx`) + linear 5-layer stack |
 | Layer isolation / inspection | `FX-10` | Clicking any 3D silicon wafer or edge scrubber tick | Smooth damped R3F camera dolly + Z-axis wafer slide-out (`+0.32`) and copper emissive boost / Medium | Instant linear jump to selected stratum |
 | Footer signal horizon | `FX-09` | Ambient clock/data signal & pointer velocity | Lightweight 56px Canvas 2D dual-channel oscilloscope bus (`#f3a257` clock + `#007190` data wave, pauses offscreen & when `ambientPaused`) / Low | Static dual-channel hairline waveform |
 
 - **Asset and performance contract:** 100% procedural geometry and `CanvasTexture` maps; zero external `.hdr`/`.glb` CDN dependencies; procedural `<Lightformer>` studio lighting; pause offscreen via `IntersectionObserver`, on tab hide, and when `ambientPaused`; dispose all owned textures, geometries, and materials on unmount.
-- **Static first:** every subject link (`U1..U16`), Atlas link (`REF.01..REF.06`), `Skip to Directory` jump, and scrubber control lives in semantic DOM above the canvas.
+- **Static first:** every subject link (`U1..U16`), Atlas link (`REF.01..REF.06`), `All subjects` jump, and scrubber control lives in semantic DOM above the canvas.
 
 ---
 
@@ -85,11 +85,11 @@
 
 | Slot / event | Chosen ID | Sequence / physics | Reduced-motion handling |
 |:---|:---|:---|:---|
-| Scroll-scrubbed wafer explosion | `MD-09` | Frame-rate-independent `THREE.MathUtils.damp(cur, target, 6.5, dt)` separating 5 silicon layers smoothly from compact stack (`0.18`) to full explosion (`1.0`) across `540vh` on desktop | Disable scroll-pinning; render static exploded elevation + linear stack |
+| Scroll-scrubbed wafer explosion | `MD-09` | Frame-rate-independent `THREE.MathUtils.damp(cur, target, 6.5, dt)` separating 5 silicon layers smoothly from compact stack (`0.18`) to full explosion (`1.0`) across `360vh` on desktop | Disable scroll-pinning; render static exploded elevation + linear stack |
 | Layer transition / focus swap | `MD-06` | 320ms `--ease-out-ui` (`cubic-bezier(0.18, 0.8, 0.24, 1)`) borderless editorial layer cross-reveal + active hairline indicator shift | Instant cross-swap, zero translate |
 | Elevation progress & scroll rail | `MD-32` | Continuous live right-edge 5-wafer elevation scrubber + top `EXPLOSION XX%` datum counter synchronized to scroll position | Static selectable elevation markers |
 
-- **Budget:** silky-smooth compositor/WebGL damping only; zero layout thrashing; `Skip to Directory` always visible on fold 1 so returning visitors never get trapped by the pinned scroll track; non-pinned compact layout on touch/mobile (`<1024px`).
+- **Budget:** silky-smooth compositor/WebGL damping only; zero layout thrashing; `All subjects` always visible on fold 1 so returning visitors never get trapped by the pinned scroll track; non-pinned compact layout on touch/mobile (`<1024px`).
 - **Reduced motion:** skip scroll-pinning, settle immediately, freeze oscilloscope wave, and cancel active frame loops.
 
 ---
@@ -98,14 +98,14 @@
 
 | Law | Decision in this build | Acceptance check |
 |:---|:---|:---|
-| Fitts's Law | Every signal row (`min-h-[48px]`), right-edge wafer scrubber button (`min-h-[44px]`), `Skip to Directory`, and header control meets generous touch sizing | Standalone interactive targets ≥44×44 CSS px |
-| Doherty Threshold | DOM signal rows, `Ctrl+K` Fuse.js search, and `Skip to Directory` respond immediately (<150ms) while WebGL initializes | p95 input-to-visible response <400 ms |
-| Hick's Law | Organize all 16 subjects into 5 physical processor layers (`2–4` subjects per layer) + 1-click `Skip to Directory` + `Ctrl+K` | Zero overwhelming wall of boxes; clear single layer focus |
+| Fitts's Law | Every signal row (`min-h-[48px]`), right-edge wafer scrubber button (`min-h-[44px]`), `All subjects`, and header control meets generous touch sizing | Standalone interactive targets ≥44×44 CSS px |
+| Doherty Threshold | DOM signal rows, `Ctrl+K` Fuse.js search, and `All subjects` respond immediately (<150ms) while WebGL initializes | p95 input-to-visible response <400 ms |
+| Hick's Law | Organize all 16 subjects into 5 physical processor layers (`2–4` subjects per layer) + 1-click `All subjects` + `Ctrl+K` | Zero overwhelming wall of boxes; clear single layer focus |
 | Miller's Law / Chunking | Strictly 2–4 subjects per silicon layer (`L0: 4, L1: 3, L2: 3, L3: 4, L4: 2`) | ≤4 items in active viewport focus at a time |
 | WCAG 2.2 AA/AAA | Dark `#080d12` + `#eef2f5` (`17.2:1`), `#93a5b1` (`7.6:1`), `#f3a257` (`9.6:1`); Light `#f4f6f8` + `#111a20` (`16.4:1`), `#34454c` (`9.3:1`), `#b3621a` (`4.7:1`) | Body ≥4.5:1, UI boundaries ≥3:1 in dark & light modes |
 | 60-30-10 color ratio | 65% obsidian-titanium ground, 25% slate structure & subtle gradient masking, 10% copper-gold & Antwarp Blue highlights | Verified visually on desktop & mobile screenshots |
 | Gestalt grouping | Proximity, 1px horizontal datum hairlines, and aligned tabular columns group related modules cleanly without heavy enclosing boxes | Survives `390×844` reflow with zero horizontal overflow |
-| Jakob's Law / mental model | Preserve exact URL routes, `Ctrl+K`/`/` search, native vertical scroll (3D drag never hijacks scroll wheel), and browser history | Back navigation and all 19 routes work identically |
+| Jakob's Law / mental model | Preserve exact URL routes, `Ctrl+K`/`/` search, native vertical scroll (3D drag never hijacks scroll wheel), and browser history | Back navigation and all existing routes work identically |
 
 ---
 
@@ -113,7 +113,7 @@
 
 - **Key micro-craft rules locked (`CR-*`):** `CR-01` (4/8/12/16/24/32/48/64/96 spacing), `CR-02` (disciplined type ramp), `CR-03` (3-ink restraint), `CR-05` (borderless hairline separation instead of stacked card boxes), `CR-08` (non-pinned mobile ergonomics), `CR-12` (9-state interactive coverage), `CR-13` (overflow-safe rows), `CR-14` (zero CLS), `CR-15` (token-only CSS custom properties), `CR-24` (clean dark/light parity).
 - **9-state component matrix (`CR-12`):** Covered across signal rows, scrubber buttons, schematic/ledger tabs, repo filters, and completion nodes (default, hover, focus-visible, active, disabled, loading, empty, error, partial/overflow).
-- **Copy unslop commitment (`PC-04`):** Precise engineering nouns (`Package Substrate`, `Silicon Interposer`, `Execution Core Die`, `I/O Fabric Mesh`, `Tensor Array`), concrete verbs (`Start at Architecture`, `Skip to Directory`), zero marketing fluff.
+- **Copy unslop commitment (`PC-04`):** Precise engineering nouns (`Package Substrate`, `Silicon Interposer`, `Execution Core Die`, `I/O Fabric Mesh`, `Tensor Array`), concrete verbs (`Start at Architecture`, `All subjects`), zero marketing fluff.
 - **YC lifecycle stage (landing / SaaS):** `N/A` (personal open engineering curriculum & atlas; Fold 1 still passes the Five-Second Filter).
 - **Five-Second Filter summary (hero above the fold):**
   - What is it: An interactive computer engineering atlas structured as a 5-layer silicon processor (`16 subjects`, `77 animated algorithms`, `213 repos`, `56 interactive visuals`).
@@ -136,7 +136,7 @@
 
 ## 2.11 Portable DESIGN.md & Design School Alignment
 
-- **Design School base (`DS-01`–`DS-04` or `Custom`):** `Custom` (Option 03 — Apple/Igloo Exploded Hardware Launch + Sanzo Wada `SW-140` + Zero-Box Datum Hairline Architecture)
+- **Design School base (`DS-01`–`DS-04` or `Custom`):** `Custom` (Options 03 + 10 — Exploded processor and guided paths + Sanzo Wada `SW-140` + Zero-Box Datum Hairline Architecture)
 - **Project-root `DESIGN.md` sync:** `Update existing /DESIGN.md`
 - **Cross-session taste capture (`PC-15` `/learn-taste`):** Recorded user's explicit zero-box & Exploded Processor direction in `## Learned Taste Rules`.
 
@@ -146,7 +146,7 @@
 
 | View / Sub-page | State | Interaction | Motion / FX / 3D treatment |
 |:---|:---|:---|:---|
-| `/` Pinned 540vh Exploded Processor Stage | assembled / scrubbing / layer-isolated / hover / drag / reduced-motion | Scroll explodes 5 silicon layers (`L0..L4`), click any 3D wafer or right-edge scrubber to focus, drag canvas to tilt-inspect, click any hairline signal row to enter module, click `Skip to Directory` to jump past | Three.js R3F `ProcessorWorld` (`FX-22`, `FX-10`, `MD-09`, `MD-32`), exponential damping in `useFrame`, zero-box floating callouts (`TA-11`, `TA-09`, `TA-27`), static SVG elevation fallback |
+| `/` Pinned 360vh Exploded Processor Stage | assembled / scrubbing / layer-isolated / hover / drag / reduced-motion | Scroll explodes 5 silicon layers (`L0..L4`), click any 3D wafer or right-edge scrubber to focus, drag canvas to tilt-inspect, click any hairline signal row to enter module, click `All subjects` to jump past | Three.js R3F `ProcessorWorld` (`FX-22`, `FX-10`, `MD-09`, `MD-32`), exponential damping in `useFrame`, zero-box floating callouts (`TA-11`, `TA-09`, `TA-27`), static SVG elevation fallback |
 | `/` Below-Stage Schematic / Signal Ledger & Oscilloscope Footer | schematic / ledger / paused | Toggle seamlessly between interactive `<Board />` 45° trace map and borderless 16-subject `Signal Ledger`; inspect dual-channel oscilloscope signal bus; open `REF.01..06` | Hairline tab indicator (`MD-06`), 56px Canvas 2D dual-channel signal bus (`FX-09`), zero boxed card walls |
 | Global Borderless Shell, `AtlasIndexDrawer`, `PageHeader`, `ReposPage`, `AlgorithmsPage` | default / hover / active / filter / light+dark | Borderless hairline nav controls, `Ctrl+K` omni-search, `Index` directory, ambient pause, hairline-separated repo & algorithm ledgers | `SW-140` obsidian-titanium & cleanroom light tokens, open datum headers, crisp 1px hairlines |
 
@@ -179,12 +179,12 @@
 - [x] No generic violet-to-cyan gradients or neon drop-shadows on every card
 - [x] Zero boxed card clutter — open-air typography, 1px hairline datum rules, and deliberate negative space
 - [x] Tabular numerals on all live counters/metrics
-- [x] Every control works — clickable 3D silicon wafers, interactive scrubber, `Skip to Directory`, `Ctrl+K`, all 19 routes
+- [x] Every control works — clickable 3D silicon wafers, interactive scrubber, `All subjects`, `Ctrl+K`, all existing routes
 - [x] No external asset fragility — 100% procedural WebGL geometry, `CanvasTexture`, and `<Lightformer>` studio lights
 - [x] Above-the-fold fits on `1280×800` / `1440×900` without crowding
 - [x] `prefers-reduced-motion` respected (static interactive SVG elevation diagram, linear stack, frozen oscilloscope)
 - [x] Text animation budget respected — `TA-11`, `TA-09`, `TA-27`, accessible plain-text DOM source of truth
-- [x] Direction explicitly approved by the user (Option 03 — Exploded Processor Scroll UI)
+- [x] Direction explicitly approved by the user (Options 03 + 10 — Exploded processor and guided paths)
 - [x] Palette locked to verified Sanzo Wada `SW-140` (`#f3a257`, `#007190`, `#34454c`); WCAG contrast verified
 - [x] Visual-effects budget respected — one flagship `FX-22`/`FX-10` 3D stage, `FX-09` slim 56px footer bus, static fallback recorded
 - [x] Motion budget respected — exponential `damp()` smoothing, `IntersectionObserver` offscreen pause, ambient pause toggle
@@ -197,14 +197,25 @@
 
 ## 6. QA Acceptance Criteria
 
-- [ ] `npx tsc -b` = 0 errors
-- [ ] `npm run build` = 0 errors
-- [ ] `npm run lint` = 0 errors
+- [x] `npx tsc -b` = 0 errors
+- [x] `npm run build` = 0 errors
+- [x] `npm run lint` = 0 errors
 - [ ] 0 console errors, 0 page errors, 0 broken local asset requests
-- [ ] Live Playwright verification across desktop (`1440×900` dark + light, multiple scroll explosion depths, 3D wafer/scrubber interaction, `Skip to Directory`, Schematic/Ledger toggle), inner routes (`/dsa/algorithms`, `/repos`, `/coa`, `/languages`), and mobile (`390×844` + `prefers-reduced-motion`)
+- [ ] Live Playwright verification across desktop (`1440×900` dark + light, multiple scroll explosion depths, 3D wafer/scrubber interaction, `All subjects`, Schematic/Ledger toggle), inner routes (`/dsa/algorithms`, `/repos`, `/coa`, `/languages`), and mobile (`390×844` + `prefers-reduced-motion`)
 - [ ] Zero boxed card clutter confirmed via visual inspection of screenshots
-- [ ] Anti-slop preflight exits 0 and `/DESIGN.md` synced
+- [x] Anti-slop preflight exits 0 and `/DESIGN.md` synced
 
 ---
 
-**Director sign-off:** One-Brain Host (`agy` + `ui-forge`)   **Date:** 2026-12-07
+**Previous design sign-off:** One-Brain Host (`agy` + `ui-forge`)   **Date:** 2026-12-07
+
+
+## 2026-12-12 · Processor and guided paths
+
+Keep the existing Glacial SW-139 default, Silicon SW-140 palette and type tokens with the approved 03 hardware narrative and 10 local path builder. Code-first React and Three.js workflow confirmed by the user. First action gives a learner a concrete next lesson at their chosen level. Inspecting hardware stays optional. Show a single step, reveal dependencies and references on demand, and retain the full curriculum, links, progress keys, themes and index. No account or LLM required.
+
+Use FX-22 for one processor scene, MD-09 damped camera motion, TA-04 Masked Rise on the opening goal and MD-12 for goal selection. Immediate updates and a static chip diagram with accessible layer controls for reduced motion. Minimum 44px controls, visible keyboard focus and high contrast. Keep the lesson column quiet.
+
+The mesh and its procedural textures are authored locally in Three.js. Reuse instanced contacts, limit new geometry to 25k triangles and textures to 1024px. Target 60 fps desktop and 30 fps compact. Use local lighting and lower DPR on compact screens. Preserve offline rendering. No third-party meshes or external processing required.
+
+See [the implementation report](tasks/reports/processor-paths.md) for tested routes, screenshots and outstanding checks.

@@ -17,12 +17,12 @@ import {
   PlayCircle,
   TriangleAlert,
 } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { BoardPanel, LegendRow, SectionRule } from '@/components/ui/board'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
+import { BoardPanel, SectionRule } from '@/components/ui/board'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { LevelTag, Tag } from '@/components/ui/tag'
-import { useRoadmap } from '@/content'
+import { roadmapCatalog, useRoadmap } from '@/content'
 import { criterionKey, useGuide } from '@/content/guides'
 import type { GuideLink, MediaLink, Resource, Roadmap, RoadmapNode } from '@/content/schema'
 import { Instrument } from '@/features/curriculum/Instrument'
@@ -30,6 +30,8 @@ import { resolveOfficialTopicRefs } from '@/features/curriculum/lesson-resources
 import { ProjectList } from '@/features/curriculum/Projects'
 import { Rich } from '@/features/curriculum/Rich'
 import { visualForNode } from '@/features/curriculum/stage-visuals'
+import { usePathLevel } from '@/features/paths/level'
+import { planSteps } from '@/features/paths/planner'
 import { useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { PersonalNoteBox, ProofOfWorkBox, RecallCheckpoint } from '../study/StudyTools'
@@ -90,7 +92,19 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
 
   const nodeKey = `roadmap:${r.id}:${n.id}`
   const isNodeDone = nodeKey in done
-  const nodeIndex = r.nodes.findIndex((x) => x.id === n.id)
+  const [level] = usePathLevel(r.id)
+  const roadmap = roadmapCatalog.find((item) => item.id === r.id)
+  const plan = roadmap && planSteps(roadmap, level, done)
+  const studyingNext = plan?.next?.id === n.id
+  const recommendation = studyingNext ? plan.upcoming[0] : plan?.next
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const target = document.getElementById(hash.slice(1))
+    const panel = target?.closest('details')
+    if (panel) panel.open = true
+    target?.scrollIntoView({ block: 'start' })
+  }, [hash, guide])
   const topicsDone = n.topics.filter((_, i) => roadmapTopicKey(r.id, n.id, i) in done).length
   const nodeVisual = visualForNode(r.visual, n)
   const existingUrls = useMemo(() => {
@@ -114,14 +128,18 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
   }
 
   const stageGuide = ctx.stageGuide
+  const firstResource = n.resources?.find((item) => item.url && item.free)
+    ?? n.resources?.find((item) => item.url)
+    ?? stageGuide?.learn[0]
+    ?? extraOfficialRefs[0]
   const exitChecked = stageGuide
     ? stageGuide.doneWhen.filter((_, j) => criterionKey(`roadmap:${r.id}`, ctx.phaseIndex, j) in done).length
     : 0
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 pb-24 [overflow-wrap:anywhere] md:px-8 [&_[id]]:scroll-mt-24">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 pt-7 text-[14px] text-silk-dim">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 pt-4 text-sm text-silk-dim [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
         <Link to="/roadmaps" className="hover:text-copper-bright">
           Roadmaps
         </Link>
@@ -137,33 +155,24 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
         )}
       </nav>
 
-      {/* PCB Header Plate */}
-      <BoardPanel className="mt-4 mb-10">
-        <div className="grid gap-6 px-5 py-7 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end lg:px-8">
+      <BoardPanel className="mt-3 mb-8">
+        <div className="grid gap-4 py-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:gap-10">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <LevelTag level={n.level} />
-              <Tag className="font-mono">
-                Node {nodeIndex + 1} / {r.nodes.length}
-              </Tag>
-              {ctx.phaseIndex >= 0 && (
-                <Tag className="font-mono border-copper/40 text-copper-bright">
-                  Phase {ctx.phaseIndex + 1} · {ctx.phaseTitle}
-                </Tag>
-              )}
-              {n.optional && <Tag>optional</Tag>}
+              {n.optional && <Tag>Optional</Tag>}
             </div>
 
-            <h1 className="mt-3 max-w-[26ch] text-[clamp(2rem,4.6vw,3.4rem)] font-[780] leading-[1.02] tracking-[-0.025em] [font-stretch:78%]">
+            <h1 className="mt-3 max-w-[26ch] text-balance text-[clamp(1.8rem,4vw,3.2rem)] font-[740] leading-[1.02] tracking-[-0.025em] [font-stretch:78%]">
               {n.title}
             </h1>
             <p className="mt-3 max-w-[68ch] text-[17.5px] leading-relaxed text-silk-dim">{n.summary}</p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <label className="inline-flex cursor-pointer items-center gap-3 border-b-2 border-copper/60 pb-1.5 transition-colors hover:border-copper-bright">
-                <SolderPad id={nodeKey} label={n.title} />
+            <div className="mt-4 flex flex-wrap items-center gap-x-6">
+              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 border-b-2 border-copper transition-colors hover:border-copper-bright">
+                <SolderPad id={nodeKey} label={n.title} className={padStyle} />
                 <span className="text-[15px] font-semibold text-silk">
-                  {isNodeDone ? 'Skill soldered (complete)' : 'Mark this skill complete'}
+                  {isNodeDone ? 'Skill complete' : 'Mark this skill complete'}
                 </span>
               </label>
 
@@ -171,46 +180,56 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                 <button
                   type="button"
                   onClick={completeAllTopicsAndNode}
-                  className="inline-flex items-center gap-1.5 text-[13.5px] text-silk-dim underline-offset-4 transition-colors hover:text-copper-bright hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm text-silk-dim underline-offset-4 transition-colors hover:text-copper-bright hover:underline"
                 >
                   <CheckCircle2 className="size-4" aria-hidden />
-                  Complete all {n.topics.length} sub-topics
+                  Complete skill and all topics
                 </button>
               )}
             </div>
           </div>
 
-          <div className="border-l border-line pl-4">
-            <LegendRow label="roadmap" value={r.title} />
-            <LegendRow label="sub-topics" value={`${topicsDone}/${n.topics.length}`} />
-            <LegendRow label="direct resources" value={(n.resources?.length ?? 0) + (stageGuide?.learn.length ?? 0)} />
-            {stageGuide && <LegendRow label="phase effort" value={`≈ ${Math.round(stageGuide.hours)} h`} />}
-            <LegendRow label="status" value={isNodeDone ? 'SOLDERED' : 'OPEN'} />
+          <div className="min-w-0 border-t border-line pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+            {firstResource?.url && (
+              <div>
+                <p className="text-sm text-silk-dim">Suggested resource</p>
+                <a
+                  href={firstResource.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 font-semibold leading-snug text-copper-bright hover:underline"
+                >
+                  {firstResource.title}
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            )}
+            {plan && (
+              <div aria-live="polite" className="mt-2 text-sm text-silk-dim">
+                <span className="tnum">{plan.completed} of {plan.total} path skills complete</span>
+                {recommendation && (
+                  <Link
+                    to={`/roadmaps/${r.id}/${recommendation.id}`}
+                    className="flex min-h-11 items-center justify-between gap-3 py-2 font-medium text-silk hover:text-copper-bright"
+                  >
+                    <span>{studyingNext ? 'After this skill' : 'Next on your path'} — {recommendation.title}</span>
+                    <ArrowRight className="size-4 shrink-0 text-copper" aria-hidden />
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
-        </div>
-        <div aria-hidden className="relative h-[2px] bg-line/60">
-          <span className="absolute inset-y-0 left-0 w-[42%] bg-copper/80" />
-          <span className="absolute -top-[4px] left-[42%] size-[9px] rounded-full border-2 border-copper bg-mask" />
         </div>
       </BoardPanel>
 
       {/* Main 3-column PCB Study Workspace */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_330px]">
         {/* Left Rail: Prerequisites, Unlocks, Phase Siblings */}
-        <aside className="order-3 space-y-8 lg:order-none lg:sticky lg:top-24 lg:self-start">
-          <div>
-            <Link
-              to={`/roadmaps/${r.id}`}
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-silk transition-colors hover:text-copper-bright"
-            >
-              <ArrowLeft className="size-4 text-copper" aria-hidden />
-              Back to {r.title} route
-            </Link>
-          </div>
-
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           {ctx.prereqNodes.length > 0 && (
             <section aria-label="Prerequisites">
-              <h2 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">Feeds from (prerequisites)</h2>
+              <h2 className="font-display text-xl font-semibold">Prerequisites</h2>
               <ul className="mt-2.5 space-y-1.5">
                 {ctx.prereqNodes.map((p) => (
                   <li key={p.id}>
@@ -222,8 +241,8 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
           )}
 
           {ctx.unlockNodes.length > 0 && (
-            <section aria-label="Unlocks next">
-              <h2 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">Feeds into (unlocks)</h2>
+            <details className="mt-2 border-t border-line">
+              <summary className={summaryStyle}>Related next skills</summary>
               <ul className="mt-2.5 space-y-1.5">
                 {ctx.unlockNodes.map((u) => (
                   <li key={u.id}>
@@ -231,14 +250,14 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </details>
           )}
 
           {ctx.phaseNodes.length > 1 && (
-            <section aria-label="Skills in this phase">
-              <h2 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-silk-dim">
-                {ctx.phaseIndex >= 0 ? `Phase ${ctx.phaseIndex + 1} skills` : `${n.level} skills`}
-              </h2>
+            <details className="border-t border-line">
+              <summary className={summaryStyle}>
+                {ctx.phaseIndex >= 0 ? `Phase ${ctx.phaseIndex + 1} skills` : 'Skills at this level'}
+              </summary>
               <ol className="relative mt-3 space-y-1.5 before:absolute before:bottom-3 before:left-[9px] before:top-3 before:w-[2px] before:bg-copper/45">
                 {ctx.phaseNodes.map((pn) => {
                   const active = pn.id === n.id
@@ -260,42 +279,41 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                         to={`/roadmaps/${r.id}/${pn.id}`}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'block rounded-[4px] px-2 py-1 text-[14px] leading-snug transition-colors',
+                          'flex min-h-11 items-center px-2 py-1 text-[14px] leading-snug transition-colors',
                           active ? 'bg-mask-raised font-semibold text-copper-bright' : 'text-silk-dim hover:bg-mask-raised/50 hover:text-silk',
                         )}
                       >
-                        {pn.title}
+                        {pn.title}{pDone && <span className="sr-only">, complete</span>}
                       </Link>
                     </li>
                   )
                 })}
               </ol>
-            </section>
+            </details>
           )}
         </aside>
 
         {/* Center Column: Topics, All Resources, How to Complete, Projects */}
-        <div className="order-2 min-w-0 space-y-12 xl:order-none">
+        <div className="min-w-0 divide-y divide-line">
           {/* 1. Sub-topic checklist */}
           <section aria-labelledby="topics-heading">
             <SectionRule
               id="topics-heading"
-              title="What you need to learn"
-              note={`${topicsDone} of ${n.topics.length} sub-topics soldered`}
+              title="Practice checklist"
+              note={`${topicsDone} of ${n.topics.length} topics`}
             />
-            <ol className="divide-y divide-line border-y border-line">
+            <ol className="divide-y divide-line">
               {n.topics.map((topic, idx) => {
                 const tk = roadmapTopicKey(r.id, n.id, idx)
                 const checked = tk in done
                 return (
-                  <li key={topic} className="signal-row flex items-start gap-3.5 px-1 py-3.5">
-                    <SolderPad id={tk} label={topic} className="mt-0.5" />
-                    <div className="min-w-0 flex-1">
-                      <p className={cn('text-[16px] leading-snug', checked && 'text-silk-dim line-through decoration-tin/60')}>
+                  <li key={topic} className="signal-row">
+                    <label className="flex min-h-11 cursor-pointer items-center gap-2 py-2">
+                      <SolderPad id={tk} label={topic} className={padStyle} />
+                      <span className={cn('text-base leading-snug', checked && 'text-silk-dim line-through decoration-tin/60')}>
                         {topic}
-                      </p>
-                    </div>
-                    <span className="tnum shrink-0 font-mono text-[11px] text-silk-dim">T{idx + 1}</span>
+                      </span>
+                    </label>
                   </li>
                 )
               })}
@@ -303,18 +321,14 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
           </section>
 
           {/* 2. All Resources to Complete This Node */}
-          <section aria-labelledby="resources-heading">
-            <SectionRule
-              id="resources-heading"
-              title="Where to learn this (resources)"
-              note="Direct documentation, courses, books, videos & hands-on practice"
-            />
+          <details id="resources-heading" className="open:pb-6" hidden={!firstResource && !n.resources?.length}>
+            <summary className={summaryStyle}>References and courses</summary>
 
             {/* Direct node-specific resources */}
             {n.resources && n.resources.length > 0 && (
               <div className="mb-6">
                 <h3 className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
-                  Official docs & primary references for {n.title}
+                  For this skill
                 </h3>
                 <ul className="divide-y divide-line border-y border-line">
                   {n.resources.map((res) => (
@@ -367,7 +381,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
               <div className="mb-6">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
-                    Structured phase study deck · {ctx.phaseTitle ?? `Phase ${ctx.phaseIndex + 1}`}
+                    For the phase — {ctx.phaseTitle ?? `Phase ${ctx.phaseIndex + 1}`}
                   </h3>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-silk-dim">
                     <Clock className="size-3.5" aria-hidden />≈ {Math.round(stageGuide.hours)} h for this phase
@@ -422,7 +436,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
             {extraOfficialRefs.length > 0 && (
               <div>
                 <h3 className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-copper">
-                  Additional verified manuals &amp; interactive references
+                  Manuals and interactive guides
                 </h3>
                 <ul className="divide-y divide-line border-y border-line">
                   {extraOfficialRefs.map((ref) => (
@@ -450,16 +464,12 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                 </ul>
               </div>
             )}
-          </section>
+          </details>
 
           {/* 3. How to complete it: ordered steps + exit checklist + pitfalls */}
           {stageGuide && (
-            <section aria-labelledby="how-to-complete">
-              <SectionRule
-                id="how-to-complete"
-                title="How to complete it"
-                note={`${stageGuide.steps.length} ordered steps · ${exitChecked}/${stageGuide.doneWhen.length} exit checks`}
-              />
+            <details id="how-to-complete" className="open:pb-6">
+              <summary className={summaryStyle}>Phase exercises and checks <span className="tnum ml-2 text-sm font-normal text-silk-dim">{exitChecked} of {stageGuide.doneWhen.length}</span></summary>
               <div className="border-y border-line">
                 <div className="grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:divide-x md:divide-line">
                   <div className="py-5 md:pr-6">
@@ -493,8 +503,8 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                         const ck = criterionKey(`roadmap:${r.id}`, ctx.phaseIndex, j)
                         const checked = ck in done
                         return (
-                          <li key={j} className="flex items-start gap-3 text-[14.5px] leading-snug">
-                            <SolderPad id={ck} label={crit} className="mt-0.5" />
+                          <li key={j} className="flex items-center gap-3 text-[14.5px] leading-snug">
+                            <SolderPad id={ck} label={crit} className={padStyle} />
                             <span className={cn(checked && 'text-silk-dim line-through decoration-tin/60')}>
                               <Rich text={crit} />
                             </span>
@@ -524,23 +534,19 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                   </div>
                 )}
               </div>
-            </section>
+            </details>
           )}
 
           {/* 4. Study Inside Tracewise (Languages, Core Tracks, Repos) */}
           {(ctx.relatedLanguages.length > 0 || ctx.internalModules.length > 0) && (
-            <section aria-labelledby="inside-tracewise">
-              <SectionRule
-                id="inside-tracewise"
-                title="Study right inside Tracewise"
-                note="Linked curricula, interactive tracers & tracks on this board"
-              />
+            <details id="inside-tracewise" className="open:pb-6">
+              <summary className={summaryStyle}>Related Tracewise lessons</summary>
               <div className="grid gap-3 sm:grid-cols-2">
                 {ctx.internalModules.map((mod) => (
                   <Link
                     key={mod.to}
                     to={mod.to}
-                    className="chip-card group flex flex-col gap-1 rounded-[6px] border border-line bg-mask-raised/55 p-4 hover:border-copper"
+                    className="group flex min-h-11 flex-col gap-1 border-t border-line py-4 hover:border-copper"
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
@@ -557,7 +563,7 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                   <Link
                     key={lang.id}
                     to={`/languages/${lang.id}`}
-                    className="chip-card group flex flex-col gap-1 rounded-[6px] border border-line bg-mask-raised/55 p-4 hover:border-copper"
+                    className="group flex min-h-11 flex-col gap-1 border-t border-line py-4 hover:border-copper"
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper">Language curriculum · 4 stages</span>
@@ -568,17 +574,13 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                   </Link>
                 ))}
               </div>
-            </section>
+            </details>
           )}
 
           {/* 5. Verified Videos & Courses */}
           {ctx.relatedMedia.length > 0 && (
-            <section aria-labelledby="media-heading">
-              <SectionRule
-                id="media-heading"
-                title="Verified courses & video walkthroughs"
-                note={`From the ${r.title} media shelf`}
-              />
+            <details id="media-heading" className="open:pb-6">
+              <summary className={summaryStyle}>Videos and walkthroughs</summary>
               <ul className="grid gap-4 sm:grid-cols-2">
                 {ctx.relatedMedia.map((m) => (
                   <li key={m.url}>
@@ -586,28 +588,20 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </details>
           )}
 
           {/* 6. Projects to prove mastery */}
           {ctx.relatedProjects.length > 0 && (
-            <section aria-labelledby="projects-heading">
-              <SectionRule
-                id="projects-heading"
-                title="Build this to lock it in"
-                note="Recommended projects for this skill level"
-              />
+            <details id="projects-heading" className="open:pb-6">
+              <summary className={summaryStyle}>Practice projects</summary>
               <ProjectList scope={`roadmap:${r.id}`} projects={ctx.relatedProjects} />
-            </section>
+            </details>
           )}
 
           {/* 6b. Recall Check, Proof-of-Work & Personal Study Notes */}
-          <section aria-labelledby="study-tools-heading" className="space-y-4">
-            <SectionRule
-              id="study-tools-heading"
-              title="Verify, document & prove it"
-              note="Test recall for spaced repetition, log your portfolio repo, and save personal notes"
-            />
+          <details id="study-tools-heading" className="open:pb-6 open:space-y-4">
+            <summary className={summaryStyle}>Recall, notes and portfolio</summary>
             <RecallCheckpoint
               studyKey={`roadmap:${r.id}:${n.id}`}
               heading={`Recall check · ${n.title}`}
@@ -640,87 +634,90 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
               title={`Personal notes · ${n.title}`}
               placeholder={`Commands, architecture notes, interview talking points, or pitfalls for ${n.title}…`}
             />
-          </section>
+          </details>
 
           {/* 7. Matching Curated Repos & Books */}
           {(ctx.relatedRepos.length > 0 || ctx.relatedBooks.length > 0) && (
-            <section className="grid gap-8 md:grid-cols-2" aria-label="Additional books and repositories">
-              {ctx.relatedBooks.length > 0 && (
-                <div>
-                  <SectionRule title="Recommended books" note={`${ctx.relatedBooks.length} picks`} />
-                  <ul className="divide-y divide-line border-y border-line">
-                    {ctx.relatedBooks.map((b) => (
-                      <li key={b.id} className="py-3">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <Link to={`/library?book=${b.id}`} className="font-semibold hover:text-copper-bright">
-                            {b.title}
-                          </Link>
-                          {b.free && <Tag className="border-ok/40 text-ok">free</Tag>}
-                        </div>
-                        <p className="text-[13.5px] text-silk-dim">{b.authors}</p>
-                        <p className="mt-1 text-[14px] text-silk-dim">{b.why}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            <details className="open:pb-6">
+              <summary className={summaryStyle}>Books and repositories</summary>
+              <div className="grid gap-8 md:grid-cols-2">
+                {ctx.relatedBooks.length > 0 && (
+                  <div>
+                    <SectionRule title="Recommended books" note={`${ctx.relatedBooks.length} picks`} />
+                    <ul className="divide-y divide-line border-y border-line">
+                      {ctx.relatedBooks.map((b) => (
+                        <li key={b.id} className="py-3">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <Link to={`/library?book=${b.id}`} className="inline-flex min-h-11 items-center font-semibold hover:text-copper-bright">
+                              {b.title}
+                            </Link>
+                            {b.free && <Tag className="border-ok/40 text-ok">free</Tag>}
+                          </div>
+                          <p className="text-[13.5px] text-silk-dim">{b.authors}</p>
+                          <p className="mt-1 text-[14px] text-silk-dim">{b.why}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {ctx.relatedRepos.length > 0 && (
-                <div>
-                  <SectionRule title="Related GitHub repositories" note="From Tracewise Repos" />
-                  <ul className="divide-y divide-line border-y border-line">
-                    {ctx.relatedRepos.map((repo) => (
-                      <li key={repo.repo} className="py-3">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <a href={`https://github.com/${repo.repo}`} target="_blank" rel="noreferrer" className="font-semibold hover:text-copper-bright">
-                            {repo.name}
-                          </a>
-                          <Link to={`/repos?q=${encodeURIComponent(repo.repo)}`} className="font-mono text-[11.5px] text-copper hover:underline">
-                            Guide →
-                          </Link>
-                        </div>
-                        <p className="font-mono text-[12px] text-silk-dim">{repo.repo}</p>
-                        <p className="mt-1 text-[14px] text-silk-dim">
-                          <Rich text={repo.what} />
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </section>
+                {ctx.relatedRepos.length > 0 && (
+                  <div>
+                    <SectionRule title="Related GitHub repositories" note="From Tracewise Repos" />
+                    <ul className="divide-y divide-line border-y border-line">
+                      {ctx.relatedRepos.map((repo) => (
+                        <li key={repo.repo} className="py-3">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <a href={`https://github.com/${repo.repo}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-semibold hover:text-copper-bright">
+                              {repo.name}
+                            </a>
+                            <Link to={`/repos?q=${encodeURIComponent(repo.repo)}`} className="inline-flex min-h-11 min-w-11 items-center text-sm text-copper hover:underline">
+                              Guide
+                            </Link>
+                          </div>
+                          <p className="font-mono text-[12px] text-silk-dim">{repo.repo}</p>
+                          <p className="mt-1 text-[14px] text-silk-dim">
+                            <Rich text={repo.what} />
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </details>
           )}
         </div>
 
         {/* Right Rail: Animated Instrument, Rhythm, Certs */}
-        <aside className="order-1 space-y-6 xl:order-none xl:sticky xl:top-24 xl:self-start">
+        <aside className="min-w-0 lg:col-start-2 xl:col-start-auto xl:sticky xl:top-24 xl:self-start">
           <Instrument visual={nodeVisual} title={`Live model · ${n.title}`} />
 
           {guide && (
-            <div className="rounded-[6px] border border-line bg-mask-raised/55 p-4">
-              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
-                <CalendarClock className="size-3.5" aria-hidden />
-                Recommended study rhythm
-              </p>
+            <details className="mt-5 border-t border-line open:pb-4">
+              <summary className={summaryStyle}>
+                <CalendarClock className="mr-2 inline size-4 text-copper" aria-hidden />
+                Study schedule
+              </summary>
               <p className="mt-2 text-[14.5px] leading-snug text-silk">
                 <Rich text={guide.weekly} />
               </p>
               <p className="mt-2 text-[13.5px] text-silk-dim">
                 <Rich text={guide.approach} />
               </p>
-            </div>
+            </details>
           )}
 
           {ctx.relatedCerts.length > 0 && (
-            <div className="rounded-[6px] border border-line bg-mask-raised/45 p-4">
-              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
-                <Award className="size-3.5" aria-hidden />
-                Related certifications
-              </p>
+            <details className="border-t border-line open:pb-4">
+              <summary className={summaryStyle}>
+                <Award className="mr-2 inline size-4 text-copper" aria-hidden />
+                Certifications
+              </summary>
               <ul className="mt-2.5 space-y-2">
                 {ctx.relatedCerts.map((c) => (
                   <li key={c.id} className="text-[14px]">
-                    <Link to={`/certifications#${c.id}`} className="font-semibold hover:text-copper-bright">
+                    <Link to={`/certifications#${c.id}`} className="inline-flex min-h-11 items-center font-semibold hover:text-copper-bright">
                       {c.name}
                     </Link>
                     <span className="block text-[12.5px] text-silk-dim">
@@ -730,70 +727,56 @@ function NodeStudyView({ r, n }: { r: Roadmap; n: RoadmapNode }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           )}
         </aside>
       </div>
 
-      {/* Bottom Next / Previous Node Navigation */}
-      <nav
-        aria-label="Node navigation"
-        className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6"
-      >
-        {ctx.prevNode ? (
-          <Link
-            to={`/roadmaps/${r.id}/${ctx.prevNode.id}`}
-            className="inline-flex items-center gap-2 rounded-[4px] border border-line px-3.5 py-2 text-[14.5px] text-silk transition-colors hover:border-copper hover:text-copper-bright"
-          >
-            <ArrowLeft className="size-4 text-copper" aria-hidden />
-            Previous: {ctx.prevNode.title}
-          </Link>
-        ) : (
-          <Link
-            to={`/roadmaps/${r.id}`}
-            className="inline-flex items-center gap-2 rounded-[4px] border border-line px-3.5 py-2 text-[14.5px] text-silk transition-colors hover:border-copper hover:text-copper-bright"
-          >
-            <ArrowLeft className="size-4 text-copper" aria-hidden />
-            Back to {r.title} PCB
-          </Link>
-        )}
-
-        {ctx.nextNode ? (
+      <nav aria-label="Skill navigation" className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+        <Link
+          to={ctx.prevNode ? `/roadmaps/${r.id}/${ctx.prevNode.id}` : `/roadmaps/${r.id}`}
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-silk-dim hover:text-copper-bright"
+        >
+          <ArrowLeft className="size-4 shrink-0 text-copper" aria-hidden />
+          {ctx.prevNode ? `Previous skill — ${ctx.prevNode.title}` : r.title}
+        </Link>
+        {ctx.nextNode && ctx.nextNode.id !== recommendation?.id && (
           <Link
             to={`/roadmaps/${r.id}/${ctx.nextNode.id}`}
-            className="inline-flex items-center gap-2 rounded-[4px] bg-copper px-4 py-2 text-[14.5px] font-semibold text-mask transition-colors hover:bg-copper-bright"
+            className="inline-flex min-h-11 items-center gap-2 text-sm text-silk-dim hover:text-copper-bright"
           >
-            Next: {ctx.nextNode.title}
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        ) : (
-          <Link
-            to={`/roadmaps/${r.id}`}
-            className="inline-flex items-center gap-2 rounded-[4px] bg-copper px-4 py-2 text-[14.5px] font-semibold text-mask transition-colors hover:bg-copper-bright"
-          >
-            Finish & return to {r.title} PCB
-            <ArrowRight className="size-4" aria-hidden />
+            Browse next — {ctx.nextNode.title}
           </Link>
         )}
+        <Link
+          to={recommendation ? `/roadmaps/${r.id}/${recommendation.id}` : `/roadmaps/${r.id}`}
+          className="inline-flex min-h-11 items-center gap-3 bg-copper-bright px-4 py-3 font-semibold leading-snug text-mask hover:underline hover:underline-offset-4"
+        >
+          {recommendation ? `${studyingNext ? 'After this skill' : 'Next on your path'} — ${recommendation.title}` : 'Return to roadmap'}
+          <ArrowRight className="size-4 shrink-0" aria-hidden />
+        </Link>
       </nav>
     </div>
   )
 }
 
+const summaryStyle = 'min-h-12 cursor-pointer py-3.5 font-display text-lg font-semibold marker:text-copper hover:text-copper-bright'
+const padStyle = 'size-11 [&>span:first-child]:inset-3'
+
 function NodeChipLink({ roadmapId, node, done }: { roadmapId: string; node: RoadmapNode; done: boolean }) {
   return (
     <Link
       to={`/roadmaps/${roadmapId}/${node.id}`}
-      className="flex items-center gap-2.5 rounded-[4px] border border-chip-edge bg-chip px-3 py-2 text-[13.5px] leading-snug text-chip-ink transition-colors hover:border-copper-bright"
+      className="flex min-h-11 items-center gap-2.5 py-2 text-sm leading-snug transition-colors hover:text-copper-bright"
     >
       <span
         aria-hidden
         className={cn(
           'size-2.5 shrink-0 rounded-full border-2',
-          done ? 'border-transparent bg-[radial-gradient(circle_at_35%_30%,#fff_0,var(--tin)_45%,#6f7a76_100%)]' : 'border-copper',
+          done ? 'border-tin bg-tin' : 'border-copper',
         )}
       />
-      <span className="truncate">{node.title}</span>
+      <span>{node.title}{done && <span className="sr-only">, complete</span>}</span>
     </Link>
   )
 }
@@ -814,7 +797,7 @@ function CompactMediaCard({ item }: { item: MediaLink }) {
         href={item.url}
         target="_blank"
         rel="noreferrer"
-        className="chip-card group flex h-full flex-col gap-1.5 rounded-[6px] border border-line bg-mask-raised/55 p-4 hover:border-copper"
+        className="group flex h-full flex-col gap-1.5 border-t border-line py-4 hover:border-copper"
       >
         <span className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
@@ -838,7 +821,7 @@ function CompactMediaCard({ item }: { item: MediaLink }) {
 
   const thumb = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : item.thumb
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-mask-raised/55">
+    <article className="flex h-full flex-col overflow-hidden border-t border-line">
       <div className="relative aspect-video bg-mask-sunken">
         {playing ? (
           <iframe
@@ -859,13 +842,13 @@ function CompactMediaCard({ item }: { item: MediaLink }) {
           </button>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-3.5">
+      <div className="flex flex-1 flex-col gap-1 py-3.5">
         <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-silk">{item.title}</h3>
         <p className="text-[13px] text-silk-dim">{item.by}</p>
         <p className="line-clamp-2 text-[13.5px] text-silk-dim">{item.note}</p>
         <div className="mt-auto flex items-center justify-between pt-2">
           {item.level ? <LevelTag level={item.level} /> : <span />}
-          <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[13px] text-silk-dim hover:text-copper-bright">
+          <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm text-silk-dim hover:text-copper-bright">
             YouTube <ExternalLink className="size-3" aria-hidden />
           </a>
         </div>

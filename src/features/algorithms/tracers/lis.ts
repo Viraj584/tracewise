@@ -75,7 +75,9 @@ export const trace: Tracer = (input) => {
       tails.push(x)
       tailIdx.push(i)
       rec({
-        note: `${x} is larger than every entry in tails, so append it at L${pos + 1}: the longest increasing subsequence length grows to ${tails.length}.`,
+        note: pos === 0
+          ? `Start the first subsequence with ${x}. Its length is 1.`
+          : `${x} exceeds the last tail, so it extends a length-${pos} subsequence to length ${tails.length}.`,
         line: 5,
         arrays: buildArrays(i, pos, 'swap'),
         vars: { i, x, pos, lisLen: tails.length },
@@ -85,7 +87,9 @@ export const trace: Tracer = (input) => {
       tails[pos] = x
       tailIdx[pos] = i
       rec({
-        note: `Replace tails[${pos}] (${old}) with smaller ${x}: a length-${pos + 1} subsequence now ends at ${x}, making it easier to extend later.`,
+        note: old === x
+          ? `${x} already ends a length-${pos + 1} subsequence. Equal values cannot extend a strictly increasing sequence.`
+          : `Replace ${old} with ${x} in tails[${pos}]. The smaller ending value makes this length-${pos + 1} subsequence easier to extend.`,
         line: 7,
         arrays: buildArrays(i, pos, 'swap'),
         vars: { i, x, replaced: old, pos, lisLen: tails.length },
@@ -104,7 +108,7 @@ export const trace: Tracer = (input) => {
   const lisVals = lisIdx.map((idx) => a[idx])
 
   rec({
-    note: `Done: LIS length is ${tails.length}. Notice tails = [${tails.join(', ')}] is not itself a subsequence (2 appeared late); walking back prev[] recovers the true LIS [${lisVals.join(', ')}].`,
+    note: `Following the predecessor links gives a longest increasing subsequence [${lisVals.join(', ')}]. Its final length is ${tails.length}.`,
     line: 9,
     arrays: buildArrays(undefined, undefined, 'done', new Set(lisIdx)),
     vars: { answer: tails.length, lis: lisVals.join(',') },

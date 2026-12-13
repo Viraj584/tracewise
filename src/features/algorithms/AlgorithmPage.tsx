@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowRight, BookOpen, Cpu, ExternalLink, Scale, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, Cpu, ExternalLink, Scale, ShieldCheck, Sparkles } from 'lucide-react'
 import { CodeBlock } from '@/components/ui/code-block'
 import { SolderPad } from '@/components/ui/solder-pad'
 import { LevelTag, Tag } from '@/components/ui/tag'
 import { useAlgo } from '@/content/algorithms'
 import { ALGO_CATEGORIES, ALGO_LANGS, ALGORITHMS, algoKey } from '@/content/algorithms/catalog'
 import type { AlgoLang } from '@/content/schema'
-import { DatumRule } from '@/features/igloo/SiliconDecor'
+import { useStudyStore } from '@/lib/study-store'
 import { cn } from '@/lib/utils'
 import { LinkRow } from '../curriculum/Guide'
 import { Rich } from '../curriculum/Rich'
@@ -35,6 +35,8 @@ export default function AlgorithmPage() {
   const meta = byId.get(id)
   const d = useAlgo(id)
   const [lang, setLang] = useState<AlgoLang>(readLang)
+  const saved = useStudyStore((s) => !!s.bookmarks[algoKey(id)])
+  const toggleBookmark = useStudyStore((s) => s.toggleBookmark)
   if (!meta) return <NotFound what="algorithm" />
   const cat = ALGO_CATEGORIES.find((c) => c.id === meta.category)!
   const { primer, deepDive } = getTextbookDeepDive(id, meta.category)
@@ -60,41 +62,54 @@ export default function AlgorithmPage() {
         <Link to={`/dsa/algorithms#cat-${cat.id}`} className="hover:text-silk">{cat.label}</Link>
       </nav>
 
-      <header className="flex flex-wrap items-end justify-between gap-5 pb-5 pt-3">
-        <div className="max-w-[70ch]">
-          <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-[750] tracking-[-0.02em] [font-stretch:80%]">{meta.name}</h1>
-          {d && <p className="mt-3 text-[18px] text-silk-dim">{d.summary}</p>}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 pb-4 pt-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1 className="text-[clamp(1.8rem,4vw,2.9rem)] font-[750] leading-tight tracking-[-0.025em] [font-stretch:80%]">{meta.name}</h1>
+          <div className="flex flex-wrap items-center gap-2">
             <LevelTag level={meta.level} />
             {d && <Tag className="font-mono">{d.complexity.worst} time</Tag>}
             {d && <Tag className="font-mono">{d.complexity.space} space</Tag>}
-            {meta.prereqs.length > 0 && (
-              <span className="text-[14px] text-silk-dim">
-                Learn first:{' '}
-                {meta.prereqs.map((p, i) => (
-                  <span key={p}>
-                    {i > 0 && ', '}
-                    <Link to={`/dsa/algorithms/${p}`} className="text-silk underline decoration-copper/50 underline-offset-4 hover:decoration-copper">
-                      {byId.get(p)?.name ?? p}
-                    </Link>
-                  </span>
-                ))}
-              </span>
-            )}
           </div>
         </div>
-        <div className="flex items-center gap-3 border-y border-line px-0 py-2.5 text-[15px]">
-          <SolderPad id={algoKey(id)} label={meta.name} />
-          I have learned this
-        </div>
+        <button
+          type="button"
+          aria-label={`Favorite ${meta.name}`}
+          aria-pressed={saved}
+          onClick={() => toggleBookmark(algoKey(id), { title: meta.name, href: `/dsa/algorithms/${id}`, kind: 'Algorithm' })}
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-silk-dim hover:text-silk aria-pressed:text-copper"
+        >
+          <Bookmark className="size-4" fill={saved ? 'currentColor' : 'none'} aria-hidden />
+          {saved ? 'Saved' : 'Save'}
+        </button>
       </header>
-      <DatumRule accentWidth="22%" className="mt-5" />
 
       {hasTracer(id) ? (
-        <AlgoPlayer id={id} />
+        <AlgoPlayer key={id} id={id} />
       ) : (
         <p className="border-y border-line py-6 text-silk-dim">The animation for this one is still being built.</p>
       )}
+      <div className="my-5 flex flex-wrap items-center justify-between gap-4 text-[15px]">
+        <div className="max-w-[72ch] text-silk-dim">
+          {d && <p>{d.summary}</p>}
+          {meta.prereqs.length > 0 && (
+            <p className="mt-1">
+              Learn first{' '}
+              {meta.prereqs.map((p, i) => (
+                <span key={p}>
+                  {i > 0 && ', '}
+                  <Link to={`/dsa/algorithms/${p}`} className="text-silk underline decoration-copper/50 underline-offset-4 hover:decoration-copper">
+                    {byId.get(p)?.name ?? p}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center gap-3">
+          <SolderPad id={algoKey(id)} label={meta.name} />
+          I have learned this
+        </div>
+      </div>
       <PersonalNoteBox
         studyKey={algoKey(id)}
         title={`Personal notes · ${meta.name}`}

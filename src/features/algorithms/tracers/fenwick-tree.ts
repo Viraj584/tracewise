@@ -54,7 +54,7 @@ export const trace: Tracer = () => {
 
   rec({
     note: 'Build complete in O(n) time. Now query prefix sum(7) by repeatedly stripping the lowest set bit.',
-    line: 4,
+    line: 5,
     arrays: layers({}, Object.fromEntries(bit.map((_, i) => [i, 'visited' as Tone]))),
     vars: { op: 'sum(7)' },
   })

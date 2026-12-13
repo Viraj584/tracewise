@@ -219,3 +219,7 @@ Use FX-22 for one processor scene, MD-09 damped camera motion, TA-04 Masked Rise
 The mesh and its procedural textures are authored locally in Three.js. Reuse instanced contacts, limit new geometry to 25k triangles and textures to 1024px. Target 60 fps desktop and 30 fps compact. Use local lighting and lower DPR on compact screens. Preserve offline rendering. No third-party meshes or external processing required.
 
 See [the implementation report](tasks/reports/processor-paths.md) for tested routes, screenshots and outstanding checks.
+
+## Precision lab for DSA
+
+The user selected UI Forge 03 in the code-first workflow. Use SW-139 and the existing theme variants. Keep a fixed camera and a single quiet instrument with slim beveled geometry (FX-22). Values and pointers stay upright during a short crossover (MD-15). Each manual step links the drawing, explanation, variables and current pseudocode (TA-08). Start paused, support keyboard navigation and provide stable labels without WebGL or motion. Preserve the searchable library and offline lessons. Use a locally supplied Tripo tile when available and procedural geometry otherwise. Verify mixed traces, backward jumps, mobile overflow, light and dark themes, keyboard controls and reduced motion.

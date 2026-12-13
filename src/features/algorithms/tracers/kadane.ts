@@ -19,11 +19,13 @@ export const trace: Tracer = (input) => {
     dpTone: Record<number, Tone> = {},
     finished = false,
   ): ArrayLayer[] => {
+    // While comparing a[i], cur still describes the subarray ending at i − 1.
+    const curEnd = dp[i] === null ? i - 1 : i
     const baseATones: Record<number, Tone> = {}
     if (finished) {
       for (let k = 0; k < n; k++) baseATones[k] = k >= bestL && k <= bestR ? 'found' : 'muted'
     } else {
-      for (let k = curStart; k <= i; k++) baseATones[k] = 'visited'
+      for (let k = curStart; k <= curEnd; k++) baseATones[k] = 'visited'
     }
     Object.assign(baseATones, aTone)
 
@@ -41,7 +43,7 @@ export const trace: Tracer = (input) => {
         pointers: finished ? { L: bestL, R: bestR } : { i },
         ranges: finished
           ? [{ from: bestL, to: bestR, tone: 'found' as Tone, label: `best = ${best}` }]
-          : [{ from: curStart, to: i, tone: 'active' as Tone, label: `cur = ${cur}` }],
+          : [{ from: curStart, to: curEnd, tone: 'active' as Tone, label: `cur = ${cur}` }],
       },
       {
         label: 'dp[i]',
@@ -66,7 +68,7 @@ export const trace: Tracer = (input) => {
     rec({
       note: `At index ${i} (value ${a[i]}): extending gives ${cur} + ${a[i]} = ${extend}, while starting fresh gives ${restart}.`,
       line: 2,
-      arrays: buildArrays(i - 1, { [i]: 'compare' }, { [i - 1]: 'compare' }),
+      arrays: buildArrays(i, { [i]: 'compare' }, { [i - 1]: 'compare' }),
       vars: { i, 'a[i]': a[i], extend, restart, best },
     })
 

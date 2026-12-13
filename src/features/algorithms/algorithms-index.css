@@ -1,0 +1,215 @@
+.atlas-library {
+  overflow-wrap: anywhere;
+}
+
+.atlas-example {
+  max-width: 420px;
+  justify-self: end;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.atlas-example .atlas-match {
+  transition: transform 230ms var(--ease-out-ui);
+}
+
+.atlas-example:is(:hover, :focus-visible) .atlas-match {
+  transform: translateY(-8px);
+}
+
+.atlas-start,
+.atlas-library nav a,
+.atlas-favorites,
+.atlas-lesson a,
+.atlas-lesson button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  transition: color 160ms var(--ease-out-ui), background-color 160ms var(--ease-out-ui);
+}
+
+.atlas-start {
+  display: inline-flex;
+  background: var(--copper-bright);
+  color: var(--mask);
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 1rem;
+  padding: 8px 16px;
+}
+
+.atlas-start svg {
+  transition: transform 160ms var(--ease-out-ui);
+}
+
+.atlas-start:is(:hover, :focus-visible) svg {
+  transform: translateX(3px);
+}
+
+.atlas-library nav a:hover,
+.atlas-lesson a:is(:hover, :focus-visible),
+.atlas-lesson button:hover,
+.atlas-favorites:hover,
+.atlas-guides summary:hover {
+  color: var(--copper-bright);
+}
+
+.atlas-library nav svg {
+  width: 17px;
+  color: var(--copper);
+}
+
+.atlas-guides summary {
+  cursor: pointer;
+  padding-block: 12px;
+  min-height: 46px;
+  font-size: 0.925rem;
+  color: var(--silk-dim);
+}
+
+.atlas-guides summary::marker {
+  color: var(--copper);
+}
+
+.atlas-guides [id] {
+  scroll-margin-block-start: 128px;
+}
+
+.atlas-filters {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 20px 0 28px;
+}
+
+.atlas-filters label {
+  grid-column: 1 / -1;
+}
+
+.atlas-favorites,
+.atlas-lesson button {
+  cursor: pointer;
+  color: var(--silk-dim);
+  font-size: 1rem;
+  justify-content: center;
+  min-width: 44px;
+}
+
+.atlas-library button[aria-pressed="true"] {
+  color: var(--copper-bright);
+}
+
+.atlas-library button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.atlas-categories {
+  display: flex;
+  position: sticky;
+  z-index: 10;
+  top: 56px;
+  align-self: start;
+  overflow: auto;
+  min-width: 0;
+  max-height: calc(100dvh - 96px);
+  gap: 18px;
+  background: var(--mask);
+}
+
+.atlas-categories a {
+  flex: none;
+  white-space: nowrap;
+  font-size: 15px;
+  color: var(--silk-dim);
+  justify-content: space-between;
+  border-bottom: 2px solid var(--line);
+}
+
+.atlas-categories a:focus-visible {
+  outline-offset: -2px;
+}
+
+.atlas-categories a[aria-current] {
+  border-color: var(--copper);
+  color: var(--silk);
+  font-weight: 650;
+}
+
+.atlas-lesson {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.atlas-lesson a {
+  min-width: 0;
+  flex: 1;
+  padding-block: 14px;
+}
+
+.atlas-lesson:is(:hover, :focus-within) {
+  background-color: var(--copper-soft);
+}
+
+@media (min-width: 37rem) {
+  /* Keep the three disclosure triggers stationary as their full-width content opens. */
+  .atlas-guides {
+    position: relative;
+    padding-top: 52px;
+  }
+  .atlas-guides summary {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .atlas-guides details:nth-child(2) summary {
+    left: 10rem;
+  }
+  .atlas-guides details:nth-child(3) summary {
+    left: 21rem;
+  }
+  .atlas-filters {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 32px;
+  }
+  .atlas-filters label {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .atlas-categories {
+    flex-direction: column;
+    gap: 0;
+    top: 82px;
+    background: transparent;
+  }
+  .atlas-categories a {
+    border-bottom: none;
+    border-left: 2px solid var(--line);
+    padding: 0 8px 0 12px;
+  }
+}
+
+@media (max-width: 25rem), (min-width: 48rem) and (max-width: 75rem) {
+  .atlas-lesson a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .atlas-lesson a > span:last-child {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-library .atlas-example .atlas-match,
+  .atlas-library .atlas-start svg {
+    transform: none;
+    transition: none;
+  }
+}

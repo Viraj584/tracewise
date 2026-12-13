@@ -25,7 +25,7 @@ export const trace: Tracer = (input) => {
   }
 
   rec({
-    note: `Find the shortest contiguous subarray with sum ≥ ${target}. Expand the right edge to reach ${target}, then shrink the left edge while valid.`,
+    note: `Find the shortest nonempty window with sum ≥ ${target}. All values are positive, so adding on the right increases the sum.`,
     line: 0,
     arrays: [{ label: 'a', values: a, pointers: { l: 0 } }],
     vars: { l: 0, sum: 0, target, best: '∞' },
@@ -40,7 +40,7 @@ export const trace: Tracer = (input) => {
       vars: { l, r, sum, target, best: bestLen === Infinity ? '∞' : bestLen },
     })
 
-    while (sum >= target) {
+    while (l <= r && sum >= target) {
       const len = r - l + 1
       const improved = len < bestLen
       if (improved) {
@@ -72,18 +72,21 @@ export const trace: Tracer = (input) => {
   for (let i = 0; i < a.length; i++) {
     finalTones[i] = i >= bestL && i <= bestR ? 'found' : 'muted'
   }
+  const found = bestL >= 0
   rec({
-    note: `Finished scanning: the shortest subarray with sum ≥ ${target} is [${bestL}..${bestR}] = [${a.slice(bestL, bestR + 1).join(', ')}], length ${bestLen}.`,
+    note: found
+      ? `The shortest window found is [${bestL}..${bestR}] = [${a.slice(bestL, bestR + 1).join(', ')}], with length ${bestLen}.`
+      : `Even the whole array sums to only ${sum}, below ${target}. Return 0 because no window qualifies.`,
     line: 8,
     arrays: [
       {
         label: 'a',
         values: a,
         tones: finalTones,
-        ranges: bestL >= 0 ? [{ from: bestL, to: bestR, tone: 'found', label: `len=${bestLen}` }] : [],
+        ranges: found ? [{ from: bestL, to: bestR, tone: 'found', label: `len=${bestLen}` }] : [],
       },
     ],
-    vars: { answer: bestLen, range: `[${bestL}..${bestR}]` },
+    vars: found ? { answer: bestLen, found, range: `[${bestL}..${bestR}]` } : { answer: 0, found },
   })
 
   return {
@@ -92,12 +95,12 @@ export const trace: Tracer = (input) => {
       'l ← 0, sum ← 0, best ← ∞',
       'for r ← 0 to n − 1:',
       '  sum ← sum + a[r]',
-      '  while sum ≥ target:',
+      '  while l ≤ r and sum ≥ target:',
       '    best ← min(best, r − l + 1)',
       '    sum ← sum − a[l]',
       '    l ← l + 1',
       '',
-      'return best',
+      'return 0 if best = ∞ else best',
     ],
     frames,
   }

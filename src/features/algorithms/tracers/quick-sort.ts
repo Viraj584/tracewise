@@ -26,7 +26,7 @@ export const trace: Tracer = (input) => {
   }
 
   rec({
-    note: 'Quicksort picks a pivot, partitions smaller items to its left and larger items to its right, then recurses on each side.',
+    note: 'Choose the last value as the pivot. Move values less than or equal to it to the left, then sort each side.',
     line: 0,
     arrays: [layer()],
     vars: { n },
@@ -99,7 +99,7 @@ export const trace: Tracer = (input) => {
     }
     locked.add(i)
     rec({
-      note: `Place pivot ${pivot} at index ${i}. Everything left of ${i} is ≤ ${pivot} and everything right is > ${pivot}, so ${pivot} is locked.`,
+      note: `Place ${pivot} at index ${i}. Within [${lo}..${hi}], values on its left are ≤ ${pivot} and those on its right are greater.`,
       line: 8,
       arrays: [
         layer({ [i]: 'done', ...(i !== hi ? { [hi]: 'swap' } : {}) }, { p: i }, [{ from: lo, to: hi, tone: 'visited' }]),

@@ -1,6 +1,9 @@
 import type React from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import { cn } from '@/lib/utils'
+import { Component, lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { motion } from 'motion/react'
+import { cn, prefersReducedMotion } from '@/lib/utils'
+import { GridArrows } from './spatial/GridArrows'
+import './spatial/stage.css'
 import type { ArrayLayer, Frame, GraphLayer, GridLayer, Tone } from './trace'
 
 /** Cell / node styles per tone. Kept in one place so the legend matches. */
@@ -16,8 +19,8 @@ const TONE: Record<Tone, { cell: string; barBg: string; label: string }> = {
     label: 'reading / comparing',
   },
   swap: {
-    cell: 'bg-led text-white border-led font-bold shadow-[0_0_20px_-4px_rgba(255,74,61,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]',
-    barBg: 'linear-gradient(180deg, #ff7a70, var(--led))',
+    cell: 'bg-led text-mask border-led font-bold shadow-[0_0_20px_-4px_rgba(255,74,61,0.65),inset_0_1px_0_rgba(255,255,255,0.3)]',
+    barBg: 'var(--led)',
     label: 'writing / moving',
   },
   frontier: {
@@ -32,12 +35,12 @@ const TONE: Record<Tone, { cell: string; barBg: string; label: string }> = {
   },
   done: {
     cell: 'bg-tin text-mask border-tin font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]',
-    barBg: 'linear-gradient(180deg, var(--tin-hi), var(--tin))',
+    barBg: 'var(--tin-hi)',
     label: 'final / sorted',
   },
   found: {
     cell: 'bg-ok text-mask border-ok font-bold shadow-[0_0_20px_-4px_rgba(79,208,138,0.65),inset_0_1px_0_rgba(255,255,255,0.35)]',
-    barBg: 'linear-gradient(180deg, #88edb5, var(--ok))',
+    barBg: 'var(--ok)',
     label: 'answer found',
   },
   muted: {
@@ -54,10 +57,10 @@ const IDLE_EMPTY = 'bg-mask-sunken/40 text-silk-dim/45 border-line border-dashed
 const SVG_TONE: Record<Tone, { fill: string; stroke: string; text: string; dash?: string; pulse?: boolean }> = {
   active: { fill: 'var(--copper)', stroke: 'var(--copper-bright)', text: 'var(--mask)', pulse: true },
   compare: { fill: 'var(--mask-raised)', stroke: 'var(--copper-bright)', text: 'var(--copper-bright)', pulse: true },
-  swap: { fill: 'var(--led)', stroke: 'var(--led)', text: '#fff', pulse: true },
+  swap: { fill: 'var(--led)', stroke: 'var(--led)', text: 'var(--mask)', pulse: true },
   frontier: { fill: 'var(--mask-raised)', stroke: 'var(--copper)', text: 'var(--silk)', dash: '2 1.4' },
   visited: { fill: 'color-mix(in srgb, var(--tin) 28%, var(--mask))', stroke: 'color-mix(in srgb, var(--tin) 60%, transparent)', text: 'var(--silk)' },
-  done: { fill: 'var(--tin)', stroke: 'var(--tin)', text: 'var(--mask)' },
+  done: { fill: 'var(--tin-hi)', stroke: 'var(--tin)', text: 'var(--mask)' },
   found: { fill: 'var(--ok)', stroke: 'var(--ok)', text: 'var(--mask)', pulse: true },
   muted: { fill: 'transparent', stroke: 'var(--line)', text: 'color-mix(in srgb, var(--silk-dim) 50%, transparent)' },
 }
@@ -69,18 +72,75 @@ const SVG_IDLE: { fill: string; stroke: string; text: string; dash?: string; pul
 
 const spring = { type: 'spring', stiffness: 420, damping: 30 } as const
 
-export function Stage({ frame, className }: { frame: Frame; className?: string }) {
-  const hasGraph = !!frame.graph
-  const hasGrid = !!frame.grid
+const Surfaces = lazy(() => import('./spatial/Surfaces'))
+
+function subscribeReduced(onChange: () => void) {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
+function useReducedMotion() {
+  return useSyncExternalStore(subscribeReduced, prefersReducedMotion, () => true)
+}
+
+class SurfaceBoundary extends Component<{ children: React.ReactNode; onFail: () => void }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onFail() }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
+interface StageProps {
+  frame: Frame
+  className?: string
+  flat?: boolean
+  onRendererChange?: (renderer: 'webgl' | 'flat') => void
+}
+
+export function Stage({ frame, className, flat, onRendererChange }: StageProps) {
+  const root = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const [ready, setReady] = useState(false)
+  const allow3D = !flat && !reduced && typeof WebGL2RenderingContext !== 'undefined'
+  const renderer = allow3D && ready ? 'webgl' : 'flat'
+  useEffect(() => {
+    onRendererChange?.(renderer)
+  }, [renderer, onRendererChange])
+  // Follow the operation on small screens without moving the document or
+  // resetting a learner's manual pan when the active region is still visible.
+  useEffect(() => {
+    const stage = root.current
+    const viewport = stage?.parentElement
+    if (!stage || !viewport || viewport.scrollWidth <= viewport.clientWidth) return
+    const target = stage.querySelector('[data-tone="active"],[data-tone="swap"],[data-tone="found"]')
+      ?? stage.querySelector('[data-tone="compare"]')
+    if (!target) return
+    const box = target.getBoundingClientRect()
+    const view = viewport.getBoundingClientRect()
+    if (box.left < view.left || box.right > view.right) {
+      const delta = (box.left + box.right - view.left - view.right) / 2
+      viewport.scrollBy({ left: delta, behavior: reduced ? 'instant' : 'smooth' })
+    }
+  }, [frame, reduced])
   return (
-    <div className={cn('flex flex-col gap-6', className)}>
-      {(hasGraph || hasGrid) && (
-        <div className={cn('grid gap-6', hasGraph && hasGrid && 'lg:grid-cols-2')}>
-          {frame.graph && <GraphView g={frame.graph} />}
-          {frame.grid && <GridView g={frame.grid} />}
-        </div>
-      )}
-      {frame.arrays?.map((a, i) => <ArrayView key={a.label ?? i} a={a} />)}
+    <div className="trace-viewport">
+      <div ref={root} data-renderer={renderer} className={cn('trace-stage flex flex-col gap-6', className)}>
+        {allow3D && (
+          <SurfaceBoundary onFail={() => setReady(false)}>
+            <Suspense fallback={null}>
+              <Surfaces root={root} frame={frame} onReady={setReady} />
+            </Suspense>
+          </SurfaceBoundary>
+        )}
+        {(frame.graph || frame.grid) && (
+          <div className={cn('grid gap-6', frame.graph && frame.grid && 'trace-mixed')}>
+            {frame.graph && <GraphView g={frame.graph} />}
+            {frame.grid && <GridView g={frame.grid} />}
+          </div>
+        )}
+        {frame.arrays?.map((a, i) => <ArrayView key={a.label ?? i} a={a} />)}
+      </div>
     </div>
   )
 }
@@ -89,24 +149,34 @@ export function Stage({ frame, className }: { frame: Frame; className?: string }
 
 function ArrayView({ a }: { a: ArrayLayer }) {
   const reduce = useReducedMotion()
+  const rowId = useId()
   const n = a.values.length
   const nums = a.values.filter((v): v is number => typeof v === 'number')
   const max = Math.max(1, ...nums.map(Math.abs))
   const ptrAt = new Map<number, string[]>()
   for (const [name, i] of Object.entries(a.pointers ?? {})) ptrAt.set(i, [...(ptrAt.get(i) ?? []), name])
-  // bars fill the width; cells cap at 5.2rem so short arrays stay crisp and readable
-  const cols = a.bars ? `repeat(${Math.max(n, 1)}, minmax(0, 1fr))` : `repeat(${Math.max(n, 1)}, minmax(0, 5.2rem))`
+  const len = Math.max(2, ...a.values.map((v) => String(v ?? '').length),
+    ...Object.keys(a.pointers ?? {}).map((v) => v.length))
+  const gap = a.bars ? 14 : 8
+  const cellWidth = Math.min(112, Math.max(31, 13 + len * 8))
+  const cap = Math.max(cellWidth, a.bars ? 42 : 74)
+  const gutter = ptrAt.has(n) ? 38 : 0
+  const widthFor = (w: number) => Math.max(1, n) * (w + gap) - gap
+  const cols = `repeat(${Math.max(n, 1)}, minmax(0, 1fr))`
+  const firstSwap = a.ids && a.values.findIndex((_, i) => a.tones?.[i] === 'swap')
   const size = n > 16 ? 'text-[11px]' : n > 10 ? 'text-[13px]' : 'text-[15px]'
 
   return (
-    <figure className="min-w-0">
-      <div className="flex items-end gap-3.5">
+    <figure className={cn('mx-auto w-full', a.ranges?.some((r) => r.label) && !a.label && 'pt-5')}
+      style={{ minWidth: widthFor(cellWidth) + gutter * 2, maxWidth: widthFor(cap) + gutter * 2 }}
+    >
+      <div className="flex flex-col gap-2" style={{ paddingInline: gutter }}>
         {a.label && (
-          <figcaption className="w-16 shrink-0 pb-2 text-right font-mono text-[11.5px] uppercase tracking-[0.06em] text-copper">
+          <figcaption className={cn('trace-label shrink-0 font-mono text-[11.5px] text-copper', a.ranges?.some((r) => r.label) && 'mb-6')}>
             {a.label}
           </figcaption>
         )}
-        <div className="relative min-w-0 flex-1">
+        <div className="relative">
           {/* ranges sit behind the cells */}
           {a.ranges?.map((r, k) => (
             <motion.div
@@ -115,9 +185,16 @@ function ArrayView({ a }: { a: ArrayLayer }) {
               transition={spring}
               className={cn(
                 'absolute -inset-y-2 rounded-[6px] border-2',
-                r.tone === 'muted' ? 'border-line bg-mask-sunken/30 opacity-60' : 'border-copper/75 bg-copper/12 shadow-[0_0_18px_-8px_var(--copper-glow)]',
+                r.tone === 'muted' ? 'border-line bg-mask-sunken/30 opacity-60'
+                  : r.tone === 'found' ? 'border-ok bg-ok/10'
+                  : r.tone === 'visited' ? 'border-tin/60 bg-tin/10'
+                  : 'border-copper/75 bg-copper/10',
+                r.tone === 'frontier' && 'border-dashed',
               )}
-              style={{ left: `calc(${(r.from / Math.max(n, 1)) * 100}% - 4px)`, width: `calc(${((r.to - r.from + 1) / Math.max(n, 1)) * 100}% + 8px)` }}
+              style={{
+                left: `calc((100% + ${gap}px) * ${r.from / n} - 4px)`,
+                width: `calc((100% + ${gap}px) * ${(r.to - r.from + 1) / n} - ${gap - 8}px)`,
+              }}
             >
               {r.label && (
                 <span className="absolute -top-5 left-1.5 rounded-[2px] bg-mask px-1 font-mono text-[10.5px] font-semibold text-copper-bright">
@@ -126,7 +203,8 @@ function ArrayView({ a }: { a: ArrayLayer }) {
               )}
             </motion.div>
           ))}
-          <div className="relative grid items-end gap-2" style={{ gridTemplateColumns: cols, height: a.bars ? 176 : undefined }}>
+          <div className="relative grid items-end" style={{ gridTemplateColumns: cols, gap, height: a.bars ? 176 : undefined }}>
+            {n === 0 && <span className="grid h-12 place-items-center text-sm text-silk-dim">Empty</span>}
             {a.values.map((v, i) => {
               const id = a.ids?.[i] ?? i
               const tone = a.tones?.[i]
@@ -138,6 +216,9 @@ function ArrayView({ a }: { a: ArrayLayer }) {
               return (
                 <motion.div
                   key={id}
+                  data-crossover={tone === 'swap' && firstSwap !== undefined && i !== firstSwap ? 'lift' : undefined}
+                  data-surface={a.bars ? 'bar' : 'cell'}
+                  data-tone={tone ?? (isEmpty ? 'empty' : a.bars ? 'bar' : 'idle')}
                   layout={reduce ? false : 'position'}
                   animate={
                     reduce
@@ -153,7 +234,7 @@ function ArrayView({ a }: { a: ArrayLayer }) {
                     'relative flex min-w-0 items-center justify-center overflow-hidden rounded-[5px] border font-mono tabular-nums transition-colors duration-200',
                     size,
                     cls,
-                    a.bars ? 'items-start pt-1.5' : 'h-12',
+                    a.bars ? 'items-start pt-1.5' : 'min-h-12 py-2',
                   )}
                   style={
                     a.bars
@@ -186,7 +267,7 @@ function ArrayView({ a }: { a: ArrayLayer }) {
                     initial={reduce || isEmpty ? false : { scale: 0.72, opacity: 0.35 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={spring}
-                    className="truncate px-1"
+                    className="px-1 text-center leading-tight [overflow-wrap:anywhere]"
                   >
                     {v ?? ''}
                   </motion.span>
@@ -195,19 +276,19 @@ function ArrayView({ a }: { a: ArrayLayer }) {
             })}
           </div>
           {/* index labels and glowing pointer pins */}
-          <div className="mt-1.5 grid gap-2" style={{ gridTemplateColumns: cols }}>
+          <div className="mt-2 grid" style={{ gridTemplateColumns: cols, gap, minHeight: a.pointers || a.bars ? 64 : undefined }}>
             {a.values.map((_, i) => (
               <div key={i} className="flex min-w-0 flex-col items-center">
-                <span className="font-mono text-[10.5px] text-silk-dim/75">{a.indexLabels?.[i] ?? i}</span>
+                <span className="max-w-full text-center font-mono text-[10.5px] text-silk-dim [overflow-wrap:anywhere]">{a.indexLabels?.[i] ?? i}</span>
                 {ptrAt.get(i)?.map((p) => (
                   <motion.span
                     key={p}
-                    layoutId={reduce ? undefined : `${a.label}-ptr-${p}`}
+                    layoutId={reduce ? undefined : `${rowId}-ptr-${p}`}
                     transition={spring}
-                    className="mt-1 inline-flex flex-col items-center font-mono text-[11px] font-semibold leading-none text-copper-bright"
+                    className="mt-1 inline-flex max-w-full flex-col items-center font-mono text-[11px] font-semibold leading-none text-copper-bright"
                   >
                     <span aria-hidden className="text-[9px]">▲</span>
-                    <span className="mt-0.5 rounded-[3px] border border-copper/55 bg-copper/15 px-1.5 py-0.5 shadow-[0_0_10px_-3px_var(--copper-glow)]">
+                    <span className="mt-0.5 max-w-full rounded-[3px] border border-copper/55 bg-copper/15 px-1 py-0.5 shadow-[0_0_10px_-3px_var(--copper-glow)]">
                       {p}
                     </span>
                   </motion.span>
@@ -217,8 +298,8 @@ function ArrayView({ a }: { a: ArrayLayer }) {
           </div>
           {/* a pointer one past the end (e.g. hi = n) */}
           {ptrAt.get(n) && (
-            <span className="absolute -right-8 bottom-0 rounded-[3px] border border-copper/50 bg-copper/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-copper-bright">
-              {ptrAt.get(n)!.join(',')}→
+            <span className="absolute left-full bottom-0 ml-2 flex flex-col items-center rounded-[3px] border border-copper/50 bg-copper/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-copper-bright">
+              {ptrAt.get(n)!.map((p) => <span key={p}>{p}→</span>)}
             </span>
           )}
         </div>
@@ -236,14 +317,14 @@ function GridView({ g }: { g: GridLayer }) {
   const big = Math.max(R, C)
   const size = big > 12 ? 'text-[11px]' : big > 8 ? 'text-[12.5px]' : 'text-[15px]'
   const cell = big > 12 ? 'min-h-7' : big > 8 ? 'min-h-10' : 'min-h-12'
-  const colW = big > 12 ? '2.1rem' : big > 8 ? '2.6rem' : '3.2rem'
+  const valueWidth = Math.max(1, ...g.cells.flat().map((v) => String(v ?? '').length)) * 9 + 12
+  const colW = `${Math.max(valueWidth, big > 12 ? 34 : big > 8 ? 42 : 52)}px`
   const arrowTo = new Set(g.arrows?.map((a) => `${a.to[0]},${a.to[1]}`))
-  const arrowFrom = new Map(g.arrows?.map((a) => [`${a.from[0]},${a.from[1]}`, a.to]))
   return (
-    <figure className="min-w-0">
+    <figure className="min-w-min">
       {g.label && <figcaption className="mb-2.5 font-mono text-[11.5px] uppercase tracking-[0.06em] text-copper">{g.label}</figcaption>}
-      <div className="overflow-x-auto pb-1">
-        <div className="inline-grid gap-1.5" style={{ gridTemplateColumns: `${g.rowLabels ? 'auto ' : ''}repeat(${C}, minmax(${colW}, 1fr))` }}>
+      <div className="pb-1">
+        <div className="trace-grid relative grid gap-3" style={{ gridTemplateColumns: `${g.rowLabels ? 'auto ' : ''}repeat(${C}, minmax(${colW}, 1fr))` }}>
           {g.colLabels && (
             <>
               {g.rowLabels && <span />}
@@ -260,11 +341,13 @@ function GridView({ g }: { g: GridLayer }) {
               {row.map((v, c) => {
                 const k = `${r},${c}`
                 const tone = g.tones?.[k]
-                const to = arrowFrom.get(k)
                 const isElevated = tone === 'active' || tone === 'swap' || tone === 'found'
                 return (
                   <motion.span
                     key={c}
+                    data-grid-cell={k}
+                    data-surface="cell"
+                    data-tone={tone ?? (v === null ? 'empty' : 'idle')}
                     animate={reduce ? undefined : { scale: isElevated ? 1.06 : 1 }}
                     transition={spring}
                     className={cn(
@@ -282,52 +365,35 @@ function GridView({ g }: { g: GridLayer }) {
                     >
                       {v ?? ''}
                     </motion.span>
-                    {/* dependency marker: a crisp copper arrow pointing at the cell it feeds */}
-                    {to && (
-                      <span
-                        aria-hidden
-                        className="absolute z-10 grid size-4 place-items-center rounded-full bg-mask font-sans text-[11px] font-bold text-copper-bright ring-1 ring-copper"
-                        style={arrowStyle(r, c, to)}
-                      >
-                        {to[0] > r && to[1] > c ? '↘' : to[0] > r ? '↓' : to[1] > c ? '→' : to[0] < r ? '↑' : '←'}
-                      </span>
-                    )}
                     {arrowTo.has(k) && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[4px] ring-2 ring-copper-bright/75" />}
                   </motion.span>
                 )
               })}
             </Row>
           ))}
+          {g.arrows?.length ? <GridArrows arrows={g.arrows} /> : null}
         </div>
       </div>
     </figure>
   )
 }
 const Row = ({ children }: { children: React.ReactNode }) => <>{children}</>
-function arrowStyle(r: number, c: number, to: [number, number]): React.CSSProperties {
-  const down = to[0] > r
-  const right = to[1] > c
-  return {
-    bottom: down ? -10 : undefined,
-    top: !down && to[0] < r ? -10 : undefined,
-    right: right ? -10 : undefined,
-    left: !right && to[1] < c ? -10 : undefined,
-  }
-}
 
 /* ───────────── graphs and trees ───────────── */
 
 function GraphView({ g }: { g: GraphLayer }) {
   const reduce = useReducedMotion()
+  const graphId = useId()
   const pos = new Map(g.nodes.map((n) => [n.id, n]))
   const R = g.nodes.length > 14 ? 3.8 : 4.8
   const anyDirected = g.edges.some((e) => e.directed) && !g.plain
   return (
     <figure className="min-w-0">
       {g.label && <figcaption className="mb-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-copper">{g.label}</figcaption>}
-      <svg viewBox="-6 -8 112 116" className="mx-auto block max-h-[440px] w-full" role="img" aria-label={g.label ?? 'graph'}>
+      <svg viewBox="-6 -8 112 116" className="trace-graph mx-auto block w-full" role="img" aria-label={g.label ?? 'graph'}>
+        <title>{g.label ?? 'Graph'}</title>
         <defs>
-          <filter id="algo-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <filter id={`${graphId}-glow`} x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="1.4" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -336,7 +402,7 @@ function GraphView({ g }: { g: GraphLayer }) {
           </filter>
           {anyDirected &&
             (['idle', 'active', 'compare', 'swap', 'frontier', 'visited', 'done', 'found', 'muted'] as const).map((t) => (
-              <marker key={t} id={`ah-${t}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <marker key={t} id={`${graphId}-ah-${t}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                 <path d="M0 0 10 5 0 10z" fill={t === 'idle' ? 'var(--line-strong)' : SVG_TONE[t].stroke} />
               </marker>
             ))}
@@ -368,7 +434,7 @@ function GraphView({ g }: { g: GraphLayer }) {
                 stroke={st?.stroke ?? 'var(--line-strong)'}
                 strokeWidth={tone && tone !== 'muted' ? 1.2 : 0.65}
                 strokeDasharray={st?.dash}
-                markerEnd={e.directed && !g.plain ? `url(#ah-${tone ?? 'idle'})` : undefined}
+                markerEnd={e.directed && !g.plain ? `url(#${graphId}-ah-${tone ?? 'idle'})` : undefined}
                 style={{ transition: 'stroke .2s, stroke-width .2s' }}
               />
               {/* Animated signal flow pulse along active / compare / found edges */}
@@ -378,7 +444,7 @@ function GraphView({ g }: { g: GraphLayer }) {
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke="#fff"
+                  stroke="var(--silk)"
                   strokeOpacity={0.85}
                   strokeWidth={0.85}
                   strokeLinecap="round"
@@ -427,7 +493,7 @@ function GraphView({ g }: { g: GraphLayer }) {
                   stroke={st.stroke}
                   strokeOpacity={0.45}
                   strokeWidth={0.9}
-                  filter="url(#algo-glow)"
+                  filter={`url(#${graphId}-glow)`}
                 />
               )}
               {kind ? (
@@ -435,6 +501,8 @@ function GraphView({ g }: { g: GraphLayer }) {
                   {tone && <circle r={R + 1.3} fill="none" stroke={st.stroke} strokeWidth={0.95} strokeDasharray={st.dash} />}
                   <circle
                     r={R}
+                    data-surface="disc"
+                    data-tone={kind}
                     fill={kind === 'red' ? 'var(--led)' : 'var(--chip)'}
                     stroke={kind === 'red' ? 'var(--led)' : 'var(--chip-edge)'}
                     strokeWidth={0.75}
@@ -444,11 +512,13 @@ function GraphView({ g }: { g: GraphLayer }) {
               ) : (
                 <circle
                   r={R}
+                  data-surface="disc"
+                  data-tone={tone ?? 'idle'}
                   fill={st.fill}
                   stroke={st.stroke}
                   strokeWidth={isHot ? 1.05 : 0.75}
                   strokeDasharray={st.dash}
-                  filter={isHot ? 'url(#algo-glow)' : undefined}
+                  filter={isHot ? `url(#${graphId}-glow)` : undefined}
                   style={{ transition: 'fill .2s, stroke .2s' }}
                 />
               )}
@@ -457,7 +527,7 @@ function GraphView({ g }: { g: GraphLayer }) {
                 dominantBaseline="central"
                 fontSize={(n.label ?? n.id).length > 2 ? 2.8 : 3.6}
                 fontWeight={isHot ? 700 : 500}
-                fill={kind ? '#fff' : st.text}
+                fill={kind === 'red' ? 'var(--mask)' : kind === 'black' ? 'var(--chip-ink)' : st.text}
                 className="font-mono"
                 style={{ transition: 'fill .2s' }}
               >

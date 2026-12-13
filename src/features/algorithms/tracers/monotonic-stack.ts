@@ -49,7 +49,7 @@ export const trace: Tracer = (input) => {
   }
 
   rec({
-    note: 'Find the next greater element to the right for every item. Keep a strictly decreasing stack of unresolved indices.',
+    note: 'Find the next greater value for each item. Stack unresolved indices with their values in non-increasing order.',
     line: 0,
     arrays: [aLayer(), stackLayer(), ansLayer()],
     vars: { stackSize: 0 },
@@ -84,7 +84,7 @@ export const trace: Tracer = (input) => {
     if (stack.length > 0) {
       const topIdx = stack[stack.length - 1]
       rec({
-        note: `Top a[${topIdx}] = ${a[topIdx]} ≥ ${a[i]}, so popping stops and the decreasing order is preserved.`,
+        note: `The top value ${a[topIdx]} is at least ${a[i]}, so it must keep waiting for a strictly greater value.`,
         line: 2,
         arrays: [aLayer({ [i]: 'active', [topIdx]: 'compare' }, { i, top: topIdx }), stackLayer('compare'), ansLayer()],
         vars: { i, 'a[i]': a[i], 'a[top]': a[topIdx] },

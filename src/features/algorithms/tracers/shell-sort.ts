@@ -32,7 +32,7 @@ export const trace: Tracer = (input) => {
     rec({
       note: gap > 1
         ? `Start gap = ${gap}: insertion-sort each subsequence of indices spaced ${gap} apart.`
-        : 'Start final pass with gap = 1: the array is already nearly sorted, so plain insertion sort finishes in very few shifts.',
+        : 'The final gap is 1, so insertion sort now compares adjacent values across the entire array.',
       line: 1,
       arrays: [layer(subseqTones(0, gap))],
       vars: { gap },

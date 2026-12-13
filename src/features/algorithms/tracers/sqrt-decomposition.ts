@@ -104,7 +104,7 @@ export const trace: Tracer = () => {
         usedA[i] = 'visited'
         rec({
           note: `Partial tail at index ${i}: add a[${i}] = ${val} directly (total = ${total}) and advance i to ${i + 1}.`,
-          line: 9,
+          line: 8,
           arrays: layers({
             aTones: { ...usedA, [i]: 'compare' },
             aPtrs: { i, R },
@@ -119,7 +119,7 @@ export const trace: Tracer = () => {
 
     rec({
       note: `Query sum(a[${L}..${R}]) finished with result ${total}.`,
-      line: 10,
+      line: 9,
       arrays: layers({
         aTones: Object.fromEntries(Array.from({ length: R - L + 1 }, (_, k) => [L + k, 'found' as Tone])),
         aPtrs: { L, R },
@@ -169,7 +169,7 @@ export const trace: Tracer = () => {
 
   rec({
     note: `All operations complete: sum[1..7] = ${ans1}, updated a[4] ← ${newVal} in O(1), and sum[2..6] = ${ans2} using the updated middle block.`,
-    line: 10,
+    line: 9,
     arrays: layers({
       aTones: Object.fromEntries(a.map((_, i) => [i, 'done' as Tone])),
       bTones: Object.fromEntries(blocks.map((_, i) => [i, 'done' as Tone])),

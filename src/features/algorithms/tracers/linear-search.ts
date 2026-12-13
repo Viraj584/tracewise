@@ -10,7 +10,7 @@ export const trace: Tracer = (input) => {
   })
 
   rec({
-    note: `The array is unsorted, so we cannot skip any element. Scan left to right looking for ${target}.`,
+    note: `Scan from the left for the first ${target}. Linear search works regardless of the input order.`,
     line: 0,
     arrays: [{ label: 'a', values: a }],
     vars: { target, n: a.length },
@@ -59,7 +59,7 @@ export const trace: Tracer = (input) => {
   }
 
   return {
-    input: `Unsorted array of ${a.length} numbers, target ${target}`,
+    input: `Array of ${a.length} numbers, target ${target}`,
     pseudo: [
       'for i ← 0 to n − 1:',
       '  if a[i] = target:',

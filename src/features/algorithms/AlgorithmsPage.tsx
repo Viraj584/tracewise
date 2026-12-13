@@ -1,14 +1,15 @@
-import { Link } from 'react-router'
-import { ArrowRight, Clapperboard } from 'lucide-react'
-import { PageHeader } from '@/components/ui/page'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router'
+import { ArrowRight, ArrowUpRight, Box, ChartNoAxesColumnIncreasing, Check, MapPinned, NotebookPen, Search, Star } from 'lucide-react'
 import { LevelTag } from '@/components/ui/tag'
 import { ALGO_CATEGORIES, ALGORITHMS, START_ROUTE, algoKey } from '@/content/algorithms/catalog'
-import { LithoFiducial } from '@/features/igloo/SiliconDecor'
+import { useStudyStore } from '@/lib/study-store'
 import { useProgress } from '@/lib/progress'
-import { cn } from '@/lib/utils'
 import { useScrollSpy } from '../pages/use-scroll-spy'
 import { DsaFoundationsSection } from './DsaFoundationsSection'
+import { ALGO_INPUT_CONFIG } from './custom-inputs'
 import { hasTracer } from './tracers'
+import './algorithms-index.css'
 
 const byId = new Map(ALGORITHMS.map((a) => [a.id, a]))
 
@@ -22,13 +23,13 @@ const SITES: { use: string; sites: { name: string; url: string; why: string }[] 
     ],
   },
   {
-    use: 'Learn it properly',
+    use: 'Courses and textbooks',
     sites: [
-      { name: 'USACO Guide', url: 'https://usaco.guide/', why: 'The best ordered path: Bronze to Platinum, each module with explanations and graded problems.' },
+      { name: 'USACO Guide', url: 'https://usaco.guide/', why: 'Bronze to Platinum, each module with explanations and graded problems.' },
       { name: 'CP-Algorithms', url: 'https://cp-algorithms.com/', why: 'Precise articles with proofs and code for nearly every algorithm on this page.' },
       { name: "Competitive Programmer's Handbook", url: 'https://cses.fi/book/book.pdf', why: 'Short, free book that pairs with the CSES problem set chapter by chapter.' },
-      { name: 'MIT 6.006', url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/', why: 'Full university course: lectures, notes, problem sets and exams.' },
-      { name: 'Algorithms, Princeton', url: 'https://algs4.cs.princeton.edu/home/', why: 'Sedgewick and Wayne’s book site with Java code; the Coursera course is free to audit.' },
+      { name: 'MIT 6.006', url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/', why: 'University lectures, notes, problem sets and exams.' },
+      { name: 'Algorithms, Princeton', url: 'https://algs4.cs.princeton.edu/home/', why: 'Sedgewick and Wayne’s textbook companion with examples in Java.' },
       { name: 'Jeff Erickson’s Algorithms', url: 'https://jeffe.cs.illinois.edu/teaching/algorithms/', why: 'Free textbook for when you want the theory and the proofs.' },
     ],
   },
@@ -44,11 +45,11 @@ const SITES: { use: string; sites: { name: string; url: string; why: string }[] 
   {
     use: 'Practise it',
     sites: [
-      { name: 'CSES Problem Set', url: 'https://cses.fi/problemset/', why: '300 classic problems, one idea each. Do them in order.' },
-      { name: 'NeetCode roadmap', url: 'https://neetcode.io/roadmap', why: '150 LeetCode problems arranged as a dependency tree of patterns.' },
+      { name: 'CSES Problem Set', url: 'https://cses.fi/problemset/', why: 'Practice problems grouped by topic, from introductory exercises to advanced techniques.' },
+      { name: 'NeetCode roadmap', url: 'https://neetcode.io/roadmap', why: 'LeetCode problems arranged as a dependency tree of patterns.' },
       { name: 'Striver’s A2Z sheet', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2', why: 'A long, ordered sheet with a video for every problem.' },
-      { name: 'LeetCode', url: 'https://leetcode.com/', why: 'Interview-style problems; filter by topic tag once you have learned the algorithm.' },
-      { name: 'AtCoder', url: 'https://atcoder.jp/', why: 'Clean weekly contests; the Educational DP Contest drills 26 DP patterns.' },
+      { name: 'LeetCode', url: 'https://leetcode.com/', why: 'Filter interview problems by topic after you learn a technique.' },
+      { name: 'AtCoder', url: 'https://atcoder.jp/', why: 'Weekly contests and a dedicated set of dynamic programming exercises.' },
       { name: 'Codeforces', url: 'https://codeforces.com/', why: 'Rated contests several times a week and a huge problem archive by difficulty.' },
     ],
   },
@@ -59,209 +60,279 @@ const METHOD = [
   'Trace the algorithm by hand on paper with a different small input.',
   'Read one linked article for the proof of why it works and its complexity.',
   'Implement it from the pseudocode in your language without looking at the code tab, then compare.',
-  'Test the edge cases: empty input, one element, duplicates, the worst case.',
+  'Test empty input, one element, duplicates and the worst case.',
   'Solve the practice problems in order, then come back a week later and solve the hardest one again.',
 ]
 
+const categories = ALGO_CATEGORIES.map((category) => ({
+  ...category,
+  blurb: category.id === 'searching'
+    ? 'Find a value, narrow a search range or scan a sequence with moving pointers.'
+    : category.blurb,
+  lessons: ALGORITHMS.filter((lesson) => lesson.category === category.id),
+}))
+const levels = ['foundation', 'core', 'advanced', 'expert']
+const normalize = (text: string) => text.toLowerCase().replace(/[\s'’–-]+/g, '')
+
+/** The same input and target as the first lesson. Labels stay upright above the thin plates. */
+function SearchExample() {
+  const { defaultArray, defaultTarget } = ALGO_INPUT_CONFIG['linear-search']
+  const target = defaultArray.findIndex((value) => value === defaultTarget)
+  return (
+    <Link to="/dsa/algorithms/linear-search" className="atlas-example hidden md:block" aria-label="Preview linear search">
+      <svg role="img" viewBox="0 0 416 144" className="w-full">
+        <title>{`Linear search finds ${defaultTarget} at index ${target}`}</title>
+        <path d="M8 104H407 M8 109V99 M407 109V99" stroke="var(--line-strong)" />
+        {defaultArray.map((value, i) => {
+          const active = i === target
+          const height = 6 + value * 1.6
+          return (
+            <g key={i} transform={`translate(${38 + i * 48},104)`}>
+              <g className={active ? 'atlas-match' : ''} color={active ? 'var(--copper-bright)' : 'var(--silk-dim)'}>
+                <path d={`M-5 0v-${height}l9 -5v${height}z`} fill="currentColor" fillOpacity={active ? 1 : 0.43} />
+                <path d={`M4 -5v-${height}l5 2v${height}z`} fill="currentColor" fillOpacity={active ? 0.65 : 0.22} />
+                <path d={`M-5 -${height}l9 -5 5 2-9 5z`} fill="currentColor" />
+                <text y={-height - 15} textAnchor="middle" fill="currentColor">{value}</text>
+              </g>
+              {active && (
+                <>
+                  <path d="M-4 10 0 5 4 10" stroke="var(--copper-bright)" fill="none" />
+                  <text y="29" textAnchor="middle" fill="var(--copper-bright)">i = {i}</text>
+                </>
+              )}
+            </g>
+          )
+        })}
+      </svg>
+    </Link>
+  )
+}
+
 export default function AlgorithmsPage() {
   const done = useProgress((s) => s.done)
+  const bookmarks = useStudyStore((s) => s.bookmarks)
+  const toggleBookmark = useStudyStore((s) => s.toggleBookmark)
   const isDone = (id: string) => algoKey(id) in done
+  const isFavorite = (id: string) => algoKey(id) in bookmarks
   const total = ALGORITHMS.filter((a) => isDone(a.id)).length
-  const active = useScrollSpy(ALGO_CATEGORIES.map((c) => `cat-${c.id}`))
+  const next = START_ROUTE.find((id) => !isDone(id))
+
+  const [params, setParams] = useSearchParams()
+  // Keep typing synchronous while React Router updates the shareable filters.
+  const [query, setQuery] = useState(params.get('q') ?? '')
+  const level = params.get('level') ?? ''
+  const favoritesOnly = params.get('favorites') === '1'
+  const filter = (name: string, value: string) => {
+    const updated = new URLSearchParams(params)
+    if (value) updated.set(name, value)
+    else updated.delete(name)
+    setParams(updated, { replace: true, preventScrollReset: true })
+  }
+  const search = normalize(query)
+  const visible = categories.map((category) => ({
+    ...category,
+    lessons: category.lessons.filter((lesson) =>
+      (!favoritesOnly || isFavorite(lesson.id))
+      && (!levels.includes(level) || lesson.level === level)
+      && (!search || [lesson.id, lesson.name, category.id, category.label].some((label) => normalize(label).includes(search))),
+    ),
+  })).filter((group) => group.lessons.length)
+  const count = visible.reduce((sum, group) => sum + group.lessons.length, 0)
+  const active = useScrollSpy(visible.map((group) => `cat-${group.id}`))
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const target = document.getElementById(hash.slice(1))
+    const panel = target?.closest('details')
+    if (panel) panel.open = true
+    target?.scrollIntoView({ block: 'start' })
+  }, [hash])
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8">
-      <PageHeader
-        title="Algorithm atlas"
-        lede={`${ALGORITHMS.length} algorithms and data structures. Each one is animated step by step, explained, and given in Python, C++, Java, JavaScript, Go and Rust, with the best place to learn it and problems to practise on.`}
-        aside={
-          <p className="font-mono text-[13px] text-silk-dim">
-            <span className="font-display text-[34px] font-[720] text-silk [font-stretch:84%]">{total}</span> / {ALGORITHMS.length} learned
-          </p>
-        }
-      />
-
-      {/* Interactive Sandboxes: 2-Month DSA Hub, Algorithm Race & Pathfinding Grid */}
-      <div className="mb-12 grid divide-y divide-line border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-        <Link
-          to="/dsa/practice"
-          className="group flex items-center justify-between gap-4 px-0 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0"
-        >
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper-bright">LeetCode · Codeforces · 60-Day Plan</p>
-            <h2 className="mt-0.5 font-display text-xl font-[740] [font-stretch:84%] text-silk group-hover:text-copper-bright">
-              DSA Practice &amp; Contest Hub
-            </h2>
-            <p className="mt-1 text-[13.5px] text-silk-dim">
-              Direct links to LeetCode, NeetCode, Codeforces, AtCoder &amp; CSES + 8-week mastery schedule and pattern table.
-            </p>
-          </div>
-          <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
-        </Link>
-        <Link
-          to="/dsa/algorithms/race"
-          className="group flex items-center justify-between gap-4 px-0 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0"
-        >
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">Live comparison sandbox</p>
-            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] text-silk group-hover:text-copper-bright">
-              Side-by-Side Algorithm Race
-            </h2>
-            <p className="mt-1 text-[13.5px] text-silk-dim">
-              Race Insertion vs Quicksort or Linear vs Binary Search on your own custom array at the same clock tick.
-            </p>
-          </div>
-          <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
-        </Link>
-        <Link
-          to="/dsa/algorithms/pathfinding"
-          className="group flex items-center justify-between gap-4 px-0 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0"
-        >
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-copper">BFS · DFS · Dijkstra · A*</p>
-            <h2 className="mt-0.5 font-display text-xl font-[730] [font-stretch:84%] text-silk group-hover:text-copper-bright">
-              Interactive Pathfinding Grid
-            </h2>
-            <p className="mt-1 text-[13.5px] text-silk-dim">
-              Paint walls and weighted terrain, move Start/Goal pins, and benchmark all 4 pathfinders live.
-            </p>
-          </div>
-          <ArrowRight className="size-5 shrink-0 text-copper-bright transition-transform group-hover:translate-x-0.5" aria-hidden />
-        </Link>
-      </div>
-
-      {/* Complete DSA Textbook Foundations */}
-      <DsaFoundationsSection />
-
-      {/* where to start */}
-      <section aria-labelledby="start" className="grid gap-10 border-y border-line py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div className="atlas-library mx-auto max-w-[1360px] px-4 pb-24 md:px-8">
+      <header className="grid items-center gap-6 pt-7 pb-5 md:grid-cols-[minmax(0,1fr)_36%] md:pt-10">
         <div>
-          <h2 id="start" className="text-3xl font-[720] [font-stretch:84%]">Where to start</h2>
-          <p className="mt-1 max-w-[60ch] text-silk-dim">If you are new, learn these ten in order. Together they cover most interview and contest problems at the easy and medium level.</p>
-          <ol className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-6 sm:grid-cols-2">
-            {START_ROUTE.map((id, i) => {
-              const a = byId.get(id)!
-              return (
-                <li key={id}>
-                  <Link to={`/dsa/algorithms/${id}`} className="group flex items-center gap-3 border-b border-line py-2.5">
-                    <span
-                      className={cn(
-                        'grid size-7 shrink-0 place-items-center rounded-full border-2 font-mono text-[12px]',
-                        isDone(id) ? 'border-tin bg-tin text-mask' : 'border-copper text-copper-bright',
-                      )}
-                    >
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate text-[16px] group-hover:text-copper-bright">{a.name}</span>
-                    <ArrowRight aria-hidden className="size-4 text-silk-dim opacity-0 transition-opacity group-hover:opacity-100" />
+          <h1 className="text-[clamp(2.3rem,5vw,3.75rem)] font-[750] tracking-[-0.03em] [font-stretch:82%]">Algorithm atlas</h1>
+          <p className="mt-2 max-w-[48ch] text-base text-silk-dim md:text-lg">
+            Step through a 3D example, follow the code and practice in six languages.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6">
+            {next && (
+              <Link to={`/dsa/algorithms/${next}`} className="atlas-start">
+                {next === START_ROUTE[0] ? 'Start with' : 'Continue with'} {byId.get(next)?.name}
+                <ArrowRight aria-hidden className="size-4 shrink-0" />
+              </Link>
+            )}
+            <span className="tnum py-2 text-sm text-silk-dim">{total} of {ALGORITHMS.length} learned</span>
+          </div>
+        </div>
+        <SearchExample />
+      </header>
+
+      <nav aria-label="Algorithm labs" className="flex flex-wrap gap-x-6 border-y border-line py-1 text-sm">
+        <Link to="/dsa/practice"><NotebookPen aria-hidden />Practice plan</Link>
+        <Link to="/dsa/algorithms/race"><ChartNoAxesColumnIncreasing aria-hidden />Algorithm race</Link>
+        <Link to="/dsa/algorithms/pathfinding"><MapPinned aria-hidden />Pathfinding</Link>
+      </nav>
+      <div className="atlas-guides">
+        <details name="atlas-guides" id="start">
+          <summary>First {START_ROUTE.length} lessons</summary>
+          <div className="grid gap-8 pb-8 lg:grid-cols-2">
+            <ol className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+              {START_ROUTE.map((id, i) => (
+                <li key={id} className="border-b border-line">
+                  <Link to={`/dsa/algorithms/${id}`} className="flex min-h-12 items-center gap-3 py-2 hover:text-copper-bright">
+                    <span className="tnum min-w-5 text-sm text-silk-dim">{i + 1}</span>
+                    {byId.get(id)?.name}
+                    {isDone(id) && <Check aria-label="Learned" className="size-4 shrink-0 text-ok" />}
                   </Link>
                 </li>
-              )
-            })}
-          </ol>
-        </div>
-        <div>
-          <h3 className="font-display text-[22px] font-[700] [font-stretch:86%]">How to learn each one</h3>
-          <ol className="mt-4 space-y-3">
-            {METHOD.map((m, i) => (
-              <li key={i} className="flex gap-3 text-[15.5px]">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-copper font-mono text-[11px] text-mask">{i + 1}</span>
-                {m}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* sites */}
-      <section aria-labelledby="sites" className="py-12">
-        <h2 id="sites" className="text-3xl font-[720] [font-stretch:84%]">Which site for what</h2>
-        <p className="mt-1 text-silk-dim">Every algorithm page links the exact article, video and problems. These are the sites they come from.</p>
-        <div className="mt-6 grid divide-y divide-line border-y border-line md:grid-cols-2 md:divide-x">
-          {SITES.map((g) => (
-            <div key={g.use} className="px-0 py-5 md:px-6 md:first:pl-0 md:last:pr-0">
-              <LithoFiducial code={g.use} className="mb-3" />
-              <ul className="space-y-3">
-                {g.sites.map((s) => (
-                  <li key={s.name} className="border-b border-line pb-3 last:border-0 last:pb-0">
-                    <a href={s.url} target="_blank" rel="noreferrer" className="group block">
-                      <span className="font-semibold text-silk group-hover:text-copper-bright">{s.name}</span>
-                      <span className="block text-[14.5px] text-silk-dim">{s.why}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              ))}
+            </ol>
+            <div>
+              <h2 className="mb-4 text-2xl font-semibold">How to study an algorithm</h2>
+              <ol className="list-decimal space-y-2 pl-5 text-base marker:text-copper-bright">
+                {METHOD.map((step) => <li key={step}>{step}</li>)}
+              </ol>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* catalogue */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
-        <nav aria-label="Categories" className="sticky top-14 z-20 -mx-4 border-b border-line bg-mask px-4 lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0">
-          <ol className="no-scrollbar flex gap-1 overflow-x-auto py-2 lg:flex-col lg:py-0">
-            {ALGO_CATEGORIES.map((c) => {
-              const list = ALGORITHMS.filter((a) => a.category === c.id)
-              const n = list.filter((a) => isDone(a.id)).length
-              return (
-                <li key={c.id} className="shrink-0">
-                  <a
-                    href={`#cat-${c.id}`}
-                    aria-current={active === `cat-${c.id}` ? 'location' : undefined}
-                    className={cn(
-                      'flex items-baseline justify-between gap-3 whitespace-nowrap border-b-2 px-3 py-1.5 text-[15px] transition-colors lg:border-b-0 lg:border-l-2 lg:py-1.5 lg:pl-3.5 lg:pr-0',
-                      active === `cat-${c.id}` ? 'border-copper text-silk' : 'border-transparent text-silk-dim hover:border-line-strong hover:text-silk',
-                    )}
-                  >
-                    {c.label}
-                    <span className="tnum font-mono text-[11.5px] text-silk-dim">
-                      {n ? `${n}/` : ''}
-                      {list.length}
-                    </span>
-                  </a>
-                </li>
-              )
-            })}
-          </ol>
-        </nav>
-
-        <div>
-          {ALGO_CATEGORIES.map((c) => {
-            const list = ALGORITHMS.filter((a) => a.category === c.id)
-            return (
-              <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`cat-${c.id}-h`} className="mb-14 scroll-mt-32">
-                <header className="mb-2 border-b border-line-strong pb-3">
-                  <LithoFiducial code={`DIE-ALGO // ${c.label.toUpperCase()}`} className="mb-2.5" />
-                  <h2 id={`cat-${c.id}-h`} className="font-display text-[30px] font-[750] tracking-[-0.01em] [font-stretch:80%]">
-                    {c.label}
-                  </h2>
-                  <p className="text-[15px] text-silk-dim">{c.blurb}</p>
-                </header>
-                <ul className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 md:gap-x-8">
-                  {list.map((a) => (
-                    <li key={a.id} className="border-b border-line">
-                      <Link to={`/dsa/algorithms/${a.id}`} className="signal-row group flex min-h-[52px] items-center gap-3 px-0 py-3">
-                        <span
-                          aria-label={isDone(a.id) ? 'learned' : undefined}
-                          className={cn('size-3 shrink-0 rounded-full border-2', isDone(a.id) ? 'border-tin bg-tin' : 'border-copper/70')}
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-display text-[19px] font-[700] leading-tight [font-stretch:86%] group-hover:text-copper-bright">{a.name}</span>
-                          <span className="block truncate text-[13.5px] text-silk-dim">
-                            {a.prereqs.length ? `after ${a.prereqs.map((p) => byId.get(p)?.name ?? p).join(', ')}` : 'no prerequisites'}
-                          </span>
-                        </span>
-                        {hasTracer(a.id) && <Clapperboard aria-label="animated" className="size-4 shrink-0 text-silk-dim" />}
-                        <LevelTag level={a.level} />
-                      </Link>
+          </div>
+        </details>
+        <details name="atlas-guides">
+          <summary>DSA foundations</summary>
+          <DsaFoundationsSection />
+        </details>
+        <details name="atlas-guides" id="sites">
+          <summary>Study resources</summary>
+          <div className="grid gap-x-10 gap-y-6 pb-8 md:grid-cols-2">
+            {SITES.map((group) => (
+              <section key={group.use}>
+                <h2 className="mb-2 text-2xl font-semibold">{group.use}</h2>
+                <ul className="divide-y divide-line">
+                  {group.sites.map((site) => (
+                    <li key={site.name}>
+                      <a href={site.url} target="_blank" rel="noreferrer" className="group block py-3">
+                        <span className="font-semibold group-hover:text-copper-bright">{site.name}</span>
+                        <ArrowUpRight aria-hidden className="ml-1 inline size-4 text-copper" />
+                        <span className="block text-sm text-silk-dim">{site.why}</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
               </section>
-            )
-          })}
-        </div>
+            ))}
+          </div>
+        </details>
       </div>
+
+      <search className="atlas-filters">
+        <label className="flex min-h-12 min-w-0 items-center gap-3 border-b border-line-strong focus-within:border-copper-bright">
+          <Search className="size-5 shrink-0 text-silk-dim" aria-hidden />
+          <input
+            type="search"
+            aria-label="Search algorithms"
+            value={query}
+            placeholder="Search algorithms or topics"
+            className="min-h-11 w-full min-w-0 text-base placeholder:text-silk-dim"
+            onChange={(event) => {
+              setQuery(event.target.value)
+              filter('q', event.target.value)
+            }}
+          />
+        </label>
+        <select
+          aria-label="Difficulty"
+          value={levels.includes(level) ? level : ''}
+          onChange={(event) => filter('level', event.target.value)}
+          className="min-h-11 cursor-pointer bg-mask pr-2 text-base"
+        >
+          <option value="">All levels</option>
+          {levels.map((name) => <option key={name} value={name}>{name[0].toUpperCase() + name.slice(1)}</option>)}
+        </select>
+        <button
+          type="button"
+          aria-pressed={favoritesOnly}
+          onClick={() => filter('favorites', favoritesOnly ? '' : '1')}
+          className="atlas-favorites"
+        >
+          <Star aria-hidden className="size-4" /> Favorites
+        </button>
+      </search>
+      <output className="sr-only">{count} matching lessons</output>
+
+      {!count ? (
+        <div className="mt-12 text-center">
+          <h2 className="text-2xl font-semibold">{favoritesOnly ? 'No matching favorites' : 'No matching lessons'}</h2>
+          <p className="mt-2 text-base text-silk-dim">
+            {favoritesOnly ? 'Use the star beside a lesson to save it on this device.' : 'Try another topic or difficulty.'}
+          </p>
+          <button
+            type="button"
+            className="atlas-start mt-4"
+            onClick={() => {
+              setQuery('')
+              setParams({}, { replace: true, preventScrollReset: true })
+            }}
+          >
+            Reset filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[238px_minmax(0,1fr)] lg:gap-10">
+          <nav aria-label="Categories" className="atlas-categories">
+            {visible.map((category) => (
+              <a key={category.id} href={`#cat-${category.id}`} aria-current={active === `cat-${category.id}` ? 'location' : undefined}>
+                {category.label}
+                <span className="tnum text-xs text-silk-dim">
+                  {category.lessons.filter((a) => isDone(a.id)).length}/{category.lessons.length}
+                  <span className="sr-only"> learned</span>
+                </span>
+              </a>
+            ))}
+          </nav>
+          <div className="min-w-0">
+            {visible.map((category) => (
+              <section key={category.id} id={`cat-${category.id}`} aria-labelledby={`cat-${category.id}-h`} className="mb-10 scroll-mt-32">
+                <h2 id={`cat-${category.id}-h`} className="text-[clamp(1.6rem,3vw,2rem)] font-[680] tracking-tight">{category.label}</h2>
+                <p className="mt-2 mb-3 max-w-[62ch] text-[15px] text-silk-dim">{category.blurb}</p>
+                <ul className="grid grid-cols-1 gap-x-7 border-t border-line-strong md:grid-cols-2">
+                  {category.lessons.map((lesson) => {
+                    const key = algoKey(lesson.id)
+                    const href = `/dsa/algorithms/${lesson.id}`
+                    const favorite = isFavorite(lesson.id)
+                    return (
+                      <li key={key} className="atlas-lesson">
+                        <Link to={href}>
+                          {isDone(lesson.id) ? (
+                            <Check className="size-4 shrink-0 text-ok" aria-label="Learned" />
+                          ) : hasTracer(lesson.id) ? (
+                            <Box className="size-4 shrink-0 text-copper" aria-label="3D walkthrough" />
+                          ) : null}
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-display text-lg font-semibold leading-tight">{lesson.name}</span>
+                            <span className="mt-1 block text-sm leading-snug text-silk-dim">
+                              {lesson.prereqs.length ? `After ${lesson.prereqs.map((p) => byId.get(p)?.name ?? p).join(', ')}` : 'No prerequisites'}
+                            </span>
+                          </span>
+                          <LevelTag level={lesson.level} />
+                        </Link>
+                        <button
+                          type="button"
+                          aria-pressed={favorite}
+                          aria-label={`Favorite ${lesson.name}`}
+                          title={favorite ? 'Remove from favorites' : 'Add to favorites'}
+                          onClick={() => toggleBookmark(key, { title: lesson.name, href, kind: 'Algorithm' })}
+                        >
+                          <Star className="size-[18px]" aria-hidden />
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

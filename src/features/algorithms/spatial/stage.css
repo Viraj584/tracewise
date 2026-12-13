@@ -1,0 +1,73 @@
+.trace-viewport {
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+.trace-stage {
+  isolation: isolate;
+  min-width: min-content;
+  position: relative;
+  padding: 12px 8px 16px;
+}
+.trace-webgl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.trace-stage[data-renderer='webgl'] [data-surface] {
+  background: transparent !important;
+  transition-property: color, border-color;
+}
+.trace-stage[data-renderer='webgl'] circle[data-surface] {
+  fill: transparent;
+  transition: stroke 160ms ease !important;
+}
+.trace-stage [data-tone='done'] {
+  background-color: var(--tin-hi);
+}
+.trace-stage [data-tone='swap'],
+.trace-stage [data-tone='red'] {
+  color: var(--mask);
+}
+.trace-stage [data-tone='muted'],
+.trace-stage [data-tone='empty'] {
+  color: var(--silk-dim);
+}
+.trace-stage .trace-grid {
+  width: max-content;
+  margin-inline: auto;
+}
+.trace-stage .trace-graph {
+  max-width: clamp(284px, 39vh, 410px);
+  min-width: 220px;
+}
+.trace-stage .trace-label {
+  max-width: 12rem;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 850px) {
+  .trace-stage .trace-mixed {
+    grid-template-columns: minmax(256px,1fr) minmax(min-content,1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-stage *, .trace-stage *::after, .trace-stage *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A short vertical offset separates the labels when two values cross. */
+@media (prefers-reduced-motion: no-preference) {
+  .trace-stage [data-crossover='lift'] {
+    animation: trace-crossover 260ms ease-out;
+    z-index: 1;
+  }
+}
+@keyframes trace-crossover {
+  0%, 100% { translate: 0; }
+  40% { translate: 0 -22px; }
+}

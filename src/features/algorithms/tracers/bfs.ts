@@ -27,7 +27,12 @@ export const trace: Tracer = () => {
   const key = (a: string, b: string) => { const e = edges.find((x) => (x.from === a && x.to === b) || (x.from === b && x.to === a))!; return `${e.from}-${e.to}` }
   const tree = () => Object.fromEntries(Object.entries(parent).map(([c, p]) => [key(p, c), 'visited' as Tone]))
   const g = (cur?: string, look?: string) => ({ nodes, edges, nodeTones: tones(cur, look), badges: { ...dist }, edgeTones: tree() })
-  const q = () => ({ label: 'queue', values: [...queue] })
+  const q = () => ({
+    label: 'queue',
+    values: [...queue],
+    ids: [...queue],
+    tones: Object.fromEntries(queue.map((_, i) => [i, 'frontier' as const])),
+  })
   rec({ note: 'Start at A with distance 0. The queue holds the frontier: nodes found but not yet expanded.', line: 0, graph: g(), arrays: [q()] })
   while (queue.length) {
     const u = queue.shift()!

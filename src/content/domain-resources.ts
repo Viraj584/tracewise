@@ -569,4 +569,21 @@ export const domainResources: DomainResource[] = [
     activity: 'Trace a nested expression with shadowed names and explain where substitution must respect variable scope.',
     kind: 'book',
   },
+
+  {
+    domain: 'cpp-dsa-rust-games',
+    level: 'foundation',
+    title: 'Learn C++ — Introduction to std::vector',
+    url: 'https://www.learncpp.com/cpp-tutorial/introduction-to-stdvector-and-list-constructors/',
+    activity: 'Build a local C++ number-guessing game that saves each guess in a std::vector<int>. Compile with -g -fsanitize=address,undefined and inspect the guess history in gdb after two turns.',
+    kind: 'article',
+  },
+  {
+    domain: 'cpp-dsa-rust-games',
+    level: 'expert',
+    title: 'Ray Tracing in One Weekend',
+    url: 'https://raytracing.github.io/books/RayTracingInOneWeekend.html',
+    activity: 'Port the C++ sphere intersection code to Rust. Build a bounding volume hierarchy for a scene of spheres and compare it with a linear scan over the same rays. Check that both find the same nearest hits and count the sphere tests each performs.',
+    kind: 'book',
+  },
 ]

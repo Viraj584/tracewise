@@ -1,0 +1,292 @@
+{
+  "approach": "Resume at cpp-academy Lesson 22 of 30, Introduction to Vectors, audit only the missing prerequisites, then work through four 30-hour phases: modern C++ and early DSA, RAII and core algorithms, Rust plus a CHIP-8 emulator, and a Rust roguelike with AI, timed DSA, and a Month 5+ machine-learning bridge. Use Linux with Neovim, clangd, gdb, and ASan/UBSan from the first day, and close every phase with a tested artifact. Do not begin Rust until the Phase 2 checkpoint proves that you can reason about pointers, ownership, and RAII rather than merely copy syntax.",
+  "weekly": "30 focused hours per week: four 7–8-hour build days averaging 7.5 hours, with a short review at the end of each day and at least two protected recovery days. Keep DSA, language study, project work, and review in the week, and reduce scope rather than extending a session when a phase checkpoint slips.",
+  "totalHours": 480,
+  "phases": [
+    {
+      "title": "Weeks 1-4: Modern C++ foundations, early DSA & 2D Raylib games",
+      "nodes": [
+        "cpp-vectors-local-toolchain",
+        "gdb-sanitizers-debugging",
+        "big-o-arrays-strings",
+        "cpp-references-pointers-structs",
+        "hash-maps-two-pointers-window",
+        "cpp-classes-sorting-binary-search",
+        "raylib-2d-game-loop",
+        "stack-heap-dynamic-memory",
+        "stacks-queues-recursion-backtracking"
+      ]
+    },
+    {
+      "title": "Weeks 5-9: RAII, core DSA, maze visualizer & ray tracer",
+      "nodes": [
+        "cpp-raii-move-smart-pointers",
+        "linked-lists-binary-trees-bst",
+        "heaps-tries-graph-traversals",
+        "shortest-paths-dsu-astar",
+        "cmake-polymorphism-ray-tracing",
+        "dynamic-programming-cses",
+        "cpp-multithreading-perf-basics"
+      ]
+    },
+    {
+      "title": "Weeks 10-13: Rust mastery & CHIP-8 retro console emulator",
+      "nodes": [
+        "rust-ownership-borrowing-enums",
+        "rust-traits-lifetimes-iterators",
+        "rust-chip8-emulator-architecture"
+      ]
+    },
+    {
+      "title": "Weeks 14-16+: Roguelike / AI bot capstone, timed DSA & Month 5+ ML bridge",
+      "nodes": [
+        "rust-roguelike-ecs-fov",
+        "game-ai-minimax-mcts",
+        "intervals-greedy-bit-manipulation",
+        "timed-dsa-problem-solving",
+        "ml-from-scratch-bridge"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "hours": 120,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "cppAcademy: Introduction to Vectors",
+          "part": "Beginner course Lesson 22 of 30; use this as the resume point, then audit Lessons 1–21 for gaps",
+          "url": "https://cpp-academy.com/beginner/vectors/",
+          "by": "cppAcademy"
+        },
+        {
+          "kind": "read",
+          "title": "Learn C++: std::vector and List Constructors",
+          "part": "Chapter 16 vector construction and growth, together with Chapters 12, 19, and 20 for references, pointers, dynamic allocation, stack, and heap",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-stdvector-and-list-constructors/",
+          "by": "LearnCpp.com"
+        },
+        {
+          "kind": "do",
+          "title": "CSES Problem Set",
+          "part": "Sorting, searching, and string problems for the first complexity-aware DSA sprints",
+          "url": "https://cses.fi/",
+          "by": "CSES"
+        },
+        {
+          "kind": "read",
+          "title": "raylib Examples and Learning Resources",
+          "part": "Study the 2D examples, game loop, input, timing, and collision patterns before building the first game",
+          "url": "https://www.raylib.com/",
+          "by": "raylib"
+        }
+      ],
+      "steps": [
+        "1. Complete cpp-academy Lesson 22 on vectors, replay only the earlier lessons whose exercises reveal gaps, then implement a small vector-backed inventory with constructor, push, resize, reserve, and range-iteration exercises before moving on.",
+        "2. Establish the Linux toolchain in Neovim: generate compile_commands.json for clangd, compile with C++20 and strict warnings, launch gdb on a failing test, and repeat the test with AddressSanitizer and UndefinedBehaviorSanitizer enabled until both reports are clean.",
+        "3. Implement and benchmark an array/string frequency map, two-pointer scan, and sliding-window algorithm; annotate each solution with time and space complexity, then solve the matching CSES sorting, searching, and string exercises without copying standard-library implementations.",
+        "4. Build one C++ program that exercises references, pointers, structs, classes, a hand-written sort, and binary search; include edge cases for empty input, duplicates, invalid indices, and ownership transfer, and debug every failure with gdb rather than adding speculative fixes.",
+        "5. Build a deterministic 2D raylib game with a fixed-step game loop, grid movement, collision detection, score, pause state, and a backtracking maze generator; instrument allocations and run the whole game under ASan/UBSan with no leak, overflow, or invalid-access report."
+      ],
+      "doneWhen": [
+        "cpp-academy Lesson 22 and its vector exercises pass, and a written gap audit confirms that Lessons 1–21 prerequisites are complete or explicitly scheduled.",
+        "A Neovim/clangd/gdb workflow is reproducible: compile_commands.json resolves diagnostics, gdb reaches a breakpoint and prints the expected stack and variables, and an intentionally broken program is caught by ASan/UBSan.",
+        "The array, string, frequency-map, two-pointer, sliding-window, sorting, and binary-search solutions pass edge-case tests and include written Big-O and space-complexity notes.",
+        "The raylib game reaches a stable frame rate, replays identically from the same seed, completes a maze through backtracking, and exits cleanly under ASan/UBSan with no reported memory or undefined-behavior error."
+      ]
+    },
+    {
+      "hours": 150,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Learn C++: Introduction to Smart Pointers and Move Semantics",
+          "part": "Chapter 22: move semantics, std::move, unique_ptr, shared_ptr, and weak_ptr ownership rules",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-smart-pointers-move-semantics/",
+          "by": "LearnCpp.com"
+        },
+        {
+          "kind": "do",
+          "title": "CSES Problem Set",
+          "part": "Tree, graph, shortest-path, and dynamic-programming sections for Phase 2 checkpoints",
+          "url": "https://cses.fi/",
+          "by": "CSES"
+        },
+        {
+          "kind": "read",
+          "title": "raylib Examples and Learning Resources",
+          "part": "Use the examples to structure a maze visualizer with a fixed update/render loop and reusable algorithm views",
+          "url": "https://www.raylib.com/",
+          "by": "raylib"
+        },
+        {
+          "kind": "course",
+          "title": "Ray Tracing in One Weekend",
+          "part": "Ray Tracing in One Weekend and The Next Week, especially camera geometry, materials, acceleration structures, and image output",
+          "url": "https://raytracing.github.io/",
+          "by": "Ray Tracing series"
+        }
+      ],
+      "steps": [
+        "1. Refactor the Phase 1 project to explicit ownership: replace owning raw new/delete outside the sanctioned dynamic-memory exercise with values, unique_ptr, shared_ptr only for justified shared ownership, and weak_ptr for observation cycles; add move constructors and demonstrate that moved-from objects are not reused.",
+        "2. Implement linked lists, binary trees, and BST insertion, deletion, traversal, and balanced-height cases; write deterministic tests for rotations or rebalancing, duplicate keys, empty trees, and post-deletion searches.",
+        "3. Add heaps, tries, BFS, and DFS to the maze visualizer, including path reconstruction and a replayable operation log; compare each traversal visually and by expected visit order on the same graph.",
+        "4. Implement DSU, Dijkstra, and A* with a documented heuristic, then prove on test mazes that A* returns a valid path and report how its explored-node count changes with a correct versus inadmissible heuristic.",
+        "5. Organize the final C++ project with CMake targets, presets, warnings, and sanitizer profiles; use polymorphism for ray-tracer shapes and lights, render the reference scene, solve a documented CSES dynamic-programming set, and parallelize one independent workload with std::thread while comparing verified results and timings against a serial baseline."
+      ],
+      "doneWhen": [
+        "The C++ project states one ownership policy per resource and contains no accidental owning raw new/delete, no shared_ptr cycle, and no ASan/UBSan report across the full test suite.",
+        "Linked-list, BST, heap, trie, BFS, and DFS implementations pass deterministic tests including empty, duplicate, disconnected, and boundary cases, with written complexity and invariant notes.",
+        "DSU, Dijkstra, and A* produce correct results on at least ten fixed mazes, and the A* implementation includes a heuristic-correctness note plus explored-node measurements.",
+        "A clean CMake configure and build produces the ray-traced reference image, all selected CSES dynamic-programming submissions pass, and the threaded benchmark matches the serial output while reporting measured runtime and processor count."
+      ]
+    },
+    {
+      "hours": 120,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "The Rust Programming Language: Understanding Ownership",
+          "part": "Ownership, borrowing, references, slices, structs, enums, error handling, generics, traits, lifetimes, and iterators",
+          "url": "https://rust-book.cs.brown.edu/",
+          "by": "Brown University Cognitive Engineering Lab"
+        },
+        {
+          "kind": "do",
+          "title": "Rustlings",
+          "part": "Exercises for ownership, borrowing, enums, option and result handling, traits, lifetimes, and iterators",
+          "url": "https://github.com/rust-lang/rustlings",
+          "by": "Rust project"
+        },
+        {
+          "kind": "read",
+          "title": "raylib Examples and Learning Resources",
+          "part": "Compare the C++ game-loop and ownership patterns with a Rust port boundary and a deterministic input/event model",
+          "url": "https://www.raylib.com/",
+          "by": "raylib"
+        },
+        {
+          "kind": "do",
+          "title": "CSES Problem Set",
+          "part": "Maintain one timed tree or graph set in Rust so ownership skills transfer to competitive data structures",
+          "url": "https://cses.fi/",
+          "by": "CSES"
+        }
+      ],
+      "steps": [
+        "1. Port the C++ maze/pathfinding core to Rust as a vertical slice: define ownership for the grid, frontier, and path, represent absence with Option and failures with Result, and write golden-output tests before changing the algorithm.",
+        "2. Work through the ownership, borrowing, and enum Rustlings in order, then rewrite the port to remove unnecessary clones and use pattern matching for states; record the compiler error that motivated each design change.",
+        "3. Introduce traits for testable behavior, use lifetimes only where they express a real relationship rather than delaying a redesign, and build iterator pipelines for grid neighbors, frontier traversal, and path reconstruction without intermediate allocations.",
+        "4. Design the CHIP-8 emulator as separate CPU, memory, display, timer, input, and bus modules; implement fetch-decode-execute, addressing modes, registers, program counters, timers, and opcode dispatch behind a deterministic interface.",
+        "5. Run golden opcode and program tests, including malformed and boundary cases, then connect the emulator to an inspectable framebuffer and input events; replay the same ROM and seed twice and compare the full memory and framebuffer hashes."
+      ],
+      "doneWhen": [
+        "The Rust maze port passes the same golden tests as the C++ version, compiles with no warnings, and contains no unnecessary clone or unchecked unwrap on expected failure paths.",
+        "All selected Rustlings ownership, borrowing, enum, trait, lifetime, and iterator exercises pass, and a short design note explains the compiler errors that led to the final ownership model.",
+        "The CHIP-8 CPU passes golden tests for every implemented opcode family, handles documented invalid opcodes safely, and keeps program counters, timers, registers, and memory within tested boundaries.",
+        "Two identical emulator replays produce identical framebuffer and memory hashes, and the implementation keeps unsafe code out of core modules or documents and tests every unsafe boundary."
+      ]
+    },
+    {
+      "hours": 90,
+      "learn": [
+        {
+          "kind": "course",
+          "title": "Roguelike Tutorial in Rust",
+          "part": "Entity-component-system structure, map generation, field of view, combat, inventory, turn dispatch, and testable game systems",
+          "url": "https://bfnightly.bracketproductions.com/",
+          "by": "Herbert Wolverson"
+        },
+        {
+          "kind": "do",
+          "title": "CSES Problem Set",
+          "part": "Interval, greedy, advanced tree, and shortest-path problem groups for the final timed algorithm sprints",
+          "url": "https://cses.fi/",
+          "by": "CSES"
+        },
+        {
+          "kind": "do",
+          "title": "CodinGame Practice and Contests",
+          "part": "Short timed puzzles and game simulations for implementation speed, edge cases, and iterative feedback",
+          "url": "https://www.codingame.com/",
+          "by": "CodinGame"
+        },
+        {
+          "kind": "read",
+          "title": "The Rust Programming Language",
+          "part": "Use traits, lifetimes, and iterator chapters to refine generic agent policies, event queries, and data-driven AI without unnecessary ownership coupling",
+          "url": "https://rust-book.cs.brown.edu/",
+          "by": "Brown University Cognitive Engineering Lab"
+        }
+      ],
+      "steps": [
+        "1. Build the capstone as a Rust roguelike with an entity-component-system boundary, seeded map generation, deterministic turns, field-of-view calculation, combat, and inventory; create a debug overlay and replay log before adding content breadth.",
+        "2. Add an AI bot with pathfinding, evaluation functions, minimax, and bounded Monte Carlo tree search; expose seed, search budget, and decision trace so every match can be replayed and compared against a scripted baseline.",
+        "3. Implement interval merging, greedy scheduling or resource selection, and bit manipulation for masks, packed state, and fast parity or subset operations; for each, write the invariant, counterexample, complexity, and a brute-force oracle on small inputs.",
+        "4. Run three timed DSA sessions on CSES and CodinGame problems of increasing difficulty; after each session, classify every mistake as modeling, implementation, complexity, or time management and redo the failed problem from a blank file within 24 hours.",
+        "5. Begin the Month 5+ bridge by implementing a tiny neural network and gradient descent from scratch in Python with numerical gradient checks, then port its matrix operations and inference path to C++ and Rust and compare predictions and training loss against the Python reference."
+      ],
+      "doneWhen": [
+        "The Rust roguelike reproduces the same dungeon, field of view, combat outcomes, and inventory from a saved seed and input log, with no undefined behavior or accidental state shared between runs.",
+        "The AI bot completes fixed benchmark maps with a deterministic decision trace, respects its configured time or node budget, and beats the scripted baseline on a documented score threshold without cheating state.",
+        "A portfolio of at least 12 timed DSA solutions includes accepted CSES or CodinGame results, with at least 9 solved within 30 minutes and every missed problem redone from a blank file and explained within 24 hours.",
+        "The from-scratch Python neural network passes finite-difference gradient checks, and its C++ and Rust ports reproduce Python predictions within 1e-6 and follow the same documented training-loss curve."
+      ]
+    }
+  ],
+  "expert": {
+    "meaning": "An expert in this path designs measurable, memory-safe systems and game engines, connects algorithms to interactive behavior, and treats performance and AI decisions as testable engineering problems. Month 5+ extends the stack into Python machine learning while a from-scratch C++ or Rust neural-network bridge proves that the learner understands the mathematics, numerics, ownership, and deployment constraints below the framework API.",
+    "steps": [
+      "1. Consolidate the Month 5+ track in Python machine learning: implement linear models, gradient descent, validation splits, and a small neural network with numerical gradient checks before relying on a framework.",
+      "2. Build a from-scratch C++ and Rust neural-network bridge with explicit tensors, forward and backward passes, activation functions, and a small inference service; compare gradients, numerical stability, memory use, and throughput against the Python reference.",
+      "3. Ship a polished capstone with a documented architecture, deterministic replay, automated tests, sanitizer or equivalent checks, reproducible builds, profiling evidence, and a short postmortem describing tradeoffs and rejected designs.",
+      "4. Contribute to or maintain an open-source game, algorithms, systems, or Rust project; require reviewable changes, regression tests, and release notes rather than portfolio-only exercises.",
+      "5. Deepen one specialist lane such as engine architecture, real-time simulation, distributed agents, competitive algorithms, GPU compute, or reinforcement learning, using benchmarks and reproducible experiments to guide decisions.",
+      "6. Teach and review: publish technical notes, mentor a learner, or run a code review that explains tradeoffs in terms of ownership, complexity, numerical correctness, failure modes, and measurable evidence."
+    ],
+    "signals": [
+      "Your capstone can be rebuilt from a clean Linux environment, replayed from a seed, profiled, and covered by automated tests that fail deterministically when an invariant is broken.",
+      "You can explain the ownership, complexity, numerical, and performance tradeoffs behind your C++ and Rust implementations without relying on template or framework folklore.",
+      "Your AI experiments record seeds, data splits, baselines, uncertainty, and negative results, and a reviewer can reproduce them from the repository.",
+      "You diagnose memory, algorithmic, synchronization, and numerical bottlenecks from measurements rather than intuition and can state when a simpler design is faster.",
+      "Other developers use your tests, tools, tutorials, or reviews because your technical explanations are precise and your changes are safe to maintain."
+    ],
+    "learn": [
+      {
+        "kind": "course",
+        "title": "Roguelike Tutorial in Rust",
+        "part": "Go beyond the minimum into map-generation algorithms, spatial indexing, advanced AI, data-driven spawning, and systems dispatch",
+        "url": "https://bfnightly.bracketproductions.com/",
+        "by": "Herbert Wolverson"
+      },
+      {
+        "kind": "course",
+        "title": "Ray Tracing in One Weekend",
+        "part": "Use the advanced volumes to deepen performance reasoning, scene representation, and physically based rendering",
+        "url": "https://raytracing.github.io/",
+        "by": "Ray Tracing series"
+      },
+      {
+        "kind": "read",
+        "title": "The Rust Programming Language",
+        "part": "Review ownership, traits, lifetimes, iterators, and concurrency as the foundation for engine and agent architecture",
+        "url": "https://rust-book.cs.brown.edu/",
+        "by": "Brown University Cognitive Engineering Lab"
+      },
+      {
+        "kind": "do",
+        "title": "CSES Problem Set",
+        "part": "Maintain an expert-level problem portfolio across advanced data structures, graphs, dynamic programming, and combinatorics",
+        "url": "https://cses.fi/",
+        "by": "CSES"
+      }
+    ]
+  },
+  "pitfalls": [
+    "The 12–14 h/day burnout trap: treating 480 focused hours as a race produces shallow work, broken projects, and recovery gaps. Cap the schedule at four 7–8-hour days, protect sleep and recovery days, and move scope instead of extending hours when a checkpoint slips.",
+    "Switching to Rust before you understand RAII, pointers, lifetimes, and ownership in C++ makes compiler errors feel like arbitrary obstacles. Finish the Phase 2 RAII and ownership checkpoint first, then use Rust to remove bugs you can already diagnose in C++.",
+    "Copy-pasting code templates without deriving or testing them hides off-by-one errors, invalid ownership assumptions, and nonportable shortcuts. For every copied algorithm or template, write the invariant, test small and boundary inputs, and rebuild it yourself once without looking.",
+    "Practising only familiar DSA problems creates recognition rather than retrieval. Use timed CSES and CodinGame sets, require a written complexity and invariant before coding, and redo every failure from a blank file.",
+    "Skipping gdb, sanitizers, tests, and deterministic seeds turns intermittent game, Rust, and AI failures into guesswork. Every milestone needs a minimal reproduction, a focused test, and a clean sanitizer or equivalent diagnostic run before new features are added."
+  ]
+}

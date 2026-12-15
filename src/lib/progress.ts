@@ -116,6 +116,10 @@ export function resolveProgressKey(k: string): { label: string; category: string
     return { category: parts[1], label: clean(parts.slice(3).join(':')), href: `${base}#${parts[2]}-${parts.slice(3).join(':')}` }
   }
   if (parts[0] === 'roadmap' && parts.length >= 3) {
+    if (parts[1].startsWith('custom-')) {
+      const customId = parts[1].slice('custom-'.length)
+      return { category: clean(customId), label: clean(parts.slice(2).join(':')), href: `/roadmaps/custom/${customId}` }
+    }
     return { category: clean(parts[1]), label: clean(parts.slice(2).join(':')), href: `/roadmaps/${parts[1]}/${parts.slice(2).join(':')}` }
   }
   if (parts[0] === 'roadmap-topic' && parts.length >= 4) {

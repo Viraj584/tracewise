@@ -1,0 +1,292 @@
+{
+  "approach": "Work through this as a 12-week, four-phase build: establish Python and raw-model fluency before adding frameworks, then move from retrieval and API delivery to stateful agents, evaluation, and production operations. Each phase ends with a tested artifact, so mastery means you can explain and measure the behavior of the whole system rather than merely call framework helpers.",
+  "weekly": "Four 7.5-hour focused days per week (30 focused hours): 1.5 hours of Python or DSA practice, 1.5 hours of concept study, 4 hours of implementation, and 0.5 hours of review and checkpoint planning. Keep two recovery days, end each day with a written note, and reduce project scope instead of extending hours when a phase slips.",
+  "totalHours": 360,
+  "phases": [
+    {
+      "title": "Weeks 1-3: Python foundations, raw LLM APIs, Ollama & pure-Python RAG",
+      "nodes": [
+        "python-genai-foundations",
+        "python-dsa-daily-practice",
+        "llm-mechanics-prompting",
+        "raw-llm-apis-ollama",
+        "structured-outputs-tool-calling",
+        "embeddings-vector-search-scratch"
+      ]
+    },
+    {
+      "title": "Weeks 4-6: Hybrid RAG, FastAPI, modern LangChain v1 & LangGraph core",
+      "nodes": [
+        "hybrid-rag-reranking-citations",
+        "fastapi-streaming-genai-apis",
+        "langchain-core-runnables",
+        "langchain-retrievers-loaders",
+        "langchain-tools-memory",
+        "langgraph-stateful-workflows"
+      ]
+    },
+    {
+      "title": "Weeks 7-9: Multi-agent LangGraph, HITL, MCP, tracing, evals & security",
+      "nodes": [
+        "langgraph-hitl-persistence",
+        "multi-agent-supervisor-patterns",
+        "mcp-tool-servers-integration",
+        "observability-langsmith-langfuse",
+        "genai-evals-golden-datasets",
+        "security-guardrails-injection",
+        "multimodal-voice-vision-agents"
+      ]
+    },
+    {
+      "title": "Weeks 10-12+: Caching, routing, Docker deployment, local vLLM & production architecture",
+      "nodes": [
+        "model-routing-prompt-caching",
+        "docker-cloud-genai-deployment",
+        "local-inference-ollama-vllm",
+        "finetuning-lora-distillation-rag",
+        "production-genai-system-architecture"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "hours": 90,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "The Python Tutorial",
+          "part": "Read sections 3 through 8 for control flow, functions, data structures, modules, errors, and classes; use the appendix as a quick reference while building",
+          "url": "https://docs.python.org/3/tutorial/",
+          "by": "Python Software Foundation"
+        },
+        {
+          "kind": "do",
+          "title": "Visualgo",
+          "part": "Use the visualizations for arrays, linked lists, stacks, queues, hash tables, trees, and graphs, then implement representative operations in Python",
+          "url": "https://visualgo.net/en",
+          "by": "VisuAlgo"
+        },
+        {
+          "kind": "read",
+          "title": "Ollama API Documentation",
+          "part": "Study chat, streaming, embeddings, model management, and OpenAI-compatible endpoints; compare local requests with a hosted model API",
+          "url": "https://github.com/ollama/ollama/blob/main/docs/api.md",
+          "by": "Ollama"
+        },
+        {
+          "kind": "read",
+          "title": "OpenAI API Quickstart",
+          "part": "Use the quickstart for request lifecycle, model parameters, streaming, structured JSON output, and error handling before replacing parts with your own raw client",
+          "url": "https://platform.openai.com/docs/quickstart",
+          "by": "OpenAI"
+        }
+      ],
+      "steps": [
+        "1. Complete a typed Python refresher covering functions, collections, iterators, exceptions, modules, dataclasses, generators, async I/O, testing, and packaging, then solve one timed data-structure problem and one graph or dynamic-programming problem every day with written complexity and edge-case notes.",
+        "2. Build a small raw LLM client with explicit request and response models, token and context-window accounting, deterministic prompts, temperature and token limits, timeout and retry handling, streaming chunks, and redaction; call it once through a hosted API and once through Ollama without using LangChain abstractions.",
+        "3. Define strict JSON schemas for an extraction task and a tool-call task, request constrained outputs, validate every result with Pydantic, repair one documented invalid case, and implement a minimal dispatcher that maps approved tool names to typed local functions with argument validation.",
+        "4. Implement a pure-Python RAG pipeline using NumPy arrays: chunk documents deterministically, create or fetch embeddings, normalize vectors, compute cosine similarity, retrieve top passages, and attach source identifiers and offsets to every answer; include an empty-corpus and no-match case.",
+        "5. Deliver a command-line research assistant that can select between the hosted and Ollama models, use the validated schema, and answer from the scratch vector index; record prompts, retrieval scores, and outputs in a replayable log and cover the full flow with unit tests."
+      ],
+      "doneWhen": [
+        "Thirty timed Python and DSA exercises pass their public tests, and a review note records the invariant, time complexity, space complexity, and one failed edge case for every solution.",
+        "The raw client completes hosted and Ollama requests with timeout, retry, streaming, token-limit, and redaction behavior covered by tests; no model SDK or LangChain import appears in its request path.",
+        "Schema-constrained extraction and tool calls are validated on at least ten fixed examples, including malformed arguments, unknown tool names, and an intentionally truncated response that is rejected rather than executed.",
+        "The pure-Python RAG project retrieves the expected source chunk for at least eight of ten fixed queries, links answers to exact source offsets, and returns a documented no-match response instead of fabricating support."
+      ]
+    },
+    {
+      "hours": 90,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "LangChain Python Overview",
+          "part": "Focus on the v1 agent model, standard content blocks, tools, model interfaces, structured output, and the migration guidance that replaces legacy chain abstractions",
+          "url": "https://docs.langchain.com/oss/python/langchain/overview",
+          "by": "LangChain"
+        },
+        {
+          "kind": "read",
+          "title": "LangChain Retrieval",
+          "part": "Study document loaders, text splitting, embeddings, vector and keyword retrievers, compression, and retrieval-as-a-tool patterns",
+          "url": "https://docs.langchain.com/oss/python/langchain/retrieval",
+          "by": "LangChain"
+        },
+        {
+          "kind": "read",
+          "title": "LangGraph Overview",
+          "part": "Learn graph APIs, state, nodes, edges, reducers, streaming, persistence, and durable execution before adding human or agent steps",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "by": "LangChain"
+        },
+        {
+          "kind": "course",
+          "title": "FastAPI Tutorial",
+          "part": "Work through request models, dependency injection, background work, testing, and deployment, then apply streaming responses to token events",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "by": "FastAPI"
+        }
+      ],
+      "steps": [
+        "1. Upgrade the Phase 1 RAG service with hybrid sparse and dense retrieval, metadata filters, a reranking stage, and citation validation; tune the result against a fixed query set and record the latency and relevance effect of each stage.",
+        "2. Wrap the retrieval and generation path in FastAPI with typed request and response models, dependency injection, authentication, request-size limits, timeouts, and server-sent-event streaming; test normal, upstream-error, and client-disconnect paths.",
+        "3. Recreate the pipeline with LangChain v1 runnables and structured output, separating retrieval, prompting, generation, and validation into composable units; compare outputs, token use, latency, and failure behavior against the raw Phase 1 implementation.",
+        "4. Add document loaders and retriever interfaces without hiding source metadata, then implement typed tools for search and calculation with short-lived conversation memory; enforce tool timeouts, argument validation, and a maximum call count.",
+        "5. Move the orchestration into a LangGraph state machine with explicit typed state, conditional edges, streaming events, and a checkpointer; checkpoint a retrieval-and-answer workflow, resume it from stored state, and prove that both implementations answer the same fixed queries."
+      ],
+      "doneWhen": [
+        "Hybrid retrieval with reranking improves relevance on at least seven of ten fixed queries, preserves source offsets in every answer, and reports retrieval and reranking latency separately.",
+        "The FastAPI service returns typed, streamed answers for successful requests and deterministic errors for invalid input, upstream timeout, and tool failure; its integration tests cover authentication and cancellation.",
+        "A LangChain v1 runnable pipeline produces the same validated structured result as the raw client on the fixed suite, with a comparison table recording token use, latency, and failure differences.",
+        "A LangGraph checkpoint stores typed state, can resume the same thread after process restart, and completes the fixed workflow suite without hidden global state or an unbounded tool loop."
+      ]
+    },
+    {
+      "hours": 95,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "LangGraph Workflows and Agents",
+          "part": "Study graphs, state, routing, persistence, interrupts, human-in-the-loop steps, and multi-agent supervisor patterns",
+          "url": "https://docs.langchain.com/oss/python/langgraph/multi-agent",
+          "by": "LangChain"
+        },
+        {
+          "kind": "read",
+          "title": "Model Context Protocol: Introduction",
+          "part": "Learn the client-server architecture, tools, resources, prompts, transports, capability negotiation, and security boundaries before exposing an internal tool",
+          "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+          "by": "Model Context Protocol"
+        },
+        {
+          "kind": "read",
+          "title": "LangSmith Evaluation",
+          "part": "Use datasets, offline evaluators, online evaluators, experiment comparison, and trace-linked feedback to build repeatable quality measurements",
+          "url": "https://docs.langchain.com/langsmith/evaluation",
+          "by": "LangChain"
+        },
+        {
+          "kind": "read",
+          "title": "OWASP LLM01: Prompt Injection",
+          "part": "Use the threat categories, examples, mitigations, and testing ideas as the security model for untrusted documents and tool instructions",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+          "by": "OWASP GenAI Security Project"
+        }
+      ],
+      "steps": [
+        "1. Add LangGraph persistence and an explicit interrupt to the Phase 2 graph; define approval, edit, reject, timeout, and resume actions, version the state schema, and prove that a resumed run never repeats an approved side effect.",
+        "2. Implement a supervisor graph with at least two specialist agents and explicit task handoffs; define ownership of state, a maximum delegation depth, and a typed finish condition, then compare a single-agent baseline with the supervisor on the same task suite.",
+        "3. Expose one narrow MCP tool server and one voice or image input path; validate every MCP argument and permission boundary, transcribe or describe media deterministically, and record model, tool, media, and latency metadata in a common event format.",
+        "4. Instrument the system with trace IDs across FastAPI, LangGraph, model calls, retrievers, tools, and MCP calls; export a trace to LangSmith and a local Langfuse-compatible sink, then create a golden dataset with labeled expected outcomes, citations, tool decisions, and refusal cases.",
+        "5. Run offline and online evaluations for relevance, groundedness, answer correctness, tool selection, latency, and cost; add input and retrieved-document sanitization, least-privilege tool policies, secret isolation, and hard iteration, token, and wall-clock budgets, then rerun the golden suite after every change."
+      ],
+      "doneWhen": [
+        "An interrupted graph resumes from durable state after a restart, records the human decision, and completes at least five approval, edit, reject, and timeout scenarios without duplicated side effects.",
+        "The supervisor and single-agent baselines run the same 20-task suite; the report shows task success, tool calls, tokens, latency, and delegation depth, and no run exceeds the configured depth or time budget.",
+        "Every trace can be followed from request to model, retriever, tool, and MCP operation, and the golden dataset contains at least 30 labeled examples including refusals and adversarial documents.",
+        "The offline evaluation command reports named metrics over the complete golden dataset, while prompt-injection fixtures cannot induce an unapproved tool call, secret disclosure, or policy bypass."
+      ]
+    },
+    {
+      "hours": 85,
+      "learn": [
+        {
+          "kind": "read",
+          "title": "Docker Guides",
+          "part": "Use the container, build, Compose, and production guidance to package the FastAPI application and its supporting services with reproducible configuration",
+          "url": "https://docs.docker.com/guides/",
+          "by": "Docker"
+        },
+        {
+          "kind": "read",
+          "title": "vLLM Documentation",
+          "part": "Study local serving, model loading, OpenAI-compatible endpoints, batching, quantization, distributed inference, and production deployment options",
+          "url": "https://docs.vllm.ai/en/latest/",
+          "by": "vLLM project"
+        },
+        {
+          "kind": "read",
+          "title": "LangChain Models",
+          "part": "Review chat-model interfaces, structured output, streaming, tool calling, provider configuration, and the boundary needed for model routing",
+          "url": "https://docs.langchain.com/oss/python/langchain/models",
+          "by": "LangChain"
+        },
+        {
+          "kind": "read",
+          "title": "PEFT Documentation",
+          "part": "Learn LoRA configuration, target modules, adapter training, merging, and model loading before comparing adaptation with retrieval",
+          "url": "https://huggingface.co/docs/peft/index",
+          "by": "Hugging Face"
+        }
+      ],
+      "steps": [
+        "1. Implement policy-based model routing by task, quality threshold, latency, cost, and data locality, with a deterministic fallback; add prompt-prefix caching where the provider supports it and measure cache hit rate, saved tokens, latency, and answer-quality changes.",
+        "2. Build a minimal, non-root production container and a Compose environment for the API, vector data, and optional local model; add health checks, dependency pinning, configuration validation, secret injection, graceful shutdown, logs, and a documented rollback procedure.",
+        "3. Serve one suitable open model through Ollama for local development and through vLLM for throughput testing; compare first-token latency, tokens per second, concurrency, memory use, output compatibility, and failure recovery against the hosted provider.",
+        "4. Run a controlled adaptation experiment with a LoRA adapter on a narrow labeled dataset and create a teacher-student distillation baseline; compare both against RAG and the untouched base model on the golden suite, recording quality, cost, latency, and maintenance burden.",
+        "5. Draw and implement the production architecture for ingestion, retrieval, routing, orchestration, model serving, queues, caching, observability, evaluation, and security; define service-level objectives, failure budgets, scaling and rollback paths, cost controls, and an incident runbook before the final load test."
+      ],
+      "doneWhen": [
+        "Routing fixtures select the expected model or fallback for quality, latency, cost, and locality rules, and cached and uncached runs report comparable quality plus reproducible token and latency savings.",
+        "A clean build produces a non-root container, Compose starts the documented dependency graph, health checks and graceful shutdown pass, and secrets exist only in runtime-injected environment variables.",
+        "Ollama and vLLM serve the selected model with a documented compatibility test, and a concurrent load report compares throughput, first-token latency, memory, and failure rate against the hosted baseline.",
+        "The final system passes the golden evaluation, security, and load suites and includes a tested deployment, rollback, incident-response, and cost-monitoring checklist with owners and measurable SLOs."
+      ]
+    }
+  ],
+  "expert": {
+    "meaning": "An expert in this track can design, evaluate, secure, and operate GenAI systems that span raw model APIs, local inference, retrieval, LangChain, and LangGraph. They choose abstractions from evidence, control tool and data boundaries explicitly, and can explain the quality, latency, cost, and failure tradeoffs of each architecture without relying on framework defaults.",
+    "steps": [
+      "1. Maintain a versioned reference architecture with explicit interfaces between ingestion, retrieval, routing, orchestration, tools, model serving, evaluation, and observability, including data classification and trust boundaries.",
+      "2. Build an offline evaluation platform that versions datasets, scorers, prompts, models, and configuration, compares experiments, checks statistical variation, and blocks releases when agreed quality or safety thresholds regress.",
+      "3. Harden agent execution with least-privilege tools, scoped credentials, content trust labels, prompt-injection defenses, deterministic limits, sandboxing, approval gates, and auditable decision traces.",
+      "4. Operate a hybrid serving fleet with workload-aware routing, prompt and semantic caching, autoscaling, admission control, backpressure, model warmup, and measured fallback behavior during provider or capacity failures.",
+      "5. Run one deep adaptation study that compares prompt engineering, RAG, LoRA, and distillation on the same task, documents negative results, and identifies the simplest method that meets the quality and cost objective.",
+      "6. Contribute an upstream fix, publish a reproducible architecture note, or mentor another engineer through an incident review, design review, and evaluation-driven release with evidence rather than framework folklore."
+    ],
+    "signals": [
+      "You can rebuild the complete system from a clean environment with pinned dependencies, seed data, model fixtures, and one command, then reproduce its evaluation and load-test report.",
+      "Your agents respect bounded state, tool permissions, budgets, and approval policies, and a reviewer can reconstruct every consequential decision from a linked trace.",
+      "You can explain when raw APIs, LangChain, LangGraph, RAG, local inference, or fine-tuning are appropriate and support each choice with a measured baseline.",
+      "Your releases compare against golden datasets and safe deployment gates, and you can distinguish a model-quality regression from a retrieval, tool, infrastructure, or prompt regression.",
+      "Other engineers trust your incident analyses and technical notes because claims include reproducible evidence, explicit uncertainty, and actionable operational steps."
+    ],
+    "learn": [
+      {
+        "kind": "read",
+        "title": "OpenTelemetry Generative AI Semantic Conventions",
+        "part": "Use the conventions to standardize model, retrieval, tool, agent, and inference-span telemetry across vendors and runtimes",
+        "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+        "by": "OpenTelemetry"
+      },
+      {
+        "kind": "read",
+        "title": "NIST AI Risk Management Framework",
+        "part": "Use Govern, Map, Measure, and Manage to structure risk ownership, impact analysis, measurement, and controls for deployed AI systems",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "by": "NIST"
+      },
+      {
+        "kind": "read",
+        "title": "LangGraph Graph API",
+        "part": "Study state schemas, reducers, node and edge semantics, checkpointers, stores, interrupts, and durable execution patterns for production graphs",
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+        "by": "LangChain"
+      },
+      {
+        "kind": "read",
+        "title": "Built Multi-Agent Research System",
+        "part": "Use the architecture retrospective to analyze supervisor delegation, parallelism, context management, evaluation, and cost tradeoffs",
+        "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+        "by": "Anthropic"
+      }
+    ]
+  },
+  "pitfalls": [
+    "Legacy LLMChain traps: copying old chains, agents, and memory tutorials hides deprecated abstractions and often mixes prompt formats, retries, and state semantics. Start from current LangChain v1 interfaces and LangGraph state, then port only after the new behavior has a passing baseline.",
+    "Skipping raw APIs and RAG before LangChain makes framework behavior impossible to diagnose. Implement provider requests, streaming, schema validation, embeddings, and vector retrieval directly first, then use LangChain and LangGraph as explicit layers whose behavior you can compare against that baseline.",
+    "Shipping without golden evals turns prompt and model changes into anecdotal confidence. Create a versioned labeled dataset, fixed scorers, representative failures, and release thresholds before optimizing agents, and rerun the same suite after every material change.",
+    "Unbounded agent loops consume tokens, invoke tools repeatedly, or loop forever on ambiguous tasks. Give every graph explicit state budgets, recursion and iteration limits, timeouts, tool-call caps, termination conditions, and tests that prove those limits are enforced.",
+    "Prompt-injection exposure appears whenever retrieved documents, tool output, images, or audio can steer privileged behavior. Mark trust boundaries, isolate untrusted content, validate tool arguments, minimize credentials and tool permissions, require approval for consequential actions, and test adversarial fixtures before deployment."
+  ]
+}

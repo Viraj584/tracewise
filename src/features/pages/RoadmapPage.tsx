@@ -21,6 +21,7 @@ import { useStudyStore } from '@/lib/study-store'
 import { cn } from '@/lib/utils'
 import NotFound from './NotFound'
 import { layoutRoadmap, NH, NW } from './roadmap-layout'
+import { SprintWeekTracker } from '@/features/roadmaps/SprintWeekTracker'
 
 export default function RoadmapPage() {
   const { id } = useParams()
@@ -156,6 +157,8 @@ function RoadmapView({ r }: { r: Roadmap }) {
       </header>
 
       <DomainPractice domain={r.id} level={level} />
+
+      {(r.id === 'cpp-dsa-rust-games' || r.id === 'genai-langchain-mastery') && <SprintWeekTracker roadmap={r} />}
 
       <div className="mt-8 divide-y divide-line border-y border-line">
         <details>

@@ -10,8 +10,10 @@ import { LevelPicker } from '@/features/paths/LevelPicker'
 import { usePathLevel } from '../paths/level'
 import { planSteps } from '../paths/planner'
 import { MiniRoute } from './catalog-ui'
+import { CustomRoadmapStudio } from '@/features/roadmaps/CustomRoadmapStudio'
 
 const DOMAINS: { id: string; label: string; blurb: string; ids: string[] }[] = [
+  { id: 'personal', label: 'Personal sprints', blurb: 'Your structured basic-to-expert tracks: 12-week GenAI & LangChain mastery and 16-week C++, DSA & Rust via games.', ids: ['genai-langchain-mastery', 'cpp-dsa-rust-games'] },
   { id: 'software', label: 'Software', blurb: 'Products people use: interfaces, services and the apps that join them.', ids: ['frontend', 'backend', 'fullstack', 'mobile', 'game-dev', 'qa-testing'] },
   { id: 'data', label: 'Data and AI', blurb: 'From cleaning data to shipping models in production.', ids: ['data-science', 'data-engineering', 'databases', 'machine-learning', 'ai-engineering', 'mlops'] },
   { id: 'infra', label: 'Infrastructure', blurb: 'Keeping systems running at scale.', ids: ['devops', 'cloud', 'sre', 'networking'] },
@@ -128,6 +130,8 @@ export default function RoadmapsPage() {
           {choice ? <Preview key={choice.id} roadmap={choice} /> : <FirstCircuit />}
         </div>
       </section>
+
+      <CustomRoadmapStudio />
 
       <section id="domains" className="scroll-mt-20 border-t border-line-strong pt-7">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">

@@ -21,6 +21,7 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
     { title: 'Board', kind: 'Page', href: '/' },
     { title: 'Languages', kind: 'Page', href: '/languages' },
     { title: 'Roadmaps', kind: 'Page', href: '/roadmaps', hint: 'Find my path, learning paths' },
+    { title: 'Custom roadmap studio', kind: 'Page', href: '/roadmaps#custom-studio', hint: 'Build, clone, import, and export personal PCB roadmaps' },
     { title: 'Computing from scratch', kind: 'First exercise', href: '/roadmaps?path=basics', hint: 'Bit switches and binary numbers' },
     { title: 'Library', kind: 'Page', href: '/library' },
     { title: 'Certifications', kind: 'Page', href: '/certifications' },

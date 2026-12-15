@@ -130,6 +130,32 @@ const cyclicRoadmap = {
 const cyclicSerialized = serializeCustomRoadmap(cyclicRoadmap)
 assert.throws(() => parseCustomRoadmapJson(cyclicSerialized), /cycle/i)
 
+// 2g. Rejects null resource entries, missing prerequisites, and unsafe route IDs
+assert.throws(
+  () =>
+    parseCustomRoadmapJson(
+      JSON.stringify({
+        ...sampleRoadmap,
+        nodes: [{ id: 'n1', title: 'Node 1', level: 'foundation', summary: '', topics: [], dependsOn: [], resources: [null] }],
+      }),
+    ),
+  /Invalid resource/i,
+)
+assert.throws(
+  () =>
+    parseCustomRoadmapJson(
+      JSON.stringify({
+        ...sampleRoadmap,
+        nodes: [{ id: 'n1', title: 'Node 1', level: 'foundation', summary: '', topics: [], dependsOn: ['missing-node'] }],
+      }),
+    ),
+  /unknown prerequisite/i,
+)
+assert.throws(
+  () => parseCustomRoadmapJson(JSON.stringify({ ...sampleRoadmap, id: 'bad/id' })),
+  /Invalid roadmap id/i,
+)
+
 // ──────────────────────────────────────────────────────────────────────
 // 3. WEEK_SPRINT_PLAN
 // ──────────────────────────────────────────────────────────────────────

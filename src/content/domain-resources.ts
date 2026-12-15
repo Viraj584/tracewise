@@ -180,6 +180,23 @@ export const domainResources: DomainResource[] = [
   },
 
   {
+    domain: 'genai-langchain-mastery',
+    level: 'foundation',
+    title: 'Ollama — Structured outputs',
+    url: 'https://docs.ollama.com/capabilities/structured-outputs',
+    activity: 'Give a local model the sentence “Oslo is the capital of Norway.” Extract the city and country into two fields and validate the reply with Pydantic.',
+    kind: 'docs',
+  },
+  {
+    domain: 'genai-langchain-mastery',
+    level: 'expert',
+    title: 'LangGraph — Interrupts',
+    url: 'https://docs.langchain.com/oss/python/langgraph/interrupts',
+    activity: 'Pause a draft for human approval using a persistent checkpointer. Restart the process, resume the same thread and verify that an approved draft is saved exactly once and a rejected draft is never saved.',
+    kind: 'docs',
+  },
+
+  {
     domain: 'machine-learning',
     level: 'foundation',
     title: 'Google — Linear regression loss',

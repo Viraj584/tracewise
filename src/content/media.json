@@ -6299,6 +6299,42 @@
  "roadmap:ai-engineering": [
   {
    "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Start here): Python programming, data structures & clean engineering habits. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Machine Learning Specialization (Andrew Ng)",
+   "url": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+   "by": "Stanford & DeepLearning.AI (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: embeddings, neural nets, evaluation metrics & bias/variance intuition. (11 wks · 9 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · Software Testing (John Regehr)",
+   "url": "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkWVHeC_8aSIbSxE_NXI76g",
+   "by": "Udacity / John Regehr (OSSU Advanced Programming)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Programming: systematic testing & automated eval harness rigor. (4 wks · 6 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Linux Foundation Secure Software Dev: Design & Reuse",
+   "url": "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-requirements-design-and-reuse",
+   "by": "Linux Foundation (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: threat modeling, sandboxing & secure AI tool architecture. (7 wks · 1–2 h/wk)."
+  },
+  {
+   "kind": "course",
    "title": "Hugging Face LLM Course",
    "url": "https://huggingface.co/learn/nlp-course/",
    "by": "Hugging Face",
@@ -6377,6 +6413,60 @@
  "roadmap:backend": [
   {
    "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): shell, Git, SSH & debugging tools used daily on backend servers. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Relational Databases and SQL",
+   "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-relational-databases-and-sql",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: complete Stanford Relational Databases & SQL + Modeling before ORMs. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computer Networking: A Top-Down Approach (Kurose & Ross)",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: HTTP, DNS, TCP/UDP & Wireshark labs for real network debugging. (8 wks · 4–12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Operating Systems: Three Easy Pieces (OSTEP)",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "by": "UW-Madison (OSSU Core Systems)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Systems: processes, threads, locks, paging & crash-safe filesystems. (10–12 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Distributed Systems: Raft consensus, replication, sharding & fault-tolerant storage. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Software Architecture",
+   "url": "https://www.coursera.org/learn/software-architecture",
+   "by": "University of Alberta (OSSU Core Programming)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Core Programming: service boundaries, modular monoliths & architectural tradeoffs. (4 wks · 2–5 h/wk)."
+  },
+  {
+   "kind": "course",
    "title": "Back-End Development and APIs",
    "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis",
    "by": "freeCodeCamp",
@@ -6443,6 +6533,60 @@
   }
  ],
  "roadmap:blockchain": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.042J Mathematics for Computer Science",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about",
+   "by": "MIT OpenCourseWare (OSSU Core Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Math (Start here): modular arithmetic, proofs & cryptographic math foundations. (13 wks · 5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computer Networking: A Top-Down Approach (Kurose & Ross)",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: P2P networking, gossip protocols & packet propagation. (8 wks · 4–12 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Extras: BFT/Raft consensus, state-machine replication & fault tolerance. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Algorithmic Game Theory",
+   "url": "https://timroughgarden.org/f13/f13.html",
+   "by": "Tim Roughgarden, Stanford (OSSU Advanced Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Theory: incentive mechanisms, fee markets, MEV & equilibria. (10 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Identifying Security Vulnerabilities",
+   "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities",
+   "by": "UC Davis (OSSU Core Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Security: auditing smart contracts & protocol attack vectors. (4 wks · 4 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.404J Theory of Computation (Sipser)",
+   "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+   "by": "Michael Sipser, MIT (OSSU Advanced Theory)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Theory: formal computation, state machines & verification limits. (13 wks · 10 h/wk)."
+  },
   {
    "kind": "course",
    "title": "Cyfrin Updraft",
@@ -6523,6 +6667,42 @@
  "roadmap:cloud": [
   {
    "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): Linux CLI, SSH, scripting & reproducible infrastructure habits. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computer Networking: A Top-Down Approach (Kurose & Ross)",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: VPC routing, DNS, TCP/TLS & packet-level cloud networking. (8 wks · 4–12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Cloud Computing Specialization (UIUC)",
+   "url": "https://www.coursera.org/specializations/cloud-computing",
+   "by": "UIUC (OSSU Final Project)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Final Project (Primary Cloud track): UIUC distributed cloud systems & KV stores. (30 wks · 2–6 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: multi-region consensus, failover & distributed control planes. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "AWS Skill Builder",
    "url": "https://skillbuilder.aws/",
    "by": "Amazon Web Services",
@@ -6580,6 +6760,60 @@
   }
  ],
  "roadmap:compilers": [
+  {
+   "kind": "course",
+   "title": "OSSU · Programming Languages (UW CSE 341)",
+   "url": "https://courses.cs.washington.edu/courses/cse341/19sp/#lectures",
+   "by": "University of Washington (OSSU Core Programming)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Programming (Start here): ASTs, closures, type systems & interpreters. (11 wks · 4–8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · From Nand to Tetris Part II (VM, Compiler & OS)",
+   "url": "https://www.coursera.org/learn/nand2tetris2",
+   "by": "Hebrew University (OSSU Core Systems)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Systems: build a complete stack VM & recursive-descent compiler first. (6 wks · 12–18 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Compilers (CS143)",
+   "url": "https://www.edx.org/learn/computer-science/stanford-university-compilers",
+   "by": "Alex Aiken, Stanford (OSSU Advanced Programming)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Advanced Programming (Primary course): Stanford CS143 lexing, parsing, types & codegen. (9 wks · 6–8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.404J Theory of Computation (Sipser)",
+   "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+   "by": "Michael Sipser, MIT (OSSU Advanced Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Theory: regular languages, DFAs, CFGs & computability limits (Sipser). (13 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UPenn CIS 194: Introduction to Haskell",
+   "url": "https://www.seas.upenn.edu/~cis194/fall16/",
+   "by": "University of Pennsylvania (OSSU Advanced Programming)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Programming: algebraic data types & functional compiler design. (14 wks · 4 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.004 Computation Structures (Circuits → CPU → OS)",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+   "by": "MIT OpenCourseWare (OSSU Advanced Systems)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Systems: target ISA, calling conventions & hardware pipelines. (30 wks · 6 h/wk (3 parts))."
+  },
   {
    "kind": "course",
    "title": "Crafting Interpreters",
@@ -6649,6 +6883,60 @@
   }
  ],
  "roadmap:cybersecurity-defensive": [
+  {
+   "kind": "course",
+   "title": "OSSU · RIT Cybersecurity Fundamentals",
+   "url": "https://www.edx.org/learn/cybersecurity/rochester-institute-of-technology-cybersecurity-fundamentals",
+   "by": "Rochester Institute of Technology (OSSU Core Security)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Security (Start here): CIA triad, risk, network defense & security foundations. (8 wks · 10–12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Kurose & Ross Interactive Wireshark Packet Labs",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Systems: hands-on Wireshark packet capture & traffic inspection labs. (Hands-on packet labs)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Principles of Secure Coding",
+   "url": "https://www.coursera.org/learn/secure-coding-principles",
+   "by": "UC Davis (OSSU Core Security)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Security: defensive design, least privilege & safe coding practices. (4 wks · 4 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Digital Forensics Concepts",
+   "url": "https://www.coursera.org/learn/digital-forensics-concepts",
+   "by": "InfoSEC (OSSU Advanced Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Security: DFIR evidence collection, host forensics & incident triage. (3 wks · 2–3 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Security Governance & Compliance",
+   "url": "https://www.coursera.org/learn/security-governance-compliance",
+   "by": "UC System (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: governance, compliance, risk frameworks & assurance. (3 wks · 3 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Linux Foundation Secure Software Dev: Verification",
+   "url": "https://www.edx.org/learn/software-engineering/the-linux-foundation-secure-software-development-verification-and-more-specialized-topics",
+   "by": "Linux Foundation (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: automated verification, SAST/DAST & supply-chain defense. (7 wks · 1–2 h/wk)."
+  },
   {
    "kind": "course",
    "title": "TryHackMe SOC Level 1 Learning Path",
@@ -6729,6 +7017,51 @@
  "roadmap:cybersecurity-offensive": [
   {
    "kind": "course",
+   "title": "OSSU · RIT Cybersecurity Fundamentals",
+   "url": "https://www.edx.org/learn/cybersecurity/rochester-institute-of-technology-cybersecurity-fundamentals",
+   "by": "Rochester Institute of Technology (OSSU Core Security)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Security (Start here): security fundamentals, protocols & threat surfaces. (8 wks · 10–12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Identifying Security Vulnerabilities",
+   "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities",
+   "by": "UC Davis (OSSU Core Security)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Security: systematic vulnerability discovery across web & application code. (4 wks · 4 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · KU Leuven Web Security Fundamentals",
+   "url": "https://www.edx.org/learn/computer-security/ku-leuven-web-security-fundamentals",
+   "by": "KU Leuven (OSSU Advanced Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Security: XSS, CSRF, auth bypasses, CORS & modern web exploitation. (5 wks · 4–6 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Identifying Security Vulnerabilities in C/C++",
+   "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities-c-programming",
+   "by": "UC Davis (OSSU Core Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Security: binary memory corruption, buffer overflows & C/C++ exploit roots. (4 wks · 5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Linux Foundation Secure Software Dev: Implementation",
+   "url": "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-implementation",
+   "by": "Linux Foundation (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: verify exploit root causes and author durable remediations. (7 wks · 1–2 h/wk)."
+  },
+  {
+   "kind": "course",
    "title": "PortSwigger Web Security Academy",
    "url": "https://portswigger.net/web-security",
    "by": "PortSwigger",
@@ -6797,6 +7130,51 @@
  "roadmap:data-engineering": [
   {
    "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Start here): Python scripting & clean data transformations. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Modeling and Theory",
+   "url": "https://www.edx.org/learn/databases/stanford-university-databases-modeling-and-theory",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: relational modeling, schemas & normalization before warehouses. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Relational Databases and SQL",
+   "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-relational-databases-and-sql",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: Stanford SQL querying, constraints & relational mastery. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Big Data Specialization (UC San Diego)",
+   "url": "https://www.coursera.org/specializations/big-data",
+   "by": "UC San Diego (OSSU Final Project)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Final Project (Primary DE track): UCSD distributed ingestion & Spark processing. (30 wks · 3–5 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: distributed logs, replication, fault tolerance & exactly-once semantics. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "Data Engineering Zoomcamp",
    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
    "by": "DataTalks.Club",
@@ -6845,6 +7223,60 @@
   }
  ],
  "roadmap:data-science": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Start here): Python programming fundamentals before analytics. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.0002 Computational Thinking & Data Science",
+   "url": "https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/",
+   "by": "MIT OpenCourseWare (OSSU Extras)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Extras (2nd): MIT 6.0002 stochastic modeling, Monte Carlo & statistical inference. (10 wks · 15 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Harvard Stat 110: Probability (Joe Blitzstein)",
+   "url": "https://stat110.hsites.harvard.edu/",
+   "by": "Harvard University (OSSU Advanced Math)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Advanced Math: Harvard Stat 110 probability, conditioning & distributions. (15 wks · 5–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Relational Databases and SQL",
+   "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-relational-databases-and-sql",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: Stanford analytical SQL & relational data querying. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Data Science Specialization (Johns Hopkins)",
+   "url": "https://www.coursera.org/specializations/jhu-data-science",
+   "by": "Johns Hopkins University (OSSU Final Project)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Final Project (Primary DS track): reproducible data analysis, EDA & regression. (43 wks · 1–6 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Data Mining Specialization (UIUC)",
+   "url": "https://www.coursera.org/specializations/data-mining",
+   "by": "UIUC (OSSU Final Project)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Final Project: pattern discovery, clustering & large-scale text/data mining. (30 wks · 2–5 h/wk)."
+  },
   {
    "kind": "course",
    "title": "UC Berkeley Data 8: Foundations of Data Science",
@@ -6925,6 +7357,51 @@
  "roadmap:databases": [
   {
    "kind": "course",
+   "title": "OSSU · Stanford Databases: Modeling and Theory",
+   "url": "https://www.edx.org/learn/databases/stanford-university-databases-modeling-and-theory",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Applications (Start here): relational theory, normal forms & schema design. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Relational Databases and SQL",
+   "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-relational-databases-and-sql",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Applications (2nd): interactive SQL querying, joins, constraints & views. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Semistructured Data",
+   "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-semistructured-data",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications (3rd): JSON/XML semistructured data & indexing tradeoffs. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · CMU 15-721 Advanced Database Systems",
+   "url": "https://15721.courses.cs.cmu.edu/spring2016/",
+   "by": "Andy Pavlo, CMU (OSSU Extras)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Extras (Storage internals): MVCC, lock-free B+trees, WAL & vectorized execution. (15 wks · 12 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras (Distributed DBs): Raft consensus, Spanner & distributed transactions. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "CMU 15-445/645: Intro to Database Systems",
    "url": "https://15445.courses.cs.cmu.edu/",
    "by": "Carnegie Mellon University",
@@ -6982,6 +7459,42 @@
   }
  ],
  "roadmap:devops": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): shell scripting, Git, profiling & CLI automation. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Operating Systems: Three Easy Pieces (OSTEP)",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "by": "UW-Madison (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: Linux processes, filesystems & container isolation primitives. (10–12 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UBC Software Engineering: Introduction",
+   "url": "https://www.edx.org/learn/software-engineering/university-of-british-columbia-software-engineering-introduction",
+   "by": "University of British Columbia (OSSU Core Applications)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Applications: CI/CD delivery practices, automated testing & release hygiene. (6 wks · 8–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Linux Foundation Secure Software Dev: Verification",
+   "url": "https://www.edx.org/learn/software-engineering/the-linux-foundation-secure-software-development-verification-and-more-specialized-topics",
+   "by": "Linux Foundation (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: DevSecOps verification, SBOMs & CI security gates. (7 wks · 1–2 h/wk)."
+  },
   {
    "kind": "course",
    "title": "Linux Foundation: Introduction to Kubernetes (LFS158)",
@@ -7053,6 +7566,42 @@
  "roadmap:embedded-iot": [
   {
    "kind": "course",
+   "title": "OSSU · From Nand to Tetris Part I (Hardware & CPU)",
+   "url": "https://www.coursera.org/learn/build-a-computer",
+   "by": "Hebrew University (OSSU Core Systems)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Systems (Start here): digital logic, buses, registers & low-level hardware. (6 wks · 7–13 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.004 Computation Structures (Circuits → CPU → OS)",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+   "by": "MIT OpenCourseWare (OSSU Advanced Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Advanced Systems: state machines, interrupts, memory-mapped I/O & timing. (30 wks · 6 h/wk (3 parts))."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Internet of Things Specialization (UC San Diego)",
+   "url": "https://www.coursera.org/specializations/internet-of-things",
+   "by": "UC San Diego (OSSU Final Project)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Final Project (Primary IoT track): UCSD sensors, wireless buses & connected devices. (30 wks · 1–5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Identifying Security Vulnerabilities in C/C++",
+   "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities-c-programming",
+   "by": "UC Davis (OSSU Core Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Core Security: harden C/C++ firmware against memory corruption & OTA flaws. (4 wks · 5 h/wk)."
+  },
+  {
+   "kind": "course",
    "title": "The Embedded Rust Book",
    "url": "https://doc.rust-lang.org/embedded-book/",
    "by": "Rust Embedded Working Group",
@@ -7111,6 +7660,42 @@
   }
  ],
  "roadmap:frontend": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): master terminal, Git, and shell tooling before large frontend builds. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Fullstack Open (University of Helsinki)",
+   "url": "https://fullstackopen.com/en/",
+   "by": "University of Helsinki (OSSU Final Project)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Final Project (Complete next): Parts 0–7 cover React, TypeScript, state, testing & GraphQL. (12 wks · 15 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · KU Leuven Web Security Fundamentals",
+   "url": "https://www.edx.org/learn/computer-security/ku-leuven-web-security-fundamentals",
+   "by": "KU Leuven (OSSU Advanced Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Security: master XSS, CSRF, SOP/CORS, and CSP before shipping auth flows. (5 wks · 4–6 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UBC Software Engineering: Introduction",
+   "url": "https://www.edx.org/learn/software-engineering/university-of-british-columbia-software-engineering-introduction",
+   "by": "University of British Columbia (OSSU Core Applications)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Core Applications: team refactoring, architecture, and automated testing discipline. (6 wks · 8–10 h/wk)."
+  },
   {
    "kind": "course",
    "title": "The Odin Project",
@@ -7181,6 +7766,42 @@
  "roadmap:fullstack": [
   {
    "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Start here if new to programming): build core problem-solving fluency first. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Fullstack Open (University of Helsinki)",
+   "url": "https://fullstackopen.com/en/",
+   "by": "University of Helsinki (OSSU Final Project)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Final Project (Core track): complete React, Node, REST/GraphQL, databases & Docker modules. (12 wks · 15 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Databases: Relational Databases and SQL",
+   "url": "https://www.edx.org/learn/relational-databases/stanford-university-databases-relational-databases-and-sql",
+   "by": "Jennifer Widom, Stanford (OSSU Core Applications)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Applications: solidify relational modeling, joins, constraints & SQL before scaling. (2 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · KU Leuven Web Security Fundamentals",
+   "url": "https://www.edx.org/learn/computer-security/ku-leuven-web-security-fundamentals",
+   "by": "KU Leuven (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: harden full-stack auth, sessions, CORS, and XSS/CSRF defenses. (5 wks · 4–6 h/wk)."
+  },
+  {
+   "kind": "course",
    "title": "Full Stack Open",
    "url": "https://fullstackopen.com/",
    "by": "University of Helsinki",
@@ -7249,6 +7870,60 @@
  ],
  "roadmap:game-dev": [
   {
+   "kind": "playlist",
+   "title": "OSSU · 3Blue1Brown: Essence of Linear Algebra",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+   "by": "Grant Sanderson (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math (Start here): visual vectors, matrices & 3D coordinate transforms. (Visual prerequisite series)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.06SC Linear Algebra (Gilbert Strang)",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+   "by": "Gilbert Strang, MIT (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math: linear algebra foundations for cameras, physics & shaders. (14 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UC San Diego Computer Graphics (CSE 167)",
+   "url": "https://cseweb.ucsd.edu/~viscomp/classes/cse167/wi22/schedule.html",
+   "by": "UC San Diego (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications (Primary graphics course): OpenGL, shaders, lighting & ray tracing. (6 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Game Design and Development Specialization (MSU)",
+   "url": "https://www.coursera.org/specializations/game-design-and-development",
+   "by": "Michigan State University (OSSU Final Project)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Final Project (Primary game track): full 2D/3D game design & shipping capstone. (6 mos · 5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computational Geometry (Tsinghua)",
+   "url": "https://www.edx.org/learn/geometry/tsinghua-university-ji-suan-ji-he-computational-geometry",
+   "by": "Tsinghua University (OSSU Advanced Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Theory: convex hulls, spatial trees & collision-detection geometry. (16 wks · 8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Algorithmic Game Theory",
+   "url": "https://timroughgarden.org/f13/f13.html",
+   "by": "Tim Roughgarden, Stanford (OSSU Advanced Theory)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Theory: strategic decision-making & adversarial game AI. (10 wks · 12 h/wk)."
+  },
+  {
    "kind": "course",
    "title": "LearnOpenGL",
    "url": "https://learnopengl.com/",
@@ -7316,6 +7991,51 @@
   }
  ],
  "roadmap:gpu-hpc": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.06SC Linear Algebra (Gilbert Strang)",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+   "by": "Gilbert Strang, MIT (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math (Start here): dense/sparse matrix algebra behind GPU compute. (14 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · CMU 15-213 Intro to Computer Systems (CS:APP)",
+   "url": "http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15213-f15/www/",
+   "by": "Carnegie Mellon University (OSSU Extras)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Extras: memory hierarchy, cache lines & hardware-sympathetic C/C++. (15 wks · 12 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · Udacity CS344 Intro to Parallel Programming (CUDA)",
+   "url": "https://www.youtube.com/playlist?list=PLGvfHSgImk4aweyWlhBXNF6XISY3um82_",
+   "by": "NVIDIA / UC Davis (OSSU Extras)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Extras (Primary GPU course): CUDA warps, shared memory, reductions & scans. (12 wks · 8–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.335J Introduction to Numerical Methods",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/index.htm",
+   "by": "MIT OpenCourseWare (OSSU Advanced Math)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Math: numerical stability, FFTs & high-performance solvers. (14 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Princeton Computer Architecture",
+   "url": "https://www.coursera.org/learn/comparch",
+   "by": "David Wentzlaff, Princeton (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: SIMD/SIMT microarchitecture, memory bandwidth & cache coherence. (10 wks · 5–8 h/wk)."
+  },
   {
    "kind": "course",
    "title": "MIT 6.172: Performance Engineering of Software Systems",
@@ -7396,6 +8116,60 @@
  "roadmap:machine-learning": [
   {
    "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Start here if new to Python): build solid Python fluency first. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · 3Blue1Brown: Essence of Linear Algebra",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+   "by": "Grant Sanderson (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math: geometric intuition for vectors, matrices & transformations. (Visual prerequisite series)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Machine Learning Specialization (Andrew Ng)",
+   "url": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+   "by": "Stanford & DeepLearning.AI (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications (Primary ML course): Andrew Ng supervised/unsupervised ML & neural nets. (11 wks · 9 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.06SC Linear Algebra (Gilbert Strang)",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+   "by": "Gilbert Strang, MIT (OSSU Advanced Math)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Advanced Math: MIT 18.06SC Strang linear algebra for ML derivations. (14 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Harvard Stat 110: Probability (Joe Blitzstein)",
+   "url": "https://stat110.hsites.harvard.edu/",
+   "by": "Harvard University (OSSU Advanced Math)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Math: Harvard Stat 110 probability, Bayes’ rule & distributions. (15 wks · 5–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.065 Matrix Methods in Data Analysis & ML",
+   "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/",
+   "by": "Gilbert Strang, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: MIT 18.065 SVD, optimization, gradient descent & deep learning math. (Full MIT OCW lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "Google Machine Learning Crash Course",
    "url": "https://developers.google.com/machine-learning/crash-course",
    "by": "Google for Developers",
@@ -7474,6 +8248,42 @@
  "roadmap:mlops": [
   {
    "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): shell automation, Git, SSH & reproducible environments. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Machine Learning Specialization (Andrew Ng)",
+   "url": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+   "by": "Stanford & DeepLearning.AI (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: ML lifecycle, validation splits, drift & error analysis. (11 wks · 9 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Cloud Computing Specialization (UIUC)",
+   "url": "https://www.coursera.org/specializations/cloud-computing",
+   "by": "UIUC (OSSU Final Project)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Final Project: distributed storage, cloud compute & scalable serving patterns. (30 wks · 2–6 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: distributed fault tolerance, replication & high-availability pipelines. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "MLOps Zoomcamp",
    "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
    "by": "DataTalks.Club",
@@ -7541,6 +8351,42 @@
   }
  ],
  "roadmap:mobile": [
+  {
+   "kind": "course",
+   "title": "OSSU · University of Helsinki Object-Oriented Programming with Java",
+   "url": "https://java-programming.mooc.fi/",
+   "by": "University of Helsinki (OSSU Extras)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Extras (Start here — interactive): strong OOP foundations before Android/Kotlin or Swift. (14 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Object-Oriented Design (Northeastern CS 3500)",
+   "url": "https://course.ccs.neu.edu/cs3500f19/",
+   "by": "Northeastern University (OSSU Core Programming)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Programming: MVC/MVVM architecture, interfaces & testable UI state. (13 wks · 5–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UBC Software Engineering: Introduction",
+   "url": "https://www.edx.org/learn/software-engineering/university-of-british-columbia-software-engineering-introduction",
+   "by": "University of British Columbia (OSSU Core Applications)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Applications: REST integration, offline caching & release workflows. (6 wks · 8–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Software Architecture",
+   "url": "https://www.coursera.org/learn/software-architecture",
+   "by": "University of Alberta (OSSU Core Programming)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Core Programming: modular mobile app architecture & lifecycle boundaries. (4 wks · 2–5 h/wk)."
+  },
   {
    "kind": "course",
    "title": "Android Basics with Compose",
@@ -7621,6 +8467,51 @@
  "roadmap:networking": [
   {
    "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): Linux command line, SSH & network troubleshooting utilities. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computer Networking: A Top-Down Approach (Kurose & Ross)",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems (Primary course): complete Kurose & Ross lectures top-to-bottom. (8 wks · 4–12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Kurose & Ross Interactive Wireshark Packet Labs",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems (Hands-on labs): capture and dissect live HTTP, DNS, TCP, IP & Ethernet frames. (Hands-on packet labs)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · RIT Cybersecurity Fundamentals",
+   "url": "https://www.edx.org/learn/cybersecurity/rochester-institute-of-technology-cybersecurity-fundamentals",
+   "by": "Rochester Institute of Technology (OSSU Core Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Security: network defense, firewalls, TLS/cryptography & attack surfaces. (8 wks · 10–12 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: consensus, partitions & transport reliability in distributed datacenters. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "Computer Networks: A Systems Approach",
    "url": "https://book.systemsapproach.org/",
    "by": "Larry Peterson & Bruce Davie",
@@ -7697,6 +8588,33 @@
   }
  ],
  "roadmap:os-internals": [
+  {
+   "kind": "course",
+   "title": "OSSU · From Nand to Tetris Part II (VM, Compiler & OS)",
+   "url": "https://www.coursera.org/learn/nand2tetris2",
+   "by": "Hebrew University (OSSU Core Systems)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Systems (Start here): build a minimal VM, compiler & OS from hardware up. (6 wks · 12–18 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.828 Operating System Engineering",
+   "url": "http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-828-operating-system-engineering-fall-2012/",
+   "by": "MIT OpenCourseWare (OSSU Extras)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Extras (Kernel labs): MIT 6.828 xv6/JOS hands-on kernel implementation. (Full MIT kernel lab course)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.004 Computation Structures (Circuits → CPU → OS)",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+   "by": "MIT OpenCourseWare (OSSU Advanced Systems)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Systems: hardware/OS boundary, TLBs, caches & multicore synchronization. (30 wks · 6 h/wk (3 parts))."
+  },
   {
    "kind": "course",
    "title": "Operating Systems: Three Easy Pieces (OSTEP)",
@@ -7777,6 +8695,51 @@
  "roadmap:qa-testing": [
   {
    "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Start here): Python scripting for test automation & assertions. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · Software Testing (John Regehr)",
+   "url": "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkWVHeC_8aSIbSxE_NXI76g",
+   "by": "Udacity / John Regehr (OSSU Advanced Programming)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Advanced Programming (Primary QA course): coverage, fuzzing, mutation & property testing. (4 wks · 6 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · Software Debugging (Andreas Zeller)",
+   "url": "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkxK63TiT88oEe-AIBhr96A",
+   "by": "Udacity / Andreas Zeller (OSSU Advanced Programming)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Programming: delta debugging, bisecting & systematic fault isolation. (8 wks · 6 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UBC Software Engineering: Introduction",
+   "url": "https://www.edx.org/learn/software-engineering/university-of-british-columbia-software-engineering-introduction",
+   "by": "University of British Columbia (OSSU Core Applications)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Applications: specs, regression test suites & CI quality gates. (6 wks · 8–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Linux Foundation Secure Software Dev: Verification",
+   "url": "https://www.edx.org/learn/software-engineering/the-linux-foundation-secure-software-development-verification-and-more-specialized-topics",
+   "by": "Linux Foundation (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: security testing, SAST/DAST & automated verification. (7 wks · 1–2 h/wk)."
+  },
+  {
+   "kind": "course",
    "title": "Test Automation University",
    "url": "https://testautomationu.applitools.com/",
    "by": "Applitools",
@@ -7854,6 +8817,60 @@
  ],
  "roadmap:quantum-computing": [
   {
+   "kind": "playlist",
+   "title": "OSSU · 3Blue1Brown: Essence of Linear Algebra",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+   "by": "Grant Sanderson (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math (Start here): visual vectors, complex spaces & unitary transforms. (Visual prerequisite series)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.06SC Linear Algebra (Gilbert Strang)",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+   "by": "Gilbert Strang, MIT (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math (2nd): eigenvalues, Hermitian matrices & tensor-product foundations. (14 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Harvard Stat 110: Probability (Joe Blitzstein)",
+   "url": "https://stat110.hsites.harvard.edu/",
+   "by": "Harvard University (OSSU Advanced Math)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Advanced Math: probability amplitudes, measurement outcomes & distributions. (15 wks · 5–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.042J Mathematics for Computer Science",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about",
+   "by": "MIT OpenCourseWare (OSSU Core Math)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Math: discrete math, proofs & complexity notation. (13 wks · 5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.404J Theory of Computation (Sipser)",
+   "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+   "by": "Michael Sipser, MIT (OSSU Advanced Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Theory: Turing machines, BQP & complexity classes. (13 wks · 10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.046J Design and Analysis of Algorithms",
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+   "by": "MIT OpenCourseWare (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: Fourier transforms (QFT roots) & advanced algorithm analysis. (Full MIT advanced algorithms)."
+  },
+  {
    "kind": "course",
    "title": "IBM Quantum Learning: Basics of Quantum Information",
    "url": "https://learning.quantum.ibm.com/course/basics-of-quantum-information",
@@ -7922,6 +8939,60 @@
   }
  ],
  "roadmap:robotics": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.01SC Single Variable Calculus",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-01sc-single-variable-calculus-fall-2010/index.htm",
+   "by": "MIT OpenCourseWare (OSSU Core Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Math (Start here): calculus foundations for kinematics & control loops. (13+ wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.06SC Linear Algebra (Gilbert Strang)",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/",
+   "by": "Gilbert Strang, MIT (OSSU Advanced Math)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Advanced Math: transforms, Jacobians & rigid-body linear algebra. (14 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Modern Robotics (Northwestern University)",
+   "url": "https://modernrobotics.northwestern.edu",
+   "by": "Kevin Lynch, Northwestern (OSSU Final Project)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Final Project (Primary Robotics course): kinematics, dynamics, motion planning & control. (26 wks · 2–5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Harvard Stat 110: Probability (Joe Blitzstein)",
+   "url": "https://stat110.hsites.harvard.edu/",
+   "by": "Harvard University (OSSU Advanced Math)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Math: probability & Bayes filters for SLAM and sensor fusion. (15 wks · 5–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computational Geometry (Tsinghua)",
+   "url": "https://www.edx.org/learn/geometry/tsinghua-university-ji-suan-ji-he-computational-geometry",
+   "by": "Tsinghua University (OSSU Advanced Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Theory: configuration spaces, visibility graphs & obstacle avoidance. (16 wks · 8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 18.335J Introduction to Numerical Methods",
+   "url": "https://ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/index.htm",
+   "by": "MIT OpenCourseWare (OSSU Advanced Math)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Math: numerical optimization & trajectory solvers. (14 wks · 12 h/wk)."
+  },
   {
    "kind": "course",
    "title": "Modern Robotics: Mechanics, Planning, and Control",
@@ -7993,6 +9064,51 @@
  "roadmap:sre": [
   {
    "kind": "course",
+   "title": "OSSU · MIT Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "by": "MIT CSAIL (OSSU CS Tools)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU CS Tools (Start here): Linux diagnostics, shell automation & debugging workflows. (2 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Operating Systems: Three Easy Pieces (OSTEP)",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "by": "UW-Madison (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: OS scheduling, memory pressure, I/O bottlenecks & crash recovery. (10–12 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Computer Networking: A Top-Down Approach (Kurose & Ross)",
+   "url": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+   "by": "UMass Amherst (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: TCP congestion, DNS, load balancing & packet troubleshooting. (8 wks · 4–12 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · Software Debugging (Andreas Zeller)",
+   "url": "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkxK63TiT88oEe-AIBhr96A",
+   "by": "Udacity / Andreas Zeller (OSSU Advanced Programming)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Advanced Programming: systematic root-cause isolation under production failures. (8 wks · 6 h/wk)."
+  },
+  {
+   "kind": "playlist",
+   "title": "OSSU · MIT 6.824 Distributed Systems",
+   "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+   "by": "Robert Morris, MIT (OSSU Extras)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Extras: distributed consensus, partial failures & overload resilience. (Full MIT graduate lecture series)."
+  },
+  {
+   "kind": "course",
    "title": "Google Site Reliability Engineering Books",
    "url": "https://sre.google/books/",
    "by": "Google SRE",
@@ -8060,6 +9176,51 @@
   }
  ],
  "roadmap:systems-programming": [
+  {
+   "kind": "course",
+   "title": "OSSU · From Nand to Tetris Part I (Hardware & CPU)",
+   "url": "https://www.coursera.org/learn/build-a-computer",
+   "by": "Hebrew University (OSSU Core Systems)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Systems (Start here): understand hardware, registers & machine code from first principles. (6 wks · 7–13 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · CMU 15-213 Intro to Computer Systems (CS:APP)",
+   "url": "http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15213-f15/www/",
+   "by": "Carnegie Mellon University (OSSU Extras)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Extras: CS:APP bits, memory layout, ELF linking, caches & malloc lab. (15 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Operating Systems: Three Easy Pieces (OSTEP)",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "by": "UW-Madison (OSSU Core Systems)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Systems: virtual memory, processes, signals, locks & crash-safe POSIX I/O. (10–12 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Identifying Security Vulnerabilities in C/C++",
+   "url": "https://www.coursera.org/learn/identifying-security-vulnerabilities-c-programming",
+   "by": "UC Davis (OSSU Core Security)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Security: buffer/integer overflows, memory corruption & C/C++ hardening. (4 wks · 5 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Linux Foundation Secure Software Dev: Implementation",
+   "url": "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-implementation",
+   "by": "Linux Foundation (OSSU Advanced Security)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Advanced Security: defensive systems implementation & supply-chain verification. (7 wks · 1–2 h/wk)."
+  },
   {
    "kind": "course",
    "title": "CMU 15-213: Introduction to Computer Systems (CS:APP)",
@@ -8138,6 +9299,24 @@
   }
  ],
  "roadmap:vlsi-digital-design": [
+  {
+   "kind": "course",
+   "title": "OSSU · From Nand to Tetris Part I (Hardware & CPU)",
+   "url": "https://www.coursera.org/learn/build-a-computer",
+   "by": "Hebrew University (OSSU Core Systems)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Core Systems (Start here): combinational/sequential logic, ALU & Hack CPU in HDL. (6 wks · 7–13 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Princeton Computer Architecture",
+   "url": "https://www.coursera.org/learn/comparch",
+   "by": "David Wentzlaff, Princeton (OSSU Extras)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Extras: superscalar out-of-order cores, branch predictors & multicore coherence. (10 wks · 5–8 h/wk)."
+  },
   {
    "kind": "course",
    "title": "HDLBits — Verilog Practice",
@@ -8692,6 +9871,289 @@
    "level": "foundation",
    "note": "Accessible single-video overview of processes, threads, CPU scheduling, deadlocks, memory management, and storage.",
    "thumb": "https://i.ytimg.com/vi/yK1uBHPdp30/hqdefault.jpg"
+  }
+ ],
+ "roadmap:genai-langchain-mastery": [
+  {
+   "kind": "course",
+   "title": "OSSU · MIT 6.100L: Intro to CS & Programming Using Python",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "by": "MIT OpenCourseWare (OSSU Intro CS)",
+   "free": true,
+   "level": "foundation",
+   "note": "OSSU Intro CS (Optional companion to CS50P): MIT Python problem sets & finger exercises. (14 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Algorithms: Design and Analysis, Part 1",
+   "url": "https://www.edx.org/learn/algorithms/stanford-university-algorithms-design-and-analysis-part-1",
+   "by": "Tim Roughgarden, Stanford (OSSU Core Theory)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Theory: Tim Roughgarden lectures on sorting, graphs, Dijkstra, heaps & hashing. (8 wks · 4–8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Algorithms: Design and Analysis, Part 2",
+   "url": "https://www.edx.org/learn/algorithms/stanford-university-algorithms-design-and-analysis-part-2",
+   "by": "Tim Roughgarden, Stanford (OSSU Core Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Theory: greedy algorithms, MSTs & dynamic programming for morning DSA. (8 wks · 4–8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Machine Learning Specialization (Andrew Ng)",
+   "url": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+   "by": "Stanford & DeepLearning.AI (OSSU Core Applications)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Core Applications (Month 5+ optional): Andrew Ng ML foundations alongside Python ML. (11 wks · 9 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "FutureCoder — Interactive Python From Scratch",
+   "url": "https://futurecoder.io/",
+   "by": "FutureCoder (Free Interactive)",
+   "free": true,
+   "level": "foundation",
+   "note": "Step 1 (Start here): browser-interactive Python lessons with live debugger—complete before CS50P."
+  },
+  {
+   "kind": "course",
+   "title": "Harvard CS50P — Introduction to Programming with Python (OSSU)",
+   "url": "https://cs50.harvard.edu/python",
+   "by": "Harvard University (OSSU)",
+   "free": true,
+   "level": "foundation",
+   "note": "Step 2: David Malan video lectures + auto-graded problem sets covering exceptions, pytest, file I/O & OOP."
+  },
+  {
+   "kind": "course",
+   "title": "University of Helsinki — Python Programming MOOC",
+   "url": "https://programming-26.mooc.fi/",
+   "by": "University of Helsinki (Free Interactive)",
+   "free": true,
+   "level": "foundation",
+   "note": "Interactive browser + VS Code/Zed university MOOC with hundreds of auto-graded Python drills."
+  },
+  {
+   "kind": "course",
+   "title": "MIT 6.006 — Introduction to Algorithms (OSSU Core Theory)",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+   "by": "MIT OpenCourseWare (OSSU)",
+   "free": true,
+   "level": "core",
+   "note": "Pair Lectures 1–18 (Hashing, Sorting, Trees, Heaps, BFS/DFS, Dijkstra, DP) with morning NeetCode 150 in Python."
+  },
+  {
+   "kind": "playlist",
+   "title": "Andrej Karpathy — Neural Networks: Zero to Hero & Intro to LLMs",
+   "url": "https://github.com/karpathy/nn-zero-to-hero",
+   "by": "Andrej Karpathy",
+   "free": true,
+   "level": "foundation",
+   "note": "Watch Intro to LLMs & Tokenization before coding raw Ollama/OpenAI API calls and pure-Python RAG."
+  },
+  {
+   "kind": "course",
+   "title": "DeepLearning.AI — Retrieval Augmented Generation (RAG)",
+   "url": "https://www.deeplearning.ai/short-courses/retrieval-augmented-generation-rag/",
+   "by": "DeepLearning.AI",
+   "free": true,
+   "level": "core",
+   "note": "Hands-on short course on chunking, hybrid BM25 + vector retrieval, reranking & grounded citations."
+  },
+  {
+   "kind": "course",
+   "title": "LangChain Academy — Introduction to LangChain & LangGraph (Python)",
+   "url": "https://academy.langchain.com/",
+   "by": "LangChain Academy",
+   "free": true,
+   "level": "core",
+   "note": "Official free modern v1 video + notebook courses covering LCEL Runnables, tools, StateGraph, checkpointers & LangSmith."
+  },
+  {
+   "kind": "course",
+   "title": "Hugging Face AI Agents Course (Including LangGraph Unit)",
+   "url": "https://huggingface.co/learn/agents-course/en/unit0/introduction",
+   "by": "Hugging Face",
+   "free": true,
+   "level": "advanced",
+   "note": "Free interactive course with quizzes & Colab labs on tool-calling agents, LangGraph, agentic RAG & MCP."
+  },
+  {
+   "kind": "course",
+   "title": "DeepLearning.AI — AI Agents in LangGraph (with Harrison Chase)",
+   "url": "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/",
+   "by": "DeepLearning.AI & LangChain",
+   "free": true,
+   "level": "advanced",
+   "note": "Build a stateful agent from scratch, then master LangGraph persistence, streaming & human-in-the-loop interrupts."
+  },
+  {
+   "kind": "course",
+   "title": "DeepLearning.AI — Evaluating GenAI Applications",
+   "url": "https://www.deeplearning.ai/short-courses/evaluating-genai-applications/",
+   "by": "DeepLearning.AI",
+   "free": true,
+   "level": "advanced",
+   "note": "Systematic golden eval datasets, hallucination/faithfulness metrics & CI regression gates."
+  },
+  {
+   "kind": "course",
+   "title": "Stanford CS336 — Language Modeling from Scratch",
+   "url": "https://cs336.stanford.edu/",
+   "by": "Stanford University",
+   "free": true,
+   "level": "expert",
+   "note": "Free Stanford graduate lectures on KV caches, inference latency, quantization, scaling & post-training."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU — Open Source Society University Computer Science",
+   "url": "https://github.com/ossu/computer-science",
+   "by": "OSSU Community",
+   "free": true,
+   "level": "expert",
+   "note": "Complete free university CS curriculum (Harvard, MIT, Stanford, Princeton) for long-term systems & CS depth."
+  }
+ ],
+ "roadmap:cpp-dsa-rust-games": [
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Algorithms: Design and Analysis, Part 1",
+   "url": "https://www.edx.org/learn/algorithms/stanford-university-algorithms-design-and-analysis-part-1",
+   "by": "Tim Roughgarden, Stanford (OSSU Core Theory)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Theory: Tim Roughgarden lectures on graphs, heaps, hashing & shortest paths. (8 wks · 4–8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · UC San Diego Computer Graphics (CSE 167)",
+   "url": "https://cseweb.ucsd.edu/~viscomp/classes/cse167/wi22/schedule.html",
+   "by": "UC San Diego (OSSU Core Applications)",
+   "free": true,
+   "level": "core",
+   "note": "OSSU Core Applications: UCSD CSE 167 3D transforms & ray tracing alongside Ray Tracing in One Weekend. (6 wks · 12 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Stanford Algorithms: Design and Analysis, Part 2",
+   "url": "https://www.edx.org/learn/algorithms/stanford-university-algorithms-design-and-analysis-part-2",
+   "by": "Tim Roughgarden, Stanford (OSSU Core Theory)",
+   "free": true,
+   "level": "advanced",
+   "note": "OSSU Core Theory: greedy proofs, MSTs & dynamic programming alongside CSES. (8 wks · 4–8 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "OSSU · Operating Systems: Three Easy Pieces (OSTEP)",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "by": "UW-Madison (OSSU Core Systems)",
+   "free": true,
+   "level": "expert",
+   "note": "OSSU Core Systems: threads, concurrency & virtual memory for systems mastery. (10–12 wks · 6–10 h/wk)."
+  },
+  {
+   "kind": "course",
+   "title": "Harvard CS50x — Introduction to Computer Science (OSSU)",
+   "url": "https://cs50.harvard.edu/x/",
+   "by": "Harvard University (OSSU)",
+   "free": true,
+   "level": "foundation",
+   "note": "Step 1 (Lectures 1–5): clearest visual introduction to C arrays, pointers, memory addresses & data structures."
+  },
+  {
+   "kind": "course",
+   "title": "Learn C++ (learncpp.com — Interactive Quizzes)",
+   "url": "https://www.learncpp.com/",
+   "by": "Alex (LearnCpp)",
+   "free": true,
+   "level": "foundation",
+   "note": "Step 2 (After cpp-academy Lesson 30): gold-standard modern C++20 guide with chapter quizzes on pointers, classes & RAII."
+  },
+  {
+   "kind": "playlist",
+   "title": "The Cherno — C++ Series",
+   "url": "https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb",
+   "by": "The Cherno",
+   "free": true,
+   "level": "foundation",
+   "note": "Game-engine programmer video walkthroughs of pointers, stack vs heap, classes, smart pointers & move semantics."
+  },
+  {
+   "kind": "course",
+   "title": "MIT 6.006 — Introduction to Algorithms (OSSU Core Theory)",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+   "by": "MIT OpenCourseWare (OSSU)",
+   "free": true,
+   "level": "core",
+   "note": "Full free MIT lectures covering Hashing, Sorting, Binary Trees, Heaps, BFS/DFS, Dijkstra & Dynamic Programming."
+  },
+  {
+   "kind": "course",
+   "title": "Princeton Algorithms, Part I & II (OSSU Free Audit)",
+   "url": "https://www.coursera.org/learn/algorithms-part2",
+   "by": "Princeton University (Robert Sedgewick)",
+   "free": true,
+   "level": "core",
+   "note": "Visual university lectures on Union-Find (DSU), Merge/Quick Sort, MSTs, shortest paths & graph algorithms."
+  },
+  {
+   "kind": "course",
+   "title": "Ray Tracing in One Weekend",
+   "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+   "by": "Peter Shirley et al.",
+   "free": true,
+   "level": "advanced",
+   "note": "Build a complete C++ path tracer from scratch teaching vector math, virtual polymorphism, RAII & multithreading."
+  },
+  {
+   "kind": "course",
+   "title": "Brown University Interactive Rust Book",
+   "url": "https://rust-book.cs.brown.edu/",
+   "by": "Brown University",
+   "free": true,
+   "level": "advanced",
+   "note": "Interactive edition of The Rust Book with live ownership-permission diagrams & comprehension quizzes."
+  },
+  {
+   "kind": "playlist",
+   "title": "Crust of Rust",
+   "url": "https://www.youtube.com/playlist?list=PLqbS7AVVErFiWDOAVrPt7aYmnuuOLYvOa",
+   "by": "Jon Gjengset",
+   "free": true,
+   "level": "advanced",
+   "note": "Deep-dive Rust live-coding sessions on lifetime annotations, iterators, smart pointers & traits."
+  },
+  {
+   "kind": "course",
+   "title": "CMU 15-213 — Introduction to Computer Systems (OSSU)",
+   "url": "https://www.cs.cmu.edu/~213/",
+   "by": "Carnegie Mellon University (OSSU)",
+   "free": true,
+   "level": "advanced",
+   "note": "Bits, bytes, integer representation & memory layout—ideal prep before building your Rust CHIP-8 emulator."
+  },
+  {
+   "kind": "course",
+   "title": "Rust Roguelike Tutorial",
+   "url": "https://bfnightly.bracketproductions.com/",
+   "by": "Herbert Wolverson",
+   "free": true,
+   "level": "expert",
+   "note": "Step-by-step Rust dungeon crawler covering ECS, procedural rooms, FOV raycasting, A* pathfinding & save/load."
+  },
+  {
+   "kind": "course",
+   "title": "MIT 6.172 — Performance Engineering of Software Systems (OSSU)",
+   "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
+   "by": "MIT OpenCourseWare (OSSU)",
+   "free": true,
+   "level": "expert",
+   "note": "Profiling, cache locality, vectorization & multicore tuning for systems, games & ray tracers."
   }
  ]
 }

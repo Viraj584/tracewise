@@ -151,6 +151,18 @@ function RoadmapView({ r }: { r: Roadmap }) {
             >
               View all {r.nodes.length} skills
             </a>
+            {guide?.phases && (
+              <a
+                href="#study-guide"
+                className="inline-flex min-h-11 items-center text-copper-bright hover:underline"
+                onClick={() => {
+                  const el = document.getElementById('study-guide')
+                  if (el instanceof HTMLDetailsElement) el.open = true
+                }}
+              >
+                Courses &amp; study order
+              </a>
+            )}
           </div>
         </div>
         <Instrument visual={r.visual} title={r.title} compact />
@@ -338,7 +350,7 @@ function RoadmapView({ r }: { r: Roadmap }) {
         </details>
 
         {guide?.phases && (
-          <details className="open:pb-8">
+          <details id="study-guide" className="scroll-mt-24 open:pb-8">
             <summary className={summaryStyle}>Study guide by phase</summary>
             <ExpertPath
               guide={guide}

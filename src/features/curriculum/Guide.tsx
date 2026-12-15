@@ -92,9 +92,13 @@ export function StageLearn({ g }: { g: StageGuide }) {
                     <K.icon aria-hidden className="size-3.5" />
                     {K.label}
                   </span>
-                  {i === 0 && (
+                  {i === 0 ? (
                     <span className="rounded-[3px] bg-copper px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-mask">
-                      Start here
+                      01 · Start here
+                    </span>
+                  ) : (
+                    <span className="tnum rounded-[3px] border border-line-strong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-silk-dim">
+                      {String(i + 1).padStart(2, '0')} · {i === 1 ? 'Next' : i === 2 ? 'Then' : 'After'}
                     </span>
                   )}
                   <ArrowUpRight aria-hidden className="ml-auto size-3.5 shrink-0 text-silk-dim transition-colors group-hover/link:text-copper-bright" />

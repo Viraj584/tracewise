@@ -1,0 +1,565 @@
+{
+  "langId": "solidity",
+  "langName": "Solidity",
+  "shikiLang": "solidity",
+  "officialDocsName": "Solidity Documentation",
+  "officialDocsUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html",
+  "beginnerNote": "These examples use Solidity ^0.8.24, where integer overflow and underflow revert automatically. Compile and test contracts locally with Foundry (forge test) or Remix IDE. Because EVM transactions are atomic, any revert undoes every state change made during the call.",
+  "walkthrough": {
+    "title": "Accept a deposit in a mini vault",
+    "subtitle": "Check that a caller sent non-zero Ether, record their deposit against their address, and emit an event with the vault's updated balance.",
+    "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\ncontract MiniVault {\n    mapping(address => uint256) public deposits;\n    event Deposited(address indexed user, uint256 amount, uint256 vaultTotal);\n\n    function deposit() external payable {\n        // Reject empty deposits before modifying any storage slot.\n        require(msg.value > 0, \"Send some ETH\");\n        // Credit the immediate caller's balance with the wei attached to this call.\n        deposits[msg.sender] += msg.value;\n        // Emit an indexed log with the caller, deposit size, and contract ETH balance.\n        emit Deposited(msg.sender, msg.value, address(this).balance);\n    }\n}",
+    "output": "Event Deposited(user=0xAlice, amount=1000000000000000000, vaultTotal=1000000000000000000)",
+    "fnIds": [
+      "require",
+      "msg-value",
+      "msg-sender",
+      "address-balance",
+      "emit"
+    ]
+  },
+  "functions": [
+    {
+      "id": "msg-sender",
+      "name": "msg.sender",
+      "signature": "msg.sender -> address",
+      "module": "Global Variables",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Returns the Ethereum address of the immediate account or contract that called the current function, commonly used for access control.",
+      "params": [],
+      "returns": "The 20-byte address of the direct caller for the current call frame.",
+      "example": {
+        "lang": "solidity",
+        "code": "address public immutable owner;\nconstructor() {\n    // Record the deploying account as the contract owner.\n    owner = msg.sender;\n}\nfunction isOwner() external view returns (bool) {\n    // Compare the current caller against the stored owner.\n    return msg.sender == owner;\n}",
+        "output": "true (when called by the deployer)"
+      },
+      "gotcha": "Use msg.sender rather than tx.origin for authorization; checking tx.origin leaves contracts vulnerable to phishing relay attacks.",
+      "related": [
+        "msg-value",
+        "require",
+        "revert"
+      ],
+      "keywords": [
+        "caller",
+        "owner",
+        "auth",
+        "address",
+        "sender"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#block-and-transaction-properties"
+    },
+    {
+      "id": "msg-value",
+      "name": "msg.value",
+      "signature": "msg.value -> uint256",
+      "module": "Global Variables",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Reports the exact amount of Ether, measured in wei (1 ETH = 10^18 wei), attached to a call to a payable function.",
+      "params": [],
+      "returns": "Unsigned 256-bit integer count of wei sent with the current call.",
+      "example": {
+        "lang": "solidity",
+        "code": "uint256 public totalTips;\nfunction tip() external payable {\n    // Require at least 0.01 ETH (1e16 wei) to accept the tip.\n    require(msg.value >= 0.01 ether, \"Tip too small\");\n    // Add the received wei to the contract's running total.\n    totalTips += msg.value;\n}",
+        "output": "totalTips increases by 10000000000000000 (for 0.01 ETH)"
+      },
+      "gotcha": "Functions that read msg.value must be marked payable, and you must never read msg.value repeatedly inside a batch loop as if each iteration paid separately.",
+      "related": [
+        "msg-sender",
+        "address-balance",
+        "address-call"
+      ],
+      "keywords": [
+        "wei",
+        "ether",
+        "eth",
+        "payable",
+        "payment"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#block-and-transaction-properties"
+    },
+    {
+      "id": "block-timestamp",
+      "name": "block.timestamp",
+      "signature": "block.timestamp -> uint256",
+      "module": "Global Variables",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Provides the current block's Unix timestamp in seconds since 1970, used for auction deadlines, timelocks, and vesting cliffs.",
+      "params": [],
+      "returns": "Unsigned 256-bit integer Unix epoch time in seconds.",
+      "example": {
+        "lang": "solidity",
+        "code": "uint256 public unlockAt;\nconstructor(uint256 waitDays) {\n    // Set a deadline waitDays into the future using Solidity time units.\n    unlockAt = block.timestamp + waitDays * 1 days;\n}\nfunction isUnlocked() external view returns (bool) {\n    // Return true once the current block time reaches unlockAt.\n    return block.timestamp >= unlockAt;\n}",
+        "output": "true (once waitDays have elapsed)"
+      },
+      "gotcha": "Validators have minor leeway over block timestamps, so use block.timestamp for multi-minute schedules and never as a source of randomness.",
+      "related": [
+        "require",
+        "revert"
+      ],
+      "keywords": [
+        "time",
+        "unix",
+        "deadline",
+        "lock",
+        "clock"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#block-and-transaction-properties"
+    },
+    {
+      "id": "require",
+      "name": "require",
+      "signature": "require(bool condition, string memory message)",
+      "module": "Error Handling",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Validates caller inputs or state preconditions and reverts the entire transaction with a message if the condition evaluates to false.",
+      "params": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "description": "Boolean expression that must be true for execution to continue."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "optional": true,
+          "description": "Optional reason string returned in the revert payload."
+        }
+      ],
+      "returns": "void (continues if true, or reverts all state changes if false).",
+      "example": {
+        "lang": "solidity",
+        "code": "function withdraw(uint256 balance, uint256 amount) external pure returns (uint256) {\n    // Stop immediately if the caller asks for more than they hold.\n    require(amount <= balance, \"Insufficient balance\");\n    // Return the remaining balance after the check passes.\n    return balance - amount;\n}",
+        "output": "Reverts with \"Insufficient balance\" when amount > balance"
+      },
+      "gotcha": "Long revert strings increase deployment bytecode and runtime gas; for production contracts, consider custom errors with revert.",
+      "related": [
+        "revert",
+        "assert",
+        "msg-sender"
+      ],
+      "keywords": [
+        "validate",
+        "check",
+        "guard",
+        "error",
+        "precondition"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/control-structures.html#error-handling-assert-require-revert-and-exceptions"
+    },
+    {
+      "id": "revert",
+      "name": "revert",
+      "signature": "revert CustomError(args...)",
+      "module": "Error Handling",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Aborts the current transaction, rolls back all state modifications, and returns a compact 4-byte custom error selector with structured data.",
+      "params": [
+        {
+          "name": "CustomError",
+          "type": "error",
+          "description": "Declared custom error type (or a plain reason string) describing why the call failed."
+        }
+      ],
+      "returns": "Never returns normally; undoes all state writes and refunds unused gas.",
+      "example": {
+        "lang": "solidity",
+        "code": "error InsufficientFunds(uint256 available, uint256 needed);\n\nfunction spend(uint256 available, uint256 needed) external pure returns (uint256) {\n    // Revert with exact diagnostic numbers instead of a long string.\n    if (needed > available) revert InsufficientFunds(available, needed);\n    return available - needed;\n}",
+        "output": "Reverts with InsufficientFunds(50, 80)"
+      },
+      "gotcha": "Even when a transaction reverts, the caller still pays gas for the work performed up to the revert instruction.",
+      "related": [
+        "require",
+        "assert"
+      ],
+      "keywords": [
+        "abort",
+        "rollback",
+        "custom error",
+        "throw",
+        "undo"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/control-structures.html#error-handling-assert-require-revert-and-exceptions"
+    },
+    {
+      "id": "assert",
+      "name": "assert",
+      "signature": "assert(bool condition)",
+      "module": "Error Handling",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Checks an internal contract invariant that should never fail under valid logic, emitting a Panic(0x01) error if a bug breaks it.",
+      "params": [
+        {
+          "name": "condition",
+          "type": "bool",
+          "description": "Invariant expression that must always hold true."
+        }
+      ],
+      "returns": "void (continues when true; triggers Panic(uint256) with code 0x01 when false).",
+      "example": {
+        "lang": "solidity",
+        "code": "function splitEvenly(uint256 total) external pure returns (uint256 half) {\n    // Compute half of total using integer division.\n    half = total / 2;\n    // Verify the invariant that twice the half never exceeds total.\n    assert(half * 2 <= total);\n}",
+        "output": "half = 5 (for total = 11; invariant holds)"
+      },
+      "gotcha": "Use require or revert for user input validation, and reserve assert strictly for internal invariants that formal verifiers and fuzzers check.",
+      "related": [
+        "require",
+        "revert"
+      ],
+      "keywords": [
+        "invariant",
+        "panic",
+        "verify",
+        "bug",
+        "audit"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/control-structures.html#error-handling-assert-require-revert-and-exceptions"
+    },
+    {
+      "id": "emit",
+      "name": "emit",
+      "signature": "emit EventName(arg1, arg2, ...)",
+      "module": "Events and Logs",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a structured event record into the Ethereum transaction receipt logs so frontends, wallets, and indexers can track on-chain activity cheaply.",
+      "params": [
+        {
+          "name": "EventName",
+          "type": "event",
+          "description": "Declared event signature with up to three indexed parameters for fast filtering."
+        }
+      ],
+      "returns": "Appends a log entry to the transaction receipt; contracts themselves cannot read past logs.",
+      "example": {
+        "lang": "solidity",
+        "code": "event Transfer(address indexed from, address indexed to, uint256 value);\n\nfunction logTransfer(address to, uint256 value) external {\n    // Record the transfer in transaction logs for off-chain listeners.\n    emit Transfer(msg.sender, to, value);\n}",
+        "output": "Log Transfer(from=0xAlice, to=0xBob, value=250)"
+      },
+      "gotcha": "Smart contracts cannot read emitted events back on-chain; store any value your contract needs later in a state variable.",
+      "related": [
+        "msg-sender",
+        "msg-value"
+      ],
+      "keywords": [
+        "event",
+        "log",
+        "indexed",
+        "receipt",
+        "notify"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/contracts.html#events"
+    },
+    {
+      "id": "keccak256",
+      "name": "keccak256",
+      "signature": "keccak256(bytes memory data) -> bytes32",
+      "module": "Crypto Built-ins",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Computes the deterministic 32-byte Keccak-256 cryptographic hash of a byte array, used for content IDs, Merkle proofs, and comparing strings.",
+      "params": [
+        {
+          "name": "data",
+          "type": "bytes memory",
+          "description": "Input bytes, typically created with abi.encode or bytes(text)."
+        }
+      ],
+      "returns": "A fixed-size bytes32 digest uniquely fingerprinting the input bytes.",
+      "example": {
+        "lang": "solidity",
+        "code": "function sameText(string calldata a, string calldata b) external pure returns (bool) {\n    // Solidity cannot compare strings directly with ==, so hash their UTF-8 bytes.\n    return keccak256(bytes(a)) == keccak256(bytes(b));\n}",
+        "output": "true (for \"mint\" and \"mint\")"
+      },
+      "gotcha": "Solidity's keccak256 uses the original Keccak-256 padding used by Ethereum, which differs from NIST SHA3-256.",
+      "related": [
+        "abi-encode",
+        "abi-encode-packed",
+        "ecrecover"
+      ],
+      "keywords": [
+        "hash",
+        "digest",
+        "sha3",
+        "compare string",
+        "bytes32"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions"
+    },
+    {
+      "id": "abi-encode",
+      "name": "abi.encode",
+      "signature": "abi.encode(...) -> bytes memory",
+      "module": "ABI Encoding",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Serializes one or more Solidity values into standard 32-byte-padded ABI bytes that can be decoded later or hashed without boundary collisions.",
+      "params": [
+        {
+          "name": "args",
+          "type": "any...",
+          "description": "One or more typed values to serialize according to the Ethereum ABI specification."
+        }
+      ],
+      "returns": "A dynamically sized bytes memory array containing the padded ABI encoding.",
+      "example": {
+        "lang": "solidity",
+        "code": "function makeOrderKey(address user, string calldata symbol) external pure returns (bytes32) {\n    // Safely ABI-encode dynamic fields before hashing to avoid collisions.\n    bytes memory payload = abi.encode(user, symbol);\n    return keccak256(payload);\n}",
+        "output": "0x... (unique 32-byte order hash)"
+      },
+      "gotcha": "Always prefer abi.encode over abi.encodePacked when hashing two or more dynamic types like strings or arrays to prevent hash-collision exploits.",
+      "related": [
+        "abi-encode-packed",
+        "abi-decode",
+        "keccak256"
+      ],
+      "keywords": [
+        "serialize",
+        "encode",
+        "bytes",
+        "hash",
+        "abi"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#abi-encoding-and-decoding-functions"
+    },
+    {
+      "id": "abi-encode-packed",
+      "name": "abi.encodePacked",
+      "signature": "abi.encodePacked(...) -> bytes memory",
+      "module": "ABI Encoding",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Packs arguments tightly into a byte array without 32-byte padding, useful for compact byte formatting and combining short strings.",
+      "params": [
+        {
+          "name": "args",
+          "type": "any...",
+          "description": "Values to concatenate tightly without ABI length prefixes or padding."
+        }
+      ],
+      "returns": "A compact bytes memory buffer containing the concatenated raw representations.",
+      "example": {
+        "lang": "solidity",
+        "code": "function joinTag(string calldata prefix, string calldata code) external pure returns (string memory) {\n    // Concatenate prefix, a dash, and code with no extra padding bytes.\n    return string(abi.encodePacked(prefix, \"-\", code));\n}",
+        "output": "\"NFT-42\""
+      },
+      "gotcha": "abi.encodePacked(\"a\", \"bc\") and abi.encodePacked(\"ab\", \"c\") produce identical bytes; never pass multiple dynamic arguments into keccak256(abi.encodePacked(...)).",
+      "related": [
+        "abi-encode",
+        "keccak256"
+      ],
+      "keywords": [
+        "concat",
+        "pack",
+        "string",
+        "bytes",
+        "compact"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#abi-encoding-and-decoding-functions"
+    },
+    {
+      "id": "abi-decode",
+      "name": "abi.decode",
+      "signature": "abi.decode(bytes memory encodedData, (Type1, Type2, ...))",
+      "module": "ABI Encoding",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Unpacks an ABI-encoded byte buffer back into strongly typed Solidity values, commonly used when reading return data from low-level calls.",
+      "params": [
+        {
+          "name": "encodedData",
+          "type": "bytes memory",
+          "description": "ABI-encoded bytes produced by abi.encode or returned by a contract call."
+        },
+        {
+          "name": "types",
+          "type": "tuple of types",
+          "description": "Expected Solidity types in the exact order they were encoded."
+        }
+      ],
+      "returns": "The decoded value or tuple matching the listed types; reverts if the bytes are malformed.",
+      "example": {
+        "lang": "solidity",
+        "code": "function roundTrip() external pure returns (uint256 id, bool active) {\n    // Encode a uint256 and a bool into standard ABI bytes.\n    bytes memory raw = abi.encode(uint256(7), true);\n    // Decode the raw bytes back into typed local variables.\n    (id, active) = abi.decode(raw, (uint256, bool));\n}",
+        "output": "id = 7, active = true"
+      },
+      "gotcha": "abi.decode only works on standard abi.encode output; it cannot decode tightly packed abi.encodePacked bytes.",
+      "related": [
+        "abi-encode",
+        "address-call"
+      ],
+      "keywords": [
+        "decode",
+        "parse",
+        "deserialize",
+        "calldata",
+        "bytes"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#abi-encoding-and-decoding-functions"
+    },
+    {
+      "id": "address-call",
+      "name": "address.call",
+      "signature": "addr.call{value: amount}(bytes memory data) -> (bool success, bytes memory returnData)",
+      "module": "Address Members",
+      "category": "async",
+      "level": "advanced",
+      "summary": "Sends Ether or invokes another smart contract with custom calldata, returning a boolean success flag and raw return bytes instead of auto-reverting.",
+      "params": [
+        {
+          "name": "value",
+          "type": "uint256",
+          "optional": true,
+          "description": "Amount of wei to forward with the external call."
+        },
+        {
+          "name": "data",
+          "type": "bytes memory",
+          "description": "Encoded function call payload, or \"\" for a plain Ether transfer."
+        }
+      ],
+      "returns": "A tuple (bool ok, bytes memory data) reporting whether the target succeeded and any bytes it returned.",
+      "example": {
+        "lang": "solidity",
+        "code": "function sendEth(address payable recipient, uint256 amount) external {\n    // Forward Ether using the recommended low-level call pattern.\n    (bool ok, ) = recipient.call{value: amount}(\"\");\n    // Always check the boolean return flag because call does not revert automatically.\n    require(ok, \"ETH transfer failed\");\n}",
+        "output": "Transfers amount wei to recipient and returns ok = true"
+      },
+      "gotcha": "Follow Checks-Effects-Interactions (update balances BEFORE calling address.call) to prevent reentrancy attacks when calling untrusted addresses.",
+      "related": [
+        "require",
+        "address-balance",
+        "abi-decode"
+      ],
+      "keywords": [
+        "send",
+        "transfer",
+        "ether",
+        "reentrancy",
+        "external call"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/types.html#members-of-addresses"
+    },
+    {
+      "id": "address-balance",
+      "name": "address.balance",
+      "signature": "addr.balance -> uint256",
+      "module": "Address Members",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Reads the current Ether balance in wei held by any externally owned account or smart contract, including address(this).",
+      "params": [],
+      "returns": "Unsigned 256-bit integer balance of the address in wei.",
+      "example": {
+        "lang": "solidity",
+        "code": "function vaultBalance() external view returns (uint256) {\n    // Cast 'this' to address to query how much wei the contract holds.\n    return address(this).balance;\n}",
+        "output": "1000000000000000000 (for a contract holding 1 ETH)"
+      },
+      "gotcha": "Never rely on strict equality checks like address(this).balance == expected; Ether can be forced into a contract via selfdestruct or block rewards.",
+      "related": [
+        "msg-value",
+        "address-call",
+        "emit"
+      ],
+      "keywords": [
+        "balance",
+        "wei",
+        "eth",
+        "this",
+        "account"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/types.html#members-of-addresses"
+    },
+    {
+      "id": "array-push",
+      "name": "array.push",
+      "signature": "storageArray.push(value)",
+      "module": "Storage Arrays",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends a new element to the end of a dynamic storage array and increments its length by one, or adds a zero-initialized element when called with no arguments.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "optional": true,
+          "description": "Element to append; if omitted, returns a storage reference to a newly zeroed slot."
+        }
+      ],
+      "returns": "Nothing when passed a value; returns a storage reference to the new element when called with no arguments.",
+      "example": {
+        "lang": "solidity",
+        "code": "uint256[] public scores;\n\nfunction addScore(uint256 score) external returns (uint256 count) {\n    // Append the new score to persistent contract storage.\n    scores.push(score);\n    // Return the updated total number of stored scores.\n    return scores.length;\n}",
+        "output": "count = 1 (scores = [95])"
+      },
+      "gotcha": "push() and pop() only work on dynamic storage arrays, not memory arrays—memory arrays must be allocated with a fixed size via new T[](len).",
+      "related": [
+        "emit",
+        "require"
+      ],
+      "keywords": [
+        "array",
+        "append",
+        "list",
+        "storage",
+        "length"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/types.html#arrays"
+    },
+    {
+      "id": "ecrecover",
+      "name": "ecrecover",
+      "signature": "ecrecover(bytes32 hash, uint8 v, bytes32 r, bytes32 s) -> address",
+      "module": "Crypto Built-ins",
+      "category": "core",
+      "level": "advanced",
+      "summary": "Recovers the Ethereum address that signed a 32-byte message hash using its secp256k1 ECDSA signature components (v, r, s).",
+      "params": [
+        {
+          "name": "hash",
+          "type": "bytes32",
+          "description": "32-byte digest that was signed (typically prefixed with EIP-191 or EIP-712 domain data)."
+        },
+        {
+          "name": "v",
+          "type": "uint8",
+          "description": "Recovery identifier (27 or 28)."
+        },
+        {
+          "name": "r",
+          "type": "bytes32",
+          "description": "First 32 bytes of the ECDSA signature."
+        },
+        {
+          "name": "s",
+          "type": "bytes32",
+          "description": "Second 32 bytes of the ECDSA signature."
+        }
+      ],
+      "returns": "The recovered signer address, or address(0) if the signature is invalid.",
+      "example": {
+        "lang": "solidity",
+        "code": "function verifySigner(bytes32 digest, uint8 v, bytes32 r, bytes32 s, address expected) external pure returns (bool) {\n    // Recover the signer from the digest and signature fields.\n    address signer = ecrecover(digest, v, r, s);\n    // Reject address(0) explicitly so invalid signatures never match an unset address.\n    return signer != address(0) && signer == expected;\n}",
+        "output": "true (when signed by expected)"
+      },
+      "gotcha": "ecrecover returns address(0) on malformed input and accepts malleable upper-half s values; in production use OpenZeppelin's ECDSA.recover wrapper.",
+      "related": [
+        "keccak256",
+        "abi-encode",
+        "require"
+      ],
+      "keywords": [
+        "signature",
+        "ecdsa",
+        "verify",
+        "signer",
+        "eip712"
+      ],
+      "docUrl": "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions"
+    }
+  ]
+}

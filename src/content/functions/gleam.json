@@ -1,0 +1,338 @@
+{
+  "langId": "gleam",
+  "langName": "Gleam",
+  "shikiLang": "gleam",
+  "officialDocsName": "Gleam standard library on HexDocs",
+  "officialDocsUrl": "https://hexdocs.pm/gleam_stdlib/",
+  "beginnerNote": "Each example is a complete module. In a Gleam project with gleam_stdlib, replace the contents of the project's main module with one example and run gleam run. The |> pipe feeds the previous value into the first open argument of the next call.",
+  "walkthrough": {
+    "title": "Print a kit’s parts label",
+    "subtitle": "A kit list came from a text field. Separate the names, clean the spaces around each one and reassemble them as a label.",
+    "code": "import gleam/io\nimport gleam/list\nimport gleam/string\n\npub fn main() {\n  // A comma marks the boundary between two part names.\n  let parts = string.split(\" pin , wire, cap \", \",\")\n  // Run trim on each individual name.\n  let clean = list.map(parts, string.trim)\n  // Only the new separator should leave spaces in the finished label.\n  io.println(string.join(clean, \" + \"))\n}",
+    "output": "pin + wire + cap",
+    "fnIds": [
+      "string-split",
+      "list-map",
+      "string-trim",
+      "string-join",
+      "io-println"
+    ]
+  },
+  "functions": [
+    {
+      "id": "io-println",
+      "name": "io.println",
+      "signature": "io.println(String) -> Nil",
+      "module": "gleam/io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a string to standard output and moves the cursor to the next line.",
+      "returns": "Nil after the line is written.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\n\npub fn main() {\n  // Store the port name separately from the message.\n  let port = \"A1\"\n  // Join the label and name with the string concatenation operator.\n  io.println(\"Port \" <> port)\n}",
+        "output": "Port A1"
+      },
+      "related": [
+        "int-to-string",
+        "string-join"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/io.html#println"
+    },
+    {
+      "id": "string-trim",
+      "name": "string.trim",
+      "signature": "string.trim(String) -> String",
+      "module": "gleam/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from both ends of a string while preserving spaces between words.",
+      "returns": "The string with its surrounding whitespace removed.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/string\n\npub fn main() {\n  // A pasted room label has stray spaces at both ends.\n  let room = \"  North Lab  \"\n  // Brackets show exactly where the cleaned label begins and ends.\n  io.println(\"[\" <> string.trim(room) <> \"]\")\n}",
+        "output": "[North Lab]"
+      },
+      "related": [
+        "string-split",
+        "list-map"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/string.html#trim"
+    },
+    {
+      "id": "string-split",
+      "name": "string.split",
+      "signature": "string.split(String, String) -> List(String)",
+      "module": "gleam/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Breaks text wherever a separator occurs, giving you a list you can process one piece at a time.",
+      "returns": "A list of the text fragments in their original order.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/string\n\npub fn main() {\n  // One line stores three device names separated by pipes.\n  let devices = string.split(\"fan|lamp|bell\", \"|\")\n  // Rejoin the extracted names with spaces for display.\n  io.println(string.join(devices, \" \"))\n}",
+        "output": "fan lamp bell"
+      },
+      "related": [
+        "string-join",
+        "string-trim"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/string.html#split"
+    },
+    {
+      "id": "string-join",
+      "name": "string.join",
+      "signature": "string.join(List(String), String) -> String",
+      "module": "gleam/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Builds one string from a list of labels, inserting a separator between successive labels.",
+      "returns": "A String, empty when the input list is empty.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/string\n\npub fn main() {\n  // Store the rack and shelf as separate labels.\n  let path = [\"rack\", \"shelf\", \"bin\"]\n  // Draw the path without a trailing slash.\n  io.println(string.join(path, \"/\"))\n}",
+        "output": "rack/shelf/bin"
+      },
+      "related": [
+        "string-split",
+        "io-println"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/string.html#join"
+    },
+    {
+      "id": "string-length",
+      "name": "string.length",
+      "signature": "string.length(String) -> Int",
+      "module": "gleam/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Counts grapheme clusters, the text units a reader usually sees as individual characters.",
+      "returns": "An Int count of grapheme clusters.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\nimport gleam/string\n\npub fn main() {\n  // The accented letter is one visible character.\n  let label = \"café\"\n  // Turn the count into printable text.\n  io.println(int.to_string(string.length(label)))\n}",
+        "output": "4"
+      },
+      "gotcha": "A byte count can be larger than the grapheme count for the same text.",
+      "related": [
+        "int-to-string"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/string.html#length"
+    },
+    {
+      "id": "int-parse",
+      "name": "int.parse",
+      "signature": "int.parse(String) -> Result(Int, Nil)",
+      "module": "gleam/int",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Reads an integer from text and gives you a result you can inspect before doing arithmetic.",
+      "returns": "Ok(number) for a valid integer or Error(Nil) on a parse failure.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\n\npub fn main() {\n  // The label includes a unit, so the whole text cannot be an integer.\n  let reading = int.parse(\"8V\")\n  // Match both possible outcomes to produce a message.\n  case reading {\n    Ok(n) -> io.println(int.to_string(n))\n    Error(_) -> io.println(\"Expected a whole number\")\n  }\n}",
+        "output": "Expected a whole number"
+      },
+      "related": [
+        "result-unwrap",
+        "result-map"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/int.html#parse"
+    },
+    {
+      "id": "int-to-string",
+      "name": "int.to_string",
+      "signature": "int.to_string(Int) -> String",
+      "module": "gleam/int",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts an integer to decimal text so it can become part of a message or a label.",
+      "returns": "A String containing the base-ten representation.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\n\npub fn main() {\n  // A negative reading needs its minus sign.\n  let temperature = -4\n  // Convert the number before adding the unit.\n  io.println(int.to_string(temperature) <> \" C\")\n}",
+        "output": "-4 C"
+      },
+      "related": [
+        "int-parse",
+        "io-println"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/int.html#to_string"
+    },
+    {
+      "id": "int-sum",
+      "name": "int.sum",
+      "signature": "int.sum(List(Int)) -> Int",
+      "module": "gleam/int",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds the integer entries of a list, which makes it convenient to combine several counts.",
+      "returns": "The total as an Int, or zero for an empty list.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\n\npub fn main() {\n  // Each entry is the number of screws in one tray.\n  let stock = [3, 0, 8]\n  // Print the total number of screws.\n  io.println(int.to_string(int.sum(stock)))\n}",
+        "output": "11"
+      },
+      "related": [
+        "list-fold",
+        "list-filter"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/int.html#sum"
+    },
+    {
+      "id": "list-map",
+      "name": "list.map",
+      "signature": "list.map(List(a), fn(a) -> b) -> List(b)",
+      "module": "gleam/list",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Runs a function on each list item and keeps every result at the corresponding position.",
+      "returns": "A list with one transformed item per input item.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\nimport gleam/list\nimport gleam/string\n\npub fn main() {\n  // Pin numbers need text labels for a wiring diagram.\n  let pins = [2, 4, 8]\n  // Convert each number, then print the labels in order.\n  let labels = list.map(pins, int.to_string)\n  io.println(string.join(labels, \", \"))\n}",
+        "output": "2, 4, 8"
+      },
+      "related": [
+        "list-filter",
+        "string-join"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/list.html#map"
+    },
+    {
+      "id": "list-filter",
+      "name": "list.filter",
+      "signature": "list.filter(List(a), fn(a) -> Bool) -> List(a)",
+      "module": "gleam/list",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Keeps the items that pass a test, retaining their relative order and any repeated matches.",
+      "returns": "A list of the items whose test returned True.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/list\nimport gleam/string\n\npub fn main() {\n  // Skip the overnight entries marked as closed.\n  let shifts = [\"open\", \"closed\", \"open\"]\n  // Keep each matching entry, even when the text repeats.\n  let active = list.filter(shifts, fn(s) { s == \"open\" })\n  io.println(string.join(active, \", \"))\n}",
+        "output": "open, open"
+      },
+      "related": [
+        "list-map",
+        "list-first"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/list.html#filter"
+    },
+    {
+      "id": "list-first",
+      "name": "list.first",
+      "signature": "list.first(List(a)) -> Result(a, Nil)",
+      "module": "gleam/list",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Looks up the first item while giving the caller a way to handle a list with no items.",
+      "returns": "Ok(item) if the list has a first item, or Error(Nil) for an empty list.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/list\nimport gleam/result\n\npub fn main() {\n  // Orders are queued in arrival order.\n  let orders = [\"ticket 14\", \"ticket 15\"]\n  // Use a fallback label if the queue has no first item.\n  io.println(result.unwrap(list.first(orders), \"idle\"))\n}",
+        "output": "ticket 14"
+      },
+      "related": [
+        "result-unwrap",
+        "list-reverse"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/list.html#first"
+    },
+    {
+      "id": "list-reverse",
+      "name": "list.reverse",
+      "signature": "list.reverse(List(a)) -> List(a)",
+      "module": "gleam/list",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Builds a list in the opposite order so the last item becomes the first item.",
+      "returns": "The same items in reverse order.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/list\nimport gleam/string\n\npub fn main() {\n  // The outbound route lists the stops from home to work.\n  let outbound = [\"home\", \"mill\", \"lab\"]\n  // Read the stops in the direction of the return trip.\n  io.println(string.join(list.reverse(outbound), \" to \"))\n}",
+        "output": "lab to mill to home"
+      },
+      "related": [
+        "list-first",
+        "string-join"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/list.html#reverse"
+    },
+    {
+      "id": "list-fold",
+      "name": "list.fold",
+      "signature": "list.fold(List(a), b, fn(b, a) -> b) -> b",
+      "module": "gleam/list",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Visits items from the front and carries an updated value from each step into the next one.",
+      "params": [
+        {
+          "name": "list",
+          "description": "Items to visit in order."
+        },
+        {
+          "name": "initial",
+          "description": "The accumulator before any items have been read."
+        },
+        {
+          "name": "callback",
+          "description": "Receives the accumulator first and the current list item second."
+        }
+      ],
+      "returns": "The final accumulator, or the initial value when the list is empty.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\nimport gleam/list\n\npub fn main() {\n  // Start with a roll of twenty labels.\n  let used = [4, 3, 2]\n  // Deduct each batch from the remaining stock.\n  let left = list.fold(used, 20, fn(stock, batch) { stock - batch })\n  io.println(int.to_string(left))\n}",
+        "output": "11"
+      },
+      "related": [
+        "int-sum",
+        "list-map"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/list.html#fold"
+    },
+    {
+      "id": "result-unwrap",
+      "name": "result.unwrap",
+      "signature": "result.unwrap(Result(a, e), a) -> a",
+      "module": "gleam/result",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Takes the value from a successful result or uses a fallback when a call returned an error.",
+      "returns": "The value inside Ok, or the supplied fallback.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/io\nimport gleam/list\nimport gleam/result\n\npub fn main() {\n  // The tray has no label to read.\n  let label = list.first([])\n  // Give the empty tray a printable name.\n  io.println(result.unwrap(label, \"unlabelled\"))\n}",
+        "output": "unlabelled"
+      },
+      "gotcha": "The fallback replaces the error details. Use a case expression when those details matter.",
+      "related": [
+        "list-first",
+        "int-parse"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/result.html#unwrap"
+    },
+    {
+      "id": "result-map",
+      "name": "result.map",
+      "signature": "result.map(Result(a, e), fn(a) -> b) -> Result(b, e)",
+      "module": "gleam/result",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Transforms the value inside Ok while letting an Error continue through the same calculation.",
+      "returns": "Ok containing the transformed value, or the original Error.",
+      "example": {
+        "lang": "gleam",
+        "code": "import gleam/int\nimport gleam/io\nimport gleam/result\n\npub fn main() {\n  // Read the carton count from the label.\n  let cartons = int.parse(\"3\")\n  // A successful count becomes a bottle count, with six bottles per carton.\n  let bottles = result.map(cartons, fn(n) { n * 6 })\n  io.println(int.to_string(result.unwrap(bottles, 0)))\n}",
+        "output": "18"
+      },
+      "related": [
+        "int-parse",
+        "result-unwrap"
+      ],
+      "docUrl": "https://hexdocs.pm/gleam_stdlib/gleam/result.html#map"
+    }
+  ]
+}

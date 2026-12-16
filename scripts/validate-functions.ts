@@ -88,7 +88,7 @@ function checkParams(value: unknown, path: string) {
   value.forEach((param: unknown, i) => {
     const where = `${path}[${i}]`
     if (!object(param, where)) return
-    textFields(param, where, ['name', 'description'], ['type'])
+    textFields(param, where, ['name', 'description'], ['type', 'default'])
     if ('optional' in param && typeof param.optional !== 'boolean') issues.push(`${where}.optional: expected a boolean`)
   })
 }

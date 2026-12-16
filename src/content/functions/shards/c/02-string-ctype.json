@@ -1,0 +1,1078 @@
+[
+  {
+    "id": "strlen",
+    "name": "strlen",
+    "signature": "size_t strlen(const char *str)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Counts the number of characters in a null-terminated string, not including the final '\\0' byte.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Pointer to a null-terminated string."
+      }
+    ],
+    "returns": "The length of the string in bytes as a size_t.",
+    "example": {
+      "lang": "c",
+      "code": "// Define a null-terminated string.\nconst char *word = \"tracewise\";\n// Measure its length (excluding '\\0').\nsize_t len = strlen(word);\n// Print the character count.\nprintf(\"Length: %zu\\n\", len);",
+      "output": "Length: 9"
+    },
+    "gotcha": "strlen scans until it hits '\\0', so passing an uninitialized or non-terminated char array causes undefined behavior.",
+    "related": ["strnlen", "strcpy", "strcmp"],
+    "keywords": ["length", "size", "string", "count"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strlen"
+  },
+  {
+    "id": "strnlen",
+    "name": "strnlen",
+    "signature": "size_t strnlen(const char *str, size_t maxlen)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Counts characters in a string up to a specified maximum limit, preventing reads past buffer bounds.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Pointer to the character buffer to measure."
+      },
+      {
+        "name": "maxlen",
+        "type": "size_t",
+        "description": "Maximum number of bytes to inspect."
+      }
+    ],
+    "returns": "The string length if less than maxlen, otherwise maxlen.",
+    "example": {
+      "lang": "c",
+      "code": "// Create a string longer than the limit we want to check.\nconst char *text = \"hello world\";\n// Measure at most 5 characters.\nsize_t n = strnlen(text, 5);\n// Print the bounded length.\nprintf(\"Bounded len: %zu\\n\", n);",
+      "output": "Bounded len: 5"
+    },
+    "gotcha": "strnlen is a POSIX/C11 Annex K (strnlen_s) extension and may require _POSIX_C_SOURCE >= 200809L on strict C flags.",
+    "related": ["strlen", "strncpy", "strncmp"],
+    "keywords": ["length", "bounded", "safe", "string"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strlen"
+  },
+  {
+    "id": "strcpy",
+    "name": "strcpy",
+    "signature": "char *strcpy(char *dest, const char *src)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Copies a null-terminated string from source to destination, including the trailing '\\0' character.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "char *",
+        "description": "Destination buffer large enough to hold src plus its null terminator."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Null-terminated source string to copy."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate a destination buffer with enough room.\nchar copy[16];\n// Copy \"Ada\" into copy.\nstrcpy(copy, \"Ada\");\n// Print the copied string.\nprintf(\"%s\\n\", copy);",
+      "output": "Ada"
+    },
+    "gotcha": "strcpy performs no bounds checking and overflows dest if src is too long; prefer snprintf or bounded copies.",
+    "related": ["strncpy", "memcpy", "strcat", "snprintf"],
+    "keywords": ["copy", "string", "buffer"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strcpy"
+  },
+  {
+    "id": "strncpy",
+    "name": "strncpy",
+    "signature": "char *strncpy(char *dest, const char *src, size_t count)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Copies up to count characters from src to dest, padding remaining bytes with '\\0' if src is shorter.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "char *",
+        "description": "Destination character array."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Source string to copy from."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Exact number of bytes to write into dest."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate a 6-byte destination buffer.\nchar buf[6];\n// Copy at most 5 characters and manually null-terminate.\nstrncpy(buf, \"programming\", 5);\nbuf[5] = '\\0';\n// Print the truncated string.\nprintf(\"%s\\n\", buf);",
+      "output": "progr"
+    },
+    "gotcha": "If src has length >= count, strncpy does NOT add a null terminator; always set dest[count - 1] = '\\0' yourself.",
+    "related": ["strcpy", "snprintf", "memcpy"],
+    "keywords": ["copy", "bounded", "truncate", "string"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strncpy"
+  },
+  {
+    "id": "strcat",
+    "name": "strcat",
+    "signature": "char *strcat(char *dest, const char *src)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a copy of the source string onto the end of an existing null-terminated destination string.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "char *",
+        "description": "Destination buffer containing an initial string and enough spare space for src."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Null-terminated string to append."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Start with a buffer that has extra room after \"Hello, \".\nchar greeting[32] = \"Hello, \";\n// Append \"World!\" to the end.\nstrcat(greeting, \"World!\");\n// Print the combined string.\nprintf(\"%s\\n\", greeting);",
+      "output": "Hello, World!"
+    },
+    "gotcha": "dest must already be null-terminated and have enough capacity for both strings plus '\\0', or memory will be corrupted.",
+    "related": ["strncat", "strcpy", "snprintf"],
+    "keywords": ["append", "concatenate", "join", "string"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strcat"
+  },
+  {
+    "id": "strncat",
+    "name": "strncat",
+    "signature": "char *strncat(char *dest, const char *src, size_t count)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Appends at most count characters from src onto the end of dest and always adds a null terminator.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "char *",
+        "description": "Null-terminated destination string with room for up to count more chars plus '\\0'."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Source string to append from."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Maximum number of characters to append from src."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Initialize a buffer with \"C \" and space to spare.\nchar buf[16] = \"C \";\n// Append only the first 4 characters of \"language\".\nstrncat(buf, \"language\", 4);\n// Print the result.\nprintf(\"%s\\n\", buf);",
+      "output": "C lang"
+    },
+    "gotcha": "The count parameter is the max characters to copy from src, NOT the total size of dest.",
+    "related": ["strcat", "strncpy", "strlen"],
+    "keywords": ["append", "concatenate", "bounded", "string"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strncat"
+  },
+  {
+    "id": "strcmp",
+    "name": "strcmp",
+    "signature": "int strcmp(const char *lhs, const char *rhs)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Compares two null-terminated strings lexicographically and returns 0 when they are identical.",
+    "params": [
+      {
+        "name": "lhs",
+        "type": "const char *",
+        "description": "First null-terminated string to compare."
+      },
+      {
+        "name": "rhs",
+        "type": "const char *",
+        "description": "Second null-terminated string to compare."
+      }
+    ],
+    "returns": "0 if equal, negative if lhs < rhs, or positive if lhs > rhs.",
+    "example": {
+      "lang": "c",
+      "code": "// Compare two strings for equality.\nconst char *a = \"apple\";\nconst char *b = \"apple\";\n// strcmp returns 0 when both strings match.\nif (strcmp(a, b) == 0) {\n  puts(\"Strings match\");\n}",
+      "output": "Strings match"
+    },
+    "gotcha": "Using == on two char * pointers compares memory addresses, not text; always use strcmp(a, b) == 0.",
+    "related": ["strncmp", "strcoll", "memcmp"],
+    "keywords": ["compare", "equal", "sort", "lexicographical"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strcmp"
+  },
+  {
+    "id": "strncmp",
+    "name": "strncmp",
+    "signature": "int strncmp(const char *lhs, const char *rhs, size_t count)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Compares at most the first count characters of two strings, useful for checking prefixes.",
+    "params": [
+      {
+        "name": "lhs",
+        "type": "const char *",
+        "description": "First string to compare."
+      },
+      {
+        "name": "rhs",
+        "type": "const char *",
+        "description": "Second string to compare."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Maximum number of characters to compare."
+      }
+    ],
+    "returns": "0 if the first count characters match, negative if lhs < rhs, or positive if lhs > rhs.",
+    "example": {
+      "lang": "c",
+      "code": "// Check whether a URL starts with \"https\".\nconst char *url = \"https://example.com\";\n// Compare only the first 5 characters.\nif (strncmp(url, \"https\", 5) == 0) {\n  puts(\"Secure URL\");\n}",
+      "output": "Secure URL"
+    },
+    "gotcha": "strncmp stops early if a '\\0' is reached before count characters.",
+    "related": ["strcmp", "memcmp", "strstr"],
+    "keywords": ["compare", "prefix", "bounded", "string"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strncmp"
+  },
+  {
+    "id": "strcoll",
+    "name": "strcoll",
+    "signature": "int strcoll(const char *lhs, const char *rhs)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Compares two null-terminated strings according to the current C locale's collation rules.",
+    "params": [
+      {
+        "name": "lhs",
+        "type": "const char *",
+        "description": "First null-terminated string."
+      },
+      {
+        "name": "rhs",
+        "type": "const char *",
+        "description": "Second null-terminated string."
+      }
+    ],
+    "returns": "0 if equivalent in the current locale, negative if lhs < rhs, or positive if lhs > rhs.",
+    "example": {
+      "lang": "c",
+      "code": "// Compare two words using the active locale's sort order.\nint cmp = strcoll(\"alpha\", \"beta\");\n// Negative means \"alpha\" sorts before \"beta\".\nprintf(\"alpha < beta: %s\\n\", cmp < 0 ? \"yes\" : \"no\");",
+      "output": "alpha < beta: yes"
+    },
+    "gotcha": "In the default \"C\" locale strcoll behaves like strcmp; call setlocale(LC_COLLATE, \"\") to use the user's locale.",
+    "related": ["strcmp", "strncmp"],
+    "keywords": ["locale", "collate", "sort", "compare"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strcoll"
+  },
+  {
+    "id": "strchr",
+    "name": "strchr",
+    "signature": "char *strchr(const char *str, int ch)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the first occurrence of a given character in a null-terminated string and returns a pointer to it.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to search."
+      },
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to search for (converted to char)."
+      }
+    ],
+    "returns": "Pointer to the first matching character in str, or NULL if not found.",
+    "example": {
+      "lang": "c",
+      "code": "// Search for '@' inside an email address.\nconst char *email = \"ada@example.com\";\nconst char *at = strchr(email, '@');\n// Print the domain part starting at '@'.\nif (at != NULL) {\n  printf(\"Domain: %s\\n\", at + 1);\n}",
+      "output": "Domain: example.com"
+    },
+    "gotcha": "Passing '\\0' as ch succeeds and returns a pointer to the string's null terminator.",
+    "related": ["strrchr", "strstr", "memchr"],
+    "keywords": ["find", "search", "character", "index"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strchr"
+  },
+  {
+    "id": "strrchr",
+    "name": "strrchr",
+    "signature": "char *strrchr(const char *str, int ch)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the last occurrence of a character in a null-terminated string, searching from the end.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to search."
+      },
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to locate (converted to char)."
+      }
+    ],
+    "returns": "Pointer to the last matching character in str, or NULL if not found.",
+    "example": {
+      "lang": "c",
+      "code": "// Extract the filename from a path by finding the last '/'.\nconst char *path = \"/usr/local/bin/cc\";\nconst char *slash = strrchr(path, '/');\n// Print everything after the last slash.\nif (slash != NULL) {\n  printf(\"File: %s\\n\", slash + 1);\n}",
+      "output": "File: cc"
+    },
+    "gotcha": "Always check for NULL before adding 1 to the returned pointer, or you will dereference near address 0.",
+    "related": ["strchr", "strstr", "strpbrk"],
+    "keywords": ["last", "reverse", "search", "path", "extension"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strrchr"
+  },
+  {
+    "id": "strstr",
+    "name": "strstr",
+    "signature": "char *strstr(const char *str, const char *substr)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Searches for the first occurrence of a substring inside another string and returns a pointer to it.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated haystack string to search within."
+      },
+      {
+        "name": "substr",
+        "type": "const char *",
+        "description": "Null-terminated needle substring to find."
+      }
+    ],
+    "returns": "Pointer to the start of the first match in str, or NULL if substr is not present.",
+    "example": {
+      "lang": "c",
+      "code": "// Search for \"wise\" inside \"tracewise\".\nconst char *text = \"tracewise\";\nconst char *hit = strstr(text, \"wise\");\n// Print the matched suffix if found.\nif (hit != NULL) {\n  printf(\"Found: %s\\n\", hit);\n}",
+      "output": "Found: wise"
+    },
+    "gotcha": "If substr is an empty string \"\", strstr returns str itself.",
+    "related": ["strchr", "strpbrk", "strcmp"],
+    "keywords": ["substring", "find", "contains", "search"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strstr"
+  },
+  {
+    "id": "strspn",
+    "name": "strspn",
+    "signature": "size_t strspn(const char *dest, const char *src)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns the length of the initial prefix of dest that consists entirely of characters from src.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "const char *",
+        "description": "Null-terminated string to scan from the beginning."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Null-terminated string containing the set of allowed characters."
+      }
+    ],
+    "returns": "Number of leading characters in dest that all belong to src.",
+    "example": {
+      "lang": "c",
+      "code": "// Count how many leading digits appear in \"2026abc\".\nconst char *input = \"2026abc\";\nsize_t digits = strspn(input, \"0123456789\");\n// Print the count of leading digit characters.\nprintf(\"Leading digits: %zu\\n\", digits);",
+      "output": "Leading digits: 4"
+    },
+    "gotcha": "strspn only checks from the start of dest and stops at the first character not in src.",
+    "related": ["strcspn", "strpbrk", "strtok"],
+    "keywords": ["span", "prefix", "charset", "validate"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strspn"
+  },
+  {
+    "id": "strcspn",
+    "name": "strcspn",
+    "signature": "size_t strcspn(const char *dest, const char *src)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns the length of the initial prefix of dest containing none of the characters in src.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "const char *",
+        "description": "Null-terminated string to scan."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Null-terminated string containing delimiter or stop characters."
+      }
+    ],
+    "returns": "Index of the first character in dest that appears in src, or strlen(dest) if none match.",
+    "example": {
+      "lang": "c",
+      "code": "// Strip a trailing newline from a line read by fgets.\nchar line[] = \"hello\\n\";\nline[strcspn(line, \"\\r\\n\")] = '\\0';\n// Print the cleaned string.\nprintf(\"[%s]\\n\", line);",
+      "output": "[hello]"
+    },
+    "gotcha": "Using line[strcspn(line, \"\\r\\n\")] = '\\0' is safe even if the string has no newline at all.",
+    "related": ["strspn", "strpbrk", "fgets"],
+    "keywords": ["strip", "newline", "delimiter", "span"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strcspn"
+  },
+  {
+    "id": "strpbrk",
+    "name": "strpbrk",
+    "signature": "char *strpbrk(const char *dest, const char *breakset)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Scans dest and returns a pointer to the first character that matches any character in breakset.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "const char *",
+        "description": "Null-terminated string to search."
+      },
+      {
+        "name": "breakset",
+        "type": "const char *",
+        "description": "Null-terminated string of characters to search for."
+      }
+    ],
+    "returns": "Pointer to the first matching character in dest, or NULL if no character from breakset is found.",
+    "example": {
+      "lang": "c",
+      "code": "// Find the first punctuation mark in a sentence.\nconst char *s = \"hello, world!\";\nconst char *p = strpbrk(s, \",.!?\");\n// Print the first delimiter found.\nif (p != NULL) {\n  printf(\"First punctuation: %c\\n\", *p);\n}",
+      "output": "First punctuation: ,"
+    },
+    "gotcha": "Unlike strcspn, strpbrk returns NULL instead of pointing to '\\0' when no character matches.",
+    "related": ["strcspn", "strchr", "strtok"],
+    "keywords": ["search", "delimiter", "any", "charset"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strpbrk"
+  },
+  {
+    "id": "strtok",
+    "name": "strtok",
+    "signature": "char *strtok(char *str, const char *delim)",
+    "module": "string.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a mutable string into tokens separated by any delimiter characters, returning one token per call.",
+    "params": [
+      {
+        "name": "str",
+        "type": "char *",
+        "description": "Mutable string to split on the first call, or NULL on subsequent calls to continue."
+      },
+      {
+        "name": "delim",
+        "type": "const char *",
+        "description": "Null-terminated string of delimiter characters."
+      }
+    ],
+    "returns": "Pointer to the next null-terminated token, or NULL when no more tokens remain.",
+    "example": {
+      "lang": "c",
+      "code": "// Use a mutable char array because strtok modifies it in place.\nchar csv[] = \"red,green,blue\";\n// Get the first token, then loop with NULL.\nchar *tok = strtok(csv, \",\");\nwhile (tok != NULL) {\n  printf(\"%s\\n\", tok);\n  tok = strtok(NULL, \",\");\n}",
+      "output": "red\ngreen\nblue"
+    },
+    "gotcha": "strtok mutates the input string by writing '\\0' over delimiters and uses internal static state, so it is not thread-safe or reentrant.",
+    "related": ["strcspn", "strpbrk", "sscanf"],
+    "keywords": ["split", "tokenize", "csv", "delimiter"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strtok"
+  },
+  {
+    "id": "strerror",
+    "name": "strerror",
+    "signature": "char *strerror(int errnum)",
+    "module": "string.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Translates an integer error code (such as errno) into a human-readable error description string.",
+    "params": [
+      {
+        "name": "errnum",
+        "type": "int",
+        "description": "Error number, typically captured from errno."
+      }
+    ],
+    "returns": "Pointer to a static null-terminated string describing the error.",
+    "example": {
+      "lang": "c",
+      "code": "// Include <errno.h> for ENOENT.\nint code = ENOENT;\n// Look up the human-readable error string.\nconst char *msg = strerror(code);\n// Print the error description.\nprintf(\"Error: %s\\n\", msg);",
+      "output": "Error: No such file or directory"
+    },
+    "gotcha": "The returned string may point to a static buffer overwritten by later calls and is not guaranteed to be thread-safe.",
+    "related": ["perror", "ferror"],
+    "keywords": ["errno", "error", "message", "diagnostic"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strerror"
+  },
+  {
+    "id": "memcpy",
+    "name": "memcpy",
+    "signature": "void *memcpy(void *dest, const void *src, size_t count)",
+    "module": "string.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Copies count raw bytes from one non-overlapping memory region to another.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "void *",
+        "description": "Pointer to the destination memory block."
+      },
+      {
+        "name": "src",
+        "type": "const void *",
+        "description": "Pointer to the source memory block."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Exact number of bytes to copy."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Create source and destination integer arrays.\nint src[3] = {10, 20, 30};\nint dst[3] = {0};\n// Copy all 3 integers (3 * sizeof(int) bytes).\nmemcpy(dst, src, sizeof(src));\n// Print the copied elements.\nprintf(\"%d %d %d\\n\", dst[0], dst[1], dst[2]);",
+      "output": "10 20 30"
+    },
+    "gotcha": "If dest and src overlap in memory, memcpy causes undefined behavior; use memmove whenever regions might overlap.",
+    "related": ["memmove", "memset", "memcmp"],
+    "keywords": ["copy", "memory", "bytes", "buffer"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/memcpy"
+  },
+  {
+    "id": "memmove",
+    "name": "memmove",
+    "signature": "void *memmove(void *dest, const void *src, size_t count)",
+    "module": "string.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Copies count bytes between two memory blocks safely even when the source and destination overlap.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "void *",
+        "description": "Pointer to the destination memory block."
+      },
+      {
+        "name": "src",
+        "type": "const void *",
+        "description": "Pointer to the source memory block."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of bytes to copy."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Shift the characters of a string right by 2 positions in place.\nchar buf[16] = \"abcdef\";\n// Use memmove because source and destination overlap.\nmemmove(buf + 2, buf, 7);\n// Print the shifted string.\nprintf(\"%s\\n\", buf + 2);",
+      "output": "abcdef"
+    },
+    "gotcha": "memmove behaves as if copying through a temporary buffer, making it safe for shifting array elements in place.",
+    "related": ["memcpy", "memset", "memcmp"],
+    "keywords": ["move", "overlap", "shift", "memory"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/memmove"
+  },
+  {
+    "id": "memset",
+    "name": "memset",
+    "signature": "void *memset(void *dest, int ch, size_t count)",
+    "module": "string.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Fills the first count bytes of a memory block with a repeated byte value (commonly 0 to zero-initialize).",
+    "params": [
+      {
+        "name": "dest",
+        "type": "void *",
+        "description": "Pointer to the memory block to fill."
+      },
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Fill value, converted to unsigned char for each byte."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of bytes to set."
+      }
+    ],
+    "returns": "The destination pointer dest.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate a buffer and fill the first 5 bytes with '-'.\nchar line[6];\nmemset(line, '-', 5);\n// Add a null terminator and print the dashed line.\nline[5] = '\\0';\nprintf(\"%s\\n\", line);",
+      "output": "-----"
+    },
+    "gotcha": "memset sets bytes, not elements: memset(arr, 1, sizeof(arr)) on an int array sets every byte to 0x01 (0x01010101), not 1.",
+    "related": ["memcpy", "memmove", "memcmp"],
+    "keywords": ["fill", "zero", "initialize", "memory"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/memset"
+  },
+  {
+    "id": "memcmp",
+    "name": "memcmp",
+    "signature": "int memcmp(const void *lhs, const void *rhs, size_t count)",
+    "module": "string.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Compares the first count raw bytes of two memory blocks, ignoring null terminators.",
+    "params": [
+      {
+        "name": "lhs",
+        "type": "const void *",
+        "description": "Pointer to the first memory block."
+      },
+      {
+        "name": "rhs",
+        "type": "const void *",
+        "description": "Pointer to the second memory block."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of bytes to compare."
+      }
+    ],
+    "returns": "0 if all count bytes match, negative if first differing byte in lhs < rhs, or positive if >.",
+    "example": {
+      "lang": "c",
+      "code": "// Compare two 3-byte arrays.\nunsigned char a[3] = {1, 2, 3};\nunsigned char b[3] = {1, 2, 3};\n// Check if all bytes are identical.\nprintf(\"Equal: %s\\n\", memcmp(a, b, 3) == 0 ? \"yes\" : \"no\");",
+      "output": "Equal: yes"
+    },
+    "gotcha": "Do not use memcmp to compare structs that may contain uninitialized padding bytes between fields.",
+    "related": ["strcmp", "strncmp", "memcpy"],
+    "keywords": ["compare", "bytes", "memory", "binary"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/memcmp"
+  },
+  {
+    "id": "memchr",
+    "name": "memchr",
+    "signature": "void *memchr(const void *ptr, int ch, size_t count)",
+    "module": "string.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Searches the first count bytes of a memory block for a specific byte value.",
+    "params": [
+      {
+        "name": "ptr",
+        "type": "const void *",
+        "description": "Pointer to the memory block to search."
+      },
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Byte value to locate (converted to unsigned char)."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Maximum number of bytes to inspect."
+      }
+    ],
+    "returns": "Pointer to the first matching byte, or NULL if not found within count bytes.",
+    "example": {
+      "lang": "c",
+      "code": "// Search a fixed-length buffer that may contain embedded '\\0' bytes.\nconst char raw[6] = {'a', '\\0', 'b', 'c', 'd', 'e'};\n// Locate 'c' within the 6 bytes.\nconst char *found = memchr(raw, 'c', sizeof(raw));\nif (found != NULL) {\n  printf(\"Found at index %ld\\n\", (long)(found - raw));\n}",
+      "output": "Found at index 3"
+    },
+    "gotcha": "Unlike strchr, memchr does not stop at '\\0' bytes and always checks up to count bytes.",
+    "related": ["strchr", "memcmp", "memcpy"],
+    "keywords": ["search", "byte", "binary", "memory"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/memchr"
+  },
+  {
+    "id": "isalpha",
+    "name": "isalpha",
+    "signature": "int isalpha(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is an alphabetic letter (A-Z or a-z in the default C locale).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test, passed as an unsigned char cast to int or EOF."
+      }
+    ],
+    "returns": "Non-zero (true) if ch is a letter, or 0 (false) otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Cast char to unsigned char before passing to isalpha.\nchar c = 'G';\n// Test if 'G' is an alphabetic letter.\nif (isalpha((unsigned char)c)) {\n  puts(\"Is a letter\");\n}",
+      "output": "Is a letter"
+    },
+    "gotcha": "Passing a negative signed char (other than EOF) is undefined behavior; always cast to (unsigned char) first.",
+    "related": ["isdigit", "isalnum", "islower", "isupper"],
+    "keywords": ["letter", "alphabetic", "character", "classify"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isalpha"
+  },
+  {
+    "id": "isdigit",
+    "name": "isdigit",
+    "signature": "int isdigit(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is a decimal digit ('0' through '9').",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a decimal digit, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Test whether '7' is a decimal digit.\nchar ch = '7';\nif (isdigit((unsigned char)ch)) {\n  // Print confirmation.\n  printf(\"%c is a digit\\n\", ch);\n}",
+      "output": "7 is a digit"
+    },
+    "gotcha": "Do not assume isdigit returns 1 on true; it only guarantees a non-zero int.",
+    "related": ["isalpha", "isalnum", "isxdigit"],
+    "keywords": ["digit", "number", "numeric", "char"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isdigit"
+  },
+  {
+    "id": "isalnum",
+    "name": "isalnum",
+    "signature": "int isalnum(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is alphanumeric—either a letter or a decimal digit.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a letter or digit, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Check if '_' and '9' are alphanumeric.\nprintf(\"9: %d\\n\", isalnum((unsigned char)'9') != 0);\n// Underscore is punctuation, not alphanumeric.\nprintf(\"_: %d\\n\", isalnum((unsigned char)'_') != 0);",
+      "output": "9: 1\n_: 0"
+    },
+    "gotcha": "Always cast char variables to (unsigned char) to avoid undefined behavior on non-ASCII bytes.",
+    "related": ["isalpha", "isdigit", "ispunct"],
+    "keywords": ["alphanumeric", "identifier", "letter", "digit"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isalnum"
+  },
+  {
+    "id": "isspace",
+    "name": "isspace",
+    "signature": "int isspace(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is whitespace, including space, tab, newline, vertical tab, or form feed.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a whitespace character, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Skip leading whitespace in a string.\nconst char *s = \"  \\t hello\";\nwhile (isspace((unsigned char)*s)) {\n  s++;\n}\n// Print the trimmed result.\nprintf(\"[%s]\\n\", s);",
+      "output": "[hello]"
+    },
+    "gotcha": "isspace matches '\\n' and '\\r' too; use isblank if you only want horizontal spaces and tabs.",
+    "related": ["isblank", "isprint", "iscntrl"],
+    "keywords": ["whitespace", "trim", "space", "tab", "newline"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isspace"
+  },
+  {
+    "id": "islower",
+    "name": "islower",
+    "signature": "int islower(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is a lowercase letter ('a' through 'z' in the C locale).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a lowercase letter, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Test a lowercase letter.\nchar ch = 'm';\nif (islower((unsigned char)ch)) {\n  // Print confirmation.\n  printf(\"%c is lowercase\\n\", ch);\n}",
+      "output": "m is lowercase"
+    },
+    "gotcha": "Always cast signed char to (unsigned char) before calling islower.",
+    "related": ["isupper", "tolower", "toupper", "isalpha"],
+    "keywords": ["lowercase", "case", "letter", "char"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/islower"
+  },
+  {
+    "id": "isupper",
+    "name": "isupper",
+    "signature": "int isupper(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is an uppercase letter ('A' through 'Z' in the C locale).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is an uppercase letter, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Test an uppercase letter.\nchar ch = 'Z';\nif (isupper((unsigned char)ch)) {\n  // Print confirmation.\n  printf(\"%c is uppercase\\n\", ch);\n}",
+      "output": "Z is uppercase"
+    },
+    "gotcha": "Always cast signed char to (unsigned char) before calling isupper.",
+    "related": ["islower", "toupper", "tolower", "isalpha"],
+    "keywords": ["uppercase", "capital", "case", "letter"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isupper"
+  },
+  {
+    "id": "isxdigit",
+    "name": "isxdigit",
+    "signature": "int isxdigit(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a valid hexadecimal digit ('0'-'9', 'a'-'f', or 'A'-'F').",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a hexadecimal digit, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Validate characters in a hex color code.\nconst char *hex = \"FF09aG\";\nfor (int i = 0; hex[i] != '\\0'; i++) {\n  if (!isxdigit((unsigned char)hex[i])) {\n    printf(\"Invalid hex char: %c\\n\", hex[i]);\n  }\n}",
+      "output": "Invalid hex char: G"
+    },
+    "gotcha": "isxdigit does not treat 'x' or 'X' from a \"0x\" prefix as a hex digit.",
+    "related": ["isdigit", "isalnum", "isalpha"],
+    "keywords": ["hex", "hexadecimal", "digit", "validate"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isxdigit"
+  },
+  {
+    "id": "ispunct",
+    "name": "ispunct",
+    "signature": "int ispunct(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a printable punctuation symbol (not a space, letter, or digit).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a punctuation character, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Test whether '!' is punctuation.\nchar ch = '!';\nif (ispunct((unsigned char)ch)) {\n  // Print confirmation.\n  printf(\"%c is punctuation\\n\", ch);\n}",
+      "output": "! is punctuation"
+    },
+    "gotcha": "Symbols like '+', '$', and '_' count as punctuation in C's ispunct.",
+    "related": ["isalnum", "isgraph", "isprint"],
+    "keywords": ["punctuation", "symbol", "classify"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/ispunct"
+  },
+  {
+    "id": "isprint",
+    "name": "isprint",
+    "signature": "int isprint(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is printable, including letters, digits, punctuation, and the space character.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is printable (ASCII 0x20 through 0x7E in the C locale), or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Compare space ' ' and newline '\\n' with isprint.\nprintf(\"space: %d\\n\", isprint((unsigned char)' ') != 0);\n// Newline is a control character, not printable.\nprintf(\"newline: %d\\n\", isprint((unsigned char)'\\n') != 0);",
+      "output": "space: 1\nnewline: 0"
+    },
+    "gotcha": "Unlike isgraph, isprint considers the space character (' ') to be printable.",
+    "related": ["isgraph", "iscntrl", "isspace"],
+    "keywords": ["printable", "ascii", "display", "char"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isprint"
+  },
+  {
+    "id": "iscntrl",
+    "name": "iscntrl",
+    "signature": "int iscntrl(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a non-printing control character (such as '\\n', '\\t', '\\0', or DEL).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a control character (0x00-0x1F or 0x7F in ASCII), or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Check whether '\\n' is a control character.\nif (iscntrl((unsigned char)'\\n')) {\n  // Print confirmation.\n  puts(\"Newline is a control character\");\n}",
+      "output": "Newline is a control character"
+    },
+    "gotcha": "The null byte '\\0' is also classified as a control character by iscntrl.",
+    "related": ["isprint", "isspace", "isgraph"],
+    "keywords": ["control", "non-printing", "escape", "ascii"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/iscntrl"
+  },
+  {
+    "id": "isgraph",
+    "name": "isgraph",
+    "signature": "int isgraph(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character has a visible graphical representation (every printable character except space).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is printable and not a space, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Check if '#' has a visible glyph, while ' ' does not.\nprintf(\"#: %d\\n\", isgraph((unsigned char)'#') != 0);\nprintf(\"space: %d\\n\", isgraph((unsigned char)' ') != 0);",
+      "output": "#: 1\nspace: 0"
+    },
+    "gotcha": "Use isgraph instead of isprint when you want to exclude the space character (' ').",
+    "related": ["isprint", "ispunct", "isspace"],
+    "keywords": ["graphical", "visible", "glyph", "printable"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isgraph"
+  },
+  {
+    "id": "isblank",
+    "name": "isblank",
+    "signature": "int isblank(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a horizontal blank separator (space ' ' or horizontal tab '\\t' in C locale).",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to test as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "Non-zero if ch is a blank character (' ' or '\\t'), or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Distinguish tab (blank) from newline (not blank).\nprintf(\"tab: %d\\n\", isblank((unsigned char)'\\t') != 0);\nprintf(\"newline: %d\\n\", isblank((unsigned char)'\\n') != 0);",
+      "output": "tab: 1\nnewline: 0"
+    },
+    "gotcha": "isblank was added in C99; unlike isspace, it returns 0 for '\\n', '\\r', '\\v', and '\\f'.",
+    "related": ["isspace", "isprint"],
+    "keywords": ["blank", "space", "tab", "horizontal"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/isblank"
+  },
+  {
+    "id": "tolower",
+    "name": "tolower",
+    "signature": "int tolower(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts an uppercase letter to its lowercase equivalent; leaves all other characters unchanged.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to convert, passed as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "The lowercase character as an int, or ch unchanged if it has no lowercase form.",
+    "example": {
+      "lang": "c",
+      "code": "// Convert an uppercase letter to lowercase.\nchar upper = 'Q';\nchar lower = (char)tolower((unsigned char)upper);\n// Print the result.\nprintf(\"%c -> %c\\n\", upper, lower);",
+      "output": "Q -> q"
+    },
+    "gotcha": "Cast the input char to (unsigned char) before passing it to tolower to prevent undefined behavior on negative chars.",
+    "related": ["toupper", "islower", "isupper"],
+    "keywords": ["lowercase", "convert", "case", "char"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/tolower"
+  },
+  {
+    "id": "toupper",
+    "name": "toupper",
+    "signature": "int toupper(int ch)",
+    "module": "ctype.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a lowercase letter to its uppercase equivalent; leaves all other characters unchanged.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to convert, passed as an unsigned char value or EOF."
+      }
+    ],
+    "returns": "The uppercase character as an int, or ch unchanged if it has no uppercase form.",
+    "example": {
+      "lang": "c",
+      "code": "// Convert a lowercase word to uppercase character by character.\nchar word[] = \"trace\";\nfor (int i = 0; word[i] != '\\0'; i++) {\n  word[i] = (char)toupper((unsigned char)word[i]);\n}\n// Print the uppercase word.\nprintf(\"%s\\n\", word);",
+      "output": "TRACE"
+    },
+    "gotcha": "toupper only converts a single character at a time; loop over a string to convert the whole string.",
+    "related": ["tolower", "isupper", "islower"],
+    "keywords": ["uppercase", "convert", "capitalize", "case"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/toupper"
+  }
+]

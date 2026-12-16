@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "vector-push-back",
+    "name": "vector::push_back",
+    "signature": "constexpr void push_back(const T& value)",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Appends a copy or moved value to the end of the vector, growing capacity automatically if needed.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T& | T&&",
+        "description": "The element value to append to the back of the vector."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {1, 2};\n    // Append 3 to the end of the vector.\n    nums.push_back(3);\n    std::cout << nums.back() << \" (size=\" << nums.size() << \")\\n\";\n    return 0;\n}",
+      "output": "3 (size=3)"
+    },
+    "gotcha": "If push_back triggers a reallocation (size == capacity), all existing pointers, references, and iterators to elements are invalidated.",
+    "related": [
+      "vector-emplace-back",
+      "vector-pop-back",
+      "vector-reserve"
+    ],
+    "keywords": [
+      "push_back",
+      "append",
+      "vector",
+      "add"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/push_back"
+  },
+  {
+    "id": "vector-emplace-back",
+    "name": "vector::emplace_back",
+    "signature": "template<class... Args> constexpr reference emplace_back(Args&&... args)",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs a new element directly in place at the end of the vector using the forwarded constructor arguments.",
+    "params": [
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Arguments forwarded to the element type's constructor."
+      }
+    ],
+    "returns": "reference (since C++17)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, utility, and vector.\n#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\nint main() {\n    std::vector<std::pair<int, std::string>> items;\n    // Construct the pair in place without creating a temporary.\n    auto& added = items.emplace_back(1, \"ok\");\n    std::cout << added.first << \": \" << added.second << '\\n';\n    return 0;\n}",
+      "output": "1: ok"
+    },
+    "gotcha": "Unlike push_back, emplace_back can invoke explicit constructors, so be careful with types like vector<vector<int>> where emplace_back(10) creates a 10-element vector.",
+    "related": [
+      "vector-push-back",
+      "vector-reserve"
+    ],
+    "keywords": [
+      "emplace_back",
+      "construct",
+      "in-place",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/emplace_back"
+  },
+  {
+    "id": "vector-pop-back",
+    "name": "vector::pop_back",
+    "signature": "constexpr void pop_back()",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Destroys and removes the last element of the vector in O(1) time without reducing capacity.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {10, 20, 30};\n    // Remove the last element (30).\n    nums.pop_back();\n    std::cout << nums.back() << '\\n';\n    return 0;\n}",
+      "output": "20"
+    },
+    "gotcha": "pop_back() does not return the removed value and is undefined behavior on an empty vector.",
+    "related": [
+      "vector-push-back",
+      "vector-back",
+      "vector-empty"
+    ],
+    "keywords": [
+      "pop_back",
+      "remove",
+      "last",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/pop_back"
+  },
+  {
+    "id": "vector-at",
+    "name": "vector::at",
+    "signature": "constexpr reference at(size_type pos)",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the element at index pos with runtime bounds checking.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "size_t",
+        "description": "Zero-based index of the element to access."
+      }
+    ],
+    "returns": "T& (or const T& on const vector)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {10, 20, 30};\n    // Access element at index 1 with bounds checking.\n    nums.at(1) = 99;\n    std::cout << nums.at(1) << '\\n';\n    return 0;\n}",
+      "output": "99"
+    },
+    "gotcha": "Throws std::out_of_range if pos >= size(), whereas operator[] performs no bounds check and causes undefined behavior.",
+    "related": [
+      "vector-front",
+      "vector-back",
+      "array-at"
+    ],
+    "keywords": [
+      "at",
+      "index",
+      "bounds",
+      "out_of_range",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/at"
+  },
+  {
+    "id": "vector-front",
+    "name": "vector::front",
+    "signature": "constexpr reference front()",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the first element in the vector.",
+    "returns": "T& (or const T& on const vector)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {5, 10, 15};\n    // Read the first element directly.\n    std::cout << nums.front() << '\\n';\n    return 0;\n}",
+      "output": "5"
+    },
+    "gotcha": "Calling front() on an empty vector is undefined behavior; check !v.empty() first.",
+    "related": [
+      "vector-back",
+      "vector-at",
+      "vector-empty"
+    ],
+    "keywords": [
+      "front",
+      "first",
+      "head",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/front"
+  },
+  {
+    "id": "vector-back",
+    "name": "vector::back",
+    "signature": "constexpr reference back()",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the last element in the vector.",
+    "returns": "T& (or const T& on const vector)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {5, 10, 15};\n    // Read and update the last element.\n    nums.back() += 5;\n    std::cout << nums.back() << '\\n';\n    return 0;\n}",
+      "output": "20"
+    },
+    "gotcha": "Calling back() on an empty vector is undefined behavior; always ensure !v.empty().",
+    "related": [
+      "vector-front",
+      "vector-pop-back",
+      "vector-push-back"
+    ],
+    "keywords": [
+      "back",
+      "last",
+      "tail",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/back"
+  },
+  {
+    "id": "vector-size",
+    "name": "vector::size",
+    "signature": "constexpr size_type size() const noexcept",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of elements currently stored in the vector.",
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {2, 4, 6, 8};\n    // Print the number of elements in the vector.\n    std::cout << nums.size() << '\\n';\n    return 0;\n}",
+      "output": "4"
+    },
+    "gotcha": "size() returns unsigned size_t, so v.size() - 1 wraps around to a huge number when v is empty.",
+    "related": [
+      "vector-empty",
+      "vector-capacity",
+      "vector-resize"
+    ],
+    "keywords": [
+      "size",
+      "length",
+      "count",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/size"
+  },
+  {
+    "id": "vector-empty",
+    "name": "vector::empty",
+    "signature": "constexpr bool empty() const noexcept",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks whether the vector contains zero elements.",
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums;\n    // Check if the vector has any elements.\n    std::cout << std::boolalpha << nums.empty() << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Prefer v.empty() over v.size() == 0; empty() is guaranteed O(1) across all standard containers.",
+    "related": [
+      "vector-size",
+      "vector-clear"
+    ],
+    "keywords": [
+      "empty",
+      "zero",
+      "check",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/empty"
+  },
+  {
+    "id": "vector-capacity",
+    "name": "vector::capacity",
+    "signature": "constexpr size_type capacity() const noexcept",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the total number of elements the vector can hold in its currently allocated storage before reallocating.",
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums;\n    nums.reserve(16);\n    nums.push_back(1);\n    // Capacity reflects allocated slots, not element count.\n    std::cout << nums.size() << '/' << (nums.capacity() >= 16) << '\\n';\n    return 0;\n}",
+      "output": "1/1"
+    },
+    "gotcha": "capacity() is always >= size(), and accessing indices between size() and capacity() is still undefined behavior.",
+    "related": [
+      "vector-reserve",
+      "vector-size",
+      "vector-shrink-to-fit"
+    ],
+    "keywords": [
+      "capacity",
+      "allocation",
+      "memory",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/capacity"
+  },
+  {
+    "id": "vector-reserve",
+    "name": "vector::reserve",
+    "signature": "constexpr void reserve(size_type new_cap)",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Increases the vector's capacity to at least new_cap elements to prevent repeated reallocations during growth.",
+    "params": [
+      {
+        "name": "new_cap",
+        "type": "size_t",
+        "description": "Minimum number of elements to allocate space for."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums;\n    // Pre-allocate space for 100 elements.\n    nums.reserve(100);\n    std::cout << nums.size() << ' ' << (nums.capacity() >= 100) << '\\n';\n    return 0;\n}",
+      "output": "0 1"
+    },
+    "gotcha": "reserve() does NOT change size() or construct elements; indexing v[0] right after reserve(100) on an empty vector is undefined behavior.",
+    "related": [
+      "vector-capacity",
+      "vector-resize",
+      "vector-shrink-to-fit"
+    ],
+    "keywords": [
+      "reserve",
+      "preallocate",
+      "capacity",
+      "performance"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/reserve"
+  },
+  {
+    "id": "vector-resize",
+    "name": "vector::resize",
+    "signature": "constexpr void resize(size_type count, const value_type& value = value_type())",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Changes the number of elements in the vector to count, either truncating or appending default/fill elements.",
+    "params": [
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "The new element count for the vector."
+      },
+      {
+        "name": "value",
+        "type": "const T&",
+        "optional": true,
+        "default": "T()",
+        "description": "Value used to initialize new elements if count > size()."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {1, 2};\n    // Grow to 4 elements, filling new slots with 9.\n    nums.resize(4, 9);\n    std::cout << nums.size() << ':' << nums.back() << '\\n';\n    return 0;\n}",
+      "output": "4:9"
+    },
+    "gotcha": "Shrinking with resize() destroys trailing elements, but usually does not release allocated memory capacity.",
+    "related": [
+      "vector-reserve",
+      "vector-size",
+      "vector-assign"
+    ],
+    "keywords": [
+      "resize",
+      "grow",
+      "shrink",
+      "fill"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/resize"
+  },
+  {
+    "id": "vector-clear",
+    "name": "vector::clear",
+    "signature": "constexpr void clear() noexcept",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Destroys all elements in the vector, setting size() to 0 while keeping capacity() unchanged.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {1, 2, 3};\n    // Remove all elements from the vector.\n    nums.clear();\n    std::cout << nums.size() << ' ' << std::boolalpha << nums.empty() << '\\n';\n    return 0;\n}",
+      "output": "0 true"
+    },
+    "gotcha": "clear() does not free heap memory; call shrink_to_fit() or swap with an empty vector if you must release memory.",
+    "related": [
+      "vector-empty",
+      "vector-erase",
+      "vector-shrink-to-fit"
+    ],
+    "keywords": [
+      "clear",
+      "reset",
+      "empty",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/clear"
+  },
+  {
+    "id": "vector-insert",
+    "name": "vector::insert",
+    "signature": "constexpr iterator insert(const_iterator pos, const T& value)",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts one or more elements before the iterator pos, shifting subsequent elements right.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "const_iterator",
+        "description": "Iterator before which the new element(s) will be inserted."
+      },
+      {
+        "name": "value",
+        "type": "const T&",
+        "description": "Value (or count/range in overloads) to insert."
+      }
+    ],
+    "returns": "iterator (to the first inserted element)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {10, 30};\n    // Insert 20 before index 1.\n    nums.insert(nums.begin() + 1, 20);\n    std::cout << nums[0] << ' ' << nums[1] << ' ' << nums[2] << '\\n';\n    return 0;\n}",
+      "output": "10 20 30"
+    },
+    "gotcha": "Inserting into a vector is O(n) and invalidates iterators at and after pos (or all iterators if reallocation occurs).",
+    "related": [
+      "vector-erase",
+      "vector-push-back",
+      "deque-push-front"
+    ],
+    "keywords": [
+      "insert",
+      "iterator",
+      "splice",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/insert"
+  },
+  {
+    "id": "vector-erase",
+    "name": "vector::erase",
+    "signature": "constexpr iterator erase(const_iterator first, const_iterator last = /*single element*/)",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes a single element or a half-open iterator range [first, last) from the vector and returns the next valid iterator.",
+    "params": [
+      {
+        "name": "first",
+        "type": "const_iterator",
+        "description": "Iterator to the element (or start of range) to remove."
+      },
+      {
+        "name": "last",
+        "type": "const_iterator",
+        "optional": true,
+        "description": "End iterator (exclusive) when erasing a range."
+      }
+    ],
+    "returns": "iterator (following the last removed element)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {10, 20, 30};\n    // Erase the middle element (20) using its iterator.\n    nums.erase(nums.begin() + 1);\n    std::cout << nums[0] << ' ' << nums[1] << '\\n';\n    return 0;\n}",
+      "output": "10 30"
+    },
+    "gotcha": "When erasing inside a loop, always assign it = v.erase(it) instead of incrementing an invalidated iterator; for value removal, prefer std::erase (C++20).",
+    "related": [
+      "std-erase",
+      "vector-insert",
+      "vector-clear"
+    ],
+    "keywords": [
+      "erase",
+      "remove",
+      "delete",
+      "iterator"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/erase"
+  },
+  {
+    "id": "vector-assign",
+    "name": "vector::assign",
+    "signature": "constexpr void assign(size_type count, const T& value)",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Replaces the vector's entire contents with count copies of value, or with elements from a range or initializer list.",
+    "params": [
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of elements to place in the vector."
+      },
+      {
+        "name": "value",
+        "type": "const T&",
+        "description": "Value to fill each of the count elements with."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {1, 2, 3, 4};\n    // Replace contents with three copies of 7.\n    nums.assign(3, 7);\n    std::cout << nums.size() << ':' << nums[0] << '\\n';\n    return 0;\n}",
+      "output": "3:7"
+    },
+    "gotcha": "assign() replaces existing elements and reuses already-allocated capacity when possible, unlike constructing a new vector.",
+    "related": [
+      "vector-resize",
+      "vector-clear",
+      "array-fill"
+    ],
+    "keywords": [
+      "assign",
+      "replace",
+      "fill",
+      "reset"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/assign"
+  },
+  {
+    "id": "vector-swap",
+    "name": "vector::swap",
+    "signature": "constexpr void swap(vector& other) noexcept",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Exchanges the contents and capacity of two vectors in O(1) time without copying or moving elements.",
+    "params": [
+      {
+        "name": "other",
+        "type": "vector&",
+        "description": "Another vector of the same type to swap contents with."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> a = {1, 2};\n    std::vector<int> b = {9};\n    // Swap internal buffers in constant time.\n    a.swap(b);\n    std::cout << a[0] << ' ' << b[0] << '\\n';\n    return 0;\n}",
+      "output": "9 1"
+    },
+    "gotcha": "Iterators and pointers to elements remain valid after swap(), but they now refer to elements in the other vector.",
+    "related": [
+      "vector-clear",
+      "vector-shrink-to-fit"
+    ],
+    "keywords": [
+      "swap",
+      "exchange",
+      "o(1)",
+      "vector"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/swap"
+  },
+  {
+    "id": "vector-data",
+    "name": "vector::data",
+    "signature": "constexpr T* data() noexcept",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a raw pointer to the underlying contiguous element array for interoperability with C APIs.",
+    "returns": "T* (or const T* on const vector)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {10, 20, 30};\n    // Access the contiguous buffer via raw pointer.\n    const int* ptr = nums.data();\n    std::cout << ptr[0] << ' ' << ptr[2] << '\\n';\n    return 0;\n}",
+      "output": "10 30"
+    },
+    "gotcha": "On an empty vector, data() may return nullptr or a non-null pointer that must not be dereferenced; prefer &v[0] replacement with v.data().",
+    "related": [
+      "string-c-str",
+      "span-subspan"
+    ],
+    "keywords": [
+      "data",
+      "pointer",
+      "contiguous",
+      "c-api",
+      "buffer"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/data"
+  },
+  {
+    "id": "vector-shrink-to-fit",
+    "name": "vector::shrink_to_fit",
+    "signature": "constexpr void shrink_to_fit()",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Requests that the vector reduce its capacity() to match its current size(), potentially freeing unused memory.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector.\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums;\n    nums.reserve(1000);\n    nums.push_back(42);\n    // Request releasing excess unused capacity.\n    nums.shrink_to_fit();\n    std::cout << nums.size() << ' ' << nums.capacity() << '\\n';\n    return 0;\n}",
+      "output": "1 1"
+    },
+    "gotcha": "shrink_to_fit() is a non-binding request (implementations may ignore it) and may reallocate, invalidating all iterators and references.",
+    "related": [
+      "vector-capacity",
+      "vector-reserve",
+      "vector-clear"
+    ],
+    "keywords": [
+      "shrink_to_fit",
+      "memory",
+      "capacity",
+      "reclaim"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/shrink_to_fit"
+  },
+  {
+    "id": "std-erase",
+    "name": "std::erase",
+    "signature": "template<class T, class U> constexpr size_type erase(vector<T>& c, const U& value)",
+    "module": "vector",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Erases all elements equal to value from a container in one step (C++20), replacing the erase-remove idiom.",
+    "params": [
+      {
+        "name": "c",
+        "type": "Container&",
+        "description": "The container (such as std::vector, std::string, or std::deque) to modify."
+      },
+      {
+        "name": "value",
+        "type": "const U&",
+        "description": "The element value to remove wherever it appears."
+      }
+    ],
+    "returns": "size_type (number of elements erased)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector (C++20).\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {1, 2, 3, 2, 4};\n    // Remove every occurrence of 2 and get the count removed.\n    size_t removed = std::erase(nums, 2);\n    std::cout << \"removed=\" << removed << \" size=\" << nums.size() << '\\n';\n    return 0;\n}",
+      "output": "removed=2 size=3"
+    },
+    "gotcha": "Requires C++20; each container header (<vector>, <string>, <deque>, <list>) provides its own std::erase overload.",
+    "related": [
+      "std-erase-if",
+      "vector-erase"
+    ],
+    "keywords": [
+      "std::erase",
+      "erase-remove",
+      "c++20",
+      "filter"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/erase2"
+  },
+  {
+    "id": "std-erase-if",
+    "name": "std::erase_if",
+    "signature": "template<class T, class Pred> constexpr size_type erase_if(vector<T>& c, Pred pred)",
+    "module": "vector",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Erases all elements from a container for which the predicate pred returns true (C++20).",
+    "params": [
+      {
+        "name": "c",
+        "type": "Container&",
+        "description": "The container (vector, map, set, string, etc.) to filter in place."
+      },
+      {
+        "name": "pred",
+        "type": "Pred",
+        "description": "Unary predicate returning true for elements that should be removed."
+      }
+    ],
+    "returns": "size_type (number of elements erased)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and vector (C++20).\n#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> nums = {1, 2, 3, 4, 5};\n    // Remove all odd numbers in place.\n    size_t removed = std::erase_if(nums, [](int x) { return x % 2 != 0; });\n    std::cout << \"removed=\" << removed << \" left=\" << nums.size() << '\\n';\n    return 0;\n}",
+      "output": "removed=3 left=2"
+    },
+    "gotcha": "Unlike std::remove_if, std::erase_if actually shrinks the container; it works on associative containers like std::map too.",
+    "related": [
+      "std-erase",
+      "vector-erase"
+    ],
+    "keywords": [
+      "erase_if",
+      "predicate",
+      "filter",
+      "c++20"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/vector/erase2"
+  },
+  {
+    "id": "array-fill",
+    "name": "array::fill",
+    "signature": "constexpr void fill(const T& value)",
+    "module": "array",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Assigns the given value to every element in a fixed-size std::array.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T&",
+        "description": "The value to copy into every slot of the array."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include array and iostream.\n#include <array>\n#include <iostream>\nint main() {\n    std::array<int, 4> grid{};\n    // Set every element of the fixed-size array to -1.\n    grid.fill(-1);\n    std::cout << grid[0] << ' ' << grid[3] << '\\n';\n    return 0;\n}",
+      "output": "-1 -1"
+    },
+    "gotcha": "std::array has a compile-time fixed size, so fill() overwrites all N elements and cannot resize the array.",
+    "related": [
+      "array-at",
+      "vector-assign"
+    ],
+    "keywords": [
+      "array",
+      "fill",
+      "initialize",
+      "fixed-size"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/array/fill"
+  },
+  {
+    "id": "array-at",
+    "name": "array::at",
+    "signature": "constexpr reference at(size_type pos)",
+    "module": "array",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the element at index pos in a std::array with bounds checking.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "size_t",
+        "description": "Zero-based index (0 <= pos < N)."
+      }
+    ],
+    "returns": "T& (or const T& on const array)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include array and iostream.\n#include <array>\n#include <iostream>\nint main() {\n    std::array<int, 3> rgb = {255, 128, 0};\n    // Read the green channel with bounds checking.\n    std::cout << rgb.at(1) << '\\n';\n    return 0;\n}",
+      "output": "128"
+    },
+    "gotcha": "Throws std::out_of_range if pos >= N; std::get<I>(arr) checks bounds at compile time when the index is constant.",
+    "related": [
+      "array-fill",
+      "vector-at"
+    ],
+    "keywords": [
+      "array",
+      "at",
+      "bounds",
+      "out_of_range"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/array/at"
+  },
+  {
+    "id": "deque-push-front",
+    "name": "deque::push_front",
+    "signature": "void push_front(const T& value)",
+    "module": "deque",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts an element at the beginning of a double-ended queue in amortized O(1) time.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T& | T&&",
+        "description": "The element to prepend to the front of the deque."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include deque and iostream.\n#include <deque>\n#include <iostream>\nint main() {\n    std::deque<int> dq = {2, 3};\n    // Prepend 1 to the front in O(1) time.\n    dq.push_front(1);\n    std::cout << dq.front() << ' ' << dq.back() << '\\n';\n    return 0;\n}",
+      "output": "1 3"
+    },
+    "gotcha": "push_front invalidates all iterators to the deque, though references and pointers to existing elements remain valid.",
+    "related": [
+      "deque-pop-front",
+      "vector-push-back"
+    ],
+    "keywords": [
+      "deque",
+      "push_front",
+      "prepend",
+      "queue"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/deque/push_front"
+  },
+  {
+    "id": "deque-pop-front",
+    "name": "deque::pop_front",
+    "signature": "void pop_front()",
+    "module": "deque",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the first element of the deque in O(1) time.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include deque and iostream.\n#include <deque>\n#include <iostream>\nint main() {\n    std::deque<int> dq = {10, 20, 30};\n    // Remove the front element (10).\n    dq.pop_front();\n    std::cout << dq.front() << '\\n';\n    return 0;\n}",
+      "output": "20"
+    },
+    "gotcha": "pop_front() returns void and is undefined behavior on an empty deque; read dq.front() before popping.",
+    "related": [
+      "deque-push-front",
+      "queue-push"
+    ],
+    "keywords": [
+      "deque",
+      "pop_front",
+      "remove",
+      "front"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/deque/pop_front"
+  },
+  {
+    "id": "list-splice",
+    "name": "list::splice",
+    "signature": "void splice(const_iterator pos, list& other)",
+    "module": "list",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Transfers elements from another std::list into this list before pos in O(1) time by relinking nodes without copying.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "const_iterator",
+        "description": "Position in *this before which the transferred elements are inserted."
+      },
+      {
+        "name": "other",
+        "type": "list&",
+        "description": "Source list from which elements are moved (becomes empty for the full-list overload)."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and list.\n#include <iostream>\n#include <list>\nint main() {\n    std::list<int> a = {1, 4};\n    std::list<int> b = {2, 3};\n    // Move all nodes from b into a before element 4.\n    a.splice(std::next(a.begin()), b);\n    std::cout << a.size() << ' ' << b.size() << '\\n';\n    return 0;\n}",
+      "output": "4 0"
+    },
+    "gotcha": "Splicing a single element or subrange from another list is O(1) only when transferring all elements or a single element; transferring a subrange [first, last) between two different lists is O(distance).",
+    "related": [
+      "list-sort",
+      "list-unique"
+    ],
+    "keywords": [
+      "list",
+      "splice",
+      "relink",
+      "o(1)",
+      "linked-list"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/list/splice"
+  },
+  {
+    "id": "list-sort",
+    "name": "list::sort",
+    "signature": "void sort(Compare comp = std::less<T>{})",
+    "module": "list",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts the elements of a std::list in place in O(n log n) time while preserving relative order of equal elements.",
+    "params": [
+      {
+        "name": "comp",
+        "type": "Compare",
+        "optional": true,
+        "default": "std::less<T>{}",
+        "description": "Optional binary comparison function object."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and list.\n#include <iostream>\n#include <list>\nint main() {\n    std::list<int> nums = {3, 1, 2};\n    // Use list's member sort because std::sort requires random-access iterators.\n    nums.sort();\n    std::cout << nums.front() << ' ' << nums.back() << '\\n';\n    return 0;\n}",
+      "output": "1 3"
+    },
+    "gotcha": "std::sort(lst.begin(), lst.end()) will not compile for std::list because list iterators are bidirectional, not random-access.",
+    "related": [
+      "list-unique",
+      "list-splice"
+    ],
+    "keywords": [
+      "list",
+      "sort",
+      "stable",
+      "bidirectional"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/list/sort"
+  },
+  {
+    "id": "list-unique",
+    "name": "list::unique",
+    "signature": "size_type unique(BinaryPredicate p = std::equal_to<T>{})",
+    "module": "list",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes all consecutive duplicate elements from a std::list, keeping only the first of each run.",
+    "params": [
+      {
+        "name": "p",
+        "type": "BinaryPredicate",
+        "optional": true,
+        "default": "std::equal_to<T>{}",
+        "description": "Optional predicate returning true if two adjacent elements are considered equal."
+      }
+    ],
+    "returns": "size_type (since C++20; void before C++20)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and list.\n#include <iostream>\n#include <list>\nint main() {\n    std::list<int> nums = {1, 1, 2, 2, 2, 3};\n    // Remove adjacent duplicates.\n    nums.unique();\n    std::cout << nums.size() << '\\n';\n    return 0;\n}",
+      "output": "3"
+    },
+    "gotcha": "unique() only removes ADJACENT duplicates; call lst.sort() first if you want to deduplicate the entire list.",
+    "related": [
+      "list-sort",
+      "list-splice"
+    ],
+    "keywords": [
+      "list",
+      "unique",
+      "deduplicate",
+      "consecutive"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/list/unique"
+  },
+  {
+    "id": "stack-push",
+    "name": "stack::push",
+    "signature": "void push(const value_type& value)",
+    "module": "stack",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pushes a new element onto the top of a LIFO std::stack.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T& | T&&",
+        "description": "The value to push onto the top of the stack."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and stack.\n#include <iostream>\n#include <stack>\nint main() {\n    std::stack<int> st;\n    // Push two values; the last pushed is on top.\n    st.push(10);\n    st.push(20);\n    std::cout << st.top() << '\\n';\n    return 0;\n}",
+      "output": "20"
+    },
+    "gotcha": "std::stack does not support iteration; use top() to inspect and pop() to remove the top element.",
+    "related": [
+      "queue-push",
+      "priority-queue-push"
+    ],
+    "keywords": [
+      "stack",
+      "push",
+      "lifo",
+      "adaptor"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/stack/push"
+  },
+  {
+    "id": "queue-push",
+    "name": "queue::push",
+    "signature": "void push(const value_type& value)",
+    "module": "queue",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Enqueues a new element at the back of a FIFO std::queue.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T& | T&&",
+        "description": "The value to add to the back of the queue."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and queue.\n#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q;\n    // Enqueue 1 then 2; 1 stays at the front.\n    q.push(1);\n    q.push(2);\n    std::cout << q.front() << ' ' << q.back() << '\\n';\n    return 0;\n}",
+      "output": "1 2"
+    },
+    "gotcha": "std::queue::pop() returns void; read q.front() before calling q.pop().",
+    "related": [
+      "stack-push",
+      "priority-queue-push",
+      "deque-pop-front"
+    ],
+    "keywords": [
+      "queue",
+      "push",
+      "enqueue",
+      "fifo"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/queue/push"
+  },
+  {
+    "id": "priority-queue-push",
+    "name": "priority_queue::push",
+    "signature": "void push(const value_type& value)",
+    "module": "queue",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts an element into the heap and restores the priority queue order in O(log n) time.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T& | T&&",
+        "description": "The element to insert into the priority queue."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and queue.\n#include <iostream>\n#include <queue>\nint main() {\n    std::priority_queue<int> pq;\n    // Push values; the largest element floats to top().\n    pq.push(10);\n    pq.push(50);\n    pq.push(20);\n    std::cout << pq.top() << '\\n';\n    return 0;\n}",
+      "output": "50"
+    },
+    "gotcha": "std::priority_queue is a max-heap by default; pass std::greater<T> as the 3rd template argument for a min-heap.",
+    "related": [
+      "queue-push",
+      "stack-push"
+    ],
+    "keywords": [
+      "priority_queue",
+      "heap",
+      "push",
+      "max-heap"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/priority_queue/push"
+  },
+  {
+    "id": "span-subspan",
+    "name": "span::subspan",
+    "signature": "constexpr span<element_type, dynamic_extent> subspan(size_type offset, size_type count = dynamic_extent) const",
+    "module": "span",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a non-owning view over a contiguous subrange starting at offset with up to count elements (C++20).",
+    "params": [
+      {
+        "name": "offset",
+        "type": "size_t",
+        "description": "Zero-based starting index of the subrange."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "optional": true,
+        "default": "dynamic_extent",
+        "description": "Number of elements to include, or dynamic_extent for all remaining elements."
+      }
+    ],
+    "returns": "span<T>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, span, and vector (C++20).\n#include <iostream>\n#include <span>\n#include <vector>\nint main() {\n    std::vector<int> nums = {10, 20, 30, 40};\n    std::span<int> view(nums);\n    // View elements at indices 1 and 2 without copying.\n    auto mid = view.subspan(1, 2);\n    std::cout << mid[0] << ' ' << mid[1] << '\\n';\n    return 0;\n}",
+      "output": "20 30"
+    },
+    "gotcha": "std::span does not own memory and performs no bounds checking in subspan; out-of-range offset or count is undefined behavior.",
+    "related": [
+      "vector-data",
+      "string-view-substr"
+    ],
+    "keywords": [
+      "span",
+      "subspan",
+      "slice",
+      "view",
+      "c++20"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/span/subspan"
+  },
+  {
+    "id": "bitset-count",
+    "name": "bitset::count",
+    "signature": "constexpr size_t count() const noexcept",
+    "module": "bitset",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of bits currently set to 1 (population count) in the fixed-size bitset.",
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include bitset and iostream.\n#include <bitset>\n#include <iostream>\nint main() {\n    std::bitset<8> flags(\"10110010\");\n    // Count how many bits are set to 1.\n    std::cout << flags.count() << '\\n';\n    return 0;\n}",
+      "output": "4"
+    },
+    "gotcha": "count() returns the number of 1-bits, whereas size() returns the total fixed bit width N.",
+    "related": [
+      "array-fill",
+      "vector-size"
+    ],
+    "keywords": [
+      "bitset",
+      "count",
+      "popcount",
+      "bits",
+      "flags"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/bitset/count"
+  }
+]

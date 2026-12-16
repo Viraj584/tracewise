@@ -24,8 +24,10 @@ for (const { langId, langName, shikiLang, officialDocsName, officialDocsUrl, fun
     functionCount: functions.length,
     categories: FUNCTION_CATEGORIES.map(category => category.id).filter(id => categories.has(id)),
   })
-  for (const { id, name, signature, category, level, summary, keywords } of functions) {
-    search.push({ langId, langName, id, name, signature, category, level, summary, keywords: keywords ?? [] })
+  for (const { id, name, signature, module: mod, category, level, summary, params, keywords } of functions) {
+    const paramNames = (params ?? []).map(p => p.name)
+    const mergedKeywords = Array.from(new Set([...(keywords ?? []), ...(mod ? [mod] : []), ...paramNames]))
+    search.push({ langId, langName, id, name, signature, category, level, summary, keywords: mergedKeywords })
   }
 }
 

@@ -1,0 +1,1337 @@
+[
+  {
+    "id": "std-make-unique",
+    "name": "std::make_unique",
+    "signature": "template<class T, class... Args> unique_ptr<T> make_unique(Args&&... args)",
+    "module": "memory",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Allocates an object of type T on the heap and wraps it in a std::unique_ptr without raw new (C++14).",
+    "params": [
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Arguments forwarded to T's constructor (or array size for T[])."
+      }
+    ],
+    "returns": "std::unique_ptr<T>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, memory, and string.\n#include <iostream>\n#include <memory>\n#include <string>\nint main() {\n    // Allocate a string with exclusive ownership.\n    auto ptr = std::make_unique<std::string>(\"RAII\");\n    std::cout << *ptr << '\\n';\n    return 0;\n}",
+      "output": "RAII"
+    },
+    "gotcha": "A unique_ptr cannot be copied, only moved with std::move(); use std::make_shared if you need shared ownership.",
+    "related": [
+      "std-make-shared",
+      "unique-ptr-get",
+      "unique-ptr-reset"
+    ],
+    "keywords": [
+      "make_unique",
+      "unique_ptr",
+      "smart-pointer",
+      "raii",
+      "heap"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique"
+  },
+  {
+    "id": "std-make-shared",
+    "name": "std::make_shared",
+    "signature": "template<class T, class... Args> shared_ptr<T> make_shared(Args&&... args)",
+    "module": "memory",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Constructs T and its reference-counting control block in a single heap allocation, returning a std::shared_ptr.",
+    "params": [
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Arguments forwarded to T's constructor."
+      }
+    ],
+    "returns": "std::shared_ptr<T>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and memory.\n#include <iostream>\n#include <memory>\nint main() {\n    // Create a reference-counted int.\n    auto a = std::make_shared<int>(42);\n    auto b = a;\n    std::cout << *b << \" refs=\" << a.use_count() << '\\n';\n    return 0;\n}",
+      "output": "42 refs=2"
+    },
+    "gotcha": "Reference cycles between shared_ptr instances leak memory; break cycles with std::weak_ptr.",
+    "related": [
+      "std-make-unique",
+      "shared-ptr-use-count",
+      "weak-ptr-lock"
+    ],
+    "keywords": [
+      "make_shared",
+      "shared_ptr",
+      "refcount",
+      "smart-pointer"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared"
+  },
+  {
+    "id": "unique-ptr-get",
+    "name": "unique_ptr::get",
+    "signature": "pointer get() const noexcept",
+    "module": "memory",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the raw pointer managed by the unique_ptr without releasing ownership.",
+    "returns": "T* (or nullptr if empty)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and memory.\n#include <iostream>\n#include <memory>\nint main() {\n    auto p = std::make_unique<int>(99);\n    // Borrow the raw pointer for observation without transferring ownership.\n    int* raw = p.get();\n    std::cout << *raw << '\\n';\n    return 0;\n}",
+      "output": "99"
+    },
+    "gotcha": "Never pass p.get() to delete or wrap it in another smart pointer; the unique_ptr still owns it.",
+    "related": [
+      "unique-ptr-release",
+      "unique-ptr-reset",
+      "std-make-unique"
+    ],
+    "keywords": [
+      "unique_ptr",
+      "get",
+      "raw-pointer",
+      "borrow"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/unique_ptr/get"
+  },
+  {
+    "id": "unique-ptr-reset",
+    "name": "unique_ptr::reset",
+    "signature": "void reset(pointer ptr = pointer()) noexcept",
+    "module": "memory",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Destroys the currently managed object (if any) and takes ownership of ptr, or becomes empty if ptr is omitted.",
+    "params": [
+      {
+        "name": "ptr",
+        "type": "T*",
+        "optional": true,
+        "default": "nullptr",
+        "description": "Optional new raw pointer to manage, or nullptr to leave empty."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and memory.\n#include <iostream>\n#include <memory>\nint main() {\n    auto p = std::make_unique<int>(10);\n    // Destroy the managed int immediately and set p to null.\n    p.reset();\n    std::cout << std::boolalpha << (p == nullptr) << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Calling p.reset(p.get()) is undefined behavior because it deletes the object and tries to re-own it.",
+    "related": [
+      "unique-ptr-release",
+      "unique-ptr-get",
+      "std-make-unique"
+    ],
+    "keywords": [
+      "unique_ptr",
+      "reset",
+      "destroy",
+      "replace"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/unique_ptr/reset"
+  },
+  {
+    "id": "unique-ptr-release",
+    "name": "unique_ptr::release",
+    "signature": "pointer release() noexcept",
+    "module": "memory",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Relinquishes ownership of the managed object and returns the raw pointer, leaving the unique_ptr null without deleting.",
+    "returns": "T*",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and memory.\n#include <iostream>\n#include <memory>\nint main() {\n    auto p = std::make_unique<int>(7);\n    // Transfer ownership out to a raw pointer (caller must delete).\n    int* raw = p.release();\n    std::cout << *raw << ' ' << std::boolalpha << (p == nullptr) << '\\n';\n    delete raw;\n    return 0;\n}",
+      "output": "7 true"
+    },
+    "gotcha": "release() does NOT free the object; ignoring its return value leaks memory.",
+    "related": [
+      "unique-ptr-reset",
+      "unique-ptr-get"
+    ],
+    "keywords": [
+      "unique_ptr",
+      "release",
+      "ownership",
+      "c-api"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/unique_ptr/release"
+  },
+  {
+    "id": "shared-ptr-use-count",
+    "name": "shared_ptr::use_count",
+    "signature": "long use_count() const noexcept",
+    "module": "memory",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the number of std::shared_ptr instances sharing ownership of the managed object.",
+    "returns": "long",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and memory.\n#include <iostream>\n#include <memory>\nint main() {\n    auto sp1 = std::make_shared<int>(5);\n    { auto sp2 = sp1; std::cout << sp1.use_count() << ' '; }\n    // sp2 went out of scope, so count drops back to 1.\n    std::cout << sp1.use_count() << '\\n';\n    return 0;\n}",
+      "output": "2 1"
+    },
+    "gotcha": "In multithreaded code, use_count() is only an approximation; use it for debugging/diagnostics, not synchronization logic.",
+    "related": [
+      "std-make-shared",
+      "weak-ptr-lock"
+    ],
+    "keywords": [
+      "shared_ptr",
+      "use_count",
+      "refcount",
+      "ownership"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/shared_ptr/use_count"
+  },
+  {
+    "id": "weak-ptr-lock",
+    "name": "weak_ptr::lock",
+    "signature": "shared_ptr<T> lock() const noexcept",
+    "module": "memory",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Atomically creates a std::shared_ptr to the observed object if it still exists, or returns an empty shared_ptr if expired.",
+    "returns": "std::shared_ptr<T>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and memory.\n#include <iostream>\n#include <memory>\nint main() {\n    auto sp = std::make_shared<int>(42);\n    std::weak_ptr<int> wp = sp;\n    // Safely promote weak_ptr to shared_ptr before reading.\n    if (auto locked = wp.lock()) {\n        std::cout << *locked << '\\n';\n    }\n    return 0;\n}",
+      "output": "42"
+    },
+    "gotcha": "Never check !wp.expired() and then lock() separately in multithreaded code; lock() is atomic and avoids TOCTOU races.",
+    "related": [
+      "std-make-shared",
+      "shared-ptr-use-count"
+    ],
+    "keywords": [
+      "weak_ptr",
+      "lock",
+      "cycle",
+      "cache",
+      "thread-safe"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/memory/weak_ptr/lock"
+  },
+  {
+    "id": "std-move",
+    "name": "std::move",
+    "signature": "template<class T> constexpr remove_reference_t<T>&& move(T&& t) noexcept",
+    "module": "utility",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Unconditionally casts its argument to an rvalue reference, enabling move semantics without copying.",
+    "params": [
+      {
+        "name": "t",
+        "type": "T&&",
+        "description": "Object whose resources may be moved from."
+      }
+    ],
+    "returns": "std::remove_reference_t<T>&&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and utility.\n#include <iostream>\n#include <string>\n#include <utility>\nint main() {\n    std::string a = \"hello\";\n    // Transfer ownership of a's buffer into b.\n    std::string b = std::move(a);\n    std::cout << b << ' ' << a.size() << '\\n';\n    return 0;\n}",
+      "output": "hello 0"
+    },
+    "gotcha": "std::move itself does not move anything—it is just a cast; moving from a const object silently falls back to copying.",
+    "related": [
+      "std-forward",
+      "std-exchange",
+      "std-swap"
+    ],
+    "keywords": [
+      "move",
+      "rvalue",
+      "move-semantics",
+      "utility"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/move"
+  },
+  {
+    "id": "std-forward",
+    "name": "std::forward",
+    "signature": "template<class T> constexpr T&& forward(remove_reference_t<T>& t) noexcept",
+    "module": "utility",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Conditionally casts a forwarding reference back to its original lvalue or rvalue category (perfect forwarding).",
+    "params": [
+      {
+        "name": "t",
+        "type": "remove_reference_t<T>&",
+        "description": "Forwarding-reference parameter inside a template function."
+      }
+    ],
+    "returns": "T&&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and utility.\n#include <iostream>\n#include <string>\n#include <utility>\ntemplate <typename T>\nvoid relay(T&& arg) {\n    // Preserve lvalue/rvalue category when passing arg onward.\n    std::string s(std::forward<T>(arg));\n    std::cout << s << '\\n';\n}\nint main() { relay(std::string(\"fwd\")); return 0; }",
+      "output": "fwd"
+    },
+    "gotcha": "Always pass the deduced template parameter T explicitly as std::forward<T>(arg), and only use std::forward once on a given argument.",
+    "related": [
+      "std-move",
+      "std-make-unique"
+    ],
+    "keywords": [
+      "forward",
+      "perfect-forwarding",
+      "template",
+      "rvalue"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/forward"
+  },
+  {
+    "id": "std-swap",
+    "name": "std::swap",
+    "signature": "template<class T> constexpr void swap(T& a, T& b) noexcept(/*...*/)",
+    "module": "utility",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Exchanges the values of two objects a and b using move assignment when available.",
+    "params": [
+      {
+        "name": "a",
+        "type": "T&",
+        "description": "First object to swap."
+      },
+      {
+        "name": "b",
+        "type": "T&",
+        "description": "Second object to swap."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and utility.\n#include <iostream>\n#include <utility>\nint main() {\n    int x = 1, y = 2;\n    // Exchange x and y.\n    std::swap(x, y);\n    std::cout << x << ' ' << y << '\\n';\n    return 0;\n}",
+      "output": "2 1"
+    },
+    "gotcha": "In generic code, write using std::swap; swap(a, b); to enable ADL (argument-dependent lookup) for custom types.",
+    "related": [
+      "std-exchange",
+      "std-move",
+      "vector-swap"
+    ],
+    "keywords": [
+      "swap",
+      "exchange",
+      "adl",
+      "utility"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/algorithm/swap"
+  },
+  {
+    "id": "std-exchange",
+    "name": "std::exchange",
+    "signature": "template<class T, class U = T> constexpr T exchange(T& obj, U&& new_value)",
+    "module": "utility",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Replaces obj with new_value and returns the old value of obj in one atomic-looking expression (C++14).",
+    "params": [
+      {
+        "name": "obj",
+        "type": "T&",
+        "description": "Object whose value is replaced."
+      },
+      {
+        "name": "new_value",
+        "type": "U&&",
+        "description": "New value assigned to obj."
+      }
+    ],
+    "returns": "T (the previous value of obj)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and utility.\n#include <iostream>\n#include <utility>\nint main() {\n    int state = 10;\n    // Replace state with 20 and capture the previous value.\n    int prev = std::exchange(state, 20);\n    std::cout << prev << \" -> \" << state << '\\n';\n    return 0;\n}",
+      "output": "10 -> 20"
+    },
+    "gotcha": "std::exchange is NOT thread-safe/atomic; use std::atomic::exchange for concurrent code.",
+    "related": [
+      "std-swap",
+      "std-move"
+    ],
+    "keywords": [
+      "exchange",
+      "replace",
+      "move-constructor",
+      "c++14"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/exchange"
+  },
+  {
+    "id": "std-make-pair",
+    "name": "std::make_pair",
+    "signature": "template<class T1, class T2> constexpr pair<V1, V2> make_pair(T1&& t, T2&& u)",
+    "module": "utility",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Constructs a std::pair while automatically deducing the element types from its arguments.",
+    "params": [
+      {
+        "name": "t",
+        "type": "T1&&",
+        "description": "Value for the first member."
+      },
+      {
+        "name": "u",
+        "type": "T2&&",
+        "description": "Value for the second member."
+      }
+    ],
+    "returns": "std::pair<V1, V2>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and utility.\n#include <iostream>\n#include <string>\n#include <utility>\nint main() {\n    // Deduce std::pair<int, std::string> automatically.\n    auto p = std::make_pair(200, std::string(\"OK\"));\n    std::cout << p.first << ' ' << p.second << '\\n';\n    return 0;\n}",
+      "output": "200 OK"
+    },
+    "gotcha": "Since C++17 CTAD, std::pair p(200, std::string(\"OK\")) works directly; avoid std::make_pair<int, int>(a, b) with explicit template args.",
+    "related": [
+      "std-make-tuple",
+      "std-tie",
+      "std-get"
+    ],
+    "keywords": [
+      "make_pair",
+      "pair",
+      "tuple",
+      "deduction"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/pair/make_pair"
+  },
+  {
+    "id": "std-make-tuple",
+    "name": "std::make_tuple",
+    "signature": "template<class... Types> constexpr tuple<VTypes...> make_tuple(Types&&... args)",
+    "module": "tuple",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Creates a fixed-size heterogeneous std::tuple, deducing element types from the arguments.",
+    "params": [
+      {
+        "name": "args",
+        "type": "Types&&...",
+        "description": "Zero or more values to store in the tuple."
+      }
+    ],
+    "returns": "std::tuple<VTypes...>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and tuple.\n#include <iostream>\n#include <string>\n#include <tuple>\nint main() {\n    // Pack heterogeneous values into a tuple and unpack with structured bindings.\n    auto row = std::make_tuple(1, std::string(\"Ada\"), 99.5);\n    auto [id, name, score] = row;\n    std::cout << id << ':' << name << '\\n';\n    return 0;\n}",
+      "output": "1:Ada"
+    },
+    "gotcha": "To store a reference inside make_tuple instead of a copy, wrap the variable with std::ref(x).",
+    "related": [
+      "std-tie",
+      "std-get",
+      "std-make-pair"
+    ],
+    "keywords": [
+      "make_tuple",
+      "tuple",
+      "heterogeneous",
+      "structured-binding"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/tuple/make_tuple"
+  },
+  {
+    "id": "std-tie",
+    "name": "std::tie",
+    "signature": "template<class... Types> constexpr tuple<Types&...> tie(Types&... args) noexcept",
+    "module": "tuple",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a tuple of lvalue references for unpacking tuples/pairs or implementing lexicographical operator<.",
+    "params": [
+      {
+        "name": "args",
+        "type": "Types&...",
+        "description": "Variables to bind by lvalue reference (use std::ignore to skip fields)."
+      }
+    ],
+    "returns": "std::tuple<Types&...>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and tuple.\n#include <iostream>\n#include <string>\n#include <tuple>\nint main() {\n    int id = 0; std::string name;\n    // Unpack a tuple into existing variables, ignoring the 3rd field.\n    std::tie(id, name, std::ignore) = std::make_tuple(7, std::string(\"Ada\"), true);\n    std::cout << id << ' ' << name << '\\n';\n    return 0;\n}",
+      "output": "7 Ada"
+    },
+    "gotcha": "For declaring new variables from a tuple in C++17+, structured bindings (auto [a, b] = t;) are cleaner than std::tie.",
+    "related": [
+      "std-make-tuple",
+      "std-get",
+      "std-ref"
+    ],
+    "keywords": [
+      "tie",
+      "unpack",
+      "ignore",
+      "lexicographical"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/tuple/tie"
+  },
+  {
+    "id": "std-get",
+    "name": "std::get",
+    "signature": "template<size_t I, class... Types> constexpr tuple_element_t<I, tuple<Types...>>& get(tuple<Types...>& t) noexcept",
+    "module": "tuple",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Accesses an element of a std::tuple, std::pair, std::array, or std::variant by compile-time index or unique type.",
+    "params": [
+      {
+        "name": "t",
+        "type": "tuple | pair | array | variant",
+        "description": "The tuple-like or variant object whose element is accessed."
+      }
+    ],
+    "returns": "Reference to the Ith (or typed) element",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and tuple.\n#include <iostream>\n#include <string>\n#include <tuple>\nint main() {\n    auto t = std::make_tuple(10, std::string(\"hi\"));\n    // Access tuple elements by compile-time index.\n    std::cout << std::get<0>(t) << ' ' << std::get<1>(t) << '\\n';\n    return 0;\n}",
+      "output": "10 hi"
+    },
+    "gotcha": "On std::variant, std::get<T>(v) throws std::bad_variant_access if v does not currently hold T; check with std::holds_alternative first.",
+    "related": [
+      "std-make-tuple",
+      "std-holds-alternative",
+      "std-visit"
+    ],
+    "keywords": [
+      "get",
+      "tuple",
+      "variant",
+      "array"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/tuple/get"
+  },
+  {
+    "id": "optional-value-or",
+    "name": "optional::value_or",
+    "signature": "template<class U> constexpr T value_or(U&& default_value) const&",
+    "module": "optional",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained value if the std::optional is engaged, or default_value otherwise (C++17).",
+    "params": [
+      {
+        "name": "default_value",
+        "type": "U&&",
+        "description": "Fallback value returned when the optional is empty (std::nullopt)."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and optional (C++17).\n#include <iostream>\n#include <optional>\nint main() {\n    std::optional<int> port;\n    // Fall back to 8080 when port is empty.\n    std::cout << port.value_or(8080) << '\\n';\n    return 0;\n}",
+      "output": "8080"
+    },
+    "gotcha": "default_value is eagerly evaluated before value_or() runs, and value_or() returns a copy (not a reference).",
+    "related": [
+      "optional-has-value",
+      "optional-and-then",
+      "expected-value-or"
+    ],
+    "keywords": [
+      "optional",
+      "value_or",
+      "fallback",
+      "default",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/optional/value_or"
+  },
+  {
+    "id": "optional-has-value",
+    "name": "optional::has_value",
+    "signature": "constexpr bool has_value() const noexcept",
+    "module": "optional",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks whether the std::optional currently holds a value rather than std::nullopt (C++17).",
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and optional (C++17).\n#include <iostream>\n#include <optional>\nint main() {\n    std::optional<int> found = 42;\n    // Check whether a value is present before dereferencing.\n    if (found.has_value()) {\n        std::cout << *found << '\\n';\n    }\n    return 0;\n}",
+      "output": "42"
+    },
+    "gotcha": "Dereferencing an empty optional with *opt is undefined behavior, whereas opt.value() throws std::bad_optional_access.",
+    "related": [
+      "optional-value-or",
+      "optional-and-then"
+    ],
+    "keywords": [
+      "optional",
+      "has_value",
+      "nullopt",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/optional/operator_bool"
+  },
+  {
+    "id": "optional-and-then",
+    "name": "optional::and_then",
+    "signature": "template<class F> constexpr auto and_then(F&& f) &",
+    "module": "optional",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Monadic operation that invokes f(value) returning an optional if engaged, or propagates std::nullopt if empty (C++23).",
+    "params": [
+      {
+        "name": "f",
+        "type": "F&&",
+        "description": "Callable taking the contained T and returning a std::optional<U>."
+      }
+    ],
+    "returns": "std::optional<U>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and optional (C++23).\n#include <iostream>\n#include <optional>\nint main() {\n    std::optional<int> n = 10;\n    // Chain a fallible step that only runs when n has a value.\n    auto half = n.and_then([](int x) -> std::optional<int> {\n        return x % 2 == 0 ? std::optional<int>(x / 2) : std::nullopt;\n    });\n    std::cout << half.value_or(-1) << '\\n';\n    return 0;\n}",
+      "output": "5"
+    },
+    "gotcha": "Requires C++23, and f MUST return a std::optional (unlike transform(), which wraps a plain return value in an optional).",
+    "related": [
+      "optional-value-or",
+      "optional-has-value"
+    ],
+    "keywords": [
+      "optional",
+      "and_then",
+      "monadic",
+      "c++23"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/optional/and_then"
+  },
+  {
+    "id": "variant-index",
+    "name": "variant::index",
+    "signature": "constexpr size_t index() const noexcept",
+    "module": "variant",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the zero-based index of the alternative type currently held by the std::variant (C++17).",
+    "returns": "size_t (or variant_npos if valueless_by_exception)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and variant (C++17).\n#include <iostream>\n#include <string>\n#include <variant>\nint main() {\n    std::variant<int, std::string> v = \"hello\";\n    // Index 1 corresponds to std::string in variant<int, string>.\n    std::cout << v.index() << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "Prefer std::holds_alternative<T>(v) or std::visit over magic index numbers when possible.",
+    "related": [
+      "std-holds-alternative",
+      "std-visit",
+      "std-get"
+    ],
+    "keywords": [
+      "variant",
+      "index",
+      "sum-type",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/variant/index"
+  },
+  {
+    "id": "std-visit",
+    "name": "std::visit",
+    "signature": "template<class Visitor, class... Variants> constexpr decltype(auto) visit(Visitor&& vis, Variants&&... vars)",
+    "module": "variant",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Applies a visitor callable to the currently active alternative(s) of one or more std::variant objects (C++17).",
+    "params": [
+      {
+        "name": "vis",
+        "type": "Visitor&&",
+        "description": "Callable (such as a generic lambda or overloaded struct) accepting every alternative type."
+      },
+      {
+        "name": "vars",
+        "type": "Variants&&...",
+        "description": "One or more std::variant objects to dispatch on."
+      }
+    ],
+    "returns": "Return value of the selected visitor overload",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and variant (C++17).\n#include <iostream>\n#include <string>\n#include <variant>\nint main() {\n    std::variant<int, std::string> v = 42;\n    // Dispatch on whichever type v currently holds.\n    std::visit([](const auto& val) { std::cout << val << '\\n'; }, v);\n    return 0;\n}",
+      "output": "42"
+    },
+    "gotcha": "All visitor branches must return the same type, and the visitor must handle every alternative in the variant or compilation fails.",
+    "related": [
+      "std-holds-alternative",
+      "variant-index",
+      "std-get"
+    ],
+    "keywords": [
+      "visit",
+      "variant",
+      "pattern-matching",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/variant/visit"
+  },
+  {
+    "id": "std-holds-alternative",
+    "name": "std::holds_alternative",
+    "signature": "template<class T, class... Types> constexpr bool holds_alternative(const variant<Types...>& v) noexcept",
+    "module": "variant",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks at runtime whether a std::variant currently holds the specified alternative type T (C++17).",
+    "params": [
+      {
+        "name": "v",
+        "type": "const variant<Types...>&",
+        "description": "The variant to inspect."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and variant (C++17).\n#include <iostream>\n#include <string>\n#include <variant>\nint main() {\n    std::variant<int, std::string> v = std::string(\"C++\");\n    // Check if v currently holds a std::string.\n    std::cout << std::boolalpha << std::holds_alternative<std::string>(v) << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Fails to compile if T appears more than once in Types..., or is not one of the variant's alternatives.",
+    "related": [
+      "std-visit",
+      "variant-index",
+      "std-get"
+    ],
+    "keywords": [
+      "holds_alternative",
+      "variant",
+      "type-check",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/variant/holds_alternative"
+  },
+  {
+    "id": "expected-value-or",
+    "name": "expected::value_or",
+    "signature": "template<class U> constexpr T value_or(U&& default_value) const&",
+    "module": "expected",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the expected value if present, or default_value if the std::expected holds an error (C++23).",
+    "params": [
+      {
+        "name": "default_value",
+        "type": "U&&",
+        "description": "Fallback value returned when the expected object holds an unexpected error."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include expected, iostream, and string (C++23).\n#include <expected>\n#include <iostream>\n#include <string>\nint main() {\n    std::expected<int, std::string> res = std::unexpected(\"parse error\");\n    // Recover with a fallback value when res holds an error.\n    std::cout << res.value_or(0) << '\\n';\n    return 0;\n}",
+      "output": "0"
+    },
+    "gotcha": "Requires C++23 (<expected>); calling res.value() on an error state throws std::bad_expected_access.",
+    "related": [
+      "optional-value-or",
+      "optional-and-then"
+    ],
+    "keywords": [
+      "expected",
+      "value_or",
+      "error-handling",
+      "c++23"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/expected/value_or"
+  },
+  {
+    "id": "std-function",
+    "name": "std::function",
+    "signature": "template<class R, class... Args> class function<R(Args...)>",
+    "module": "functional",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Type-erased polymorphic wrapper that can store and invoke any callable matching signature R(Args...).",
+    "params": [
+      {
+        "name": "f",
+        "type": "Callable",
+        "optional": true,
+        "description": "Lambda, function pointer, or functor with a compatible signature."
+      }
+    ],
+    "returns": "std::function<R(Args...)>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include functional and iostream.\n#include <functional>\n#include <iostream>\nint main() {\n    // Store a lambda inside a std::function callback.\n    std::function<int(int, int)> op = [](int a, int b) { return a + b; };\n    std::cout << op(3, 4) << '\\n';\n    return 0;\n}",
+      "output": "7"
+    },
+    "gotcha": "Calling an empty std::function throws std::bad_function_call, and type erasure has a small virtual-call overhead compared to auto/templates.",
+    "related": [
+      "std-bind",
+      "std-ref"
+    ],
+    "keywords": [
+      "function",
+      "callback",
+      "type-erasure",
+      "callable"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/functional/function"
+  },
+  {
+    "id": "std-bind",
+    "name": "std::bind",
+    "signature": "template<class F, class... Args> /*unspecified*/ bind(F&& f, Args&&... args)",
+    "module": "functional",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a forwarding call wrapper that fixes some or all arguments of f, using placeholders for remaining arguments.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F&&",
+        "description": "Callable or member function pointer to bind."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Bound values or std::placeholders::_1, _2, etc."
+      }
+    ],
+    "returns": "unspecified callable wrapper",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include functional and iostream.\n#include <functional>\n#include <iostream>\nint sub(int a, int b) { return a - b; }\nint main() {\n    // Bind the second argument to 10.\n    auto minus10 = std::bind(sub, std::placeholders::_1, 10);\n    std::cout << minus10(25) << '\\n';\n    return 0;\n}",
+      "output": "15"
+    },
+    "gotcha": "Bound arguments are copied by default unless wrapped in std::ref(); in modern C++, a lambda is usually faster and clearer than std::bind.",
+    "related": [
+      "std-function",
+      "std-ref"
+    ],
+    "keywords": [
+      "bind",
+      "partial-application",
+      "placeholders",
+      "functional"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/functional/bind"
+  },
+  {
+    "id": "std-ref",
+    "name": "std::ref",
+    "signature": "template<class T> constexpr reference_wrapper<T> ref(T& t) noexcept",
+    "module": "functional",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Wraps an lvalue reference in a copyable std::reference_wrapper<T> so templates like std::thread or std::bind pass it by reference.",
+    "params": [
+      {
+        "name": "t",
+        "type": "T&",
+        "description": "Lvalue object to wrap by reference."
+      }
+    ],
+    "returns": "std::reference_wrapper<T>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include functional, iostream, and thread.\n#include <functional>\n#include <iostream>\n#include <thread>\nint main() {\n    int total = 0;\n    // Pass total by reference to the thread using std::ref.\n    std::thread t([](int& x) { x = 42; }, std::ref(total));\n    t.join();\n    std::cout << total << '\\n';\n    return 0;\n}",
+      "output": "42"
+    },
+    "gotcha": "Never pass a temporary or local variable that goes out of scope before the wrapper is used; use std::cref for const references.",
+    "related": [
+      "std-bind",
+      "thread-join"
+    ],
+    "keywords": [
+      "ref",
+      "reference_wrapper",
+      "thread",
+      "bind"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/functional/ref"
+  },
+  {
+    "id": "thread-join",
+    "name": "thread::join",
+    "signature": "void join()",
+    "module": "thread",
+    "category": "async",
+    "level": "beginner",
+    "summary": "Blocks the calling thread until the thread represented by *this finishes execution.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and thread.\n#include <iostream>\n#include <thread>\nint main() {\n    std::thread worker([] { std::cout << \"done\\n\"; });\n    // Wait for the worker thread before exiting main.\n    worker.join();\n    return 0;\n}",
+      "output": "done"
+    },
+    "gotcha": "Destroying a joinable std::thread without calling join() or detach() calls std::terminate(); prefer C++20 std::jthread which joins automatically.",
+    "related": [
+      "std-jthread",
+      "std-async",
+      "std-ref"
+    ],
+    "keywords": [
+      "thread",
+      "join",
+      "concurrency",
+      "wait"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/thread/thread/join"
+  },
+  {
+    "id": "std-jthread",
+    "name": "std::jthread",
+    "signature": "template<class F, class... Args> explicit jthread(F&& f, Args&&... args)",
+    "module": "thread",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "RAII thread class that automatically requests stop and joins on destruction, preventing std::terminate bugs (C++20).",
+    "params": [
+      {
+        "name": "f",
+        "type": "F&&",
+        "description": "Callable to execute on the new thread (optionally taking std::stop_token as first parameter)."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "optional": true,
+        "description": "Arguments forwarded to f."
+      }
+    ],
+    "returns": "std::jthread",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and thread (C++20).\n#include <iostream>\n#include <thread>\nint main() {\n    // jthread automatically joins when it leaves scope.\n    std::jthread worker([] { std::cout << \"auto-joined\\n\"; });\n    return 0;\n}",
+      "output": "auto-joined"
+    },
+    "gotcha": "Requires C++20; because it joins in its destructor, make sure shared data outlives the jthread object.",
+    "related": [
+      "thread-join",
+      "std-async",
+      "std-scoped-lock"
+    ],
+    "keywords": [
+      "jthread",
+      "raii",
+      "stop_token",
+      "c++20",
+      "thread"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/thread/jthread"
+  },
+  {
+    "id": "std-lock-guard",
+    "name": "std::lock_guard",
+    "signature": "explicit lock_guard(mutex_type& m)",
+    "module": "mutex",
+    "category": "async",
+    "level": "beginner",
+    "summary": "Lightweight RAII mutex wrapper that locks a single mutex on construction and unlocks it on destruction.",
+    "params": [
+      {
+        "name": "m",
+        "type": "Mutex&",
+        "description": "Mutex to lock for the lifetime of the guard."
+      }
+    ],
+    "returns": "std::lock_guard<Mutex>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and mutex.\n#include <iostream>\n#include <mutex>\nint main() {\n    std::mutex mtx;\n    int counter = 0;\n    // Lock mtx for this scope; unlocks automatically even on exceptions.\n    { std::lock_guard<std::mutex> lock(mtx); ++counter; }\n    std::cout << counter << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "lock_guard cannot be unlocked early or moved; use std::unique_lock for manual unlock/condition_variable, or std::scoped_lock for multiple mutexes.",
+    "related": [
+      "std-scoped-lock",
+      "std-unique-lock"
+    ],
+    "keywords": [
+      "lock_guard",
+      "mutex",
+      "raii",
+      "synchronization"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/thread/lock_guard"
+  },
+  {
+    "id": "std-scoped-lock",
+    "name": "std::scoped_lock",
+    "signature": "explicit scoped_lock(MutexTypes&... m)",
+    "module": "mutex",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Deadlock-avoiding RAII wrapper that locks zero, one, or multiple mutexes simultaneously and unlocks them on scope exit (C++17).",
+    "params": [
+      {
+        "name": "m",
+        "type": "MutexTypes&...",
+        "description": "One or more mutexes to lock together using a deadlock-avoidance algorithm."
+      }
+    ],
+    "returns": "std::scoped_lock<MutexTypes...>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and mutex (C++17).\n#include <iostream>\n#include <mutex>\nint main() {\n    std::mutex m1, m2;\n    // Lock both mutexes without risking lock-order deadlock.\n    { std::scoped_lock lock(m1, m2); std::cout << \"locked\\n\"; }\n    return 0;\n}",
+      "output": "locked"
+    },
+    "gotcha": "Requires C++17; prefer std::scoped_lock over std::lock_guard in new C++17+ code because it supports CTAD and multiple mutexes.",
+    "related": [
+      "std-lock-guard",
+      "std-unique-lock"
+    ],
+    "keywords": [
+      "scoped_lock",
+      "deadlock",
+      "mutex",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/thread/scoped_lock"
+  },
+  {
+    "id": "std-unique-lock",
+    "name": "std::unique_lock",
+    "signature": "explicit unique_lock(mutex_type& m)",
+    "module": "mutex",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Flexible RAII mutex wrapper supporting deferred locking, manual unlock/relock, try_lock, and std::condition_variable.",
+    "params": [
+      {
+        "name": "m",
+        "type": "Mutex&",
+        "description": "Mutex to manage."
+      }
+    ],
+    "returns": "std::unique_lock<Mutex>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and mutex.\n#include <iostream>\n#include <mutex>\nint main() {\n    std::mutex mtx;\n    std::unique_lock<std::mutex> lock(mtx);\n    // Explicitly unlock before the end of the scope.\n    lock.unlock();\n    std::cout << std::boolalpha << lock.owns_lock() << '\\n';\n    return 0;\n}",
+      "output": "false"
+    },
+    "gotcha": "Slightly heavier than lock_guard because it tracks ownership state; use it only when you need unlock(), try_lock(), or condition_variable.",
+    "related": [
+      "std-lock-guard",
+      "std-scoped-lock"
+    ],
+    "keywords": [
+      "unique_lock",
+      "mutex",
+      "condition_variable",
+      "defer_lock"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/thread/unique_lock"
+  },
+  {
+    "id": "std-async",
+    "name": "std::async",
+    "signature": "template<class F, class... Args> future<invoke_result_t<F, Args...>> async(launch policy = launch::async | launch::deferred, F&& f, Args&&... args)",
+    "module": "future",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Runs a callable asynchronously (or lazily) and returns a std::future holding its eventual result or exception.",
+    "params": [
+      {
+        "name": "policy",
+        "type": "std::launch",
+        "optional": true,
+        "default": "launch::async | launch::deferred",
+        "description": "Launch policy: std::launch::async forces a new thread; deferred runs on .get()."
+      },
+      {
+        "name": "f",
+        "type": "F&&",
+        "description": "Callable task to execute."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "optional": true,
+        "description": "Arguments forwarded to f."
+      }
+    ],
+    "returns": "std::future<R>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include future and iostream.\n#include <future>\n#include <iostream>\nint main() {\n    // Launch a task asynchronously and retrieve its return value.\n    auto fut = std::async(std::launch::async, [](int x) { return x * x; }, 6);\n    std::cout << fut.get() << '\\n';\n    return 0;\n}",
+      "output": "36"
+    },
+    "gotcha": "If you do not store the returned std::future, its destructor blocks until the task finishes—making the call effectively synchronous!",
+    "related": [
+      "thread-join",
+      "std-jthread"
+    ],
+    "keywords": [
+      "async",
+      "future",
+      "task",
+      "launch"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/thread/async"
+  },
+  {
+    "id": "atomic-fetch-add",
+    "name": "atomic::fetch_add",
+    "signature": "T fetch_add(T arg, memory_order order = memory_order_seq_cst) noexcept",
+    "module": "atomic",
+    "category": "async",
+    "level": "advanced",
+    "summary": "Atomically adds arg to the stored value without data races and returns the value held BEFORE the addition.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "T",
+        "description": "Value to add atomically."
+      },
+      {
+        "name": "order",
+        "type": "std::memory_order",
+        "optional": true,
+        "default": "std::memory_order_seq_cst",
+        "description": "Memory synchronization ordering constraint."
+      }
+    ],
+    "returns": "T (the previous value before adding arg)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include atomic and iostream.\n#include <atomic>\n#include <iostream>\nint main() {\n    std::atomic<int> counter{10};\n    // Atomically add 5; fetch_add returns the old value (10).\n    int prev = counter.fetch_add(5);\n    std::cout << prev << ' ' << counter.load() << '\\n';\n    return 0;\n}",
+      "output": "10 15"
+    },
+    "gotcha": "fetch_add returns the OLD value (like i++), whereas operator+= returns the NEW value.",
+    "related": [
+      "std-exchange",
+      "std-lock-guard"
+    ],
+    "keywords": [
+      "atomic",
+      "fetch_add",
+      "lock-free",
+      "counter"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/atomic/atomic/fetch_add"
+  },
+  {
+    "id": "filesystem-exists",
+    "name": "filesystem::exists",
+    "signature": "bool exists(const path& p)",
+    "module": "filesystem",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether a file or directory exists at the given filesystem path (C++17).",
+    "params": [
+      {
+        "name": "p",
+        "type": "const std::filesystem::path&",
+        "description": "Filesystem path to check."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include filesystem and iostream (C++17).\n#include <filesystem>\n#include <iostream>\nint main() {\n    // Check if the current working directory exists.\n    bool ok = std::filesystem::exists(std::filesystem::current_path());\n    std::cout << std::boolalpha << ok << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Throws std::filesystem::filesystem_error on permission errors unless you pass a std::error_code& second argument.",
+    "related": [
+      "filesystem-create-directories",
+      "filesystem-directory-iterator",
+      "std-ifstream"
+    ],
+    "keywords": [
+      "filesystem",
+      "exists",
+      "path",
+      "c++17",
+      "file"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/filesystem/exists"
+  },
+  {
+    "id": "filesystem-create-directories",
+    "name": "filesystem::create_directories",
+    "signature": "bool create_directories(const path& p)",
+    "module": "filesystem",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a directory and all missing parent directories (like mkdir -p) (C++17).",
+    "params": [
+      {
+        "name": "p",
+        "type": "const std::filesystem::path&",
+        "description": "Directory path to create."
+      }
+    ],
+    "returns": "bool (true if newly created, false if it already existed)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include filesystem and iostream (C++17).\n#include <filesystem>\n#include <iostream>\nint main() {\n    namespace fs = std::filesystem;\n    // Ensure nested output directories exist.\n    bool created = fs::create_directories(fs::temp_directory_path() / \"tracewise_demo/sub\");\n    std::cout << std::boolalpha << created << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Returns false (not an error) if the directory already exists; use the std::error_code overload to avoid exceptions.",
+    "related": [
+      "filesystem-exists",
+      "filesystem-directory-iterator"
+    ],
+    "keywords": [
+      "create_directories",
+      "mkdir",
+      "filesystem",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/filesystem/create_directory"
+  },
+  {
+    "id": "filesystem-directory-iterator",
+    "name": "filesystem::directory_iterator",
+    "signature": "explicit directory_iterator(const path& p)",
+    "module": "filesystem",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Iterates over the direct entries (files and subdirectories) of a directory (C++17).",
+    "params": [
+      {
+        "name": "p",
+        "type": "const std::filesystem::path&",
+        "description": "Path to the directory to list."
+      }
+    ],
+    "returns": "directory_iterator",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include filesystem and iostream (C++17).\n#include <filesystem>\n#include <iostream>\nint main() {\n    int count = 0;\n    // Count entries in the current directory.\n    for (const auto& entry : std::filesystem::directory_iterator(\".\")) {\n        ++count;\n    }\n    std::cout << (count >= 0) << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "Does not recurse into subdirectories (use recursive_directory_iterator for that) and yields entries in unspecified order.",
+    "related": [
+      "filesystem-exists",
+      "filesystem-create-directories"
+    ],
+    "keywords": [
+      "directory_iterator",
+      "ls",
+      "walk",
+      "filesystem",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/filesystem/directory_iterator"
+  },
+  {
+    "id": "chrono-steady-clock-now",
+    "name": "chrono::steady_clock::now",
+    "signature": "static time_point now() noexcept",
+    "module": "chrono",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns a monotonic timestamp from steady_clock, ideal for measuring elapsed durations accurately.",
+    "returns": "std::chrono::steady_clock::time_point",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include chrono and iostream.\n#include <chrono>\n#include <iostream>\nint main() {\n    // Capture start and end timestamps to measure elapsed time.\n    auto start = std::chrono::steady_clock::now();\n    auto end = std::chrono::steady_clock::now();\n    auto us = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();\n    std::cout << (us >= 0) << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "Always use steady_clock (not system_clock) for benchmarking and timeouts, because system_clock can jump backward on NTP/DST updates.",
+    "related": [
+      "std-async",
+      "thread-join"
+    ],
+    "keywords": [
+      "chrono",
+      "steady_clock",
+      "now",
+      "timer",
+      "benchmark"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/chrono/steady_clock/now"
+  },
+  {
+    "id": "std-regex-search",
+    "name": "std::regex_search",
+    "signature": "bool regex_search(const string& s, smatch& m, const regex& e)",
+    "module": "regex",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Searches a string for the first substring matching a regular expression and optionally populates capture groups.",
+    "params": [
+      {
+        "name": "s",
+        "type": "const string&",
+        "description": "Target string to search."
+      },
+      {
+        "name": "m",
+        "type": "std::smatch&",
+        "optional": true,
+        "description": "Optional match_results object receiving the matched substring and capture groups."
+      },
+      {
+        "name": "e",
+        "type": "const std::regex&",
+        "description": "Compiled regular expression."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, regex, and string.\n#include <iostream>\n#include <regex>\n#include <string>\nint main() {\n    std::string text = \"order #404 failed\";\n    std::smatch m;\n    // Extract the first sequence of digits.\n    if (std::regex_search(text, m, std::regex(\"(\\\\d+)\"))) {\n        std::cout << m[1] << '\\n';\n    }\n    return 0;\n}",
+      "output": "404"
+    },
+    "gotcha": "Compiling std::regex is expensive—hoist it outside loops; also note regex_match requires matching the ENTIRE string, whereas regex_search finds a substring.",
+    "related": [
+      "std-regex-replace",
+      "string-find"
+    ],
+    "keywords": [
+      "regex_search",
+      "regex",
+      "pattern",
+      "capture"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/regex/regex_search"
+  },
+  {
+    "id": "std-regex-replace",
+    "name": "std::regex_replace",
+    "signature": "string regex_replace(const string& s, const regex& rgx, const string& fmt)",
+    "module": "regex",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a new string with every regular expression match in s replaced by the format string fmt.",
+    "params": [
+      {
+        "name": "s",
+        "type": "const string&",
+        "description": "Input string."
+      },
+      {
+        "name": "rgx",
+        "type": "const std::regex&",
+        "description": "Compiled regular expression to match."
+      },
+      {
+        "name": "fmt",
+        "type": "const string&",
+        "description": "Replacement string (supports $1, $2, $& backreferences)."
+      }
+    ],
+    "returns": "std::string",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, regex, and string.\n#include <iostream>\n#include <regex>\n#include <string>\nint main() {\n    std::string raw = \"a   b\\tc\";\n    // Collapse runs of whitespace into single spaces.\n    std::string clean = std::regex_replace(raw, std::regex(\"\\\\s+\"), \" \");\n    std::cout << clean << '\\n';\n    return 0;\n}",
+      "output": "a b c"
+    },
+    "gotcha": "std::regex_replace returns a new string rather than mutating s in place, and std::regex can be slow on large inputs.",
+    "related": [
+      "std-regex-search",
+      "string-replace"
+    ],
+    "keywords": [
+      "regex_replace",
+      "regex",
+      "replace",
+      "sanitize"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/regex/regex_replace"
+  }
+]

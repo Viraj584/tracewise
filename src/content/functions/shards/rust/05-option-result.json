@@ -1,0 +1,900 @@
+[
+  {
+    "id": "option-is-some",
+    "name": "Option::is_some",
+    "signature": "const fn is_some(&self) -> bool",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns true if the Option holds a Some value, without consuming or unwrapping it.",
+    "params": [],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check whether an Option contains a value.\n    let x: Option<i32> = Some(5);\n    // Print the boolean result.\n    println!(\"{}\", x.is_some());\n}",
+      "output": "true",
+      "caption": "Checking for Some without unwrapping"
+    },
+    "gotcha": "is_some does not give you the inner value; if you need the value too, use if let Some(v) = x instead of is_some() followed by unwrap().",
+    "related": ["option-is-none", "option-is-some-and"],
+    "keywords": ["is_some", "option", "check", "present"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.is_some"
+  },
+  {
+    "id": "option-is-none",
+    "name": "Option::is_none",
+    "signature": "const fn is_none(&self) -> bool",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns true if the Option is None.",
+    "params": [],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check whether an Option is empty.\n    let x: Option<&str> = None;\n    // Print the boolean result.\n    println!(\"{}\", x.is_none());\n}",
+      "output": "true",
+      "caption": "Checking for None"
+    },
+    "gotcha": "is_none only tests emptiness; use let Some(v) = x else { ... } when you want an early return on None while extracting the value.",
+    "related": ["option-is-some", "option-is-some-and"],
+    "keywords": ["is_none", "option", "empty", "null"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.is_none"
+  },
+  {
+    "id": "option-is-some-and",
+    "name": "Option::is_some_and",
+    "signature": "fn is_some_and(self, f: impl FnOnce(T) -> bool) -> bool",
+    "module": "Option",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Returns true if the Option is Some and the inner value satisfies the given predicate.",
+    "params": [
+      {
+        "name": "f",
+        "type": "impl FnOnce(T) -> bool",
+        "description": "Predicate applied to the contained value if Some."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if Some and greater than 10.\n    let score = Some(15);\n    // Print true because 15 > 10.\n    println!(\"{}\", score.is_some_and(|n| n > 10));\n}",
+      "output": "true",
+      "caption": "Testing a contained value in one call"
+    },
+    "gotcha": "is_some_and consumes self by value; call .as_ref().is_some_and(...) if you only want to borrow a non-Copy Option.",
+    "related": ["option-is-some", "option-filter"],
+    "keywords": ["is_some_and", "predicate", "option", "check"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.is_some_and"
+  },
+  {
+    "id": "option-unwrap",
+    "name": "Option::unwrap",
+    "signature": "const fn unwrap(self) -> T",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the contained Some value, panicking at runtime if the Option is None.",
+    "params": [],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Extract the value from a Some Option.\n    let name = Some(\"Ada\").unwrap();\n    // Print the unwrapped string.\n    println!(\"{name}\");\n}",
+      "output": "Ada",
+      "caption": "Unwrapping a Some value"
+    },
+    "gotcha": "Calling unwrap() on None crashes the thread with a generic panic message; prefer expect(), unwrap_or(), or pattern matching in production code.",
+    "related": ["option-expect", "option-unwrap-or", "option-unwrap-or-else"],
+    "keywords": ["unwrap", "extract", "panic", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap"
+  },
+  {
+    "id": "option-expect",
+    "name": "Option::expect",
+    "signature": "const fn expect(self, msg: &str) -> T",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the contained Some value, or panics with a custom explanatory message if None.",
+    "params": [
+      {
+        "name": "msg",
+        "type": "&str",
+        "description": "Message included in the panic output if the Option is None."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Unwrap with a clear invariant message.\n    let port = Some(8080).expect(\"port must be configured\");\n    // Print the extracted port.\n    println!(\"{port}\");\n}",
+      "output": "8080",
+      "caption": "Unwrapping with a descriptive panic message"
+    },
+    "gotcha": "Still panics on None just like unwrap; use it only when None represents a bug or broken invariant.",
+    "related": ["option-unwrap", "option-unwrap-or"],
+    "keywords": ["expect", "unwrap", "panic", "message"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.expect"
+  },
+  {
+    "id": "option-unwrap-or",
+    "name": "Option::unwrap_or",
+    "signature": "fn unwrap_or(self, default: T) -> T",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Some value or a provided fallback value if the Option is None.",
+    "params": [
+      {
+        "name": "default",
+        "type": "T",
+        "description": "Fallback value returned when the Option is None."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Fall back to \"guest\" when no username is present.\n    let user: Option<&str> = None;\n    let name = user.unwrap_or(\"guest\");\n    // Print the resolved name.\n    println!(\"{name}\");\n}",
+      "output": "guest",
+      "caption": "Providing a fallback value with unwrap_or"
+    },
+    "gotcha": "The default argument is evaluated eagerly even when the Option is Some; use unwrap_or_else for expensive computations.",
+    "related": ["option-unwrap-or-else", "option-unwrap-or-default"],
+    "keywords": ["unwrap_or", "default", "fallback", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or"
+  },
+  {
+    "id": "option-unwrap-or-else",
+    "name": "Option::unwrap_or_else",
+    "signature": "fn unwrap_or_else<F>(self, f: F) -> T where F: FnOnce() -> T",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Some value, or lazily computes a fallback by calling a closure if None.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnOnce() -> T",
+        "description": "Closure called only when the Option is None."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Compute a fallback value lazily when None.\n    let limit: Option<usize> = None;\n    let resolved = limit.unwrap_or_else(|| 64 * 2);\n    // Print the resolved limit.\n    println!(\"{resolved}\");\n}",
+      "output": "128",
+      "caption": "Computing a lazy fallback with unwrap_or_else"
+    },
+    "gotcha": "Prefer unwrap_or_else over unwrap_or when building the fallback allocates memory (e.g. String::from) or performs work.",
+    "related": ["option-unwrap-or", "option-unwrap-or-default"],
+    "keywords": ["unwrap_or_else", "lazy", "fallback", "closure"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or_else"
+  },
+  {
+    "id": "option-unwrap-or-default",
+    "name": "Option::unwrap_or_default",
+    "signature": "fn unwrap_or_default(self) -> T where T: Default",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Some value or T::default() if the Option is None.",
+    "params": [],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Fall back to i32::default() (which is 0) for None.\n    let count: Option<i32> = None;\n    // Print the default value.\n    println!(\"{}\", count.unwrap_or_default());\n}",
+      "output": "0",
+      "caption": "Using Default as the Option fallback"
+    },
+    "gotcha": "Only available when T implements Default; for custom fallbacks use unwrap_or or unwrap_or_else.",
+    "related": ["option-unwrap-or", "option-unwrap-or-else"],
+    "keywords": ["unwrap_or_default", "default", "fallback", "zero"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or_default"
+  },
+  {
+    "id": "option-map",
+    "name": "Option::map",
+    "signature": "fn map<U, F>(self, f: F) -> Option<U> where F: FnOnce(T) -> U",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Transforms an Option<T> into Option<U> by applying a function to the contained value if Some, leaving None unchanged.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnOnce(T) -> U",
+        "description": "Function applied to the inner value when Some."
+      }
+    ],
+    "returns": "Option<U>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert an Option<&str> to its byte length.\n    let len = Some(\"rust\").map(|s| s.len());\n    // Print the mapped Option.\n    println!(\"{:?}\", len);\n}",
+      "output": "Some(4)",
+      "caption": "Transforming an Option value with map"
+    },
+    "gotcha": "If your closure itself returns an Option<U>, map produces Option<Option<U>>; use and_then instead to keep it flat.",
+    "related": ["option-and-then", "option-map-or", "option-map-or-else"],
+    "keywords": ["map", "transform", "option", "functor"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.map"
+  },
+  {
+    "id": "option-map-or",
+    "name": "Option::map_or",
+    "signature": "fn map_or<U, F>(self, default: U, f: F) -> U where F: FnOnce(T) -> U",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Applies a function to the contained value if Some, or returns the provided default value if None.",
+    "params": [
+      {
+        "name": "default",
+        "type": "U",
+        "description": "Value returned directly if the Option is None."
+      },
+      {
+        "name": "f",
+        "type": "F: FnOnce(T) -> U",
+        "description": "Closure transforming the Some value into U."
+      }
+    ],
+    "returns": "U",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Get the length if Some, or 0 if None.\n    let len = Some(\"hello\").map_or(0, |s| s.len());\n    // Print the resulting length.\n    println!(\"{len}\");\n}",
+      "output": "5",
+      "caption": "Mapping and unwrapping in one step with map_or"
+    },
+    "gotcha": "The default argument is evaluated eagerly even for Some; use map_or_else if computing the default is expensive.",
+    "related": ["option-map", "option-map-or-else", "option-unwrap-or"],
+    "keywords": ["map_or", "transform", "default", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.map_or"
+  },
+  {
+    "id": "option-map-or-else",
+    "name": "Option::map_or_else",
+    "signature": "fn map_or_else<U, D, F>(self, default: D, f: F) -> U where D: FnOnce() -> U, F: FnOnce(T) -> U",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Applies f to the contained value if Some, or calls the default closure if None.",
+    "params": [
+      {
+        "name": "default",
+        "type": "D: FnOnce() -> U",
+        "description": "Closure called to produce a fallback only when None."
+      },
+      {
+        "name": "f",
+        "type": "F: FnOnce(T) -> U",
+        "description": "Closure transforming the Some value into U."
+      }
+    ],
+    "returns": "U",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Transform Some or lazily compute a fallback on None.\n    let x: Option<i32> = None;\n    let out = x.map_or_else(|| 10 + 5, |n| n * 2);\n    // Print the resolved value.\n    println!(\"{out}\");\n}",
+      "output": "15",
+      "caption": "Lazy fallback with map_or_else"
+    },
+    "gotcha": "Notice the parameter order: the default closure comes first and the mapping closure comes second.",
+    "related": ["option-map-or", "option-map", "option-unwrap-or-else"],
+    "keywords": ["map_or_else", "lazy", "transform", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.map_or_else"
+  },
+  {
+    "id": "option-and-then",
+    "name": "Option::and_then",
+    "signature": "fn and_then<U, F>(self, f: F) -> Option<U> where F: FnOnce(T) -> Option<U>",
+    "module": "Option",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Chains an operation that itself returns an Option, returning None if the input is None.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnOnce(T) -> Option<U>",
+        "description": "Closure taking the inner value and returning another Option."
+      }
+    ],
+    "returns": "Option<U>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse an optional string into an integer without nesting Options.\n    let parsed = Some(\"42\").and_then(|s| s.parse::<i32>().ok());\n    // Print the resulting Option<i32>.\n    println!(\"{:?}\", parsed);\n}",
+      "output": "Some(42)",
+      "caption": "Chaining fallible Option steps with and_then"
+    },
+    "gotcha": "In other languages this is often called flatMap; using map here instead of and_then would wrap the result in Option<Option<U>>.",
+    "related": ["option-map", "option-or-else", "option-flatten"],
+    "keywords": ["and_then", "flatmap", "chain", "monad"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.and_then"
+  },
+  {
+    "id": "option-or",
+    "name": "Option::or",
+    "signature": "fn or(self, optb: Option<T>) -> Option<T>",
+    "module": "Option",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Returns self if it is Some, otherwise returns the fallback Option optb.",
+    "params": [
+      {
+        "name": "optb",
+        "type": "Option<T>",
+        "description": "Alternative Option returned when self is None."
+      }
+    ],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Pick the first Option that is Some.\n    let primary: Option<i32> = None;\n    let chosen = primary.or(Some(99));\n    // Print the chosen Option.\n    println!(\"{:?}\", chosen);\n}",
+      "output": "Some(99)",
+      "caption": "Falling back to an alternative Option"
+    },
+    "gotcha": "optb is evaluated eagerly even when self is Some; use or_else when computing the fallback is expensive.",
+    "related": ["option-or-else", "option-unwrap-or"],
+    "keywords": ["or", "fallback", "alternative", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.or"
+  },
+  {
+    "id": "option-or-else",
+    "name": "Option::or_else",
+    "signature": "fn or_else<F>(self, f: F) -> Option<T> where F: FnOnce() -> Option<T>",
+    "module": "Option",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Returns self if it is Some, otherwise calls f and returns its Option result.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnOnce() -> Option<T>",
+        "description": "Closure producing a fallback Option only when self is None."
+      }
+    ],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Try a primary value and fall back lazily.\n    let val: Option<&str> = None;\n    let res = val.or_else(|| Some(\"backup\"));\n    // Print the resolved Option.\n    println!(\"{:?}\", res);\n}",
+      "output": "Some(\"backup\")",
+      "caption": "Lazy fallback Option with or_else"
+    },
+    "gotcha": "Unlike unwrap_or_else which returns T, or_else returns Option<T>, allowing another fallback or None.",
+    "related": ["option-or", "option-and-then"],
+    "keywords": ["or_else", "lazy", "fallback", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.or_else"
+  },
+  {
+    "id": "option-filter",
+    "name": "Option::filter",
+    "signature": "fn filter<P>(self, predicate: P) -> Option<T> where P: FnOnce(&T) -> bool",
+    "module": "Option",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Keeps the Some value if the predicate returns true, otherwise turns it into None.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnOnce(&T) -> bool",
+        "description": "Predicate receiving &T; returning false discards the value."
+      }
+    ],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Keep the number only if it is even.\n    let maybe_even = Some(7).filter(|n| n % 2 == 0);\n    // Print None because 7 is odd.\n    println!(\"{:?}\", maybe_even);\n}",
+      "output": "None",
+      "caption": "Discarding an Option value that fails a predicate"
+    },
+    "gotcha": "filter consumes self and drops the inner value if the predicate returns false.",
+    "related": ["option-is-some-and", "option-and-then"],
+    "keywords": ["filter", "predicate", "option", "validate"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.filter"
+  },
+  {
+    "id": "option-ok-or",
+    "name": "Option::ok_or",
+    "signature": "fn ok_or<E>(self, err: E) -> Result<T, E>",
+    "module": "Option",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts an Option<T> into a Result<T, E>, mapping Some(v) to Ok(v) and None to Err(err).",
+    "params": [
+      {
+        "name": "err",
+        "type": "E",
+        "description": "Error value used when the Option is None."
+      }
+    ],
+    "returns": "Result<T, E>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert a missing Option into a Result with an error message.\n    let res: Result<i32, &str> = None.ok_or(\"missing value\");\n    // Print the Err Result.\n    println!(\"{:?}\", res);\n}",
+      "output": "Err(\"missing value\")",
+      "caption": "Converting Option to Result with ok_or"
+    },
+    "gotcha": "ok_or evaluates err eagerly even if the Option is Some; use ok_or_else when constructing the error allocates or formats a String.",
+    "related": ["option-ok-or-else", "result-ok"],
+    "keywords": ["ok_or", "result", "error", "convert"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.ok_or"
+  },
+  {
+    "id": "option-ok-or-else",
+    "name": "Option::ok_or_else",
+    "signature": "fn ok_or_else<E, F>(self, err: F) -> Result<T, E> where F: FnOnce() -> E",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts Option<T> into Result<T, E>, lazily calling a closure to construct the Err value only when None.",
+    "params": [
+      {
+        "name": "err",
+        "type": "F: FnOnce() -> E",
+        "description": "Closure invoked only if the Option is None."
+      }
+    ],
+    "returns": "Result<T, E>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert Some(10) to Ok(10) without running the error closure.\n    let res: Result<i32, String> = Some(10).ok_or_else(|| String::from(\"missing\"));\n    // Print the Ok Result.\n    println!(\"{:?}\", res);\n}",
+      "output": "Ok(10)",
+      "caption": "Lazily building an error with ok_or_else"
+    },
+    "gotcha": "Use ok_or_else instead of ok_or whenever the error uses format! or String::from to avoid wasted allocations on the Some path.",
+    "related": ["option-ok-or", "result-ok"],
+    "keywords": ["ok_or_else", "lazy", "result", "error"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.ok_or_else"
+  },
+  {
+    "id": "option-as-ref",
+    "name": "Option::as_ref",
+    "signature": "const fn as_ref(&self) -> Option<&T>",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Borrows the value inside &Option<T> and returns Option<&T>, avoiding moving ownership out of self.",
+    "params": [],
+    "returns": "Option<&T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Borrow the String inside an Option without moving it.\n    let text = Some(String::from(\"rust\"));\n    let len = text.as_ref().map(|s| s.len());\n    // Both len and the original text remain usable.\n    println!(\"{:?} {:?}\", len, text);\n}",
+      "output": "Some(4) Some(\"rust\")",
+      "caption": "Borrowing inside an Option with as_ref"
+    },
+    "gotcha": "Calling .map(...) directly on Option<String> moves the String out; call .as_ref().map(...) to keep the original Option intact.",
+    "related": ["option-as-mut", "option-map"],
+    "keywords": ["as_ref", "borrow", "ownership", "reference"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.as_ref"
+  },
+  {
+    "id": "option-as-mut",
+    "name": "Option::as_mut",
+    "signature": "const fn as_mut(&mut self) -> Option<&mut T>",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Mutably borrows the value inside &mut Option<T>, returning Option<&mut T> so it can be modified in place.",
+    "params": [],
+    "returns": "Option<&mut T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Mutate the integer inside an Option in place.\n    let mut num = Some(10);\n    if let Some(n) = num.as_mut() {\n        *n += 5;\n    }\n    println!(\"{:?}\", num);\n}",
+      "output": "Some(15)",
+      "caption": "Mutating an Option's inner value in place"
+    },
+    "gotcha": "You must bind the Option as mut to call as_mut.",
+    "related": ["option-as-ref", "option-take", "option-replace"],
+    "keywords": ["as_mut", "mutable", "borrow", "in-place"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.as_mut"
+  },
+  {
+    "id": "option-take",
+    "name": "Option::take",
+    "signature": "const fn take(&mut self) -> Option<T>",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Takes ownership of the value out of a mutable Option, leaving None in its place.",
+    "params": [],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Move the value out of slot while leaving None behind.\n    let mut slot = Some(42);\n    let taken = slot.take();\n    // Print both the taken value and the emptied slot.\n    println!(\"{:?} {:?}\", taken, slot);\n}",
+      "output": "Some(42) None",
+      "caption": "Moving a value out of an Option with take"
+    },
+    "gotcha": "take is the idiomatic way to move a field out of a &mut self struct method without needing Clone or Default.",
+    "related": ["option-replace", "mem-take"],
+    "keywords": ["take", "move", "swap", "ownership"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.take"
+  },
+  {
+    "id": "option-replace",
+    "name": "Option::replace",
+    "signature": "const fn replace(&mut self, value: T) -> Option<T>",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Replaces the value in an Option with Some(value) and returns the old Option value.",
+    "params": [
+      {
+        "name": "value",
+        "type": "T",
+        "description": "New value stored inside the Option as Some(value)."
+      }
+    ],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Replace Some(1) with Some(2) and capture the previous value.\n    let mut x = Some(1);\n    let old = x.replace(2);\n    // Print both old and new Options.\n    println!(\"{:?} {:?}\", old, x);\n}",
+      "output": "Some(1) Some(2)",
+      "caption": "Swapping an Option's value with replace"
+    },
+    "gotcha": "Unlike take (which leaves None), replace always leaves Some(value) in the Option.",
+    "related": ["option-take", "mem-replace"],
+    "keywords": ["replace", "swap", "option", "update"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.replace"
+  },
+  {
+    "id": "option-zip",
+    "name": "Option::zip",
+    "signature": "fn zip<U>(self, other: Option<U>) -> Option<(T, U)>",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Combines two Options into Option<(T, U)>, returning Some((a, b)) only if both are Some.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Option<U>",
+        "description": "Second Option to pair with self."
+      }
+    ],
+    "returns": "Option<(T, U)>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Pair two Options into a single tuple Option.\n    let pair = Some(\"x\").zip(Some(10));\n    let missing = Some(\"x\").zip(None::<i32>);\n    // Print both results.\n    println!(\"{:?} {:?}\", pair, missing);\n}",
+      "output": "Some((\"x\", 10)) None",
+      "caption": "Combining two Options with zip"
+    },
+    "gotcha": "If self is None, other is still dropped (and moved); both Options must be Some to yield Some.",
+    "related": ["iter-zip", "option-and-then"],
+    "keywords": ["zip", "pair", "tuple", "combine"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.zip"
+  },
+  {
+    "id": "option-flatten",
+    "name": "Option::flatten",
+    "signature": "fn flatten(self) -> Option<T>",
+    "module": "Option",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts a nested Option<Option<T>> into a single Option<T>.",
+    "params": [],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Collapse a nested Option<Option<i32>> into Option<i32>.\n    let nested: Option<Option<i32>> = Some(Some(7));\n    // Print the flattened Option.\n    println!(\"{:?}\", nested.flatten());\n}",
+      "output": "Some(7)",
+      "caption": "Flattening a nested Option"
+    },
+    "gotcha": "flatten only removes one layer of nesting; Some(None) and None both flatten to None.",
+    "related": ["option-and-then", "iter-flatten"],
+    "keywords": ["flatten", "nested", "option", "unwrap"],
+    "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.flatten"
+  },
+  {
+    "id": "result-is-ok",
+    "name": "Result::is_ok",
+    "signature": "const fn is_ok(&self) -> bool",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns true if the Result is Ok, without consuming or unwrapping it.",
+    "params": [],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if parsing succeeded.\n    let res = \"42\".parse::<i32>();\n    // Print true because \"42\" is a valid integer.\n    println!(\"{}\", res.is_ok());\n}",
+      "output": "true",
+      "caption": "Checking whether a Result is Ok"
+    },
+    "gotcha": "If you need the Ok value right after checking, prefer if let Ok(v) = res or ? over is_ok() followed by unwrap().",
+    "related": ["result-is-err", "result-ok"],
+    "keywords": ["is_ok", "result", "success", "check"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.is_ok"
+  },
+  {
+    "id": "result-is-err",
+    "name": "Result::is_err",
+    "signature": "const fn is_err(&self) -> bool",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks whether a Result contains an Err failure value without consuming or unwrapping the Result.",
+    "params": [],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if parsing an invalid integer failed.\n    let res = \"abc\".parse::<i32>();\n    // Print true because parsing returned Err.\n    println!(\"{}\", res.is_err());\n}",
+      "output": "true",
+      "caption": "Checking whether a Result is Err"
+    },
+    "gotcha": "is_err discards the error details; use match or if let Err(e) = res when you need to inspect or log the error.",
+    "related": ["result-is-ok", "result-err"],
+    "keywords": ["is_err", "result", "error", "failure"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.is_err"
+  },
+  {
+    "id": "result-unwrap",
+    "name": "Result::unwrap",
+    "signature": "fn unwrap(self) -> T where E: Debug",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the Ok value from a Result, panicking with the Debug output of the Err value if it is Err.",
+    "params": [],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse a known-valid integer string and unwrap it.\n    let n: i32 = \"100\".parse().unwrap();\n    // Print the parsed integer.\n    println!(\"{n}\");\n}",
+      "output": "100",
+      "caption": "Unwrapping an Ok Result"
+    },
+    "gotcha": "Panics if the Result is Err; in library or application code, propagate errors with ? or handle them explicitly.",
+    "related": ["result-expect", "result-unwrap-or", "result-unwrap-or-else"],
+    "keywords": ["unwrap", "result", "panic", "extract"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap"
+  },
+  {
+    "id": "result-expect",
+    "name": "Result::expect",
+    "signature": "fn expect(self, msg: &str) -> T where E: Debug",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the Ok value, or panics with both the custom message and the Err Debug representation.",
+    "params": [
+      {
+        "name": "msg",
+        "type": "&str",
+        "description": "Contextual message printed if the Result is Err."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse a hardcoded port number with an invariant message.\n    let port: u16 = \"8080\".parse().expect(\"hardcoded port must parse\");\n    // Print the parsed port.\n    println!(\"{port}\");\n}",
+      "output": "8080",
+      "caption": "Unwrapping a Result with a contextual panic message"
+    },
+    "gotcha": "Requires E: Debug so the panic message can print the underlying error alongside msg.",
+    "related": ["result-unwrap", "result-unwrap-or-else"],
+    "keywords": ["expect", "result", "panic", "invariant"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.expect"
+  },
+  {
+    "id": "result-unwrap-or",
+    "name": "Result::unwrap_or",
+    "signature": "fn unwrap_or(self, default: T) -> T",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Ok value or a provided default value if the Result is Err, discarding the error.",
+    "params": [
+      {
+        "name": "default",
+        "type": "T",
+        "description": "Fallback value returned if the Result is Err."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Fall back to 0 when parsing fails.\n    let n: i32 = \"bad\".parse().unwrap_or(0);\n    // Print the fallback value.\n    println!(\"{n}\");\n}",
+      "output": "0",
+      "caption": "Providing a fallback on Err with unwrap_or"
+    },
+    "gotcha": "The error is silently discarded and default is evaluated eagerly; use unwrap_or_else if you need to inspect the error or compute lazily.",
+    "related": ["result-unwrap-or-else", "result-unwrap"],
+    "keywords": ["unwrap_or", "fallback", "default", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_or"
+  },
+  {
+    "id": "result-unwrap-or-else",
+    "name": "Result::unwrap_or_else",
+    "signature": "fn unwrap_or_else<F>(self, op: F) -> T where F: FnOnce(E) -> T",
+    "module": "Result",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the Ok value, or calls a closure with the Err value to compute a fallback.",
+    "params": [
+      {
+        "name": "op",
+        "type": "F: FnOnce(E) -> T",
+        "description": "Closure receiving the error E and returning a fallback T."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Recover from an error by computing a fallback from the error.\n    let res: Result<usize, &str> = Err(\"oops\");\n    let val = res.unwrap_or_else(|e| e.len());\n    // Print the recovered value.\n    println!(\"{val}\");\n}",
+      "output": "4",
+      "caption": "Computing a fallback from the error with unwrap_or_else"
+    },
+    "gotcha": "Unlike Option::unwrap_or_else, Result::unwrap_or_else passes the error E as an argument to the closure.",
+    "related": ["result-unwrap-or", "result-or-else"],
+    "keywords": ["unwrap_or_else", "recover", "fallback", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.unwrap_or_else"
+  },
+  {
+    "id": "result-map",
+    "name": "Result::map",
+    "signature": "fn map<U, F>(self, op: F) -> Result<U, E> where F: FnOnce(T) -> U",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Transforms the Ok value of a Result<T, E> into Result<U, E> while leaving any Err untouched.",
+    "params": [
+      {
+        "name": "op",
+        "type": "F: FnOnce(T) -> U",
+        "description": "Closure applied to the Ok value."
+      }
+    ],
+    "returns": "Result<U, E>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse a number and double it while preserving any parse error.\n    let doubled = \"21\".parse::<i32>().map(|n| n * 2);\n    // Print the transformed Result.\n    println!(\"{:?}\", doubled);\n}",
+      "output": "Ok(42)",
+      "caption": "Transforming an Ok value with Result::map"
+    },
+    "gotcha": "map only transforms the Ok side; use map_err to transform the Err side.",
+    "related": ["result-map-err", "result-and-then"],
+    "keywords": ["map", "transform", "ok", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.map"
+  },
+  {
+    "id": "result-map-err",
+    "name": "Result::map_err",
+    "signature": "fn map_err<F, O>(self, op: O) -> Result<T, F> where O: FnOnce(E) -> F",
+    "module": "Result",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Transforms the Err value of a Result<T, E> into Result<T, F> while leaving any Ok value untouched.",
+    "params": [
+      {
+        "name": "op",
+        "type": "O: FnOnce(E) -> F",
+        "description": "Closure converting the error E into F."
+      }
+    ],
+    "returns": "Result<T, F>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert a ParseIntError into a human-readable String error.\n    let res = \"bad\".parse::<i32>().map_err(|e| format!(\"invalid: {e}\"));\n    // Print whether the error was mapped to a String.\n    println!(\"{}\", res.is_err());\n}",
+      "output": "true",
+      "caption": "Converting error types with map_err"
+    },
+    "gotcha": "When your error type implements From<E>, the ? operator converts it automatically without needing map_err.",
+    "related": ["result-map", "result-or-else"],
+    "keywords": ["map_err", "error", "convert", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err"
+  },
+  {
+    "id": "result-and-then",
+    "name": "Result::and_then",
+    "signature": "fn and_then<U, F>(self, op: F) -> Result<U, E> where F: FnOnce(T) -> Result<U, E>",
+    "module": "Result",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Chains a fallible operation on the Ok value, short-circuiting immediately if self is Err.",
+    "params": [
+      {
+        "name": "op",
+        "type": "F: FnOnce(T) -> Result<U, E>",
+        "description": "Closure taking the Ok value and returning another Result with the same error type."
+      }
+    ],
+    "returns": "Result<U, E>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Chain two fallible steps sharing &str as the error type.\n    let res: Result<i32, &str> = Ok(10).and_then(|n| if n > 0 { Ok(n * 2) } else { Err(\"non-positive\") });\n    // Print the chained Result.\n    println!(\"{:?}\", res);\n}",
+      "output": "Ok(20)",
+      "caption": "Chaining fallible Result steps with and_then"
+    },
+    "gotcha": "Both Results must share the same error type E; use map_err before and_then if the error types differ.",
+    "related": ["result-map", "result-or-else"],
+    "keywords": ["and_then", "chain", "flatmap", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.and_then"
+  },
+  {
+    "id": "result-or-else",
+    "name": "Result::or_else",
+    "signature": "fn or_else<F, O>(self, op: O) -> Result<T, F> where O: FnOnce(E) -> Result<T, F>",
+    "module": "Result",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Leaves an Ok value untouched, or calls a closure with the Err value to attempt recovery or return a new Result.",
+    "params": [
+      {
+        "name": "op",
+        "type": "O: FnOnce(E) -> Result<T, F>",
+        "description": "Recovery closure invoked only when self is Err."
+      }
+    ],
+    "returns": "Result<T, F>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Recover from an Err by returning a fallback Ok value.\n    let res: Result<i32, &str> = Err(\"missing\").or_else(|_| Ok(42));\n    // Print the recovered Result.\n    println!(\"{:?}\", res);\n}",
+      "output": "Ok(42)",
+      "caption": "Attempting error recovery with or_else"
+    },
+    "gotcha": "or_else can also change the error type from E to F even if recovery fails.",
+    "related": ["result-and-then", "result-unwrap-or-else", "result-map-err"],
+    "keywords": ["or_else", "recover", "retry", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.or_else"
+  },
+  {
+    "id": "result-ok",
+    "name": "Result::ok",
+    "signature": "fn ok(self) -> Option<T>",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts a Result<T, E> into Option<T>, turning Ok(v) into Some(v) and discarding any Err.",
+    "params": [],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert a parse Result into an Option, ignoring parse errors.\n    let maybe_num = \"12\".parse::<i32>().ok();\n    // Print the Option.\n    println!(\"{:?}\", maybe_num);\n}",
+      "output": "Some(12)",
+      "caption": "Converting Result to Option with ok()"
+    },
+    "gotcha": "Result::ok() drops the error silently; avoid it when the caller needs to know why an operation failed.",
+    "related": ["result-err", "option-ok-or", "iter-filter-map"],
+    "keywords": ["ok", "option", "convert", "discard-error"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.ok"
+  },
+  {
+    "id": "result-err",
+    "name": "Result::err",
+    "signature": "fn err(self) -> Option<E>",
+    "module": "Result",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts a Result<T, E> into Option<E>, turning Err(e) into Some(e) and discarding any Ok value.",
+    "params": [],
+    "returns": "Option<E>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Extract just the error if an operation failed.\n    let res: Result<i32, &str> = Err(\"timeout\");\n    // Print Some(\"timeout\").\n    println!(\"{:?}\", res.err());\n}",
+      "output": "Some(\"timeout\")",
+      "caption": "Extracting an optional error with err()"
+    },
+    "gotcha": "If the Result was Ok(val), val is dropped and err() returns None.",
+    "related": ["result-ok", "result-is-err"],
+    "keywords": ["err", "option", "error", "extract"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.err"
+  },
+  {
+    "id": "result-transpose",
+    "name": "Result::transpose",
+    "signature": "const fn transpose(self) -> Option<Result<T, E>>",
+    "module": "Result",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Flips Result<Option<T>, E> into Option<Result<T, E>>, mapping Ok(None) to None and Err(e) to Some(Err(e)).",
+    "params": [],
+    "returns": "Option<Result<T, E>>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Flip Result<Option<i32>, &str> into Option<Result<i32, &str>>.\n    let x: Result<Option<i32>, &str> = Ok(Some(5));\n    let y: Result<Option<i32>, &str> = Ok(None);\n    // Print both transposed values.\n    println!(\"{:?} {:?}\", x.transpose(), y.transpose());\n}",
+      "output": "Some(Ok(5)) None",
+      "caption": "Transposing Result<Option<T>, E>"
+    },
+    "gotcha": "Useful inside filter_map when an operation returns Result<Option<T>, E> and you want to skip Ok(None) while keeping Err(e).",
+    "related": ["result-ok", "option-ok-or"],
+    "keywords": ["transpose", "flip", "option", "result"],
+    "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.transpose"
+  }
+]

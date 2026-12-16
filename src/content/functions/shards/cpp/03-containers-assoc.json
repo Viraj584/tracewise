@@ -1,0 +1,845 @@
+[
+  {
+    "id": "map-insert",
+    "name": "map::insert",
+    "signature": "pair<iterator, bool> insert(const value_type& value)",
+    "module": "map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a key-value pair into the sorted map only if the key does not already exist.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const pair<const Key, T>&",
+        "description": "Key-value pair to insert."
+      }
+    ],
+    "returns": "pair<iterator, bool> (iterator to element and whether insertion occurred)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string.\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> ages;\n    // Insert a pair and check the returned bool.\n    auto [it, inserted] = ages.insert({\"Ada\", 36});\n    std::cout << std::boolalpha << inserted << ' ' << it->second << '\\n';\n    return 0;\n}",
+      "output": "true 36"
+    },
+    "gotcha": "insert() does NOT overwrite an existing key's value; use insert_or_assign() or operator[] when you want to update existing keys.",
+    "related": [
+      "map-emplace",
+      "map-try-emplace",
+      "map-insert-or-assign"
+    ],
+    "keywords": [
+      "map",
+      "insert",
+      "pair",
+      "key-value"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/insert"
+  },
+  {
+    "id": "map-emplace",
+    "name": "map::emplace",
+    "signature": "template<class... Args> pair<iterator, bool> emplace(Args&&... args)",
+    "module": "map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs a key-value pair in place in the map if the key is not already present.",
+    "params": [
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Arguments forwarded to construct std::pair<const Key, T>."
+      }
+    ],
+    "returns": "pair<iterator, bool>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string.\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> scores;\n    // Construct the key-value pair in place.\n    auto [it, ok] = scores.emplace(\"Grace\", 95);\n    std::cout << it->first << '=' << it->second << \" ok=\" << ok << '\\n';\n    return 0;\n}",
+      "output": "Grace=95 ok=1"
+    },
+    "gotcha": "emplace() may still construct the temporary pair/value even when the key already exists; prefer try_emplace() (C++17) to avoid wasted allocations.",
+    "related": [
+      "map-try-emplace",
+      "map-insert",
+      "unordered-map-emplace"
+    ],
+    "keywords": [
+      "map",
+      "emplace",
+      "in-place",
+      "construct"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/emplace"
+  },
+  {
+    "id": "map-try-emplace",
+    "name": "map::try_emplace",
+    "signature": "template<class... Args> pair<iterator, bool> try_emplace(const key_type& k, Args&&... args)",
+    "module": "map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts a new key-value pair only if k is absent, constructing the mapped value lazily without touching args if k exists (C++17).",
+    "params": [
+      {
+        "name": "k",
+        "type": "const Key& | Key&&",
+        "description": "Key to look up or insert."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Arguments forwarded to the mapped type T's constructor only if insertion happens."
+      }
+    ],
+    "returns": "pair<iterator, bool>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string (C++17).\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<int, std::string> names;\n    names.try_emplace(1, \"Ada\");\n    // Key 1 already exists, so \"Grace\" is never inserted.\n    auto [it, inserted] = names.try_emplace(1, \"Grace\");\n    std::cout << std::boolalpha << inserted << ' ' << it->second << '\\n';\n    return 0;\n}",
+      "output": "false Ada"
+    },
+    "gotcha": "Unlike emplace(), try_emplace() never moves from args if the key already exists, making it safe with std::unique_ptr values.",
+    "related": [
+      "map-insert-or-assign",
+      "map-emplace",
+      "map-insert"
+    ],
+    "keywords": [
+      "try_emplace",
+      "c++17",
+      "lazy",
+      "map",
+      "unique_ptr"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/try_emplace"
+  },
+  {
+    "id": "map-insert-or-assign",
+    "name": "map::insert_or_assign",
+    "signature": "template<class M> pair<iterator, bool> insert_or_assign(const key_type& k, M&& obj)",
+    "module": "map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts a key-value pair if k is missing, or overwrites the existing mapped value if k is already in the map (C++17).",
+    "params": [
+      {
+        "name": "k",
+        "type": "const Key& | Key&&",
+        "description": "Key to insert or update."
+      },
+      {
+        "name": "obj",
+        "type": "M&&",
+        "description": "Value to insert or assign to the existing key."
+      }
+    ],
+    "returns": "pair<iterator, bool> (bool is true if inserted, false if assigned)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string (C++17).\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> counts = {{\"apples\", 2}};\n    // Overwrite \"apples\" and observe inserted == false.\n    auto [it, inserted] = counts.insert_or_assign(\"apples\", 5);\n    std::cout << std::boolalpha << inserted << ' ' << it->second << '\\n';\n    return 0;\n}",
+      "output": "false 5"
+    },
+    "gotcha": "Unlike operator[], insert_or_assign() works even when the mapped type T is not default-constructible.",
+    "related": [
+      "map-try-emplace",
+      "map-insert",
+      "map-at"
+    ],
+    "keywords": [
+      "insert_or_assign",
+      "upsert",
+      "overwrite",
+      "c++17",
+      "map"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/insert_or_assign"
+  },
+  {
+    "id": "map-at",
+    "name": "map::at",
+    "signature": "T& at(const Key& key)",
+    "module": "map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the mapped value for key, throwing std::out_of_range if key is not found.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key to look up in the map."
+      }
+    ],
+    "returns": "T& (or const T& on const map)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string.\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    const std::map<std::string, int> ports = {{\"http\", 80}, {\"https\", 443}};\n    // Read from a const map without inserting missing keys.\n    std::cout << ports.at(\"https\") << '\\n';\n    return 0;\n}",
+      "output": "443"
+    },
+    "gotcha": "Unlike operator[], map::at() never inserts a default-constructed entry and works on const maps, but throws std::out_of_range on missing keys.",
+    "related": [
+      "map-find",
+      "map-contains"
+    ],
+    "keywords": [
+      "map",
+      "at",
+      "lookup",
+      "const",
+      "out_of_range"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/at"
+  },
+  {
+    "id": "map-find",
+    "name": "map::find",
+    "signature": "iterator find(const Key& key)",
+    "module": "map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches for key in O(log n) time and returns an iterator to the entry, or end() if not found.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key to search for."
+      }
+    ],
+    "returns": "iterator (or const_iterator)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string.\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> scores = {{\"Ada\", 100}};\n    // Look up \"Ada\" without inserting if absent.\n    if (auto it = scores.find(\"Ada\"); it != scores.end()) {\n        std::cout << it->second << '\\n';\n    }\n    return 0;\n}",
+      "output": "100"
+    },
+    "gotcha": "Always compare the returned iterator against m.end() before dereferencing it.",
+    "related": [
+      "map-contains",
+      "map-at",
+      "unordered-map-find"
+    ],
+    "keywords": [
+      "map",
+      "find",
+      "search",
+      "iterator"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/find"
+  },
+  {
+    "id": "map-contains",
+    "name": "map::contains",
+    "signature": "bool contains(const Key& key) const",
+    "module": "map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in O(log n) time whether an element with the given key exists in the map (C++20).",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key to check for membership."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string (C++20).\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> inventory = {{\"pen\", 3}};\n    // Check key existence cleanly without find() != end().\n    std::cout << std::boolalpha << inventory.contains(\"pen\") << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++20; in C++17 and earlier, use m.find(k) != m.end() or m.count(k) > 0.",
+    "related": [
+      "map-find",
+      "map-count",
+      "unordered-map-contains"
+    ],
+    "keywords": [
+      "map",
+      "contains",
+      "exists",
+      "c++20"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/contains"
+  },
+  {
+    "id": "map-count",
+    "name": "map::count",
+    "signature": "size_type count(const Key& key) const",
+    "module": "map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of elements matching key in the map, which is always 0 or 1 since keys are unique.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key to count."
+      }
+    ],
+    "returns": "size_t (0 or 1)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and map.\n#include <iostream>\n#include <map>\nint main() {\n    std::map<int, char> codes = {{200, 'K'}, {404, 'N'}};\n    // Check if key 404 is present (returns 1) and 500 (returns 0).\n    std::cout << codes.count(404) << ' ' << codes.count(500) << '\\n';\n    return 0;\n}",
+      "output": "1 0"
+    },
+    "gotcha": "In C++20+, prefer contains(key) for readability when testing membership in std::map.",
+    "related": [
+      "map-contains",
+      "map-find"
+    ],
+    "keywords": [
+      "map",
+      "count",
+      "membership",
+      "key"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/count"
+  },
+  {
+    "id": "map-erase",
+    "name": "map::erase",
+    "signature": "size_type erase(const Key& key)",
+    "module": "map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the element with the specified key (or by iterator/range) from the map.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key of the element to remove (overloads also accept iterator or [first, last))."
+      }
+    ],
+    "returns": "size_t (number of elements removed, 0 or 1; iterator for iterator overloads)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, map, and string.\n#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> scores = {{\"Ada\", 10}, {\"Bob\", 8}};\n    // Remove \"Bob\" by key and print how many entries were erased.\n    size_t removed = scores.erase(\"Bob\");\n    std::cout << removed << ' ' << scores.size() << '\\n';\n    return 0;\n}",
+      "output": "1 1"
+    },
+    "gotcha": "Erasing an element from std::map only invalidates iterators and references to the erased element itself; all other iterators stay valid.",
+    "related": [
+      "map-find",
+      "std-erase-if",
+      "set-erase"
+    ],
+    "keywords": [
+      "map",
+      "erase",
+      "delete",
+      "remove"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/erase"
+  },
+  {
+    "id": "map-lower-bound",
+    "name": "map::lower_bound",
+    "signature": "iterator lower_bound(const Key& key)",
+    "module": "map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element whose key is not less than (>=) key in O(log n) time.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Lower-bound key to search for."
+      }
+    ],
+    "returns": "iterator (or const_iterator)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and map.\n#include <iostream>\n#include <map>\nint main() {\n    std::map<int, char> tiers = {{10, 'C'}, {20, 'B'}, {30, 'A'}};\n    // Find the first key >= 15 (which is 20).\n    auto it = tiers.lower_bound(15);\n    std::cout << it->first << ':' << it->second << '\\n';\n    return 0;\n}",
+      "output": "20:B"
+    },
+    "gotcha": "Always use m.lower_bound(k) instead of std::lower_bound(m.begin(), m.end(), k), because std::lower_bound is O(n) on non-random-access map iterators.",
+    "related": [
+      "map-upper-bound",
+      "map-equal-range",
+      "set-lower-bound"
+    ],
+    "keywords": [
+      "lower_bound",
+      "binary-search",
+      "range",
+      "sorted",
+      "map"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/lower_bound"
+  },
+  {
+    "id": "map-upper-bound",
+    "name": "map::upper_bound",
+    "signature": "iterator upper_bound(const Key& key)",
+    "module": "map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element whose key is strictly greater than (>) key in O(log n) time.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Upper-bound key to compare against."
+      }
+    ],
+    "returns": "iterator (or const_iterator)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and map.\n#include <iostream>\n#include <map>\nint main() {\n    std::map<int, char> tiers = {{10, 'C'}, {20, 'B'}, {30, 'A'}};\n    // Find the first key strictly greater than 20 (which is 30).\n    auto it = tiers.upper_bound(20);\n    std::cout << it->first << ':' << it->second << '\\n';\n    return 0;\n}",
+      "output": "30:A"
+    },
+    "gotcha": "Combine lower_bound(lo) and upper_bound(hi) to iterate over all keys in the inclusive range [lo, hi].",
+    "related": [
+      "map-lower-bound",
+      "map-equal-range"
+    ],
+    "keywords": [
+      "upper_bound",
+      "range",
+      "greater",
+      "sorted",
+      "map"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/upper_bound"
+  },
+  {
+    "id": "map-equal-range",
+    "name": "map::equal_range",
+    "signature": "pair<iterator, iterator> equal_range(const Key& key)",
+    "module": "map",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Returns the pair [lower_bound(key), upper_bound(key)] bounding all elements matching key in O(log n) time.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key whose matching range is requested."
+      }
+    ],
+    "returns": "pair<iterator, iterator>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and map.\n#include <iostream>\n#include <map>\nint main() {\n    std::map<int, int> m = {{1, 10}, {2, 20}, {3, 30}};\n    // Get the half-open range [first, second) for key 2.\n    auto [first, last] = m.equal_range(2);\n    std::cout << (first->second) << ' ' << (last->first) << '\\n';\n    return 0;\n}",
+      "output": "20 3"
+    },
+    "gotcha": "In std::map (unique keys), the returned range has length 0 or 1; equal_range is especially useful in std::multimap.",
+    "related": [
+      "map-lower-bound",
+      "map-upper-bound"
+    ],
+    "keywords": [
+      "equal_range",
+      "bounds",
+      "multimap",
+      "range"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/map/equal_range"
+  },
+  {
+    "id": "unordered-map-find",
+    "name": "unordered_map::find",
+    "signature": "iterator find(const Key& key)",
+    "module": "unordered_map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Looks up key in the hash table in average O(1) time, returning an iterator to the entry or end() if absent.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key to search for in the hash table."
+      }
+    ],
+    "returns": "iterator (or const_iterator)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and unordered_map.\n#include <iostream>\n#include <string>\n#include <unordered_map>\nint main() {\n    std::unordered_map<std::string, int> ids = {{\"ada\", 1}, {\"alan\", 2}};\n    // Perform an average O(1) lookup without inserting.\n    if (auto it = ids.find(\"alan\"); it != ids.end()) {\n        std::cout << it->second << '\\n';\n    }\n    return 0;\n}",
+      "output": "2"
+    },
+    "gotcha": "Worst-case lookup is O(n) if many keys collide into the same bucket.",
+    "related": [
+      "unordered-map-contains",
+      "unordered-map-emplace",
+      "map-find"
+    ],
+    "keywords": [
+      "unordered_map",
+      "find",
+      "hash",
+      "o(1)",
+      "lookup"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_map/find"
+  },
+  {
+    "id": "unordered-map-emplace",
+    "name": "unordered_map::emplace",
+    "signature": "template<class... Args> pair<iterator, bool> emplace(Args&&... args)",
+    "module": "unordered_map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs and inserts a new key-value pair in the hash map if the key is not already present.",
+    "params": [
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Arguments forwarded to construct std::pair<const Key, T>."
+      }
+    ],
+    "returns": "pair<iterator, bool>",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and unordered_map.\n#include <iostream>\n#include <string>\n#include <unordered_map>\nint main() {\n    std::unordered_map<std::string, int> freq;\n    // Insert \"cpp\" -> 1 in place.\n    auto [it, inserted] = freq.emplace(\"cpp\", 1);\n    std::cout << std::boolalpha << inserted << ' ' << it->second << '\\n';\n    return 0;\n}",
+      "output": "true 1"
+    },
+    "gotcha": "If insertion triggers a rehash, all iterators into the unordered_map are invalidated (though references/pointers to elements remain valid).",
+    "related": [
+      "unordered-map-find",
+      "unordered-map-reserve",
+      "map-emplace"
+    ],
+    "keywords": [
+      "unordered_map",
+      "emplace",
+      "insert",
+      "hash"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_map/emplace"
+  },
+  {
+    "id": "unordered-map-contains",
+    "name": "unordered_map::contains",
+    "signature": "bool contains(const Key& key) const",
+    "module": "unordered_map",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in average O(1) time whether key exists in the unordered_map (C++20).",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Key to test for presence."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and unordered_map (C++20).\n#include <iostream>\n#include <string>\n#include <unordered_map>\nint main() {\n    std::unordered_map<std::string, int> cache = {{\"token\", 99}};\n    // Test membership without inserting a default entry.\n    std::cout << std::boolalpha << cache.contains(\"token\") << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++20; avoid using cache[key] just to check existence because operator[] inserts a default value when the key is missing.",
+    "related": [
+      "unordered-map-find",
+      "map-contains"
+    ],
+    "keywords": [
+      "unordered_map",
+      "contains",
+      "c++20",
+      "exists"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_map/contains"
+  },
+  {
+    "id": "unordered-map-reserve",
+    "name": "unordered_map::reserve",
+    "signature": "void reserve(size_type count)",
+    "module": "unordered_map",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sets the number of buckets so the hash table can hold at least count elements without rehashing.",
+    "params": [
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Expected number of elements to accommodate without rehashing."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and unordered_map.\n#include <iostream>\n#include <unordered_map>\nint main() {\n    std::unordered_map<int, int> m;\n    // Pre-size buckets for 100 elements before bulk inserts.\n    m.reserve(100);\n    std::cout << (m.bucket_count() >= 100) << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "Unlike vector::reserve(), unordered_map::reserve(count) accounts for max_load_factor() and may allocate more than count buckets.",
+    "related": [
+      "unordered-map-bucket-count",
+      "unordered-map-emplace",
+      "vector-reserve"
+    ],
+    "keywords": [
+      "unordered_map",
+      "reserve",
+      "rehash",
+      "buckets",
+      "performance"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_map/reserve"
+  },
+  {
+    "id": "unordered-map-bucket-count",
+    "name": "unordered_map::bucket_count",
+    "signature": "size_type bucket_count() const noexcept",
+    "module": "unordered_map",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Returns the current number of hash buckets in the unordered_map.",
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and unordered_map.\n#include <iostream>\n#include <unordered_map>\nint main() {\n    std::unordered_map<int, int> m;\n    m.reserve(64);\n    // Inspect how many hash buckets were allocated.\n    std::cout << (m.bucket_count() >= 64) << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "bucket_count() is the hash table slot count, not size() (which is the number of stored key-value elements).",
+    "related": [
+      "unordered-map-reserve",
+      "unordered-map-find"
+    ],
+    "keywords": [
+      "bucket_count",
+      "hash",
+      "buckets",
+      "load-factor"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_map/bucket_count"
+  },
+  {
+    "id": "set-insert",
+    "name": "set::insert",
+    "signature": "pair<iterator, bool> insert(const value_type& value)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a unique element into the sorted std::set in O(log n) time if it is not already present.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const Key& | Key&&",
+        "description": "The value to insert into the set."
+      }
+    ],
+    "returns": "pair<iterator, bool> (iterator to element and whether it was newly inserted)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and set.\n#include <iostream>\n#include <set>\nint main() {\n    std::set<int> seen;\n    // Insert 42 twice; only the first insert returns true.\n    bool first = seen.insert(42).second;\n    bool second = seen.insert(42).second;\n    std::cout << std::boolalpha << first << ' ' << second << '\\n';\n    return 0;\n}",
+      "output": "true false"
+    },
+    "gotcha": "Elements in std::set are immutable once inserted (because changing them could break sort order); erase and re-insert to modify.",
+    "related": [
+      "set-find",
+      "set-contains",
+      "unordered-set-insert"
+    ],
+    "keywords": [
+      "set",
+      "insert",
+      "unique",
+      "sorted"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/set/insert"
+  },
+  {
+    "id": "set-find",
+    "name": "set::find",
+    "signature": "iterator find(const Key& key)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches for an element equal to key in the sorted set in O(log n) time.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Value to search for."
+      }
+    ],
+    "returns": "iterator (or end() if not found)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and set.\n#include <iostream>\n#include <set>\nint main() {\n    std::set<int> primes = {2, 3, 5, 7};\n    // Search for 5 in O(log n) time.\n    auto it = primes.find(5);\n    std::cout << std::boolalpha << (it != primes.end()) << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Use s.find(x) instead of std::find(s.begin(), s.end(), x), which does an O(n) linear scan.",
+    "related": [
+      "set-contains",
+      "set-lower-bound",
+      "set-insert"
+    ],
+    "keywords": [
+      "set",
+      "find",
+      "search",
+      "o(log n)"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/set/find"
+  },
+  {
+    "id": "set-contains",
+    "name": "set::contains",
+    "signature": "bool contains(const Key& key) const",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in O(log n) time whether an element exists in the std::set (C++20).",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Value to check for membership."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and set (C++20).\n#include <iostream>\n#include <set>\nint main() {\n    std::set<int> ids = {101, 102, 103};\n    // Check membership cleanly with contains().\n    std::cout << std::boolalpha << ids.contains(102) << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++20; in earlier standards, use s.find(x) != s.end() or s.count(x) > 0.",
+    "related": [
+      "set-find",
+      "unordered-set-contains",
+      "map-contains"
+    ],
+    "keywords": [
+      "set",
+      "contains",
+      "membership",
+      "c++20"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/set/contains"
+  },
+  {
+    "id": "set-erase",
+    "name": "set::erase",
+    "signature": "size_type erase(const Key& key)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the element matching key (or at an iterator/range) from the std::set in O(log n) time.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Value to remove from the set."
+      }
+    ],
+    "returns": "size_t (0 or 1 for key overload; iterator for iterator overload)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and set.\n#include <iostream>\n#include <set>\nint main() {\n    std::set<int> nums = {10, 20, 30};\n    // Remove 20 by value and print remaining size.\n    nums.erase(20);\n    std::cout << nums.size() << '\\n';\n    return 0;\n}",
+      "output": "2"
+    },
+    "gotcha": "When erasing while iterating over a std::set, use it = s.erase(it) so you do not increment an invalidated iterator.",
+    "related": [
+      "set-insert",
+      "map-erase",
+      "std-erase-if"
+    ],
+    "keywords": [
+      "set",
+      "erase",
+      "remove",
+      "delete"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/set/erase"
+  },
+  {
+    "id": "set-lower-bound",
+    "name": "set::lower_bound",
+    "signature": "iterator lower_bound(const Key& key)",
+    "module": "set",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element in the sorted set that is not less than (>=) key in O(log n) time.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Lower-bound value to search for."
+      }
+    ],
+    "returns": "iterator (or const_iterator)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and set.\n#include <iostream>\n#include <set>\nint main() {\n    std::set<int> nums = {10, 20, 30};\n    // Find the smallest element >= 18.\n    auto it = nums.lower_bound(18);\n    std::cout << *it << '\\n';\n    return 0;\n}",
+      "output": "20"
+    },
+    "gotcha": "Always check it != s.end() before dereferencing *it, because lower_bound returns end() if all elements are smaller than key.",
+    "related": [
+      "set-find",
+      "map-lower-bound"
+    ],
+    "keywords": [
+      "set",
+      "lower_bound",
+      "sorted",
+      "binary-search"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/set/lower_bound"
+  },
+  {
+    "id": "unordered-set-insert",
+    "name": "unordered_set::insert",
+    "signature": "pair<iterator, bool> insert(const value_type& value)",
+    "module": "unordered_set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a unique value into the hash set in average O(1) time if it is not already present.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const Key& | Key&&",
+        "description": "The element to insert into the unordered_set."
+      }
+    ],
+    "returns": "pair<iterator, bool> (iterator to element and whether insertion occurred)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and unordered_set.\n#include <iostream>\n#include <string>\n#include <unordered_set>\nint main() {\n    std::unordered_set<std::string> tags;\n    // Insert \"cpp\" and check if it was newly added.\n    auto [it, added] = tags.insert(\"cpp\");\n    std::cout << std::boolalpha << added << ' ' << *it << '\\n';\n    return 0;\n}",
+      "output": "true cpp"
+    },
+    "gotcha": "Iteration order of std::unordered_set is unspecified and can change after a rehash; use std::set when sorted order matters.",
+    "related": [
+      "unordered-set-contains",
+      "set-insert"
+    ],
+    "keywords": [
+      "unordered_set",
+      "insert",
+      "hash",
+      "unique"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_set/insert"
+  },
+  {
+    "id": "unordered-set-contains",
+    "name": "unordered_set::contains",
+    "signature": "bool contains(const Key& key) const",
+    "module": "unordered_set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in average O(1) time whether key is present in the unordered_set (C++20).",
+    "params": [
+      {
+        "name": "key",
+        "type": "const Key&",
+        "description": "Value to test for membership."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream, string, and unordered_set (C++20).\n#include <iostream>\n#include <string>\n#include <unordered_set>\nint main() {\n    std::unordered_set<std::string> roles = {\"admin\", \"editor\"};\n    // Perform an average O(1) membership check.\n    std::cout << std::boolalpha << roles.contains(\"admin\") << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++20; custom element types need both std::hash<T> and operator==.",
+    "related": [
+      "unordered-set-insert",
+      "set-contains",
+      "unordered-map-contains"
+    ],
+    "keywords": [
+      "unordered_set",
+      "contains",
+      "c++20",
+      "hash",
+      "membership"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_set/contains"
+  }
+]

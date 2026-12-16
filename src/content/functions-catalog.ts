@@ -88,12 +88,13 @@ export const functionCatalog: FunctionCatalogEntry[] = [
     "shikiLang": "c",
     "officialDocsName": "C standard library reference",
     "officialDocsUrl": "https://en.cppreference.com/w/c/header",
-    "functionCount": 22,
+    "functionCount": 148,
     "categories": [
       "io",
       "strings",
       "collections",
       "numbers",
+      "control",
       "files",
       "core"
     ]
@@ -120,13 +121,14 @@ export const functionCatalog: FunctionCatalogEntry[] = [
     "shikiLang": "cpp",
     "officialDocsName": "C++ standard library reference",
     "officialDocsUrl": "https://en.cppreference.com/w/cpp/header",
-    "functionCount": 23,
+    "functionCount": 181,
     "categories": [
       "io",
       "strings",
       "collections",
       "numbers",
       "files",
+      "async",
       "core"
     ]
   },
@@ -616,7 +618,7 @@ export const functionCatalog: FunctionCatalogEntry[] = [
     "shikiLang": "python",
     "officialDocsName": "Python Standard Library",
     "officialDocsUrl": "https://docs.python.org/3/library/functions.html",
-    "functionCount": 22,
+    "functionCount": 280,
     "categories": [
       "io",
       "strings",
@@ -624,6 +626,7 @@ export const functionCatalog: FunctionCatalogEntry[] = [
       "numbers",
       "control",
       "files",
+      "async",
       "core"
     ]
   },
@@ -679,13 +682,15 @@ export const functionCatalog: FunctionCatalogEntry[] = [
     "shikiLang": "rust",
     "officialDocsName": "Rust standard library documentation",
     "officialDocsUrl": "https://doc.rust-lang.org/std/index.html",
-    "functionCount": 22,
+    "functionCount": 239,
     "categories": [
       "io",
       "strings",
       "collections",
       "numbers",
+      "control",
       "files",
+      "async",
       "core"
     ]
   },
@@ -895,7 +900,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes the characters of a string on the current output and finishes the line.",
-    "keywords": []
+    "keywords": [
+      "Ada.Text_IO"
+    ]
   },
   {
     "langId": "ada",
@@ -906,7 +913,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes a string at the current output position and keeps the cursor on the same line.",
-    "keywords": []
+    "keywords": [
+      "Ada.Text_IO"
+    ]
   },
   {
     "langId": "ada",
@@ -917,7 +926,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Ends the current output line and can advance several lines to separate sections.",
-    "keywords": []
+    "keywords": [
+      "Ada.Text_IO"
+    ]
   },
   {
     "langId": "ada",
@@ -928,7 +939,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Formats an Integer as text with a chosen field width on the current output.",
-    "keywords": []
+    "keywords": [
+      "Ada.Integer_Text_IO",
+      "Width"
+    ]
   },
   {
     "langId": "ada",
@@ -939,7 +953,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Drops space characters from the left end, the right end, or both ends of a fixed string.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Fixed"
+    ]
   },
   {
     "langId": "ada",
@@ -950,7 +966,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Counts the nonoverlapping occurrences of a nonempty search pattern in a string.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Fixed"
+    ]
   },
   {
     "langId": "ada",
@@ -961,7 +979,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Locates the first occurrence of a nonempty pattern when searching forward through a string.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Fixed"
+    ]
   },
   {
     "langId": "ada",
@@ -972,7 +992,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Converts letters in a Character string to their uppercase forms where available.",
-    "keywords": []
+    "keywords": [
+      "Ada.Characters.Handling"
+    ]
   },
   {
     "langId": "ada",
@@ -983,7 +1005,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Converts the uppercase letters in a string of Ada Character values to lowercase.",
-    "keywords": []
+    "keywords": [
+      "Ada.Characters.Handling"
+    ]
   },
   {
     "langId": "ada",
@@ -994,7 +1018,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Builds a string value that can grow or shrink as text is assigned or appended to it.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Unbounded"
+    ]
   },
   {
     "langId": "ada",
@@ -1005,7 +1031,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Adds text to the end of an unbounded string and updates that same variable.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Unbounded"
+    ]
   },
   {
     "langId": "ada",
@@ -1016,7 +1044,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Retrieves the contents of an unbounded string as an ordinary Ada String.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Unbounded"
+    ]
   },
   {
     "langId": "ada",
@@ -1027,7 +1057,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Counts the Character elements currently held in an unbounded string.",
-    "keywords": []
+    "keywords": [
+      "Ada.Strings.Unbounded"
+    ]
   },
   {
     "langId": "ada",
@@ -1038,7 +1070,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Formats an Integer as decimal text using a leading space for nonnegative values.",
-    "keywords": []
+    "keywords": [
+      "Standard"
+    ]
   },
   {
     "langId": "ada",
@@ -1049,7 +1083,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Reads a string as an Ada integer value so the program can calculate with it.",
-    "keywords": []
+    "keywords": [
+      "Standard"
+    ]
   },
   {
     "langId": "ada",
@@ -1060,7 +1096,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Chooses the smaller of two Integer values, for example when stock limits an order.",
-    "keywords": []
+    "keywords": [
+      "Standard"
+    ]
   },
   {
     "langId": "apl",
@@ -1075,7 +1113,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "print",
       "display",
       "quad",
-      "output"
+      "output",
+      "Dyalog System",
+      "value"
     ]
   },
   {
@@ -1091,7 +1131,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "range",
       "sequence",
       "indexof",
-      "search"
+      "search",
+      "APL Primitive",
+      "n",
+      "haystack"
     ]
   },
   {
@@ -1107,7 +1150,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "shape",
       "reshape",
       "matrix",
-      "dimensions"
+      "dimensions",
+      "APL Primitive",
+      "data"
     ]
   },
   {
@@ -1123,7 +1168,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "length",
       "count",
       "size",
-      "rows"
+      "rows",
+      "APL Primitive",
+      "array"
     ]
   },
   {
@@ -1139,7 +1186,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "sum",
       "fold",
       "aggregate",
-      "total"
+      "total",
+      "APL Operator",
+      "fn",
+      "array"
     ]
   },
   {
@@ -1155,7 +1205,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "slice",
       "head",
       "tail",
-      "pad"
+      "pad",
+      "APL Primitive",
+      "n",
+      "array"
     ]
   },
   {
@@ -1171,7 +1224,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "slice",
       "trim",
       "skip",
-      "remove"
+      "remove",
+      "APL Primitive",
+      "n",
+      "array"
     ]
   },
   {
@@ -1187,7 +1243,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "filter",
       "compress",
       "mask",
-      "where"
+      "where",
+      "APL Primitive",
+      "array"
     ]
   },
   {
@@ -1203,7 +1261,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "reverse",
       "rotate",
       "shift",
-      "cyclic"
+      "cyclic",
+      "APL Primitive",
+      "k",
+      "array"
     ]
   },
   {
@@ -1219,7 +1280,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "sort",
       "order",
       "argsort",
-      "ascending"
+      "ascending",
+      "APL Primitive",
+      "array"
     ]
   },
   {
@@ -1236,7 +1299,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "min",
       "clamp",
       "ceil",
-      "floor"
+      "floor",
+      "APL Primitive",
+      "a",
+      "b"
     ]
   },
   {
@@ -1253,7 +1319,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "contains",
       "set",
       "boolean",
-      "vowels"
+      "vowels",
+      "APL Primitive",
+      "items",
+      "pool"
     ]
   },
   {
@@ -1269,7 +1338,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "tostring",
       "decimal",
       "round",
-      "text"
+      "text",
+      "APL Primitive",
+      "width decimals",
+      "numbers"
     ]
   },
   {
@@ -1285,7 +1357,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "parse",
       "eval",
       "number",
-      "convert"
+      "convert",
+      "APL Primitive",
+      "text"
     ]
   },
   {
@@ -1302,7 +1376,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "lines",
       "utf8",
-      "nput"
+      "nput",
+      "Dyalog System",
+      "filename",
+      "flags"
     ]
   },
   {
@@ -1319,7 +1396,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "copy",
       "register",
       "immediate",
-      "zero"
+      "zero",
+      "A64 Base",
+      "xd",
+      "xn_or_imm"
     ]
   },
   {
@@ -1336,7 +1416,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "64-bit",
       "immediate",
       "movk",
-      "wide"
+      "wide",
+      "A64 Base",
+      "xd",
+      "imm16",
+      "shift"
     ]
   },
   {
@@ -1353,7 +1437,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "sum",
       "arithmetic",
       "increment",
-      "adds"
+      "adds",
+      "A64 Base",
+      "xd",
+      "xn",
+      "xm_or_imm"
     ]
   },
   {
@@ -1370,7 +1458,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "subtract",
       "decrement",
       "difference",
-      "subs"
+      "subs",
+      "A64 Base",
+      "xd",
+      "xn",
+      "xm_or_imm"
     ]
   },
   {
@@ -1386,7 +1478,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "multiply",
       "product",
       "math",
-      "madd"
+      "madd",
+      "A64 Base",
+      "xd",
+      "xn",
+      "xm"
     ]
   },
   {
@@ -1403,7 +1499,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "quotient",
       "unsigned",
       "sdiv",
-      "remainder"
+      "remainder",
+      "A64 Base",
+      "xd",
+      "xn",
+      "xm"
     ]
   },
   {
@@ -1420,7 +1520,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "bitwise",
       "power of two",
       "scale",
-      "offset"
+      "offset",
+      "A64 Base",
+      "xd",
+      "xn"
     ]
   },
   {
@@ -1437,7 +1540,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "memory",
       "array",
       "read",
-      "pointer"
+      "pointer",
+      "A64 Load/Store",
+      "xd",
+      "xn",
+      "offset"
     ]
   },
   {
@@ -1454,7 +1561,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "char",
       "ascii",
       "string",
-      "load"
+      "load",
+      "A64 Load/Store",
+      "wd",
+      "xn",
+      "offset"
     ]
   },
   {
@@ -1471,7 +1582,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "write",
       "memory",
       "array",
-      "stack"
+      "stack",
+      "A64 Load/Store",
+      "xt",
+      "xn",
+      "offset"
     ]
   },
   {
@@ -1488,7 +1603,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "pointer",
       "label",
       "pc-relative",
-      "adrp"
+      "adrp",
+      "A64 Base",
+      "xd"
     ]
   },
   {
@@ -1505,7 +1622,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "flags",
       "nzcv",
       "condition",
-      "equals"
+      "equals",
+      "A64 Base",
+      "xn",
+      "xm_or_imm"
     ]
   },
   {
@@ -1522,7 +1642,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "jump",
       "if",
       "loop",
-      "conditional"
+      "conditional",
+      "A64 Branches",
+      "cond",
+      "label"
     ]
   },
   {
@@ -1539,7 +1662,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "function",
       "subroutine",
       "link register",
-      "ret"
+      "ret",
+      "A64 Branches",
+      "label"
     ]
   },
   {
@@ -1556,7 +1681,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "kernel",
       "linux",
       "write",
-      "exit"
+      "exit",
+      "A64 System",
+      "imm16"
     ]
   },
   {
@@ -1579,7 +1706,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Formats values using a pattern so you can control spacing, line breaks, and how numbers appear.",
-    "keywords": []
+    "keywords": [
+      "format",
+      "argument"
+    ]
   },
   {
     "langId": "bash",
@@ -1601,7 +1731,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Shows the input lines that match a pattern so you can pick out records of interest.",
-    "keywords": []
+    "keywords": [
+      "pattern",
+      "file"
+    ]
   },
   {
     "langId": "bash",
@@ -1634,7 +1767,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Extracts numbered fields from each input line when the fields have a consistent single-character separator.",
-    "keywords": []
+    "keywords": [
+      "-d",
+      "-f"
+    ]
   },
   {
     "langId": "bash",
@@ -1678,7 +1814,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "files",
     "level": "beginner",
     "summary": "Walks through directories and selects paths by properties such as their names or file types.",
-    "keywords": []
+    "keywords": [
+      "starting_point",
+      "expression"
+    ]
   },
   {
     "langId": "bash",
@@ -1744,7 +1883,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "files",
     "level": "beginner",
     "summary": "Changes a file’s permission bits to control which users can read, write, or execute it.",
-    "keywords": []
+    "keywords": [
+      "mode",
+      "file"
+    ]
   },
   {
     "langId": "bash",
@@ -1827,7 +1969,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "increment",
       "plus",
       "number",
-      "+"
+      "+",
+      "arithmetic"
     ]
   },
   {
@@ -1843,7 +1986,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "subtract",
       "decrement",
       "minus",
-      "-"
+      "-",
+      "arithmetic"
     ]
   },
   {
@@ -1861,7 +2005,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "stdout",
       "write",
       "ascii",
-      "."
+      ".",
+      "io"
     ]
   },
   {
@@ -1878,7 +2023,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "stdin",
       "getchar",
-      ","
+      ",",
+      "io"
     ]
   },
   {
@@ -1895,7 +2041,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "while",
       "branch",
       "repeat",
-      "["
+      "[",
+      "control"
     ]
   },
   {
@@ -1911,7 +2058,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "end loop",
       "while",
       "jump back",
-      "]"
+      "]",
+      "control"
     ]
   },
   {
@@ -1928,7 +2076,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "reset",
       "clear",
       "empty cell",
-      "[-]"
+      "[-]",
+      "idioms"
     ]
   },
   {
@@ -1944,7 +2093,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "move",
       "transfer",
       "shift value",
-      "assign"
+      "assign",
+      "idioms"
     ]
   },
   {
@@ -1960,7 +2110,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "copy",
       "clone",
       "duplicate",
-      "preserve"
+      "preserve",
+      "idioms"
     ]
   },
   {
@@ -1976,7 +2127,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "add",
       "sum",
       "plus",
-      "arithmetic"
+      "arithmetic",
+      "idioms"
     ]
   },
   {
@@ -1992,7 +2144,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "multiply",
       "product",
       "ascii",
-      "loop"
+      "loop",
+      "idioms"
     ]
   },
   {
@@ -2009,7 +2162,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "text",
       "hello world",
       "ascii",
-      "print"
+      "print",
+      "idioms"
     ]
   },
   {
@@ -2026,7 +2180,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "conditional",
       "branch",
       "boolean",
-      "flag"
+      "flag",
+      "idioms"
     ]
   },
   {
@@ -2037,28 +2192,52 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "signature": "int printf(const char *format, ...)",
     "category": "io",
     "level": "beginner",
-    "summary": "Prints formatted text to standard output, making it the usual way to show results to a person.",
+    "summary": "Formats values like numbers and text and prints them to standard output (the console).",
     "keywords": [
       "print",
-      "output",
+      "format",
       "stdout",
-      "format"
+      "console",
+      "output",
+      "stdio.h",
+      "..."
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "fgets",
-    "name": "fgets",
-    "signature": "char *fgets(char *s, int n, FILE *stream)",
+    "id": "fprintf",
+    "name": "fprintf",
+    "signature": "int fprintf(FILE *stream, const char *format, ...)",
     "category": "io",
     "level": "beginner",
-    "summary": "Reads at most n minus one characters from a stream into a string, stopping at a newline or end of file.",
+    "summary": "Formats values and writes the resulting text to a specific file or output stream such as stderr.",
     "keywords": [
-      "read",
-      "input",
-      "line",
-      "buffer"
+      "file",
+      "stream",
+      "stderr",
+      "format",
+      "write",
+      "stdio.h",
+      "..."
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "sprintf",
+    "name": "sprintf",
+    "signature": "int sprintf(char *buffer, const char *format, ...)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Formats values and writes the resulting null-terminated string into a character array in memory.",
+    "keywords": [
+      "format",
+      "buffer",
+      "string",
+      "memory",
+      "stdio.h",
+      "..."
     ]
   },
   {
@@ -2066,210 +2245,284 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C",
     "id": "snprintf",
     "name": "snprintf",
-    "signature": "int snprintf(char *s, size_t n, const char *format, ...)",
-    "category": "io",
-    "level": "intermediate",
-    "summary": "Writes formatted text into a bounded buffer and always null-terminates, preventing buffer overflows.",
+    "signature": "int snprintf(char *buffer, size_t bufsz, const char *format, ...)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Safely formats values into a character buffer without writing past the specified maximum byte size.",
     "keywords": [
+      "safe",
       "format",
       "buffer",
-      "safe",
-      "print"
+      "truncate",
+      "snprintf",
+      "stdio.h",
+      "bufsz",
+      "..."
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "strlen",
-    "name": "strlen",
-    "signature": "size_t strlen(const char *s)",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Returns the number of characters before the terminating null byte in a string.",
+    "id": "vprintf",
+    "name": "vprintf",
+    "signature": "int vprintf(const char *format, va_list vlist)",
+    "category": "io",
+    "level": "advanced",
+    "summary": "Prints formatted output to stdout using a va_list argument list, ideal for writing custom wrapper functions.",
     "keywords": [
-      "length",
-      "string",
-      "size"
+      "variadic",
+      "va_list",
+      "wrapper",
+      "logging",
+      "stdio.h",
+      "format",
+      "vlist"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "strcmp",
-    "name": "strcmp",
-    "signature": "int strcmp(const char *s1, const char *s2)",
-    "category": "strings",
+    "id": "scanf",
+    "name": "scanf",
+    "signature": "int scanf(const char *format, ...)",
+    "category": "io",
     "level": "beginner",
-    "summary": "Compares two strings lexicographically and returns zero when they are identical.",
+    "summary": "Reads formatted input from standard input (the keyboard) and stores parsed values into variables.",
     "keywords": [
-      "compare",
-      "string",
-      "equal"
+      "input",
+      "stdin",
+      "read",
+      "parse",
+      "keyboard",
+      "stdio.h",
+      "format",
+      "..."
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "strncpy",
-    "name": "strncpy",
-    "signature": "char *strncpy(char *dest, const char *src, size_t n)",
+    "id": "fscanf",
+    "name": "fscanf",
+    "signature": "int fscanf(FILE *stream, const char *format, ...)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Reads and parses formatted data from an open file stream into the provided variable pointers.",
+    "keywords": [
+      "file",
+      "parse",
+      "read",
+      "stream",
+      "format",
+      "stdio.h",
+      "..."
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "sscanf",
+    "name": "sscanf",
+    "signature": "int sscanf(const char *buffer, const char *format, ...)",
     "category": "strings",
     "level": "intermediate",
-    "summary": "Copies at most n characters from src into dest, padding with null bytes when src is shorter.",
+    "summary": "Parses formatted values out of an existing null-terminated string in memory instead of a file.",
     "keywords": [
-      "copy",
+      "parse",
       "string",
-      "bounded"
-    ]
-  },
-  {
-    "langId": "c",
-    "langName": "C",
-    "id": "strchr",
-    "name": "strchr",
-    "signature": "char *strchr(const char *s, int c)",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Returns a pointer to the first occurrence of a character in a string, or null when absent.",
-    "keywords": [
-      "find",
-      "character",
-      "search"
-    ]
-  },
-  {
-    "langId": "c",
-    "langName": "C",
-    "id": "strtok",
-    "name": "strtok",
-    "signature": "char *strtok(char *s, const char *delim)",
-    "category": "strings",
-    "level": "intermediate",
-    "summary": "Splits a string into tokens using delimiter characters, returning one token per call.",
-    "keywords": [
+      "extract",
       "split",
-      "token",
-      "delimiter"
+      "tokens",
+      "stdio.h",
+      "buffer",
+      "format",
+      "..."
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "malloc",
-    "name": "malloc",
-    "signature": "void *malloc(size_t size)",
-    "category": "core",
+    "id": "puts",
+    "name": "puts",
+    "signature": "int puts(const char *str)",
+    "category": "io",
     "level": "beginner",
-    "summary": "Allocates uninitialized heap memory of the given size in bytes and returns a pointer to it.",
+    "summary": "Writes a null-terminated string to stdout and automatically appends a newline character at the end.",
     "keywords": [
-      "allocate",
-      "heap",
-      "memory"
+      "print",
+      "line",
+      "stdout",
+      "newline",
+      "string",
+      "stdio.h",
+      "str"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "calloc",
-    "name": "calloc",
-    "signature": "void *calloc(size_t count, size_t size)",
-    "category": "core",
+    "id": "fputs",
+    "name": "fputs",
+    "signature": "int fputs(const char *str, FILE *stream)",
+    "category": "io",
     "level": "beginner",
-    "summary": "Allocates space for an array of count elements, each size bytes, and zero-initializes all of it.",
+    "summary": "Writes a null-terminated string to a specified output stream without adding a trailing newline.",
     "keywords": [
-      "allocate",
-      "zero",
-      "array"
+      "write",
+      "string",
+      "stream",
+      "file",
+      "output",
+      "stdio.h",
+      "str"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "realloc",
-    "name": "realloc",
-    "signature": "void *realloc(void *ptr, size_t size)",
-    "category": "core",
+    "id": "putchar",
+    "name": "putchar",
+    "signature": "int putchar(int ch)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes a single character to standard output (stdout), converting the int argument to unsigned char.",
+    "keywords": [
+      "char",
+      "character",
+      "stdout",
+      "print",
+      "stdio.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "putc",
+    "name": "putc",
+    "signature": "int putc(int ch, FILE *stream)",
+    "category": "io",
     "level": "intermediate",
-    "summary": "Resizes a previously allocated heap block, moving its contents when necessary and preserving existing data.",
+    "summary": "Writes a single character to the given output stream; may be implemented as a macro for speed.",
     "keywords": [
-      "resize",
-      "reallocate",
-      "heap"
+      "char",
+      "stream",
+      "macro",
+      "write",
+      "stdio.h",
+      "ch"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "free",
-    "name": "free",
-    "signature": "void free(void *ptr)",
-    "category": "core",
+    "id": "fputc",
+    "name": "fputc",
+    "signature": "int fputc(int ch, FILE *stream)",
+    "category": "files",
     "level": "beginner",
-    "summary": "Releases heap memory previously allocated by malloc, calloc, or realloc back to the allocator.",
+    "summary": "Writes a single character to an output stream as a guaranteed function call without macro side effects.",
     "keywords": [
-      "release",
-      "deallocate",
-      "memory"
+      "char",
+      "file",
+      "stream",
+      "write",
+      "stdio.h",
+      "ch"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "memcpy",
-    "name": "memcpy",
-    "signature": "void *memcpy(void *dest, const void *src, size_t n)",
-    "category": "core",
+    "id": "getchar",
+    "name": "getchar",
+    "signature": "int getchar(void)",
+    "category": "io",
     "level": "beginner",
-    "summary": "Copies exactly n bytes from one memory region to another, working on raw bytes rather than strings.",
+    "summary": "Reads the next single character from standard input (stdin) and returns it as an int or EOF.",
     "keywords": [
-      "copy",
-      "bytes",
-      "memory"
+      "stdin",
+      "char",
+      "read",
+      "input",
+      "eof",
+      "stdio.h"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "memset",
-    "name": "memset",
-    "signature": "void *memset(void *s, int c, size_t n)",
-    "category": "core",
-    "level": "beginner",
-    "summary": "Fills the first n bytes of a memory region with a single byte value, useful for zeroing buffers.",
-    "keywords": [
-      "fill",
-      "zero",
-      "buffer"
-    ]
-  },
-  {
-    "langId": "c",
-    "langName": "C",
-    "id": "qsort",
-    "name": "qsort",
-    "signature": "void qsort(void *base, size_t count, size_t size, int (*compar)(const void *, const void *))",
-    "category": "collections",
+    "id": "getc",
+    "name": "getc",
+    "signature": "int getc(FILE *stream)",
+    "category": "io",
     "level": "intermediate",
-    "summary": "Sorts an array of any element type in place using a caller-supplied comparison function.",
+    "summary": "Reads the next character from a file or input stream; may be implemented as a fast macro.",
     "keywords": [
-      "sort",
-      "order",
-      "array"
+      "char",
+      "stream",
+      "read",
+      "macro",
+      "stdio.h"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "bsearch",
-    "name": "bsearch",
-    "signature": "void *bsearch(const void *key, const void *base, size_t count, size_t size, int (*compar)(const void *, const void *))",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Searches a sorted array using binary search and returns a pointer to the matching element, or null when absent.",
+    "id": "fgetc",
+    "name": "fgetc",
+    "signature": "int fgetc(FILE *stream)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads the next character from an input stream and advances the stream position by one byte.",
     "keywords": [
-      "search",
-      "binary",
-      "sorted"
+      "file",
+      "read",
+      "char",
+      "byte",
+      "eof",
+      "stdio.h",
+      "stream"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ungetc",
+    "name": "ungetc",
+    "signature": "int ungetc(int ch, FILE *stream)",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Pushes a single character back onto an input stream so the next read operation will receive it again.",
+    "keywords": [
+      "pushback",
+      "peek",
+      "parser",
+      "stream",
+      "lexer",
+      "stdio.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fgets",
+    "name": "fgets",
+    "signature": "char *fgets(char *str, int count, FILE *stream)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Safely reads up to count - 1 characters or one full line from an input stream into a buffer.",
+    "keywords": [
+      "line",
+      "read",
+      "safe",
+      "stdin",
+      "buffer",
+      "stdio.h",
+      "str",
+      "count",
+      "stream"
     ]
   },
   {
@@ -2277,13 +2530,76 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C",
     "id": "fopen",
     "name": "fopen",
-    "signature": "FILE *fopen(const char *path, const char *mode)",
+    "signature": "FILE *fopen(const char *filename, const char *mode)",
     "category": "files",
     "level": "beginner",
-    "summary": "Opens a file at the given path and returns a FILE stream for reading or writing.",
+    "summary": "Opens a file at the given path in a specified mode (such as read, write, or append) and returns a stream.",
     "keywords": [
       "open",
       "file",
+      "stream",
+      "read",
+      "write",
+      "stdio.h",
+      "filename",
+      "mode"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "freopen",
+    "name": "freopen",
+    "signature": "FILE *freopen(const char *filename, const char *mode, FILE *stream)",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Closes an existing stream and reopens it on a new file or mode, commonly used to redirect stdin or stdout.",
+    "keywords": [
+      "redirect",
+      "stdout",
+      "stdin",
+      "reopen",
+      "file",
+      "stdio.h",
+      "filename",
+      "mode",
+      "stream"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fclose",
+    "name": "fclose",
+    "signature": "int fclose(FILE *stream)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Flushes any buffered output to an open file stream and releases the underlying OS file handle.",
+    "keywords": [
+      "close",
+      "file",
+      "flush",
+      "cleanup",
+      "resource",
+      "stdio.h",
+      "stream"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fflush",
+    "name": "fflush",
+    "signature": "int fflush(FILE *stream)",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Forces any buffered unwritten output in a stream to be written immediately to the console or file.",
+    "keywords": [
+      "flush",
+      "buffer",
+      "stdout",
+      "sync",
+      "stdio.h",
       "stream"
     ]
   },
@@ -2292,59 +2608,336 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C",
     "id": "fread",
     "name": "fread",
-    "signature": "size_t fread(void *ptr, size_t size, size_t count, FILE *stream)",
+    "signature": "size_t fread(void *buffer, size_t size, size_t count, FILE *stream)",
     "category": "files",
-    "level": "beginner",
-    "summary": "Reads count items of size bytes each from a stream into memory and returns the number of items read.",
+    "level": "intermediate",
+    "summary": "Reads up to count binary items of a given byte size from an input stream into a memory buffer.",
     "keywords": [
+      "binary",
       "read",
       "bytes",
-      "binary"
+      "buffer",
+      "file",
+      "stdio.h",
+      "size",
+      "count",
+      "stream"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "strtol",
-    "name": "strtol",
-    "signature": "long strtol(const char *str, char **endptr, int base)",
-    "category": "numbers",
+    "id": "fwrite",
+    "name": "fwrite",
+    "signature": "size_t fwrite(const void *buffer, size_t size, size_t count, FILE *stream)",
+    "category": "files",
     "level": "intermediate",
-    "summary": "Converts the leading part of a string to a long integer using the given numeric base.",
+    "summary": "Writes count binary elements of a given byte size from a memory buffer to an output file stream.",
     "keywords": [
-      "parse",
-      "convert",
-      "integer"
+      "binary",
+      "write",
+      "bytes",
+      "struct",
+      "file",
+      "stdio.h",
+      "buffer",
+      "size",
+      "count",
+      "stream"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "abs",
-    "name": "abs",
-    "signature": "int abs(int n)",
-    "category": "numbers",
+    "id": "fseek",
+    "name": "fseek",
+    "signature": "int fseek(FILE *stream, long offset, int origin)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Moves the file read/write position indicator to a new offset relative to the start, current position, or end.",
+    "keywords": [
+      "seek",
+      "offset",
+      "position",
+      "random access",
+      "file",
+      "stdio.h",
+      "stream",
+      "origin"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ftell",
+    "name": "ftell",
+    "signature": "long ftell(FILE *stream)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Returns the current byte offset of the file position indicator from the beginning of the stream.",
+    "keywords": [
+      "position",
+      "offset",
+      "size",
+      "file",
+      "stdio.h",
+      "stream"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "rewind",
+    "name": "rewind",
+    "signature": "void rewind(FILE *stream)",
+    "category": "files",
     "level": "beginner",
-    "summary": "Returns the absolute value of an integer, removing its negative sign.",
+    "summary": "Resets the file position indicator back to the very beginning of the stream and clears any error flags.",
     "keywords": [
-      "absolute",
-      "magnitude",
-      "math"
+      "reset",
+      "start",
+      "beginning",
+      "file",
+      "stdio.h",
+      "stream"
     ]
   },
   {
     "langId": "c",
     "langName": "C",
-    "id": "fputs",
-    "name": "fputs",
-    "signature": "int fputs(const char *s, FILE *stream)",
+    "id": "fgetpos",
+    "name": "fgetpos",
+    "signature": "int fgetpos(FILE *stream, fpos_t *pos)",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Saves the current file position (and multibyte parse state) into an fpos_t object for later restoration.",
+    "keywords": [
+      "position",
+      "bookmark",
+      "large file",
+      "fpos_t",
+      "stdio.h",
+      "stream",
+      "pos"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fsetpos",
+    "name": "fsetpos",
+    "signature": "int fsetpos(FILE *stream, const fpos_t *pos)",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Restores a file stream's position to a bookmark previously recorded by fgetpos on the same stream.",
+    "keywords": [
+      "restore",
+      "position",
+      "bookmark",
+      "fpos_t",
+      "stdio.h",
+      "stream",
+      "pos"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "feof",
+    "name": "feof",
+    "signature": "int feof(FILE *stream)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether a file stream's end-of-file indicator has been set by a previous failed read attempt.",
+    "keywords": [
+      "eof",
+      "end of file",
+      "stream",
+      "loop",
+      "stdio.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ferror",
+    "name": "ferror",
+    "signature": "int ferror(FILE *stream)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Checks whether an I/O error indicator has been set on the given file stream during reading or writing.",
+    "keywords": [
+      "error",
+      "stream",
+      "file",
+      "check",
+      "stdio.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "clearerr",
+    "name": "clearerr",
+    "signature": "void clearerr(FILE *stream)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Clears both the end-of-file and error indicators on a file stream so reading or writing can resume.",
+    "keywords": [
+      "clear",
+      "reset",
+      "eof",
+      "error",
+      "stream",
+      "stdio.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "perror",
+    "name": "perror",
+    "signature": "void perror(const char *s)",
     "category": "io",
     "level": "beginner",
-    "summary": "Writes a null-terminated string to a stream without adding a trailing newline.",
+    "summary": "Prints a custom prefix followed by a human-readable description of the current errno value to stderr.",
     "keywords": [
-      "write",
+      "error",
+      "errno",
+      "stderr",
+      "diagnostic",
+      "message",
+      "stdio.h",
+      "s"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "remove",
+    "name": "remove",
+    "signature": "int remove(const char *pathname)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes the file (or empty directory on some systems) at the specified path from the filesystem.",
+    "keywords": [
+      "delete",
+      "unlink",
+      "file",
+      "filesystem",
+      "stdio.h",
+      "pathname"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "rename",
+    "name": "rename",
+    "signature": "int rename(const char *old_filename, const char *new_filename)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Renames a file or moves it to a new path on the filesystem.",
+    "keywords": [
+      "move",
+      "rename",
+      "file",
+      "filesystem",
+      "stdio.h",
+      "old_filename",
+      "new_filename"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "tmpfile",
+    "name": "tmpfile",
+    "signature": "FILE *tmpfile(void)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Creates and opens a unique temporary binary file in \"wb+\" mode that is automatically deleted when closed.",
+    "keywords": [
+      "temporary",
+      "scratch",
+      "file",
+      "cleanup",
+      "stdio.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strlen",
+    "name": "strlen",
+    "signature": "size_t strlen(const char *str)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Counts the number of characters in a null-terminated string, not including the final '\\0' byte.",
+    "keywords": [
+      "length",
+      "size",
       "string",
-      "stream"
+      "count",
+      "string.h",
+      "str"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strnlen",
+    "name": "strnlen",
+    "signature": "size_t strnlen(const char *str, size_t maxlen)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Counts characters in a string up to a specified maximum limit, preventing reads past buffer bounds.",
+    "keywords": [
+      "length",
+      "bounded",
+      "safe",
+      "string",
+      "string.h",
+      "str",
+      "maxlen"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strcpy",
+    "name": "strcpy",
+    "signature": "char *strcpy(char *dest, const char *src)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Copies a null-terminated string from source to destination, including the trailing '\\0' character.",
+    "keywords": [
+      "copy",
+      "string",
+      "buffer",
+      "string.h",
+      "dest",
+      "src"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strncpy",
+    "name": "strncpy",
+    "signature": "char *strncpy(char *dest, const char *src, size_t count)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Copies up to count characters from src to dest, padding remaining bytes with '\\0' if src is shorter.",
+    "keywords": [
+      "copy",
+      "bounded",
+      "truncate",
+      "string",
+      "string.h",
+      "dest",
+      "src",
+      "count"
     ]
   },
   {
@@ -2355,11 +2948,1992 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "signature": "char *strcat(char *dest, const char *src)",
     "category": "strings",
     "level": "beginner",
-    "summary": "Appends a copy of the source string to the end of the destination string.",
+    "summary": "Appends a copy of the source string onto the end of an existing null-terminated destination string.",
     "keywords": [
       "append",
       "concatenate",
-      "string"
+      "join",
+      "string",
+      "string.h",
+      "dest",
+      "src"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strncat",
+    "name": "strncat",
+    "signature": "char *strncat(char *dest, const char *src, size_t count)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Appends at most count characters from src onto the end of dest and always adds a null terminator.",
+    "keywords": [
+      "append",
+      "concatenate",
+      "bounded",
+      "string",
+      "string.h",
+      "dest",
+      "src",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strcmp",
+    "name": "strcmp",
+    "signature": "int strcmp(const char *lhs, const char *rhs)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Compares two null-terminated strings lexicographically and returns 0 when they are identical.",
+    "keywords": [
+      "compare",
+      "equal",
+      "sort",
+      "lexicographical",
+      "string.h",
+      "lhs",
+      "rhs"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strncmp",
+    "name": "strncmp",
+    "signature": "int strncmp(const char *lhs, const char *rhs, size_t count)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Compares at most the first count characters of two strings, useful for checking prefixes.",
+    "keywords": [
+      "compare",
+      "prefix",
+      "bounded",
+      "string",
+      "string.h",
+      "lhs",
+      "rhs",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strcoll",
+    "name": "strcoll",
+    "signature": "int strcoll(const char *lhs, const char *rhs)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Compares two null-terminated strings according to the current C locale's collation rules.",
+    "keywords": [
+      "locale",
+      "collate",
+      "sort",
+      "compare",
+      "string.h",
+      "lhs",
+      "rhs"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strchr",
+    "name": "strchr",
+    "signature": "char *strchr(const char *str, int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the first occurrence of a given character in a null-terminated string and returns a pointer to it.",
+    "keywords": [
+      "find",
+      "search",
+      "character",
+      "index",
+      "string.h",
+      "str",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strrchr",
+    "name": "strrchr",
+    "signature": "char *strrchr(const char *str, int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the last occurrence of a character in a null-terminated string, searching from the end.",
+    "keywords": [
+      "last",
+      "reverse",
+      "search",
+      "path",
+      "extension",
+      "string.h",
+      "str",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strstr",
+    "name": "strstr",
+    "signature": "char *strstr(const char *str, const char *substr)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Searches for the first occurrence of a substring inside another string and returns a pointer to it.",
+    "keywords": [
+      "substring",
+      "find",
+      "contains",
+      "search",
+      "string.h",
+      "str",
+      "substr"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strspn",
+    "name": "strspn",
+    "signature": "size_t strspn(const char *dest, const char *src)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns the length of the initial prefix of dest that consists entirely of characters from src.",
+    "keywords": [
+      "span",
+      "prefix",
+      "charset",
+      "validate",
+      "string.h",
+      "dest",
+      "src"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strcspn",
+    "name": "strcspn",
+    "signature": "size_t strcspn(const char *dest, const char *src)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns the length of the initial prefix of dest containing none of the characters in src.",
+    "keywords": [
+      "strip",
+      "newline",
+      "delimiter",
+      "span",
+      "string.h",
+      "dest",
+      "src"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strpbrk",
+    "name": "strpbrk",
+    "signature": "char *strpbrk(const char *dest, const char *breakset)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Scans dest and returns a pointer to the first character that matches any character in breakset.",
+    "keywords": [
+      "search",
+      "delimiter",
+      "any",
+      "charset",
+      "string.h",
+      "dest",
+      "breakset"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strtok",
+    "name": "strtok",
+    "signature": "char *strtok(char *str, const char *delim)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a mutable string into tokens separated by any delimiter characters, returning one token per call.",
+    "keywords": [
+      "split",
+      "tokenize",
+      "csv",
+      "delimiter",
+      "string.h",
+      "str",
+      "delim"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strerror",
+    "name": "strerror",
+    "signature": "char *strerror(int errnum)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Translates an integer error code (such as errno) into a human-readable error description string.",
+    "keywords": [
+      "errno",
+      "error",
+      "message",
+      "diagnostic",
+      "string.h",
+      "errnum"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "memcpy",
+    "name": "memcpy",
+    "signature": "void *memcpy(void *dest, const void *src, size_t count)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Copies count raw bytes from one non-overlapping memory region to another.",
+    "keywords": [
+      "copy",
+      "memory",
+      "bytes",
+      "buffer",
+      "string.h",
+      "dest",
+      "src",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "memmove",
+    "name": "memmove",
+    "signature": "void *memmove(void *dest, const void *src, size_t count)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Copies count bytes between two memory blocks safely even when the source and destination overlap.",
+    "keywords": [
+      "move",
+      "overlap",
+      "shift",
+      "memory",
+      "string.h",
+      "dest",
+      "src",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "memset",
+    "name": "memset",
+    "signature": "void *memset(void *dest, int ch, size_t count)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Fills the first count bytes of a memory block with a repeated byte value (commonly 0 to zero-initialize).",
+    "keywords": [
+      "fill",
+      "zero",
+      "initialize",
+      "memory",
+      "string.h",
+      "dest",
+      "ch",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "memcmp",
+    "name": "memcmp",
+    "signature": "int memcmp(const void *lhs, const void *rhs, size_t count)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Compares the first count raw bytes of two memory blocks, ignoring null terminators.",
+    "keywords": [
+      "compare",
+      "bytes",
+      "memory",
+      "binary",
+      "string.h",
+      "lhs",
+      "rhs",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "memchr",
+    "name": "memchr",
+    "signature": "void *memchr(const void *ptr, int ch, size_t count)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Searches the first count bytes of a memory block for a specific byte value.",
+    "keywords": [
+      "search",
+      "byte",
+      "binary",
+      "memory",
+      "string.h",
+      "ptr",
+      "ch",
+      "count"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isalpha",
+    "name": "isalpha",
+    "signature": "int isalpha(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is an alphabetic letter (A-Z or a-z in the default C locale).",
+    "keywords": [
+      "letter",
+      "alphabetic",
+      "character",
+      "classify",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isdigit",
+    "name": "isdigit",
+    "signature": "int isdigit(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is a decimal digit ('0' through '9').",
+    "keywords": [
+      "digit",
+      "number",
+      "numeric",
+      "char",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isalnum",
+    "name": "isalnum",
+    "signature": "int isalnum(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is alphanumeric—either a letter or a decimal digit.",
+    "keywords": [
+      "alphanumeric",
+      "identifier",
+      "letter",
+      "digit",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isspace",
+    "name": "isspace",
+    "signature": "int isspace(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is whitespace, including space, tab, newline, vertical tab, or form feed.",
+    "keywords": [
+      "whitespace",
+      "trim",
+      "space",
+      "tab",
+      "newline",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "islower",
+    "name": "islower",
+    "signature": "int islower(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is a lowercase letter ('a' through 'z' in the C locale).",
+    "keywords": [
+      "lowercase",
+      "case",
+      "letter",
+      "char",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isupper",
+    "name": "isupper",
+    "signature": "int isupper(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a character is an uppercase letter ('A' through 'Z' in the C locale).",
+    "keywords": [
+      "uppercase",
+      "capital",
+      "case",
+      "letter",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isxdigit",
+    "name": "isxdigit",
+    "signature": "int isxdigit(int ch)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a valid hexadecimal digit ('0'-'9', 'a'-'f', or 'A'-'F').",
+    "keywords": [
+      "hex",
+      "hexadecimal",
+      "digit",
+      "validate",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ispunct",
+    "name": "ispunct",
+    "signature": "int ispunct(int ch)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a printable punctuation symbol (not a space, letter, or digit).",
+    "keywords": [
+      "punctuation",
+      "symbol",
+      "classify",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isprint",
+    "name": "isprint",
+    "signature": "int isprint(int ch)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is printable, including letters, digits, punctuation, and the space character.",
+    "keywords": [
+      "printable",
+      "ascii",
+      "display",
+      "char",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "iscntrl",
+    "name": "iscntrl",
+    "signature": "int iscntrl(int ch)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a non-printing control character (such as '\\n', '\\t', '\\0', or DEL).",
+    "keywords": [
+      "control",
+      "non-printing",
+      "escape",
+      "ascii",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isgraph",
+    "name": "isgraph",
+    "signature": "int isgraph(int ch)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character has a visible graphical representation (every printable character except space).",
+    "keywords": [
+      "graphical",
+      "visible",
+      "glyph",
+      "printable",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isblank",
+    "name": "isblank",
+    "signature": "int isblank(int ch)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a character is a horizontal blank separator (space ' ' or horizontal tab '\\t' in C locale).",
+    "keywords": [
+      "blank",
+      "space",
+      "tab",
+      "horizontal",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "tolower",
+    "name": "tolower",
+    "signature": "int tolower(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts an uppercase letter to its lowercase equivalent; leaves all other characters unchanged.",
+    "keywords": [
+      "lowercase",
+      "convert",
+      "case",
+      "char",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "toupper",
+    "name": "toupper",
+    "signature": "int toupper(int ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a lowercase letter to its uppercase equivalent; leaves all other characters unchanged.",
+    "keywords": [
+      "uppercase",
+      "convert",
+      "capitalize",
+      "case",
+      "ctype.h",
+      "ch"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "malloc",
+    "name": "malloc",
+    "signature": "void *malloc(size_t size)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Allocates a contiguous block of uninitialized memory of size bytes on the heap.",
+    "keywords": [
+      "allocate",
+      "heap",
+      "memory",
+      "pointer",
+      "stdlib.h",
+      "size"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "calloc",
+    "name": "calloc",
+    "signature": "void *calloc(size_t num, size_t size)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Allocates memory for an array of num elements of size bytes each and initializes every byte to zero.",
+    "keywords": [
+      "allocate",
+      "zero",
+      "array",
+      "heap",
+      "stdlib.h",
+      "num",
+      "size"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "realloc",
+    "name": "realloc",
+    "signature": "void *realloc(void *ptr, size_t new_size)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Resizes a previously allocated heap memory block to new_size bytes, preserving existing contents.",
+    "keywords": [
+      "resize",
+      "grow",
+      "heap",
+      "dynamic array",
+      "stdlib.h",
+      "ptr",
+      "new_size"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "aligned-alloc",
+    "name": "aligned_alloc",
+    "signature": "void *aligned_alloc(size_t alignment, size_t size)",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Allocates size bytes of uninitialized heap memory whose starting address is a multiple of alignment.",
+    "keywords": [
+      "alignment",
+      "simd",
+      "cache line",
+      "memory",
+      "stdlib.h",
+      "size"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "free",
+    "name": "free",
+    "signature": "void free(void *ptr)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Releases a heap memory block previously allocated by malloc, calloc, realloc, or aligned_alloc.",
+    "keywords": [
+      "deallocate",
+      "release",
+      "cleanup",
+      "memory leak",
+      "stdlib.h",
+      "ptr"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atoi",
+    "name": "atoi",
+    "signature": "int atoi(const char *str)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Parses leading whitespace and digits from a string into a signed int value.",
+    "keywords": [
+      "parse",
+      "string to int",
+      "convert",
+      "integer",
+      "stdlib.h",
+      "str"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atol",
+    "name": "atol",
+    "signature": "long atol(const char *str)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a null-terminated numeric string into a signed long integer.",
+    "keywords": [
+      "parse",
+      "long",
+      "convert",
+      "integer",
+      "stdlib.h",
+      "str"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atoll",
+    "name": "atoll",
+    "signature": "long long atoll(const char *str)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Converts a null-terminated numeric string into a 64-bit signed long long integer.",
+    "keywords": [
+      "parse",
+      "64-bit",
+      "long long",
+      "convert",
+      "stdlib.h",
+      "str"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atof",
+    "name": "atof",
+    "signature": "double atof(const char *str)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a null-terminated string representing a decimal or scientific-notation number into a double.",
+    "keywords": [
+      "parse",
+      "float",
+      "double",
+      "convert",
+      "stdlib.h",
+      "str"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strtol",
+    "name": "strtol",
+    "signature": "long strtol(const char *str, char **str_end, int base)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a string into a long integer in a given base (2-36 or 0 for auto-detect) with error checking.",
+    "keywords": [
+      "parse",
+      "hex",
+      "base",
+      "safe",
+      "long",
+      "stdlib.h",
+      "str",
+      "str_end"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strtoul",
+    "name": "strtoul",
+    "signature": "unsigned long strtoul(const char *str, char **str_end, int base)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a string into an unsigned long integer in the specified base with end-pointer tracking.",
+    "keywords": [
+      "unsigned",
+      "parse",
+      "binary",
+      "hex",
+      "base",
+      "stdlib.h",
+      "str",
+      "str_end"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strtoll",
+    "name": "strtoll",
+    "signature": "long long strtoll(const char *str, char **str_end, int base)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a string into a signed long long integer in a chosen base with overflow and end-pointer reporting.",
+    "keywords": [
+      "64-bit",
+      "parse",
+      "long long",
+      "base",
+      "stdlib.h",
+      "str",
+      "str_end"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strtod",
+    "name": "strtod",
+    "signature": "double strtod(const char *str, char **str_end)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a floating-point number from a string into a double and reports where parsing stopped.",
+    "keywords": [
+      "double",
+      "float",
+      "parse",
+      "safe",
+      "stdlib.h",
+      "str",
+      "str_end"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strtof",
+    "name": "strtof",
+    "signature": "float strtof(const char *str, char **str_end)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a floating-point number from a string directly into a single-precision float.",
+    "keywords": [
+      "float",
+      "parse",
+      "single precision",
+      "convert",
+      "stdlib.h",
+      "str",
+      "str_end"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "rand",
+    "name": "rand",
+    "signature": "int rand(void)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Generates a pseudo-random integer in the range 0 through RAND_MAX.",
+    "keywords": [
+      "random",
+      "prng",
+      "dice",
+      "number",
+      "stdlib.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "srand",
+    "name": "srand",
+    "signature": "void srand(unsigned int seed)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Seeds the pseudo-random number generator used by rand() so each run can produce a different sequence.",
+    "keywords": [
+      "seed",
+      "random",
+      "prng",
+      "initialize",
+      "stdlib.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "abs",
+    "name": "abs",
+    "signature": "int abs(int n)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the absolute (non-negative) value of a signed int.",
+    "keywords": [
+      "absolute",
+      "magnitude",
+      "int",
+      "positive",
+      "stdlib.h",
+      "n"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "labs",
+    "name": "labs",
+    "signature": "long labs(long n)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the absolute value of a signed long integer.",
+    "keywords": [
+      "absolute",
+      "long",
+      "magnitude",
+      "stdlib.h",
+      "n"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "llabs",
+    "name": "llabs",
+    "signature": "long long llabs(long long n)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the absolute value of a 64-bit signed long long integer.",
+    "keywords": [
+      "absolute",
+      "long long",
+      "64-bit",
+      "magnitude",
+      "stdlib.h",
+      "n"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "div",
+    "name": "div",
+    "signature": "div_t div(int x, int y)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes both the integer quotient and remainder of x / y in a single operation, returning a div_t struct.",
+    "keywords": [
+      "divide",
+      "quotient",
+      "remainder",
+      "modulo",
+      "stdlib.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ldiv",
+    "name": "ldiv",
+    "signature": "ldiv_t ldiv(long x, long y)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes both the quotient and remainder of dividing two long integers, returning an ldiv_t struct.",
+    "keywords": [
+      "divide",
+      "long",
+      "quotient",
+      "remainder",
+      "stdlib.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "qsort",
+    "name": "qsort",
+    "signature": "void qsort(void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts an array of any element type in place using a caller-supplied comparison callback function.",
+    "keywords": [
+      "sort",
+      "array",
+      "comparator",
+      "quicksort",
+      "stdlib.h",
+      "ptr",
+      "count",
+      "size",
+      "comp"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "bsearch",
+    "name": "bsearch",
+    "signature": "void *bsearch(const void *key, const void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Performs a fast binary search for key in an already-sorted array using a comparison callback.",
+    "keywords": [
+      "binary search",
+      "find",
+      "sorted",
+      "lookup",
+      "stdlib.h",
+      "key",
+      "ptr",
+      "count",
+      "size",
+      "comp"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "exit",
+    "name": "_Exit",
+    "signature": "noreturn void _Exit(int exit_code)",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Terminates the program immediately without running atexit handlers or flushing stdio buffers.",
+    "keywords": [
+      "terminate",
+      "immediate",
+      "exit",
+      "fork",
+      "stdlib.h",
+      "exit_code"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atexit",
+    "name": "atexit",
+    "signature": "int atexit(void (*func)(void))",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Registers a cleanup callback function to be called automatically in reverse registration order when the program exits normally.",
+    "keywords": [
+      "cleanup",
+      "hook",
+      "shutdown",
+      "callback",
+      "stdlib.h",
+      "func"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "abort",
+    "name": "abort",
+    "signature": "noreturn void abort(void)",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Causes abnormal program termination by raising SIGABRT, typically generating a crash/core dump for debugging.",
+    "keywords": [
+      "crash",
+      "sigabrt",
+      "panic",
+      "terminate",
+      "stdlib.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "getenv",
+    "name": "getenv",
+    "signature": "char *getenv(const char *name)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Looks up the value of an environment variable by name in the host operating system's environment.",
+    "keywords": [
+      "environment",
+      "variable",
+      "config",
+      "os",
+      "stdlib.h",
+      "name"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "system",
+    "name": "system",
+    "signature": "int system(const char *command)",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Passes a command string to the host operating system's command shell for execution and waits for it to finish.",
+    "keywords": [
+      "shell",
+      "exec",
+      "command",
+      "subprocess",
+      "stdlib.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "mblen",
+    "name": "mblen",
+    "signature": "int mblen(const char *s, size_t n)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Determines the byte length of the next multibyte character in s according to the current LC_CTYPE locale.",
+    "keywords": [
+      "multibyte",
+      "utf8",
+      "locale",
+      "encoding",
+      "stdlib.h",
+      "s",
+      "n"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "mbstowcs",
+    "name": "mbstowcs",
+    "signature": "size_t mbstowcs(wchar_t *dst, const char *src, size_t len)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Converts a null-terminated multibyte character string into a wide-character (wchar_t) string.",
+    "keywords": [
+      "wide char",
+      "wchar_t",
+      "multibyte",
+      "convert",
+      "stdlib.h",
+      "dst",
+      "src",
+      "len"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "wcstombs",
+    "name": "wcstombs",
+    "signature": "size_t wcstombs(char *dst, const wchar_t *src, size_t len)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Converts a null-terminated wide-character (wchar_t) string into a multibyte char string.",
+    "keywords": [
+      "wide char",
+      "multibyte",
+      "utf8",
+      "convert",
+      "stdlib.h",
+      "dst",
+      "src",
+      "len"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fabs",
+    "name": "fabs",
+    "signature": "double fabs(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the absolute (non-negative) value of a floating-point number.",
+    "keywords": [
+      "absolute",
+      "float",
+      "double",
+      "magnitude",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fmod",
+    "name": "fmod",
+    "signature": "double fmod(double x, double y)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the floating-point remainder of x / y with the same sign as the dividend x.",
+    "keywords": [
+      "modulo",
+      "remainder",
+      "float",
+      "wrap",
+      "math.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "remainder",
+    "name": "remainder",
+    "signature": "double remainder(double x, double y)",
+    "category": "numbers",
+    "level": "advanced",
+    "summary": "Computes the IEEE-754 floating-point remainder of x / y using round-to-nearest integer quotient.",
+    "keywords": [
+      "ieee",
+      "remainder",
+      "modulo",
+      "float",
+      "math.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fma",
+    "name": "fma",
+    "signature": "double fma(double x, double y, double z)",
+    "category": "numbers",
+    "level": "advanced",
+    "summary": "Computes (x * y) + z with a single final rounding step for higher precision and hardware FMA speed.",
+    "keywords": [
+      "fused multiply add",
+      "precision",
+      "dot product",
+      "math.h",
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fmax",
+    "name": "fmax",
+    "signature": "double fmax(double x, double y)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the larger of two floating-point numbers, treating NaN as missing data if the other is valid.",
+    "keywords": [
+      "max",
+      "maximum",
+      "larger",
+      "float",
+      "math.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "fmin",
+    "name": "fmin",
+    "signature": "double fmin(double x, double y)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the smaller of two floating-point numbers, ignoring NaN if the other argument is a valid number.",
+    "keywords": [
+      "min",
+      "minimum",
+      "smaller",
+      "clamp",
+      "math.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "exp",
+    "name": "exp",
+    "signature": "double exp(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the natural exponential e raised to the power of arg (e^arg).",
+    "keywords": [
+      "exponential",
+      "euler",
+      "power",
+      "math",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "exp2",
+    "name": "exp2",
+    "signature": "double exp2(double n)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes 2 raised to the floating-point power n (2^n).",
+    "keywords": [
+      "power of 2",
+      "binary",
+      "exponential",
+      "math.h",
+      "n"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "log",
+    "name": "log",
+    "signature": "double log(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the natural logarithm (base e) of a positive floating-point number.",
+    "keywords": [
+      "logarithm",
+      "ln",
+      "natural log",
+      "math",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "log10",
+    "name": "log10",
+    "signature": "double log10(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the common (base-10) logarithm of a positive floating-point number.",
+    "keywords": [
+      "logarithm",
+      "base 10",
+      "decibel",
+      "digits",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "log2",
+    "name": "log2",
+    "signature": "double log2(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the binary (base-2) logarithm of a positive floating-point number.",
+    "keywords": [
+      "logarithm",
+      "base 2",
+      "bits",
+      "entropy",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "pow",
+    "name": "pow",
+    "signature": "double pow(double base, double exponent)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Raises base to the given exponent (base^exponent) for floating-point numbers.",
+    "keywords": [
+      "power",
+      "exponent",
+      "raise",
+      "math",
+      "math.h",
+      "base"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "sqrt",
+    "name": "sqrt",
+    "signature": "double sqrt(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the non-negative square root of a floating-point number.",
+    "keywords": [
+      "square root",
+      "math",
+      "geometry",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "cbrt",
+    "name": "cbrt",
+    "signature": "double cbrt(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the real cube root of any floating-point number, including negative values.",
+    "keywords": [
+      "cube root",
+      "root",
+      "math",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "hypot",
+    "name": "hypot",
+    "signature": "double hypot(double x, double y)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the Euclidean hypotenuse sqrt(x^2 + y^2) without intermediate overflow or underflow.",
+    "keywords": [
+      "hypotenuse",
+      "distance",
+      "pythagoras",
+      "vector",
+      "math.h",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "sin",
+    "name": "sin",
+    "signature": "double sin(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the sine of an angle given in radians.",
+    "keywords": [
+      "sine",
+      "trigonometry",
+      "radians",
+      "wave",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "cos",
+    "name": "cos",
+    "signature": "double cos(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the cosine of an angle given in radians.",
+    "keywords": [
+      "cosine",
+      "trigonometry",
+      "radians",
+      "angle",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "tan",
+    "name": "tan",
+    "signature": "double tan(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the tangent (sin / cos) of an angle given in radians.",
+    "keywords": [
+      "tangent",
+      "trigonometry",
+      "radians",
+      "slope",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "asin",
+    "name": "asin",
+    "signature": "double asin(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the principal arc sine (inverse sine) of arg, returning an angle in radians.",
+    "keywords": [
+      "arcsine",
+      "inverse",
+      "trigonometry",
+      "radians",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "acos",
+    "name": "acos",
+    "signature": "double acos(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the principal arc cosine (inverse cosine) of arg, returning an angle in radians.",
+    "keywords": [
+      "arccosine",
+      "inverse",
+      "angle",
+      "pi",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atan",
+    "name": "atan",
+    "signature": "double atan(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the principal arc tangent (inverse tangent) of a slope, returning radians in [-pi/2, pi/2].",
+    "keywords": [
+      "arctangent",
+      "inverse",
+      "slope",
+      "radians",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "atan2",
+    "name": "atan2",
+    "signature": "double atan2(double y, double x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the full-circle angle in radians from the positive x-axis to the point (x, y) across all four quadrants.",
+    "keywords": [
+      "angle",
+      "polar",
+      "quadrant",
+      "2d",
+      "math.h",
+      "y",
+      "x"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ceil",
+    "name": "ceil",
+    "signature": "double ceil(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a floating-point number upward to the smallest integer value not less than arg.",
+    "keywords": [
+      "round up",
+      "ceiling",
+      "integer",
+      "float",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "floor",
+    "name": "floor",
+    "signature": "double floor(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a floating-point number downward to the largest integer value not greater than arg.",
+    "keywords": [
+      "round down",
+      "floor",
+      "integer",
+      "float",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "trunc",
+    "name": "trunc",
+    "signature": "double trunc(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Drops the fractional part of a floating-point number, rounding toward zero.",
+    "keywords": [
+      "truncate",
+      "toward zero",
+      "fractional",
+      "drop",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "round",
+    "name": "round",
+    "signature": "double round(double arg)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a floating-point number to the nearest integer value, rounding halfway cases away from zero.",
+    "keywords": [
+      "round",
+      "nearest",
+      "halfway",
+      "float",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "lround",
+    "name": "lround",
+    "signature": "long lround(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Rounds a floating-point number to the nearest integer (halfway away from zero) and returns it as a long.",
+    "keywords": [
+      "round",
+      "long",
+      "integer",
+      "convert",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isnan",
+    "name": "isnan",
+    "signature": "int isnan(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether a floating-point value is Not-a-Number (NaN), which cannot be detected with ==.",
+    "keywords": [
+      "nan",
+      "not a number",
+      "ieee754",
+      "validate",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isinf",
+    "name": "isinf",
+    "signature": "int isinf(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether a floating-point value is positive or negative infinity.",
+    "keywords": [
+      "infinity",
+      "overflow",
+      "ieee754",
+      "check",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "isfinite",
+    "name": "isfinite",
+    "signature": "int isfinite(double arg)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether a floating-point value is a normal finite number (neither NaN nor infinite).",
+    "keywords": [
+      "finite",
+      "valid",
+      "ieee754",
+      "guard",
+      "math.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "time",
+    "name": "time",
+    "signature": "time_t time(time_t *arg)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the current calendar time as a time_t timestamp (typically seconds since Unix epoch 1970-01-01).",
+    "keywords": [
+      "timestamp",
+      "epoch",
+      "now",
+      "clock",
+      "time.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "clock",
+    "name": "clock",
+    "signature": "clock_t clock(void)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the approximate processor time consumed by the program, which can be divided by CLOCKS_PER_SEC for seconds.",
+    "keywords": [
+      "benchmark",
+      "cpu",
+      "ticks",
+      "profiling",
+      "time.h"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "difftime",
+    "name": "difftime",
+    "signature": "double difftime(time_t time_end, time_t time_beg)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Computes the elapsed time in seconds between two time_t timestamps (time_end - time_beg).",
+    "keywords": [
+      "elapsed",
+      "duration",
+      "difference",
+      "seconds",
+      "time.h",
+      "time_end",
+      "time_beg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "mktime",
+    "name": "mktime",
+    "signature": "time_t mktime(struct tm *arg)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts a local broken-down `struct tm` calendar date/time into a `time_t` timestamp and normalizes out-of-range fields.",
+    "keywords": [
+      "calendar",
+      "struct tm",
+      "timestamp",
+      "date",
+      "time.h",
+      "arg"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "gmtime",
+    "name": "gmtime",
+    "signature": "struct tm *gmtime(const time_t *timer)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts a `time_t` timestamp into a broken-down `struct tm` expressed in Coordinated Universal Time (UTC).",
+    "keywords": [
+      "utc",
+      "gmt",
+      "calendar",
+      "convert",
+      "time.h",
+      "timer"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "localtime",
+    "name": "localtime",
+    "signature": "struct tm *localtime(const time_t *timer)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts a `time_t` timestamp into a broken-down `struct tm` in the system's local timezone.",
+    "keywords": [
+      "timezone",
+      "local",
+      "date",
+      "calendar",
+      "time.h",
+      "timer"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "strftime",
+    "name": "strftime",
+    "signature": "size_t strftime(char *str, size_t count, const char *format, const struct tm *tp)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Formats a broken-down `struct tm` date/time into a human-readable string using format specifiers like %Y-%m-%d.",
+    "keywords": [
+      "format",
+      "date",
+      "time",
+      "iso8601",
+      "time.h",
+      "str",
+      "count",
+      "tp"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "ctime",
+    "name": "ctime",
+    "signature": "char *ctime(const time_t *timer)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a `time_t` timestamp directly into a fixed-format local time string ending with a newline.",
+    "keywords": [
+      "format",
+      "date",
+      "string",
+      "timestamp",
+      "time.h",
+      "timer"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "timespec-get",
+    "name": "timespec_get",
+    "signature": "int timespec_get(struct timespec *ts, int base)",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Fills a `struct timespec` with the current calendar time at up to nanosecond precision (C11).",
+    "keywords": [
+      "nanosecond",
+      "high resolution",
+      "c11",
+      "timespec",
+      "time.h",
+      "ts",
+      "base"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "assert",
+    "name": "assert",
+    "signature": "void assert(scalar expression)",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Evaluates a condition at runtime in debug builds and aborts the program with a diagnostic if it is false (0).",
+    "keywords": [
+      "debug",
+      "invariant",
+      "precondition",
+      "ndebug",
+      "assert.h",
+      "expression"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "va-start",
+    "name": "va_start",
+    "signature": "void va_start(va_list ap, parmN)",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Initializes a `va_list` object so a variadic function can begin reading arguments after its last named parameter.",
+    "keywords": [
+      "variadic",
+      "stdarg",
+      "va_list",
+      "ellipsis",
+      "stdarg.h",
+      "ap",
+      "parmN"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "va-arg",
+    "name": "va_arg",
+    "signature": "T va_arg(va_list ap, T)",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Retrieves the next argument of type T from an initialized `va_list` and advances to the following argument.",
+    "keywords": [
+      "variadic",
+      "next argument",
+      "va_list",
+      "promotion",
+      "stdarg.h",
+      "ap",
+      "T"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "va-end",
+    "name": "va_end",
+    "signature": "void va_end(va_list ap)",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Cleans up a `va_list` object after all variadic arguments have been read.",
+    "keywords": [
+      "variadic",
+      "cleanup",
+      "va_list",
+      "stdarg.h",
+      "ap"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "signal",
+    "name": "signal",
+    "signature": "void (*signal(int sig, void (*func)(int)))(int)",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Registers a handler function (or SIG_IGN / SIG_DFL) to respond when a specific OS signal such as SIGINT arrives.",
+    "keywords": [
+      "signal",
+      "interrupt",
+      "handler",
+      "sigint",
+      "signal.h",
+      "sig",
+      "func"
+    ]
+  },
+  {
+    "langId": "c",
+    "langName": "C",
+    "id": "raise",
+    "name": "raise",
+    "signature": "int raise(int sig)",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Sends a signal synchronously to the currently executing program.",
+    "keywords": [
+      "signal",
+      "send",
+      "trigger",
+      "sigterm",
+      "signal.h",
+      "sig"
     ]
   },
   {
@@ -2374,7 +4948,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "output",
       "print",
-      "console"
+      "console",
+      "System.Console",
+      "value"
     ]
   },
   {
@@ -2389,7 +4965,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "input",
       "read",
-      "keyboard"
+      "keyboard",
+      "System.Console"
     ]
   },
   {
@@ -2404,7 +4981,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "characters",
-      "size"
+      "size",
+      "System.String"
     ]
   },
   {
@@ -2419,7 +4997,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "System.String"
     ]
   },
   {
@@ -2434,7 +5013,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "array",
-      "separator"
+      "separator",
+      "System.String"
     ]
   },
   {
@@ -2449,7 +5029,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "separator"
+      "separator",
+      "System.String",
+      "values"
     ]
   },
   {
@@ -2464,7 +5046,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "edit"
+      "edit",
+      "System.String",
+      "oldValue",
+      "newValue"
     ]
   },
   {
@@ -2479,7 +5064,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "contains",
       "search",
-      "boolean"
+      "boolean",
+      "System.String",
+      "value"
     ]
   },
   {
@@ -2494,7 +5081,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "lowercase",
       "case",
-      "normalize"
+      "normalize",
+      "System.String"
     ]
   },
   {
@@ -2509,7 +5097,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "list",
       "add",
-      "append"
+      "append",
+      "System.Collections.Generic.List<T>",
+      "item"
     ]
   },
   {
@@ -2524,7 +5114,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "linq"
+      "linq",
+      "System.Linq.Enumerable",
+      "selector"
     ]
   },
   {
@@ -2539,7 +5131,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "where",
-      "linq"
+      "linq",
+      "System.Linq.Enumerable",
+      "predicate"
     ]
   },
   {
@@ -2554,7 +5148,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "linq"
+      "linq",
+      "System.Linq.Enumerable",
+      "keySelector"
     ]
   },
   {
@@ -2569,7 +5165,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sum",
       "total",
-      "aggregate"
+      "aggregate",
+      "System.Linq.Enumerable",
+      "selector"
     ]
   },
   {
@@ -2584,7 +5182,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "integer",
-      "convert"
+      "convert",
+      "System.Int32",
+      "s"
     ]
   },
   {
@@ -2599,7 +5199,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "double",
-      "decimal"
+      "decimal",
+      "System.Double",
+      "s"
     ]
   },
   {
@@ -2614,7 +5216,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "absolute",
       "magnitude",
-      "math"
+      "math",
+      "System.Math",
+      "value"
     ]
   },
   {
@@ -2629,7 +5233,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "round",
       "nearest",
-      "math"
+      "math",
+      "System.Math",
+      "value"
     ]
   },
   {
@@ -2644,7 +5250,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "async",
       "delay",
-      "await"
+      "await",
+      "System.Threading.Tasks"
     ]
   },
   {
@@ -2652,15 +5259,56 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "std-cout",
     "name": "std::cout",
-    "signature": "ostream& operator<<(ostream&, const T&)",
+    "signature": "ostream& operator<<(ostream& os, const T& value)",
     "category": "io",
     "level": "beginner",
-    "summary": "Prints values to the standard output stream, making it the usual way to show results in C++ programs.",
+    "summary": "Writes formatted values to the standard output stream using the insertion operator.",
     "keywords": [
-      "print",
-      "output",
       "cout",
-      "stream"
+      "print",
+      "stdout",
+      "ostream",
+      "output",
+      "iostream",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-cerr",
+    "name": "std::cerr",
+    "signature": "ostream& operator<<(ostream& os, const T& value)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes diagnostic and error messages to the unbuffered standard error stream.",
+    "keywords": [
+      "cerr",
+      "stderr",
+      "error",
+      "logging",
+      "diagnostics",
+      "iostream",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-cin",
+    "name": "std::cin",
+    "signature": "istream& operator>>(istream& is, T& value)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads whitespace-delimited values from standard input into typed variables.",
+    "keywords": [
+      "cin",
+      "stdin",
+      "input",
+      "read",
+      "istream",
+      "iostream",
+      "value"
     ]
   },
   {
@@ -2668,15 +5316,19 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "std-getline",
     "name": "std::getline",
-    "signature": "istream& getline(istream&, string&)",
+    "signature": "istream& getline(istream& input, string& str, char delim = '\\n')",
     "category": "io",
     "level": "beginner",
-    "summary": "Reads an entire line of text from an input stream into a string, stopping at a newline.",
+    "summary": "Reads characters from an input stream into a string until a delimiter character or end-of-file is reached.",
     "keywords": [
-      "read",
-      "input",
+      "getline",
       "line",
-      "string"
+      "read",
+      "delimiter",
+      "input",
+      "string",
+      "str",
+      "delim"
     ]
   },
   {
@@ -2684,29 +5336,112 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "std-format",
     "name": "std::format",
-    "signature": "string format(string_view format, Args... args)",
+    "signature": "string format(format_string<Args...> fmt, Args&&... args)",
     "category": "io",
     "level": "intermediate",
-    "summary": "Builds a formatted string from a format string and arguments in a type-safe way, available since C++20.",
+    "summary": "Formats arguments into a new std::string using Python-style type-safe replacement fields (C++20).",
     "keywords": [
       "format",
-      "string",
-      "text"
+      "c++20",
+      "interpolation",
+      "placeholders",
+      "printf",
+      "fmt",
+      "args"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-endl",
-    "name": "std::endl",
-    "signature": "ostream& endl(ostream&)",
+    "id": "std-print",
+    "name": "std::print",
+    "signature": "void print(FILE* stream = stdout, format_string<Args...> fmt, Args&&... args)",
     "category": "io",
     "level": "beginner",
-    "summary": "Inserts a newline character into the output stream and flushes the buffer so the text appears immediately.",
+    "summary": "Formats and writes text directly to stdout or a C FILE* stream without adding a newline (C++23).",
     "keywords": [
+      "print",
+      "c++23",
+      "format",
+      "stdout",
+      "stream",
+      "fmt",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-println",
+    "name": "std::println",
+    "signature": "void println(FILE* stream = stdout, format_string<Args...> fmt, Args&&... args)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Formats arguments and writes them to stdout or a FILE* stream followed by a newline (C++23).",
+    "keywords": [
+      "println",
+      "c++23",
       "newline",
-      "flush",
-      "stream"
+      "format",
+      "print",
+      "stream",
+      "fmt",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-setw",
+    "name": "std::setw",
+    "signature": "/*unspecified*/ setw(int n)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that sets the minimum field width for the very next formatted output or input operation.",
+    "keywords": [
+      "setw",
+      "width",
+      "padding",
+      "align",
+      "iomanip",
+      "n"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-setprecision",
+    "name": "std::setprecision",
+    "signature": "/*unspecified*/ setprecision(int n)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that sets the number of digits printed for floating-point values.",
+    "keywords": [
+      "setprecision",
+      "decimals",
+      "float",
+      "rounding",
+      "iomanip",
+      "n"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-fixed",
+    "name": "std::fixed",
+    "signature": "ios_base& fixed(ios_base& str)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that switches floating-point output to fixed-point decimal notation.",
+    "keywords": [
+      "fixed",
+      "float",
+      "decimal",
+      "notation",
+      "manipulator",
+      "iostream",
+      "str"
     ]
   },
   {
@@ -2714,45 +5449,200 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "std-ifstream",
     "name": "std::ifstream",
-    "signature": "basic_ifstream<char, traits>& open(const char*, ios_base::openmode)",
+    "signature": "explicit ifstream(const string& filename, ios_base::openmode mode = ios_base::in)",
     "category": "files",
     "level": "beginner",
-    "summary": "Opens a file for reading so its contents can be streamed into the program.",
+    "summary": "Input file stream class for reading text or binary data from a file on disk using RAII.",
     "keywords": [
+      "ifstream",
       "file",
       "read",
-      "stream",
-      "ifstream"
+      "fstream",
+      "raii",
+      "filename",
+      "mode"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "string-substr",
-    "name": "string::substr",
-    "signature": "string substr(size_type pos, size_type count) const",
+    "id": "std-ofstream",
+    "name": "std::ofstream",
+    "signature": "explicit ofstream(const string& filename, ios_base::openmode mode = ios_base::out)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Output file stream class for creating or writing to files on disk with automatic closing.",
+    "keywords": [
+      "ofstream",
+      "file",
+      "write",
+      "append",
+      "fstream",
+      "filename",
+      "mode"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-stringstream",
+    "name": "std::stringstream",
+    "signature": "explicit stringstream(const string& str = \"\", ios_base::openmode mode = ios_base::in | ios_base::out)",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "In-memory stream that supports both reading from and writing to a std::string.",
+    "keywords": [
+      "stringstream",
+      "parse",
+      "split",
+      "buffer",
+      "sstream",
+      "str",
+      "mode"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-boolalpha",
+    "name": "std::boolalpha",
+    "signature": "ios_base& boolalpha(ios_base& str)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that formats boolean values as 'true'/'false' instead of '1'/'0'.",
+    "keywords": [
+      "boolalpha",
+      "bool",
+      "true",
+      "false",
+      "manipulator",
+      "iostream",
+      "str"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-size",
+    "name": "string::size",
+    "signature": "size_type size() const noexcept",
     "category": "strings",
     "level": "beginner",
-    "summary": "Returns a new string containing a substring starting at a given position with a given length.",
+    "summary": "Returns the number of char elements (bytes) currently stored in the string.",
     "keywords": [
-      "substring",
-      "slice",
+      "size",
+      "length",
+      "bytes",
+      "count",
       "string"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "string-find",
-    "name": "string::find",
-    "signature": "size_type find(const string& str, size_type pos = 0) const",
+    "id": "string-empty",
+    "name": "string::empty",
+    "signature": "bool empty() const noexcept",
     "category": "strings",
     "level": "beginner",
-    "summary": "Finds the first position of a substring within a string, returning npos when not found.",
+    "summary": "Checks whether the string contains zero characters.",
     "keywords": [
-      "find",
-      "search",
+      "empty",
+      "blank",
+      "zero",
+      "check",
       "string"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-at",
+    "name": "string::at",
+    "signature": "reference at(size_type pos)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a reference to the character at index pos with bounds checking.",
+    "keywords": [
+      "at",
+      "index",
+      "bounds",
+      "character",
+      "out_of_range",
+      "string",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-push-back",
+    "name": "string::push_back",
+    "signature": "void push_back(char ch)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a single character to the end of the string.",
+    "keywords": [
+      "push_back",
+      "append",
+      "char",
+      "add",
+      "string",
+      "ch"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-pop-back",
+    "name": "string::pop_back",
+    "signature": "void pop_back()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes the last character from the string, reducing its size by one.",
+    "keywords": [
+      "pop_back",
+      "remove",
+      "trailing",
+      "last",
+      "string"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-append",
+    "name": "string::append",
+    "signature": "string& append(const string& str, size_type subpos = 0, size_type sublen = npos)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends characters from another string, C-string, or repeated char to the end of the string.",
+    "keywords": [
+      "append",
+      "concatenate",
+      "join",
+      "string",
+      "str",
+      "subpos",
+      "sublen"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-insert",
+    "name": "string::insert",
+    "signature": "string& insert(size_type index, const string& str)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Inserts characters or another string at the specified position, shifting later characters right.",
+    "keywords": [
+      "insert",
+      "splice",
+      "modify",
+      "string",
+      "index",
+      "str"
     ]
   },
   {
@@ -2760,14 +5650,389 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "string-erase",
     "name": "string::erase",
-    "signature": "string& erase(size_type pos = 0, size_type count = npos)",
+    "signature": "string& erase(size_type index = 0, size_type count = npos)",
     "category": "strings",
-    "level": "intermediate",
-    "summary": "Removes characters from a string starting at a position for a given count, modifying the string in place.",
+    "level": "beginner",
+    "summary": "Removes count characters starting at index, or erases to the end of the string by default.",
     "keywords": [
       "erase",
       "remove",
+      "delete",
+      "truncate",
+      "string",
+      "index",
+      "count"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-replace",
+    "name": "string::replace",
+    "signature": "string& replace(size_type pos, size_type count, const string& str)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Replaces a range of count characters starting at pos with another string.",
+    "keywords": [
+      "replace",
+      "substitute",
+      "range",
+      "modify",
+      "string",
+      "pos",
+      "count",
+      "str"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-substr",
+    "name": "string::substr",
+    "signature": "string substr(size_type pos = 0, size_type count = npos) const",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a newly allocated copy of the substring starting at pos with up to count characters.",
+    "keywords": [
+      "substr",
+      "slice",
+      "substring",
+      "extract",
+      "string",
+      "pos",
+      "count"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-find",
+    "name": "string::find",
+    "signature": "size_type find(const string& str, size_type pos = 0) const noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the first occurrence of a substring or character starting at pos, returning std::string::npos if not found.",
+    "keywords": [
+      "find",
+      "search",
+      "index",
+      "npos",
+      "string",
+      "str",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-rfind",
+    "name": "string::rfind",
+    "signature": "size_type rfind(const string& str, size_type pos = npos) const noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the last occurrence of a substring or character, searching backward from pos.",
+    "keywords": [
+      "rfind",
+      "last",
+      "reverse",
+      "search",
+      "extension",
+      "string",
+      "str",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-find-first-of",
+    "name": "string::find_first_of",
+    "signature": "size_type find_first_of(const string& str, size_type pos = 0) const noexcept",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Finds the first character in the string that matches ANY character in the given set str.",
+    "keywords": [
+      "find_first_of",
+      "charset",
+      "delimiter",
+      "digits",
+      "string",
+      "str",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-find-first-not-of",
+    "name": "string::find_first_not_of",
+    "signature": "size_type find_first_not_of(const string& str, size_type pos = 0) const noexcept",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Finds the first character in the string that is NOT in the given character set str.",
+    "keywords": [
+      "find_first_not_of",
+      "trim",
+      "whitespace",
+      "skip",
+      "string",
+      "str",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-starts-with",
+    "name": "string::starts_with",
+    "signature": "bool starts_with(string_view sv) const noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string begins with the given prefix (C++20).",
+    "keywords": [
+      "starts_with",
+      "prefix",
+      "c++20",
+      "begin",
+      "string",
+      "sv"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-ends-with",
+    "name": "string::ends_with",
+    "signature": "bool ends_with(string_view sv) const noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string ends with the given suffix (C++20).",
+    "keywords": [
+      "ends_with",
+      "suffix",
+      "extension",
+      "c++20",
+      "string",
+      "sv"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-contains",
+    "name": "string::contains",
+    "signature": "bool contains(string_view sv) const noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string contains the given substring or character (C++23).",
+    "keywords": [
+      "contains",
+      "substring",
+      "includes",
+      "c++23",
+      "string",
+      "sv"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-compare",
+    "name": "string::compare",
+    "signature": "int compare(const string& str) const noexcept",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Performs a lexicographical three-way comparison against another string or substring.",
+    "keywords": [
+      "compare",
+      "lexicographical",
+      "order",
+      "strcmp",
+      "string",
+      "str"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-c-str",
+    "name": "string::c_str",
+    "signature": "const char* c_str() const noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a pointer to a null-terminated C-style character array representing the string's contents.",
+    "keywords": [
+      "c_str",
+      "c-string",
+      "null-terminated",
+      "pointer",
+      "ffi",
       "string"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-clear",
+    "name": "string::clear",
+    "signature": "void clear() noexcept",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes all characters from the string, leaving its size at 0 while usually keeping allocated capacity.",
+    "keywords": [
+      "clear",
+      "empty",
+      "reset",
+      "buffer",
+      "string"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-reserve",
+    "name": "string::reserve",
+    "signature": "void reserve(size_type new_cap = 0)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Pre-allocates storage for at least new_cap characters to avoid repeated reallocations when appending.",
+    "keywords": [
+      "reserve",
+      "capacity",
+      "preallocate",
+      "performance",
+      "string",
+      "new_cap"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-to-string",
+    "name": "std::to_string",
+    "signature": "string to_string(T value)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a numeric value (int, long, double, etc.) into its decimal std::string representation.",
+    "keywords": [
+      "to_string",
+      "convert",
+      "number",
+      "stringify",
+      "string",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-stoi",
+    "name": "std::stoi",
+    "signature": "int stoi(const string& str, size_t* pos = nullptr, int base = 10)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Parses a signed integer from a std::string, skipping leading whitespace.",
+    "keywords": [
+      "stoi",
+      "parse",
+      "int",
+      "convert",
+      "string",
+      "str",
+      "pos",
+      "base"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-stol",
+    "name": "std::stol",
+    "signature": "long stol(const string& str, size_t* pos = nullptr, int base = 10)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Parses a signed long integer from a std::string in the specified base.",
+    "keywords": [
+      "stol",
+      "long",
+      "hex",
+      "parse",
+      "base",
+      "string",
+      "str",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-stod",
+    "name": "std::stod",
+    "signature": "double stod(const string& str, size_t* pos = nullptr)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Parses a double-precision floating-point number from a std::string.",
+    "keywords": [
+      "stod",
+      "double",
+      "float",
+      "parse",
+      "string",
+      "str",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-view-substr",
+    "name": "string_view::substr",
+    "signature": "constexpr string_view substr(size_type pos = 0, size_type count = npos) const",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a zero-copy view of a substring in O(1) time without allocating memory.",
+    "keywords": [
+      "string_view",
+      "substr",
+      "zero-copy",
+      "slice",
+      "c++17",
+      "pos",
+      "count"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-view-remove-prefix",
+    "name": "string_view::remove_prefix",
+    "signature": "constexpr void remove_prefix(size_type n)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Advances the start of the string_view forward by n characters in O(1) without modifying the underlying data.",
+    "keywords": [
+      "remove_prefix",
+      "trim",
+      "string_view",
+      "ltrim",
+      "n"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "string-view-remove-suffix",
+    "name": "string_view::remove_suffix",
+    "signature": "constexpr void remove_suffix(size_type n)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Shrinks the end of the string_view backward by n characters in O(1) without copying or mutating data.",
+    "keywords": [
+      "remove_suffix",
+      "trim",
+      "string_view",
+      "rtrim",
+      "n"
     ]
   },
   {
@@ -2775,14 +6040,16 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "vector-push-back",
     "name": "vector::push_back",
-    "signature": "void push_back(const T& value)",
+    "signature": "constexpr void push_back(const T& value)",
     "category": "collections",
     "level": "beginner",
-    "summary": "Adds a copy of a value to the end of a vector, growing the container as needed.",
+    "summary": "Appends a copy or moved value to the end of the vector, growing capacity automatically if needed.",
     "keywords": [
-      "vector",
+      "push_back",
       "append",
-      "add"
+      "vector",
+      "add",
+      "value"
     ]
   },
   {
@@ -2790,14 +6057,82 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "vector-emplace-back",
     "name": "vector::emplace_back",
-    "signature": "template<class... Args> reference emplace_back(Args&&... args)",
+    "signature": "template<class... Args> constexpr reference emplace_back(Args&&... args)",
     "category": "collections",
     "level": "intermediate",
-    "summary": "Constructs a new element directly at the end of a vector from constructor arguments, avoiding a temporary copy.",
+    "summary": "Constructs a new element directly in place at the end of the vector using the forwarded constructor arguments.",
     "keywords": [
+      "emplace_back",
+      "construct",
+      "in-place",
       "vector",
-      "emplace",
-      "construct"
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-pop-back",
+    "name": "vector::pop_back",
+    "signature": "constexpr void pop_back()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Destroys and removes the last element of the vector in O(1) time without reducing capacity.",
+    "keywords": [
+      "pop_back",
+      "remove",
+      "last",
+      "vector"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-at",
+    "name": "vector::at",
+    "signature": "constexpr reference at(size_type pos)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the element at index pos with runtime bounds checking.",
+    "keywords": [
+      "at",
+      "index",
+      "bounds",
+      "out_of_range",
+      "vector",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-front",
+    "name": "vector::front",
+    "signature": "constexpr reference front()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the first element in the vector.",
+    "keywords": [
+      "front",
+      "first",
+      "head",
+      "vector"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-back",
+    "name": "vector::back",
+    "signature": "constexpr reference back()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the last element in the vector.",
+    "keywords": [
+      "back",
+      "last",
+      "tail",
+      "vector"
     ]
   },
   {
@@ -2805,12 +6140,13 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "vector-size",
     "name": "vector::size",
-    "signature": "size_type size() const noexcept",
+    "signature": "constexpr size_type size() const noexcept",
     "category": "collections",
     "level": "beginner",
     "summary": "Returns the number of elements currently stored in the vector.",
     "keywords": [
       "size",
+      "length",
       "count",
       "vector"
     ]
@@ -2818,61 +6154,651 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-sort",
-    "name": "std::sort",
-    "signature": "void sort(RandomIt first, RandomIt last)",
+    "id": "vector-empty",
+    "name": "vector::empty",
+    "signature": "constexpr bool empty() const noexcept",
     "category": "collections",
-    "level": "intermediate",
-    "summary": "Sorts the elements in a range into ascending order using an efficient comparison-based algorithm.",
+    "level": "beginner",
+    "summary": "Checks whether the vector contains zero elements.",
     "keywords": [
-      "sort",
-      "order",
-      "algorithm"
+      "empty",
+      "zero",
+      "check",
+      "vector"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-find",
-    "name": "std::find",
-    "signature": "template<class InputIt, class T> InputIt find(InputIt first, InputIt last, const T& value)",
+    "id": "vector-capacity",
+    "name": "vector::capacity",
+    "signature": "constexpr size_type capacity() const noexcept",
     "category": "collections",
     "level": "intermediate",
-    "summary": "Searches a range for a value and returns an iterator to the first match, or last when absent.",
+    "summary": "Returns the total number of elements the vector can hold in its currently allocated storage before reallocating.",
     "keywords": [
+      "capacity",
+      "allocation",
+      "memory",
+      "vector"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-reserve",
+    "name": "vector::reserve",
+    "signature": "constexpr void reserve(size_type new_cap)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Increases the vector's capacity to at least new_cap elements to prevent repeated reallocations during growth.",
+    "keywords": [
+      "reserve",
+      "preallocate",
+      "capacity",
+      "performance",
+      "vector",
+      "new_cap"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-resize",
+    "name": "vector::resize",
+    "signature": "constexpr void resize(size_type count, const value_type& value = value_type())",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Changes the number of elements in the vector to count, either truncating or appending default/fill elements.",
+    "keywords": [
+      "resize",
+      "grow",
+      "shrink",
+      "fill",
+      "vector",
+      "count",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-clear",
+    "name": "vector::clear",
+    "signature": "constexpr void clear() noexcept",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Destroys all elements in the vector, setting size() to 0 while keeping capacity() unchanged.",
+    "keywords": [
+      "clear",
+      "reset",
+      "empty",
+      "vector"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-insert",
+    "name": "vector::insert",
+    "signature": "constexpr iterator insert(const_iterator pos, const T& value)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts one or more elements before the iterator pos, shifting subsequent elements right.",
+    "keywords": [
+      "insert",
+      "iterator",
+      "splice",
+      "vector",
+      "pos",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-erase",
+    "name": "vector::erase",
+    "signature": "constexpr iterator erase(const_iterator first, const_iterator last = /*single element*/)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes a single element or a half-open iterator range [first, last) from the vector and returns the next valid iterator.",
+    "keywords": [
+      "erase",
+      "remove",
+      "delete",
+      "iterator",
+      "vector",
+      "first",
+      "last"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-assign",
+    "name": "vector::assign",
+    "signature": "constexpr void assign(size_type count, const T& value)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Replaces the vector's entire contents with count copies of value, or with elements from a range or initializer list.",
+    "keywords": [
+      "assign",
+      "replace",
+      "fill",
+      "reset",
+      "vector",
+      "count",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-swap",
+    "name": "vector::swap",
+    "signature": "constexpr void swap(vector& other) noexcept",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Exchanges the contents and capacity of two vectors in O(1) time without copying or moving elements.",
+    "keywords": [
+      "swap",
+      "exchange",
+      "o(1)",
+      "vector",
+      "other"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-data",
+    "name": "vector::data",
+    "signature": "constexpr T* data() noexcept",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a raw pointer to the underlying contiguous element array for interoperability with C APIs.",
+    "keywords": [
+      "data",
+      "pointer",
+      "contiguous",
+      "c-api",
+      "buffer",
+      "vector"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "vector-shrink-to-fit",
+    "name": "vector::shrink_to_fit",
+    "signature": "constexpr void shrink_to_fit()",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Requests that the vector reduce its capacity() to match its current size(), potentially freeing unused memory.",
+    "keywords": [
+      "shrink_to_fit",
+      "memory",
+      "capacity",
+      "reclaim",
+      "vector"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-erase",
+    "name": "std::erase",
+    "signature": "template<class T, class U> constexpr size_type erase(vector<T>& c, const U& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Erases all elements equal to value from a container in one step (C++20), replacing the erase-remove idiom.",
+    "keywords": [
+      "std::erase",
+      "erase-remove",
+      "c++20",
+      "filter",
+      "vector",
+      "c",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-erase-if",
+    "name": "std::erase_if",
+    "signature": "template<class T, class Pred> constexpr size_type erase_if(vector<T>& c, Pred pred)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Erases all elements from a container for which the predicate pred returns true (C++20).",
+    "keywords": [
+      "erase_if",
+      "predicate",
+      "filter",
+      "c++20",
+      "vector",
+      "c",
+      "pred"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "array-fill",
+    "name": "array::fill",
+    "signature": "constexpr void fill(const T& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Assigns the given value to every element in a fixed-size std::array.",
+    "keywords": [
+      "array",
+      "fill",
+      "initialize",
+      "fixed-size",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "array-at",
+    "name": "array::at",
+    "signature": "constexpr reference at(size_type pos)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the element at index pos in a std::array with bounds checking.",
+    "keywords": [
+      "array",
+      "at",
+      "bounds",
+      "out_of_range",
+      "pos"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "deque-push-front",
+    "name": "deque::push_front",
+    "signature": "void push_front(const T& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts an element at the beginning of a double-ended queue in amortized O(1) time.",
+    "keywords": [
+      "deque",
+      "push_front",
+      "prepend",
+      "queue",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "deque-pop-front",
+    "name": "deque::pop_front",
+    "signature": "void pop_front()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the first element of the deque in O(1) time.",
+    "keywords": [
+      "deque",
+      "pop_front",
+      "remove",
+      "front"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "list-splice",
+    "name": "list::splice",
+    "signature": "void splice(const_iterator pos, list& other)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Transfers elements from another std::list into this list before pos in O(1) time by relinking nodes without copying.",
+    "keywords": [
+      "list",
+      "splice",
+      "relink",
+      "o(1)",
+      "linked-list",
+      "pos",
+      "other"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "list-sort",
+    "name": "list::sort",
+    "signature": "void sort(Compare comp = std::less<T>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts the elements of a std::list in place in O(n log n) time while preserving relative order of equal elements.",
+    "keywords": [
+      "list",
+      "sort",
+      "stable",
+      "bidirectional",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "list-unique",
+    "name": "list::unique",
+    "signature": "size_type unique(BinaryPredicate p = std::equal_to<T>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes all consecutive duplicate elements from a std::list, keeping only the first of each run.",
+    "keywords": [
+      "list",
+      "unique",
+      "deduplicate",
+      "consecutive",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "stack-push",
+    "name": "stack::push",
+    "signature": "void push(const value_type& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pushes a new element onto the top of a LIFO std::stack.",
+    "keywords": [
+      "stack",
+      "push",
+      "lifo",
+      "adaptor",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "queue-push",
+    "name": "queue::push",
+    "signature": "void push(const value_type& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Enqueues a new element at the back of a FIFO std::queue.",
+    "keywords": [
+      "queue",
+      "push",
+      "enqueue",
+      "fifo",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "priority-queue-push",
+    "name": "priority_queue::push",
+    "signature": "void push(const value_type& value)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts an element into the heap and restores the priority queue order in O(log n) time.",
+    "keywords": [
+      "priority_queue",
+      "heap",
+      "push",
+      "max-heap",
+      "queue",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "span-subspan",
+    "name": "span::subspan",
+    "signature": "constexpr span<element_type, dynamic_extent> subspan(size_type offset, size_type count = dynamic_extent) const",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a non-owning view over a contiguous subrange starting at offset with up to count elements (C++20).",
+    "keywords": [
+      "span",
+      "subspan",
+      "slice",
+      "view",
+      "c++20",
+      "offset",
+      "count"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "bitset-count",
+    "name": "bitset::count",
+    "signature": "constexpr size_t count() const noexcept",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of bits currently set to 1 (population count) in the fixed-size bitset.",
+    "keywords": [
+      "bitset",
+      "count",
+      "popcount",
+      "bits",
+      "flags"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-insert",
+    "name": "map::insert",
+    "signature": "pair<iterator, bool> insert(const value_type& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a key-value pair into the sorted map only if the key does not already exist.",
+    "keywords": [
+      "map",
+      "insert",
+      "pair",
+      "key-value",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-emplace",
+    "name": "map::emplace",
+    "signature": "template<class... Args> pair<iterator, bool> emplace(Args&&... args)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs a key-value pair in place in the map if the key is not already present.",
+    "keywords": [
+      "map",
+      "emplace",
+      "in-place",
+      "construct",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-try-emplace",
+    "name": "map::try_emplace",
+    "signature": "template<class... Args> pair<iterator, bool> try_emplace(const key_type& k, Args&&... args)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts a new key-value pair only if k is absent, constructing the mapped value lazily without touching args if k exists (C++17).",
+    "keywords": [
+      "try_emplace",
+      "c++17",
+      "lazy",
+      "map",
+      "unique_ptr",
+      "k",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-insert-or-assign",
+    "name": "map::insert_or_assign",
+    "signature": "template<class M> pair<iterator, bool> insert_or_assign(const key_type& k, M&& obj)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts a key-value pair if k is missing, or overwrites the existing mapped value if k is already in the map (C++17).",
+    "keywords": [
+      "insert_or_assign",
+      "upsert",
+      "overwrite",
+      "c++17",
+      "map",
+      "k",
+      "obj"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-at",
+    "name": "map::at",
+    "signature": "T& at(const Key& key)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a reference to the mapped value for key, throwing std::out_of_range if key is not found.",
+    "keywords": [
+      "map",
+      "at",
+      "lookup",
+      "const",
+      "out_of_range",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-find",
+    "name": "map::find",
+    "signature": "iterator find(const Key& key)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches for key in O(log n) time and returns an iterator to the entry, or end() if not found.",
+    "keywords": [
+      "map",
       "find",
       "search",
-      "algorithm"
+      "iterator",
+      "key"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-transform",
-    "name": "std::transform",
-    "signature": "template<class InputIt, class OutputIt, class UnaryOperation> OutputIt transform(InputIt first1, InputIt last1, OutputIt d_first, UnaryOperation unary_op)",
+    "id": "map-contains",
+    "name": "map::contains",
+    "signature": "bool contains(const Key& key) const",
     "category": "collections",
-    "level": "intermediate",
-    "summary": "Applies a unary operation to every element in a range and writes the results to an output range.",
+    "level": "beginner",
+    "summary": "Checks in O(log n) time whether an element with the given key exists in the map (C++20).",
     "keywords": [
-      "transform",
       "map",
-      "algorithm"
+      "contains",
+      "exists",
+      "c++20",
+      "key"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-accumulate",
-    "name": "std::accumulate",
-    "signature": "template<class InputIt, class T> T accumulate(InputIt first, InputIt last, T init)",
+    "id": "map-count",
+    "name": "map::count",
+    "signature": "size_type count(const Key& key) const",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of elements matching key in the map, which is always 0 or 1 since keys are unique.",
+    "keywords": [
+      "map",
+      "count",
+      "membership",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-erase",
+    "name": "map::erase",
+    "signature": "size_type erase(const Key& key)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the element with the specified key (or by iterator/range) from the map.",
+    "keywords": [
+      "map",
+      "erase",
+      "delete",
+      "remove",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-lower-bound",
+    "name": "map::lower_bound",
+    "signature": "iterator lower_bound(const Key& key)",
     "category": "collections",
     "level": "intermediate",
-    "summary": "Combines all elements in a range into one result by repeatedly adding them to an initial value.",
+    "summary": "Returns an iterator to the first element whose key is not less than (>=) key in O(log n) time.",
     "keywords": [
-      "accumulate",
-      "sum",
-      "reduce"
+      "lower_bound",
+      "binary-search",
+      "range",
+      "sorted",
+      "map",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-upper-bound",
+    "name": "map::upper_bound",
+    "signature": "iterator upper_bound(const Key& key)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element whose key is strictly greater than (>) key in O(log n) time.",
+    "keywords": [
+      "upper_bound",
+      "range",
+      "greater",
+      "sorted",
+      "map",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "map-equal-range",
+    "name": "map::equal_range",
+    "signature": "pair<iterator, iterator> equal_range(const Key& key)",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Returns the pair [lower_bound(key), upper_bound(key)] bounding all elements matching key in O(log n) time.",
+    "keywords": [
+      "equal_range",
+      "bounds",
+      "multimap",
+      "range",
+      "map",
+      "key"
     ]
   },
   {
@@ -2882,12 +6808,1113 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "name": "unordered_map::find",
     "signature": "iterator find(const Key& key)",
     "category": "collections",
-    "level": "intermediate",
-    "summary": "Searches a hash map for a key and returns an iterator to its value, or end when the key is absent.",
+    "level": "beginner",
+    "summary": "Looks up key in the hash table in average O(1) time, returning an iterator to the entry or end() if absent.",
     "keywords": [
-      "map",
+      "unordered_map",
+      "find",
+      "hash",
+      "o(1)",
       "lookup",
-      "hash"
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unordered-map-emplace",
+    "name": "unordered_map::emplace",
+    "signature": "template<class... Args> pair<iterator, bool> emplace(Args&&... args)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs and inserts a new key-value pair in the hash map if the key is not already present.",
+    "keywords": [
+      "unordered_map",
+      "emplace",
+      "insert",
+      "hash",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unordered-map-contains",
+    "name": "unordered_map::contains",
+    "signature": "bool contains(const Key& key) const",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in average O(1) time whether key exists in the unordered_map (C++20).",
+    "keywords": [
+      "unordered_map",
+      "contains",
+      "c++20",
+      "exists",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unordered-map-reserve",
+    "name": "unordered_map::reserve",
+    "signature": "void reserve(size_type count)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sets the number of buckets so the hash table can hold at least count elements without rehashing.",
+    "keywords": [
+      "unordered_map",
+      "reserve",
+      "rehash",
+      "buckets",
+      "performance",
+      "count"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unordered-map-bucket-count",
+    "name": "unordered_map::bucket_count",
+    "signature": "size_type bucket_count() const noexcept",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Returns the current number of hash buckets in the unordered_map.",
+    "keywords": [
+      "bucket_count",
+      "hash",
+      "buckets",
+      "load-factor",
+      "unordered_map"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "set-insert",
+    "name": "set::insert",
+    "signature": "pair<iterator, bool> insert(const value_type& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a unique element into the sorted std::set in O(log n) time if it is not already present.",
+    "keywords": [
+      "set",
+      "insert",
+      "unique",
+      "sorted",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "set-find",
+    "name": "set::find",
+    "signature": "iterator find(const Key& key)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches for an element equal to key in the sorted set in O(log n) time.",
+    "keywords": [
+      "set",
+      "find",
+      "search",
+      "o(log n)",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "set-contains",
+    "name": "set::contains",
+    "signature": "bool contains(const Key& key) const",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in O(log n) time whether an element exists in the std::set (C++20).",
+    "keywords": [
+      "set",
+      "contains",
+      "membership",
+      "c++20",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "set-erase",
+    "name": "set::erase",
+    "signature": "size_type erase(const Key& key)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the element matching key (or at an iterator/range) from the std::set in O(log n) time.",
+    "keywords": [
+      "set",
+      "erase",
+      "remove",
+      "delete",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "set-lower-bound",
+    "name": "set::lower_bound",
+    "signature": "iterator lower_bound(const Key& key)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element in the sorted set that is not less than (>=) key in O(log n) time.",
+    "keywords": [
+      "set",
+      "lower_bound",
+      "sorted",
+      "binary-search",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unordered-set-insert",
+    "name": "unordered_set::insert",
+    "signature": "pair<iterator, bool> insert(const value_type& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a unique value into the hash set in average O(1) time if it is not already present.",
+    "keywords": [
+      "unordered_set",
+      "insert",
+      "hash",
+      "unique",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unordered-set-contains",
+    "name": "unordered_set::contains",
+    "signature": "bool contains(const Key& key) const",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in average O(1) time whether key is present in the unordered_set (C++20).",
+    "keywords": [
+      "unordered_set",
+      "contains",
+      "c++20",
+      "hash",
+      "membership",
+      "key"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-sort",
+    "name": "std::sort",
+    "signature": "constexpr void sort(RandomIt first, RandomIt last, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Sorts elements in the range [first, last) into ascending order (or by comp) in O(n log n) time.",
+    "keywords": [
+      "sort",
+      "ascending",
+      "algorithm",
+      "introsort",
+      "first",
+      "last",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-stable-sort",
+    "name": "std::stable_sort",
+    "signature": "void stable_sort(RandomIt first, RandomIt last, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts elements in [first, last) while preserving the relative order of equivalent elements.",
+    "keywords": [
+      "stable_sort",
+      "mergesort",
+      "preserve-order",
+      "sort",
+      "algorithm",
+      "first",
+      "last",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-partial-sort",
+    "name": "std::partial_sort",
+    "signature": "constexpr void partial_sort(RandomIt first, RandomIt middle, RandomIt last, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Rearranges elements so that [first, middle) holds the smallest (middle - first) elements in sorted order.",
+    "keywords": [
+      "partial_sort",
+      "top-k",
+      "smallest",
+      "heap",
+      "algorithm",
+      "first",
+      "middle",
+      "last",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-nth-element",
+    "name": "std::nth_element",
+    "signature": "constexpr void nth_element(RandomIt first, RandomIt nth, RandomIt last, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Partitions [first, last) in average O(n) time so that the element at nth is the one that would be there if sorted.",
+    "keywords": [
+      "nth_element",
+      "median",
+      "quickselect",
+      "o(n)",
+      "algorithm",
+      "first",
+      "nth",
+      "last",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-is-sorted",
+    "name": "std::is_sorted",
+    "signature": "constexpr bool is_sorted(ForwardIt first, ForwardIt last, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in O(n) time whether the elements in [first, last) are sorted in non-descending order.",
+    "keywords": [
+      "is_sorted",
+      "check",
+      "ordered",
+      "sorted",
+      "algorithm",
+      "first",
+      "last",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-binary-search",
+    "name": "std::binary_search",
+    "signature": "constexpr bool binary_search(ForwardIt first, ForwardIt last, const T& value, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks in O(log n) comparisons whether an element equivalent to value exists in a sorted range.",
+    "keywords": [
+      "binary_search",
+      "sorted",
+      "exists",
+      "o(log n)",
+      "algorithm",
+      "first",
+      "last",
+      "value",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-lower-bound",
+    "name": "std::lower_bound",
+    "signature": "constexpr ForwardIt lower_bound(ForwardIt first, ForwardIt last, const T& value, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element in a sorted range [first, last) that is not less than (>=) value.",
+    "keywords": [
+      "lower_bound",
+      "binary-search",
+      "sorted",
+      "iterator",
+      "algorithm",
+      "first",
+      "last",
+      "value",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-upper-bound",
+    "name": "std::upper_bound",
+    "signature": "constexpr ForwardIt upper_bound(ForwardIt first, ForwardIt last, const T& value, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator to the first element in a sorted range [first, last) that is strictly greater than (>) value.",
+    "keywords": [
+      "upper_bound",
+      "binary-search",
+      "greater",
+      "sorted",
+      "algorithm",
+      "first",
+      "last",
+      "value",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-equal-range",
+    "name": "std::equal_range",
+    "signature": "constexpr pair<ForwardIt, ForwardIt> equal_range(ForwardIt first, ForwardIt last, const T& value, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Finds the subrange [lo, hi) of all elements equivalent to value in a sorted range.",
+    "keywords": [
+      "equal_range",
+      "binary-search",
+      "range",
+      "count",
+      "algorithm",
+      "first",
+      "last",
+      "value",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-find",
+    "name": "std::find",
+    "signature": "constexpr InputIt find(InputIt first, InputIt last, const T& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Performs a linear search in [first, last) and returns an iterator to the first element equal to value, or last if not found.",
+    "keywords": [
+      "find",
+      "linear-search",
+      "iterator",
+      "algorithm",
+      "first",
+      "last",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-find-if",
+    "name": "std::find_if",
+    "signature": "constexpr InputIt find_if(InputIt first, InputIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator to the first element in [first, last) for which the predicate p returns true, or last if none match.",
+    "keywords": [
+      "find_if",
+      "predicate",
+      "search",
+      "lambda",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-count",
+    "name": "std::count",
+    "signature": "constexpr difference_type count(InputIt first, InputIt last, const T& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Counts how many elements in [first, last) are equal to value.",
+    "keywords": [
+      "count",
+      "frequency",
+      "occurrences",
+      "algorithm",
+      "first",
+      "last",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-count-if",
+    "name": "std::count_if",
+    "signature": "constexpr difference_type count_if(InputIt first, InputIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Counts how many elements in [first, last) satisfy the unary predicate p.",
+    "keywords": [
+      "count_if",
+      "predicate",
+      "filter",
+      "tally",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-all-of",
+    "name": "std::all_of",
+    "signature": "constexpr bool all_of(InputIt first, InputIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if the predicate p returns true for every element in [first, last) (or if the range is empty).",
+    "keywords": [
+      "all_of",
+      "every",
+      "predicate",
+      "universal",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-any-of",
+    "name": "std::any_of",
+    "signature": "constexpr bool any_of(InputIt first, InputIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if at least one element in [first, last) satisfies the predicate p, short-circuiting on the first match.",
+    "keywords": [
+      "any_of",
+      "some",
+      "exists",
+      "predicate",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-none-of",
+    "name": "std::none_of",
+    "signature": "constexpr bool none_of(InputIt first, InputIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if no element in [first, last) satisfies the predicate p.",
+    "keywords": [
+      "none_of",
+      "predicate",
+      "check",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-for-each",
+    "name": "std::for_each",
+    "signature": "constexpr UnaryFunc for_each(InputIt first, InputIt last, UnaryFunc f)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Applies a function object f to every element in [first, last) in order.",
+    "keywords": [
+      "for_each",
+      "iterate",
+      "loop",
+      "mutate",
+      "algorithm",
+      "first",
+      "last",
+      "f"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-transform",
+    "name": "std::transform",
+    "signature": "constexpr OutputIt transform(InputIt first1, InputIt last1, OutputIt d_first, UnaryOp op)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Applies an operation to each element of an input range (or pair of ranges) and writes the results to an output range.",
+    "keywords": [
+      "transform",
+      "map",
+      "convert",
+      "back_inserter",
+      "algorithm",
+      "first1",
+      "last1",
+      "d_first",
+      "op"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-copy",
+    "name": "std::copy",
+    "signature": "constexpr OutputIt copy(InputIt first, InputIt last, OutputIt d_first)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Copies all elements in [first, last) sequentially to the destination starting at d_first.",
+    "keywords": [
+      "copy",
+      "duplicate",
+      "range",
+      "algorithm",
+      "first",
+      "last",
+      "d_first"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-copy-if",
+    "name": "std::copy_if",
+    "signature": "constexpr OutputIt copy_if(InputIt first, InputIt last, OutputIt d_first, UnaryPred pred)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Copies only the elements in [first, last) for which pred returns true to the destination d_first.",
+    "keywords": [
+      "copy_if",
+      "filter",
+      "select",
+      "predicate",
+      "algorithm",
+      "first",
+      "last",
+      "d_first",
+      "pred"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-fill",
+    "name": "std::fill",
+    "signature": "constexpr void fill(ForwardIt first, ForwardIt last, const T& value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Assigns value to every element in the range [first, last).",
+    "keywords": [
+      "fill",
+      "assign",
+      "initialize",
+      "range",
+      "algorithm",
+      "first",
+      "last",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-generate",
+    "name": "std::generate",
+    "signature": "constexpr void generate(ForwardIt first, ForwardIt last, Generator g)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Assigns each element in [first, last) the value returned by calling the zero-argument generator g().",
+    "keywords": [
+      "generate",
+      "generator",
+      "populate",
+      "sequence",
+      "algorithm",
+      "first",
+      "last",
+      "g"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-replace",
+    "name": "std::replace",
+    "signature": "constexpr void replace(ForwardIt first, ForwardIt last, const T& old_value, const T& new_value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Replaces every element in [first, last) equal to old_value with new_value in place.",
+    "keywords": [
+      "replace",
+      "substitute",
+      "in-place",
+      "algorithm",
+      "first",
+      "last",
+      "old_value",
+      "new_value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-replace-if",
+    "name": "std::replace_if",
+    "signature": "constexpr void replace_if(ForwardIt first, ForwardIt last, UnaryPred p, const T& new_value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Replaces every element in [first, last) for which predicate p returns true with new_value.",
+    "keywords": [
+      "replace_if",
+      "predicate",
+      "substitute",
+      "algorithm",
+      "first",
+      "last",
+      "p",
+      "new_value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-remove",
+    "name": "std::remove",
+    "signature": "constexpr ForwardIt remove(ForwardIt first, ForwardIt last, const T& value)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Shifts all elements not equal to value to the front of [first, last) and returns the new logical end iterator.",
+    "keywords": [
+      "remove",
+      "erase-remove",
+      "filter",
+      "iterator",
+      "algorithm",
+      "first",
+      "last",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-remove-if",
+    "name": "std::remove_if",
+    "signature": "constexpr ForwardIt remove_if(ForwardIt first, ForwardIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Moves elements for which predicate p is false to the front of [first, last) and returns the new logical end iterator.",
+    "keywords": [
+      "remove_if",
+      "erase-remove",
+      "predicate",
+      "filter",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-unique",
+    "name": "std::unique",
+    "signature": "constexpr ForwardIt unique(ForwardIt first, ForwardIt last, BinaryPred p = std::equal_to<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Eliminates consecutive duplicate elements in [first, last) and returns an iterator to the new logical end.",
+    "keywords": [
+      "unique",
+      "deduplicate",
+      "consecutive",
+      "erase",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-reverse",
+    "name": "std::reverse",
+    "signature": "constexpr void reverse(BidirIt first, BidirIt last)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reverses the order of elements in the range [first, last) in place.",
+    "keywords": [
+      "reverse",
+      "flip",
+      "in-place",
+      "backward",
+      "algorithm",
+      "first",
+      "last"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-rotate",
+    "name": "std::rotate",
+    "signature": "constexpr ForwardIt rotate(ForwardIt first, ForwardIt n_first, ForwardIt last)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Performs a left rotation on [first, last) so that n_first becomes the new first element.",
+    "keywords": [
+      "rotate",
+      "shift",
+      "circular",
+      "cyclic",
+      "algorithm",
+      "first",
+      "n_first",
+      "last"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-shuffle",
+    "name": "std::shuffle",
+    "signature": "void shuffle(RandomIt first, RandomIt last, URBG&& g)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Randomly permutes the elements in [first, last) uniformly using the given uniform random bit generator g.",
+    "keywords": [
+      "shuffle",
+      "random",
+      "mt19937",
+      "permutation",
+      "algorithm",
+      "first",
+      "last",
+      "g"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-partition",
+    "name": "std::partition",
+    "signature": "constexpr ForwardIt partition(ForwardIt first, ForwardIt last, UnaryPred p)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Reorders [first, last) so all elements satisfying predicate p precede all elements that do not, returning the partition point.",
+    "keywords": [
+      "partition",
+      "split",
+      "predicate",
+      "group",
+      "algorithm",
+      "first",
+      "last",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-merge",
+    "name": "std::merge",
+    "signature": "constexpr OutputIt merge(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt d_first, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Merges two sorted ranges [first1, last1) and [first2, last2) into one sorted destination range starting at d_first.",
+    "keywords": [
+      "merge",
+      "sorted",
+      "combine",
+      "algorithm",
+      "first1",
+      "last1",
+      "first2",
+      "last2",
+      "d_first",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-set-intersection",
+    "name": "std::set_intersection",
+    "signature": "constexpr OutputIt set_intersection(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt d_first, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs a sorted range of elements present in BOTH sorted input ranges.",
+    "keywords": [
+      "set_intersection",
+      "common",
+      "sorted",
+      "set-ops",
+      "algorithm",
+      "first1",
+      "last1",
+      "first2",
+      "last2",
+      "d_first",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-set-union",
+    "name": "std::set_union",
+    "signature": "constexpr OutputIt set_union(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt d_first, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Constructs a sorted range containing elements present in either or both sorted input ranges.",
+    "keywords": [
+      "set_union",
+      "union",
+      "sorted",
+      "combine",
+      "algorithm",
+      "first1",
+      "last1",
+      "first2",
+      "last2",
+      "d_first",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-min",
+    "name": "std::min",
+    "signature": "constexpr const T& min(const T& a, const T& b, Compare comp = std::less<>{})",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the smaller of two values (or the smallest in an initializer list).",
+    "keywords": [
+      "min",
+      "minimum",
+      "smallest",
+      "compare",
+      "algorithm",
+      "a",
+      "b",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-max",
+    "name": "std::max",
+    "signature": "constexpr const T& max(const T& a, const T& b, Compare comp = std::less<>{})",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the greater of two values (or the largest in an initializer list).",
+    "keywords": [
+      "max",
+      "maximum",
+      "largest",
+      "compare",
+      "algorithm",
+      "a",
+      "b",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-minmax",
+    "name": "std::minmax",
+    "signature": "constexpr pair<const T&, const T&> minmax(const T& a, const T& b, Compare comp = std::less<>{})",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns a pair {min, max} of two values or an initializer list in a single pass.",
+    "keywords": [
+      "minmax",
+      "bounds",
+      "pair",
+      "extrema",
+      "algorithm",
+      "a",
+      "b",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-clamp",
+    "name": "std::clamp",
+    "signature": "constexpr const T& clamp(const T& v, const T& lo, const T& hi, Compare comp = std::less<>{})",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Constrains v to the inclusive range [lo, hi], returning lo if v < lo, hi if v > hi, otherwise v (C++17).",
+    "keywords": [
+      "clamp",
+      "bound",
+      "saturate",
+      "c++17",
+      "algorithm",
+      "v",
+      "lo",
+      "hi",
+      "comp"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-accumulate",
+    "name": "std::accumulate",
+    "signature": "constexpr T accumulate(InputIt first, InputIt last, T init, BinaryOp op = std::plus<>{})",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes a left fold (sum by default) over [first, last) starting from initial value init.",
+    "keywords": [
+      "accumulate",
+      "sum",
+      "fold",
+      "numeric",
+      "first",
+      "last",
+      "init",
+      "op"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-reduce",
+    "name": "std::reduce",
+    "signature": "constexpr T reduce(InputIt first, InputIt last, T init = T{}, BinaryOp op = std::plus<>{})",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Reduces [first, last) in an unspecified (possibly parallel) order using an associative, commutative operation (C++17).",
+    "keywords": [
+      "reduce",
+      "parallel",
+      "sum",
+      "c++17",
+      "numeric",
+      "first",
+      "last",
+      "init",
+      "op"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-iota",
+    "name": "std::iota",
+    "signature": "constexpr void iota(ForwardIt first, ForwardIt last, T value)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Fills [first, last) with sequentially increasing values starting from value using ++value.",
+    "keywords": [
+      "iota",
+      "sequence",
+      "range",
+      "numeric",
+      "first",
+      "last",
+      "value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-partial-sum",
+    "name": "std::partial_sum",
+    "signature": "constexpr OutputIt partial_sum(InputIt first, InputIt last, OutputIt d_first, BinaryOp op = std::plus<>{})",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes running prefix sums (or prefix folds) of [first, last) and writes them to d_first.",
+    "keywords": [
+      "partial_sum",
+      "prefix-sum",
+      "running-total",
+      "numeric",
+      "first",
+      "last",
+      "d_first",
+      "op"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-gcd",
+    "name": "std::gcd",
+    "signature": "constexpr common_type_t<M, N> gcd(M m, N n)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the greatest common divisor of two integers m and n at compile time or runtime (C++17).",
+    "keywords": [
+      "gcd",
+      "divisor",
+      "math",
+      "c++17",
+      "numeric",
+      "m",
+      "n"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-lcm",
+    "name": "std::lcm",
+    "signature": "constexpr common_type_t<M, N> lcm(M m, N n)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the least common multiple of two integers m and n (C++17).",
+    "keywords": [
+      "lcm",
+      "multiple",
+      "math",
+      "c++17",
+      "numeric",
+      "m",
+      "n"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-next-permutation",
+    "name": "std::next_permutation",
+    "signature": "constexpr bool next_permutation(BidirIt first, BidirIt last, Compare comp = std::less<>{})",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Transforms [first, last) into the next lexicographically greater permutation, returning false when it wraps to the smallest.",
+    "keywords": [
+      "next_permutation",
+      "combinatorics",
+      "lexicographical",
+      "permutations",
+      "algorithm",
+      "first",
+      "last",
+      "comp"
     ]
   },
   {
@@ -2897,11 +7924,120 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "name": "std::make_unique",
     "signature": "template<class T, class... Args> unique_ptr<T> make_unique(Args&&... args)",
     "category": "core",
+    "level": "beginner",
+    "summary": "Allocates an object of type T on the heap and wraps it in a std::unique_ptr without raw new (C++14).",
+    "keywords": [
+      "make_unique",
+      "unique_ptr",
+      "smart-pointer",
+      "raii",
+      "heap",
+      "memory",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-make-shared",
+    "name": "std::make_shared",
+    "signature": "template<class T, class... Args> shared_ptr<T> make_shared(Args&&... args)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Constructs T and its reference-counting control block in a single heap allocation, returning a std::shared_ptr.",
+    "keywords": [
+      "make_shared",
+      "shared_ptr",
+      "refcount",
+      "smart-pointer",
+      "memory",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unique-ptr-get",
+    "name": "unique_ptr::get",
+    "signature": "pointer get() const noexcept",
+    "category": "core",
     "level": "intermediate",
-    "summary": "Creates an object on the heap and wraps it in a unique_ptr that owns and automatically frees it.",
+    "summary": "Returns the raw pointer managed by the unique_ptr without releasing ownership.",
     "keywords": [
       "unique_ptr",
-      "heap",
+      "get",
+      "raw-pointer",
+      "borrow",
+      "memory"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unique-ptr-reset",
+    "name": "unique_ptr::reset",
+    "signature": "void reset(pointer ptr = pointer()) noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Destroys the currently managed object (if any) and takes ownership of ptr, or becomes empty if ptr is omitted.",
+    "keywords": [
+      "unique_ptr",
+      "reset",
+      "destroy",
+      "replace",
+      "memory",
+      "ptr"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "unique-ptr-release",
+    "name": "unique_ptr::release",
+    "signature": "pointer release() noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Relinquishes ownership of the managed object and returns the raw pointer, leaving the unique_ptr null without deleting.",
+    "keywords": [
+      "unique_ptr",
+      "release",
+      "ownership",
+      "c-api",
+      "memory"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "shared-ptr-use-count",
+    "name": "shared_ptr::use_count",
+    "signature": "long use_count() const noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the number of std::shared_ptr instances sharing ownership of the managed object.",
+    "keywords": [
+      "shared_ptr",
+      "use_count",
+      "refcount",
+      "ownership",
+      "memory"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "weak-ptr-lock",
+    "name": "weak_ptr::lock",
+    "signature": "shared_ptr<T> lock() const noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Atomically creates a std::shared_ptr to the observed object if it still exists, or returns an empty shared_ptr if expired.",
+    "keywords": [
+      "weak_ptr",
+      "lock",
+      "cycle",
+      "cache",
+      "thread-safe",
       "memory"
     ]
   },
@@ -2910,89 +8046,546 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "langName": "C++",
     "id": "std-move",
     "name": "std::move",
-    "signature": "template<class T> remove_reference_t<T>&& move(T&& t)",
+    "signature": "template<class T> constexpr remove_reference_t<T>&& move(T&& t) noexcept",
     "category": "core",
     "level": "intermediate",
-    "summary": "Casts its argument to an rvalue reference so resources can be moved instead of copied.",
+    "summary": "Unconditionally casts its argument to an rvalue reference, enabling move semantics without copying.",
     "keywords": [
       "move",
-      "transfer",
-      "ownership"
+      "rvalue",
+      "move-semantics",
+      "utility",
+      "t"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-clamp",
-    "name": "std::clamp",
-    "signature": "template<class T> const T& clamp(const T& value, const T& lo, const T& hi)",
-    "category": "numbers",
-    "level": "beginner",
-    "summary": "Returns a value restricted to lie between a lower and upper bound.",
+    "id": "std-forward",
+    "name": "std::forward",
+    "signature": "template<class T> constexpr T&& forward(remove_reference_t<T>& t) noexcept",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Conditionally casts a forwarding reference back to its original lvalue or rvalue category (perfect forwarding).",
     "keywords": [
-      "clamp",
-      "bound",
-      "limit"
+      "forward",
+      "perfect-forwarding",
+      "template",
+      "rvalue",
+      "utility",
+      "t"
     ]
   },
   {
     "langId": "cpp",
     "langName": "C++",
-    "id": "std-min",
-    "name": "std::min",
-    "signature": "template<class T> const T& min(const T& a, const T& b)",
-    "category": "numbers",
-    "level": "beginner",
-    "summary": "Compares two values (or an initializer list) and returns a reference to the smaller value without mutating either input.",
-    "keywords": [
-      "min",
-      "smaller",
-      "compare"
-    ]
-  },
-  {
-    "langId": "cpp",
-    "langName": "C++",
-    "id": "std-max",
-    "name": "std::max",
-    "signature": "template<class T> const T& max(const T& a, const T& b)",
-    "category": "numbers",
-    "level": "beginner",
-    "summary": "Compares two values (or an initializer list) and returns a reference to the larger value without mutating either input.",
-    "keywords": [
-      "max",
-      "larger",
-      "compare"
-    ]
-  },
-  {
-    "langId": "cpp",
-    "langName": "C++",
-    "id": "std-stoi",
-    "name": "std::stoi",
-    "signature": "int stoi(const string& str, size_t* pos = nullptr, int base = 10)",
-    "category": "numbers",
-    "level": "intermediate",
-    "summary": "Converts a numeric string into an integer and throws when the text is not a valid number.",
-    "keywords": [
-      "parse",
-      "convert",
-      "integer"
-    ]
-  },
-  {
-    "langId": "cpp",
-    "langName": "C++",
-    "id": "std-to-string",
-    "name": "std::to_string",
-    "signature": "string to_string(T value)",
+    "id": "std-swap",
+    "name": "std::swap",
+    "signature": "template<class T> constexpr void swap(T& a, T& b) noexcept(/*...*/)",
     "category": "core",
     "level": "beginner",
-    "summary": "Converts a numeric value into its string representation.",
+    "summary": "Exchanges the values of two objects a and b using move assignment when available.",
     "keywords": [
-      "convert",
-      "string",
-      "number"
+      "swap",
+      "exchange",
+      "adl",
+      "utility",
+      "a",
+      "b"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-exchange",
+    "name": "std::exchange",
+    "signature": "template<class T, class U = T> constexpr T exchange(T& obj, U&& new_value)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Replaces obj with new_value and returns the old value of obj in one atomic-looking expression (C++14).",
+    "keywords": [
+      "exchange",
+      "replace",
+      "move-constructor",
+      "c++14",
+      "utility",
+      "obj",
+      "new_value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-make-pair",
+    "name": "std::make_pair",
+    "signature": "template<class T1, class T2> constexpr pair<V1, V2> make_pair(T1&& t, T2&& u)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Constructs a std::pair while automatically deducing the element types from its arguments.",
+    "keywords": [
+      "make_pair",
+      "pair",
+      "tuple",
+      "deduction",
+      "utility",
+      "t",
+      "u"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-make-tuple",
+    "name": "std::make_tuple",
+    "signature": "template<class... Types> constexpr tuple<VTypes...> make_tuple(Types&&... args)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Creates a fixed-size heterogeneous std::tuple, deducing element types from the arguments.",
+    "keywords": [
+      "make_tuple",
+      "tuple",
+      "heterogeneous",
+      "structured-binding",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-tie",
+    "name": "std::tie",
+    "signature": "template<class... Types> constexpr tuple<Types&...> tie(Types&... args) noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a tuple of lvalue references for unpacking tuples/pairs or implementing lexicographical operator<.",
+    "keywords": [
+      "tie",
+      "unpack",
+      "ignore",
+      "lexicographical",
+      "tuple",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-get",
+    "name": "std::get",
+    "signature": "template<size_t I, class... Types> constexpr tuple_element_t<I, tuple<Types...>>& get(tuple<Types...>& t) noexcept",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Accesses an element of a std::tuple, std::pair, std::array, or std::variant by compile-time index or unique type.",
+    "keywords": [
+      "get",
+      "tuple",
+      "variant",
+      "array",
+      "t"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "optional-value-or",
+    "name": "optional::value_or",
+    "signature": "template<class U> constexpr T value_or(U&& default_value) const&",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained value if the std::optional is engaged, or default_value otherwise (C++17).",
+    "keywords": [
+      "optional",
+      "value_or",
+      "fallback",
+      "default",
+      "c++17",
+      "default_value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "optional-has-value",
+    "name": "optional::has_value",
+    "signature": "constexpr bool has_value() const noexcept",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks whether the std::optional currently holds a value rather than std::nullopt (C++17).",
+    "keywords": [
+      "optional",
+      "has_value",
+      "nullopt",
+      "c++17"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "optional-and-then",
+    "name": "optional::and_then",
+    "signature": "template<class F> constexpr auto and_then(F&& f) &",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Monadic operation that invokes f(value) returning an optional if engaged, or propagates std::nullopt if empty (C++23).",
+    "keywords": [
+      "optional",
+      "and_then",
+      "monadic",
+      "c++23",
+      "f"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "variant-index",
+    "name": "variant::index",
+    "signature": "constexpr size_t index() const noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the zero-based index of the alternative type currently held by the std::variant (C++17).",
+    "keywords": [
+      "variant",
+      "index",
+      "sum-type",
+      "c++17"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-visit",
+    "name": "std::visit",
+    "signature": "template<class Visitor, class... Variants> constexpr decltype(auto) visit(Visitor&& vis, Variants&&... vars)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Applies a visitor callable to the currently active alternative(s) of one or more std::variant objects (C++17).",
+    "keywords": [
+      "visit",
+      "variant",
+      "pattern-matching",
+      "c++17",
+      "vis",
+      "vars"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-holds-alternative",
+    "name": "std::holds_alternative",
+    "signature": "template<class T, class... Types> constexpr bool holds_alternative(const variant<Types...>& v) noexcept",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks at runtime whether a std::variant currently holds the specified alternative type T (C++17).",
+    "keywords": [
+      "holds_alternative",
+      "variant",
+      "type-check",
+      "c++17",
+      "v"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "expected-value-or",
+    "name": "expected::value_or",
+    "signature": "template<class U> constexpr T value_or(U&& default_value) const&",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the expected value if present, or default_value if the std::expected holds an error (C++23).",
+    "keywords": [
+      "expected",
+      "value_or",
+      "error-handling",
+      "c++23",
+      "default_value"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-function",
+    "name": "std::function",
+    "signature": "template<class R, class... Args> class function<R(Args...)>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Type-erased polymorphic wrapper that can store and invoke any callable matching signature R(Args...).",
+    "keywords": [
+      "function",
+      "callback",
+      "type-erasure",
+      "callable",
+      "functional",
+      "f"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-bind",
+    "name": "std::bind",
+    "signature": "template<class F, class... Args> /*unspecified*/ bind(F&& f, Args&&... args)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a forwarding call wrapper that fixes some or all arguments of f, using placeholders for remaining arguments.",
+    "keywords": [
+      "bind",
+      "partial-application",
+      "placeholders",
+      "functional",
+      "f",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-ref",
+    "name": "std::ref",
+    "signature": "template<class T> constexpr reference_wrapper<T> ref(T& t) noexcept",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Wraps an lvalue reference in a copyable std::reference_wrapper<T> so templates like std::thread or std::bind pass it by reference.",
+    "keywords": [
+      "ref",
+      "reference_wrapper",
+      "thread",
+      "bind",
+      "functional",
+      "t"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "thread-join",
+    "name": "thread::join",
+    "signature": "void join()",
+    "category": "async",
+    "level": "beginner",
+    "summary": "Blocks the calling thread until the thread represented by *this finishes execution.",
+    "keywords": [
+      "thread",
+      "join",
+      "concurrency",
+      "wait"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-jthread",
+    "name": "std::jthread",
+    "signature": "template<class F, class... Args> explicit jthread(F&& f, Args&&... args)",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "RAII thread class that automatically requests stop and joins on destruction, preventing std::terminate bugs (C++20).",
+    "keywords": [
+      "jthread",
+      "raii",
+      "stop_token",
+      "c++20",
+      "thread",
+      "f",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-lock-guard",
+    "name": "std::lock_guard",
+    "signature": "explicit lock_guard(mutex_type& m)",
+    "category": "async",
+    "level": "beginner",
+    "summary": "Lightweight RAII mutex wrapper that locks a single mutex on construction and unlocks it on destruction.",
+    "keywords": [
+      "lock_guard",
+      "mutex",
+      "raii",
+      "synchronization",
+      "m"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-scoped-lock",
+    "name": "std::scoped_lock",
+    "signature": "explicit scoped_lock(MutexTypes&... m)",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Deadlock-avoiding RAII wrapper that locks zero, one, or multiple mutexes simultaneously and unlocks them on scope exit (C++17).",
+    "keywords": [
+      "scoped_lock",
+      "deadlock",
+      "mutex",
+      "c++17",
+      "m"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-unique-lock",
+    "name": "std::unique_lock",
+    "signature": "explicit unique_lock(mutex_type& m)",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Flexible RAII mutex wrapper supporting deferred locking, manual unlock/relock, try_lock, and std::condition_variable.",
+    "keywords": [
+      "unique_lock",
+      "mutex",
+      "condition_variable",
+      "defer_lock",
+      "m"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-async",
+    "name": "std::async",
+    "signature": "template<class F, class... Args> future<invoke_result_t<F, Args...>> async(launch policy = launch::async | launch::deferred, F&& f, Args&&... args)",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Runs a callable asynchronously (or lazily) and returns a std::future holding its eventual result or exception.",
+    "keywords": [
+      "async",
+      "future",
+      "task",
+      "launch",
+      "policy",
+      "f",
+      "args"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "atomic-fetch-add",
+    "name": "atomic::fetch_add",
+    "signature": "T fetch_add(T arg, memory_order order = memory_order_seq_cst) noexcept",
+    "category": "async",
+    "level": "advanced",
+    "summary": "Atomically adds arg to the stored value without data races and returns the value held BEFORE the addition.",
+    "keywords": [
+      "atomic",
+      "fetch_add",
+      "lock-free",
+      "counter",
+      "arg",
+      "order"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "filesystem-exists",
+    "name": "filesystem::exists",
+    "signature": "bool exists(const path& p)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether a file or directory exists at the given filesystem path (C++17).",
+    "keywords": [
+      "filesystem",
+      "exists",
+      "path",
+      "c++17",
+      "file",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "filesystem-create-directories",
+    "name": "filesystem::create_directories",
+    "signature": "bool create_directories(const path& p)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a directory and all missing parent directories (like mkdir -p) (C++17).",
+    "keywords": [
+      "create_directories",
+      "mkdir",
+      "filesystem",
+      "c++17",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "filesystem-directory-iterator",
+    "name": "filesystem::directory_iterator",
+    "signature": "explicit directory_iterator(const path& p)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Iterates over the direct entries (files and subdirectories) of a directory (C++17).",
+    "keywords": [
+      "directory_iterator",
+      "ls",
+      "walk",
+      "filesystem",
+      "c++17",
+      "p"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "chrono-steady-clock-now",
+    "name": "chrono::steady_clock::now",
+    "signature": "static time_point now() noexcept",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns a monotonic timestamp from steady_clock, ideal for measuring elapsed durations accurately.",
+    "keywords": [
+      "chrono",
+      "steady_clock",
+      "now",
+      "timer",
+      "benchmark"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-regex-search",
+    "name": "std::regex_search",
+    "signature": "bool regex_search(const string& s, smatch& m, const regex& e)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Searches a string for the first substring matching a regular expression and optionally populates capture groups.",
+    "keywords": [
+      "regex_search",
+      "regex",
+      "pattern",
+      "capture",
+      "s",
+      "m",
+      "e"
+    ]
+  },
+  {
+    "langId": "cpp",
+    "langName": "C++",
+    "id": "std-regex-replace",
+    "name": "std::regex_replace",
+    "signature": "string regex_replace(const string& s, const regex& rgx, const string& fmt)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a new string with every regular expression match in s replaced by the format string fmt.",
+    "keywords": [
+      "regex_replace",
+      "regex",
+      "replace",
+      "sanitize",
+      "s",
+      "rgx",
+      "fmt"
     ]
   },
   {
@@ -3339,7 +8932,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "printf",
       "output",
       "interpolate",
-      "string"
+      "string",
+      "COMMON-LISP",
+      "destination",
+      "control-string",
+      "args"
     ]
   },
   {
@@ -3356,7 +8953,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "strip",
       "whitespace",
       "spaces",
-      "clean"
+      "clean",
+      "COMMON-LISP",
+      "character-bag",
+      "string"
     ]
   },
   {
@@ -3373,7 +8973,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "upper",
       "capitalize",
       "case",
-      "text"
+      "text",
+      "COMMON-LISP",
+      "string",
+      "start",
+      "end"
     ]
   },
   {
@@ -3390,7 +8994,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "join",
       "combine",
       "append",
-      "string"
+      "string",
+      "COMMON-LISP",
+      "result-type",
+      "sequences"
     ]
   },
   {
@@ -3407,7 +9014,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "substring",
       "range",
       "sequence",
-      "extract"
+      "extract",
+      "COMMON-LISP",
+      "start",
+      "end"
     ]
   },
   {
@@ -3424,7 +9034,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "create",
       "sequence",
       "collection",
-      "allocate"
+      "allocate",
+      "COMMON-LISP",
+      "objects"
     ]
   },
   {
@@ -3441,7 +9053,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "pair",
       "cell",
       "car",
-      "cdr"
+      "cdr",
+      "COMMON-LISP",
+      "object-1",
+      "object-2"
     ]
   },
   {
@@ -3458,7 +9073,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "transform",
       "iterate",
       "list",
-      "functional"
+      "functional",
+      "COMMON-LISP",
+      "function",
+      "lists"
     ]
   },
   {
@@ -3475,7 +9093,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "select",
       "keep",
       "predicate",
-      "sequence"
+      "sequence",
+      "COMMON-LISP"
     ]
   },
   {
@@ -3492,7 +9111,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "accumulate",
       "sum",
       "aggregate",
-      "reduce"
+      "reduce",
+      "COMMON-LISP",
+      "function",
+      "sequence",
+      "initial-value"
     ]
   },
   {
@@ -3509,7 +9132,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "table",
       "map",
       "dictionary",
-      "lookup"
+      "lookup",
+      "COMMON-LISP",
+      "key",
+      "hash-table",
+      "default"
     ]
   },
   {
@@ -3526,7 +9153,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "int",
       "integer",
       "number",
-      "convert"
+      "convert",
+      "COMMON-LISP",
+      "string",
+      "radix",
+      "junk-allowed"
     ]
   },
   {
@@ -3543,7 +9174,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "quotient",
       "remainder",
       "round",
-      "math"
+      "math",
+      "COMMON-LISP",
+      "number",
+      "divisor"
     ]
   },
   {
@@ -3560,7 +9194,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "else",
       "switch",
       "branch",
-      "conditional"
+      "conditional",
+      "COMMON-LISP",
+      "clauses"
     ]
   },
   {
@@ -3577,7 +9213,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "io",
       "stream",
       "read",
-      "write"
+      "write",
+      "COMMON-LISP",
+      "filespec",
+      "options"
     ]
   },
   {
@@ -3589,7 +9228,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes a value to standard output and ends the line so the next message starts below it.",
-    "keywords": []
+    "keywords": [
+      "Top level"
+    ]
   },
   {
     "langId": "crystal",
@@ -3600,7 +9241,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Removes whitespace from the ends of a string and keeps any spacing between words.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "crystal",
@@ -3611,7 +9254,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Breaks a string into ordered fields wherever the separator occurs.",
-    "keywords": []
+    "keywords": [
+      "String",
+      "separator"
+    ]
   },
   {
     "langId": "crystal",
@@ -3622,7 +9268,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Makes an uppercase version of the text for a heading or a display label.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "crystal",
@@ -3633,7 +9281,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "intermediate",
     "summary": "Tries to read an integer and gives you nil when the text cannot be converted.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "crystal",
@@ -3644,7 +9294,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Counts Unicode code points in a string, which can take different numbers of UTF-8 bytes.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "crystal",
@@ -3655,7 +9307,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Runs the block for every element and collects one result per element in the same order.",
-    "keywords": []
+    "keywords": [
+      "Enumerable"
+    ]
   },
   {
     "langId": "crystal",
@@ -3666,7 +9320,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Keeps the elements whose block result is truthy and preserves the order they came in.",
-    "keywords": []
+    "keywords": [
+      "Enumerable"
+    ]
   },
   {
     "langId": "crystal",
@@ -3677,7 +9333,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Converts each element to text and places a separator between neighboring elements.",
-    "keywords": []
+    "keywords": [
+      "Enumerable"
+    ]
   },
   {
     "langId": "crystal",
@@ -3688,7 +9346,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Adds a value to the end of a growable array, after all its existing items.",
-    "keywords": []
+    "keywords": [
+      "Array"
+    ]
   },
   {
     "langId": "crystal",
@@ -3699,7 +9359,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Removes the last element from an array, with an empty result represented by nil.",
-    "keywords": []
+    "keywords": [
+      "Array"
+    ]
   },
   {
     "langId": "crystal",
@@ -3710,7 +9372,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Copies the array and orders its elements from smallest to largest by default.",
-    "keywords": []
+    "keywords": [
+      "Array"
+    ]
   },
   {
     "langId": "crystal",
@@ -3721,7 +9385,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "intermediate",
     "summary": "Visits the array in order and yields each element to the block so it can perform an action.",
-    "keywords": []
+    "keywords": [
+      "Array"
+    ]
   },
   {
     "langId": "crystal",
@@ -3732,7 +9398,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Finds how far an integer is from zero, which is useful when direction is irrelevant.",
-    "keywords": []
+    "keywords": [
+      "Int"
+    ]
   },
   {
     "langId": "crystal",
@@ -3743,7 +9411,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "files",
     "level": "beginner",
     "summary": "Extracts the final extension from a path so code can inspect a file name without opening it.",
-    "keywords": []
+    "keywords": [
+      "File"
+    ]
   },
   {
     "langId": "cuda",
@@ -3759,7 +9429,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "vram",
       "memory",
       "device",
-      "buffer"
+      "buffer",
+      "CUDA Runtime Memory",
+      "devPtr",
+      "size"
     ]
   },
   {
@@ -3776,7 +9449,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "transfer",
       "pcie",
       "host",
-      "device"
+      "device",
+      "CUDA Runtime Memory",
+      "dst",
+      "src",
+      "count",
+      "kind"
     ]
   },
   {
@@ -3793,7 +9471,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "release",
       "memory",
       "vram",
-      "cleanup"
+      "cleanup",
+      "CUDA Runtime Memory",
+      "devPtr"
     ]
   },
   {
@@ -3810,7 +9490,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "fill",
       "initialize",
       "clear",
-      "buffer"
+      "buffer",
+      "CUDA Runtime Memory",
+      "devPtr",
+      "value",
+      "count"
     ]
   },
   {
@@ -3826,7 +9510,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "unified memory",
       "managed",
       "allocate",
-      "shared pointer"
+      "shared pointer",
+      "CUDA Unified Memory",
+      "devPtr",
+      "size"
     ]
   },
   {
@@ -3843,7 +9530,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "sync",
       "barrier",
       "flush",
-      "async"
+      "async",
+      "CUDA Device Management"
     ]
   },
   {
@@ -3860,7 +9548,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "debug",
       "launch",
       "check",
-      "status"
+      "status",
+      "CUDA Error Handling"
     ]
   },
   {
@@ -3877,7 +9566,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "message",
       "string",
       "diagnostic",
-      "debug"
+      "debug",
+      "CUDA Error Handling"
     ]
   },
   {
@@ -3894,7 +9584,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "grid",
       "block",
       "thread",
-      "coordinates"
+      "coordinates",
+      "CUDA Built-in Variables",
+      "blockIdx",
+      "blockDim",
+      "threadIdx"
     ]
   },
   {
@@ -3911,7 +9605,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "shared memory",
       "sync",
       "race condition",
-      "block"
+      "block",
+      "CUDA Device Intrinsics"
     ]
   },
   {
@@ -3928,7 +9623,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "race",
       "histogram",
       "counter",
-      "sum"
+      "sum",
+      "CUDA Atomic Functions",
+      "address",
+      "val"
     ]
   },
   {
@@ -3945,7 +9643,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "debug",
       "stdout",
       "kernel",
-      "log"
+      "log",
+      "CUDA Device I/O",
+      "format"
     ]
   },
   {
@@ -3962,7 +9662,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "overlap",
       "pipeline",
       "concurrency",
-      "queue"
+      "queue",
+      "CUDA Stream Management",
+      "pStream"
     ]
   },
   {
@@ -3979,7 +9681,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "benchmark",
       "profile",
       "latency",
-      "milliseconds"
+      "milliseconds",
+      "CUDA Event Management",
+      "event",
+      "stream"
     ]
   },
   {
@@ -3996,7 +9701,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "reduction",
       "shuffle",
       "simd",
-      "register"
+      "register",
+      "CUDA Warp Shuffle",
+      "mask",
+      "var",
+      "delta",
+      "width"
     ]
   },
   {
@@ -4011,7 +9721,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "console"
+      "console",
+      "dart:core",
+      "object"
     ]
   },
   {
@@ -4026,7 +9738,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "stdin",
       "read",
-      "input"
+      "input",
+      "dart:io",
+      "encoding"
     ]
   },
   {
@@ -4041,7 +9755,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "dart:core"
     ]
   },
   {
@@ -4056,7 +9771,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "lowercase",
       "case",
-      "string"
+      "string",
+      "dart:core"
     ]
   },
   {
@@ -4071,7 +9787,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "list",
-      "separator"
+      "separator",
+      "dart:core",
+      "pattern",
+      "limit"
     ]
   },
   {
@@ -4086,7 +9805,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "list"
+      "list",
+      "dart:core",
+      "separator"
     ]
   },
   {
@@ -4101,7 +9822,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "string"
+      "string",
+      "dart:core",
+      "from"
     ]
   },
   {
@@ -4116,7 +9839,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "characters",
-      "size"
+      "size",
+      "dart:core"
     ]
   },
   {
@@ -4131,7 +9855,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "list",
       "add",
-      "append"
+      "append",
+      "dart:core",
+      "value"
     ]
   },
   {
@@ -4146,7 +9872,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "size"
+      "size",
+      "dart:core"
     ]
   },
   {
@@ -4161,7 +9888,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "callback"
+      "callback",
+      "dart:core",
+      "toElement"
     ]
   },
   {
@@ -4176,7 +9905,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "where",
       "filter",
-      "callback"
+      "callback",
+      "dart:core",
+      "test"
     ]
   },
   {
@@ -4191,7 +9922,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "list"
+      "list",
+      "dart:core",
+      "compare"
     ]
   },
   {
@@ -4206,7 +9939,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reduce",
       "aggregate",
-      "fold"
+      "fold",
+      "dart:core",
+      "combine"
     ]
   },
   {
@@ -4221,7 +9956,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "integer",
-      "convert"
+      "convert",
+      "dart:core",
+      "source",
+      "radix"
     ]
   },
   {
@@ -4236,7 +9974,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "double",
-      "decimal"
+      "decimal",
+      "dart:core",
+      "source"
     ]
   },
   {
@@ -4251,7 +9991,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "absolute",
       "magnitude",
-      "math"
+      "math",
+      "dart:math",
+      "n"
     ]
   },
   {
@@ -4266,7 +10008,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "serialize"
+      "serialize",
+      "dart:core",
+      "object",
+      "toEncodable"
     ]
   },
   {
@@ -4281,7 +10026,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "decode",
-      "parse"
+      "parse",
+      "dart:core",
+      "source",
+      "reviver"
     ]
   },
   {
@@ -4296,7 +10044,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "filesystem"
+      "filesystem",
+      "dart:io",
+      "encoding"
     ]
   },
   {
@@ -4311,7 +10061,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "newline"
+      "newline",
+      "IO",
+      "device",
+      "item"
     ]
   },
   {
@@ -4326,7 +10079,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "input",
       "read",
-      "prompt"
+      "prompt",
+      "IO",
+      "device"
     ]
   },
   {
@@ -4341,7 +10096,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "String",
+      "string"
     ]
   },
   {
@@ -4356,7 +10113,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "uppercase",
       "case",
-      "string"
+      "string",
+      "String",
+      "mode"
     ]
   },
   {
@@ -4371,7 +10130,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "separator",
-      "words"
+      "words",
+      "String",
+      "string",
+      "pattern",
+      "options"
     ]
   },
   {
@@ -4386,7 +10149,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "collection"
+      "collection",
+      "Enum",
+      "enumerable",
+      "fun"
     ]
   },
   {
@@ -4401,7 +10167,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "select",
-      "predicate"
+      "predicate",
+      "Enum",
+      "enumerable",
+      "fun"
     ]
   },
   {
@@ -4416,7 +10185,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reduce",
       "accumulator",
-      "fold"
+      "fold",
+      "Enum",
+      "enumerable",
+      "acc",
+      "fun"
     ]
   },
   {
@@ -4431,7 +10204,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "count",
       "size",
-      "length"
+      "length",
+      "Enum",
+      "enumerable",
+      "fun"
     ]
   },
   {
@@ -4446,7 +10222,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "ascending"
+      "ascending",
+      "Enum",
+      "enumerable",
+      "sorter"
     ]
   },
   {
@@ -4461,7 +10240,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "string"
+      "string",
+      "Enum",
+      "enumerable",
+      "joiner",
+      "fun"
     ]
   },
   {
@@ -4476,7 +10259,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "absolute",
       "magnitude",
-      "number"
+      "number",
+      "Kernel"
     ]
   },
   {
@@ -4491,7 +10275,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "integer",
-      "convert"
+      "convert",
+      "Integer",
+      "string",
+      "base"
     ]
   },
   {
@@ -4506,7 +10293,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "lookup",
-      "key"
+      "key",
+      "Map",
+      "default"
     ]
   },
   {
@@ -4521,7 +10310,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "contents"
+      "contents",
+      "File",
+      "path",
+      "modes"
     ]
   },
   {
@@ -4536,7 +10328,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "async",
       "task",
-      "await"
+      "await",
+      "Task",
+      "timeout"
     ]
   },
   {
@@ -4548,7 +10342,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Removes whitespace at both ends of a string while leaving the text between them intact.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "elm",
@@ -4559,7 +10355,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Divides a string wherever a separator occurs and puts the pieces into a list in reading order.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "elm",
@@ -4570,7 +10368,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Connects a list of strings with a separator between neighbors so you can display them on one line.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "elm",
@@ -4581,7 +10381,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Attempts to turn decimal text into an integer and represents a failed conversion explicitly.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "elm",
@@ -4592,7 +10394,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Converts an integer to decimal text that can be placed in a label or joined to another string.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "elm",
@@ -4603,7 +10407,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Applies a function to every item and collects one result for each item in the same order.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "elm",
@@ -4614,7 +10420,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Keeps only the list items that make the supplied test return True, preserving their order.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "elm",
@@ -4625,7 +10433,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Maps each item to a Maybe, then collects the values inside Just and skips each Nothing.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "elm",
@@ -4636,7 +10446,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Asks for the first item without assuming the list has at least one element.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "elm",
@@ -4647,7 +10459,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Adds numeric list items together to combine counts, weights or other quantities of the same type.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "elm",
@@ -4658,7 +10472,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Visits the list from the left, passing the next item and the running value into your update function.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "elm",
@@ -4669,7 +10485,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "beginner",
     "summary": "Picks the value inside Just when one exists and supplies a fallback for Nothing.",
-    "keywords": []
+    "keywords": [
+      "Maybe"
+    ]
   },
   {
     "langId": "elm",
@@ -4680,7 +10498,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "intermediate",
     "summary": "Runs a transformation on a value inside Just while allowing Nothing to pass through untouched.",
-    "keywords": []
+    "keywords": [
+      "Maybe"
+    ]
   },
   {
     "langId": "elm",
@@ -4691,7 +10511,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Limits a number to a closed interval, which can keep a position inside the edges of a track.",
-    "keywords": []
+    "keywords": [
+      "Basics",
+      "low",
+      "high",
+      "value"
+    ]
   },
   {
     "langId": "elm",
@@ -4702,7 +10527,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Builds consecutive integers from a lower endpoint through an upper endpoint, including both ends.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "erlang",
@@ -4716,7 +10543,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "format",
       "print",
-      "output"
+      "output",
+      "io",
+      "Format",
+      "Args"
     ]
   },
   {
@@ -4731,7 +10561,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "input",
       "read",
-      "prompt"
+      "prompt",
+      "io",
+      "Prompt"
     ]
   },
   {
@@ -4746,7 +10578,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "string",
+      "String"
     ]
   },
   {
@@ -4761,7 +10595,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "uppercase",
       "case",
-      "string"
+      "string",
+      "String"
     ]
   },
   {
@@ -4776,7 +10611,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "words",
-      "separator"
+      "separator",
+      "string",
+      "String",
+      "Separator"
     ]
   },
   {
@@ -4791,7 +10629,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "list"
+      "list",
+      "lists",
+      "Fun",
+      "List"
     ]
   },
   {
@@ -4806,7 +10647,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "select",
-      "predicate"
+      "predicate",
+      "lists",
+      "Fun",
+      "List"
     ]
   },
   {
@@ -4821,7 +10665,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "fold",
       "reduce",
-      "accumulator"
+      "accumulator",
+      "lists",
+      "Fun",
+      "Acc0",
+      "List"
     ]
   },
   {
@@ -4836,7 +10684,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "ascending"
+      "ascending",
+      "lists",
+      "List"
     ]
   },
   {
@@ -4851,7 +10701,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "append",
       "combine",
-      "list"
+      "list",
+      "lists",
+      "ListOfLists"
     ]
   },
   {
@@ -4866,7 +10718,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "size"
+      "size",
+      "lists",
+      "List"
     ]
   },
   {
@@ -4881,7 +10735,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sum",
       "total",
-      "numbers"
+      "numbers",
+      "lists",
+      "List"
     ]
   },
   {
@@ -4896,7 +10752,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "lookup",
-      "key"
+      "key",
+      "maps",
+      "Key",
+      "Map"
     ]
   },
   {
@@ -4911,7 +10770,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "binary"
+      "binary",
+      "Filename"
     ]
   },
   {
@@ -4926,7 +10786,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "write",
-      "save"
+      "save",
+      "Filename",
+      "Data"
     ]
   },
   {
@@ -4941,7 +10803,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "spawn",
       "process",
-      "async"
+      "async",
+      "erlang",
+      "Fun"
     ]
   },
   {
@@ -4953,7 +10817,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Fills the placeholders in a format string, writes the message to standard output and ends the line.",
-    "keywords": []
+    "keywords": [
+      "Printf"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -4964,7 +10830,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Builds a formatted string you can keep, reuse or include in a longer message.",
-    "keywords": []
+    "keywords": [
+      "Printf"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -4975,7 +10843,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Joins pieces of text in order and inserts the given separator between adjacent pieces.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -4986,7 +10856,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Repeats a string a fixed number of times to build a label, divider or simple text pattern.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -4997,7 +10869,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Applies one transformation to every list item, keeping the transformed items in the original order.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5008,7 +10882,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Keeps every list item for which a test returns true, including repeated matches.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5019,7 +10895,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Reads the first element of a list while allowing for the possibility that the list is empty.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5030,7 +10908,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "beginner",
     "summary": "Extracts the contents of Some and supplies a chosen value when the input is None.",
-    "keywords": []
+    "keywords": [
+      "Option"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5041,7 +10921,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "intermediate",
     "summary": "Transforms the value inside Some while allowing None to pass through without calling the function.",
-    "keywords": []
+    "keywords": [
+      "Option"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5052,7 +10934,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Uses one function to decide what to keep and what value each retained item should contribute.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5063,7 +10947,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Lets each input produce a list and appends those smaller lists into one sequence of results.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5074,7 +10960,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Updates a running value for each item, starting with a value you supply and visiting the list from the front.",
-    "keywords": []
+    "keywords": [
+      "List",
+      "folder",
+      "state",
+      "list"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5085,7 +10976,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Calculates one numeric contribution per list item and adds those contributions together.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5096,7 +10989,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Splits a list in one pass so you can work with both the items that pass a test and the ones that fail.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "f-sharp",
@@ -5107,7 +11002,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Groups neighboring items into overlapping pairs so you can compare each reading with the next one.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "fortran",
@@ -5122,7 +11019,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "output",
       "stdout",
       "format",
-      "console"
+      "console",
+      "Fortran statement",
+      "items"
     ]
   },
   {
@@ -5138,7 +11037,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "strip",
       "spaces",
       "whitespace",
-      "character"
+      "character",
+      "Intrinsic",
+      "string"
     ]
   },
   {
@@ -5154,7 +11055,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "left-align",
       "trim",
       "leading",
-      "spaces"
+      "spaces",
+      "Intrinsic",
+      "string"
     ]
   },
   {
@@ -5170,7 +11073,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "length",
       "count",
       "string",
-      "size"
+      "size",
+      "Intrinsic"
     ]
   },
   {
@@ -5186,7 +11090,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "find",
       "search",
       "substring",
-      "position"
+      "position",
+      "Intrinsic",
+      "string",
+      "back"
     ]
   },
   {
@@ -5202,7 +11109,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "length",
       "shape",
       "extent",
-      "dimensions"
+      "dimensions",
+      "Intrinsic",
+      "array",
+      "dim"
     ]
   },
   {
@@ -5218,7 +11128,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "matrix",
       "shape",
       "column-major",
-      "array"
+      "array",
+      "Intrinsic",
+      "source"
     ]
   },
   {
@@ -5234,7 +11146,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "total",
       "add",
       "reduce",
-      "mask"
+      "mask",
+      "Intrinsic",
+      "array",
+      "dim"
     ]
   },
   {
@@ -5250,7 +11165,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "maximum",
       "peak",
       "largest",
-      "array"
+      "array",
+      "Intrinsic",
+      "mask"
     ]
   },
   {
@@ -5266,7 +11183,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "tally",
       "filter",
       "mask",
-      "boolean"
+      "boolean",
+      "Intrinsic",
+      "dim"
     ]
   },
   {
@@ -5282,7 +11201,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "exists",
       "some",
       "logical",
-      "condition"
+      "condition",
+      "Intrinsic",
+      "mask",
+      "dim"
     ]
   },
   {
@@ -5298,7 +11220,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "magnitude",
       "absolute",
       "distance",
-      "elemental"
+      "elemental",
+      "Intrinsic",
+      "a"
     ]
   },
   {
@@ -5314,7 +11238,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "remainder",
       "modulo",
       "divisible",
-      "math"
+      "math",
+      "Intrinsic",
+      "a",
+      "p"
     ]
   },
   {
@@ -5331,7 +11258,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "float",
       "double",
       "convert",
-      "precision"
+      "precision",
+      "Intrinsic",
+      "a",
+      "kind"
     ]
   },
   {
@@ -5348,7 +11278,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "write",
       "newunit",
-      "iostat"
+      "iostat",
+      "Fortran statement"
     ]
   },
   {
@@ -5360,7 +11291,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes a string to standard output and moves the cursor to the next line.",
-    "keywords": []
+    "keywords": [
+      "gleam/io"
+    ]
   },
   {
     "langId": "gleam",
@@ -5371,7 +11304,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Removes whitespace from both ends of a string while preserving spaces between words.",
-    "keywords": []
+    "keywords": [
+      "gleam/string"
+    ]
   },
   {
     "langId": "gleam",
@@ -5382,7 +11317,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Breaks text wherever a separator occurs, giving you a list you can process one piece at a time.",
-    "keywords": []
+    "keywords": [
+      "gleam/string"
+    ]
   },
   {
     "langId": "gleam",
@@ -5393,7 +11330,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Builds one string from a list of labels, inserting a separator between successive labels.",
-    "keywords": []
+    "keywords": [
+      "gleam/string"
+    ]
   },
   {
     "langId": "gleam",
@@ -5404,7 +11343,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Counts grapheme clusters, the text units a reader usually sees as individual characters.",
-    "keywords": []
+    "keywords": [
+      "gleam/string"
+    ]
   },
   {
     "langId": "gleam",
@@ -5415,7 +11356,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Reads an integer from text and gives you a result you can inspect before doing arithmetic.",
-    "keywords": []
+    "keywords": [
+      "gleam/int"
+    ]
   },
   {
     "langId": "gleam",
@@ -5426,7 +11369,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Converts an integer to decimal text so it can become part of a message or a label.",
-    "keywords": []
+    "keywords": [
+      "gleam/int"
+    ]
   },
   {
     "langId": "gleam",
@@ -5437,7 +11382,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Adds the integer entries of a list, which makes it convenient to combine several counts.",
-    "keywords": []
+    "keywords": [
+      "gleam/int"
+    ]
   },
   {
     "langId": "gleam",
@@ -5448,7 +11395,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Runs a function on each list item and keeps every result at the corresponding position.",
-    "keywords": []
+    "keywords": [
+      "gleam/list"
+    ]
   },
   {
     "langId": "gleam",
@@ -5459,7 +11408,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Keeps the items that pass a test, retaining their relative order and any repeated matches.",
-    "keywords": []
+    "keywords": [
+      "gleam/list"
+    ]
   },
   {
     "langId": "gleam",
@@ -5470,7 +11421,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Looks up the first item while giving the caller a way to handle a list with no items.",
-    "keywords": []
+    "keywords": [
+      "gleam/list"
+    ]
   },
   {
     "langId": "gleam",
@@ -5481,7 +11434,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Builds a list in the opposite order so the last item becomes the first item.",
-    "keywords": []
+    "keywords": [
+      "gleam/list"
+    ]
   },
   {
     "langId": "gleam",
@@ -5492,7 +11447,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Visits items from the front and carries an updated value from each step into the next one.",
-    "keywords": []
+    "keywords": [
+      "gleam/list",
+      "list",
+      "initial",
+      "callback"
+    ]
   },
   {
     "langId": "gleam",
@@ -5503,7 +11463,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "beginner",
     "summary": "Takes the value from a successful result or uses a fallback when a call returned an error.",
-    "keywords": []
+    "keywords": [
+      "gleam/result"
+    ]
   },
   {
     "langId": "gleam",
@@ -5514,7 +11476,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "intermediate",
     "summary": "Transforms the value inside Ok while letting an Error continue through the same calculation.",
-    "keywords": []
+    "keywords": [
+      "gleam/result"
+    ]
   },
   {
     "langId": "go",
@@ -5528,7 +11492,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "stdout"
+      "stdout",
+      "fmt",
+      "a"
     ]
   },
   {
@@ -5543,7 +11509,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "format",
       "string",
-      "text"
+      "text",
+      "fmt",
+      "a"
     ]
   },
   {
@@ -5558,7 +11526,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "format",
       "write",
-      "stream"
+      "stream",
+      "fmt",
+      "w",
+      "a"
     ]
   },
   {
@@ -5573,7 +11544,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "read",
       "scan",
-      "input"
+      "input",
+      "bufio",
+      "r"
     ]
   },
   {
@@ -5588,7 +11561,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "strings",
+      "s"
     ]
   },
   {
@@ -5603,7 +11578,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "separator",
-      "slice"
+      "slice",
+      "strings",
+      "s",
+      "sep"
     ]
   },
   {
@@ -5618,7 +11596,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "slice"
+      "slice",
+      "strings",
+      "elems",
+      "sep"
     ]
   },
   {
@@ -5633,7 +11614,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "string"
+      "string",
+      "strings",
+      "s",
+      "old",
+      "new"
     ]
   },
   {
@@ -5648,7 +11633,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "contains",
       "search",
-      "string"
+      "string",
+      "strings",
+      "s",
+      "substr"
     ]
   },
   {
@@ -5663,7 +11651,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "uppercase",
       "case",
-      "string"
+      "string",
+      "strings",
+      "s"
     ]
   },
   {
@@ -5678,7 +11668,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "append",
       "slice",
-      "add"
+      "add",
+      "builtin",
+      "s",
+      "x"
     ]
   },
   {
@@ -5693,7 +11686,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "allocate",
       "slice",
-      "map"
+      "map",
+      "builtin",
+      "size"
     ]
   },
   {
@@ -5708,7 +11703,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "size"
+      "size",
+      "builtin",
+      "x"
     ]
   },
   {
@@ -5723,7 +11720,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "copy",
       "slice",
-      "duplicate"
+      "duplicate",
+      "builtin",
+      "dst",
+      "src"
     ]
   },
   {
@@ -5738,7 +11738,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "delete",
       "map",
-      "remove"
+      "remove",
+      "builtin",
+      "m",
+      "key"
     ]
   },
   {
@@ -5753,7 +11756,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "slice"
+      "slice",
+      "slices",
+      "x"
     ]
   },
   {
@@ -5768,7 +11773,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "contains",
       "search",
-      "slice"
+      "slice",
+      "slices",
+      "x",
+      "v"
     ]
   },
   {
@@ -5783,7 +11791,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "integer",
-      "convert"
+      "convert",
+      "strconv",
+      "s"
     ]
   },
   {
@@ -5798,7 +11808,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "convert",
       "string",
-      "number"
+      "number",
+      "strconv",
+      "i"
     ]
   },
   {
@@ -5813,7 +11825,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "bytes"
+      "bytes",
+      "os",
+      "name"
     ]
   },
   {
@@ -5828,7 +11842,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "write",
-      "bytes"
+      "bytes",
+      "os",
+      "name",
+      "data",
+      "perm"
     ]
   },
   {
@@ -5843,7 +11861,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "decode",
-      "parse"
+      "parse",
+      "encoding/json",
+      "data",
+      "v"
     ]
   },
   {
@@ -5858,7 +11879,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "error",
       "compare",
-      "sentinel"
+      "sentinel",
+      "errors",
+      "err",
+      "target"
     ]
   },
   {
@@ -6049,7 +12073,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "newline"
+      "newline",
+      "Prelude",
+      "string"
     ]
   },
   {
@@ -6064,7 +12090,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "input",
       "read",
-      "stdin"
+      "stdin",
+      "Prelude"
     ]
   },
   {
@@ -6079,7 +12106,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "words",
-      "text"
+      "text",
+      "Prelude",
+      "string"
     ]
   },
   {
@@ -6094,7 +12123,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "words",
-      "text"
+      "text",
+      "Prelude"
     ]
   },
   {
@@ -6109,7 +12139,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "count",
       "size",
-      "list"
+      "list",
+      "Prelude"
     ]
   },
   {
@@ -6124,7 +12155,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "transform",
       "apply",
-      "list"
+      "list",
+      "Prelude",
+      "function"
     ]
   },
   {
@@ -6139,7 +12172,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "select",
-      "predicate"
+      "predicate",
+      "Prelude",
+      "list"
     ]
   },
   {
@@ -6154,7 +12189,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reduce",
       "fold",
-      "accumulator"
+      "accumulator",
+      "Prelude",
+      "function",
+      "initial",
+      "list"
     ]
   },
   {
@@ -6169,7 +12208,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sum",
       "total",
-      "numbers"
+      "numbers",
+      "Prelude"
     ]
   },
   {
@@ -6184,7 +12224,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "convert",
-      "input"
+      "input",
+      "Prelude",
+      "string"
     ]
   },
   {
@@ -6199,7 +12241,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "show",
       "convert",
-      "display"
+      "display",
+      "Prelude",
+      "value"
     ]
   },
   {
@@ -6214,7 +12258,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reverse",
       "order",
-      "list"
+      "list",
+      "Prelude"
     ]
   },
   {
@@ -6229,7 +12274,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "take",
       "prefix",
-      "limit"
+      "limit",
+      "Prelude",
+      "count",
+      "list"
     ]
   },
   {
@@ -6244,7 +12292,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "drop",
       "suffix",
-      "remove"
+      "remove",
+      "Prelude",
+      "count",
+      "list"
     ]
   },
   {
@@ -6259,7 +12310,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "contains",
       "membership",
-      "boolean"
+      "boolean",
+      "Prelude",
+      "value",
+      "list"
     ]
   },
   {
@@ -6274,7 +12328,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "optional",
       "maybe",
-      "nothing"
+      "nothing",
+      "Prelude",
+      "nothingValue",
+      "justFunction"
     ]
   },
   {
@@ -6289,7 +12346,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "console"
+      "console",
+      "java.io.PrintStream",
+      "x"
     ]
   },
   {
@@ -6305,7 +12364,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "input",
       "line",
-      "scanner"
+      "scanner",
+      "java.util.Scanner"
     ]
   },
   {
@@ -6320,7 +12380,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "java.lang.String"
     ]
   },
   {
@@ -6335,7 +12396,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "separator",
-      "array"
+      "array",
+      "java.lang.String",
+      "regex"
     ]
   },
   {
@@ -6350,7 +12413,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "string"
+      "string",
+      "java.lang.String",
+      "target",
+      "replacement"
     ]
   },
   {
@@ -6365,7 +12431,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "substring",
       "slice",
-      "string"
+      "string",
+      "java.lang.String",
+      "beginIndex"
     ]
   },
   {
@@ -6380,7 +12448,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "format",
       "string",
-      "text"
+      "text",
+      "java.lang.String",
+      "args"
     ]
   },
   {
@@ -6395,7 +12465,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "list",
       "immutable",
-      "create"
+      "create",
+      "java.util.List",
+      "elements"
     ]
   },
   {
@@ -6410,7 +12482,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "list",
       "add",
-      "append"
+      "append",
+      "java.util.ArrayList",
+      "e"
     ]
   },
   {
@@ -6425,7 +12499,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "stream"
+      "stream",
+      "java.util.stream.Stream",
+      "mapper"
     ]
   },
   {
@@ -6440,7 +12516,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "keep",
-      "stream"
+      "stream",
+      "java.util.stream.Stream",
+      "predicate"
     ]
   },
   {
@@ -6455,7 +12533,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "collect",
       "list",
-      "stream"
+      "stream",
+      "java.util.stream.Stream"
     ]
   },
   {
@@ -6470,7 +12549,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "list"
+      "list",
+      "java.util.Collections"
     ]
   },
   {
@@ -6485,7 +12565,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "lookup",
-      "default"
+      "default",
+      "java.util.Map",
+      "key",
+      "defaultValue"
     ]
   },
   {
@@ -6500,7 +12583,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "optional",
       "default",
-      "absent"
+      "absent",
+      "java.util.Optional",
+      "other"
     ]
   },
   {
@@ -6515,7 +12600,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "integer",
-      "convert"
+      "convert",
+      "java.lang.Integer",
+      "s"
     ]
   },
   {
@@ -6530,7 +12617,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "max",
       "larger",
-      "math"
+      "math",
+      "java.lang.Math",
+      "a",
+      "b"
     ]
   },
   {
@@ -6545,7 +12635,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "min",
       "smaller",
-      "math"
+      "math",
+      "java.lang.Math",
+      "a",
+      "b"
     ]
   },
   {
@@ -6560,7 +12653,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "absolute",
       "magnitude",
-      "math"
+      "math",
+      "java.lang.Math",
+      "a"
     ]
   },
   {
@@ -6575,7 +12670,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "string"
+      "string",
+      "java.nio.file.Files",
+      "path"
     ]
   },
   {
@@ -6590,7 +12687,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "null",
       "validate",
-      "require"
+      "require",
+      "java.util.Objects",
+      "obj"
     ]
   },
   {
@@ -6605,7 +12704,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "array",
       "print",
-      "string"
+      "string",
+      "java.util.Arrays",
+      "a"
     ]
   },
   {
@@ -6694,7 +12795,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Carries a running result from one item to the next until the array has been processed.",
-    "keywords": []
+    "keywords": [
+      "combine",
+      "initialValue"
+    ]
   },
   {
     "langId": "javascript",
@@ -6716,7 +12820,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Reorders an array in place, using a comparison function when you need a particular order.",
-    "keywords": []
+    "keywords": [
+      "compareFn"
+    ]
   },
   {
     "langId": "javascript",
@@ -6793,7 +12899,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Reads the integer at the beginning of a string using the number base you specify.",
-    "keywords": []
+    "keywords": [
+      "string",
+      "radix"
+    ]
   },
   {
     "langId": "javascript",
@@ -6826,7 +12935,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "async",
     "level": "intermediate",
     "summary": "Requests a resource by URL and gives you a response whose body you can read separately.",
-    "keywords": []
+    "keywords": [
+      "resource",
+      "options"
+    ]
   },
   {
     "langId": "javascript",
@@ -6837,7 +12949,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "async",
     "level": "beginner",
     "summary": "Schedules a function to run once after the requested delay when the event loop can run it.",
-    "keywords": []
+    "keywords": [
+      "callback",
+      "delay"
+    ]
   },
   {
     "langId": "javascript",
@@ -6862,7 +12977,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "println",
       "print",
-      "output"
+      "output",
+      "Base",
+      "xs"
     ]
   },
   {
@@ -6877,7 +12994,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "readline",
       "input",
-      "stdin"
+      "stdin",
+      "Base",
+      "io"
     ]
   },
   {
@@ -6892,7 +13011,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "strip",
       "trim",
-      "whitespace"
+      "whitespace",
+      "Base",
+      "s",
+      "chars"
     ]
   },
   {
@@ -6907,7 +13029,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "uppercase",
       "case",
-      "string"
+      "string",
+      "Base",
+      "s"
     ]
   },
   {
@@ -6922,7 +13046,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "delimiter",
-      "vector"
+      "vector",
+      "Base",
+      "str",
+      "dlm",
+      "keepempty"
     ]
   },
   {
@@ -6937,7 +13065,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "string"
+      "string",
+      "Base",
+      "iterator",
+      "delim"
     ]
   },
   {
@@ -6952,7 +13083,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "collection"
+      "collection",
+      "Base",
+      "a"
     ]
   },
   {
@@ -6967,7 +13100,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "push",
       "append",
-      "vector"
+      "vector",
+      "Base",
+      "collection",
+      "items"
     ]
   },
   {
@@ -6982,7 +13118,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "collection"
+      "collection",
+      "Base",
+      "f"
     ]
   },
   {
@@ -6997,7 +13135,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "select",
-      "predicate"
+      "predicate",
+      "Base",
+      "f",
+      "collection"
     ]
   },
   {
@@ -7012,7 +13153,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "vector"
+      "vector",
+      "Base",
+      "v",
+      "by",
+      "rev"
     ]
   },
   {
@@ -7027,7 +13172,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sum",
       "total",
-      "numeric"
+      "numeric",
+      "Base",
+      "itr",
+      "init"
     ]
   },
   {
@@ -7042,7 +13190,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "mean",
       "average",
-      "statistics"
+      "statistics",
+      "Statistics",
+      "A",
+      "dims"
     ]
   },
   {
@@ -7057,7 +13208,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "round",
       "integer",
-      "number"
+      "number",
+      "Base",
+      "T",
+      "x",
+      "digits"
     ]
   },
   {
@@ -7072,7 +13227,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "ifelse",
       "condition",
-      "broadcast"
+      "broadcast",
+      "Base",
+      "x",
+      "y"
     ]
   },
   {
@@ -7087,7 +13245,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "readlines",
       "file",
-      "read"
+      "read",
+      "Base",
+      "filename",
+      "keep"
     ]
   },
   {
@@ -7102,7 +13263,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "println",
       "output",
-      "print"
+      "print",
+      "kotlin.io",
+      "message"
     ]
   },
   {
@@ -7117,7 +13280,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "readln",
       "input",
-      "stdin"
+      "stdin",
+      "kotlin.io"
     ]
   },
   {
@@ -7132,7 +13296,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "kotlin.text"
     ]
   },
   {
@@ -7147,7 +13312,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "lowercase",
       "case",
-      "string"
+      "string",
+      "kotlin.text"
     ]
   },
   {
@@ -7162,7 +13328,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "list",
-      "separator"
+      "separator",
+      "kotlin.text",
+      "delimiters",
+      "ignoreCase",
+      "limit"
     ]
   },
   {
@@ -7177,7 +13347,13 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "string",
-      "separator"
+      "separator",
+      "kotlin.collections",
+      "prefix",
+      "postfix",
+      "limit",
+      "truncated",
+      "transform"
     ]
   },
   {
@@ -7192,7 +13368,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "string"
+      "string",
+      "kotlin.text",
+      "oldValue",
+      "newValue",
+      "ignoreCase"
     ]
   },
   {
@@ -7207,7 +13387,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "characters",
-      "size"
+      "size",
+      "kotlin.text"
     ]
   },
   {
@@ -7222,7 +13403,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "list",
       "add",
-      "mutable"
+      "mutable",
+      "kotlin.collections",
+      "element"
     ]
   },
   {
@@ -7237,7 +13420,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "size",
       "count",
-      "length"
+      "length",
+      "kotlin.collections"
     ]
   },
   {
@@ -7252,7 +13436,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "lambda"
+      "lambda",
+      "kotlin.collections"
     ]
   },
   {
@@ -7267,7 +13452,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "where",
-      "predicate"
+      "predicate",
+      "kotlin.collections"
     ]
   },
   {
@@ -7282,7 +13468,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "sorted"
+      "sorted",
+      "kotlin.collections"
     ]
   },
   {
@@ -7297,7 +13484,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reduce",
       "aggregate",
-      "fold"
+      "fold",
+      "kotlin.collections",
+      "initial",
+      "operation"
     ]
   },
   {
@@ -7312,7 +13502,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "to-int",
       "parse",
-      "convert"
+      "convert",
+      "kotlin.text"
     ]
   },
   {
@@ -7327,7 +13518,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "to-double",
       "parse",
-      "decimal"
+      "decimal",
+      "kotlin.text"
     ]
   },
   {
@@ -7342,7 +13534,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "absolute",
       "magnitude",
-      "math"
+      "math",
+      "kotlin.math",
+      "x"
     ]
   },
   {
@@ -7357,7 +13551,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "filesystem"
+      "filesystem",
+      "kotlin.io",
+      "charset"
     ]
   },
   {
@@ -7372,7 +13568,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "write",
-      "save"
+      "save",
+      "kotlin.io",
+      "text",
+      "charset"
     ]
   },
   {
@@ -7387,7 +13586,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "async",
       "delay",
-      "coroutine"
+      "coroutine",
+      "kotlinx.coroutines",
+      "timeMillis"
     ]
   },
   {
@@ -7402,7 +13603,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "display"
+      "display",
+      "base",
+      "values"
     ]
   },
   {
@@ -7417,7 +13620,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "io.write",
       "output",
-      "no-newline"
+      "no-newline",
+      "io",
+      "value"
     ]
   },
   {
@@ -7432,7 +13637,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "input",
       "stdin",
-      "read"
+      "read",
+      "io",
+      "format"
     ]
   },
   {
@@ -7462,7 +13669,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "gmatch",
       "iterate",
-      "pattern"
+      "pattern",
+      "string",
+      "subject"
     ]
   },
   {
@@ -7477,7 +13686,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "match",
       "search",
-      "pattern"
+      "pattern",
+      "string",
+      "subject"
     ]
   },
   {
@@ -7492,7 +13703,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "insert",
       "append",
-      "table"
+      "table",
+      "value"
     ]
   },
   {
@@ -7507,7 +13719,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "size"
+      "size",
+      "table"
     ]
   },
   {
@@ -7522,7 +13735,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "remove",
       "delete",
-      "table"
+      "table",
+      "index"
     ]
   },
   {
@@ -7537,7 +13751,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "table"
+      "table",
+      "function"
     ]
   },
   {
@@ -7582,7 +13797,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "tonumber",
       "parse",
-      "convert"
+      "convert",
+      "math",
+      "e",
+      "base"
     ]
   },
   {
@@ -7597,7 +13815,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "tostring",
       "convert",
-      "string"
+      "string",
+      "base",
+      "e"
     ]
   },
   {
@@ -7612,7 +13832,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "random",
       "dice",
-      "number"
+      "number",
+      "math",
+      "m",
+      "n"
     ]
   },
   {
@@ -7627,7 +13850,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "abs",
       "absolute",
-      "magnitude"
+      "magnitude",
+      "math",
+      "x"
     ]
   },
   {
@@ -7643,7 +13868,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "file",
       "open",
       "read",
-      "filesystem"
+      "filesystem",
+      "io",
+      "filename",
+      "mode"
     ]
   },
   {
@@ -7658,7 +13886,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "write",
       "save",
-      "file"
+      "file",
+      "io",
+      "value"
     ]
   },
   {
@@ -7673,7 +13903,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "serialize"
+      "serialize",
+      "cjson",
+      "value"
     ]
   },
   {
@@ -7688,7 +13920,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "decode",
-      "parse"
+      "parse",
+      "cjson"
     ]
   },
   {
@@ -7703,7 +13936,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "for",
       "loop",
-      "iterate"
+      "iterate",
+      "base"
     ]
   },
   {
@@ -7718,7 +13952,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "while",
       "loop",
-      "condition"
+      "condition",
+      "base"
     ]
   },
   {
@@ -7733,7 +13968,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "if",
       "else",
-      "condition"
+      "condition",
+      "base"
     ]
   },
   {
@@ -7748,7 +13984,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "ipairs",
       "iterate",
-      "table"
+      "table",
+      "base"
     ]
   },
   {
@@ -7763,7 +14000,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "pairs",
       "iterate",
-      "dictionary"
+      "dictionary",
+      "base",
+      "table"
     ]
   },
   {
@@ -7779,7 +14018,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "print",
       "display",
       "console",
-      "output"
+      "output",
+      "MATLAB",
+      "X"
     ]
   },
   {
@@ -7795,7 +14036,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "format",
       "printf",
       "decimal",
-      "print"
+      "print",
+      "MATLAB",
+      "formatSpec",
+      "A1, ..., An"
     ]
   },
   {
@@ -7811,7 +14055,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "trim",
       "strip",
       "whitespace",
-      "clean"
+      "clean",
+      "MATLAB",
+      "str"
     ]
   },
   {
@@ -7827,7 +14073,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "tokenize",
       "csv",
       "delimiter",
-      "parse"
+      "parse",
+      "MATLAB",
+      "str"
     ]
   },
   {
@@ -7843,7 +14091,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "concat",
       "combine",
       "glue",
-      "separator"
+      "separator",
+      "MATLAB",
+      "str",
+      "delimiter"
     ]
   },
   {
@@ -7860,7 +14111,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "convert",
       "number",
       "double",
-      "nan"
+      "nan",
+      "MATLAB",
+      "str"
     ]
   },
   {
@@ -7876,7 +14129,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "range",
       "grid",
       "vector",
-      "samples"
+      "samples",
+      "MATLAB",
+      "x1",
+      "x2",
+      "n"
     ]
   },
   {
@@ -7892,7 +14149,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "allocate",
       "preallocate",
       "matrix",
-      "init"
+      "init",
+      "MATLAB",
+      "sz1, ..., szN"
     ]
   },
   {
@@ -7908,7 +14167,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "shape",
       "dimensions",
       "rows",
-      "columns"
+      "columns",
+      "MATLAB",
+      "A",
+      "dim"
     ]
   },
   {
@@ -7924,7 +14186,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "shape",
       "matrix",
       "column-major",
-      "dimensions"
+      "dimensions",
+      "MATLAB",
+      "A",
+      "sz1, ..., szN"
     ]
   },
   {
@@ -7940,7 +14205,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "total",
       "add",
       "aggregate",
-      "reduce"
+      "reduce",
+      "MATLAB",
+      "A",
+      "dim"
     ]
   },
   {
@@ -7956,7 +14224,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "average",
       "statistics",
       "omitnan",
-      "nan"
+      "nan",
+      "MATLAB",
+      "A",
+      "nanflag"
     ]
   },
   {
@@ -7972,7 +14243,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "decimal",
       "precision",
       "integer",
-      "math"
+      "math",
+      "MATLAB",
+      "X",
+      "N"
     ]
   },
   {
@@ -7989,7 +14263,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "index",
       "mask",
       "search",
-      "where"
+      "where",
+      "MATLAB",
+      "X",
+      "n"
     ]
   },
   {
@@ -8005,7 +14282,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "file",
       "read",
       "text",
-      "io"
+      "io",
+      "MATLAB",
+      "filename"
     ]
   },
   {
@@ -8017,7 +14296,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes one or more values to standard output with a separator between them.",
-    "keywords": []
+    "keywords": [
+      "builtins"
+    ]
   },
   {
     "langId": "mojo",
@@ -8028,7 +14309,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "beginner",
     "summary": "Describes a sequence of integer positions that stops before the end bound.",
-    "keywords": []
+    "keywords": [
+      "builtins",
+      "start",
+      "end",
+      "step"
+    ]
   },
   {
     "langId": "mojo",
@@ -8039,7 +14325,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Asks a sized value for its length, such as the number of elements in a list.",
-    "keywords": []
+    "keywords": [
+      "builtins"
+    ]
   },
   {
     "langId": "mojo",
@@ -8050,7 +14338,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "intermediate",
     "summary": "Visits a reversible range in the opposite order, starting with its final element.",
-    "keywords": []
+    "keywords": [
+      "builtins"
+    ]
   },
   {
     "langId": "mojo",
@@ -8061,7 +14351,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Adds one element at the end of a list and increases its length by one.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "mojo",
@@ -8072,7 +14364,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Removes the final element from a list and returns it for immediate use.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "mojo",
@@ -8083,7 +14377,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Removes all list elements so the same list can collect a fresh batch.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "mojo",
@@ -8094,7 +14390,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Counts entries equal to a given value, including matches at separate positions.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "mojo",
@@ -8105,7 +14403,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Reorders the elements of a list in place so the last one becomes the first.",
-    "keywords": []
+    "keywords": [
+      "List"
+    ]
   },
   {
     "langId": "mojo",
@@ -8116,7 +14416,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Counts the UTF-8 bytes occupied by the text, useful when sizing a byte buffer.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "mojo",
@@ -8127,7 +14429,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Counts Unicode code points in UTF-8 text, including any separate combining marks.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "mojo",
@@ -8138,7 +14442,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Finds the part of a string remaining after ASCII whitespace at either edge is skipped.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "mojo",
@@ -8149,7 +14455,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Builds an uppercase version of a string for a label or heading.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "mojo",
@@ -8160,7 +14468,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Copies the text and substitutes a new substring at each matching occurrence.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "mojo",
@@ -8171,7 +14481,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Checks whether the beginning of a string matches the supplied prefix.",
-    "keywords": []
+    "keywords": [
+      "String"
+    ]
   },
   {
     "langId": "nim",
@@ -8182,7 +14494,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes its arguments together on a line and advances to the next line.",
-    "keywords": []
+    "keywords": [
+      "system"
+    ]
   },
   {
     "langId": "nim",
@@ -8193,7 +14507,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Removes whitespace from the two ends of a string while preserving spaces inside it.",
-    "keywords": []
+    "keywords": [
+      "std/strutils"
+    ]
   },
   {
     "langId": "nim",
@@ -8204,7 +14520,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Breaks text into fields each time it encounters the chosen separator.",
-    "keywords": []
+    "keywords": [
+      "std/strutils",
+      "sep"
+    ]
   },
   {
     "langId": "nim",
@@ -8215,7 +14534,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Builds a single string by placing the same separator between adjacent pieces.",
-    "keywords": []
+    "keywords": [
+      "std/strutils"
+    ]
   },
   {
     "langId": "nim",
@@ -8226,7 +14547,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Converts uppercase ASCII letters in text to their lowercase forms.",
-    "keywords": []
+    "keywords": [
+      "std/strutils"
+    ]
   },
   {
     "langId": "nim",
@@ -8237,7 +14560,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Builds a copy of the text with each occurrence of a substring replaced.",
-    "keywords": []
+    "keywords": [
+      "std/strutils"
+    ]
   },
   {
     "langId": "nim",
@@ -8248,7 +14573,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Reads a signed decimal integer from text so it can participate in arithmetic.",
-    "keywords": []
+    "keywords": [
+      "std/strutils"
+    ]
   },
   {
     "langId": "nim",
@@ -8259,7 +14586,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Counts the elements in a sequence, or the bytes in a Nim string.",
-    "keywords": []
+    "keywords": [
+      "system"
+    ]
   },
   {
     "langId": "nim",
@@ -8270,7 +14599,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Appends an element to a mutable sequence and grows its length by one.",
-    "keywords": []
+    "keywords": [
+      "system"
+    ]
   },
   {
     "langId": "nim",
@@ -8281,7 +14612,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Removes the last element of a mutable sequence and hands it back to the caller.",
-    "keywords": []
+    "keywords": [
+      "system"
+    ]
   },
   {
     "langId": "nim",
@@ -8292,7 +14625,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Keeps a value between two inclusive limits by returning the nearest limit if needed.",
-    "keywords": []
+    "keywords": [
+      "system",
+      "a",
+      "b"
+    ]
   },
   {
     "langId": "nim",
@@ -8303,7 +14640,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Finds the magnitude of a signed number when only the distance from zero matters.",
-    "keywords": []
+    "keywords": [
+      "system"
+    ]
   },
   {
     "langId": "nim",
@@ -8314,7 +14653,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Evaluates an expression once for each item and collects the results in order.",
-    "keywords": []
+    "keywords": [
+      "std/sequtils"
+    ]
   },
   {
     "langId": "nim",
@@ -8325,7 +14666,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Keeps the items for which an expression is true, preserving their original order.",
-    "keywords": []
+    "keywords": [
+      "std/sequtils"
+    ]
   },
   {
     "langId": "nim",
@@ -8336,7 +14679,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Copies items into a sequence and arranges them in ascending order by default.",
-    "keywords": []
+    "keywords": [
+      "std/algorithm"
+    ]
   },
   {
     "langId": "objective-c",
@@ -8351,7 +14696,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "nslog",
       "output",
       "console",
-      "log"
+      "log",
+      "Foundation",
+      "format"
     ]
   },
   {
@@ -8367,7 +14714,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "input",
       "stdin",
-      "fgets"
+      "fgets",
+      "Foundation"
     ]
   },
   {
@@ -8383,7 +14731,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "trim",
       "whitespace",
       "clean",
-      "NSCharacterSet"
+      "NSCharacterSet",
+      "Foundation",
+      "set"
     ]
   },
   {
@@ -8399,7 +14749,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "split",
       "explode",
       "array",
-      "NSArray"
+      "NSArray",
+      "Foundation",
+      "separator"
     ]
   },
   {
@@ -8415,7 +14767,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "join",
       "combine",
       "array",
-      "NSArray"
+      "NSArray",
+      "Foundation",
+      "separator"
     ]
   },
   {
@@ -8431,7 +14785,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "count",
       "size",
       "length",
-      "NSArray"
+      "NSArray",
+      "Foundation"
     ]
   },
   {
@@ -8447,7 +14802,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "add",
       "append",
       "push",
-      "NSMutableArray"
+      "NSMutableArray",
+      "Foundation",
+      "object"
     ]
   },
   {
@@ -8462,7 +14819,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "NSJSONSerialization"
+      "NSJSONSerialization",
+      "Foundation"
     ]
   },
   {
@@ -8478,7 +14836,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "json",
       "decode",
       "parse",
-      "NSJSONSerialization"
+      "NSJSONSerialization",
+      "Foundation"
     ]
   },
   {
@@ -8493,7 +14852,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "if",
       "else",
-      "condition"
+      "condition",
+      "Foundation"
     ]
   },
   {
@@ -8509,7 +14869,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "for",
       "loop",
       "enumerate",
-      "foreach"
+      "foreach",
+      "Foundation"
     ]
   },
   {
@@ -8524,7 +14885,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "while",
       "loop",
-      "condition"
+      "condition",
+      "Foundation"
     ]
   },
   {
@@ -8540,7 +14902,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "format",
       "interpolate",
       "template",
-      "nsstring"
+      "nsstring",
+      "Foundation",
+      "..."
     ]
   },
   {
@@ -8556,7 +14920,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "replace",
       "substitute",
       "text",
-      "string"
+      "string",
+      "Foundation",
+      "target",
+      "replacement"
     ]
   },
   {
@@ -8572,7 +14939,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "capitalize",
       "title case",
       "uppercase",
-      "name"
+      "name",
+      "Foundation"
     ]
   },
   {
@@ -8589,7 +14957,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "map",
       "lookup",
       "get",
-      "key"
+      "key",
+      "Foundation",
+      "aKey"
     ]
   },
   {
@@ -8604,7 +14974,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "newline"
+      "newline",
+      "Stdlib",
+      "s"
     ]
   },
   {
@@ -8619,7 +14991,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "input",
       "read",
-      "stdin"
+      "stdin",
+      "Stdlib"
     ]
   },
   {
@@ -8634,7 +15007,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "String",
+      "s"
     ]
   },
   {
@@ -8649,7 +15024,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "uppercase",
       "ascii",
-      "case"
+      "case",
+      "String",
+      "s"
     ]
   },
   {
@@ -8664,7 +15041,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "separator",
-      "words"
+      "words",
+      "String",
+      "sep",
+      "s"
     ]
   },
   {
@@ -8679,7 +15059,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "list"
+      "list",
+      "List",
+      "f",
+      "l"
     ]
   },
   {
@@ -8694,7 +15077,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "select",
-      "predicate"
+      "predicate",
+      "List",
+      "f",
+      "l"
     ]
   },
   {
@@ -8709,7 +15095,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "fold",
       "reduce",
-      "accumulator"
+      "accumulator",
+      "List",
+      "f",
+      "init",
+      "l"
     ]
   },
   {
@@ -8724,7 +15114,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "size"
+      "size",
+      "List",
+      "l"
     ]
   },
   {
@@ -8739,7 +15131,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "compare"
+      "compare",
+      "List",
+      "cmp",
+      "l"
     ]
   },
   {
@@ -8754,7 +15149,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reverse",
       "order",
-      "list"
+      "list",
+      "List",
+      "l"
     ]
   },
   {
@@ -8769,7 +15166,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "append",
       "combine",
-      "list"
+      "list",
+      "List",
+      "l1",
+      "l2"
     ]
   },
   {
@@ -8784,7 +15184,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "parse",
       "integer",
-      "convert"
+      "convert",
+      "Stdlib",
+      "s"
     ]
   },
   {
@@ -8799,7 +15201,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "hash",
       "table",
-      "lookup"
+      "lookup",
+      "Hashtbl",
+      "tbl",
+      "key"
     ]
   },
   {
@@ -8814,7 +15219,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "write",
-      "channel"
+      "channel",
+      "Stdlib",
+      "name"
     ]
   },
   {
@@ -8829,7 +15236,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "thread",
       "concurrent",
-      "async"
+      "async",
+      "Threads",
+      "f",
+      "x"
     ]
   },
   {
@@ -8845,7 +15255,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "print",
       "console",
       "output",
-      "stdout"
+      "stdout",
+      "System",
+      "F",
+      "Val1, Val2, ..."
     ]
   },
   {
@@ -8861,7 +15274,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "size",
       "count",
       "string",
-      "array"
+      "array",
+      "System",
+      "S"
     ]
   },
   {
@@ -8877,7 +15292,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "allocate",
       "resize",
       "dynamic",
-      "array"
+      "array",
+      "System",
+      "A",
+      "NewLen"
     ]
   },
   {
@@ -8893,7 +15311,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "upper-bound",
       "index",
       "loop",
-      "array"
+      "array",
+      "System",
+      "Arg"
     ]
   },
   {
@@ -8909,7 +15329,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "substring",
       "slice",
       "extract",
-      "text"
+      "text",
+      "System",
+      "S",
+      "Index",
+      "Count"
     ]
   },
   {
@@ -8925,7 +15349,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "find",
       "indexof",
       "search",
-      "substring"
+      "substring",
+      "System",
+      "SubStr",
+      "S"
     ]
   },
   {
@@ -8941,7 +15368,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "strip",
       "whitespace",
       "clean",
-      "spaces"
+      "spaces",
+      "SysUtils",
+      "S"
     ]
   },
   {
@@ -8957,7 +15386,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "upper",
       "case",
       "normalize",
-      "text"
+      "text",
+      "SysUtils",
+      "S"
     ]
   },
   {
@@ -8973,7 +15404,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "sprintf",
       "interpolate",
       "template",
-      "string"
+      "string",
+      "SysUtils",
+      "Fmt",
+      "Args"
     ]
   },
   {
@@ -8989,7 +15423,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "parse",
       "integer",
       "convert",
-      "atoi"
+      "atoi",
+      "SysUtils",
+      "S"
     ]
   },
   {
@@ -9005,7 +15441,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "tostring",
       "convert",
       "string",
-      "concat"
+      "concat",
+      "SysUtils",
+      "Value"
     ]
   },
   {
@@ -9021,7 +15459,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "absolute",
       "magnitude",
       "distance",
-      "math"
+      "math",
+      "System",
+      "X"
     ]
   },
   {
@@ -9037,7 +15477,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "rounding",
       "integer",
       "bankers-rounding",
-      "math"
+      "math",
+      "System",
+      "D"
     ]
   },
   {
@@ -9053,7 +15495,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "increment",
       "counter",
       "step",
-      "loop"
+      "loop",
+      "System",
+      "X",
+      "N"
     ]
   },
   {
@@ -9070,7 +15515,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "write",
       "textfile",
-      "io"
+      "io",
+      "System",
+      "F",
+      "FileName"
     ]
   },
   {
@@ -9085,7 +15533,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "display"
+      "display",
+      "Core",
+      "EXPR"
     ]
   },
   {
@@ -9100,7 +15550,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "say",
       "print",
-      "output"
+      "output",
+      "Feature::Say (or Core in 5.012+)",
+      "EXPR"
     ]
   },
   {
@@ -9115,7 +15567,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "read",
       "input",
-      "stdin"
+      "stdin",
+      "Core"
     ]
   },
   {
@@ -9130,7 +15583,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "chomp",
       "trim",
-      "newline"
+      "newline",
+      "Core",
+      "VARIABLE"
     ]
   },
   {
@@ -9145,7 +15600,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "explode",
-      "array"
+      "array",
+      "Core",
+      "PATTERN"
     ]
   },
   {
@@ -9160,7 +15617,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "array"
+      "array",
+      "Core",
+      "EXPR"
     ]
   },
   {
@@ -9175,7 +15634,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "substr",
       "substring",
-      "slice"
+      "slice",
+      "Core",
+      "EXPR",
+      "OFFSET",
+      "LENGTH"
     ]
   },
   {
@@ -9190,7 +15653,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "strlen",
-      "characters"
+      "characters",
+      "Core",
+      "EXPR"
     ]
   },
   {
@@ -9205,7 +15670,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "push",
       "append",
-      "array"
+      "array",
+      "Core",
+      "ARRAY",
+      "LIST"
     ]
   },
   {
@@ -9220,7 +15688,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "pop",
       "stack",
-      "array"
+      "array",
+      "Core",
+      "ARRAY"
     ]
   },
   {
@@ -9235,7 +15705,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "shift",
       "queue",
-      "array"
+      "array",
+      "Core",
+      "ARRAY"
     ]
   },
   {
@@ -9250,7 +15722,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "unshift",
       "prepend",
-      "array"
+      "array",
+      "Core",
+      "ARRAY",
+      "LIST"
     ]
   },
   {
@@ -9265,7 +15740,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "array"
+      "array",
+      "Core",
+      "SUBNAME"
     ]
   },
   {
@@ -9280,7 +15757,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "scalar",
       "context",
-      "count"
+      "count",
+      "Core",
+      "EXPR"
     ]
   },
   {
@@ -9295,7 +15774,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "match",
       "regex",
-      "pattern"
+      "pattern",
+      "Core"
     ]
   },
   {
@@ -9311,7 +15791,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "file",
       "open",
       "read",
-      "slurp"
+      "slurp",
+      "Core"
     ]
   },
   {
@@ -9326,7 +15807,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "write",
-      "print"
+      "print",
+      "Core"
     ]
   },
   {
@@ -9341,7 +15823,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "open",
       "file",
-      "handle"
+      "handle",
+      "Core",
+      "FILEHANDLE",
+      "EXPR"
     ]
   },
   {
@@ -9356,7 +15841,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "serialize"
+      "serialize",
+      "JSON::XS or Cpanel::JSON:: XS",
+      "data"
     ]
   },
   {
@@ -9371,7 +15858,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "decode",
-      "parse"
+      "parse",
+      "JSON::XS or Cpanel::JSON::XS"
     ]
   },
   {
@@ -9386,7 +15874,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "while",
       "loop",
-      "condition"
+      "condition",
+      "Core"
     ]
   },
   {
@@ -9401,7 +15890,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "for",
       "loop",
-      "iterate"
+      "iterate",
+      "Core"
     ]
   },
   {
@@ -9416,7 +15906,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "if",
       "else",
-      "condition"
+      "condition",
+      "Core"
     ]
   },
   {
@@ -9431,7 +15922,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "hash",
       "dictionary",
-      "hash-access"
+      "hash-access",
+      "Core"
     ]
   },
   {
@@ -9446,7 +15938,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "echo",
       "output",
-      "print"
+      "print",
+      "Output",
+      "value"
     ]
   },
   {
@@ -9461,7 +15955,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print-r",
       "array",
-      "debug"
+      "debug",
+      "Variables",
+      "value",
+      "return"
     ]
   },
   {
@@ -9476,7 +15973,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "var-dump",
       "debug",
-      "type"
+      "type",
+      "Variables",
+      "value",
+      "values"
     ]
   },
   {
@@ -9491,7 +15991,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "read",
       "input",
-      "stdin"
+      "stdin",
+      "Input/Output",
+      "prompt"
     ]
   },
   {
@@ -9506,7 +16008,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "strlen",
       "length",
-      "characters"
+      "characters",
+      "Strings",
+      "string"
     ]
   },
   {
@@ -9521,7 +16025,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "Strings",
+      "string",
+      "characters"
     ]
   },
   {
@@ -9536,7 +16043,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "lowercase",
       "case",
-      "string"
+      "string",
+      "Strings"
     ]
   },
   {
@@ -9551,7 +16059,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "explode",
       "split",
-      "array"
+      "array",
+      "Strings",
+      "separator",
+      "string",
+      "limit"
     ]
   },
   {
@@ -9566,7 +16078,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "implode",
       "join",
-      "array"
+      "array",
+      "Strings",
+      "separator"
     ]
   },
   {
@@ -9581,7 +16095,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "string"
+      "string",
+      "Strings",
+      "search",
+      "subject"
     ]
   },
   {
@@ -9596,7 +16113,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "array",
       "push",
-      "append"
+      "append",
+      "Arrays",
+      "values"
     ]
   },
   {
@@ -9611,7 +16130,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "count",
       "size",
-      "length"
+      "length",
+      "Arrays",
+      "value",
+      "mode"
     ]
   },
   {
@@ -9626,7 +16148,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "callback"
+      "callback",
+      "Arrays",
+      "array"
     ]
   },
   {
@@ -9641,7 +16165,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "where",
-      "callback"
+      "callback",
+      "Arrays",
+      "array"
     ]
   },
   {
@@ -9656,7 +16182,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "array"
+      "array",
+      "Arrays"
     ]
   },
   {
@@ -9671,7 +16198,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reduce",
       "aggregate",
-      "fold"
+      "fold",
+      "Arrays",
+      "array",
+      "callback",
+      "initial"
     ]
   },
   {
@@ -9686,7 +16217,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "intval",
       "integer",
-      "convert"
+      "convert",
+      "Variable handling",
+      "value",
+      "base"
     ]
   },
   {
@@ -9701,7 +16235,13 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "filesystem"
+      "filesystem",
+      "Filesystem",
+      "filename",
+      "use_include_path",
+      "context",
+      "offset",
+      "length"
     ]
   },
   {
@@ -9716,7 +16256,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "serialize"
+      "serialize",
+      "JSON",
+      "value",
+      "flags",
+      "depth"
     ]
   },
   {
@@ -9731,7 +16275,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "decode",
-      "parse"
+      "parse",
+      "JSON",
+      "associative",
+      "depth",
+      "flags"
     ]
   },
   {
@@ -9746,7 +16294,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "write-host",
       "output",
-      "console"
+      "console",
+      "Microsoft.PowerShell.Utility",
+      "String"
     ]
   },
   {
@@ -9761,7 +16311,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "read-host",
       "input",
-      "stdin"
+      "stdin",
+      "Microsoft.PowerShell.Utility",
+      "Prompt"
     ]
   },
   {
@@ -9776,7 +16328,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9791,7 +16344,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "explode",
-      "array"
+      "array",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9806,7 +16360,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "array"
+      "array",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9821,7 +16376,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "count",
       "size",
-      "length"
+      "length",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9836,7 +16392,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "push",
       "append",
-      "array"
+      "array",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9851,7 +16408,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "array"
+      "array",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9866,7 +16424,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "where",
       "filter",
-      "select"
+      "select",
+      "Microsoft.PowerShell.Core"
     ]
   },
   {
@@ -9881,7 +16440,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "tostring",
       "convert",
-      "string"
+      "string",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9896,7 +16456,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "int",
       "parse",
-      "convert"
+      "convert",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9911,7 +16472,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "abs",
       "absolute",
-      "magnitude"
+      "magnitude",
+      "System.Math"
     ]
   },
   {
@@ -9927,7 +16489,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "get-content",
       "file",
       "read",
-      "slurp"
+      "slurp",
+      "Microsoft.PowerShell.Management",
+      "Path"
     ]
   },
   {
@@ -9943,7 +16507,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "set-content",
       "file",
       "write",
-      "save"
+      "save",
+      "Microsoft.PowerShell.Management",
+      "Value"
     ]
   },
   {
@@ -9958,7 +16524,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "convert"
+      "convert",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9974,7 +16541,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "json",
       "decode",
       "parse",
-      "convert"
+      "convert",
+      "Microsoft.PowerShell.Utility"
     ]
   },
   {
@@ -9989,7 +16557,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "if",
       "else",
-      "condition"
+      "condition",
+      "Core"
     ]
   },
   {
@@ -10005,7 +16574,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "foreach",
       "for",
       "loop",
-      "iterate"
+      "iterate",
+      "Core"
     ]
   },
   {
@@ -10020,7 +16590,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "while",
       "loop",
-      "condition"
+      "condition",
+      "Core"
     ]
   },
   {
@@ -10036,7 +16607,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "for",
       "loop",
       "iterate",
-      "c-style"
+      "c-style",
+      "Core"
     ]
   },
   {
@@ -10053,7 +16625,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "output",
       "write",
       "newline",
-      "console"
+      "console",
+      "system",
+      "Term"
     ]
   },
   {
@@ -10070,7 +16644,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "printf",
       "interpolate",
       "output",
-      "print"
+      "print",
+      "system",
+      "Format",
+      "Arguments"
     ]
   },
   {
@@ -10087,7 +16664,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "trim",
       "tokenize",
       "csv",
-      "string"
+      "string",
+      "system",
+      "String",
+      "SepChars",
+      "PadChars",
+      "SubStrings"
     ]
   },
   {
@@ -10104,7 +16686,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "concat",
       "string",
       "combine",
-      "separator"
+      "separator",
+      "system",
+      "List",
+      "Separator",
+      "String"
     ]
   },
   {
@@ -10121,7 +16707,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "atom",
       "prefix",
       "suffix",
-      "reversible"
+      "reversible",
+      "system",
+      "Atom1",
+      "Atom2",
+      "Atom3"
     ]
   },
   {
@@ -10138,7 +16728,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "in",
       "list",
       "search",
-      "backtrack"
+      "backtrack",
+      "lists",
+      "Elem",
+      "List"
     ]
   },
   {
@@ -10155,7 +16748,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "list",
       "merge",
       "split",
-      "prefix"
+      "prefix",
+      "lists",
+      "List1",
+      "List2",
+      "List1AndList2"
     ]
   },
   {
@@ -10172,7 +16769,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "count",
       "list",
       "length",
-      "measure"
+      "measure",
+      "system",
+      "List",
+      "Int"
     ]
   },
   {
@@ -10189,7 +16789,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "unique",
       "deduplicate",
       "order",
-      "list"
+      "list",
+      "system",
+      "List",
+      "Sorted"
     ]
   },
   {
@@ -10206,7 +16809,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "higher-order",
       "predicate",
       "select",
-      "list"
+      "list",
+      "apply",
+      "Goal",
+      "List1",
+      "List2"
     ]
   },
   {
@@ -10223,7 +16830,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "transform",
       "higher-order",
       "list",
-      "apply"
+      "apply",
+      "Goal",
+      "List1",
+      "List2"
     ]
   },
   {
@@ -10240,7 +16850,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "all-solutions",
       "backtracking",
       "query",
-      "bag"
+      "bag",
+      "system",
+      "Template",
+      "Goal",
+      "Bag"
     ]
   },
   {
@@ -10257,7 +16871,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "arithmetic",
       "calculate",
       "number",
-      "eval"
+      "eval",
+      "system",
+      "Number",
+      "Expr"
     ]
   },
   {
@@ -10274,7 +16891,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "loop",
       "generate",
       "integers",
-      "bounds"
+      "bounds",
+      "system",
+      "Low",
+      "High",
+      "Value"
     ]
   },
   {
@@ -10291,118 +16912,405 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "io",
       "text",
-      "stream"
+      "stream",
+      "readutil",
+      "File",
+      "String",
+      "Options"
     ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "input",
-    "name": "input",
-    "signature": "input(prompt)",
-    "category": "io",
+    "id": "abs",
+    "name": "abs",
+    "signature": "abs(x, /)",
+    "category": "numbers",
     "level": "beginner",
-    "summary": "Displays a prompt and waits for someone to type a line and press Enter.",
-    "keywords": []
+    "summary": "Returns the non-negative distance of a number from zero, removing any minus sign.",
+    "keywords": [
+      "absolute",
+      "magnitude",
+      "positive",
+      "distance",
+      "math",
+      "builtins",
+      "x"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "str-strip",
-    "name": "str.strip",
-    "signature": "text.strip(chars=None)",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Removes whitespace from both ends of a string while keeping the spaces between words.",
-    "keywords": []
+    "id": "aiter",
+    "name": "aiter",
+    "signature": "aiter(async_iterable, /)",
+    "category": "async",
+    "level": "advanced",
+    "summary": "Returns an asynchronous iterator from an async iterable object so items can be awaited.",
+    "keywords": [
+      "async",
+      "iterator",
+      "aiter",
+      "coroutine",
+      "stream",
+      "builtins",
+      "async_iterable"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "str-capitalize",
-    "name": "str.capitalize",
-    "signature": "text.capitalize()",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Capitalizes the first character and makes the remaining letters lowercase.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "str-title",
-    "name": "str.title",
-    "signature": "text.title()",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Capitalizes the beginning of each word and lowercases the other letters.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "print",
-    "name": "print",
-    "signature": "print(*objects, sep=' ', end='\\n')",
-    "category": "io",
-    "level": "beginner",
-    "summary": "Writes values to the screen with a separator between them and a newline at the end by default.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "str-split",
-    "name": "str.split",
-    "signature": "text.split(sep=None, maxsplit=-1)",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Breaks text into a list of pieces wherever the chosen separator occurs.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "str-join",
-    "name": "str.join",
-    "signature": "separator.join(strings)",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Connects strings in order, inserting the same separator between neighboring pieces.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "str-replace",
-    "name": "str.replace",
-    "signature": "text.replace(old, new, count=-1)",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Makes a copy of some text with matching pieces replaced by the new text.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "len",
-    "name": "len",
-    "signature": "len(collection)",
+    "id": "all",
+    "name": "all",
+    "signature": "all(iterable, /)",
     "category": "collections",
     "level": "beginner",
-    "summary": "Counts how many items belong to a collection such as a list, string, or dictionary.",
-    "keywords": []
+    "summary": "Checks whether every item in an iterable is truthy and returns True or False.",
+    "keywords": [
+      "every",
+      "boolean",
+      "truthy",
+      "check",
+      "validate",
+      "builtins",
+      "iterable"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "range",
-    "name": "range",
-    "signature": "range(start, stop, step=1)",
-    "category": "control",
+    "id": "anext",
+    "name": "anext",
+    "signature": "anext(async_iterator, default=...)",
+    "category": "async",
+    "level": "advanced",
+    "summary": "Awaits and returns the next item from an asynchronous iterator, with an optional fallback.",
+    "keywords": [
+      "async",
+      "next",
+      "await",
+      "iterator",
+      "fallback",
+      "builtins",
+      "async_iterator",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "any",
+    "name": "any",
+    "signature": "any(iterable, /)",
+    "category": "collections",
     "level": "beginner",
-    "summary": "Describes a sequence of integers that can be visited one at a time in a loop.",
-    "keywords": []
+    "summary": "Checks whether at least one item in an iterable is truthy and returns True or False.",
+    "keywords": [
+      "some",
+      "boolean",
+      "truthy",
+      "exists",
+      "check",
+      "builtins",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "ascii",
+    "name": "ascii",
+    "signature": "ascii(object, /)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a printable string representation of an object with non-ASCII characters escaped.",
+    "keywords": [
+      "escape",
+      "unicode",
+      "encoding",
+      "repr",
+      "printable",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "bin",
+    "name": "bin",
+    "signature": "bin(x, /)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an integer into a binary string prefixed with '0b'.",
+    "keywords": [
+      "binary",
+      "bits",
+      "base2",
+      "convert",
+      "integer",
+      "builtins",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "bool",
+    "name": "bool",
+    "signature": "bool(object=False, /)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts any value to True or False using Python's standard truthiness rules.",
+    "keywords": [
+      "boolean",
+      "truthy",
+      "falsy",
+      "true",
+      "false",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "breakpoint",
+    "name": "breakpoint",
+    "signature": "breakpoint(*args, **kws)",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Pauses program execution and drops into the Python debugger at the current line.",
+    "keywords": [
+      "debug",
+      "pdb",
+      "debugger",
+      "pause",
+      "inspect",
+      "builtins",
+      "*args",
+      "**kws"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "bytearray",
+    "name": "bytearray",
+    "signature": "bytearray(source=b'', encoding='utf-8', errors='strict')",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a mutable sequence of integers in the range 0 to 255 representing raw bytes.",
+    "keywords": [
+      "bytes",
+      "mutable",
+      "buffer",
+      "binary",
+      "encoding",
+      "builtins",
+      "source",
+      "errors"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "bytes",
+    "name": "bytes",
+    "signature": "bytes(source=b'', encoding='utf-8', errors='strict')",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates an immutable sequence of integers in the range 0 to 255 representing raw bytes.",
+    "keywords": [
+      "binary",
+      "immutable",
+      "encode",
+      "utf-8",
+      "buffer",
+      "builtins",
+      "source",
+      "encoding",
+      "errors"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "callable",
+    "name": "callable",
+    "signature": "callable(object, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Reports whether an object can be called like a function using parentheses.",
+    "keywords": [
+      "function",
+      "invoke",
+      "call",
+      "check",
+      "introspection",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "chr",
+    "name": "chr",
+    "signature": "chr(i, /)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a Unicode code point integer into its corresponding single-character string.",
+    "keywords": [
+      "unicode",
+      "ascii",
+      "character",
+      "codepoint",
+      "string",
+      "builtins",
+      "i"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "classmethod",
+    "name": "classmethod",
+    "signature": "classmethod(function, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Transforms a method so it receives the class itself as its first argument instead of an instance.",
+    "keywords": [
+      "decorator",
+      "class",
+      "cls",
+      "factory",
+      "oop",
+      "builtins",
+      "function"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "compile",
+    "name": "compile",
+    "signature": "compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, _feature_version=-1)",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Compiles Python source code into a code object that can later be run by eval() or exec().",
+    "keywords": [
+      "bytecode",
+      "ast",
+      "dynamic",
+      "code",
+      "compiler",
+      "builtins",
+      "source",
+      "filename",
+      "mode",
+      "flags",
+      "dont_inherit",
+      "optimize"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "complex",
+    "name": "complex",
+    "signature": "complex(real=0, imag=0)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Creates a complex number from real and imaginary parts or parses a complex string.",
+    "keywords": [
+      "imaginary",
+      "math",
+      "number",
+      "j",
+      "engineering",
+      "builtins",
+      "real",
+      "imag"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "delattr",
+    "name": "delattr",
+    "signature": "delattr(object, name, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Deletes a named attribute from an object dynamically using the attribute name as a string.",
+    "keywords": [
+      "attribute",
+      "delete",
+      "remove",
+      "dynamic",
+      "object",
+      "builtins",
+      "name"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict",
+    "name": "dict",
+    "signature": "dict(**kwargs)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a new dictionary mapping keys to values from keyword arguments or pairs.",
+    "keywords": [
+      "dictionary",
+      "hashmap",
+      "key",
+      "value",
+      "mapping",
+      "builtins",
+      "mapping_or_iterable",
+      "**kwargs"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dir",
+    "name": "dir",
+    "signature": "dir(object=...)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Lists the names defined in the current scope or the attributes and methods of an object.",
+    "keywords": [
+      "inspect",
+      "attributes",
+      "methods",
+      "introspection",
+      "explore",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "divmod",
+    "name": "divmod",
+    "signature": "divmod(a, b, /)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes both the integer quotient and the remainder of dividing two numbers in one call.",
+    "keywords": [
+      "division",
+      "remainder",
+      "modulo",
+      "quotient",
+      "math",
+      "builtins",
+      "a",
+      "b"
+    ]
   },
   {
     "langId": "python",
@@ -10412,85 +17320,745 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "signature": "enumerate(iterable, start=0)",
     "category": "collections",
     "level": "beginner",
-    "summary": "Pairs each item with a running number so a loop can use its position and value together.",
-    "keywords": []
+    "summary": "Pairs each item from an iterable with an automatic counter as you loop over it.",
+    "keywords": [
+      "index",
+      "counter",
+      "loop",
+      "position",
+      "iterate",
+      "builtins",
+      "iterable",
+      "start"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "zip",
-    "name": "zip",
-    "signature": "zip(*iterables, strict=False)",
-    "category": "collections",
+    "id": "eval",
+    "name": "eval",
+    "signature": "eval(source, /, globals=None, locals=None)",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Evaluates a single Python expression stored as a string and returns its computed value.",
+    "keywords": [
+      "evaluate",
+      "expression",
+      "dynamic",
+      "security",
+      "parse",
+      "builtins",
+      "source",
+      "globals",
+      "locals"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "exec",
+    "name": "exec",
+    "signature": "exec(source, /, globals=None, locals=None, *, closure=None)",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Executes Python statements dynamically from a string or compiled code object.",
+    "keywords": [
+      "execute",
+      "statements",
+      "dynamic",
+      "namespace",
+      "security",
+      "builtins",
+      "source",
+      "globals",
+      "locals",
+      "closure"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "exit",
+    "name": "exit",
+    "signature": "exit(code=None)",
+    "category": "control",
     "level": "beginner",
-    "summary": "Groups items in matching positions so the first items form one tuple, the second items another.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "sorted",
-    "name": "sorted",
-    "signature": "sorted(iterable, *, key=None, reverse=False)",
-    "category": "collections",
-    "level": "beginner",
-    "summary": "Collects the items in a new list and arranges them from smallest to largest by default.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "list-append",
-    "name": "list.append",
-    "signature": "items.append(value)",
-    "category": "collections",
-    "level": "beginner",
-    "summary": "Adds one item at the end of an existing list so later code sees the longer list.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "dict-get",
-    "name": "dict.get",
-    "signature": "mapping.get(key, default=None)",
-    "category": "collections",
-    "level": "beginner",
-    "summary": "Looks for a key in a dictionary and supplies a fallback value when that key is missing.",
-    "keywords": []
-  },
-  {
-    "langId": "python",
-    "langName": "Python",
-    "id": "map",
-    "name": "map",
-    "signature": "map(function, iterable, *iterables)",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Applies a function to each item as you take results from the returned iterator.",
-    "keywords": []
+    "summary": "Terminates the interactive Python session or script by raising SystemExit.",
+    "keywords": [
+      "quit",
+      "stop",
+      "terminate",
+      "repl",
+      "status",
+      "builtins",
+      "code"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
     "id": "filter",
     "name": "filter",
-    "signature": "filter(function, iterable)",
+    "signature": "filter(function, iterable, /)",
     "category": "collections",
     "level": "intermediate",
-    "summary": "Keeps the items for which a test gives a true result as you read through the collection.",
-    "keywords": []
+    "summary": "Keeps only the items in an iterable for which a predicate function returns a truthy value.",
+    "keywords": [
+      "select",
+      "predicate",
+      "where",
+      "iterator",
+      "functional",
+      "builtins",
+      "function",
+      "iterable"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "sum",
-    "name": "sum",
-    "signature": "sum(iterable, start=0)",
+    "id": "float",
+    "name": "float",
+    "signature": "float(x=0.0, /)",
     "category": "numbers",
     "level": "beginner",
-    "summary": "Adds a sequence of numeric values together, starting from zero unless you choose another total.",
-    "keywords": []
+    "summary": "Converts a number or numeric string into a floating-point decimal number.",
+    "keywords": [
+      "decimal",
+      "number",
+      "parse",
+      "convert",
+      "ieee754",
+      "builtins",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "format",
+    "name": "format",
+    "signature": "format(value, format_spec='', /)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Formats a single value into a string according to Python's format specification mini-language.",
+    "keywords": [
+      "formatting",
+      "padding",
+      "precision",
+      "percent",
+      "align",
+      "builtins",
+      "value",
+      "format_spec"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "frozenset",
+    "name": "frozenset",
+    "signature": "frozenset(iterable=(), /)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Builds an immutable, hashable set of unique elements that cannot be modified after creation.",
+    "keywords": [
+      "immutable",
+      "set",
+      "unique",
+      "hashable",
+      "key",
+      "builtins",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "getattr",
+    "name": "getattr",
+    "signature": "getattr(object, name, default=...)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Reads a named attribute from an object dynamically, with an optional default if missing.",
+    "keywords": [
+      "attribute",
+      "dynamic",
+      "reflection",
+      "default",
+      "object",
+      "builtins",
+      "name"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "globals",
+    "name": "globals",
+    "signature": "globals()",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the dictionary holding all global variables and definitions in the current module.",
+    "keywords": [
+      "namespace",
+      "scope",
+      "module",
+      "variables",
+      "symbol",
+      "builtins"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "hasattr",
+    "name": "hasattr",
+    "signature": "hasattr(object, name, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Checks whether an object has an attribute with the given string name.",
+    "keywords": [
+      "attribute",
+      "exists",
+      "check",
+      "duck-typing",
+      "introspection",
+      "builtins",
+      "object",
+      "name"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "hash",
+    "name": "hash",
+    "signature": "hash(object, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns an integer hash value used by dictionaries and sets to look up keys quickly.",
+    "keywords": [
+      "hashable",
+      "dictionary",
+      "set",
+      "key",
+      "lookup",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "help",
+    "name": "help",
+    "signature": "help(request=...)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Displays built-in documentation for a module, function, class, or keyword.",
+    "keywords": [
+      "docs",
+      "documentation",
+      "manual",
+      "pydoc",
+      "learn",
+      "builtins",
+      "request"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "hex",
+    "name": "hex",
+    "signature": "hex(x, /)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an integer into a lowercase hexadecimal string prefixed with '0x'.",
+    "keywords": [
+      "hexadecimal",
+      "base16",
+      "color",
+      "integer",
+      "convert",
+      "builtins",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "id",
+    "name": "id",
+    "signature": "id(object, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the unique integer identity of an object while it remains alive in memory.",
+    "keywords": [
+      "identity",
+      "memory",
+      "reference",
+      "is",
+      "pointer",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "input",
+    "name": "input",
+    "signature": "input(prompt='', /)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Displays an optional prompt and reads a line of text typed by the user as a string.",
+    "keywords": [
+      "stdin",
+      "read",
+      "prompt",
+      "keyboard",
+      "user",
+      "builtins"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "int",
+    "name": "int",
+    "signature": "int(x=0, base=10)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a number or numeric string into an integer, truncating decimals toward zero.",
+    "keywords": [
+      "integer",
+      "parse",
+      "convert",
+      "base",
+      "truncate",
+      "builtins",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "isinstance",
+    "name": "isinstance",
+    "signature": "isinstance(object, classinfo, /)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks whether an object is an instance of a given class, subclass, or tuple of classes.",
+    "keywords": [
+      "typecheck",
+      "class",
+      "inheritance",
+      "instance",
+      "validate",
+      "builtins",
+      "object",
+      "classinfo"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "issubclass",
+    "name": "issubclass",
+    "signature": "issubclass(cls, classinfo, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Checks whether a class inherits from another class or any class in a tuple of classes.",
+    "keywords": [
+      "inheritance",
+      "subclass",
+      "class",
+      "oop",
+      "hierarchy",
+      "builtins",
+      "cls",
+      "classinfo"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "iter",
+    "name": "iter",
+    "signature": "iter(object, sentinel=...)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator for an iterable object, or repeatedly calls a function until a sentinel.",
+    "keywords": [
+      "iterator",
+      "loop",
+      "sentinel",
+      "stream",
+      "protocol",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "len",
+    "name": "len",
+    "signature": "len(s, /)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of items in a container or characters in a string.",
+    "keywords": [
+      "length",
+      "count",
+      "size",
+      "items",
+      "container",
+      "builtins",
+      "s"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list",
+    "name": "list",
+    "signature": "list(iterable=(), /)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a mutable, ordered list from any iterable or an empty list when called with no arguments.",
+    "keywords": [
+      "array",
+      "sequence",
+      "mutable",
+      "collect",
+      "convert",
+      "builtins",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "locals",
+    "name": "locals",
+    "signature": "locals()",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns a dictionary mapping local variable names to their current values in the active scope.",
+    "keywords": [
+      "scope",
+      "variables",
+      "debug",
+      "namespace",
+      "function",
+      "builtins"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "map",
+    "name": "map",
+    "signature": "map(function, iterable, /, *iterables, strict=False)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Applies a function to every item of one or more iterables and yields the transformed results.",
+    "keywords": [
+      "transform",
+      "functional",
+      "iterator",
+      "apply",
+      "convert",
+      "builtins",
+      "function",
+      "iterable",
+      "*iterables",
+      "strict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "max",
+    "name": "max",
+    "signature": "max(iterable, *, key=None, default=...)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Finds and returns the largest item in an iterable or among two or more arguments.",
+    "keywords": [
+      "maximum",
+      "largest",
+      "highest",
+      "compare",
+      "key",
+      "builtins",
+      "iterable",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "memoryview",
+    "name": "memoryview",
+    "signature": "memoryview(object)",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Exposes the internal byte buffer of a bytes-like object without copying its memory.",
+    "keywords": [
+      "buffer",
+      "zero-copy",
+      "binary",
+      "slice",
+      "performance",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "min",
+    "name": "min",
+    "signature": "min(iterable, *, key=None, default=...)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Finds and returns the smallest item in an iterable or among two or more arguments.",
+    "keywords": [
+      "minimum",
+      "smallest",
+      "lowest",
+      "compare",
+      "key",
+      "builtins",
+      "iterable",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "next",
+    "name": "next",
+    "signature": "next(iterator, default=...)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Retrieves the next item from an iterator, or returns a default value when exhausted.",
+    "keywords": [
+      "iterator",
+      "advance",
+      "stopiteration",
+      "fallback",
+      "stream",
+      "builtins",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "object",
+    "name": "object",
+    "signature": "object()",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a featureless base object that serves as the root of all Python classes.",
+    "keywords": [
+      "base",
+      "sentinel",
+      "oop",
+      "root",
+      "class",
+      "builtins"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "oct",
+    "name": "oct",
+    "signature": "oct(x, /)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Converts an integer into an octal (base-8) string prefixed with '0o'.",
+    "keywords": [
+      "octal",
+      "base8",
+      "permissions",
+      "integer",
+      "convert",
+      "builtins",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "open",
+    "name": "open",
+    "signature": "open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file on disk and returns a file stream object for reading or writing.",
+    "keywords": [
+      "file",
+      "read",
+      "write",
+      "stream",
+      "utf-8",
+      "builtins",
+      "mode",
+      "buffering",
+      "encoding",
+      "errors",
+      "newline",
+      "closefd",
+      "opener"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "ord",
+    "name": "ord",
+    "signature": "ord(c, /)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns the integer Unicode code point for a single-character string.",
+    "keywords": [
+      "unicode",
+      "ascii",
+      "codepoint",
+      "character",
+      "number",
+      "builtins",
+      "c"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pow",
+    "name": "pow",
+    "signature": "pow(base, exp, mod=None)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Raises a base to an exponent, optionally computing the remainder modulo a third integer.",
+    "keywords": [
+      "exponent",
+      "power",
+      "modulo",
+      "math",
+      "crypto",
+      "builtins",
+      "base",
+      "exp",
+      "mod"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "print",
+    "name": "print",
+    "signature": "print(*objects, sep=' ', end='\\n', file=None, flush=False)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Converts values to strings and writes them to standard output or a chosen stream.",
+    "keywords": [
+      "output",
+      "stdout",
+      "console",
+      "sep",
+      "end",
+      "builtins",
+      "*objects",
+      "file",
+      "flush"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "property",
+    "name": "property",
+    "signature": "property(fget=None, fset=None, fdel=None, doc=None)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a managed attribute on a class that runs getter, setter, or deleter methods on access.",
+    "keywords": [
+      "decorator",
+      "getter",
+      "setter",
+      "descriptor",
+      "oop",
+      "builtins",
+      "fget",
+      "fset",
+      "fdel",
+      "doc"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "range",
+    "name": "range",
+    "signature": "range(start, stop, step=1)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Generates an immutable, memory-efficient sequence of integers for counting and loops.",
+    "keywords": [
+      "loop",
+      "sequence",
+      "numbers",
+      "step",
+      "counter",
+      "builtins",
+      "start",
+      "stop"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "repr",
+    "name": "repr",
+    "signature": "repr(object, /)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an unambiguous, developer-focused string representation of an object for debugging.",
+    "keywords": [
+      "debug",
+      "representation",
+      "quotes",
+      "escape",
+      "string",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "reversed",
+    "name": "reversed",
+    "signature": "reversed(seq, /)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator that yields the items of a sequence in reverse order without modifying it.",
+    "keywords": [
+      "reverse",
+      "backward",
+      "iterator",
+      "sequence",
+      "order",
+      "builtins",
+      "seq"
+    ]
   },
   {
     "langId": "python",
@@ -10500,41 +18068,4068 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "signature": "round(number, ndigits=None)",
     "category": "numbers",
     "level": "beginner",
-    "summary": "Rounds a number to the nearest whole number or to a chosen number of decimal places.",
-    "keywords": []
+    "summary": "Rounds a number to the nearest integer or to a specified number of decimal places.",
+    "keywords": [
+      "rounding",
+      "decimal",
+      "precision",
+      "integer",
+      "math",
+      "builtins",
+      "number",
+      "ndigits"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "int",
-    "name": "int",
-    "signature": "int(text, base=10)",
+    "id": "set",
+    "name": "set",
+    "signature": "set(iterable=(), /)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a mutable, unordered collection of unique elements with fast membership testing.",
+    "keywords": [
+      "unique",
+      "deduplicate",
+      "membership",
+      "hashable",
+      "collection",
+      "builtins",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "setattr",
+    "name": "setattr",
+    "signature": "setattr(object, name, value, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Sets or creates a named attribute on an object dynamically using a string name.",
+    "keywords": [
+      "attribute",
+      "assign",
+      "dynamic",
+      "reflection",
+      "object",
+      "builtins",
+      "name",
+      "value"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "slice",
+    "name": "slice",
+    "signature": "slice(start, stop, step=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a reusable slice object representing start:stop:step bounds for indexing sequences.",
+    "keywords": [
+      "slicing",
+      "index",
+      "subsequence",
+      "bounds",
+      "stride",
+      "builtins",
+      "start",
+      "stop",
+      "step"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "sorted",
+    "name": "sorted",
+    "signature": "sorted(iterable, /, *, key=None, reverse=False)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new sorted list from any iterable without modifying the original collection.",
+    "keywords": [
+      "sort",
+      "order",
+      "ascending",
+      "descending",
+      "key",
+      "builtins",
+      "iterable",
+      "reverse"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "staticmethod",
+    "name": "staticmethod",
+    "signature": "staticmethod(function, /)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Turns a function inside a class into a static method that receives neither self nor cls.",
+    "keywords": [
+      "decorator",
+      "class",
+      "helper",
+      "method",
+      "oop",
+      "builtins",
+      "function"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str",
+    "name": "str",
+    "signature": "str(object='', encoding='utf-8', errors='strict')",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts any value to a human-readable string, or decodes bytes using the given encoding.",
+    "keywords": [
+      "string",
+      "text",
+      "convert",
+      "decode",
+      "utf-8",
+      "builtins",
+      "object",
+      "encoding",
+      "errors"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "sum",
+    "name": "sum",
+    "signature": "sum(iterable, /, start=0)",
     "category": "numbers",
     "level": "beginner",
-    "summary": "Reads a string of digits as a whole number so you can use it in arithmetic.",
-    "keywords": []
+    "summary": "Adds all numbers in an iterable from left to right, starting from an optional initial value.",
+    "keywords": [
+      "total",
+      "add",
+      "accumulate",
+      "math",
+      "numbers",
+      "builtins",
+      "iterable",
+      "start"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
-    "id": "open",
-    "name": "open",
-    "signature": "open(file, mode='r', encoding=None)",
+    "id": "super",
+    "name": "super",
+    "signature": "super(type=..., object_or_type=...)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns a proxy object that delegates method calls to a parent or sibling class.",
+    "keywords": [
+      "inheritance",
+      "parent",
+      "mro",
+      "override",
+      "oop",
+      "builtins",
+      "type",
+      "object_or_type"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "tuple",
+    "name": "tuple",
+    "signature": "tuple(iterable=(), /)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an immutable, ordered sequence from an iterable or an empty tuple if omitted.",
+    "keywords": [
+      "immutable",
+      "sequence",
+      "pair",
+      "record",
+      "hashable",
+      "builtins",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "type",
+    "name": "type",
+    "signature": "type(object, /)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the exact class of an object, or dynamically constructs a new class when given 3 arguments.",
+    "keywords": [
+      "class",
+      "metaclass",
+      "inspect",
+      "typeof",
+      "dynamic",
+      "builtins",
+      "object",
+      "bases",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "vars",
+    "name": "vars",
+    "signature": "vars(object=...)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the __dict__ attribute of an object, or acts like locals() when called with no arguments.",
+    "keywords": [
+      "dict",
+      "attributes",
+      "inspect",
+      "debug",
+      "namespace",
+      "builtins",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "zip",
+    "name": "zip",
+    "signature": "zip(*iterables, strict=False)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pairs up items from multiple iterables element by element into tuples.",
+    "keywords": [
+      "pair",
+      "combine",
+      "parallel",
+      "tuples",
+      "iterate",
+      "builtins",
+      "*iterables",
+      "strict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "import",
+    "name": "__import__",
+    "signature": "__import__(name, globals=None, locals=None, fromlist=(), level=0)",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Low-level hook invoked by Python's import statement to load a module dynamically by name.",
+    "keywords": [
+      "import",
+      "module",
+      "dynamic",
+      "importlib",
+      "loader",
+      "builtins",
+      "name",
+      "globals",
+      "locals",
+      "fromlist",
+      "level"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-capitalize",
+    "name": "str.capitalize",
+    "signature": "text.capitalize()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts the first character of a string to uppercase and makes all remaining letters lowercase.",
+    "keywords": [
+      "capitalize",
+      "sentence case",
+      "uppercase",
+      "first letter",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-casefold",
+    "name": "str.casefold",
+    "signature": "text.casefold()",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Converts a string to aggressive lowercase for reliable case-insensitive comparisons across Unicode languages.",
+    "keywords": [
+      "casefold",
+      "caseless",
+      "unicode",
+      "compare",
+      "lowercase",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-center",
+    "name": "str.center",
+    "signature": "text.center(width, fillchar=' ')",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Centers a string inside a field of the given width by adding padding characters on both sides.",
+    "keywords": [
+      "center",
+      "pad",
+      "align",
+      "fillchar",
+      "width",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-count",
+    "name": "str.count",
+    "signature": "text.count(sub, start=0, end=len)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Counts how many times a non-overlapping substring appears within a string or an optional slice range.",
+    "keywords": [
+      "count",
+      "occurrences",
+      "substring",
+      "frequency",
+      "str",
+      "sub",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-encode",
+    "name": "str.encode",
+    "signature": "text.encode(encoding='utf-8', errors='strict')",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Encodes a string into a bytes object using the specified character encoding and error handling mode.",
+    "keywords": [
+      "encode",
+      "bytes",
+      "utf-8",
+      "ascii",
+      "codec",
+      "str",
+      "encoding",
+      "errors"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-endswith",
+    "name": "str.endswith",
+    "signature": "text.endswith(suffix, start=0, end=len)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a string ends with a given suffix or with any suffix from a tuple of choices.",
+    "keywords": [
+      "endswith",
+      "suffix",
+      "extension",
+      "check",
+      "str",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-expandtabs",
+    "name": "str.expandtabs",
+    "signature": "text.expandtabs(tabsize=8)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Replaces tab characters with enough spaces to align text to the next tab stop column.",
+    "keywords": [
+      "expandtabs",
+      "tab",
+      "spaces",
+      "indent",
+      "columns",
+      "str",
+      "tabsize"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-find",
+    "name": "str.find",
+    "signature": "text.find(sub, start=0, end=len)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Searches for the lowest index where a substring appears and returns -1 if it is not found.",
+    "keywords": [
+      "find",
+      "search",
+      "index",
+      "substring",
+      "locate",
+      "str",
+      "sub",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-format",
+    "name": "str.format",
+    "signature": "text.format(*args, **kwargs)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Builds a formatted string by filling curly-brace placeholders with positional or keyword arguments.",
+    "keywords": [
+      "format",
+      "template",
+      "placeholders",
+      "interpolation",
+      "str",
+      "*args",
+      "**kwargs"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-format-map",
+    "name": "str.format_map",
+    "signature": "text.format_map(mapping)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Formats a template string by looking up placeholder names directly from a single mapping object.",
+    "keywords": [
+      "format_map",
+      "mapping",
+      "dict",
+      "template",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-index",
+    "name": "str.index",
+    "signature": "text.index(sub, start=0, end=len)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the lowest index of a substring and raises ValueError if the substring is missing.",
+    "keywords": [
+      "index",
+      "search",
+      "position",
+      "ValueError",
+      "str",
+      "sub",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isalnum",
+    "name": "str.isalnum",
+    "signature": "text.isalnum()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is a letter or a number.",
+    "keywords": [
+      "isalnum",
+      "alphanumeric",
+      "letters",
+      "digits",
+      "validation",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isalpha",
+    "name": "str.isalpha",
+    "signature": "text.isalpha()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is an alphabetic letter.",
+    "keywords": [
+      "isalpha",
+      "letters",
+      "alphabetic",
+      "validation",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isascii",
+    "name": "str.isascii",
+    "signature": "text.isascii()",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether the string is empty or contains only 7-bit ASCII characters (code points 0 to 127).",
+    "keywords": [
+      "isascii",
+      "ascii",
+      "unicode",
+      "encoding",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isdecimal",
+    "name": "str.isdecimal",
+    "signature": "text.isdecimal()",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a non-empty string contains only base-10 decimal digit characters.",
+    "keywords": [
+      "isdecimal",
+      "decimal",
+      "digits",
+      "numbers",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isdigit",
+    "name": "str.isdigit",
+    "signature": "text.isdigit()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is a digit, including superscripts.",
+    "keywords": [
+      "isdigit",
+      "digit",
+      "number",
+      "validation",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isidentifier",
+    "name": "str.isidentifier",
+    "signature": "text.isidentifier()",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Checks whether a string follows Python's rules for a valid variable, function, or class name.",
+    "keywords": [
+      "isidentifier",
+      "identifier",
+      "variable name",
+      "syntax",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-islower",
+    "name": "str.islower",
+    "signature": "text.islower()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string has at least one cased character and all cased characters are lowercase.",
+    "keywords": [
+      "islower",
+      "lowercase",
+      "case check",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isnumeric",
+    "name": "str.isnumeric",
+    "signature": "text.isnumeric()",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns True if the string is non-empty and all characters are numeric, including fractions and Roman numerals.",
+    "keywords": [
+      "isnumeric",
+      "numeric",
+      "fraction",
+      "unicode",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isprintable",
+    "name": "str.isprintable",
+    "signature": "text.isprintable()",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a string is empty or contains only characters that can be printed visibly, including spaces.",
+    "keywords": [
+      "isprintable",
+      "printable",
+      "control characters",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isspace",
+    "name": "str.isspace",
+    "signature": "text.isspace()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is whitespace such as spaces, tabs, or newlines.",
+    "keywords": [
+      "isspace",
+      "whitespace",
+      "blank",
+      "spaces",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-istitle",
+    "name": "str.istitle",
+    "signature": "text.istitle()",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether each word in a non-empty string starts with an uppercase letter followed by lowercase letters.",
+    "keywords": [
+      "istitle",
+      "title case",
+      "heading",
+      "case check",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-isupper",
+    "name": "str.isupper",
+    "signature": "text.isupper()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string has at least one cased character and all cased characters are uppercase.",
+    "keywords": [
+      "isupper",
+      "uppercase",
+      "all caps",
+      "case check",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-join",
+    "name": "str.join",
+    "signature": "separator.join(iterable)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Combines an iterable of strings into one string, placing the separator string between each item.",
+    "keywords": [
+      "join",
+      "concatenate",
+      "separator",
+      "list to string",
+      "str",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-ljust",
+    "name": "str.ljust",
+    "signature": "text.ljust(width, fillchar=' ')",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Left-aligns a string inside a field of the given width by adding padding characters on the right.",
+    "keywords": [
+      "ljust",
+      "left justify",
+      "pad",
+      "align",
+      "str",
+      "width",
+      "fillchar"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-lower",
+    "name": "str.lower",
+    "signature": "text.lower()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts all uppercase letters in a string to lowercase while leaving other characters unchanged.",
+    "keywords": [
+      "lower",
+      "lowercase",
+      "normalize",
+      "case",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-lstrip",
+    "name": "str.lstrip",
+    "signature": "text.lstrip(chars=None)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes leading whitespace or specified characters from the left end of a string.",
+    "keywords": [
+      "lstrip",
+      "trim",
+      "left strip",
+      "whitespace",
+      "str",
+      "chars"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-maketrans",
+    "name": "str.maketrans",
+    "signature": "str.maketrans(x, y=None, z=None)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Creates a character translation table mapping characters to replacements or deletions for str.translate().",
+    "keywords": [
+      "maketrans",
+      "translate",
+      "mapping",
+      "character map",
+      "str",
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-partition",
+    "name": "str.partition",
+    "signature": "text.partition(sep)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string at the first occurrence of a separator into a 3-item tuple: before, separator, after.",
+    "keywords": [
+      "partition",
+      "split once",
+      "tuple",
+      "key value",
+      "str",
+      "sep"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-removeprefix",
+    "name": "str.removeprefix",
+    "signature": "text.removeprefix(prefix)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes an exact leading prefix string if present, or returns the original string unchanged.",
+    "keywords": [
+      "removeprefix",
+      "prefix",
+      "trim",
+      "start",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-removesuffix",
+    "name": "str.removesuffix",
+    "signature": "text.removesuffix(suffix)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes an exact trailing suffix string if present, or returns the original string unchanged.",
+    "keywords": [
+      "removesuffix",
+      "suffix",
+      "extension",
+      "end",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-replace",
+    "name": "str.replace",
+    "signature": "text.replace(old, new, count=-1)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Replaces occurrences of a substring with another string, optionally limiting how many replacements happen.",
+    "keywords": [
+      "replace",
+      "substitute",
+      "count",
+      "substring",
+      "str",
+      "old",
+      "new"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-rfind",
+    "name": "str.rfind",
+    "signature": "text.rfind(sub, start=0, end=len)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Searches from the right for the highest index of a substring, returning -1 if it is not found.",
+    "keywords": [
+      "rfind",
+      "last index",
+      "reverse search",
+      "find",
+      "str",
+      "sub",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-rindex",
+    "name": "str.rindex",
+    "signature": "text.rindex(sub, start=0, end=len)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Finds the highest index of a substring from the right and raises ValueError if it is missing.",
+    "keywords": [
+      "rindex",
+      "last index",
+      "ValueError",
+      "reverse search",
+      "str",
+      "sub",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-rjust",
+    "name": "str.rjust",
+    "signature": "text.rjust(width, fillchar=' ')",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Right-aligns a string inside a field of the given width by adding padding characters on the left.",
+    "keywords": [
+      "rjust",
+      "right justify",
+      "pad",
+      "align",
+      "str",
+      "width",
+      "fillchar"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-rpartition",
+    "name": "str.rpartition",
+    "signature": "text.rpartition(sep)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string at the last occurrence of a separator into a 3-item tuple: before, separator, after.",
+    "keywords": [
+      "rpartition",
+      "split last",
+      "tuple",
+      "extension",
+      "str",
+      "sep"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-rsplit",
+    "name": "str.rsplit",
+    "signature": "text.rsplit(sep=None, maxsplit=-1)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string into a list of substrings starting from the right end, with an optional split limit.",
+    "keywords": [
+      "rsplit",
+      "split",
+      "maxsplit",
+      "right",
+      "str",
+      "sep"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-rstrip",
+    "name": "str.rstrip",
+    "signature": "text.rstrip(chars=None)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes trailing whitespace or specified characters from the right end of a string.",
+    "keywords": [
+      "rstrip",
+      "trim",
+      "trailing",
+      "newline",
+      "str",
+      "chars"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-split",
+    "name": "str.split",
+    "signature": "text.split(sep=None, maxsplit=-1)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string into a list of substrings using a separator, or splits on whitespace by default.",
+    "keywords": [
+      "split",
+      "sep",
+      "maxsplit",
+      "tokenize",
+      "list",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-splitlines",
+    "name": "str.splitlines",
+    "signature": "text.splitlines(keepends=False)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a multi-line string at line boundaries such as \\n and \\r\\n into a list of lines.",
+    "keywords": [
+      "splitlines",
+      "lines",
+      "newline",
+      "keepends",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-startswith",
+    "name": "str.startswith",
+    "signature": "text.startswith(prefix, start=0, end=len)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a string begins with a given prefix or with any prefix from a tuple of choices.",
+    "keywords": [
+      "startswith",
+      "prefix",
+      "begins with",
+      "check",
+      "str",
+      "start",
+      "end"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-strip",
+    "name": "str.strip",
+    "signature": "text.strip(chars=None)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes whitespace or specified characters from both the start and end of a string.",
+    "keywords": [
+      "strip",
+      "trim",
+      "whitespace",
+      "chars",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-swapcase",
+    "name": "str.swapcase",
+    "signature": "text.swapcase()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Flips every uppercase letter to lowercase and every lowercase letter to uppercase in a string.",
+    "keywords": [
+      "swapcase",
+      "toggle case",
+      "invert",
+      "uppercase",
+      "lowercase",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-title",
+    "name": "str.title",
+    "signature": "text.title()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Capitalizes the first letter of each word and converts the rest of each word to lowercase.",
+    "keywords": [
+      "title",
+      "title case",
+      "heading",
+      "capitalize",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-translate",
+    "name": "str.translate",
+    "signature": "text.translate(table)",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Replaces or deletes characters in a string in one pass using a translation table from str.maketrans().",
+    "keywords": [
+      "translate",
+      "maketrans",
+      "character map",
+      "strip characters",
+      "str",
+      "table"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-upper",
+    "name": "str.upper",
+    "signature": "text.upper()",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts all lowercase letters in a string to uppercase while leaving other characters unchanged.",
+    "keywords": [
+      "upper",
+      "uppercase",
+      "caps",
+      "case",
+      "str"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "str-zfill",
+    "name": "str.zfill",
+    "signature": "text.zfill(width)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Pads a numeric string with leading zeros on the left to reach the target width, keeping any sign first.",
+    "keywords": [
+      "zfill",
+      "zero pad",
+      "leading zeros",
+      "format",
+      "str",
+      "width"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-append",
+    "name": "list.append",
+    "signature": "list.append(object)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds a single item to the end of the list, modifying the list in place.",
+    "keywords": [
+      "add",
+      "push",
+      "end",
+      "mutate",
+      "list",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-clear",
+    "name": "list.clear",
+    "signature": "list.clear()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes all items from the list, leaving it empty in place.",
+    "keywords": [
+      "empty",
+      "reset",
+      "remove all",
+      "list"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-copy",
+    "name": "list.copy",
+    "signature": "list.copy()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new shallow copy of the list so top-level changes do not affect the original.",
+    "keywords": [
+      "clone",
+      "duplicate",
+      "shallow copy",
+      "list"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-count",
+    "name": "list.count",
+    "signature": "list.count(value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Counts how many times a given value appears in the list.",
+    "keywords": [
+      "frequency",
+      "occurrences",
+      "tally",
+      "list",
+      "value"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-extend",
+    "name": "list.extend",
+    "signature": "list.extend(iterable)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Appends every item from another iterable to the end of the list in place.",
+    "keywords": [
+      "concat",
+      "merge",
+      "append many",
+      "list",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-index",
+    "name": "list.index",
+    "signature": "list.index(value, start=0, stop=sys.maxsize)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Finds and returns the zero-based position of the first matching value in the list.",
+    "keywords": [
+      "find",
+      "search",
+      "position",
+      "list",
+      "value",
+      "start",
+      "stop"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-insert",
+    "name": "list.insert",
+    "signature": "list.insert(index, object)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts an item into the list right before the specified index, shifting later items right.",
+    "keywords": [
+      "add at index",
+      "prepend",
+      "shift",
+      "list",
+      "index",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-pop",
+    "name": "list.pop",
+    "signature": "list.pop(index=-1)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the item at the given index (the last item by default) and returns it.",
+    "keywords": [
+      "remove",
+      "stack",
+      "take last",
+      "list",
+      "index"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-remove",
+    "name": "list.remove",
+    "signature": "list.remove(value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the first occurrence of a matching value from the list in place.",
+    "keywords": [
+      "delete",
+      "drop value",
+      "first match",
+      "list",
+      "value"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-reverse",
+    "name": "list.reverse",
+    "signature": "list.reverse()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reverses the order of all elements in the list in place.",
+    "keywords": [
+      "invert",
+      "backwards",
+      "in place",
+      "list"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "list-sort",
+    "name": "list.sort",
+    "signature": "list.sort(*, key=None, reverse=False)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Sorts the list in place in ascending order, with optional custom key and reverse order.",
+    "keywords": [
+      "order",
+      "ascending",
+      "descending",
+      "key",
+      "list",
+      "reverse"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-clear",
+    "name": "dict.clear",
+    "signature": "dict.clear()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes every key-value pair from the dictionary in place.",
+    "keywords": [
+      "empty",
+      "reset",
+      "delete all",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-copy",
+    "name": "dict.copy",
+    "signature": "dict.copy()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new shallow copy of the dictionary.",
+    "keywords": [
+      "clone",
+      "shallow copy",
+      "duplicate",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-fromkeys",
+    "name": "dict.fromkeys",
+    "signature": "dict.fromkeys(iterable, value=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a new dictionary using keys from an iterable, each initialized to the same value.",
+    "keywords": [
+      "initialize",
+      "default values",
+      "keys",
+      "dict",
+      "iterable",
+      "value"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-get",
+    "name": "dict.get",
+    "signature": "dict.get(key, default=None)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Looks up a key in the dictionary and returns a fallback value instead of crashing if missing.",
+    "keywords": [
+      "lookup",
+      "safe access",
+      "fallback",
+      "dict",
+      "key",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-items",
+    "name": "dict.items",
+    "signature": "dict.items()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a live view of the dictionary's (key, value) pairs for easy looping.",
+    "keywords": [
+      "entries",
+      "pairs",
+      "iterate",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-keys",
+    "name": "dict.keys",
+    "signature": "dict.keys()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a live view of all keys in the dictionary in insertion order.",
+    "keywords": [
+      "keys",
+      "view",
+      "names",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-pop",
+    "name": "dict.pop",
+    "signature": "dict.pop(key, default=...)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes a key from the dictionary and returns its value, or a default if provided.",
+    "keywords": [
+      "remove",
+      "extract",
+      "delete key",
+      "dict",
+      "key",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-popitem",
+    "name": "dict.popitem",
+    "signature": "dict.popitem()",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes and returns the most recently inserted (key, value) pair as a 2-tuple.",
+    "keywords": [
+      "lifo",
+      "last item",
+      "pair",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-setdefault",
+    "name": "dict.setdefault",
+    "signature": "dict.setdefault(key, default=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the key's value if it exists, or inserts the key with a default value and returns it.",
+    "keywords": [
+      "insert if missing",
+      "grouping",
+      "default",
+      "dict",
+      "key"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-update",
+    "name": "dict.update",
+    "signature": "dict.update(other=(), **kwargs)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Merges key-value pairs from another mapping, iterable, or keyword arguments into the dictionary in place.",
+    "keywords": [
+      "merge",
+      "overwrite",
+      "assign",
+      "dict",
+      "other",
+      "**kwargs"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "dict-values",
+    "name": "dict.values",
+    "signature": "dict.values()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a live view of all values stored in the dictionary.",
+    "keywords": [
+      "values",
+      "view",
+      "sum",
+      "dict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-add",
+    "name": "set.add",
+    "signature": "set.add(elem)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds an element to the set in place if it is not already present.",
+    "keywords": [
+      "insert",
+      "unique",
+      "element",
+      "set",
+      "elem"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-clear",
+    "name": "set.clear",
+    "signature": "set.clear()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes all elements from the set in place, leaving an empty set.",
+    "keywords": [
+      "empty",
+      "reset",
+      "remove all",
+      "set"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-copy",
+    "name": "set.copy",
+    "signature": "set.copy()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new shallow copy of the set so adding or removing elements does not affect the original.",
+    "keywords": [
+      "clone",
+      "duplicate",
+      "shallow copy",
+      "set"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-difference",
+    "name": "set.difference",
+    "signature": "set.difference(*others)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new set with elements that are in this set but not in any of the other iterables.",
+    "keywords": [
+      "subtract",
+      "exclude",
+      "minus",
+      "set",
+      "*others"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-difference-update",
+    "name": "set.difference_update",
+    "signature": "set.difference_update(*others)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes from the set in place all elements found in any of the other iterables.",
+    "keywords": [
+      "subtract in place",
+      "remove many",
+      "filter",
+      "set",
+      "*others"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-discard",
+    "name": "set.discard",
+    "signature": "set.discard(elem)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes an element from the set if it is present, doing nothing if it is absent.",
+    "keywords": [
+      "safe remove",
+      "delete",
+      "no error",
+      "set",
+      "elem"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-intersection",
+    "name": "set.intersection",
+    "signature": "set.intersection(*others)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new set containing only the elements present in this set and all given iterables.",
+    "keywords": [
+      "common",
+      "overlap",
+      "and",
+      "set",
+      "*others"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-intersection-update",
+    "name": "set.intersection_update",
+    "signature": "set.intersection_update(*others)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Updates the set in place, keeping only elements found in it and all given iterables.",
+    "keywords": [
+      "keep common",
+      "in place",
+      "filter",
+      "set",
+      "*others"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-isdisjoint",
+    "name": "set.isdisjoint",
+    "signature": "set.isdisjoint(other)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns True if the set and another iterable share no elements at all.",
+    "keywords": [
+      "no overlap",
+      "mutually exclusive",
+      "disjoint",
+      "set",
+      "other"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-issubset",
+    "name": "set.issubset",
+    "signature": "set.issubset(other)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns True if every element in this set is also present in the other iterable.",
+    "keywords": [
+      "contained in",
+      "subset",
+      "all in",
+      "set",
+      "other"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-issuperset",
+    "name": "set.issuperset",
+    "signature": "set.issuperset(other)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns True if this set contains every element from the other iterable.",
+    "keywords": [
+      "contains all",
+      "superset",
+      "set",
+      "other"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-pop",
+    "name": "set.pop",
+    "signature": "set.pop()",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes and returns an arbitrary element from the set.",
+    "keywords": [
+      "remove arbitrary",
+      "take one",
+      "set"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-remove",
+    "name": "set.remove",
+    "signature": "set.remove(elem)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes a specific element from the set in place, raising KeyError if it is not found.",
+    "keywords": [
+      "delete",
+      "strict remove",
+      "set",
+      "elem"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-symmetric-difference",
+    "name": "set.symmetric_difference",
+    "signature": "set.symmetric_difference(other)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a new set with elements that are in either this set or the other iterable, but not both.",
+    "keywords": [
+      "xor",
+      "exclusive",
+      "diff",
+      "set",
+      "other"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-symmetric-difference-update",
+    "name": "set.symmetric_difference_update",
+    "signature": "set.symmetric_difference_update(other)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Updates the set in place to keep only elements found in either this set or other, but not both.",
+    "keywords": [
+      "xor in place",
+      "toggle",
+      "set",
+      "other"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-union",
+    "name": "set.union",
+    "signature": "set.union(*others)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new set containing all unique elements from this set and all given iterables.",
+    "keywords": [
+      "combine",
+      "merge",
+      "or",
+      "set",
+      "*others"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "set-update",
+    "name": "set.update",
+    "signature": "set.update(*others)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds all elements from one or more iterables into the set in place.",
+    "keywords": [
+      "add many",
+      "merge in place",
+      "set",
+      "*others"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "tuple-count",
+    "name": "tuple.count",
+    "signature": "tuple.count(value)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Counts how many times a given value appears in the tuple.",
+    "keywords": [
+      "occurrences",
+      "tally",
+      "tuple",
+      "value"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "tuple-index",
+    "name": "tuple.index",
+    "signature": "tuple.index(value, start=0, stop=sys.maxsize)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the zero-based index of the first matching value in the tuple.",
+    "keywords": [
+      "find",
+      "position",
+      "tuple",
+      "value",
+      "start",
+      "stop"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "bytes-decode",
+    "name": "bytes.decode",
+    "signature": "bytes.decode(encoding='utf-8', errors='strict')",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Decodes a bytes object into a text string using the specified character encoding.",
+    "keywords": [
+      "utf-8",
+      "bytes to str",
+      "text",
+      "bytes",
+      "encoding",
+      "errors"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "int-from-bytes",
+    "name": "int.from_bytes",
+    "signature": "int.from_bytes(bytes, byteorder='big', *, signed=False)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Converts a sequence of raw bytes into an integer using the specified byte order and sign.",
+    "keywords": [
+      "endian",
+      "binary",
+      "decode integer",
+      "int",
+      "bytes",
+      "byteorder",
+      "signed"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-sqrt",
+    "name": "math.sqrt",
+    "signature": "math.sqrt(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Calculates the non-negative square root of a number as a float.",
+    "keywords": [
+      "square root",
+      "radical",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-pow",
+    "name": "math.pow",
+    "signature": "math.pow(x, y)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Raises x to the power of y and always returns the result as a floating-point number.",
+    "keywords": [
+      "exponent",
+      "power",
+      "float",
+      "math",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-fabs",
+    "name": "math.fabs",
+    "signature": "math.fabs(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the absolute value of a real number as a floating-point number.",
+    "keywords": [
+      "absolute",
+      "magnitude",
+      "positive",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-floor",
+    "name": "math.floor",
+    "signature": "math.floor(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a number down to the largest integer less than or equal to x.",
+    "keywords": [
+      "round down",
+      "integer",
+      "floor",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-ceil",
+    "name": "math.ceil",
+    "signature": "math.ceil(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a number up to the smallest integer greater than or equal to x.",
+    "keywords": [
+      "round up",
+      "ceiling",
+      "integer",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-trunc",
+    "name": "math.trunc",
+    "signature": "math.trunc(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Drops the fractional part of a number, rounding toward zero to an integer.",
+    "keywords": [
+      "truncate",
+      "toward zero",
+      "drop decimal",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-isclose",
+    "name": "math.isclose",
+    "signature": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether two floating-point numbers are approximately equal within a tolerance.",
+    "keywords": [
+      "float equality",
+      "tolerance",
+      "epsilon",
+      "math",
+      "a",
+      "b",
+      "rel_tol",
+      "abs_tol"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-gcd",
+    "name": "math.gcd",
+    "signature": "math.gcd(*integers)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the greatest common divisor of the given integers.",
+    "keywords": [
+      "divisor",
+      "fraction",
+      "simplify",
+      "math",
+      "*integers"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-lcm",
+    "name": "math.lcm",
+    "signature": "math.lcm(*integers)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the least common multiple of the given integers.",
+    "keywords": [
+      "multiple",
+      "common denominator",
+      "math",
+      "*integers"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-factorial",
+    "name": "math.factorial",
+    "signature": "math.factorial(n)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the factorial n! (the product of all positive integers up to n).",
+    "keywords": [
+      "permutations",
+      "n!",
+      "product",
+      "math",
+      "n"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-comb",
+    "name": "math.comb",
+    "signature": "math.comb(n, k)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the number of ways to choose k items from n items without repetition and without order.",
+    "keywords": [
+      "n choose k",
+      "binomial",
+      "combinations",
+      "math",
+      "n",
+      "k"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-perm",
+    "name": "math.perm",
+    "signature": "math.perm(n, k=None)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the number of ordered ways to pick k items from n items without repetition.",
+    "keywords": [
+      "permutations",
+      "arrangements",
+      "order",
+      "math",
+      "n",
+      "k"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-log",
+    "name": "math.log",
+    "signature": "math.log(x, base=math.e)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the logarithm of x to the given base, defaulting to the natural logarithm (base e).",
+    "keywords": [
+      "logarithm",
+      "ln",
+      "base",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-log2",
+    "name": "math.log2",
+    "signature": "math.log2(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the base-2 logarithm of x with higher accuracy than math.log(x, 2).",
+    "keywords": [
+      "binary logarithm",
+      "bits",
+      "base 2",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-log10",
+    "name": "math.log10",
+    "signature": "math.log10(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the base-10 logarithm of x with higher accuracy than math.log(x, 10).",
+    "keywords": [
+      "common logarithm",
+      "base 10",
+      "decibel",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-exp",
+    "name": "math.exp",
+    "signature": "math.exp(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns Euler's number e raised to the power of x.",
+    "keywords": [
+      "exponential",
+      "euler",
+      "e",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-sin",
+    "name": "math.sin",
+    "signature": "math.sin(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the sine of an angle x measured in radians.",
+    "keywords": [
+      "trigonometry",
+      "sine",
+      "radians",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-cos",
+    "name": "math.cos",
+    "signature": "math.cos(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the cosine of an angle x measured in radians.",
+    "keywords": [
+      "trigonometry",
+      "cosine",
+      "radians",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-tan",
+    "name": "math.tan",
+    "signature": "math.tan(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the tangent of an angle x measured in radians.",
+    "keywords": [
+      "trigonometry",
+      "tangent",
+      "radians",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-radians",
+    "name": "math.radians",
+    "signature": "math.radians(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an angle measurement from degrees into radians.",
+    "keywords": [
+      "angle",
+      "degrees to radians",
+      "trigonometry",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-degrees",
+    "name": "math.degrees",
+    "signature": "math.degrees(x)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an angle measurement from radians into degrees.",
+    "keywords": [
+      "angle",
+      "radians to degrees",
+      "trigonometry",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-hypot",
+    "name": "math.hypot",
+    "signature": "math.hypot(*coordinates)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the Euclidean distance from the origin to a point with the given coordinates.",
+    "keywords": [
+      "pythagorean",
+      "hypotenuse",
+      "distance",
+      "norm",
+      "math",
+      "*coordinates"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-prod",
+    "name": "math.prod",
+    "signature": "math.prod(iterable, *, start=1)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Multiplies all numbers in an iterable together, optionally starting from a given initial value.",
+    "keywords": [
+      "multiply",
+      "product",
+      "aggregate",
+      "math",
+      "iterable",
+      "start"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-isnan",
+    "name": "math.isnan",
+    "signature": "math.isnan(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns True if x is a floating-point NaN (Not a Number), and False otherwise.",
+    "keywords": [
+      "nan",
+      "not a number",
+      "float check",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "math-isinf",
+    "name": "math.isinf",
+    "signature": "math.isinf(x)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns True if x is positive or negative floating-point infinity.",
+    "keywords": [
+      "infinity",
+      "inf",
+      "float check",
+      "math",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-random",
+    "name": "random.random",
+    "signature": "random.random()",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a random floating-point number in the half-open range [0.0, 1.0).",
+    "keywords": [
+      "float",
+      "probability",
+      "rng",
+      "random"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-randint",
+    "name": "random.randint",
+    "signature": "random.randint(a, b)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a random integer N such that a <= N <= b, including both endpoints.",
+    "keywords": [
+      "integer",
+      "dice",
+      "inclusive",
+      "random",
+      "a",
+      "b"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-randrange",
+    "name": "random.randrange",
+    "signature": "random.randrange(start, stop=None, step=1)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a randomly selected element from range(start, stop, step) without building the range list.",
+    "keywords": [
+      "range",
+      "step",
+      "exclusive",
+      "random",
+      "start",
+      "stop"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-uniform",
+    "name": "random.uniform",
+    "signature": "random.uniform(a, b)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a random floating-point number between a and b.",
+    "keywords": [
+      "float range",
+      "continuous",
+      "uniform",
+      "random",
+      "a",
+      "b"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-choice",
+    "name": "random.choice",
+    "signature": "random.choice(seq)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Picks and returns a single random element from a non-empty sequence.",
+    "keywords": [
+      "pick one",
+      "select",
+      "sequence",
+      "random",
+      "seq"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-choices",
+    "name": "random.choices",
+    "signature": "random.choices(population, weights=None, *, cum_weights=None, k=1)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a list of k elements chosen from population with replacement, optionally using weights.",
+    "keywords": [
+      "weighted",
+      "with replacement",
+      "k items",
+      "random",
+      "population",
+      "weights",
+      "cum_weights",
+      "k"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-sample",
+    "name": "random.sample",
+    "signature": "random.sample(population, k, *, counts=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a list of k unique elements chosen from the population without replacement.",
+    "keywords": [
+      "without replacement",
+      "unique",
+      "subset",
+      "random",
+      "population",
+      "k",
+      "counts"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-shuffle",
+    "name": "random.shuffle",
+    "signature": "random.shuffle(x)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Randomly reorders the elements of a mutable list in place.",
+    "keywords": [
+      "reorder",
+      "in place",
+      "cards",
+      "random",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "random-seed",
+    "name": "random.seed",
+    "signature": "random.seed(a=None, version=2)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Initializes the random number generator so subsequent random calls can be reproduced.",
+    "keywords": [
+      "reproducible",
+      "deterministic",
+      "testing",
+      "random",
+      "a",
+      "version"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "statistics-mean",
+    "name": "statistics.mean",
+    "signature": "statistics.mean(data)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Calculates the arithmetic average of a non-empty sequence or iterable of numbers.",
+    "keywords": [
+      "average",
+      "arithmetic mean",
+      "stats",
+      "statistics",
+      "data"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "statistics-median",
+    "name": "statistics.median",
+    "signature": "statistics.median(data)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Finds the middle value of numeric data, averaging the two middle values when the count is even.",
+    "keywords": [
+      "middle",
+      "percentile",
+      "robust average",
+      "statistics",
+      "data"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "statistics-mode",
+    "name": "statistics.mode",
+    "signature": "statistics.mode(data)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the single most frequently occurring value in discrete or nominal data.",
+    "keywords": [
+      "most common",
+      "frequency",
+      "categorical",
+      "statistics",
+      "data"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "statistics-stdev",
+    "name": "statistics.stdev",
+    "signature": "statistics.stdev(data, xbar=None)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the sample standard deviation of numeric data (dividing by n - 1).",
+    "keywords": [
+      "spread",
+      "standard deviation",
+      "variance",
+      "statistics",
+      "data",
+      "xbar"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-cwd",
+    "name": "Path.cwd",
+    "signature": "Path.cwd()",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a Path object pointing to the current working directory where Python is running.",
+    "keywords": [
+      "current",
+      "working",
+      "directory",
+      "pwd",
+      "pathlib"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-home",
+    "name": "Path.home",
+    "signature": "Path.home()",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a Path object pointing to the current user's home directory across any operating system.",
+    "keywords": [
+      "home",
+      "user",
+      "tilde",
+      "directory",
+      "pathlib"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-exists",
+    "name": "Path.exists",
+    "signature": "path.exists(*, follow_symlinks=True)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether a file or directory currently exists at the given path on disk.",
+    "keywords": [
+      "exists",
+      "check",
+      "file",
+      "directory",
+      "pathlib",
+      "follow_symlinks"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-is-file",
+    "name": "Path.is_file",
+    "signature": "path.is_file(*, follow_symlinks=True)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether the path exists and points to a regular file rather than a directory.",
+    "keywords": [
+      "is_file",
+      "file",
+      "check",
+      "regular",
+      "pathlib",
+      "follow_symlinks"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-is-dir",
+    "name": "Path.is_dir",
+    "signature": "path.is_dir(*, follow_symlinks=True)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether the path exists and points to a directory rather than a regular file.",
+    "keywords": [
+      "is_dir",
+      "directory",
+      "folder",
+      "check",
+      "pathlib",
+      "follow_symlinks"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-read-text",
+    "name": "Path.read_text",
+    "signature": "path.read_text(encoding=None, errors=None, newline=None)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file in text mode, reads its entire contents into a string, and closes it automatically.",
+    "keywords": [
+      "read",
+      "text",
+      "file",
+      "utf-8",
+      "pathlib",
+      "encoding",
+      "errors",
+      "newline"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-write-text",
+    "name": "Path.write_text",
+    "signature": "path.write_text(data, encoding=None, errors=None, newline=None)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file in text mode, writes a string to it (overwriting any existing content), and closes it.",
+    "keywords": [
+      "write",
+      "save",
+      "text",
+      "file",
+      "pathlib",
+      "data",
+      "encoding",
+      "errors",
+      "newline"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-mkdir",
+    "name": "Path.mkdir",
+    "signature": "path.mkdir(mode=0o777, parents=False, exist_ok=False)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a new directory at the path, optionally creating missing parent folders too.",
+    "keywords": [
+      "mkdir",
+      "create",
+      "directory",
+      "folder",
+      "parents",
+      "pathlib",
+      "mode",
+      "exist_ok"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-unlink",
+    "name": "Path.unlink",
+    "signature": "path.unlink(missing_ok=False)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes a file or symbolic link from the filesystem, optionally ignoring missing files.",
+    "keywords": [
+      "unlink",
+      "delete",
+      "remove",
+      "file",
+      "pathlib",
+      "missing_ok"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-rename",
+    "name": "Path.rename",
+    "signature": "path.rename(target)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Renames or moves a file or directory to a new target path and returns the new Path.",
+    "keywords": [
+      "rename",
+      "move",
+      "file",
+      "target",
+      "pathlib"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-glob",
+    "name": "Path.glob",
+    "signature": "path.glob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
     "category": "files",
     "level": "intermediate",
-    "summary": "Opens a file for reading or writing and gives you a handle for working with its contents.",
-    "keywords": []
+    "summary": "Finds all files and directories inside a folder that match a wildcard pattern like '*.py'.",
+    "keywords": [
+      "glob",
+      "wildcard",
+      "search",
+      "files",
+      "pattern",
+      "pathlib",
+      "case_sensitive",
+      "recurse_symlinks"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-rglob",
+    "name": "Path.rglob",
+    "signature": "path.rglob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Recursively searches a directory and all its subdirectories for paths matching a pattern.",
+    "keywords": [
+      "rglob",
+      "recursive",
+      "search",
+      "subdirectories",
+      "pattern",
+      "pathlib",
+      "case_sensitive",
+      "recurse_symlinks"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-iterdir",
+    "name": "Path.iterdir",
+    "signature": "path.iterdir()",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Yields Path objects for every immediate file and subfolder inside a directory.",
+    "keywords": [
+      "iterdir",
+      "list",
+      "directory",
+      "contents",
+      "pathlib"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "pathlib-with-suffix",
+    "name": "Path.with_suffix",
+    "signature": "path.with_suffix(suffix)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a new Path with the file extension replaced by a different suffix.",
+    "keywords": [
+      "suffix",
+      "extension",
+      "rename",
+      "pathlib",
+      "replace"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-getcwd",
+    "name": "os.getcwd",
+    "signature": "os.getcwd()",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns the current working directory as a plain string.",
+    "keywords": [
+      "getcwd",
+      "cwd",
+      "directory",
+      "os",
+      "pwd"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-listdir",
+    "name": "os.listdir",
+    "signature": "os.listdir(path=None)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a list of filenames and folder names inside the given directory.",
+    "keywords": [
+      "listdir",
+      "files",
+      "directory",
+      "names",
+      "os",
+      "path"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-makedirs",
+    "name": "os.makedirs",
+    "signature": "os.makedirs(name, mode=0o777, exist_ok=False)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a directory and any missing parent directories along the path.",
+    "keywords": [
+      "makedirs",
+      "mkdir",
+      "create",
+      "folders",
+      "recursive",
+      "os",
+      "name",
+      "mode",
+      "exist_ok"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-remove",
+    "name": "os.remove",
+    "signature": "os.remove(path, *, dir_fd=None)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes a single file from the filesystem (equivalent to os.unlink).",
+    "keywords": [
+      "remove",
+      "delete",
+      "unlink",
+      "file",
+      "os",
+      "path",
+      "dir_fd"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-getenv",
+    "name": "os.getenv",
+    "signature": "os.getenv(key, default=None)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Reads an environment variable by name and returns a fallback value if it is not set.",
+    "keywords": [
+      "getenv",
+      "env",
+      "environment",
+      "config",
+      "secret",
+      "os",
+      "key",
+      "default"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-walk",
+    "name": "os.walk",
+    "signature": "os.walk(top, topdown=True, onerror=None, followlinks=False)",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Walks a directory tree, yielding (dirpath, dirnames, filenames) tuples for every folder.",
+    "keywords": [
+      "walk",
+      "tree",
+      "traverse",
+      "recursive",
+      "directories",
+      "os",
+      "top",
+      "topdown",
+      "onerror",
+      "followlinks"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-path-join",
+    "name": "os.path.join",
+    "signature": "os.path.join(a, *p)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Combines multiple path segments into a single path using the operating system's separator.",
+    "keywords": [
+      "join",
+      "path",
+      "combine",
+      "separator",
+      "os.path",
+      "a",
+      "*p"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-path-basename",
+    "name": "os.path.basename",
+    "signature": "os.path.basename(p)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Extracts the final filename or folder name from a full path string.",
+    "keywords": [
+      "basename",
+      "filename",
+      "path",
+      "os.path",
+      "tail",
+      "p"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-path-dirname",
+    "name": "os.path.dirname",
+    "signature": "os.path.dirname(p)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Extracts the parent directory portion of a path string, dropping the final component.",
+    "keywords": [
+      "dirname",
+      "folder",
+      "parent",
+      "path",
+      "os.path",
+      "p"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "os-path-splitext",
+    "name": "os.path.splitext",
+    "signature": "os.path.splitext(p)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Splits a path into a (root, extension) pair so you can inspect or swap the file extension.",
+    "keywords": [
+      "splitext",
+      "extension",
+      "suffix",
+      "split",
+      "os.path",
+      "p"
+    ]
   },
   {
     "langId": "python",
     "langName": "Python",
     "id": "json-loads",
     "name": "json.loads",
-    "signature": "json.loads(s)",
+    "signature": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Parses a JSON-formatted string or bytes object into native Python dicts, lists, and primitives.",
+    "keywords": [
+      "json",
+      "loads",
+      "parse",
+      "deserialize",
+      "string",
+      "s",
+      "cls",
+      "object_hook",
+      "parse_float",
+      "parse_int",
+      "parse_constant",
+      "object_pairs_hook",
+      "**kw"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "json-dumps",
+    "name": "json.dumps",
+    "signature": "json.dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Converts a Python object into a JSON-formatted string with optional indentation and key sorting.",
+    "keywords": [
+      "json",
+      "dumps",
+      "serialize",
+      "pretty",
+      "indent",
+      "obj",
+      "skipkeys",
+      "ensure_ascii",
+      "check_circular",
+      "allow_nan",
+      "cls",
+      "separators",
+      "default",
+      "sort_keys",
+      "**kw"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "json-load",
+    "name": "json.load",
+    "signature": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads and parses JSON directly from an open file-like object into Python values.",
+    "keywords": [
+      "json",
+      "load",
+      "file",
+      "read",
+      "parse",
+      "fp",
+      "cls",
+      "object_hook",
+      "parse_float",
+      "parse_int",
+      "parse_constant",
+      "object_pairs_hook",
+      "**kw"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "json-dump",
+    "name": "json.dump",
+    "signature": "json.dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Serializes a Python object as JSON and writes it directly into an open file-like object.",
+    "keywords": [
+      "json",
+      "dump",
+      "write",
+      "file",
+      "save",
+      "obj",
+      "fp",
+      "skipkeys",
+      "ensure_ascii",
+      "check_circular",
+      "allow_nan",
+      "cls",
+      "indent",
+      "separators",
+      "default",
+      "sort_keys",
+      "**kw"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-search",
+    "name": "re.search",
+    "signature": "re.search(pattern, string, flags=0)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Scans anywhere inside a string for the first substring matching a regular expression.",
+    "keywords": [
+      "regex",
+      "search",
+      "pattern",
+      "match",
+      "re",
+      "string",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-match",
+    "name": "re.match",
+    "signature": "re.match(pattern, string, flags=0)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks if a regular expression matches right at the beginning of a string.",
+    "keywords": [
+      "regex",
+      "match",
+      "prefix",
+      "start",
+      "re",
+      "pattern",
+      "string",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-fullmatch",
+    "name": "re.fullmatch",
+    "signature": "re.fullmatch(pattern, string, flags=0)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the entire string from start to end matches a regular expression pattern.",
+    "keywords": [
+      "regex",
+      "fullmatch",
+      "validate",
+      "exact",
+      "re",
+      "pattern",
+      "string",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-findall",
+    "name": "re.findall",
+    "signature": "re.findall(pattern, string, flags=0)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds all non-overlapping regex matches in a string and returns them as a list.",
+    "keywords": [
+      "regex",
+      "findall",
+      "extract",
+      "list",
+      "re",
+      "pattern",
+      "string",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-finditer",
+    "name": "re.finditer",
+    "signature": "re.finditer(pattern, string, flags=0)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Yields Match objects one by one for every non-overlapping match, preserving positions and groups.",
+    "keywords": [
+      "regex",
+      "finditer",
+      "iterator",
+      "span",
+      "positions",
+      "re",
+      "pattern",
+      "string",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-sub",
+    "name": "re.sub",
+    "signature": "re.sub(pattern, repl, string, count=0, flags=0)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Replaces occurrences of a regex pattern in a string with replacement text or a callback result.",
+    "keywords": [
+      "regex",
+      "sub",
+      "replace",
+      "substitute",
+      "re",
+      "pattern",
+      "repl",
+      "string",
+      "count",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-split",
+    "name": "re.split",
+    "signature": "re.split(pattern, string, maxsplit=0, flags=0)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string wherever a regular expression pattern matches, returning a list of pieces.",
+    "keywords": [
+      "regex",
+      "split",
+      "tokenize",
+      "delimiter",
+      "re",
+      "pattern",
+      "string",
+      "maxsplit",
+      "flags"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-compile",
+    "name": "re.compile",
+    "signature": "re.compile(pattern, flags=0)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Compiles a regular expression pattern into a reusable Pattern object for repeated matching.",
+    "keywords": [
+      "regex",
+      "compile",
+      "pattern",
+      "reuse",
+      "flags",
+      "re"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "re-escape",
+    "name": "re.escape",
+    "signature": "re.escape(pattern)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Escapes special regex characters in a string so it can be matched literally.",
+    "keywords": [
+      "regex",
+      "escape",
+      "literal",
+      "sanitize",
+      "re",
+      "pattern"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "csv-reader",
+    "name": "csv.reader",
+    "signature": "csv.reader(iterable, /, dialect='excel', **fmtparams)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads CSV-formatted lines from a file or iterable, yielding each row as a list of strings.",
+    "keywords": [
+      "csv",
+      "reader",
+      "parse",
+      "rows",
+      "spreadsheet",
+      "iterable",
+      "dialect",
+      "**fmtparams"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "csv-dictreader",
+    "name": "csv.DictReader",
+    "signature": "csv.DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads CSV lines into dictionaries keyed by the header row column names.",
+    "keywords": [
+      "csv",
+      "DictReader",
+      "headers",
+      "dict",
+      "table",
+      "f",
+      "fieldnames",
+      "restkey",
+      "restval",
+      "dialect",
+      "*args",
+      "**kwds"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "csv-writer",
+    "name": "csv.writer",
+    "signature": "csv.writer(fileobj, /, dialect='excel', **fmtparams)",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a writer object that formats Python sequences as properly quoted CSV rows.",
+    "keywords": [
+      "csv",
+      "writer",
+      "export",
+      "writerow",
+      "table",
+      "fileobj",
+      "dialect",
+      "**fmtparams"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "collections-counter",
+    "name": "collections.Counter",
+    "signature": "collections.Counter(iterable=None, /, **kwds)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "A dict subclass that counts hashable items automatically and returns 0 for missing keys.",
+    "keywords": [
+      "counter",
+      "frequency",
+      "count",
+      "tally",
+      "collections",
+      "iterable",
+      "**kwds"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "collections-defaultdict",
+    "name": "collections.defaultdict",
+    "signature": "collections.defaultdict(default_factory=None, /, **kwargs)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "A dictionary subclass that calls a factory function to create a default value for missing keys.",
+    "keywords": [
+      "defaultdict",
+      "dict",
+      "grouping",
+      "factory",
+      "collections",
+      "default_factory",
+      "**kwargs"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "collections-deque",
+    "name": "collections.deque",
+    "signature": "collections.deque(iterable=(), maxlen=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "A double-ended queue supporting fast O(1) appends and pops from both the left and right ends.",
+    "keywords": [
+      "deque",
+      "queue",
+      "stack",
+      "fifo",
+      "collections",
+      "iterable",
+      "maxlen"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "collections-namedtuple",
+    "name": "collections.namedtuple",
+    "signature": "collections.namedtuple(typename, field_names, *, rename=False, defaults=None, module=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a lightweight immutable tuple subclass whose elements can be accessed by attribute name.",
+    "keywords": [
+      "namedtuple",
+      "tuple",
+      "record",
+      "struct",
+      "collections",
+      "typename",
+      "field_names",
+      "rename",
+      "defaults",
+      "module"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "collections-chainmap",
+    "name": "collections.ChainMap",
+    "signature": "collections.ChainMap(*maps)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Groups multiple dictionaries into a single view that searches them in order on key lookup.",
+    "keywords": [
+      "chainmap",
+      "dict",
+      "merge",
+      "config",
+      "layers",
+      "collections",
+      "*maps"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-chain",
+    "name": "itertools.chain",
+    "signature": "itertools.chain(*iterables)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Links multiple iterables end-to-end into one lazy iterator without copying elements into a new list.",
+    "keywords": [
+      "chain",
+      "concat",
+      "flatten",
+      "itertools",
+      "iterator",
+      "*iterables"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-islice",
+    "name": "itertools.islice",
+    "signature": "itertools.islice(iterable, start, stop=None, step=1)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Slices any iterator or generator by position (start, stop, step) without converting it to a list.",
+    "keywords": [
+      "islice",
+      "slice",
+      "generator",
+      "iterator",
+      "itertools",
+      "iterable",
+      "start",
+      "stop",
+      "step"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-cycle",
+    "name": "itertools.cycle",
+    "signature": "itertools.cycle(iterable)",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Loops over an iterable endlessly, repeating its elements from the beginning once it finishes.",
+    "keywords": [
+      "cycle",
+      "infinite",
+      "repeat",
+      "loop",
+      "itertools",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-repeat",
+    "name": "itertools.repeat",
+    "signature": "itertools.repeat(object, times=None)",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Yields the exact same object repeatedly, either forever or a specified number of times.",
+    "keywords": [
+      "repeat",
+      "constant",
+      "iterator",
+      "times",
+      "itertools",
+      "object"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-count",
+    "name": "itertools.count",
+    "signature": "itertools.count(start=0, step=1)",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Creates an infinite arithmetic counter starting at start and advancing by step on each next().",
+    "keywords": [
+      "count",
+      "counter",
+      "infinite",
+      "sequence",
+      "itertools",
+      "start",
+      "step"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-accumulate",
+    "name": "itertools.accumulate",
+    "signature": "itertools.accumulate(iterable, func=None, *, initial=None)",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes running totals (or running results of any two-argument function) across an iterable.",
+    "keywords": [
+      "accumulate",
+      "running total",
+      "prefix sum",
+      "itertools",
+      "iterable",
+      "func",
+      "initial"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-groupby",
+    "name": "itertools.groupby",
+    "signature": "itertools.groupby(iterable, key=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Groups consecutive elements in an iterable that share the same key value.",
+    "keywords": [
+      "groupby",
+      "group",
+      "consecutive",
+      "runs",
+      "itertools",
+      "iterable",
+      "key"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-product",
+    "name": "itertools.product",
+    "signature": "itertools.product(*iterables, repeat=1)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Computes the Cartesian product of input iterables, equivalent to nested for-loops.",
+    "keywords": [
+      "product",
+      "cartesian",
+      "nested loops",
+      "pairs",
+      "itertools",
+      "*iterables",
+      "repeat"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-permutations",
+    "name": "itertools.permutations",
+    "signature": "itertools.permutations(iterable, r=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Yields all possible ordered arrangements of length r from the elements of an iterable.",
+    "keywords": [
+      "permutations",
+      "order",
+      "arrangements",
+      "combinatorics",
+      "itertools",
+      "iterable",
+      "r"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-combinations",
+    "name": "itertools.combinations",
+    "signature": "itertools.combinations(iterable, r)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Yields all unordered r-length subsets of an iterable without repeating any element.",
+    "keywords": [
+      "combinations",
+      "subsets",
+      "choose",
+      "combinatorics",
+      "itertools",
+      "iterable",
+      "r"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-zip-longest",
+    "name": "itertools.zip_longest",
+    "signature": "itertools.zip_longest(*iterables, fillvalue=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Zips multiple iterables together until the longest one finishes, padding shorter ones with fillvalue.",
+    "keywords": [
+      "zip_longest",
+      "zip",
+      "pad",
+      "fillvalue",
+      "itertools",
+      "*iterables"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-batched",
+    "name": "itertools.batched",
+    "signature": "itertools.batched(iterable, n, *, strict=False)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Splits an iterable into fixed-size tuple chunks of length n (added in Python 3.12).",
+    "keywords": [
+      "batched",
+      "chunks",
+      "paginate",
+      "batch",
+      "itertools",
+      "iterable",
+      "n",
+      "strict"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-pairwise",
+    "name": "itertools.pairwise",
+    "signature": "itertools.pairwise(iterable)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Yields overlapping consecutive (prev, next) pairs from an iterable.",
+    "keywords": [
+      "pairwise",
+      "adjacent",
+      "sliding window",
+      "pairs",
+      "itertools",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "itertools-takewhile",
+    "name": "itertools.takewhile",
+    "signature": "itertools.takewhile(predicate, iterable)",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Yields items from an iterable while a condition stays True, stopping immediately at the first False.",
+    "keywords": [
+      "takewhile",
+      "predicate",
+      "stop",
+      "filter",
+      "itertools",
+      "iterable"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "functools-reduce",
+    "name": "functools.reduce",
+    "signature": "functools.reduce(function, iterable, initial=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Applies a two-argument function cumulatively from left to right to fold an iterable into one value.",
+    "keywords": [
+      "reduce",
+      "fold",
+      "accumulate",
+      "functional",
+      "functools",
+      "function",
+      "iterable",
+      "initial"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "functools-partial",
+    "name": "functools.partial",
+    "signature": "functools.partial(func, /, *args, **keywords)",
     "category": "core",
     "level": "intermediate",
-    "summary": "Reads a JSON document from a string and builds the corresponding Python values.",
-    "keywords": []
+    "summary": "Freezes some positional or keyword arguments of a function, returning a simpler callable.",
+    "keywords": [
+      "partial",
+      "currying",
+      "bind",
+      "arguments",
+      "functools",
+      "func",
+      "*args",
+      "**keywords"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "functools-lru-cache",
+    "name": "functools.lru_cache",
+    "signature": "functools.lru_cache(maxsize=128, typed=False)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Decorator that memoizes up to maxsize recent function calls, evicting the least recently used.",
+    "keywords": [
+      "lru_cache",
+      "memoize",
+      "cache",
+      "decorator",
+      "functools",
+      "maxsize",
+      "typed"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "functools-cache",
+    "name": "functools.cache",
+    "signature": "functools.cache(user_function)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Lightweight unbounded memoization decorator (equivalent to @lru_cache(maxsize=None)).",
+    "keywords": [
+      "cache",
+      "memoize",
+      "decorator",
+      "fast",
+      "functools",
+      "user_function"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "functools-wraps",
+    "name": "functools.wraps",
+    "signature": "functools.wraps(wrapped, assigned=('__module__', '__name__', '__qualname__', '__doc__', '__annotate__', '__type_params__'), updated=('__dict__',))",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Decorator for wrapper functions that preserves the original function's name, docstring, and metadata.",
+    "keywords": [
+      "wraps",
+      "decorator",
+      "metadata",
+      "wrapper",
+      "functools",
+      "wrapped",
+      "assigned",
+      "updated"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "functools-cmp-to-key",
+    "name": "functools.cmp_to_key",
+    "signature": "functools.cmp_to_key(mycmp)",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Converts an old-style two-argument comparison function into a key= function for sorted() or list.sort().",
+    "keywords": [
+      "cmp_to_key",
+      "sort",
+      "comparator",
+      "key",
+      "functools",
+      "mycmp"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "datetime-now",
+    "name": "datetime.now",
+    "signature": "datetime.now(tz=None)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns a datetime object representing the current local date and time, or a specific timezone.",
+    "keywords": [
+      "datetime",
+      "now",
+      "clock",
+      "date",
+      "timezone",
+      "tz"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "datetime-strptime",
+    "name": "datetime.strptime",
+    "signature": "datetime.strptime(date_string, format)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Parses a formatted date/time string into a datetime object according to a format pattern.",
+    "keywords": [
+      "strptime",
+      "parse",
+      "date",
+      "format",
+      "datetime",
+      "date_string"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "datetime-strftime",
+    "name": "datetime.strftime",
+    "signature": "dt.strftime(format)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Formats a datetime object into a human-readable string using format codes like '%Y-%m-%d'.",
+    "keywords": [
+      "strftime",
+      "format",
+      "date",
+      "string",
+      "datetime"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "datetime-fromisoformat",
+    "name": "datetime.fromisoformat",
+    "signature": "datetime.fromisoformat(date_string)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Parses standard ISO 8601 date and timestamp strings (including trailing 'Z') into a datetime.",
+    "keywords": [
+      "fromisoformat",
+      "iso8601",
+      "parse",
+      "timestamp",
+      "datetime",
+      "date_string"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "time-sleep",
+    "name": "time.sleep",
+    "signature": "time.sleep(seconds)",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Pauses execution of the current thread for the given number of seconds (supports floats).",
+    "keywords": [
+      "sleep",
+      "pause",
+      "delay",
+      "wait",
+      "time",
+      "seconds"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "time-perf-counter",
+    "name": "time.perf_counter",
+    "signature": "time.perf_counter()",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a high-resolution monotonic timer in fractional seconds for measuring elapsed durations.",
+    "keywords": [
+      "perf_counter",
+      "benchmark",
+      "timer",
+      "elapsed",
+      "time"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "heapq-heapify",
+    "name": "heapq.heapify",
+    "signature": "heapq.heapify(x)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Transforms a Python list into a min-heap in-place in linear O(n) time.",
+    "keywords": [
+      "heapify",
+      "heap",
+      "priority queue",
+      "min-heap",
+      "heapq",
+      "x"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "heapq-heappush",
+    "name": "heapq.heappush",
+    "signature": "heapq.heappush(heap, item)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Pushes a new item onto a heap list while preserving the min-heap invariant.",
+    "keywords": [
+      "heappush",
+      "heap",
+      "push",
+      "priority queue",
+      "heapq",
+      "item"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "heapq-heappop",
+    "name": "heapq.heappop",
+    "signature": "heapq.heappop(heap)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes and returns the smallest item from a heap list while maintaining heap order.",
+    "keywords": [
+      "heappop",
+      "heap",
+      "pop",
+      "min",
+      "heapq"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "heapq-nlargest",
+    "name": "heapq.nlargest",
+    "signature": "heapq.nlargest(n, iterable, key=None)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Finds the n largest elements in an iterable without needing to sort the entire dataset.",
+    "keywords": [
+      "nlargest",
+      "top",
+      "max",
+      "ranking",
+      "heapq",
+      "n",
+      "iterable",
+      "key"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "bisect-bisect-left",
+    "name": "bisect.bisect_left",
+    "signature": "bisect.bisect_left(a, x, lo=0, hi=None, *, key=None)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Uses binary search on a sorted list to find the leftmost index where x can be inserted.",
+    "keywords": [
+      "bisect",
+      "binary search",
+      "sorted",
+      "index",
+      "bisect_left",
+      "a",
+      "x",
+      "lo",
+      "hi",
+      "key"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "copy-deepcopy",
+    "name": "copy.deepcopy",
+    "signature": "copy.deepcopy(x, memo=None)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Recursively duplicates an object and all nested objects inside it so edits never leak back.",
+    "keywords": [
+      "deepcopy",
+      "clone",
+      "copy",
+      "nested",
+      "mutation",
+      "x",
+      "memo"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "subprocess-run",
+    "name": "subprocess.run",
+    "signature": "subprocess.run(args, *, stdin=None, input=None, stdout=None, stderr=None, capture_output=False, shell=False, cwd=None, timeout=None, check=False, encoding=None, errors=None, text=None, env=None)",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Runs an external command, waits for it to finish, and returns a CompletedProcess result.",
+    "keywords": [
+      "subprocess",
+      "command",
+      "shell",
+      "exec",
+      "cli",
+      "args",
+      "input",
+      "capture_output",
+      "cwd",
+      "timeout",
+      "check",
+      "text"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "asyncio-run",
+    "name": "asyncio.run",
+    "signature": "asyncio.run(main, *, debug=None, loop_factory=None)",
+    "category": "async",
+    "level": "beginner",
+    "summary": "Runs an async coroutine from synchronous code, managing the event loop lifecycle automatically.",
+    "keywords": [
+      "asyncio",
+      "run",
+      "coroutine",
+      "event loop",
+      "async",
+      "main",
+      "debug",
+      "loop_factory"
+    ]
+  },
+  {
+    "langId": "python",
+    "langName": "Python",
+    "id": "asyncio-gather",
+    "name": "asyncio.gather",
+    "signature": "asyncio.gather(*coros_or_futures, return_exceptions=False)",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Runs multiple awaitables concurrently and returns a list of their results in the original order.",
+    "keywords": [
+      "asyncio",
+      "gather",
+      "concurrent",
+      "await",
+      "async",
+      "*coros_or_futures",
+      "return_exceptions"
+    ]
   },
   {
     "langId": "r",
@@ -10548,7 +22143,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "console",
-      "display"
+      "display",
+      "base",
+      "x"
     ]
   },
   {
@@ -10563,7 +22160,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "readline",
       "input",
-      "console"
+      "console",
+      "base",
+      "prompt"
     ]
   },
   {
@@ -10578,7 +22177,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trimws",
       "whitespace",
-      "string"
+      "string",
+      "base",
+      "x",
+      "which"
     ]
   },
   {
@@ -10593,7 +22195,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "strsplit",
       "split",
-      "delimiter"
+      "delimiter",
+      "base",
+      "x",
+      "fixed"
     ]
   },
   {
@@ -10608,7 +22213,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "paste0",
       "concatenate",
-      "string"
+      "string",
+      "base",
+      "...",
+      "sep"
     ]
   },
   {
@@ -10623,7 +22231,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "toupper",
       "uppercase",
-      "string"
+      "string",
+      "base",
+      "x"
     ]
   },
   {
@@ -10638,7 +22248,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "gsub",
       "replace",
-      "regexp"
+      "regexp",
+      "base",
+      "pattern",
+      "replacement",
+      "x"
     ]
   },
   {
@@ -10653,7 +22267,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "c",
       "vector",
-      "combine"
+      "combine",
+      "base",
+      "..."
     ]
   },
   {
@@ -10668,7 +22284,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "length",
       "count",
-      "vector"
+      "vector",
+      "base",
+      "x"
     ]
   },
   {
@@ -10683,7 +22301,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "lapply",
       "map",
-      "list"
+      "list",
+      "base",
+      "X",
+      "FUN"
     ]
   },
   {
@@ -10698,7 +22319,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "vapply",
       "map",
-      "type-safe"
+      "type-safe",
+      "base",
+      "X",
+      "FUN",
+      "FUN.VALUE"
     ]
   },
   {
@@ -10713,7 +22338,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "vector"
+      "vector",
+      "base",
+      "x",
+      "decreasing"
     ]
   },
   {
@@ -10728,7 +22356,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "mean",
       "average",
-      "numeric"
+      "numeric",
+      "base",
+      "x",
+      "na.rm"
     ]
   },
   {
@@ -10743,7 +22374,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sum",
       "total",
-      "numeric"
+      "numeric",
+      "base",
+      "...",
+      "na.rm"
     ]
   },
   {
@@ -10758,7 +22392,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "ifelse",
       "condition",
-      "vector"
+      "vector",
+      "base",
+      "test",
+      "yes",
+      "no"
     ]
   },
   {
@@ -10773,7 +22411,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "read-table",
       "csv",
-      "import"
+      "import",
+      "base",
+      "file",
+      "header",
+      "sep"
     ]
   },
   {
@@ -10785,7 +22427,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes a value in display form to the chosen output port and follows it with a newline.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10796,7 +22440,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Fills a format string with values to build a message that you can save or print later.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10807,7 +22453,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Separates text into a list of fields so each part can be examined or transformed on its own.",
-    "keywords": []
+    "keywords": [
+      "racket/string"
+    ]
   },
   {
     "langId": "racket",
@@ -10818,7 +22466,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Places a separator between neighboring strings and builds one line from the resulting pieces.",
-    "keywords": []
+    "keywords": [
+      "racket/string"
+    ]
   },
   {
     "langId": "racket",
@@ -10829,7 +22479,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Removes matching separators from the edges of text, using whitespace as the default separator.",
-    "keywords": []
+    "keywords": [
+      "racket/string"
+    ]
   },
   {
     "langId": "racket",
@@ -10840,7 +22492,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Collects its argument values in a new list in the order in which they appear.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10851,7 +22505,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Constructs a pair. Passing a list as the second argument adds one new item to its front.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10862,7 +22518,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Walks through a proper list and counts the elements at its top level.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10873,7 +22531,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Calls a procedure on corresponding items of one or more lists and collects the answers in order.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10884,7 +22544,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Selects the list elements for which the predicate produces a true value and keeps their relative order.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10895,7 +22557,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Combines each list element with a running value, visiting elements from the start of the list.",
-    "keywords": []
+    "keywords": [
+      "racket/base",
+      "procedure",
+      "initial",
+      "lst"
+    ]
   },
   {
     "langId": "racket",
@@ -10906,7 +22573,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Keeps the first appearance of each distinct item, using equal? by default to compare values.",
-    "keywords": []
+    "keywords": [
+      "racket/list"
+    ]
   },
   {
     "langId": "racket",
@@ -10917,7 +22586,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Divides two integers and truncates the result toward zero, which can count complete groups.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10928,7 +22599,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Finds the amount left over after integer division using a quotient truncated toward zero.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "racket",
@@ -10939,7 +22612,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Looks up a key in a hash table and can use a fallback when the key is missing.",
-    "keywords": []
+    "keywords": [
+      "racket/base"
+    ]
   },
   {
     "langId": "ruby",
@@ -10953,7 +22628,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "puts",
       "output",
-      "print"
+      "print",
+      "Kernel",
+      "objects"
     ]
   },
   {
@@ -10968,7 +22645,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "gets",
       "input",
-      "stdin"
+      "stdin",
+      "IO",
+      "sep"
     ]
   },
   {
@@ -10983,7 +22662,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "no-newline"
+      "no-newline",
+      "Kernel",
+      "objects"
     ]
   },
   {
@@ -10998,7 +22679,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "strip",
       "trim",
-      "whitespace"
+      "whitespace",
+      "String"
     ]
   },
   {
@@ -11013,7 +22695,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "uppercase",
       "case",
-      "string"
+      "string",
+      "String"
     ]
   },
   {
@@ -11028,7 +22711,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "array",
-      "separator"
+      "separator",
+      "String",
+      "pattern",
+      "limit"
     ]
   },
   {
@@ -11043,7 +22729,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "join",
       "combine",
-      "array"
+      "array",
+      "Array",
+      "sep"
     ]
   },
   {
@@ -11058,7 +22746,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "gsub",
       "replace",
-      "regexp"
+      "regexp",
+      "String",
+      "pattern",
+      "replacement"
     ]
   },
   {
@@ -11073,7 +22764,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "include",
       "contains",
-      "search"
+      "search",
+      "String",
+      "substr"
     ]
   },
   {
@@ -11088,7 +22781,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "push",
       "append",
-      "array"
+      "array",
+      "Array",
+      "obj"
     ]
   },
   {
@@ -11103,7 +22798,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "size",
       "length",
-      "count"
+      "count",
+      "Array"
     ]
   },
   {
@@ -11118,7 +22814,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "block"
+      "block",
+      "Array"
     ]
   },
   {
@@ -11133,7 +22830,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "select",
       "filter",
-      "where"
+      "where",
+      "Array"
     ]
   },
   {
@@ -11148,7 +22846,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "array"
+      "array",
+      "Array"
     ]
   },
   {
@@ -11163,7 +22862,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "inject",
       "reduce",
-      "fold"
+      "fold",
+      "Array",
+      "initial"
     ]
   },
   {
@@ -11178,7 +22879,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "to-i",
       "integer",
-      "convert"
+      "convert",
+      "String"
     ]
   },
   {
@@ -11193,7 +22895,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "read",
-      "filesystem"
+      "filesystem",
+      "File",
+      "name",
+      "length",
+      "offset",
+      "opt"
     ]
   },
   {
@@ -11208,7 +22915,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "generate",
-      "encode"
+      "encode",
+      "JSON",
+      "obj"
     ]
   },
   {
@@ -11223,7 +22932,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "parse",
-      "decode"
+      "decode",
+      "JSON",
+      "source",
+      "opts"
     ]
   },
   {
@@ -11238,7 +22950,4219 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "file",
       "write",
-      "save"
+      "save",
+      "File",
+      "name",
+      "string",
+      "offset",
+      "opt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-println",
+    "name": "println!",
+    "signature": "macro_rules! println",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard output followed by a newline, making it the standard way to display program output.",
+    "keywords": [
+      "print",
+      "stdout",
+      "newline",
+      "format",
+      "output",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-print",
+    "name": "print!",
+    "signature": "macro_rules! print",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard output without appending a newline, useful for prompts and progress indicators.",
+    "keywords": [
+      "print",
+      "stdout",
+      "prompt",
+      "no newline",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-eprintln",
+    "name": "eprintln!",
+    "signature": "macro_rules! eprintln",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard error (stderr) followed by a newline, keeping errors and diagnostics separate from normal output.",
+    "keywords": [
+      "stderr",
+      "error",
+      "logging",
+      "diagnostic",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-eprint",
+    "name": "eprint!",
+    "signature": "macro_rules! eprint",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard error (stderr) without appending a newline, ideal for inline error prefixes or status updates.",
+    "keywords": [
+      "stderr",
+      "error",
+      "no newline",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-format",
+    "name": "format!",
+    "signature": "macro_rules! format",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Creates a new owned String by interpolating values into a format string without printing anything to the console.",
+    "keywords": [
+      "format",
+      "interpolate",
+      "string",
+      "build",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-write",
+    "name": "write!",
+    "signature": "macro_rules! write",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Writes formatted text into a writer such as a String, Vec<u8>, or file without allocating an intermediate String.",
+    "keywords": [
+      "write",
+      "buffer",
+      "fmt",
+      "io",
+      "no alloc",
+      "macros",
+      "dst"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-writeln",
+    "name": "writeln!",
+    "signature": "macro_rules! writeln",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Writes formatted text followed by a newline into a writer such as a String, file, or byte buffer.",
+    "keywords": [
+      "writeln",
+      "newline",
+      "buffer",
+      "writer",
+      "macros",
+      "dst",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-vec",
+    "name": "vec!",
+    "signature": "macro_rules! vec",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a Vec<T> from a list of elements or by repeating a single value a specified number of times.",
+    "keywords": [
+      "vec",
+      "vector",
+      "array",
+      "list",
+      "repeat",
+      "macros",
+      "elem"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-dbg",
+    "name": "dbg!",
+    "signature": "macro_rules! dbg",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints the file, line number, expression source, and Debug value to stderr, then returns ownership of the expression's value.",
+    "keywords": [
+      "debug",
+      "inspect",
+      "stderr",
+      "trace",
+      "macros",
+      "val"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-assert",
+    "name": "assert!",
+    "signature": "macro_rules! assert",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Checks that a boolean expression evaluates to true at runtime and panics with an optional message if it is false.",
+    "keywords": [
+      "assert",
+      "test",
+      "check",
+      "invariant",
+      "panic",
+      "macros",
+      "cond",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-assert-eq",
+    "name": "assert_eq!",
+    "signature": "macro_rules! assert_eq",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Asserts that two expressions are equal using == and panics while printing both values if they differ.",
+    "keywords": [
+      "assert_eq",
+      "test",
+      "equal",
+      "unit test",
+      "macros",
+      "left",
+      "right",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-assert-ne",
+    "name": "assert_ne!",
+    "signature": "macro_rules! assert_ne",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Asserts that two expressions are not equal using != and panics while printing both values if they are equal.",
+    "keywords": [
+      "assert_ne",
+      "not equal",
+      "test",
+      "macros",
+      "left",
+      "right",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-debug-assert",
+    "name": "debug_assert!",
+    "signature": "macro_rules! debug_assert",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Asserts a boolean condition only when debug assertions are enabled, compiling away to nothing in release builds.",
+    "keywords": [
+      "debug",
+      "assert",
+      "invariant",
+      "release",
+      "macros",
+      "cond",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-panic",
+    "name": "panic!",
+    "signature": "macro_rules! panic",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Immediately aborts the current thread with a formatted error message, unwinding the stack or terminating the process.",
+    "keywords": [
+      "panic",
+      "abort",
+      "crash",
+      "fatal",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-todo",
+    "name": "todo!",
+    "signature": "macro_rules! todo",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Marks unfinished code with a placeholder that type-checks as any type and panics with 'not yet implemented' if executed.",
+    "keywords": [
+      "todo",
+      "stub",
+      "placeholder",
+      "wip",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-unimplemented",
+    "name": "unimplemented!",
+    "signature": "macro_rules! unimplemented",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Indicates a branch or trait method that is not implemented, panicking at runtime if reached while still satisfying the type checker.",
+    "keywords": [
+      "unimplemented",
+      "stub",
+      "panic",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-unreachable",
+    "name": "unreachable!",
+    "signature": "macro_rules! unreachable",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Documents a code path that should be logically impossible to reach and panics if execution ever arrives there.",
+    "keywords": [
+      "unreachable",
+      "impossible",
+      "match",
+      "exhaustive",
+      "macros",
+      "fmt"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-matches",
+    "name": "matches!",
+    "signature": "macro_rules! matches",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Tests whether an expression matches a given pattern and optional if-guard, returning true or false.",
+    "keywords": [
+      "matches",
+      "pattern",
+      "enum",
+      "guard",
+      "bool",
+      "macros",
+      "expression"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-include-str",
+    "name": "include_str!",
+    "signature": "macro_rules! include_str",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Reads a UTF-8 text file at compile time and embeds its contents directly into the binary as a &'static str.",
+    "keywords": [
+      "embed",
+      "compile time",
+      "static",
+      "file",
+      "str",
+      "macros"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-env",
+    "name": "env!",
+    "signature": "macro_rules! env",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Reads an environment variable at compile time and expands to its value as a &'static str, failing compilation if unset.",
+    "keywords": [
+      "env",
+      "compile time",
+      "cargo",
+      "version",
+      "macros",
+      "name",
+      "msg"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "macro-cfg",
+    "name": "cfg!",
+    "signature": "macro_rules! cfg",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Evaluates a compile-time configuration predicate (such as target OS or debug_assertions) to a boolean literal.",
+    "keywords": [
+      "cfg",
+      "platform",
+      "os",
+      "conditional",
+      "compile time",
+      "macros",
+      "configuration"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-stdin-read-line",
+    "name": "stdin::read_line",
+    "signature": "pub fn read_line(&self, buf: &mut String) -> io::Result<usize>",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads a line of text from standard input and appends it to the provided String, returning the number of bytes read.",
+    "keywords": [
+      "stdin",
+      "read_line",
+      "input",
+      "console",
+      "std::io",
+      "buf"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-bufread-lines",
+    "name": "BufRead::lines",
+    "signature": "fn lines(self) -> Lines<Self>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Consumes a buffered reader and returns an iterator over its lines as io::Result<String> values with line endings stripped.",
+    "keywords": [
+      "lines",
+      "bufread",
+      "stream",
+      "file",
+      "iterator",
+      "std::io"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-read-to-string",
+    "name": "Read::read_to_string",
+    "signature": "fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Reads all bytes from a source until EOF, validates they are UTF-8, and appends them to a String buffer.",
+    "keywords": [
+      "read_to_string",
+      "utf8",
+      "reader",
+      "eof",
+      "std::io",
+      "buf"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-read-to-end",
+    "name": "Read::read_to_end",
+    "signature": "fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Reads all remaining bytes from a reader until EOF and appends them to a Vec<u8> byte buffer.",
+    "keywords": [
+      "read_to_end",
+      "bytes",
+      "binary",
+      "vec",
+      "eof",
+      "std::io",
+      "buf"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-write-all",
+    "name": "Write::write_all",
+    "signature": "fn write_all(&mut self, buf: &[u8]) -> io::Result<()>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Repeatedly writes from a byte slice until the entire slice is written or an I/O error occurs.",
+    "keywords": [
+      "write_all",
+      "write",
+      "bytes",
+      "io",
+      "std::io",
+      "buf"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-write-flush",
+    "name": "Write::flush",
+    "signature": "fn flush(&mut self) -> io::Result<()>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Forces any buffered output bytes in a writer to be sent immediately to their underlying destination.",
+    "keywords": [
+      "flush",
+      "buffer",
+      "stdout",
+      "writer",
+      "std::io"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-bufreader-new",
+    "name": "BufReader::new",
+    "signature": "pub fn new(inner: R) -> BufReader<R>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Wraps a reader in an in-memory buffer to reduce system calls when performing many small reads.",
+    "keywords": [
+      "bufreader",
+      "buffer",
+      "file",
+      "performance",
+      "std::io",
+      "inner"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-bufwriter-new",
+    "name": "BufWriter::new",
+    "signature": "pub fn new(inner: W) -> BufWriter<W>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Wraps a writer in an in-memory buffer so many small writes are batched into fewer, larger system calls.",
+    "keywords": [
+      "bufwriter",
+      "buffer",
+      "write",
+      "performance",
+      "std::io",
+      "inner"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "io-copy",
+    "name": "io::copy",
+    "signature": "pub fn copy<R: Read + ?Sized, W: Write + ?Sized>(reader: &mut R, writer: &mut W) -> io::Result<u64>",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Streams all bytes from a reader into a writer using an internal buffer, returning the total number of bytes copied.",
+    "keywords": [
+      "copy",
+      "stream",
+      "pipe",
+      "reader",
+      "writer",
+      "std::io"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-len",
+    "name": "str::len",
+    "signature": "pub const fn len(&self) -> usize",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns the length of a string slice in UTF-8 bytes, not the count of characters or grapheme clusters.",
+    "keywords": [
+      "len",
+      "length",
+      "bytes",
+      "size",
+      "utf8",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-is-empty",
+    "name": "str::is_empty",
+    "signature": "pub const fn is_empty(&self) -> bool",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the string slice has a byte length of zero, and false otherwise.",
+    "keywords": [
+      "empty",
+      "blank",
+      "length",
+      "zero",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-chars",
+    "name": "str::chars",
+    "signature": "pub fn chars(&self) -> Chars<'_>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns an iterator over the Unicode scalar values (char) of a string slice, decoding UTF-8 automatically.",
+    "keywords": [
+      "chars",
+      "unicode",
+      "iterate",
+      "characters",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-bytes",
+    "name": "str::bytes",
+    "signature": "pub fn bytes(&self) -> Bytes<'_>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an iterator over the raw UTF-8 u8 bytes of a string slice without allocating.",
+    "keywords": [
+      "bytes",
+      "u8",
+      "utf8",
+      "ascii",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-char-indices",
+    "name": "str::char_indices",
+    "signature": "pub fn char_indices(&self) -> CharIndices<'_>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an iterator of (byte_index, char) pairs so you know both each character and its UTF-8 byte offset.",
+    "keywords": [
+      "char_indices",
+      "offset",
+      "index",
+      "unicode",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-trim",
+    "name": "str::trim",
+    "signature": "pub fn trim(&self) -> &str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a string slice with all leading and trailing Unicode whitespace removed, without modifying the original.",
+    "keywords": [
+      "trim",
+      "strip",
+      "whitespace",
+      "clean",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-trim-start",
+    "name": "str::trim_start",
+    "signature": "pub fn trim_start(&self) -> &str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a string slice with leading Unicode whitespace removed while keeping any trailing whitespace.",
+    "keywords": [
+      "trim_start",
+      "lstrip",
+      "leading",
+      "whitespace",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-trim-end",
+    "name": "str::trim_end",
+    "signature": "pub fn trim_end(&self) -> &str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a string slice with trailing Unicode whitespace removed while keeping any leading whitespace.",
+    "keywords": [
+      "trim_end",
+      "rstrip",
+      "trailing",
+      "whitespace",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-trim-matches",
+    "name": "str::trim_matches",
+    "signature": "pub fn trim_matches<'a, P>(&'a self, pat: P) -> &'a str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Repeatedly removes all leading and trailing characters or substrings matching a pattern.",
+    "keywords": [
+      "trim_matches",
+      "strip",
+      "pattern",
+      "characters",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-split",
+    "name": "str::split",
+    "signature": "pub fn split<'a, P>(&'a self, pat: P) -> Split<'a, P>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns an iterator over substrings separated by a given pattern such as a character, string slice, or predicate.",
+    "keywords": [
+      "split",
+      "delimiter",
+      "csv",
+      "tokenize",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-rsplit",
+    "name": "str::rsplit",
+    "signature": "pub fn rsplit<'a, P>(&'a self, pat: P) -> RSplit<'a, P>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an iterator over substrings separated by a pattern, yielding pieces from the end of the string backward.",
+    "keywords": [
+      "rsplit",
+      "reverse",
+      "split",
+      "delimiter",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-splitn",
+    "name": "str::splitn",
+    "signature": "pub fn splitn<'a, P>(&'a self, n: usize, pat: P) -> SplitN<'a, P>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string by a pattern into at most n substrings, leaving the unsplit remainder in the final substring.",
+    "keywords": [
+      "splitn",
+      "limit",
+      "max",
+      "split",
+      "str",
+      "n",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-split-once",
+    "name": "str::split_once",
+    "signature": "pub fn split_once<P>(&self, delimiter: P) -> Option<(&str, &str)>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string at the first occurrence of a delimiter and returns Some((before, after)), or None if not found.",
+    "keywords": [
+      "split_once",
+      "key value",
+      "parse",
+      "delimiter",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-rsplit-once",
+    "name": "str::rsplit_once",
+    "signature": "pub fn rsplit_once<P>(&self, delimiter: P) -> Option<(&str, &str)>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string at the last occurrence of a delimiter and returns Some((before, after)), or None if not found.",
+    "keywords": [
+      "rsplit_once",
+      "extension",
+      "last",
+      "split",
+      "str",
+      "delimiter"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-split-whitespace",
+    "name": "str::split_whitespace",
+    "signature": "pub fn split_whitespace(&self) -> SplitWhitespace<'_>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string by any run of Unicode whitespace, automatically skipping leading, trailing, and consecutive spaces.",
+    "keywords": [
+      "whitespace",
+      "words",
+      "tokenize",
+      "spaces",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-split-ascii-whitespace",
+    "name": "str::split_ascii_whitespace",
+    "signature": "pub fn split_ascii_whitespace(&self) -> SplitAsciiWhitespace<'_>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string on ASCII whitespace (space, tab, newline, form feed, carriage return) for faster parsing of ASCII text.",
+    "keywords": [
+      "ascii",
+      "whitespace",
+      "performance",
+      "words",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-lines",
+    "name": "str::lines",
+    "signature": "pub fn lines(&self) -> Lines<'_>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns an iterator over the lines of a string, stripping both \\n and \\r\\n line endings.",
+    "keywords": [
+      "lines",
+      "newline",
+      "crlf",
+      "lf",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-contains",
+    "name": "str::contains",
+    "signature": "pub fn contains<P>(&self, pat: P) -> bool",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the given pattern (substring, character, or predicate) matches anywhere inside the string slice.",
+    "keywords": [
+      "contains",
+      "substring",
+      "search",
+      "match",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-starts-with",
+    "name": "str::starts_with",
+    "signature": "pub fn starts_with<P>(&self, pat: P) -> bool",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the string slice begins with the given pattern (substring, character, or predicate).",
+    "keywords": [
+      "starts_with",
+      "prefix",
+      "begins",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-ends-with",
+    "name": "str::ends_with",
+    "signature": "pub fn ends_with<P>(&self, pat: P) -> bool",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the string slice ends with the given pattern (substring, character, or predicate).",
+    "keywords": [
+      "ends_with",
+      "suffix",
+      "extension",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-strip-prefix",
+    "name": "str::strip_prefix",
+    "signature": "pub fn strip_prefix<P>(&self, prefix: P) -> Option<&str>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes a matching prefix once and returns Some(rest), or returns None if the string does not start with the prefix.",
+    "keywords": [
+      "strip_prefix",
+      "remove",
+      "prefix",
+      "option",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-strip-suffix",
+    "name": "str::strip_suffix",
+    "signature": "pub fn strip_suffix<P>(&self, suffix: P) -> Option<&str>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes a matching suffix once and returns Some(rest), or returns None if the string does not end with the suffix.",
+    "keywords": [
+      "strip_suffix",
+      "remove",
+      "suffix",
+      "extension",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-find",
+    "name": "str::find",
+    "signature": "pub fn find<P>(&self, pat: P) -> Option<usize>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Searches from the start of the string for a pattern and returns Some(byte_index) of the first match, or None.",
+    "keywords": [
+      "find",
+      "index",
+      "search",
+      "offset",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-rfind",
+    "name": "str::rfind",
+    "signature": "pub fn rfind<P>(&self, pat: P) -> Option<usize>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Searches from the end of the string backward for a pattern and returns Some(byte_index) of the last match, or None.",
+    "keywords": [
+      "rfind",
+      "last",
+      "index",
+      "search",
+      "str",
+      "pat"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-replace",
+    "name": "str::replace",
+    "signature": "pub fn replace<'a, P>(&'a self, from: P, to: &str) -> String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Replaces all non-overlapping matches of a pattern with another string slice and returns a newly allocated String.",
+    "keywords": [
+      "replace",
+      "substitute",
+      "string",
+      "str",
+      "from",
+      "to"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-replacen",
+    "name": "str::replacen",
+    "signature": "pub fn replacen<'a, P>(&'a self, pat: P, to: &str, count: usize) -> String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Replaces up to count non-overlapping matches of a pattern with another string slice, returning a new String.",
+    "keywords": [
+      "replacen",
+      "limit",
+      "substitute",
+      "count",
+      "str",
+      "pat",
+      "to"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-to-lowercase",
+    "name": "str::to_lowercase",
+    "signature": "pub fn to_lowercase(&self) -> String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a new String converted to full Unicode lowercase according to Unicode case-mapping rules.",
+    "keywords": [
+      "lowercase",
+      "unicode",
+      "case",
+      "string",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-to-uppercase",
+    "name": "str::to_uppercase",
+    "signature": "pub fn to_uppercase(&self) -> String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a new String converted to full Unicode uppercase, handling multi-character expansions like 'ß' -> 'SS'.",
+    "keywords": [
+      "uppercase",
+      "unicode",
+      "case",
+      "string",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-to-ascii-lowercase",
+    "name": "str::to_ascii_lowercase",
+    "signature": "pub fn to_ascii_lowercase(&self) -> String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a new String with only ASCII letters A-Z converted to lowercase, leaving all non-ASCII characters untouched.",
+    "keywords": [
+      "ascii",
+      "lowercase",
+      "fast",
+      "case",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-to-ascii-uppercase",
+    "name": "str::to_ascii_uppercase",
+    "signature": "pub fn to_ascii_uppercase(&self) -> String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a new String with only ASCII letters a-z converted to uppercase, leaving non-ASCII characters unchanged.",
+    "keywords": [
+      "ascii",
+      "uppercase",
+      "fast",
+      "case",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-repeat",
+    "name": "str::repeat",
+    "signature": "pub fn repeat(&self, n: usize) -> String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Creates a new String by repeating the string slice n times consecutively.",
+    "keywords": [
+      "repeat",
+      "multiply",
+      "duplicate",
+      "string",
+      "str",
+      "n"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-parse",
+    "name": "str::parse",
+    "signature": "pub fn parse<F: FromStr>(&self) -> Result<F, F::Err>",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Parses a string slice into another type that implements FromStr (such as i32, f64, bool, or IpAddr), returning a Result.",
+    "keywords": [
+      "parse",
+      "convert",
+      "fromstr",
+      "integer",
+      "float",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "str-as-bytes",
+    "name": "str::as_bytes",
+    "signature": "pub const fn as_bytes(&self) -> &[u8]",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Converts a string slice into a borrowed byte slice &[u8] in constant time with zero copying.",
+    "keywords": [
+      "as_bytes",
+      "bytes",
+      "slice",
+      "utf8",
+      "zero copy",
+      "str"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-new",
+    "name": "String::new",
+    "signature": "pub const fn new() -> String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Creates a new empty owned String without allocating any heap memory until characters are pushed into it.",
+    "keywords": [
+      "new",
+      "empty",
+      "string",
+      "allocate",
+      "String"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-with-capacity",
+    "name": "String::with_capacity",
+    "signature": "pub fn with_capacity(capacity: usize) -> String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Creates a new empty String pre-allocated with space for at least capacity bytes to reduce reallocations.",
+    "keywords": [
+      "capacity",
+      "preallocate",
+      "performance",
+      "string",
+      "String"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-from",
+    "name": "String::from",
+    "signature": "fn from(s: &str) -> String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Allocates a new owned String by copying the contents of a borrowed string slice &str.",
+    "keywords": [
+      "from",
+      "convert",
+      "owned",
+      "str",
+      "to_string",
+      "String",
+      "s"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-push",
+    "name": "String::push",
+    "signature": "pub fn push(&mut self, ch: char)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a single Unicode char to the end of a mutable String, encoding it as UTF-8.",
+    "keywords": [
+      "push",
+      "append",
+      "char",
+      "mutate",
+      "String",
+      "ch"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-push-str",
+    "name": "String::push_str",
+    "signature": "pub fn push_str(&mut self, string: &str)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a string slice onto the end of a mutable String in place.",
+    "keywords": [
+      "push_str",
+      "append",
+      "concat",
+      "string",
+      "String"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-pop",
+    "name": "String::pop",
+    "signature": "pub fn pop(&mut self) -> Option<char>",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes the last Unicode char from a String and returns Some(ch), or returns None if the String is empty.",
+    "keywords": [
+      "pop",
+      "remove",
+      "last",
+      "char",
+      "String"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-insert-str",
+    "name": "String::insert_str",
+    "signature": "pub fn insert_str(&mut self, idx: usize, string: &str)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Inserts a string slice into a mutable String at a given UTF-8 byte index, shifting later bytes to the right.",
+    "keywords": [
+      "insert_str",
+      "insert",
+      "splice",
+      "index",
+      "String",
+      "idx",
+      "string"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-truncate",
+    "name": "String::truncate",
+    "signature": "pub fn truncate(&mut self, new_len: usize)",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Shortens a String in place to the specified byte length, doing nothing if new_len is greater than or equal to current length.",
+    "keywords": [
+      "truncate",
+      "shorten",
+      "cut",
+      "length",
+      "String",
+      "new_len"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-clear",
+    "name": "String::clear",
+    "signature": "pub fn clear(&mut self)",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes all contents from a String, setting its length to zero while keeping its allocated capacity for reuse.",
+    "keywords": [
+      "clear",
+      "reset",
+      "reuse",
+      "buffer",
+      "String"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-retain",
+    "name": "String::retain",
+    "signature": "pub fn retain<F>(&mut self, f: F) where F: FnMut(char) -> bool",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Keeps only the characters for which the predicate closure returns true, removing all others in place.",
+    "keywords": [
+      "retain",
+      "filter",
+      "in-place",
+      "chars",
+      "String",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "string-into-bytes",
+    "name": "String::into_bytes",
+    "signature": "pub fn into_bytes(self) -> Vec<u8>",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Consumes an owned String and returns its underlying Vec<u8> byte buffer without copying or reallocating.",
+    "keywords": [
+      "into_bytes",
+      "vec",
+      "bytes",
+      "ownership",
+      "zero copy",
+      "String"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-new",
+    "name": "Vec::new",
+    "signature": "pub const fn new() -> Vec<T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a new empty growable vector without allocating heap memory until elements are pushed into it.",
+    "keywords": [
+      "vec",
+      "new",
+      "empty",
+      "list",
+      "array",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-with-capacity",
+    "name": "Vec::with_capacity",
+    "signature": "pub fn with_capacity(capacity: usize) -> Vec<T>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates an empty vector with enough heap memory pre-allocated for at least capacity elements.",
+    "keywords": [
+      "capacity",
+      "preallocate",
+      "performance",
+      "vec",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-push",
+    "name": "Vec::push",
+    "signature": "pub fn push(&mut self, value: T)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Appends an element to the back of a mutable vector, growing its heap buffer automatically if needed.",
+    "keywords": [
+      "push",
+      "append",
+      "add",
+      "vec",
+      "Vec",
+      "value"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-pop",
+    "name": "Vec::pop",
+    "signature": "pub fn pop(&mut self) -> Option<T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the last element from a vector and returns Some(value), or returns None if the vector is empty.",
+    "keywords": [
+      "pop",
+      "stack",
+      "remove",
+      "last",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-insert",
+    "name": "Vec::insert",
+    "signature": "pub fn insert(&mut self, index: usize, element: T)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts an element at the specified index within a vector, shifting all elements at or after that index to the right.",
+    "keywords": [
+      "insert",
+      "index",
+      "shift",
+      "vec",
+      "Vec",
+      "element"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-remove",
+    "name": "Vec::remove",
+    "signature": "pub fn remove(&mut self, index: usize) -> T",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes and returns the element at index, shifting all following elements left to preserve order.",
+    "keywords": [
+      "remove",
+      "delete",
+      "index",
+      "vec",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-swap-remove",
+    "name": "Vec::swap_remove",
+    "signature": "pub fn swap_remove(&mut self, index: usize) -> T",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes and returns the element at index in O(1) time by moving the vector's last element into its place.",
+    "keywords": [
+      "swap_remove",
+      "fast",
+      "o1",
+      "remove",
+      "Vec",
+      "index"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-extend",
+    "name": "Vec::extend",
+    "signature": "fn extend<T: IntoIterator<Item = A>>(&mut self, iter: T)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Appends all elements from any iterator or iterable collection onto the end of a mutable vector.",
+    "keywords": [
+      "extend",
+      "append",
+      "iterator",
+      "merge",
+      "Vec",
+      "iter"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-append",
+    "name": "Vec::append",
+    "signature": "pub fn append(&mut self, other: &mut Vec<T>)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Moves all elements from another mutable vector onto the end of self, leaving the other vector empty.",
+    "keywords": [
+      "append",
+      "move",
+      "merge",
+      "concat",
+      "Vec",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-retain",
+    "name": "Vec::retain",
+    "signature": "pub fn retain<F>(&mut self, f: F) where F: FnMut(&T) -> bool",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Keeps only the elements for which the predicate returns true, removing all other elements in place while preserving order.",
+    "keywords": [
+      "retain",
+      "filter",
+      "in-place",
+      "predicate",
+      "Vec",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-dedup",
+    "name": "Vec::dedup",
+    "signature": "pub fn dedup(&mut self)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes consecutive duplicate elements from a vector in place, keeping the first element of each run.",
+    "keywords": [
+      "dedup",
+      "unique",
+      "duplicates",
+      "sort",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-clear",
+    "name": "Vec::clear",
+    "signature": "pub fn clear(&mut self)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Drops all elements from a vector and sets its length to zero while keeping its allocated capacity.",
+    "keywords": [
+      "clear",
+      "empty",
+      "reset",
+      "capacity",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-truncate",
+    "name": "Vec::truncate",
+    "signature": "pub fn truncate(&mut self, len: usize)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Shortens a vector to at most len elements, dropping any excess elements from the end; does nothing if len >= current length.",
+    "keywords": [
+      "truncate",
+      "shorten",
+      "drop",
+      "len",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-resize",
+    "name": "Vec::resize",
+    "signature": "pub fn resize(&mut self, new_len: usize, value: T)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Resizes a vector in place to new_len, truncating excess elements or cloning value to fill newly added slots.",
+    "keywords": [
+      "resize",
+      "grow",
+      "fill",
+      "truncate",
+      "Vec",
+      "new_len",
+      "value"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-reserve",
+    "name": "Vec::reserve",
+    "signature": "pub fn reserve(&mut self, additional: usize)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Ensures the vector has enough capacity for at least additional more elements beyond its current length.",
+    "keywords": [
+      "reserve",
+      "capacity",
+      "allocate",
+      "performance",
+      "Vec",
+      "additional"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-drain",
+    "name": "Vec::drain",
+    "signature": "pub fn drain<R>(&mut self, range: R) -> Drain<'_, T>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes a specified index range from a vector and returns an iterator over the removed elements.",
+    "keywords": [
+      "drain",
+      "range",
+      "remove",
+      "iterator",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-split-off",
+    "name": "Vec::split_off",
+    "signature": "pub fn split_off(&mut self, at: usize) -> Vec<T>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Splits a vector in two at index at, keeping [0, at) in self and returning [at, len) as a new Vec<T>.",
+    "keywords": [
+      "split_off",
+      "split",
+      "partition",
+      "vec",
+      "Vec",
+      "at"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vec-into-iter",
+    "name": "Vec::into_iter",
+    "signature": "fn into_iter(self) -> IntoIter<T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Consumes a vector and returns an owning iterator that moves each element out of the vector by value.",
+    "keywords": [
+      "into_iter",
+      "iterator",
+      "ownership",
+      "move",
+      "Vec"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-len",
+    "name": "slice::len",
+    "signature": "pub const fn len(&self) -> usize",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of elements in a slice, array, or Vec in constant O(1) time.",
+    "keywords": [
+      "len",
+      "length",
+      "count",
+      "size",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-is-empty",
+    "name": "slice::is_empty",
+    "signature": "pub const fn is_empty(&self) -> bool",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if a slice contains zero elements, and false if it contains at least one element.",
+    "keywords": [
+      "is_empty",
+      "empty",
+      "zero",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-get",
+    "name": "slice::get",
+    "signature": "pub fn get<I>(&self, index: I) -> Option<&I::Output>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Safely accesses an element or sub-slice by index or range, returning Some(&elem) if in bounds or None if out of bounds.",
+    "keywords": [
+      "get",
+      "index",
+      "safe",
+      "option",
+      "bounds",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-first",
+    "name": "slice::first",
+    "signature": "pub const fn first(&self) -> Option<&T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns Some(&T) for the first element of a slice, or None if the slice is empty.",
+    "keywords": [
+      "first",
+      "head",
+      "option",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-last",
+    "name": "slice::last",
+    "signature": "pub const fn last(&self) -> Option<&T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns Some(&T) for the last element of a slice, or None if the slice is empty.",
+    "keywords": [
+      "last",
+      "tail",
+      "end",
+      "option",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-split-at",
+    "name": "slice::split_at",
+    "signature": "pub const fn split_at(&self, mid: usize) -> (&[T], &[T])",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Divides one slice into two borrowed sub-slices at index mid: (&self[..mid], &self[mid..]).",
+    "keywords": [
+      "split_at",
+      "slice",
+      "partition",
+      "mid"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-split-first",
+    "name": "slice::split_first",
+    "signature": "pub const fn split_first(&self) -> Option<(&T, &[T])>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Splits a slice into its first element and a sub-slice of all remaining elements, returning None if the slice is empty.",
+    "keywords": [
+      "split_first",
+      "head",
+      "tail",
+      "recursion",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-chunks",
+    "name": "slice::chunks",
+    "signature": "pub fn chunks(&self, chunk_size: usize) -> Chunks<'_, T>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator over non-overlapping sub-slices of length chunk_size, where the final chunk may be shorter.",
+    "keywords": [
+      "chunks",
+      "batch",
+      "group",
+      "iterator",
+      "slice",
+      "chunk_size"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-chunks-exact",
+    "name": "slice::chunks_exact",
+    "signature": "pub fn chunks_exact(&self, chunk_size: usize) -> ChunksExact<'_, T>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator over non-overlapping chunks of exact length chunk_size, exposing any leftover elements via .remainder().",
+    "keywords": [
+      "chunks_exact",
+      "remainder",
+      "batch",
+      "fixed",
+      "slice",
+      "chunk_size"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-windows",
+    "name": "slice::windows",
+    "signature": "pub fn windows(&self, size: usize) -> Windows<'_, T>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator over all overlapping contiguous sub-slices of length size, advancing by one element each step.",
+    "keywords": [
+      "windows",
+      "sliding",
+      "adjacent",
+      "pairs",
+      "slice",
+      "size"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-contains",
+    "name": "slice::contains",
+    "signature": "pub fn contains(&self, x: &T) -> bool where T: PartialEq",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if the slice contains an element equal to the given value, using linear search.",
+    "keywords": [
+      "contains",
+      "search",
+      "includes",
+      "membership",
+      "slice",
+      "x"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-starts-with",
+    "name": "slice::starts_with",
+    "signature": "pub fn starts_with(&self, needle: &[T]) -> bool where T: PartialEq",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns true if needle is a prefix of the slice (including when needle is empty).",
+    "keywords": [
+      "starts_with",
+      "prefix",
+      "magic bytes",
+      "slice",
+      "needle"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-ends-with",
+    "name": "slice::ends_with",
+    "signature": "pub fn ends_with(&self, needle: &[T]) -> bool where T: PartialEq",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns true if needle is a suffix of the slice (including when needle is empty).",
+    "keywords": [
+      "ends_with",
+      "suffix",
+      "slice",
+      "needle"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-binary-search",
+    "name": "slice::binary_search",
+    "signature": "pub fn binary_search(&self, x: &T) -> Result<usize, usize> where T: Ord",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Binary searches a sorted slice for x in O(log n) time, returning Ok(index) if found or Err(insert_index) if not found.",
+    "keywords": [
+      "binary_search",
+      "sorted",
+      "search",
+      "log n",
+      "slice",
+      "x"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-sort",
+    "name": "slice::sort",
+    "signature": "pub fn sort(&mut self) where T: Ord",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Sorts a mutable slice in ascending order using a stable algorithm that preserves the order of equal elements.",
+    "keywords": [
+      "sort",
+      "order",
+      "ascending",
+      "stable",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-sort-by",
+    "name": "slice::sort_by",
+    "signature": "pub fn sort_by<F>(&mut self, compare: F) where F: FnMut(&T, &T) -> Ordering",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts a mutable slice stably using a custom comparator closure that returns std::cmp::Ordering.",
+    "keywords": [
+      "sort_by",
+      "comparator",
+      "descending",
+      "ordering",
+      "slice",
+      "compare"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-sort-by-key",
+    "name": "slice::sort_by_key",
+    "signature": "pub fn sort_by_key<K, F>(&mut self, f: F) where F: FnMut(&T) -> K, K: Ord",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Sorts a mutable slice stably by comparing keys extracted from each element via a key-selector closure.",
+    "keywords": [
+      "sort_by_key",
+      "key",
+      "sort",
+      "closure",
+      "slice",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-sort-unstable",
+    "name": "slice::sort_unstable",
+    "signature": "pub fn sort_unstable(&mut self) where T: Ord",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts a mutable slice in ascending order without allocating extra memory, potentially reordering equal elements.",
+    "keywords": [
+      "sort_unstable",
+      "quicksort",
+      "no alloc",
+      "fast",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-reverse",
+    "name": "slice::reverse",
+    "signature": "pub const fn reverse(&mut self)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reverses the order of all elements in a mutable slice in place.",
+    "keywords": [
+      "reverse",
+      "flip",
+      "in-place",
+      "order",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-swap",
+    "name": "slice::swap",
+    "signature": "pub const fn swap(&mut self, a: usize, b: usize)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Swaps the two elements at indices a and b in a mutable slice in place.",
+    "keywords": [
+      "swap",
+      "exchange",
+      "indices",
+      "in-place",
+      "slice",
+      "a",
+      "b"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-join",
+    "name": "slice::join",
+    "signature": "pub fn join<Separator>(&self, sep: Separator) -> <Self as Join<Separator>>::Output",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Flattens a slice of strings (or slices) into a single owned String or Vec, inserting sep between adjacent elements.",
+    "keywords": [
+      "join",
+      "separator",
+      "strings",
+      "combine",
+      "slice",
+      "sep"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-concat",
+    "name": "slice::concat",
+    "signature": "pub fn concat(&self) -> <Self as Concat<T>>::Output",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Concatenates all elements of a slice of slices or strings into one owned String or Vec<T> with no separator.",
+    "keywords": [
+      "concat",
+      "flatten",
+      "combine",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-iter",
+    "name": "slice::iter",
+    "signature": "pub fn iter(&self) -> Iter<'_, T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator that yields immutable references (&T) to each element of a slice from front to back.",
+    "keywords": [
+      "iter",
+      "iterator",
+      "borrow",
+      "loop",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "slice-iter-mut",
+    "name": "slice::iter_mut",
+    "signature": "pub fn iter_mut(&mut self) -> IterMut<'_, T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator that yields mutable references (&mut T) to each element, allowing in-place modification.",
+    "keywords": [
+      "iter_mut",
+      "mutate",
+      "iterator",
+      "in-place",
+      "slice"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-next",
+    "name": "Iterator::next",
+    "signature": "fn next(&mut self) -> Option<Self::Item>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Advances the iterator by one step and returns the next item wrapped in Some, or None when finished.",
+    "keywords": [
+      "next",
+      "advance",
+      "step",
+      "iterator",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-map",
+    "name": "Iterator::map",
+    "signature": "fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Transforms each item yielded by an iterator using a closure, producing a new lazy iterator.",
+    "keywords": [
+      "map",
+      "transform",
+      "projection",
+      "lazy",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-filter",
+    "name": "Iterator::filter",
+    "signature": "fn filter<P>(self, predicate: P) -> Filter<Self, P> where P: FnMut(&Self::Item) -> bool",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an iterator that yields only the items for which the predicate closure returns true.",
+    "keywords": [
+      "filter",
+      "predicate",
+      "keep",
+      "select",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-filter-map",
+    "name": "Iterator::filter_map",
+    "signature": "fn filter_map<B, F>(self, f: F) -> FilterMap<Self, F> where F: FnMut(Self::Item) -> Option<B>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Simultaneously filters and maps an iterator by keeping Some(value) results and discarding None.",
+    "keywords": [
+      "filter_map",
+      "option",
+      "parse",
+      "compact",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-flat-map",
+    "name": "Iterator::flat_map",
+    "signature": "fn flat_map<U, F>(self, f: F) -> FlatMap<Self, U, F> where U: IntoIterator, F: FnMut(Self::Item) -> U",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Maps each item to an iterator and flattens all yielded items into a single sequential iterator.",
+    "keywords": [
+      "flat_map",
+      "flatten",
+      "expand",
+      "nested",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-flatten",
+    "name": "Iterator::flatten",
+    "signature": "fn flatten(self) -> Flatten<Self> where Self::Item: IntoIterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Flattens one level of nested iterators, Options, or Results into a single iterator.",
+    "keywords": [
+      "flatten",
+      "nested",
+      "unwrap",
+      "option",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-fold",
+    "name": "Iterator::fold",
+    "signature": "fn fold<B, F>(self, init: B, f: F) -> B where F: FnMut(B, Self::Item) -> B",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reduces an iterator to a single value by threading an accumulator through every item from left to right.",
+    "keywords": [
+      "fold",
+      "reduce",
+      "accumulate",
+      "aggregate",
+      "Iterator",
+      "init",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-reduce",
+    "name": "Iterator::reduce",
+    "signature": "fn reduce<F>(self, f: F) -> Option<Self::Item> where F: FnMut(Self::Item, Self::Item) -> Self::Item",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Reduces the elements to a single one using the first element as the initial accumulator, returning None if empty.",
+    "keywords": [
+      "reduce",
+      "fold",
+      "combine",
+      "option",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-try-fold",
+    "name": "Iterator::try_fold",
+    "signature": "fn try_fold<B, F, R>(&mut self, init: B, f: F) -> R where F: FnMut(B, Self::Item) -> R, R: Try<Output = B>",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Folds elements with a fallible closure, short-circuiting immediately on the first Err or None.",
+    "keywords": [
+      "try_fold",
+      "short-circuit",
+      "fallible",
+      "checked",
+      "Iterator",
+      "init",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-collect",
+    "name": "Iterator::collect",
+    "signature": "fn collect<B: FromIterator<Self::Item>>(self) -> B",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Consumes the iterator and gathers all yielded items into a collection or type implementing FromIterator.",
+    "keywords": [
+      "collect",
+      "from_iterator",
+      "vec",
+      "materialize",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-for-each",
+    "name": "Iterator::for_each",
+    "signature": "fn for_each<F>(self, f: F) where F: FnMut(Self::Item)",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Calls a closure on each item of an iterator purely for its side effects, consuming the iterator.",
+    "keywords": [
+      "for_each",
+      "loop",
+      "consume",
+      "side-effect",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-enumerate",
+    "name": "Iterator::enumerate",
+    "signature": "fn enumerate(self) -> Enumerate<Self>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Wraps each yielded item in a (usize, Item) pair containing its zero-based index and value.",
+    "keywords": [
+      "enumerate",
+      "index",
+      "pair",
+      "counter",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-zip",
+    "name": "Iterator::zip",
+    "signature": "fn zip<U>(self, other: U) -> Zip<Self, U::IntoIter> where U: IntoIterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pairs items from two iterators into tuples, stopping as soon as either iterator ends.",
+    "keywords": [
+      "zip",
+      "pair",
+      "tuple",
+      "combine",
+      "Iterator",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-chain",
+    "name": "Iterator::chain",
+    "signature": "fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter> where U: IntoIterator<Item = Self::Item>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Links two iterators end-to-end so the second starts yielding immediately after the first finishes.",
+    "keywords": [
+      "chain",
+      "concat",
+      "append",
+      "sequence",
+      "Iterator",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-take",
+    "name": "Iterator::take",
+    "signature": "fn take(self, n: usize) -> Take<Self>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an iterator that yields at most the first n items and then stops.",
+    "keywords": [
+      "take",
+      "limit",
+      "head",
+      "slice",
+      "Iterator",
+      "n"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-take-while",
+    "name": "Iterator::take_while",
+    "signature": "fn take_while<P>(self, predicate: P) -> TakeWhile<Self, P> where P: FnMut(&Self::Item) -> bool",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Yields items while the predicate returns true, stopping permanently at the first false item.",
+    "keywords": [
+      "take_while",
+      "prefix",
+      "predicate",
+      "stop",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-skip",
+    "name": "Iterator::skip",
+    "signature": "fn skip(self, n: usize) -> Skip<Self>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an iterator that discards the first n items and yields all remaining ones.",
+    "keywords": [
+      "skip",
+      "drop",
+      "offset",
+      "tail",
+      "Iterator",
+      "n"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-skip-while",
+    "name": "Iterator::skip_while",
+    "signature": "fn skip_while<P>(self, predicate: P) -> SkipWhile<Self, P> where P: FnMut(&Self::Item) -> bool",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Discards items while the predicate returns true, then yields the first false item and everything after it.",
+    "keywords": [
+      "skip_while",
+      "trim",
+      "prefix",
+      "predicate",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-step-by",
+    "name": "Iterator::step_by",
+    "signature": "fn step_by(self, step: usize) -> StepBy<Self>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates an iterator starting at the first item and advancing by a fixed step size on each iteration.",
+    "keywords": [
+      "step_by",
+      "stride",
+      "every",
+      "step",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-rev",
+    "name": "Iterator::rev",
+    "signature": "fn rev(self) -> Rev<Self> where Self: DoubleEndedIterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reverses an iterator's direction so items are yielded from back to front.",
+    "keywords": [
+      "rev",
+      "reverse",
+      "backward",
+      "double-ended",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-cycle",
+    "name": "Iterator::cycle",
+    "signature": "fn cycle(self) -> Cycle<Self> where Self: Clone",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Repeats an iterator endlessly from the beginning once it reaches the end.",
+    "keywords": [
+      "cycle",
+      "repeat",
+      "infinite",
+      "loop",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-peekable",
+    "name": "Iterator::peekable",
+    "signature": "fn peekable(self) -> Peekable<Self>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Wraps an iterator in Peekable so you can inspect the next item without consuming it.",
+    "keywords": [
+      "peekable",
+      "peek",
+      "lookahead",
+      "parser",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-inspect",
+    "name": "Iterator::inspect",
+    "signature": "fn inspect<F>(self, f: F) -> Inspect<Self, F> where F: FnMut(&Self::Item)",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Runs a closure on a reference to each item as it passes through, without modifying the item.",
+    "keywords": [
+      "inspect",
+      "debug",
+      "log",
+      "pipeline",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-cloned",
+    "name": "Iterator::cloned",
+    "signature": "fn cloned<'a, T: 'a>(self) -> Cloned<Self> where Self: Iterator<Item = &'a T>, T: Clone",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Converts an iterator of references (&T) into an iterator of owned values (T) by cloning each element.",
+    "keywords": [
+      "cloned",
+      "clone",
+      "owned",
+      "reference",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-copied",
+    "name": "Iterator::copied",
+    "signature": "fn copied<'a, T: 'a>(self) -> Copied<Self> where Self: Iterator<Item = &'a T>, T: Copy",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Converts an iterator of references (&T) into an iterator of owned values (T) for Copy types.",
+    "keywords": [
+      "copied",
+      "copy",
+      "dereference",
+      "owned",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-any",
+    "name": "Iterator::any",
+    "signature": "fn any<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Tests whether at least one item satisfies the predicate, short-circuiting on the first match.",
+    "keywords": [
+      "any",
+      "exists",
+      "some",
+      "predicate",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-all",
+    "name": "Iterator::all",
+    "signature": "fn all<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Tests whether every item satisfies the predicate, short-circuiting on the first false result.",
+    "keywords": [
+      "all",
+      "every",
+      "predicate",
+      "validate",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-find",
+    "name": "Iterator::find",
+    "signature": "fn find<P>(&mut self, predicate: P) -> Option<Self::Item> where P: FnMut(&Self::Item) -> bool",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches for the first item matching a predicate and returns Some(item), or None if not found.",
+    "keywords": [
+      "find",
+      "search",
+      "first",
+      "match",
+      "Iterator",
+      "predicate"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-find-map",
+    "name": "Iterator::find_map",
+    "signature": "fn find_map<B, F>(&mut self, f: F) -> Option<B> where F: FnMut(Self::Item) -> Option<B>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Applies a closure to each item and returns the first Some result, short-circuiting immediately.",
+    "keywords": [
+      "find_map",
+      "search",
+      "option",
+      "first",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-position",
+    "name": "Iterator::position",
+    "signature": "fn position<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches from the front for the first item matching a predicate and returns its zero-based index.",
+    "keywords": [
+      "position",
+      "index",
+      "search",
+      "find",
+      "Iterator",
+      "predicate"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-rposition",
+    "name": "Iterator::rposition",
+    "signature": "fn rposition<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool, Self: ExactSizeIterator + DoubleEndedIterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Searches from the back of an exact-size, double-ended iterator for a match and returns its forward index.",
+    "keywords": [
+      "rposition",
+      "last",
+      "index",
+      "reverse",
+      "Iterator",
+      "predicate"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-count",
+    "name": "Iterator::count",
+    "signature": "fn count(self) -> usize",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Consumes the entire iterator and returns the total number of items it yielded.",
+    "keywords": [
+      "count",
+      "length",
+      "size",
+      "tally",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-sum",
+    "name": "Iterator::sum",
+    "signature": "fn sum<S>(self) -> S where S: Sum<Self::Item>",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Sums all elements of the iterator, returning the additive identity (e.g. 0) if empty.",
+    "keywords": [
+      "sum",
+      "total",
+      "add",
+      "math",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-product",
+    "name": "Iterator::product",
+    "signature": "fn product<P>(self) -> P where P: Product<Self::Item>",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Multiplies all elements of the iterator together, returning 1 (multiplicative identity) if empty.",
+    "keywords": [
+      "product",
+      "multiply",
+      "factorial",
+      "math",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-min",
+    "name": "Iterator::min",
+    "signature": "fn min(self) -> Option<Self::Item> where Self::Item: Ord",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the smallest item in the iterator according to Ord, or None if the iterator is empty.",
+    "keywords": [
+      "min",
+      "minimum",
+      "smallest",
+      "ord",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-max",
+    "name": "Iterator::max",
+    "signature": "fn max(self) -> Option<Self::Item> where Self::Item: Ord",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the largest item in the iterator according to Ord, or None if the iterator is empty.",
+    "keywords": [
+      "max",
+      "maximum",
+      "largest",
+      "ord",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-min-by-key",
+    "name": "Iterator::min_by_key",
+    "signature": "fn min_by_key<B: Ord, F>(self, f: F) -> Option<Self::Item> where F: FnMut(&Self::Item) -> B",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the element that yields the minimum key from the given key-extraction closure.",
+    "keywords": [
+      "min_by_key",
+      "key",
+      "minimum",
+      "compare",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-max-by-key",
+    "name": "Iterator::max_by_key",
+    "signature": "fn max_by_key<B: Ord, F>(self, f: F) -> Option<Self::Item> where F: FnMut(&Self::Item) -> B",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the element that yields the maximum key from the given key-extraction closure.",
+    "keywords": [
+      "max_by_key",
+      "key",
+      "maximum",
+      "compare",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-partition",
+    "name": "Iterator::partition",
+    "signature": "fn partition<B, F>(self, f: F) -> (B, B) where B: Default + Extend<Self::Item>, F: FnMut(&Self::Item) -> bool",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Splits an iterator into two collections: the first holds items where the predicate is true, the second holds the rest.",
+    "keywords": [
+      "partition",
+      "split",
+      "group",
+      "predicate",
+      "Iterator",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-unzip",
+    "name": "Iterator::unzip",
+    "signature": "fn unzip<A, B, FromA, FromB>(self) -> (FromA, FromB) where FromA: Default + Extend<A>, FromB: Default + Extend<B>, Self: Iterator<Item = (A, B)>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Converts an iterator of (A, B) pairs into a pair of separate collections.",
+    "keywords": [
+      "unzip",
+      "pairs",
+      "split",
+      "tuple",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-nth",
+    "name": "Iterator::nth",
+    "signature": "fn nth(&mut self, n: usize) -> Option<Self::Item>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Advances the iterator and returns the zero-based nth item, or None if the iterator ends before reaching it.",
+    "keywords": [
+      "nth",
+      "index",
+      "advance",
+      "element",
+      "Iterator",
+      "n"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "iter-last",
+    "name": "Iterator::last",
+    "signature": "fn last(self) -> Option<Self::Item>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Consumes the iterator and returns its final item, or None if the iterator is empty.",
+    "keywords": [
+      "last",
+      "final",
+      "end",
+      "tail",
+      "Iterator"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-is-some",
+    "name": "Option::is_some",
+    "signature": "const fn is_some(&self) -> bool",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns true if the Option holds a Some value, without consuming or unwrapping it.",
+    "keywords": [
+      "is_some",
+      "option",
+      "check",
+      "present",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-is-none",
+    "name": "Option::is_none",
+    "signature": "const fn is_none(&self) -> bool",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns true if the Option is None.",
+    "keywords": [
+      "is_none",
+      "option",
+      "empty",
+      "null",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-is-some-and",
+    "name": "Option::is_some_and",
+    "signature": "fn is_some_and(self, f: impl FnOnce(T) -> bool) -> bool",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Returns true if the Option is Some and the inner value satisfies the given predicate.",
+    "keywords": [
+      "is_some_and",
+      "predicate",
+      "option",
+      "check",
+      "Option",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-unwrap",
+    "name": "Option::unwrap",
+    "signature": "const fn unwrap(self) -> T",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the contained Some value, panicking at runtime if the Option is None.",
+    "keywords": [
+      "unwrap",
+      "extract",
+      "panic",
+      "option",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-expect",
+    "name": "Option::expect",
+    "signature": "const fn expect(self, msg: &str) -> T",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the contained Some value, or panics with a custom explanatory message if None.",
+    "keywords": [
+      "expect",
+      "unwrap",
+      "panic",
+      "message",
+      "Option",
+      "msg"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-unwrap-or",
+    "name": "Option::unwrap_or",
+    "signature": "fn unwrap_or(self, default: T) -> T",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Some value or a provided fallback value if the Option is None.",
+    "keywords": [
+      "unwrap_or",
+      "default",
+      "fallback",
+      "option",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-unwrap-or-else",
+    "name": "Option::unwrap_or_else",
+    "signature": "fn unwrap_or_else<F>(self, f: F) -> T where F: FnOnce() -> T",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Some value, or lazily computes a fallback by calling a closure if None.",
+    "keywords": [
+      "unwrap_or_else",
+      "lazy",
+      "fallback",
+      "closure",
+      "Option",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-unwrap-or-default",
+    "name": "Option::unwrap_or_default",
+    "signature": "fn unwrap_or_default(self) -> T where T: Default",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Some value or T::default() if the Option is None.",
+    "keywords": [
+      "unwrap_or_default",
+      "default",
+      "fallback",
+      "zero",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-map",
+    "name": "Option::map",
+    "signature": "fn map<U, F>(self, f: F) -> Option<U> where F: FnOnce(T) -> U",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Transforms an Option<T> into Option<U> by applying a function to the contained value if Some, leaving None unchanged.",
+    "keywords": [
+      "map",
+      "transform",
+      "option",
+      "functor",
+      "Option",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-map-or",
+    "name": "Option::map_or",
+    "signature": "fn map_or<U, F>(self, default: U, f: F) -> U where F: FnOnce(T) -> U",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Applies a function to the contained value if Some, or returns the provided default value if None.",
+    "keywords": [
+      "map_or",
+      "transform",
+      "default",
+      "option",
+      "Option",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-map-or-else",
+    "name": "Option::map_or_else",
+    "signature": "fn map_or_else<U, D, F>(self, default: D, f: F) -> U where D: FnOnce() -> U, F: FnOnce(T) -> U",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Applies f to the contained value if Some, or calls the default closure if None.",
+    "keywords": [
+      "map_or_else",
+      "lazy",
+      "transform",
+      "option",
+      "Option",
+      "default",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-and-then",
+    "name": "Option::and_then",
+    "signature": "fn and_then<U, F>(self, f: F) -> Option<U> where F: FnOnce(T) -> Option<U>",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Chains an operation that itself returns an Option, returning None if the input is None.",
+    "keywords": [
+      "and_then",
+      "flatmap",
+      "chain",
+      "monad",
+      "Option",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-or",
+    "name": "Option::or",
+    "signature": "fn or(self, optb: Option<T>) -> Option<T>",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Returns self if it is Some, otherwise returns the fallback Option optb.",
+    "keywords": [
+      "or",
+      "fallback",
+      "alternative",
+      "option",
+      "Option",
+      "optb"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-or-else",
+    "name": "Option::or_else",
+    "signature": "fn or_else<F>(self, f: F) -> Option<T> where F: FnOnce() -> Option<T>",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Returns self if it is Some, otherwise calls f and returns its Option result.",
+    "keywords": [
+      "or_else",
+      "lazy",
+      "fallback",
+      "option",
+      "Option",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-filter",
+    "name": "Option::filter",
+    "signature": "fn filter<P>(self, predicate: P) -> Option<T> where P: FnOnce(&T) -> bool",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Keeps the Some value if the predicate returns true, otherwise turns it into None.",
+    "keywords": [
+      "filter",
+      "predicate",
+      "option",
+      "validate",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-ok-or",
+    "name": "Option::ok_or",
+    "signature": "fn ok_or<E>(self, err: E) -> Result<T, E>",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts an Option<T> into a Result<T, E>, mapping Some(v) to Ok(v) and None to Err(err).",
+    "keywords": [
+      "ok_or",
+      "result",
+      "error",
+      "convert",
+      "Option",
+      "err"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-ok-or-else",
+    "name": "Option::ok_or_else",
+    "signature": "fn ok_or_else<E, F>(self, err: F) -> Result<T, E> where F: FnOnce() -> E",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts Option<T> into Result<T, E>, lazily calling a closure to construct the Err value only when None.",
+    "keywords": [
+      "ok_or_else",
+      "lazy",
+      "result",
+      "error",
+      "Option",
+      "err"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-as-ref",
+    "name": "Option::as_ref",
+    "signature": "const fn as_ref(&self) -> Option<&T>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Borrows the value inside &Option<T> and returns Option<&T>, avoiding moving ownership out of self.",
+    "keywords": [
+      "as_ref",
+      "borrow",
+      "ownership",
+      "reference",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-as-mut",
+    "name": "Option::as_mut",
+    "signature": "const fn as_mut(&mut self) -> Option<&mut T>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Mutably borrows the value inside &mut Option<T>, returning Option<&mut T> so it can be modified in place.",
+    "keywords": [
+      "as_mut",
+      "mutable",
+      "borrow",
+      "in-place",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-take",
+    "name": "Option::take",
+    "signature": "const fn take(&mut self) -> Option<T>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Takes ownership of the value out of a mutable Option, leaving None in its place.",
+    "keywords": [
+      "take",
+      "move",
+      "swap",
+      "ownership",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-replace",
+    "name": "Option::replace",
+    "signature": "const fn replace(&mut self, value: T) -> Option<T>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Replaces the value in an Option with Some(value) and returns the old Option value.",
+    "keywords": [
+      "replace",
+      "swap",
+      "option",
+      "update",
+      "Option",
+      "value"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-zip",
+    "name": "Option::zip",
+    "signature": "fn zip<U>(self, other: Option<U>) -> Option<(T, U)>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Combines two Options into Option<(T, U)>, returning Some((a, b)) only if both are Some.",
+    "keywords": [
+      "zip",
+      "pair",
+      "tuple",
+      "combine",
+      "Option",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "option-flatten",
+    "name": "Option::flatten",
+    "signature": "fn flatten(self) -> Option<T>",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts a nested Option<Option<T>> into a single Option<T>.",
+    "keywords": [
+      "flatten",
+      "nested",
+      "option",
+      "unwrap",
+      "Option"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-is-ok",
+    "name": "Result::is_ok",
+    "signature": "const fn is_ok(&self) -> bool",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns true if the Result is Ok, without consuming or unwrapping it.",
+    "keywords": [
+      "is_ok",
+      "result",
+      "success",
+      "check",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-is-err",
+    "name": "Result::is_err",
+    "signature": "const fn is_err(&self) -> bool",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks whether a Result contains an Err failure value without consuming or unwrapping the Result.",
+    "keywords": [
+      "is_err",
+      "result",
+      "error",
+      "failure",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-unwrap",
+    "name": "Result::unwrap",
+    "signature": "fn unwrap(self) -> T where E: Debug",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the Ok value from a Result, panicking with the Debug output of the Err value if it is Err.",
+    "keywords": [
+      "unwrap",
+      "result",
+      "panic",
+      "extract",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-expect",
+    "name": "Result::expect",
+    "signature": "fn expect(self, msg: &str) -> T where E: Debug",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Extracts the Ok value, or panics with both the custom message and the Err Debug representation.",
+    "keywords": [
+      "expect",
+      "result",
+      "panic",
+      "invariant",
+      "Result",
+      "msg"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-unwrap-or",
+    "name": "Result::unwrap_or",
+    "signature": "fn unwrap_or(self, default: T) -> T",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the contained Ok value or a provided default value if the Result is Err, discarding the error.",
+    "keywords": [
+      "unwrap_or",
+      "fallback",
+      "default",
+      "result",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-unwrap-or-else",
+    "name": "Result::unwrap_or_else",
+    "signature": "fn unwrap_or_else<F>(self, op: F) -> T where F: FnOnce(E) -> T",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the Ok value, or calls a closure with the Err value to compute a fallback.",
+    "keywords": [
+      "unwrap_or_else",
+      "recover",
+      "fallback",
+      "result",
+      "Result",
+      "op"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-map",
+    "name": "Result::map",
+    "signature": "fn map<U, F>(self, op: F) -> Result<U, E> where F: FnOnce(T) -> U",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Transforms the Ok value of a Result<T, E> into Result<U, E> while leaving any Err untouched.",
+    "keywords": [
+      "map",
+      "transform",
+      "ok",
+      "result",
+      "Result",
+      "op"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-map-err",
+    "name": "Result::map_err",
+    "signature": "fn map_err<F, O>(self, op: O) -> Result<T, F> where O: FnOnce(E) -> F",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Transforms the Err value of a Result<T, E> into Result<T, F> while leaving any Ok value untouched.",
+    "keywords": [
+      "map_err",
+      "error",
+      "convert",
+      "result",
+      "Result",
+      "op"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-and-then",
+    "name": "Result::and_then",
+    "signature": "fn and_then<U, F>(self, op: F) -> Result<U, E> where F: FnOnce(T) -> Result<U, E>",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Chains a fallible operation on the Ok value, short-circuiting immediately if self is Err.",
+    "keywords": [
+      "and_then",
+      "chain",
+      "flatmap",
+      "result",
+      "Result",
+      "op"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-or-else",
+    "name": "Result::or_else",
+    "signature": "fn or_else<F, O>(self, op: O) -> Result<T, F> where O: FnOnce(E) -> Result<T, F>",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Leaves an Ok value untouched, or calls a closure with the Err value to attempt recovery or return a new Result.",
+    "keywords": [
+      "or_else",
+      "recover",
+      "retry",
+      "result",
+      "Result",
+      "op"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-ok",
+    "name": "Result::ok",
+    "signature": "fn ok(self) -> Option<T>",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts a Result<T, E> into Option<T>, turning Ok(v) into Some(v) and discarding any Err.",
+    "keywords": [
+      "ok",
+      "option",
+      "convert",
+      "discard-error",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-err",
+    "name": "Result::err",
+    "signature": "fn err(self) -> Option<E>",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts a Result<T, E> into Option<E>, turning Err(e) into Some(e) and discarding any Ok value.",
+    "keywords": [
+      "err",
+      "option",
+      "error",
+      "extract",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "result-transpose",
+    "name": "Result::transpose",
+    "signature": "const fn transpose(self) -> Option<Result<T, E>>",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Flips Result<Option<T>, E> into Option<Result<T, E>>, mapping Ok(None) to None and Err(e) to Some(Err(e)).",
+    "keywords": [
+      "transpose",
+      "flip",
+      "option",
+      "result",
+      "Result"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-new",
+    "name": "HashMap::new",
+    "signature": "fn new() -> HashMap<K, V, RandomState>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an empty HashMap without allocating heap memory until the first key-value pair is inserted.",
+    "keywords": [
+      "hashmap",
+      "new",
+      "map",
+      "dictionary",
+      "HashMap"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-insert",
+    "name": "HashMap::insert",
+    "signature": "fn insert(&mut self, k: K, v: V) -> Option<V>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a key-value pair into the map, returning None if the key was new or Some(old_value) if it replaced an existing value.",
+    "keywords": [
+      "insert",
+      "put",
+      "hashmap",
+      "upsert",
+      "HashMap",
+      "k",
+      "v"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-get",
+    "name": "HashMap::get",
+    "signature": "fn get<Q: ?Sized>(&self, k: &Q) -> Option<&V> where K: Borrow<Q>, Q: Hash + Eq",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a shared reference to the value corresponding to the key, or None if the key is absent.",
+    "keywords": [
+      "get",
+      "lookup",
+      "hashmap",
+      "borrow",
+      "HashMap",
+      "k"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-get-mut",
+    "name": "HashMap::get_mut",
+    "signature": "fn get_mut<Q: ?Sized>(&mut self, k: &Q) -> Option<&mut V> where K: Borrow<Q>, Q: Hash + Eq",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a mutable reference to the value for a key so it can be modified in place, or None if absent.",
+    "keywords": [
+      "get_mut",
+      "mutate",
+      "hashmap",
+      "in-place",
+      "HashMap",
+      "k"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-contains-key",
+    "name": "HashMap::contains_key",
+    "signature": "fn contains_key<Q: ?Sized>(&self, k: &Q) -> bool where K: Borrow<Q>, Q: Hash + Eq",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if the map contains an entry for the specified key.",
+    "keywords": [
+      "contains_key",
+      "has",
+      "exists",
+      "hashmap",
+      "HashMap",
+      "k"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-remove",
+    "name": "HashMap::remove",
+    "signature": "fn remove<Q: ?Sized>(&mut self, k: &Q) -> Option<V> where K: Borrow<Q>, Q: Hash + Eq",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes a key from the map and returns its owned value in Some, or None if the key was not present.",
+    "keywords": [
+      "remove",
+      "delete",
+      "pop",
+      "hashmap",
+      "HashMap",
+      "k"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-entry",
+    "name": "HashMap::entry",
+    "signature": "fn entry(&mut self, key: K) -> Entry<'_, K, V>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Gets the Entry enum for a key so you can insert or update in place with a single hash lookup.",
+    "keywords": [
+      "entry",
+      "upsert",
+      "counter",
+      "hashmap",
+      "HashMap",
+      "key"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "entry-or-insert",
+    "name": "Entry::or_insert",
+    "signature": "fn or_insert(self, default: V) -> &'a mut V",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts default if the Entry is Vacant, and returns a mutable reference to the value in the map.",
+    "keywords": [
+      "or_insert",
+      "entry",
+      "default",
+      "hashmap",
+      "Entry"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "entry-or-insert-with",
+    "name": "Entry::or_insert_with",
+    "signature": "fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Lazily calls default() to insert a value only if the Entry is Vacant, returning &mut V.",
+    "keywords": [
+      "or_insert_with",
+      "lazy",
+      "entry",
+      "hashmap",
+      "Entry",
+      "default"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "entry-and-modify",
+    "name": "Entry::and_modify",
+    "signature": "fn and_modify<F>(self, f: F) -> Entry<'a, K, V> where F: FnOnce(&mut V)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Runs a closure on &mut V only if the Entry is Occupied, then returns the Entry for chaining with or_insert.",
+    "keywords": [
+      "and_modify",
+      "entry",
+      "update",
+      "occupied",
+      "Entry",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-keys",
+    "name": "HashMap::keys",
+    "signature": "fn keys(&self) -> Keys<'_, K, V>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator visiting all keys in the HashMap in arbitrary order.",
+    "keywords": [
+      "keys",
+      "iterate",
+      "hashmap",
+      "collection",
+      "HashMap"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashmap-values",
+    "name": "HashMap::values",
+    "signature": "fn values(&self) -> Values<'_, K, V>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator visiting all values in the HashMap in arbitrary order.",
+    "keywords": [
+      "values",
+      "iterate",
+      "hashmap",
+      "sum",
+      "HashMap"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashset-insert",
+    "name": "HashSet::insert",
+    "signature": "fn insert(&mut self, value: T) -> bool",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds a value to the set, returning true if it was newly inserted or false if it was already present.",
+    "keywords": [
+      "hashset",
+      "insert",
+      "unique",
+      "dedup",
+      "HashSet",
+      "value"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashset-contains",
+    "name": "HashSet::contains",
+    "signature": "fn contains<Q: ?Sized>(&self, value: &Q) -> bool where T: Borrow<Q>, Q: Hash + Eq",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if the set contains a value equal to the borrowed query.",
+    "keywords": [
+      "contains",
+      "hashset",
+      "membership",
+      "lookup",
+      "HashSet",
+      "value"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashset-union",
+    "name": "HashSet::union",
+    "signature": "fn union<'a>(&'a self, other: &'a HashSet<T, S>) -> Union<'a, T, S>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a lazy iterator yielding all unique elements present in self, other, or both.",
+    "keywords": [
+      "union",
+      "hashset",
+      "set",
+      "combine",
+      "HashSet",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashset-intersection",
+    "name": "HashSet::intersection",
+    "signature": "fn intersection<'a>(&'a self, other: &'a HashSet<T, S>) -> Intersection<'a, T, S>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a lazy iterator yielding references to elements present in both self and other.",
+    "keywords": [
+      "intersection",
+      "common",
+      "hashset",
+      "set",
+      "HashSet",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "hashset-difference",
+    "name": "HashSet::difference",
+    "signature": "fn difference<'a>(&'a self, other: &'a HashSet<T, S>) -> Difference<'a, T, S>",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a lazy iterator yielding elements that are in self but not in other.",
+    "keywords": [
+      "difference",
+      "subtract",
+      "hashset",
+      "set",
+      "HashSet",
+      "other"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "btreemap-range",
+    "name": "BTreeMap::range",
+    "signature": "fn range<T: ?Sized, R>(&self, range: R) -> Range<'_, K, V> where K: Borrow<T> + Ord, R: RangeBounds<T>, T: Ord",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a sorted double-ended iterator over key-value pairs whose keys fall within the given range.",
+    "keywords": [
+      "btreemap",
+      "range",
+      "sorted",
+      "query",
+      "BTreeMap"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vecdeque-push-front",
+    "name": "VecDeque::push_front",
+    "signature": "fn push_front(&mut self, value: T)",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Prepends an element to the front of a double-ended queue in amortized O(1) time.",
+    "keywords": [
+      "vecdeque",
+      "push_front",
+      "deque",
+      "queue",
+      "VecDeque",
+      "value"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "vecdeque-pop-front",
+    "name": "VecDeque::pop_front",
+    "signature": "fn pop_front(&mut self) -> Option<T>",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes and returns the first element from the front of the VecDeque in O(1) time, or None if empty.",
+    "keywords": [
+      "vecdeque",
+      "pop_front",
+      "fifo",
+      "dequeue",
+      "VecDeque"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "binaryheap-push",
+    "name": "BinaryHeap::push",
+    "signature": "fn push(&mut self, item: T)",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Pushes an item onto the priority queue in O(log n) time, maintaining the max-heap property.",
+    "keywords": [
+      "binaryheap",
+      "heap",
+      "priority-queue",
+      "push",
+      "BinaryHeap",
+      "item"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "fs-read-to-string",
+    "name": "fs::read_to_string",
+    "signature": "fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads the entire contents of a file into a UTF-8 String in a single call.",
+    "keywords": [
+      "read_to_string",
+      "file",
+      "fs",
+      "utf8",
+      "std::fs",
+      "path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "fs-read",
+    "name": "fs::read",
+    "signature": "fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads the entire contents of a file into a byte vector Vec<u8>.",
+    "keywords": [
+      "read",
+      "bytes",
+      "binary",
+      "fs",
+      "std::fs",
+      "path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "fs-write",
+    "name": "fs::write",
+    "signature": "fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a file if it does not exist, or truncates it if it does, and writes the entire byte slice to it.",
+    "keywords": [
+      "write",
+      "file",
+      "save",
+      "fs",
+      "std::fs",
+      "path",
+      "contents"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "fs-create-dir-all",
+    "name": "fs::create_dir_all",
+    "signature": "fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Recursively creates a directory and all of its missing parent directories, like mkdir -p.",
+    "keywords": [
+      "create_dir_all",
+      "mkdir",
+      "directory",
+      "fs",
+      "std::fs",
+      "path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "fs-read-dir",
+    "name": "fs::read_dir",
+    "signature": "fn read_dir<P: AsRef<Path>>(path: P) -> io::Result<ReadDir>",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Returns an iterator over the entries within a directory, where each entry is an io::Result<DirEntry>.",
+    "keywords": [
+      "read_dir",
+      "list",
+      "directory",
+      "entries",
+      "std::fs",
+      "path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "fs-remove-file",
+    "name": "fs::remove_file",
+    "signature": "fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes a file from the filesystem.",
+    "keywords": [
+      "remove_file",
+      "delete",
+      "unlink",
+      "fs",
+      "std::fs",
+      "path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "path-join",
+    "name": "Path::join",
+    "signature": "fn join<P: AsRef<Path>>(&self, path: P) -> PathBuf",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a new owned PathBuf by appending a path segment onto self using the platform's path separator.",
+    "keywords": [
+      "path",
+      "join",
+      "pathbuf",
+      "combine",
+      "std::path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "path-exists",
+    "name": "Path::exists",
+    "signature": "fn exists(&self) -> bool",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns true if the path points to an existing file or directory on disk.",
+    "keywords": [
+      "exists",
+      "path",
+      "file",
+      "check",
+      "std::path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "path-extension",
+    "name": "Path::extension",
+    "signature": "fn extension(&self) -> Option<&OsStr>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Extracts the file extension (without the leading dot) from the path's filename, if one exists.",
+    "keywords": [
+      "extension",
+      "path",
+      "suffix",
+      "file",
+      "std::path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "path-file-name",
+    "name": "Path::file_name",
+    "signature": "fn file_name(&self) -> Option<&OsStr>",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns the final component of a path if it is a normal file or directory name, or None if the path ends in .. or /.",
+    "keywords": [
+      "file_name",
+      "basename",
+      "path",
+      "filename",
+      "std::path"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "env-args",
+    "name": "env::args",
+    "signature": "fn args() -> Args",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Returns an iterator over the command-line arguments passed to the program as Strings.",
+    "keywords": [
+      "args",
+      "cli",
+      "argv",
+      "env",
+      "std::env"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "env-var",
+    "name": "env::var",
+    "signature": "fn var<K: AsRef<OsStr>>(key: K) -> Result<String, VarError>",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Fetches the environment variable key from the current process, returning Err if missing or not valid UTF-8.",
+    "keywords": [
+      "var",
+      "env",
+      "environment",
+      "config",
+      "std::env",
+      "key"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "thread-spawn",
+    "name": "thread::spawn",
+    "signature": "fn spawn<F, T>(f: F) -> JoinHandle<T> where F: FnOnce() -> T + Send + 'static, T: Send + 'static",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Spawns a new OS thread running the given closure and returns a JoinHandle for waiting on its result.",
+    "keywords": [
+      "spawn",
+      "thread",
+      "concurrency",
+      "parallel",
+      "std::thread",
+      "f"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "joinhandle-join",
+    "name": "JoinHandle::join",
+    "signature": "fn join(self) -> Result<T>",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Blocks the current thread until the spawned thread finishes, returning Ok(value) or Err if the thread panicked.",
+    "keywords": [
+      "join",
+      "thread",
+      "wait",
+      "synchronize",
+      "std::thread"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "arc-new",
+    "name": "Arc::new",
+    "signature": "fn new(data: T) -> Arc<T>",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Wraps a value in an atomically reference-counted pointer so it can be shared immutably across multiple threads.",
+    "keywords": [
+      "arc",
+      "shared",
+      "atomic",
+      "sync",
+      "std::sync",
+      "data"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "mutex-new",
+    "name": "Mutex::new",
+    "signature": "const fn new(t: T) -> Mutex<T>",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Creates a new mutual-exclusion lock protecting a value for safe interior mutability across threads.",
+    "keywords": [
+      "mutex",
+      "lock",
+      "sync",
+      "thread-safe",
+      "std::sync",
+      "t"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "mpsc-channel",
+    "name": "mpsc::channel",
+    "signature": "fn channel<T>() -> (Sender<T>, Receiver<T>)",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Creates an asynchronous multi-producer, single-consumer FIFO channel returning a (Sender, Receiver) pair.",
+    "keywords": [
+      "mpsc",
+      "channel",
+      "sender",
+      "receiver",
+      "std::sync"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "mem-swap",
+    "name": "mem::swap",
+    "signature": "const fn swap<T>(x: &mut T, y: &mut T)",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Swaps the values at two mutable locations without deinitializing either or requiring Clone.",
+    "keywords": [
+      "swap",
+      "mem",
+      "exchange",
+      "move",
+      "std::mem",
+      "x",
+      "y"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "mem-replace",
+    "name": "mem::replace",
+    "signature": "const fn replace<T>(dest: &mut T, src: T) -> T",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Moves src into the referenced dest, returning the previous value of dest without cloning.",
+    "keywords": [
+      "replace",
+      "mem",
+      "ownership",
+      "move",
+      "std::mem",
+      "dest",
+      "src"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "mem-take",
+    "name": "mem::take",
+    "signature": "fn take<T: Default>(dest: &mut T) -> T",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Replaces dest with T::default() and returns the previous value, moving ownership out of &mut T.",
+    "keywords": [
+      "take",
+      "mem",
+      "default",
+      "move",
+      "std::mem",
+      "dest"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "mem-drop",
+    "name": "mem::drop",
+    "signature": "const fn drop<T>(_x: T)",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Explicitly takes ownership of a value and immediately drops it before the end of its enclosing scope.",
+    "keywords": [
+      "drop",
+      "mem",
+      "raii",
+      "release",
+      "std::mem",
+      "_x"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "ord-clamp",
+    "name": "Ord::clamp",
+    "signature": "fn clamp(self, min: Self, max: Self) -> Self",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Restricts a value to the inclusive interval [min, max], returning min if too small or max if too large.",
+    "keywords": [
+      "clamp",
+      "bound",
+      "range",
+      "limit",
+      "std::cmp",
+      "min",
+      "max"
+    ]
+  },
+  {
+    "langId": "rust",
+    "langName": "Rust",
+    "id": "instant-now",
+    "name": "Instant::now",
+    "signature": "fn now() -> Instant",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Captures the current monotonic clock timestamp for measuring elapsed durations.",
+    "keywords": [
+      "instant",
+      "now",
+      "time",
+      "benchmark",
+      "std::time"
     ]
   },
   {
@@ -11253,323 +27177,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "stdout"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "format-io",
-    "name": "format!",
-    "signature": "macro_rules! format",
-    "category": "io",
-    "level": "beginner",
-    "summary": "Builds a formatted string from a format string and arguments without printing it.",
-    "keywords": [
-      "format",
-      "string",
-      "text"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "stdin-read-line",
-    "name": "stdin().read_line",
-    "signature": "fn read_line(&mut self, buf: &mut String) -> io::Result<usize>",
-    "category": "io",
-    "level": "beginner",
-    "summary": "Reads bytes from standard input into a string until a newline or EOF is reached, including the newline.",
-    "keywords": [
-      "read",
-      "input",
-      "line",
-      "stdin"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "str-trim",
-    "name": "str::trim",
-    "signature": "pub fn trim(&self) -> &str",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Returns a string slice with leading and trailing whitespace removed.",
-    "keywords": [
-      "trim",
-      "whitespace",
-      "clean"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "str-split",
-    "name": "str::split",
-    "signature": "pub fn split<'a, P>(&'a self, pat: P) -> Split<'a, P>",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Returns an iterator over substrings separated by a pattern, such as a comma.",
-    "keywords": [
-      "split",
-      "separator",
-      "string"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "str-replace",
-    "name": "str::replace",
-    "signature": "pub fn replace<'a>(&'a self, from: &str, to: &str) -> String",
-    "category": "strings",
-    "level": "beginner",
-    "summary": "Returns a new string with all occurrences of a substring replaced by another.",
-    "keywords": [
-      "replace",
-      "substitute",
-      "string"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "str-parse",
-    "name": "str::parse",
-    "signature": "pub fn parse<F>(&self) -> Result<F, F::Err>",
-    "category": "numbers",
-    "level": "beginner",
-    "summary": "Parses a string into another type, such as an integer, and returns a Result.",
-    "keywords": [
-      "parse",
-      "convert",
-      "integer"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "vec-push",
-    "name": "Vec::push",
-    "signature": "pub fn push(&mut self, value: T)",
-    "category": "collections",
-    "level": "beginner",
-    "summary": "Adds an element to the end of a vector, growing its capacity as needed.",
-    "keywords": [
-      "push",
-      "append",
-      "vector"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "vec-new",
-    "name": "Vec::new",
-    "signature": "pub fn new() -> Vec<T>",
-    "category": "collections",
-    "level": "beginner",
-    "summary": "Constructs a new, empty vector of the given element type.",
-    "keywords": [
-      "vector",
-      "construct",
-      "empty"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "iter-map",
-    "name": "Iterator::map",
-    "signature": "pub fn map<B, F>(self, f: F) -> Map<Self, F>",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Transforms every element with a closure and returns a lazy iterator of transformed values.",
-    "keywords": [
-      "map",
-      "transform",
-      "iterator"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "iter-filter",
-    "name": "Iterator::filter",
-    "signature": "pub fn filter<P>(self, predicate: P) -> Filter<Self, P>",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Returns an iterator over elements for which the supplied predicate returns true.",
-    "keywords": [
-      "filter",
-      "keep",
-      "iterator"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "iter-collect",
-    "name": "Iterator::collect",
-    "signature": "pub fn collect<B>(self) -> B",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Transforms an iterator into a collection such as a vector or string.",
-    "keywords": [
-      "collect",
-      "convert",
-      "iterator"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "iter-fold",
-    "name": "Iterator::fold",
-    "signature": "pub fn fold<B, F>(self, init: B, f: F) -> B",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Combines all elements into one result by repeatedly applying a function to an accumulator.",
-    "keywords": [
-      "fold",
-      "reduce",
-      "aggregate"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "slice-sort",
-    "name": "slice::sort",
-    "signature": "pub fn sort(&mut self)",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Sorts a slice in place using a stable sorting algorithm.",
-    "keywords": [
-      "sort",
-      "order",
-      "slice"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "option-unwrap-or",
-    "name": "Option::unwrap_or",
-    "signature": "pub fn unwrap_or(self, default: T) -> T",
-    "category": "core",
-    "level": "beginner",
-    "summary": "Returns the contained Some value or a default when the option is None.",
-    "keywords": [
-      "optional",
-      "default",
-      "absent"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "result-map-err",
-    "name": "Result::map_err",
-    "signature": "pub fn map_err<F, O>(self, op: F) -> Result<T, O>",
-    "category": "core",
-    "level": "intermediate",
-    "summary": "Converts a Result error into a different error type using a closure, leaving success values untouched.",
-    "keywords": [
-      "error",
-      "map",
-      "result"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "hashmap-entry",
-    "name": "HashMap::entry",
-    "signature": "pub fn entry(&mut self, key: K) -> Entry<'a, K, V>",
-    "category": "collections",
-    "level": "intermediate",
-    "summary": "Gets the entry for a key so it can be inserted or updated with a single lookup.",
-    "keywords": [
-      "map",
-      "entry",
-      "lookup"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "fs-read-to-string",
-    "name": "fs::read_to_string",
-    "signature": "pub fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String>",
-    "category": "files",
-    "level": "beginner",
-    "summary": "Reads the entire contents of a file into a string using UTF-8 decoding.",
-    "keywords": [
-      "file",
-      "read",
-      "string"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "dbg-macro",
-    "name": "dbg!",
-    "signature": "macro_rules! dbg",
-    "category": "core",
-    "level": "beginner",
-    "summary": "Prints the value of an expression along with its source location to standard error for quick debugging.",
-    "keywords": [
-      "debug",
-      "print",
-      "inspect"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "clone-clone",
-    "name": "Clone::clone",
-    "signature": "fn clone(&self) -> Self",
-    "category": "core",
-    "level": "beginner",
-    "summary": "Creates a duplicate of a value, allocating a fresh heap copy when needed.",
-    "keywords": [
-      "clone",
-      "copy",
-      "duplicate"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "mem-swap",
-    "name": "mem::swap",
-    "signature": "pub fn swap<T>(x: &mut T, y: &mut T)",
-    "category": "core",
-    "level": "intermediate",
-    "summary": "Swaps the values at two mutable locations in place without allocating.",
-    "keywords": [
-      "swap",
-      "exchange",
-      "memory"
-    ]
-  },
-  {
-    "langId": "rust",
-    "langName": "Rust",
-    "id": "cmp-min",
-    "name": "cmp::min",
-    "signature": "pub fn min<T: Ord>(v1: T, v2: T) -> T",
-    "category": "numbers",
-    "level": "beginner",
-    "summary": "Returns the smaller of two comparable values.",
-    "keywords": [
-      "min",
-      "smaller",
-      "compare"
+      "stdout",
+      "std",
+      "args"
     ]
   },
   {
@@ -11581,7 +27191,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes a value on its own line so you can see what a calculation produced.",
-    "keywords": []
+    "keywords": [
+      "scala.Predef"
+    ]
   },
   {
     "langId": "scala",
@@ -11592,7 +27204,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Reads a signed decimal integer from text and represents a failed conversion with None.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.StringOps"
+    ]
   },
   {
     "langId": "scala",
@@ -11603,7 +27217,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Removes one matching prefix from the start of a string, which is handy for reading a tagged value.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.StringOps"
+    ]
   },
   {
     "langId": "scala",
@@ -11614,7 +27230,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Transforms each list item and puts its replacement in the same position in a new list.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11625,7 +27243,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Keeps the items that pass a yes-or-no test while preserving their order and any duplicates.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11636,7 +27256,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Searches from the front and stops when it finds the first item that passes your test.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11647,7 +27269,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Looks at the first item of a list and makes an empty list safe to handle.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11658,7 +27282,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "beginner",
     "summary": "Opens a Some to get the value inside or supplies a fallback when the option is None.",
-    "keywords": []
+    "keywords": [
+      "scala.Option"
+    ]
   },
   {
     "langId": "scala",
@@ -11669,7 +27295,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Copies up to the first n items in order, which lets a short list serve as its own preview.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11680,7 +27308,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Keeps the first occurrence of each different value as it walks through a list.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11691,7 +27321,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Counts how many list elements satisfy a test, including repeated matches.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11702,7 +27334,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Joins the printed forms of list elements into one string with a separator between neighbors.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11713,7 +27347,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Lets each item contribute zero or more values, then gathers all contributions into a single list.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "scala",
@@ -11724,7 +27360,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Carries a running value from left to right, updating it once for each item in the list.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List",
+      "z",
+      "op"
+    ]
   },
   {
     "langId": "scala",
@@ -11735,7 +27375,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Pairs items at matching positions in two collections and stops when either side runs out.",
-    "keywords": []
+    "keywords": [
+      "scala.collection.immutable.List"
+    ]
   },
   {
     "langId": "smalltalk",
@@ -11751,7 +27393,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "output",
       "log",
       "console",
-      "transcript"
+      "transcript",
+      "Transcript",
+      "aString"
     ]
   },
   {
@@ -11768,7 +27412,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "convert",
       "format",
       "tostring",
-      "debug"
+      "debug",
+      "Object"
     ]
   },
   {
@@ -11785,7 +27430,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "uppercase",
       "capitalize",
       "case",
-      "text"
+      "text",
+      "String"
     ]
   },
   {
@@ -11802,7 +27448,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "tokenize",
       "parse",
       "csv",
-      "delimiter"
+      "delimiter",
+      "SequenceableCollection",
+      "aDelimiter"
     ]
   },
   {
@@ -11819,24 +27467,26 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "strip",
       "whitespace",
       "spaces",
-      "clean"
+      "clean",
+      "String"
     ]
   },
   {
     "langId": "smalltalk",
     "langName": "Smalltalk",
-    "id": "comma-concat",
-    "name": ",",
-    "signature": "aCollection , anotherCollection",
+    "id": "string-concat",
+    "name": "String concat",
+    "signature": "String concat: aString with: anotherString",
     "category": "strings",
     "level": "beginner",
-    "summary": "Concatenates two strings or sequenceable collections into a fresh combined copy without mutating either input.",
+    "summary": "Joins two strings together into a new combined string without modifying either input.",
     "keywords": [
       "concat",
       "concatenate",
       "join",
       "append",
-      "combine"
+      "combine",
+      "String"
     ]
   },
   {
@@ -11853,7 +27503,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "keep",
       "predicate",
       "subset",
-      "where"
+      "where",
+      "Collection",
+      "aBlock"
     ]
   },
   {
@@ -11870,7 +27522,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "transform",
       "projection",
       "iterate",
-      "each"
+      "each",
+      "Collection",
+      "aBlock"
     ]
   },
   {
@@ -11887,7 +27541,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "fold",
       "sum",
       "accumulate",
-      "aggregate"
+      "aggregate",
+      "Collection",
+      "initialValue",
+      "binaryBlock"
     ]
   },
   {
@@ -11904,7 +27561,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "first",
       "search",
       "lookup",
-      "default"
+      "default",
+      "Collection",
+      "aBlock",
+      "exceptionBlock"
     ]
   },
   {
@@ -11921,7 +27581,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "map",
       "set",
       "index",
-      "store"
+      "store",
+      "Collection",
+      "keyOrIndex",
+      "value"
     ]
   },
   {
@@ -11938,7 +27601,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "else",
       "branch",
       "conditional",
-      "boolean"
+      "boolean",
+      "Boolean",
+      "trueBlock",
+      "falseBlock"
     ]
   },
   {
@@ -11955,7 +27621,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "repeat",
       "iterate",
       "count",
-      "for"
+      "for",
+      "Integer",
+      "aBlock"
     ]
   },
   {
@@ -11972,24 +27640,26 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "integer",
       "math",
       "number",
-      "float"
+      "float",
+      "Number"
     ]
   },
   {
     "langId": "smalltalk",
     "langName": "Smalltalk",
-    "id": "file-reference-contents",
-    "name": "asFileReference contents",
-    "signature": "aPathString asFileReference contents",
+    "id": "file-read",
+    "name": "FileReference contents",
+    "signature": "aPath asFileReference contents",
     "category": "files",
     "level": "intermediate",
-    "summary": "Turns a path string into a Pharo FileReference so you can write text safely with a stream block and read the entire file back as a string.",
+    "summary": "Turns a path string into a Pharo FileReference so you can read the entire file back as a string.",
     "keywords": [
       "file",
       "read",
-      "write",
       "path",
-      "filesystem"
+      "filesystem",
+      "text",
+      "FileSystem"
     ]
   },
   {
@@ -12006,7 +27676,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "owner",
       "auth",
       "address",
-      "sender"
+      "sender",
+      "Global Variables"
     ]
   },
   {
@@ -12023,7 +27694,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "ether",
       "eth",
       "payable",
-      "payment"
+      "payment",
+      "Global Variables"
     ]
   },
   {
@@ -12040,7 +27712,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "unix",
       "deadline",
       "lock",
-      "clock"
+      "clock",
+      "Global Variables"
     ]
   },
   {
@@ -12057,7 +27730,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "check",
       "guard",
       "error",
-      "precondition"
+      "precondition",
+      "Error Handling",
+      "condition",
+      "message"
     ]
   },
   {
@@ -12074,7 +27750,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "rollback",
       "custom error",
       "throw",
-      "undo"
+      "undo",
+      "Error Handling",
+      "CustomError"
     ]
   },
   {
@@ -12091,7 +27769,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "panic",
       "verify",
       "bug",
-      "audit"
+      "audit",
+      "Error Handling",
+      "condition"
     ]
   },
   {
@@ -12108,7 +27788,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "log",
       "indexed",
       "receipt",
-      "notify"
+      "notify",
+      "Events and Logs",
+      "EventName"
     ]
   },
   {
@@ -12125,7 +27807,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "digest",
       "sha3",
       "compare string",
-      "bytes32"
+      "bytes32",
+      "Crypto Built-ins",
+      "data"
     ]
   },
   {
@@ -12142,7 +27826,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "encode",
       "bytes",
       "hash",
-      "abi"
+      "abi",
+      "ABI Encoding",
+      "args"
     ]
   },
   {
@@ -12159,7 +27845,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "pack",
       "string",
       "bytes",
-      "compact"
+      "compact",
+      "ABI Encoding",
+      "args"
     ]
   },
   {
@@ -12176,7 +27864,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "parse",
       "deserialize",
       "calldata",
-      "bytes"
+      "bytes",
+      "ABI Encoding",
+      "encodedData",
+      "types"
     ]
   },
   {
@@ -12193,7 +27884,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "transfer",
       "ether",
       "reentrancy",
-      "external call"
+      "external call",
+      "Address Members",
+      "value",
+      "data"
     ]
   },
   {
@@ -12210,7 +27904,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "wei",
       "eth",
       "this",
-      "account"
+      "account",
+      "Address Members"
     ]
   },
   {
@@ -12227,7 +27922,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "append",
       "list",
       "storage",
-      "length"
+      "length",
+      "Storage Arrays",
+      "value"
     ]
   },
   {
@@ -12244,7 +27941,12 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "ecdsa",
       "verify",
       "signer",
-      "eip712"
+      "eip712",
+      "Crypto Built-ins",
+      "hash",
+      "v",
+      "r",
+      "s"
     ]
   },
   {
@@ -12333,7 +28035,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "control",
     "level": "beginner",
     "summary": "Turns a particular value into a missing value when the two arguments compare equal.",
-    "keywords": []
+    "keywords": [
+      "value",
+      "other"
+    ]
   },
   {
     "langId": "sql",
@@ -12388,7 +28093,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Copies part of a string, beginning at the chosen character and taking the requested number of characters.",
-    "keywords": []
+    "keywords": [
+      "text",
+      "start",
+      "count"
+    ]
   },
   {
     "langId": "sql",
@@ -12465,7 +28174,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "intermediate",
     "summary": "Moves a timestamp back to the beginning of a unit such as its day, month, or year.",
-    "keywords": []
+    "keywords": [
+      "unit",
+      "timestamp"
+    ]
   },
   {
     "langId": "sql",
@@ -12476,7 +28188,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Collects text from several rows into a single string, with a separator between successive known values.",
-    "keywords": []
+    "keywords": [
+      "value",
+      "delimiter",
+      "sort_key"
+    ]
   },
   {
     "langId": "sql",
@@ -12487,7 +28203,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "intermediate",
     "summary": "Follows a sequence of keys in a JSONB document and reads the value at that path as SQL text.",
-    "keywords": []
+    "keywords": [
+      "document",
+      "key"
+    ]
   },
   {
     "langId": "swift",
@@ -12501,7 +28220,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "print",
       "output",
-      "console"
+      "console",
+      "Standard Library",
+      "items",
+      "separator",
+      "terminator"
     ]
   },
   {
@@ -12516,7 +28239,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "readline",
       "input",
-      "stdin"
+      "stdin",
+      "Standard Library",
+      "strippingNewline"
     ]
   },
   {
@@ -12531,7 +28256,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "count",
       "length",
-      "characters"
+      "characters",
+      "String"
     ]
   },
   {
@@ -12546,7 +28272,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "trim",
       "whitespace",
-      "clean"
+      "clean",
+      "Foundation",
+      "in"
     ]
   },
   {
@@ -12561,7 +28289,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "split",
       "substrings",
-      "separator"
+      "separator",
+      "String"
     ]
   },
   {
@@ -12576,7 +28305,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "joined",
       "join",
-      "combine"
+      "combine",
+      "Sequence",
+      "separator"
     ]
   },
   {
@@ -12591,7 +28322,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "replace",
       "substitute",
-      "string"
+      "string",
+      "Foundation",
+      "of",
+      "with"
     ]
   },
   {
@@ -12606,7 +28340,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "lowercase",
       "case",
-      "string"
+      "string",
+      "String"
     ]
   },
   {
@@ -12621,7 +28356,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "array",
       "append",
-      "add"
+      "add",
+      "Array",
+      "newElement"
     ]
   },
   {
@@ -12636,7 +28373,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "count",
       "size",
-      "length"
+      "length",
+      "Collection"
     ]
   },
   {
@@ -12651,7 +28389,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "map",
       "transform",
-      "closure"
+      "closure",
+      "Sequence"
     ]
   },
   {
@@ -12666,7 +28405,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "filter",
       "where",
-      "closure"
+      "closure",
+      "Sequence",
+      "isIncluded"
     ]
   },
   {
@@ -12681,7 +28422,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "sort",
       "order",
-      "sorted"
+      "sorted",
+      "Sequence"
     ]
   },
   {
@@ -12696,7 +28438,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "reduce",
       "aggregate",
-      "fold"
+      "fold",
+      "Sequence",
+      "initialResult",
+      "nextPartialResult"
     ]
   },
   {
@@ -12711,7 +28456,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "int",
       "parse",
-      "convert"
+      "convert",
+      "Standard Library",
+      "text"
     ]
   },
   {
@@ -12726,7 +28473,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "double",
       "parse",
-      "decimal"
+      "decimal",
+      "Standard Library",
+      "text"
     ]
   },
   {
@@ -12741,7 +28490,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "absolute",
       "magnitude",
-      "math"
+      "math",
+      "Standard Library",
+      "x"
     ]
   },
   {
@@ -12756,7 +28507,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "date",
       "now",
-      "time"
+      "time",
+      "Foundation"
     ]
   },
   {
@@ -12771,7 +28523,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "encode",
-      "codable"
+      "codable",
+      "Foundation",
+      "value"
     ]
   },
   {
@@ -12786,7 +28540,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "keywords": [
       "json",
       "decode",
-      "codable"
+      "codable",
+      "Foundation",
+      "type",
+      "from"
     ]
   },
   {
@@ -12985,7 +28742,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Builds a type from the named properties of another type, keeping the original types of those fields.",
-    "keywords": []
+    "keywords": [
+      "T",
+      "Keys"
+    ]
   },
   {
     "langId": "typescript",
@@ -12996,7 +28756,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Describes the fields left over after you leave selected property names out of an object type.",
-    "keywords": []
+    "keywords": [
+      "T",
+      "Keys"
+    ]
   },
   {
     "langId": "typescript",
@@ -13007,7 +28770,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Describes a lookup table where each listed key must have a value of the same chosen type.",
-    "keywords": []
+    "keywords": [
+      "Keys",
+      "Value"
+    ]
   },
   {
     "langId": "typescript",
@@ -13062,7 +28828,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "intermediate",
     "summary": "Removes alternatives from a union type when those alternatives fit the type you want to leave out.",
-    "keywords": []
+    "keywords": [
+      "Union",
+      "Members"
+    ]
   },
   {
     "langId": "typescript",
@@ -13073,7 +28842,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "intermediate",
     "summary": "Keeps only the members of a union that fit another type so you can describe a smaller set of choices.",
-    "keywords": []
+    "keywords": [
+      "Union",
+      "Members"
+    ]
   },
   {
     "langId": "typescript",
@@ -13518,7 +29290,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "output",
       "console",
       "stdout",
-      "log"
+      "log",
+      "System",
+      "value"
     ]
   },
   {
@@ -13535,7 +29309,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "tokenize",
       "parse",
       "csv",
-      "array"
+      "array",
+      "System.String",
+      "separator"
     ]
   },
   {
@@ -13552,7 +29328,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "strip",
       "whitespace",
       "spaces",
-      "clean"
+      "clean",
+      "System.String"
     ]
   },
   {
@@ -13569,7 +29346,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "combine",
       "concat",
       "csv",
-      "format"
+      "format",
+      "System.String",
+      "separator",
+      "values"
     ]
   },
   {
@@ -13586,7 +29366,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "substitute",
       "edit",
       "text",
-      "substring"
+      "substring",
+      "System.String",
+      "oldValue",
+      "newValue"
     ]
   },
   {
@@ -13603,7 +29386,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "append",
       "push",
       "collection",
-      "generic"
+      "generic",
+      "System.Collections.Generic",
+      "item"
     ]
   },
   {
@@ -13620,7 +29405,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "linq",
       "where",
       "query",
-      "sequence"
+      "sequence",
+      "System.Linq",
+      "predicate"
     ]
   },
   {
@@ -13637,7 +29424,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "select",
       "linq",
       "transform",
-      "project"
+      "project",
+      "System.Linq",
+      "selector"
     ]
   },
   {
@@ -13654,7 +29443,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "lookup",
       "map",
       "key",
-      "safe"
+      "safe",
+      "System.Collections.Generic",
+      "value"
     ]
   },
   {
@@ -13671,7 +29462,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "math",
       "decimal",
       "currency",
-      "precision"
+      "precision",
+      "System.Math",
+      "value",
+      "digits",
+      "mode"
     ]
   },
   {
@@ -13688,7 +29483,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "int",
       "integer",
       "convert",
-      "validation"
+      "validation",
+      "System.Int32",
+      "s",
+      "result"
     ]
   },
   {
@@ -13705,7 +29503,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "string",
       "cast",
       "tostring",
-      "type"
+      "type",
+      "Microsoft.VisualBasic",
+      "expression"
     ]
   },
   {
@@ -13722,7 +29522,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "conditional",
       "if",
       "coalesce",
-      "branch"
+      "branch",
+      "Visual Basic Language",
+      "condition",
+      "truePart",
+      "falsePart"
     ]
   },
   {
@@ -13739,7 +29543,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "read",
       "io",
       "disk",
-      "text"
+      "text",
+      "System.IO",
+      "path"
     ]
   },
   {
@@ -13756,7 +29562,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "await",
       "sleep",
       "delay",
-      "timer"
+      "timer",
+      "System.Threading.Tasks",
+      "millisecondsDelay"
     ]
   },
   {
@@ -13772,7 +29580,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "constant",
       "literal",
       "integer",
-      "stack"
+      "stack",
+      "Numeric Instructions"
     ]
   },
   {
@@ -13788,7 +29597,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "local",
       "read",
       "variable",
-      "parameter"
+      "parameter",
+      "Variable Instructions"
     ]
   },
   {
@@ -13804,7 +29614,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "local",
       "write",
       "assign",
-      "variable"
+      "variable",
+      "Variable Instructions"
     ]
   },
   {
@@ -13820,7 +29631,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "local",
       "write",
       "assign",
-      "stack"
+      "stack",
+      "Variable Instructions"
     ]
   },
   {
@@ -13836,7 +29648,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "add",
       "sum",
       "integer",
-      "arithmetic"
+      "arithmetic",
+      "Numeric Instructions"
     ]
   },
   {
@@ -13852,7 +29665,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "subtract",
       "difference",
       "integer",
-      "arithmetic"
+      "arithmetic",
+      "Numeric Instructions"
     ]
   },
   {
@@ -13868,7 +29682,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "multiply",
       "product",
       "integer",
-      "arithmetic"
+      "arithmetic",
+      "Numeric Instructions"
     ]
   },
   {
@@ -13884,7 +29699,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "divide",
       "quotient",
       "signed",
-      "integer"
+      "integer",
+      "Numeric Instructions"
     ]
   },
   {
@@ -13900,7 +29716,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "equal",
       "compare",
       "boolean",
-      "test"
+      "test",
+      "Comparison Instructions"
     ]
   },
   {
@@ -13916,7 +29733,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "less",
       "compare",
       "signed",
-      "test"
+      "test",
+      "Comparison Instructions"
     ]
   },
   {
@@ -13932,7 +29750,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "bitwise",
       "and",
       "mask",
-      "bits"
+      "bits",
+      "Bitwise Instructions"
     ]
   },
   {
@@ -13948,7 +29767,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "block",
       "scope",
       "branch",
-      "structured"
+      "structured",
+      "Control Instructions"
     ]
   },
   {
@@ -13964,7 +29784,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "loop",
       "repeat",
       "iteration",
-      "branch"
+      "branch",
+      "Control Instructions"
     ]
   },
   {
@@ -13980,7 +29801,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "branch",
       "condition",
       "conditional",
-      "label"
+      "label",
+      "Control Instructions"
     ]
   },
   {
@@ -13996,7 +29818,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "call",
       "function",
       "invoke",
-      "helper"
+      "helper",
+      "Control Instructions"
     ]
   },
   {
@@ -14012,7 +29835,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "memory",
       "load",
       "read",
-      "bytes"
+      "bytes",
+      "Memory Instructions"
     ]
   },
   {
@@ -14029,7 +29853,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "assign",
       "load",
       "store",
-      "register"
+      "register",
+      "x86-64 Core",
+      "dest",
+      "src"
     ]
   },
   {
@@ -14046,7 +29873,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "byte",
       "char",
       "ascii",
-      "unsigned"
+      "unsigned",
+      "x86-64 Core",
+      "dest",
+      "src"
     ]
   },
   {
@@ -14063,7 +29893,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "pointer",
       "offset",
       "scale",
-      "rip-relative"
+      "rip-relative",
+      "x86-64 Core",
+      "dest"
     ]
   },
   {
@@ -14080,7 +29912,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "sum",
       "arithmetic",
       "increment",
-      "flags"
+      "flags",
+      "x86-64 ALU",
+      "dest",
+      "src"
     ]
   },
   {
@@ -14097,7 +29932,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "subtract",
       "difference",
       "decrement",
-      "stack"
+      "stack",
+      "x86-64 ALU",
+      "dest",
+      "src"
     ]
   },
   {
@@ -14113,7 +29951,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "multiply",
       "product",
       "signed",
-      "arithmetic"
+      "arithmetic",
+      "x86-64 ALU",
+      "dest",
+      "src",
+      "imm"
     ]
   },
   {
@@ -14130,7 +29972,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "quotient",
       "remainder",
       "modulo",
-      "cqo"
+      "cqo",
+      "x86-64 ALU",
+      "divisor"
     ]
   },
   {
@@ -14147,7 +29991,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "clear",
       "bitwise",
       "toggle",
-      "idiom"
+      "idiom",
+      "x86-64 ALU",
+      "dest",
+      "src"
     ]
   },
   {
@@ -14164,7 +30011,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "rflags",
       "equals",
       "condition",
-      "branch"
+      "branch",
+      "x86-64 Control",
+      "left",
+      "right"
     ]
   },
   {
@@ -14181,7 +30031,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "zero check",
       "and",
       "flags",
-      "parity"
+      "parity",
+      "x86-64 Control",
+      "left",
+      "right"
     ]
   },
   {
@@ -14198,7 +30051,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "branch",
       "je",
       "jne",
-      "loop"
+      "loop",
+      "x86-64 Control",
+      "cond",
+      "label"
     ]
   },
   {
@@ -14215,7 +30071,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "save",
       "rsp",
       "prologue",
-      "frame"
+      "frame",
+      "x86-64 Stack",
+      "src"
     ]
   },
   {
@@ -14232,7 +30090,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "restore",
       "lifo",
       "rsp",
-      "epilogue"
+      "epilogue",
+      "x86-64 Stack",
+      "dest"
     ]
   },
   {
@@ -14249,7 +30109,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "procedure",
       "subroutine",
       "ret",
-      "abi"
+      "abi",
+      "x86-64 Control",
+      "target"
     ]
   },
   {
@@ -14266,7 +30128,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
       "linux",
       "write",
       "exit",
-      "os"
+      "os",
+      "x86-64 System",
+      "rax"
     ]
   },
   {
@@ -14278,7 +30142,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "io",
     "level": "beginner",
     "summary": "Writes a formatted message to standard error so you can see a value while a program runs.",
-    "keywords": []
+    "keywords": [
+      "std.debug"
+    ]
   },
   {
     "langId": "zig",
@@ -14289,7 +30155,10 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Skips elements from a specified set at either end and returns a slice of the original data.",
-    "keywords": []
+    "keywords": [
+      "std.mem",
+      "values"
+    ]
   },
   {
     "langId": "zig",
@@ -14300,7 +30169,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "collections",
     "level": "beginner",
     "summary": "Compares two slices element by element and checks that their lengths also match.",
-    "keywords": []
+    "keywords": [
+      "std.mem"
+    ]
   },
   {
     "langId": "zig",
@@ -14311,7 +30182,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Checks whether a slice begins with a given sequence of elements in the same order.",
-    "keywords": []
+    "keywords": [
+      "std.mem"
+    ]
   },
   {
     "langId": "zig",
@@ -14322,7 +30195,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "beginner",
     "summary": "Checks the elements at the end of a slice against a supplied suffix.",
-    "keywords": []
+    "keywords": [
+      "std.mem"
+    ]
   },
   {
     "langId": "zig",
@@ -14333,7 +30208,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Locates the first occurrence of a sequence and gives its starting position in the slice.",
-    "keywords": []
+    "keywords": [
+      "std.mem"
+    ]
   },
   {
     "langId": "zig",
@@ -14344,7 +30221,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "strings",
     "level": "intermediate",
     "summary": "Creates an iterator that yields the slices between occurrences of one separator element.",
-    "keywords": []
+    "keywords": [
+      "std.mem"
+    ]
   },
   {
     "langId": "zig",
@@ -14355,7 +30234,11 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "intermediate",
     "summary": "Reads digits in a chosen base into an integer of the requested type.",
-    "keywords": []
+    "keywords": [
+      "std.fmt",
+      "T",
+      "base"
+    ]
   },
   {
     "langId": "zig",
@@ -14366,7 +30249,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Chooses the smaller number, useful for keeping a request under a limit.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   },
   {
     "langId": "zig",
@@ -14377,7 +30262,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Chooses the larger number, useful for enforcing a minimum size.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   },
   {
     "langId": "zig",
@@ -14388,7 +30275,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Divides two numbers and discards the fractional part toward zero.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   },
   {
     "langId": "zig",
@@ -14399,7 +30288,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "beginner",
     "summary": "Finds the remainder after division with the quotient rounded toward zero.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   },
   {
     "langId": "zig",
@@ -14410,7 +30301,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Converts the result of a condition into a single unsigned bit.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   },
   {
     "langId": "zig",
@@ -14421,7 +30314,9 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "numbers",
     "level": "intermediate",
     "summary": "Counts how many bits in an integer are set to one, useful for reading a set of flags.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   },
   {
     "langId": "zig",
@@ -14432,6 +30327,8 @@ export const functionSearchIndex: FunctionSearchEntry[] = [
     "category": "core",
     "level": "beginner",
     "summary": "Reports how many bytes a value of the given type occupies in memory.",
-    "keywords": []
+    "keywords": [
+      "Builtin"
+    ]
   }
 ]

@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "map",
+    "name": "map",
+    "signature": "map(function, iterable, /, *iterables, strict=False)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Applies a function to every item of one or more iterables and yields the transformed results.",
+    "params": [
+      {
+        "name": "function",
+        "type": "Callable",
+        "optional": false,
+        "description": "A function taking as many arguments as there are iterables."
+      },
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "The primary iterable of values passed to function."
+      },
+      {
+        "name": "*iterables",
+        "type": "Iterable",
+        "optional": true,
+        "description": "Additional iterables; map stops at the shortest unless strict=True."
+      },
+      {
+        "name": "strict",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "If True, raises ValueError when the input iterables have different lengths."
+      }
+    ],
+    "returns": "A lazy map iterator yielding the results of function.",
+    "example": {
+      "lang": "python",
+      "code": "# Convert a list of string numbers to integers.\nraw = [\"10\", \"20\", \"30\"]\n# Apply int() lazily and collect into a list.\nnums = list(map(int, raw))\nprint(nums)",
+      "output": "[10, 20, 30]"
+    },
+    "gotcha": "map() is lazy and does nothing until you iterate over it or wrap it in list().",
+    "related": ["filter", "zip", "list"],
+    "keywords": ["transform", "functional", "iterator", "apply", "convert"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#map"
+  },
+  {
+    "id": "max",
+    "name": "max",
+    "signature": "max(iterable, *, key=None, default=...)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Finds and returns the largest item in an iterable or among two or more arguments.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "A non-empty iterable (or pass two or more positional values instead)."
+      },
+      {
+        "name": "key",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "A one-argument function used to extract a comparison key from each item."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "raises ValueError",
+        "description": "Value returned if the iterable is empty instead of raising ValueError."
+      }
+    ],
+    "returns": "The largest item according to normal comparison or the key function.",
+    "example": {
+      "lang": "python",
+      "code": "# Find the longest word in a list using key=len.\nwords = [\"cat\", \"hippo\", \"bee\"]\n# Compare items by their string length.\nlongest = max(words, key=len)\nprint(longest)",
+      "output": "hippo"
+    },
+    "gotcha": "Calling max([]) on an empty list raises ValueError unless you provide default=...",
+    "related": ["min", "sorted", "sum"],
+    "keywords": ["maximum", "largest", "highest", "compare", "key"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#max"
+  },
+  {
+    "id": "memoryview",
+    "name": "memoryview",
+    "signature": "memoryview(object)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "advanced",
+    "summary": "Exposes the internal byte buffer of a bytes-like object without copying its memory.",
+    "params": [
+      {
+        "name": "object",
+        "type": "bytes | bytearray | array",
+        "optional": false,
+        "description": "An object supporting the buffer protocol, such as bytes or bytearray."
+      }
+    ],
+    "returns": "A memoryview object sharing memory with the underlying buffer.",
+    "example": {
+      "lang": "python",
+      "code": "# Wrap a mutable bytearray in a zero-copy memoryview.\ndata = bytearray(b\"abcd\")\nview = memoryview(data)\n# Slice and inspect the first two bytes as a list.\nprint(list(view[:2]))",
+      "output": "[97, 98]"
+    },
+    "gotcha": "Slicing a memoryview does not copy bytes, so mutating a writable view also mutates the original bytearray.",
+    "related": ["bytes", "bytearray", "slice"],
+    "keywords": ["buffer", "zero-copy", "binary", "slice", "performance"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#memoryview"
+  },
+  {
+    "id": "min",
+    "name": "min",
+    "signature": "min(iterable, *, key=None, default=...)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Finds and returns the smallest item in an iterable or among two or more arguments.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "A non-empty iterable (or pass two or more positional values instead)."
+      },
+      {
+        "name": "key",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "A one-argument function used to extract a comparison key from each item."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "raises ValueError",
+        "description": "Value returned if the iterable is empty instead of raising ValueError."
+      }
+    ],
+    "returns": "The smallest item according to normal comparison or the key function.",
+    "example": {
+      "lang": "python",
+      "code": "# Find the lowest temperature from a list of readings.\ntemps = [18, 12, 24, 15]\n# Compute the minimum value.\ncoldest = min(temps)\nprint(coldest)",
+      "output": "12"
+    },
+    "gotcha": "All items being compared must be mutually comparable; mixing strings and ints raises TypeError.",
+    "related": ["max", "sorted", "abs"],
+    "keywords": ["minimum", "smallest", "lowest", "compare", "key"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#min"
+  },
+  {
+    "id": "next",
+    "name": "next",
+    "signature": "next(iterator, default=...)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Retrieves the next item from an iterator, or returns a default value when exhausted.",
+    "params": [
+      {
+        "name": "iterator",
+        "type": "Iterator",
+        "optional": false,
+        "description": "An iterator object implementing __next__()."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "raises StopIteration",
+        "description": "Fallback value returned if the iterator has no more items."
+      }
+    ],
+    "returns": "The next item from iterator, or default if exhausted.",
+    "example": {
+      "lang": "python",
+      "code": "# Create an iterator with a single item.\nit = iter([\"first\"])\n# Read the item, then safely ask for another with a fallback.\nprint(next(it), next(it, \"empty\"))",
+      "output": "first empty"
+    },
+    "gotcha": "Calling next() directly on a list raises TypeError because a list is iterable, not an iterator; call iter() first.",
+    "related": ["iter", "anext", "enumerate"],
+    "keywords": ["iterator", "advance", "stopiteration", "fallback", "stream"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#next"
+  },
+  {
+    "id": "object",
+    "name": "object",
+    "signature": "object()",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a featureless base object that serves as the root of all Python classes.",
+    "params": [],
+    "returns": "A new bare object instance.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a unique sentinel object for identity checks.\nMISSING = object()\n# Compare an incoming value against the sentinel.\nval = MISSING\nprint(val is MISSING)",
+      "output": "True"
+    },
+    "gotcha": "Plain object() instances do not have a __dict__, so you cannot attach custom attributes to them.",
+    "related": ["type", "isinstance", "super"],
+    "keywords": ["base", "sentinel", "oop", "root", "class"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#object"
+  },
+  {
+    "id": "oct",
+    "name": "oct",
+    "signature": "oct(x, /)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Converts an integer into an octal (base-8) string prefixed with '0o'.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int",
+        "optional": false,
+        "description": "An integer (or object defining __index__()) to format in base 8."
+      }
+    ],
+    "returns": "A string showing the base-8 representation prefixed with '0o' (or '-0o' if negative).",
+    "example": {
+      "lang": "python",
+      "code": "# Convert a Unix-style permission number to octal.\nperm = 493\n# Format as a 0o-prefixed octal string.\nprint(oct(perm))",
+      "output": "0o755"
+    },
+    "gotcha": "Passing a float raises TypeError; use format(x, 'o') if you want octal digits without the '0o' prefix.",
+    "related": ["bin", "hex", "int"],
+    "keywords": ["octal", "base8", "permissions", "integer", "convert"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#oct"
+  },
+  {
+    "id": "open",
+    "name": "open",
+    "signature": "open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)",
+    "module": "builtins",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file on disk and returns a file stream object for reading or writing.",
+    "params": [
+      {
+        "name": "file",
+        "type": "str | bytes | PathLike | int",
+        "optional": false,
+        "description": "Path to the file (or an integer file descriptor)."
+      },
+      {
+        "name": "mode",
+        "type": "str",
+        "optional": true,
+        "default": "'r'",
+        "description": "Mode string such as 'r' (read), 'w' (write/truncate), 'a' (append), or 'rb'/'wb' for binary."
+      },
+      {
+        "name": "buffering",
+        "type": "int",
+        "optional": true,
+        "default": "-1",
+        "description": "Buffering policy: -1 for default, 0 for unbuffered (binary only), 1 for line-buffered."
+      },
+      {
+        "name": "encoding",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Text encoding name (such as 'utf-8'); None uses the platform default."
+      },
+      {
+        "name": "errors",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "How encoding/decoding errors are handled (e.g. 'strict', 'ignore', 'replace')."
+      },
+      {
+        "name": "newline",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Controls universal newlines translation in text mode."
+      },
+      {
+        "name": "closefd",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "If False and file is a file descriptor, keeps the descriptor open when closed."
+      },
+      {
+        "name": "opener",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional custom callable returning an open file descriptor."
+      }
+    ],
+    "returns": "A file object (TextIOWrapper in text mode, or BufferedReader/Writer in binary mode).",
+    "example": {
+      "lang": "python",
+      "code": "import tempfile\n# Create a temporary file, write a line, then read it back.\nwith tempfile.NamedTemporaryFile(\"w+\", encoding=\"utf-8\") as f:\n    f.write(\"hello file\")\n    f.seek(0)\n    print(f.read())",
+      "output": "hello file"
+    },
+    "gotcha": "Always use open() inside a 'with' block so the file is closed automatically even if an error occurs.",
+    "related": ["print", "input", "bytes"],
+    "keywords": ["file", "read", "write", "stream", "utf-8"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#open"
+  },
+  {
+    "id": "ord",
+    "name": "ord",
+    "signature": "ord(c, /)",
+    "module": "builtins",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns the integer Unicode code point for a single-character string.",
+    "params": [
+      {
+        "name": "c",
+        "type": "str",
+        "optional": false,
+        "description": "A string of length 1."
+      }
+    ],
+    "returns": "An integer representing the Unicode code point of c.",
+    "example": {
+      "lang": "python",
+      "code": "# Find the numeric code point for capital 'A'.\ncode_a = ord(\"A\")\n# Shift by 1 to get the next letter with chr().\nprint(code_a, chr(code_a + 1))",
+      "output": "65 B"
+    },
+    "gotcha": "Passing an empty string or a string with two or more characters raises TypeError.",
+    "related": ["chr", "ascii", "str"],
+    "keywords": ["unicode", "ascii", "codepoint", "character", "number"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#ord"
+  },
+  {
+    "id": "pow",
+    "name": "pow",
+    "signature": "pow(base, exp, mod=None)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Raises a base to an exponent, optionally computing the remainder modulo a third integer.",
+    "params": [
+      {
+        "name": "base",
+        "type": "int | float | complex",
+        "optional": false,
+        "description": "The base number."
+      },
+      {
+        "name": "exp",
+        "type": "int | float | complex",
+        "optional": false,
+        "description": "The exponent to raise base to."
+      },
+      {
+        "name": "mod",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional integer modulus; computes (base ** exp) % mod efficiently."
+      }
+    ],
+    "returns": "base ** exp, or (base ** exp) % mod when mod is given.",
+    "example": {
+      "lang": "python",
+      "code": "# Compute 2 to the 10th power.\np = pow(2, 10)\n# Also compute modular exponentiation (3^4 mod 5).\nm = pow(3, 4, mod=5)\nprint(p, m)",
+      "output": "1024 1"
+    },
+    "gotcha": "When mod is provided, base and exp must both be integers (and exp >= 0 unless computing a modular inverse).",
+    "related": ["abs", "divmod", "round"],
+    "keywords": ["exponent", "power", "modulo", "math", "crypto"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#pow"
+  },
+  {
+    "id": "print",
+    "name": "print",
+    "signature": "print(*objects, sep=' ', end='\\n', file=None, flush=False)",
+    "module": "builtins",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Converts values to strings and writes them to standard output or a chosen stream.",
+    "params": [
+      {
+        "name": "*objects",
+        "type": "Any",
+        "optional": true,
+        "description": "Zero or more values to convert with str() and display."
+      },
+      {
+        "name": "sep",
+        "type": "str | None",
+        "optional": true,
+        "default": "' '",
+        "description": "Separator string inserted between each printed object."
+      },
+      {
+        "name": "end",
+        "type": "str | None",
+        "optional": true,
+        "default": "'\\n'",
+        "description": "String appended after the last object (defaults to a newline)."
+      },
+      {
+        "name": "file",
+        "type": "IO | None",
+        "optional": true,
+        "default": "None",
+        "description": "Writable file-like object; None defaults to sys.stdout."
+      },
+      {
+        "name": "flush",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "If True, forcibly flushes the output stream immediately."
+      }
+    ],
+    "returns": "Always returns None.",
+    "example": {
+      "lang": "python",
+      "code": "# Join date parts with '-' using sep= and stay on one line with end=.\nprint(2026, 12, 16, sep=\"-\", end=\" -> \")\n# Print the label that finishes the same line.\nprint(\"ready\")",
+      "output": "2026-12-16 -> ready"
+    },
+    "gotcha": "print() returns None, so assigning result = print('hi') stores None instead of the printed text.",
+    "related": ["input", "str", "open"],
+    "keywords": ["output", "stdout", "console", "sep", "end"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#print"
+  },
+  {
+    "id": "property",
+    "name": "property",
+    "signature": "property(fget=None, fset=None, fdel=None, doc=None)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Creates a managed attribute on a class that runs getter, setter, or deleter methods on access.",
+    "params": [
+      {
+        "name": "fget",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called when reading the attribute."
+      },
+      {
+        "name": "fset",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called when assigning to the attribute."
+      },
+      {
+        "name": "fdel",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called when deleting the attribute."
+      },
+      {
+        "name": "doc",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional docstring for the property (defaults to fget's docstring)."
+      }
+    ],
+    "returns": "A property descriptor object, commonly used via the @property decorator.",
+    "example": {
+      "lang": "python",
+      "code": "# Compute a circle's diameter dynamically as a read-only property.\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n    @property\n    def diameter(self):\n        return self.r * 2\nprint(Circle(5).diameter)",
+      "output": "10"
+    },
+    "gotcha": "Access a @property without parentheses (c.diameter); adding () tries to call the returned value.",
+    "related": ["classmethod", "staticmethod", "getattr"],
+    "keywords": ["decorator", "getter", "setter", "descriptor", "oop"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#property"
+  },
+  {
+    "id": "range",
+    "name": "range",
+    "signature": "range(start, stop, step=1)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Generates an immutable, memory-efficient sequence of integers for counting and loops.",
+    "params": [
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting integer (inclusive); when only one argument is given, it is treated as stop."
+      },
+      {
+        "name": "stop",
+        "type": "int",
+        "optional": false,
+        "description": "Upper (or lower, if step < 0) bound, excluded from the sequence."
+      },
+      {
+        "name": "step",
+        "type": "int",
+        "optional": true,
+        "default": "1",
+        "description": "Non-zero integer increment between consecutive values."
+      }
+    ],
+    "returns": "An immutable range sequence object.",
+    "example": {
+      "lang": "python",
+      "code": "# Generate even numbers from 2 up to (but not including) 10.\nevens = list(range(2, 10, 2))\n# Print the resulting sequence.\nprint(evens)",
+      "output": "[2, 4, 6, 8]"
+    },
+    "gotcha": "The stop value is never included in range(), and step cannot be 0 (raises ValueError).",
+    "related": ["enumerate", "slice", "len"],
+    "keywords": ["loop", "sequence", "numbers", "step", "counter"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#range"
+  },
+  {
+    "id": "repr",
+    "name": "repr",
+    "signature": "repr(object, /)",
+    "module": "builtins",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an unambiguous, developer-focused string representation of an object for debugging.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "Any Python object."
+      }
+    ],
+    "returns": "A string returned by object.__repr__(), often valid Python syntax.",
+    "example": {
+      "lang": "python",
+      "code": "# Compare str() vs repr() on a string with a newline.\ntext = \"hi\\n\"\n# repr() reveals quotes and escape sequences clearly.\nprint(repr(text))",
+      "output": "'hi\\n'"
+    },
+    "gotcha": "str() aims to be readable for end users, while repr() aims to be unambiguous for developers.",
+    "related": ["str", "ascii", "format"],
+    "keywords": ["debug", "representation", "quotes", "escape", "string"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#repr"
+  },
+  {
+    "id": "reversed",
+    "name": "reversed",
+    "signature": "reversed(seq, /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator that yields the items of a sequence in reverse order without modifying it.",
+    "params": [
+      {
+        "name": "seq",
+        "type": "Reversible",
+        "optional": false,
+        "description": "A sequence or object implementing __reversed__() or __len__() and __getitem__()."
+      }
+    ],
+    "returns": "A reverse iterator over seq.",
+    "example": {
+      "lang": "python",
+      "code": "# Reverse a list of countdown numbers without mutating it.\ncount = [1, 2, 3]\n# Collect the reversed iterator into a new list.\nprint(list(reversed(count)), count)",
+      "output": "[3, 2, 1] [1, 2, 3]"
+    },
+    "gotcha": "reversed() does not work on unordered sets or generators; convert them to a list or tuple first.",
+    "related": ["sorted", "iter", "slice"],
+    "keywords": ["reverse", "backward", "iterator", "sequence", "order"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#reversed"
+  },
+  {
+    "id": "round",
+    "name": "round",
+    "signature": "round(number, ndigits=None)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a number to the nearest integer or to a specified number of decimal places.",
+    "params": [
+      {
+        "name": "number",
+        "type": "int | float",
+        "optional": false,
+        "description": "The number to round."
+      },
+      {
+        "name": "ndigits",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Decimal places to keep (can be negative); when None, rounds to the nearest int."
+      }
+    ],
+    "returns": "An int when ndigits is None, or a float when ndigits is an integer.",
+    "example": {
+      "lang": "python",
+      "code": "# Round pi to 2 decimal places and to the nearest integer.\npi = 3.14159\n# Print both rounded results.\nprint(round(pi, 2), round(pi))",
+      "output": "3.14 3"
+    },
+    "gotcha": "Python uses round-half-to-even (banker's rounding), so round(2.5) is 2 and round(3.5) is 4.",
+    "related": ["abs", "int", "format"],
+    "keywords": ["rounding", "decimal", "precision", "integer", "math"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#round"
+  },
+  {
+    "id": "set",
+    "name": "set",
+    "signature": "set(iterable=(), /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a mutable, unordered collection of unique elements with fast membership testing.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": true,
+        "default": "()",
+        "description": "Optional iterable of hashable elements; duplicates are removed automatically."
+      }
+    ],
+    "returns": "A new mutable set object.",
+    "example": {
+      "lang": "python",
+      "code": "# Remove duplicate tags from a list.\ntags = [\"py\", \"web\", \"py\"]\nunique = set(tags)\n# Check membership in O(1) time.\nprint(\"py\" in unique, len(unique))",
+      "output": "True 2"
+    },
+    "gotcha": "Empty braces {} create an empty dict, NOT an empty set; always use set() for an empty set.",
+    "related": ["frozenset", "dict", "list"],
+    "keywords": ["unique", "deduplicate", "membership", "hashable", "collection"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#set"
+  },
+  {
+    "id": "setattr",
+    "name": "setattr",
+    "signature": "setattr(object, name, value, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Sets or creates a named attribute on an object dynamically using a string name.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The object to modify."
+      },
+      {
+        "name": "name",
+        "type": "str",
+        "optional": false,
+        "description": "The string name of the attribute to set."
+      },
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to assign to the attribute."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a simple config object and set an attribute by name.\nclass Config: pass\ncfg = Config()\nsetattr(cfg, \"retries\", 3)\nprint(cfg.retries)",
+      "output": "3"
+    },
+    "gotcha": "Built-in types like int or str are immutable and reject setattr() with AttributeError.",
+    "related": ["getattr", "hasattr", "delattr"],
+    "keywords": ["attribute", "assign", "dynamic", "reflection", "object"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#setattr"
+  },
+  {
+    "id": "slice",
+    "name": "slice",
+    "signature": "slice(start, stop, step=None)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a reusable slice object representing start:stop:step bounds for indexing sequences.",
+    "params": [
+      {
+        "name": "start",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Start index (inclusive); when only one argument is passed, it is treated as stop."
+      },
+      {
+        "name": "stop",
+        "type": "int | None",
+        "optional": false,
+        "description": "Stop index (exclusive)."
+      },
+      {
+        "name": "step",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Step stride between indices; None defaults to 1."
+      }
+    ],
+    "returns": "A slice object that can be passed inside seq[...].",
+    "example": {
+      "lang": "python",
+      "code": "# Name a reusable slice for the first three characters.\nFIRST_THREE = slice(0, 3)\n# Apply the slice object to a string and a list.\nprint(\"Python\"[FIRST_THREE], [10, 20, 30, 40][FIRST_THREE])",
+      "output": "Pyt [10, 20, 30]"
+    },
+    "gotcha": "Unlike range(), slice() accepts None for any bound and can even have negative step without specifying start/stop.",
+    "related": ["range", "memoryview", "len"],
+    "keywords": ["slicing", "index", "subsequence", "bounds", "stride"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#slice"
+  },
+  {
+    "id": "sorted",
+    "name": "sorted",
+    "signature": "sorted(iterable, /, *, key=None, reverse=False)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new sorted list from any iterable without modifying the original collection.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "Any iterable of comparable items (or items comparable via key)."
+      },
+      {
+        "name": "key",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "A one-argument function returning a sort key for each element."
+      },
+      {
+        "name": "reverse",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "If True, sorts in descending order instead of ascending."
+      }
+    ],
+    "returns": "A new list containing all items in sorted order.",
+    "example": {
+      "lang": "python",
+      "code": "# Sort words by length from longest to shortest.\nwords = [\"fig\", \"apple\", \"kiwi\"]\nordered = sorted(words, key=len, reverse=True)\n# Original list stays unchanged.\nprint(ordered)",
+      "output": "['apple', 'kiwi', 'fig']"
+    },
+    "gotcha": "sorted() always returns a new list, whereas list.sort() mutates the list in place and returns None.",
+    "related": ["reversed", "min", "max"],
+    "keywords": ["sort", "order", "ascending", "descending", "key"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#sorted"
+  },
+  {
+    "id": "staticmethod",
+    "name": "staticmethod",
+    "signature": "staticmethod(function, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Turns a function inside a class into a static method that receives neither self nor cls.",
+    "params": [
+      {
+        "name": "function",
+        "type": "Callable",
+        "optional": false,
+        "description": "The plain function to attach to a class namespace."
+      }
+    ],
+    "returns": "A static method descriptor, typically applied with the @staticmethod decorator.",
+    "example": {
+      "lang": "python",
+      "code": "# Group a helper function inside a Math class.\nclass Math:\n    @staticmethod\n    def is_even(n):\n        return n % 2 == 0\n# Call it directly on the class.\nprint(Math.is_even(8))",
+      "output": "True"
+    },
+    "gotcha": "If your method needs access to the class or subclasses, use @classmethod instead of @staticmethod.",
+    "related": ["classmethod", "property", "callable"],
+    "keywords": ["decorator", "class", "helper", "method", "oop"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#staticmethod"
+  },
+  {
+    "id": "str",
+    "name": "str",
+    "signature": "str(object='', encoding='utf-8', errors='strict')",
+    "module": "builtins",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts any value to a human-readable string, or decodes bytes using the given encoding.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": true,
+        "default": "''",
+        "description": "The object or bytes to convert into a string."
+      },
+      {
+        "name": "encoding",
+        "type": "str",
+        "optional": true,
+        "default": "'utf-8'",
+        "description": "Character encoding used when object is bytes or bytearray."
+      },
+      {
+        "name": "errors",
+        "type": "str",
+        "optional": true,
+        "default": "'strict'",
+        "description": "Error handling scheme when decoding bytes."
+      }
+    ],
+    "returns": "A string (str) representation of object.",
+    "example": {
+      "lang": "python",
+      "code": "# Convert an integer so it can be joined with text.\nscore = 42\nlabel = \"Score: \" + str(score)\n# Print the combined string.\nprint(label)",
+      "output": "Score: 42"
+    },
+    "gotcha": "Calling str(b'hi') without encoding returns \"b'hi'\" instead of 'hi'; pass encoding='utf-8' to decode bytes.",
+    "related": ["repr", "format", "bytes"],
+    "keywords": ["string", "text", "convert", "decode", "utf-8"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#str"
+  },
+  {
+    "id": "sum",
+    "name": "sum",
+    "signature": "sum(iterable, /, start=0)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Adds all numbers in an iterable from left to right, starting from an optional initial value.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "An iterable of numbers to add together."
+      },
+      {
+        "name": "start",
+        "type": "int | float",
+        "optional": true,
+        "default": "0",
+        "description": "Initial value added before summing the items in iterable."
+      }
+    ],
+    "returns": "The total sum as a number.",
+    "example": {
+      "lang": "python",
+      "code": "# Add up item prices plus a $5 shipping fee via start=.\nprices = [12, 8, 5]\ntotal = sum(prices, start=5)\n# Display the final total.\nprint(total)",
+      "output": "30"
+    },
+    "gotcha": "sum() raises TypeError on strings; use ''.join(words) to concatenate strings.",
+    "related": ["len", "min", "max"],
+    "keywords": ["total", "add", "accumulate", "math", "numbers"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#sum"
+  },
+  {
+    "id": "super",
+    "name": "super",
+    "signature": "super(type=..., object_or_type=...)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns a proxy object that delegates method calls to a parent or sibling class.",
+    "params": [
+      {
+        "name": "type",
+        "type": "type",
+        "optional": true,
+        "default": "current class",
+        "description": "The subclass to start searching after in the method resolution order."
+      },
+      {
+        "name": "object_or_type",
+        "type": "Any",
+        "optional": true,
+        "default": "self or cls",
+        "description": "The instance or class determining the method resolution order."
+      }
+    ],
+    "returns": "A super proxy object for calling inherited methods.",
+    "example": {
+      "lang": "python",
+      "code": "# Extend a parent class method using zero-argument super().\nclass Animal:\n    def speak(self): return \"...\"\nclass Dog(Animal):\n    def speak(self): return super().speak() + \" woof\"\nprint(Dog().speak())",
+      "output": "... woof"
+    },
+    "gotcha": "Zero-argument super() only works inside a method defined in a class body; outside it, pass both arguments.",
+    "related": ["issubclass", "isinstance", "object"],
+    "keywords": ["inheritance", "parent", "mro", "override", "oop"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#super"
+  },
+  {
+    "id": "tuple",
+    "name": "tuple",
+    "signature": "tuple(iterable=(), /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an immutable, ordered sequence from an iterable or an empty tuple if omitted.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": true,
+        "default": "()",
+        "description": "Optional iterable whose elements are stored in the new tuple."
+      }
+    ],
+    "returns": "A new immutable tuple.",
+    "example": {
+      "lang": "python",
+      "code": "# Freeze a list of coordinates into an immutable tuple.\ncoords = tuple([10, 20])\n# Unpack the tuple into x and y.\nx, y = coords\nprint(coords, x + y)",
+      "output": "(10, 20) 30"
+    },
+    "gotcha": "A one-element tuple literal needs a trailing comma: (42,) is a tuple, whereas (42) is just the int 42.",
+    "related": ["list", "frozenset", "zip"],
+    "keywords": ["immutable", "sequence", "pair", "record", "hashable"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#tuple"
+  },
+  {
+    "id": "type",
+    "name": "type",
+    "signature": "type(object, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the exact class of an object, or dynamically constructs a new class when given 3 arguments.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "An object to inspect (or the class name string in the 3-argument form)."
+      },
+      {
+        "name": "bases",
+        "type": "tuple[type, ...]",
+        "optional": true,
+        "default": "omitted",
+        "description": "Tuple of base classes when dynamically creating a new class."
+      },
+      {
+        "name": "dict",
+        "type": "dict[str, Any]",
+        "optional": true,
+        "default": "omitted",
+        "description": "Class namespace dictionary when dynamically creating a new class."
+      }
+    ],
+    "returns": "The object's type (or a newly created class in the 3-argument form).",
+    "example": {
+      "lang": "python",
+      "code": "# Store three values of different types.\na, b, c = 42, 3.14, \"hi\"\n# Inspect the class name of each value.\nprint(type(a).__name__, type(b).__name__, type(c).__name__)",
+      "output": "int float str"
+    },
+    "gotcha": "For type checking in code, prefer isinstance(x, int) over type(x) is int so subclasses are respected.",
+    "related": ["isinstance", "issubclass", "object"],
+    "keywords": ["class", "metaclass", "inspect", "typeof", "dynamic"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#type"
+  },
+  {
+    "id": "vars",
+    "name": "vars",
+    "signature": "vars(object=...)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the __dict__ attribute of an object, or acts like locals() when called with no arguments.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": true,
+        "default": "current local scope",
+        "description": "An object with a __dict__ attribute; if omitted, returns locals()."
+      }
+    ],
+    "returns": "A dictionary mapping attribute or local variable names to their values.",
+    "example": {
+      "lang": "python",
+      "code": "# Inspect all instance attributes of a custom object.\nclass Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\nprint(vars(Point(3, 4)))",
+      "output": "{'x': 3, 'y': 4}"
+    },
+    "gotcha": "Calling vars() on built-in objects without __dict__ (like an int or a __slots__ class) raises TypeError.",
+    "related": ["dir", "locals", "globals"],
+    "keywords": ["dict", "attributes", "inspect", "debug", "namespace"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#vars"
+  },
+  {
+    "id": "zip",
+    "name": "zip",
+    "signature": "zip(*iterables, strict=False)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pairs up items from multiple iterables element by element into tuples.",
+    "params": [
+      {
+        "name": "*iterables",
+        "type": "Iterable",
+        "optional": true,
+        "description": "Zero or more iterables to combine position by position."
+      },
+      {
+        "name": "strict",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "If True, raises ValueError if the iterables do not all have the same length."
+      }
+    ],
+    "returns": "A lazy zip iterator yielding tuples of corresponding items.",
+    "example": {
+      "lang": "python",
+      "code": "# Pair student names with their scores.\nnames = [\"Ada\", \"Grace\"]\nscores = [98, 95]\n# Enforce equal lengths with strict=True.\nprint(list(zip(names, scores, strict=True)))",
+      "output": "[('Ada', 98), ('Grace', 95)]"
+    },
+    "gotcha": "With strict=False (the default), zip() silently stops at the shortest iterable and drops extra items.",
+    "related": ["enumerate", "map", "dict"],
+    "keywords": ["pair", "combine", "parallel", "tuples", "iterate"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#zip"
+  },
+  {
+    "id": "__import__",
+    "name": "__import__",
+    "signature": "__import__(name, globals=None, locals=None, fromlist=(), level=0)",
+    "module": "builtins",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Low-level hook invoked by Python's import statement to load a module dynamically by name.",
+    "params": [
+      {
+        "name": "name",
+        "type": "str",
+        "optional": false,
+        "description": "Dotted name of the module or package to import."
+      },
+      {
+        "name": "globals",
+        "type": "dict | None",
+        "optional": true,
+        "default": "None",
+        "description": "Global namespace used to resolve relative imports."
+      },
+      {
+        "name": "locals",
+        "type": "Mapping | None",
+        "optional": true,
+        "default": "None",
+        "description": "Local namespace (unused by standard __import__)."
+      },
+      {
+        "name": "fromlist",
+        "type": "Sequence[str]",
+        "optional": true,
+        "default": "()",
+        "description": "Names of submodules or attributes to return when importing from a package."
+      },
+      {
+        "name": "level",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "0 for absolute import, or positive integer for relative parent levels."
+      }
+    ],
+    "returns": "The imported module object.",
+    "example": {
+      "lang": "python",
+      "code": "# Dynamically load the math module using __import__.\nmath_mod = __import__(\"math\")\n# Call sqrt() from the loaded module.\nprint(math_mod.sqrt(16))",
+      "output": "4.0"
+    },
+    "gotcha": "In application code, prefer importlib.import_module() instead of calling __import__() directly.",
+    "related": ["globals", "exec", "eval"],
+    "keywords": ["import", "module", "dynamic", "importlib", "loader"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#__import__"
+  }
+]

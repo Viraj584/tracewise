@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "iter-next",
+    "name": "Iterator::next",
+    "signature": "fn next(&mut self) -> Option<Self::Item>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Advances the iterator by one step and returns the next item wrapped in Some, or None when finished.",
+    "params": [],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a mutable iterator over a small slice.\n    let mut iter = [10, 20].iter();\n    // Pull items one by one until exhausted.\n    println!(\"{:?}\", iter.next());\n    println!(\"{:?}\", iter.next());\n    println!(\"{:?}\", iter.next());\n}",
+      "output": "Some(10)\nSome(20)\nNone",
+      "caption": "Advancing an iterator manually with next"
+    },
+    "gotcha": "Once next returns None, most iterators stay exhausted, though custom iterators are not required to unless they implement FusedIterator.",
+    "related": ["iter-peekable", "iter-nth", "iter-last"],
+    "keywords": ["next", "advance", "step", "iterator"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#tymethod.next"
+  },
+  {
+    "id": "iter-map",
+    "name": "Iterator::map",
+    "signature": "fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Transforms each item yielded by an iterator using a closure, producing a new lazy iterator.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item) -> B",
+        "description": "Closure applied to each item to produce the transformed value."
+      }
+    ],
+    "returns": "Map<Self, F>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Double each number lazily and collect into a Vec.\n    let doubled: Vec<i32> = [1, 2, 3].iter().map(|n| n * 2).collect();\n    // Print the transformed vector.\n    println!(\"{:?}\", doubled);\n}",
+      "output": "[2, 4, 6]",
+      "caption": "Transforming items with Iterator::map"
+    },
+    "gotcha": "map is lazy and does nothing until the iterator is consumed by a method like collect or for_each.",
+    "related": ["iter-filter", "iter-filter-map", "iter-flat-map", "iter-collect"],
+    "keywords": ["map", "transform", "projection", "lazy"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.map"
+  },
+  {
+    "id": "iter-filter",
+    "name": "Iterator::filter",
+    "signature": "fn filter<P>(self, predicate: P) -> Filter<Self, P> where P: FnMut(&Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an iterator that yields only the items for which the predicate closure returns true.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnMut(&Self::Item) -> bool",
+        "description": "Closure that receives a reference to each item and returns true to keep it."
+      }
+    ],
+    "returns": "Filter<Self, P>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Keep only even numbers from the array.\n    let evens: Vec<i32> = [1, 2, 3, 4].into_iter().filter(|n| n % 2 == 0).collect();\n    // Print the filtered numbers.\n    println!(\"{:?}\", evens);\n}",
+      "output": "[2, 4]",
+      "caption": "Filtering items with a predicate"
+    },
+    "gotcha": "The predicate receives &Self::Item, so iterating over references (&T) passes &&T to the closure.",
+    "related": ["iter-map", "iter-filter-map", "iter-partition"],
+    "keywords": ["filter", "predicate", "keep", "select"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.filter"
+  },
+  {
+    "id": "iter-filter-map",
+    "name": "Iterator::filter_map",
+    "signature": "fn filter_map<B, F>(self, f: F) -> FilterMap<Self, F> where F: FnMut(Self::Item) -> Option<B>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Simultaneously filters and maps an iterator by keeping Some(value) results and discarding None.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item) -> Option<B>",
+        "description": "Closure returning Some(transformed) to yield or None to skip."
+      }
+    ],
+    "returns": "FilterMap<Self, F>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse strings into integers, skipping invalid entries.\n    let nums: Vec<i32> = [\"10\", \"x\", \"25\"].iter().filter_map(|s| s.parse().ok()).collect();\n    // Print the successfully parsed numbers.\n    println!(\"{:?}\", nums);\n}",
+      "output": "[10, 25]",
+      "caption": "Parsing and filtering in one pass with filter_map"
+    },
+    "gotcha": "Prefer filter_map over chaining filter(...).map(...) when the check and conversion both return Option.",
+    "related": ["iter-filter", "iter-map", "iter-find-map"],
+    "keywords": ["filter_map", "option", "parse", "compact"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.filter_map"
+  },
+  {
+    "id": "iter-flat-map",
+    "name": "Iterator::flat_map",
+    "signature": "fn flat_map<U, F>(self, f: F) -> FlatMap<Self, U, F> where U: IntoIterator, F: FnMut(Self::Item) -> U",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Maps each item to an iterator and flattens all yielded items into a single sequential iterator.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item) -> U",
+        "description": "Closure returning an IntoIterator for each input item."
+      }
+    ],
+    "returns": "FlatMap<Self, U, F>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Split each phrase into words and flatten into one list.\n    let words: Vec<&str> = [\"hi there\", \"rust lang\"].iter().flat_map(|s| s.split(' ')).collect();\n    // Print all words in order.\n    println!(\"{:?}\", words);\n}",
+      "output": "[\"hi\", \"there\", \"rust\", \"lang\"]",
+      "caption": "Expanding and flattening items with flat_map"
+    },
+    "gotcha": "flat_map only flattens one level deep; nested iterators require another flatten call.",
+    "related": ["iter-flatten", "iter-map"],
+    "keywords": ["flat_map", "flatten", "expand", "nested"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.flat_map"
+  },
+  {
+    "id": "iter-flatten",
+    "name": "Iterator::flatten",
+    "signature": "fn flatten(self) -> Flatten<Self> where Self::Item: IntoIterator",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Flattens one level of nested iterators, Options, or Results into a single iterator.",
+    "params": [],
+    "returns": "Flatten<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Flatten a vector of vectors into a single flat vector.\n    let nested = vec![vec![1, 2], vec![3, 4]];\n    let flat: Vec<i32> = nested.into_iter().flatten().collect();\n    // Print the flattened elements.\n    println!(\"{:?}\", flat);\n}",
+      "output": "[1, 2, 3, 4]",
+      "caption": "Flattening nested collections"
+    },
+    "gotcha": "Because Option and Result implement IntoIterator, flatten also strips None and Err values from an iterator.",
+    "related": ["iter-flat-map", "option-flatten"],
+    "keywords": ["flatten", "nested", "unwrap", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.flatten"
+  },
+  {
+    "id": "iter-fold",
+    "name": "Iterator::fold",
+    "signature": "fn fold<B, F>(self, init: B, f: F) -> B where F: FnMut(B, Self::Item) -> B",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reduces an iterator to a single value by threading an accumulator through every item from left to right.",
+    "params": [
+      {
+        "name": "init",
+        "type": "B",
+        "description": "Initial accumulator value returned if the iterator is empty."
+      },
+      {
+        "name": "f",
+        "type": "F: FnMut(B, Self::Item) -> B",
+        "description": "Closure combining the accumulator and current item into the next accumulator."
+      }
+    ],
+    "returns": "B",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Sum numbers starting from an initial accumulator of 10.\n    let total = [1, 2, 3].iter().fold(10, |acc, x| acc + x);\n    // Print the final accumulated sum.\n    println!(\"{total}\");\n}",
+      "output": "16",
+      "caption": "Accumulating a result with fold"
+    },
+    "gotcha": "Unlike reduce, fold always returns a value (init) even on an empty iterator and lets the accumulator have a different type.",
+    "related": ["iter-reduce", "iter-try-fold", "iter-sum"],
+    "keywords": ["fold", "reduce", "accumulate", "aggregate"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fold"
+  },
+  {
+    "id": "iter-reduce",
+    "name": "Iterator::reduce",
+    "signature": "fn reduce<F>(self, f: F) -> Option<Self::Item> where F: FnMut(Self::Item, Self::Item) -> Self::Item",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Reduces the elements to a single one using the first element as the initial accumulator, returning None if empty.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item, Self::Item) -> Self::Item",
+        "description": "Closure combining two items into one."
+      }
+    ],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the maximum value using reduce.\n    let max_val = [3, 9, 4].into_iter().reduce(|a, b| a.max(b));\n    // Print the Option result.\n    println!(\"{:?}\", max_val);\n}",
+      "output": "Some(9)",
+      "caption": "Reducing without a separate initial value"
+    },
+    "gotcha": "Returns None on an empty iterator; use fold when you need a guaranteed default value.",
+    "related": ["iter-fold", "iter-try-fold"],
+    "keywords": ["reduce", "fold", "combine", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.reduce"
+  },
+  {
+    "id": "iter-try-fold",
+    "name": "Iterator::try_fold",
+    "signature": "fn try_fold<B, F, R>(&mut self, init: B, f: F) -> R where F: FnMut(B, Self::Item) -> R, R: Try<Output = B>",
+    "module": "Iterator",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Folds elements with a fallible closure, short-circuiting immediately on the first Err or None.",
+    "params": [
+      {
+        "name": "init",
+        "type": "B",
+        "description": "Initial accumulator value."
+      },
+      {
+        "name": "f",
+        "type": "F: FnMut(B, Self::Item) -> R",
+        "description": "Closure returning ControlFlow, Option, or Result."
+      }
+    ],
+    "returns": "R",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Sum numbers while checking for overflow.\n    let sum = [10u8, 200, 100].iter().try_fold(0u8, |acc, &x| acc.checked_add(x));\n    // Print None because 210 + 100 overflows u8.\n    println!(\"{:?}\", sum);\n}",
+      "output": "None",
+      "caption": "Short-circuiting fold on failure with try_fold"
+    },
+    "gotcha": "try_fold borrows &mut self rather than consuming self, so remaining items can still be inspected if it short-circuits.",
+    "related": ["iter-fold", "iter-reduce"],
+    "keywords": ["try_fold", "short-circuit", "fallible", "checked"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.try_fold"
+  },
+  {
+    "id": "iter-collect",
+    "name": "Iterator::collect",
+    "signature": "fn collect<B: FromIterator<Self::Item>>(self) -> B",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Consumes the iterator and gathers all yielded items into a collection or type implementing FromIterator.",
+    "params": [],
+    "returns": "B",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Collect an integer range into a Vec<i32>.\n    let nums: Vec<i32> = (1..=4).collect();\n    // Print the collected vector.\n    println!(\"{:?}\", nums);\n}",
+      "output": "[1, 2, 3, 4]",
+      "caption": "Materializing an iterator into a Vec"
+    },
+    "gotcha": "collect is generic over its return type, so you usually need a type annotation or turbofish (collect::<Vec<_>>()).",
+    "related": ["iter-map", "iter-filter", "iter-unzip"],
+    "keywords": ["collect", "from_iterator", "vec", "materialize"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.collect"
+  },
+  {
+    "id": "iter-for-each",
+    "name": "Iterator::for_each",
+    "signature": "fn for_each<F>(self, f: F) where F: FnMut(Self::Item)",
+    "module": "Iterator",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Calls a closure on each item of an iterator purely for its side effects, consuming the iterator.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item)",
+        "description": "Closure executed once per yielded item."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Print each item in a range using for_each.\n    (1..=3).for_each(|n| {\n        println!(\"item {n}\");\n    });\n}",
+      "output": "item 1\nitem 2\nitem 3",
+      "caption": "Running side effects with for_each"
+    },
+    "gotcha": "You cannot use break, continue, or ? to return from the enclosing function inside for_each; use a for loop when you need control flow.",
+    "related": ["iter-inspect", "iter-map"],
+    "keywords": ["for_each", "loop", "consume", "side-effect"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.for_each"
+  },
+  {
+    "id": "iter-enumerate",
+    "name": "Iterator::enumerate",
+    "signature": "fn enumerate(self) -> Enumerate<Self>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Wraps each yielded item in a (usize, Item) pair containing its zero-based index and value.",
+    "params": [],
+    "returns": "Enumerate<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Pair each letter with its zero-based index.\n    for (i, ch) in ['a', 'b'].iter().enumerate() {\n        println!(\"{i}: {ch}\");\n    }\n}",
+      "output": "0: a\n1: b",
+      "caption": "Iterating with indices using enumerate"
+    },
+    "gotcha": "The index starts at 0 for the current iterator; if you call skip(2).enumerate(), the first yielded index is still 0.",
+    "related": ["iter-zip", "iter-position"],
+    "keywords": ["enumerate", "index", "pair", "counter"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.enumerate"
+  },
+  {
+    "id": "iter-zip",
+    "name": "Iterator::zip",
+    "signature": "fn zip<U>(self, other: U) -> Zip<Self, U::IntoIter> where U: IntoIterator",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pairs items from two iterators into tuples, stopping as soon as either iterator ends.",
+    "params": [
+      {
+        "name": "other",
+        "type": "U: IntoIterator",
+        "description": "Second iterator or collection to pair element-by-element."
+      }
+    ],
+    "returns": "Zip<Self, U::IntoIter>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Pair names with scores; extra items in the longer slice are ignored.\n    let pairs: Vec<_> = [\"Ada\", \"Lin\"].iter().zip([10, 20, 30]).collect();\n    // Print the paired tuples.\n    println!(\"{:?}\", pairs);\n}",
+      "output": "[(\"Ada\", 10), (\"Lin\", 20)]",
+      "caption": "Combining two sequences with zip"
+    },
+    "gotcha": "zip stops at the shorter iterator without error, silently dropping remaining items from the longer one.",
+    "related": ["iter-enumerate", "iter-unzip", "iter-chain"],
+    "keywords": ["zip", "pair", "tuple", "combine"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.zip"
+  },
+  {
+    "id": "iter-chain",
+    "name": "Iterator::chain",
+    "signature": "fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter> where U: IntoIterator<Item = Self::Item>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Links two iterators end-to-end so the second starts yielding immediately after the first finishes.",
+    "params": [
+      {
+        "name": "other",
+        "type": "U: IntoIterator<Item = Self::Item>",
+        "description": "Iterator yielding the same item type to append."
+      }
+    ],
+    "returns": "Chain<Self, U::IntoIter>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Concatenate two arrays lazily and collect.\n    let all: Vec<i32> = [1, 2].into_iter().chain([3, 4]).collect();\n    // Print the combined sequence.\n    println!(\"{:?}\", all);\n}",
+      "output": "[1, 2, 3, 4]",
+      "caption": "Chaining two iterators sequentially"
+    },
+    "gotcha": "Both iterators must yield the exact same Item type; you may need .copied() or .cloned() if one yields references.",
+    "related": ["iter-zip", "iter-flatten"],
+    "keywords": ["chain", "concat", "append", "sequence"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.chain"
+  },
+  {
+    "id": "iter-take",
+    "name": "Iterator::take",
+    "signature": "fn take(self, n: usize) -> Take<Self>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an iterator that yields at most the first n items and then stops.",
+    "params": [
+      {
+        "name": "n",
+        "type": "usize",
+        "description": "Maximum number of items to yield."
+      }
+    ],
+    "returns": "Take<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Take the first 3 numbers from an infinite range.\n    let first_three: Vec<i32> = (1..).take(3).collect();\n    // Print the taken items.\n    println!(\"{:?}\", first_three);\n}",
+      "output": "[1, 2, 3]",
+      "caption": "Limiting an infinite iterator with take"
+    },
+    "gotcha": "If the underlying iterator has fewer than n items, take simply yields all of them without panicking.",
+    "related": ["iter-take-while", "iter-skip", "iter-cycle"],
+    "keywords": ["take", "limit", "head", "slice"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.take"
+  },
+  {
+    "id": "iter-take-while",
+    "name": "Iterator::take_while",
+    "signature": "fn take_while<P>(self, predicate: P) -> TakeWhile<Self, P> where P: FnMut(&Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Yields items while the predicate returns true, stopping permanently at the first false item.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnMut(&Self::Item) -> bool",
+        "description": "Condition checked on each item before yielding it."
+      }
+    ],
+    "returns": "TakeWhile<Self, P>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Take numbers while they are less than 4; stops at 5 even though 1 follows.\n    let res: Vec<i32> = [1, 2, 5, 1].into_iter().take_while(|&n| n < 4).collect();\n    // Print the prefix that matched.\n    println!(\"{:?}\", res);\n}",
+      "output": "[1, 2]",
+      "caption": "Stopping on the first non-matching item"
+    },
+    "gotcha": "Unlike filter, take_while stops forever on the first false item and consumes that failing item from the inner iterator.",
+    "related": ["iter-take", "iter-skip-while", "iter-filter"],
+    "keywords": ["take_while", "prefix", "predicate", "stop"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.take_while"
+  },
+  {
+    "id": "iter-skip",
+    "name": "Iterator::skip",
+    "signature": "fn skip(self, n: usize) -> Skip<Self>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an iterator that discards the first n items and yields all remaining ones.",
+    "params": [
+      {
+        "name": "n",
+        "type": "usize",
+        "description": "Number of leading items to skip."
+      }
+    ],
+    "returns": "Skip<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Skip the first 2 numbers and collect the rest.\n    let rest: Vec<i32> = [10, 20, 30, 40].into_iter().skip(2).collect();\n    // Print the remaining numbers.\n    println!(\"{:?}\", rest);\n}",
+      "output": "[30, 40]",
+      "caption": "Skipping leading elements"
+    },
+    "gotcha": "Skipping past the end of the iterator is safe and simply produces an empty iterator.",
+    "related": ["iter-skip-while", "iter-take", "iter-nth"],
+    "keywords": ["skip", "drop", "offset", "tail"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.skip"
+  },
+  {
+    "id": "iter-skip-while",
+    "name": "Iterator::skip_while",
+    "signature": "fn skip_while<P>(self, predicate: P) -> SkipWhile<Self, P> where P: FnMut(&Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Discards items while the predicate returns true, then yields the first false item and everything after it.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnMut(&Self::Item) -> bool",
+        "description": "Condition evaluated on leading items until it returns false."
+      }
+    ],
+    "returns": "SkipWhile<Self, P>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Skip leading negative numbers, then yield the rest including later negatives.\n    let res: Vec<i32> = [-2, -1, 3, -4].into_iter().skip_while(|&n| n < 0).collect();\n    // Print the remaining slice.\n    println!(\"{:?}\", res);\n}",
+      "output": "[3, -4]",
+      "caption": "Skipping a matching prefix with skip_while"
+    },
+    "gotcha": "Once the predicate returns false, it is never called again, so later items matching the predicate are still yielded.",
+    "related": ["iter-skip", "iter-take-while"],
+    "keywords": ["skip_while", "trim", "prefix", "predicate"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.skip_while"
+  },
+  {
+    "id": "iter-step-by",
+    "name": "Iterator::step_by",
+    "signature": "fn step_by(self, step: usize) -> StepBy<Self>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates an iterator starting at the first item and advancing by a fixed step size on each iteration.",
+    "params": [
+      {
+        "name": "step",
+        "type": "usize",
+        "description": "Number of elements to advance per step (must be greater than 0)."
+      }
+    ],
+    "returns": "StepBy<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Yield every second element starting at 0.\n    let stepped: Vec<i32> = (0..6).step_by(2).collect();\n    // Print the stepped numbers.\n    println!(\"{:?}\", stepped);\n}",
+      "output": "[0, 2, 4]",
+      "caption": "Stepping through a range by 2"
+    },
+    "gotcha": "Calling step_by(0) panics at runtime.",
+    "related": ["iter-skip", "iter-take"],
+    "keywords": ["step_by", "stride", "every", "step"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.step_by"
+  },
+  {
+    "id": "iter-rev",
+    "name": "Iterator::rev",
+    "signature": "fn rev(self) -> Rev<Self> where Self: DoubleEndedIterator",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reverses an iterator's direction so items are yielded from back to front.",
+    "params": [],
+    "returns": "Rev<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Reverse a range lazily and collect into a Vec.\n    let rev_nums: Vec<i32> = (1..=3).rev().collect();\n    // Print the reversed numbers.\n    println!(\"{:?}\", rev_nums);\n}",
+      "output": "[3, 2, 1]",
+      "caption": "Iterating in reverse order"
+    },
+    "gotcha": "Only iterators implementing DoubleEndedIterator (such as slices, Vec, and ranges) can be reversed with rev.",
+    "related": ["iter-rposition", "iter-last"],
+    "keywords": ["rev", "reverse", "backward", "double-ended"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.rev"
+  },
+  {
+    "id": "iter-cycle",
+    "name": "Iterator::cycle",
+    "signature": "fn cycle(self) -> Cycle<Self> where Self: Clone",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Repeats an iterator endlessly from the beginning once it reaches the end.",
+    "params": [],
+    "returns": "Cycle<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Repeat [1, 2] endlessly and take the first 5 items.\n    let looped: Vec<i32> = [1, 2].into_iter().cycle().take(5).collect();\n    // Print the repeated sequence.\n    println!(\"{:?}\", looped);\n}",
+      "output": "[1, 2, 1, 2, 1]",
+      "caption": "Repeating a sequence with cycle and take"
+    },
+    "gotcha": "cycle creates an infinite iterator unless the underlying iterator is empty, so always bound it with take or a similar limit.",
+    "related": ["iter-take", "iter-chain"],
+    "keywords": ["cycle", "repeat", "infinite", "loop"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.cycle"
+  },
+  {
+    "id": "iter-peekable",
+    "name": "Iterator::peekable",
+    "signature": "fn peekable(self) -> Peekable<Self>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Wraps an iterator in Peekable so you can inspect the next item without consuming it.",
+    "params": [],
+    "returns": "Peekable<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Wrap an iterator to allow lookahead.\n    let mut iter = [10, 20].into_iter().peekable();\n    // Peek at the first item without advancing.\n    println!(\"peek: {:?}\", iter.peek());\n    // Now consume the same first item.\n    println!(\"next: {:?}\", iter.next());\n}",
+      "output": "peek: Some(10)\nnext: Some(10)",
+      "caption": "Looking ahead one element with peekable"
+    },
+    "gotcha": "peek() actually calls next() on the inner iterator and caches the item, so side effects in earlier adapters run on peek.",
+    "related": ["iter-next"],
+    "keywords": ["peekable", "peek", "lookahead", "parser"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.peekable"
+  },
+  {
+    "id": "iter-inspect",
+    "name": "Iterator::inspect",
+    "signature": "fn inspect<F>(self, f: F) -> Inspect<Self, F> where F: FnMut(&Self::Item)",
+    "module": "Iterator",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Runs a closure on a reference to each item as it passes through, without modifying the item.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(&Self::Item)",
+        "description": "Closure invoked with &Self::Item for logging or debugging."
+      }
+    ],
+    "returns": "Inspect<Self, F>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Log each value before doubling it.\n    let sum: i32 = [1, 2].iter().inspect(|x| println!(\"saw {x}\")).map(|x| x * 2).sum();\n    // Print the final sum.\n    println!(\"sum = {sum}\");\n}",
+      "output": "saw 1\nsaw 2\nsum = 6",
+      "caption": "Debugging an iterator pipeline with inspect"
+    },
+    "gotcha": "inspect is lazy like map; if the pipeline is never consumed, the closure never runs.",
+    "related": ["iter-for-each", "iter-map"],
+    "keywords": ["inspect", "debug", "log", "pipeline"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.inspect"
+  },
+  {
+    "id": "iter-cloned",
+    "name": "Iterator::cloned",
+    "signature": "fn cloned<'a, T: 'a>(self) -> Cloned<Self> where Self: Iterator<Item = &'a T>, T: Clone",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Converts an iterator of references (&T) into an iterator of owned values (T) by cloning each element.",
+    "params": [],
+    "returns": "Cloned<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Clone Strings out of a borrowed slice into an owned Vec<String>.\n    let src = [String::from(\"a\"), String::from(\"b\")];\n    let owned: Vec<String> = src.iter().cloned().collect();\n    // Print the owned strings.\n    println!(\"{:?}\", owned);\n}",
+      "output": "[\"a\", \"b\"]",
+      "caption": "Cloning borrowed items into owned values"
+    },
+    "gotcha": "For Copy types like integers, prefer copied() to signal a cheap bitwise copy instead of an arbitrary Clone.",
+    "related": ["iter-copied", "iter-collect"],
+    "keywords": ["cloned", "clone", "owned", "reference"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.cloned"
+  },
+  {
+    "id": "iter-copied",
+    "name": "Iterator::copied",
+    "signature": "fn copied<'a, T: 'a>(self) -> Copied<Self> where Self: Iterator<Item = &'a T>, T: Copy",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Converts an iterator of references (&T) into an iterator of owned values (T) for Copy types.",
+    "params": [],
+    "returns": "Copied<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Copy integers out of a slice reference into a Vec<i32>.\n    let nums = [1, 2, 3];\n    let copied: Vec<i32> = nums.iter().copied().collect();\n    // Print the copied vector.\n    println!(\"{:?}\", copied);\n}",
+      "output": "[1, 2, 3]",
+      "caption": "Copying primitive values from a slice iterator"
+    },
+    "gotcha": "copied only compiles when T implements Copy; use cloned() for heap-owning types like String.",
+    "related": ["iter-cloned", "iter-collect"],
+    "keywords": ["copied", "copy", "dereference", "owned"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.copied"
+  },
+  {
+    "id": "iter-any",
+    "name": "Iterator::any",
+    "signature": "fn any<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Tests whether at least one item satisfies the predicate, short-circuiting on the first match.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item) -> bool",
+        "description": "Predicate tested against each item."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if any number is greater than 5.\n    let has_big = [2, 4, 7].iter().any(|&n| n > 5);\n    // Print the boolean result.\n    println!(\"{has_big}\");\n}",
+      "output": "true",
+      "caption": "Short-circuiting existence check with any"
+    },
+    "gotcha": "An empty iterator always returns false for any.",
+    "related": ["iter-all", "iter-find", "iter-position"],
+    "keywords": ["any", "exists", "some", "predicate"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.any"
+  },
+  {
+    "id": "iter-all",
+    "name": "Iterator::all",
+    "signature": "fn all<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Tests whether every item satisfies the predicate, short-circuiting on the first false result.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item) -> bool",
+        "description": "Predicate that every item must satisfy."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if all numbers are positive.\n    let all_pos = [2, 4, 6].iter().all(|&n| n > 0);\n    // Print the boolean result.\n    println!(\"{all_pos}\");\n}",
+      "output": "true",
+      "caption": "Validating all elements with all"
+    },
+    "gotcha": "An empty iterator vacuously returns true for all.",
+    "related": ["iter-any", "iter-find"],
+    "keywords": ["all", "every", "predicate", "validate"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.all"
+  },
+  {
+    "id": "iter-find",
+    "name": "Iterator::find",
+    "signature": "fn find<P>(&mut self, predicate: P) -> Option<Self::Item> where P: FnMut(&Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches for the first item matching a predicate and returns Some(item), or None if not found.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnMut(&Self::Item) -> bool",
+        "description": "Closure taking &Self::Item and returning true for the target item."
+      }
+    ],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the first even number in the array.\n    let first_even = [1, 3, 4, 6].into_iter().find(|n| n % 2 == 0);\n    // Print the matched Option.\n    println!(\"{:?}\", first_even);\n}",
+      "output": "Some(4)",
+      "caption": "Finding the first matching item"
+    },
+    "gotcha": "find stops as soon as it finds a match and advances the iterator up to that item.",
+    "related": ["iter-find-map", "iter-position", "iter-any"],
+    "keywords": ["find", "search", "first", "match"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.find"
+  },
+  {
+    "id": "iter-find-map",
+    "name": "Iterator::find_map",
+    "signature": "fn find_map<B, F>(&mut self, f: F) -> Option<B> where F: FnMut(Self::Item) -> Option<B>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Applies a closure to each item and returns the first Some result, short-circuiting immediately.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(Self::Item) -> Option<B>",
+        "description": "Closure returning Some(value) on the first desired match."
+      }
+    ],
+    "returns": "Option<B>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Return the first string that parses as an integer.\n    let first_num = [\"no\", \"42\", \"99\"].iter().find_map(|s| s.parse::<i32>().ok());\n    // Print the first parsed integer.\n    println!(\"{:?}\", first_num);\n}",
+      "output": "Some(42)",
+      "caption": "Finding and transforming in one step with find_map"
+    },
+    "gotcha": "Equivalent to filter_map(f).next(), but avoids constructing an extra adapter when you only want the first match.",
+    "related": ["iter-find", "iter-filter-map"],
+    "keywords": ["find_map", "search", "option", "first"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.find_map"
+  },
+  {
+    "id": "iter-position",
+    "name": "Iterator::position",
+    "signature": "fn position<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Searches from the front for the first item matching a predicate and returns its zero-based index.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnMut(Self::Item) -> bool",
+        "description": "Closure tested on each item by value."
+      }
+    ],
+    "returns": "Option<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the index of the first number >= 20.\n    let idx = [10, 25, 30].iter().position(|&n| n >= 20);\n    // Print the found index.\n    println!(\"{:?}\", idx);\n}",
+      "output": "Some(1)",
+      "caption": "Finding the index of a matching element"
+    },
+    "gotcha": "position takes Self::Item by value (unlike find, which takes &Self::Item) and consumes elements up to the match.",
+    "related": ["iter-rposition", "iter-find", "iter-enumerate"],
+    "keywords": ["position", "index", "search", "find"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.position"
+  },
+  {
+    "id": "iter-rposition",
+    "name": "Iterator::rposition",
+    "signature": "fn rposition<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool, Self: ExactSizeIterator + DoubleEndedIterator",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Searches from the back of an exact-size, double-ended iterator for a match and returns its forward index.",
+    "params": [
+      {
+        "name": "predicate",
+        "type": "P: FnMut(Self::Item) -> bool",
+        "description": "Closure tested from the end toward the front."
+      }
+    ],
+    "returns": "Option<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the last index where 'a' appears.\n    let idx = ['a', 'b', 'a', 'c'].iter().rposition(|&c| c == 'a');\n    // Print the forward index of that last match.\n    println!(\"{:?}\", idx);\n}",
+      "output": "Some(2)",
+      "caption": "Finding the last matching index with rposition"
+    },
+    "gotcha": "Requires both ExactSizeIterator and DoubleEndedIterator, so it does not work after filter().",
+    "related": ["iter-position", "iter-rev"],
+    "keywords": ["rposition", "last", "index", "reverse"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.rposition"
+  },
+  {
+    "id": "iter-count",
+    "name": "Iterator::count",
+    "signature": "fn count(self) -> usize",
+    "module": "Iterator",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Consumes the entire iterator and returns the total number of items it yielded.",
+    "params": [],
+    "returns": "usize",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Count how many numbers in the slice are odd.\n    let odds = [1, 2, 3, 4, 5].iter().filter(|&&n| n % 2 != 0).count();\n    // Print the count.\n    println!(\"{odds}\");\n}",
+      "output": "3",
+      "caption": "Counting filtered elements"
+    },
+    "gotcha": "count consumes the iterator by running next() until None; for slices or Vecs, call .len() instead for O(1) length.",
+    "related": ["iter-sum", "iter-last"],
+    "keywords": ["count", "length", "size", "tally"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.count"
+  },
+  {
+    "id": "iter-sum",
+    "name": "Iterator::sum",
+    "signature": "fn sum<S>(self) -> S where S: Sum<Self::Item>",
+    "module": "Iterator",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Sums all elements of the iterator, returning the additive identity (e.g. 0) if empty.",
+    "params": [],
+    "returns": "S",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Sum all integers in the array.\n    let total: i32 = [2, 4, 6].iter().sum();\n    // Print the total.\n    println!(\"{total}\");\n}",
+      "output": "12",
+      "caption": "Summing numeric elements"
+    },
+    "gotcha": "Because sum is generic over S, Rust often needs a type annotation on the binding or a turbofish like .sum::<i32>().",
+    "related": ["iter-product", "iter-fold", "iter-count"],
+    "keywords": ["sum", "total", "add", "math"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.sum"
+  },
+  {
+    "id": "iter-product",
+    "name": "Iterator::product",
+    "signature": "fn product<P>(self) -> P where P: Product<Self::Item>",
+    "module": "Iterator",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Multiplies all elements of the iterator together, returning 1 (multiplicative identity) if empty.",
+    "params": [],
+    "returns": "P",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Compute 4 factorial by multiplying 1..=4.\n    let fact: i32 = (1..=4).product();\n    // Print the product.\n    println!(\"{fact}\");\n}",
+      "output": "24",
+      "caption": "Multiplying a range with product"
+    },
+    "gotcha": "An empty iterator returns 1, and integer overflow panics in debug builds or wraps in release builds.",
+    "related": ["iter-sum", "iter-fold"],
+    "keywords": ["product", "multiply", "factorial", "math"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.product"
+  },
+  {
+    "id": "iter-min",
+    "name": "Iterator::min",
+    "signature": "fn min(self) -> Option<Self::Item> where Self::Item: Ord",
+    "module": "Iterator",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the smallest item in the iterator according to Ord, or None if the iterator is empty.",
+    "params": [],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the minimum integer in the slice.\n    let smallest = [8, 3, 11].iter().min();\n    // Print the minimum value.\n    println!(\"{:?}\", smallest);\n}",
+      "output": "Some(3)",
+      "caption": "Finding the minimum item"
+    },
+    "gotcha": "f32 and f64 do not implement Ord because of NaN, so iter().min() will not compile on floats; use min_by with total_cmp.",
+    "related": ["iter-max", "iter-min-by-key"],
+    "keywords": ["min", "minimum", "smallest", "ord"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.min"
+  },
+  {
+    "id": "iter-max",
+    "name": "Iterator::max",
+    "signature": "fn max(self) -> Option<Self::Item> where Self::Item: Ord",
+    "module": "Iterator",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the largest item in the iterator according to Ord, or None if the iterator is empty.",
+    "params": [],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the maximum integer in the slice.\n    let largest = [8, 3, 11].iter().max();\n    // Print the maximum value.\n    println!(\"{:?}\", largest);\n}",
+      "output": "Some(11)",
+      "caption": "Finding the maximum item"
+    },
+    "gotcha": "If multiple elements are equally maximum, max returns the last one encountered (unlike min, which returns the first).",
+    "related": ["iter-min", "iter-max-by-key"],
+    "keywords": ["max", "maximum", "largest", "ord"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.max"
+  },
+  {
+    "id": "iter-min-by-key",
+    "name": "Iterator::min_by_key",
+    "signature": "fn min_by_key<B: Ord, F>(self, f: F) -> Option<Self::Item> where F: FnMut(&Self::Item) -> B",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the element that yields the minimum key from the given key-extraction closure.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(&Self::Item) -> B",
+        "description": "Closure mapping &Self::Item to an Ord key."
+      }
+    ],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the shortest word by string length.\n    let shortest = [\"rust\", \"c\", \"python\"].into_iter().min_by_key(|s| s.len());\n    // Print the shortest word.\n    println!(\"{:?}\", shortest);\n}",
+      "output": "Some(\"c\")",
+      "caption": "Selecting the minimum element by a computed key"
+    },
+    "gotcha": "The key closure is called once per element and its result is cached for comparison, unlike min_by.",
+    "related": ["iter-max-by-key", "iter-min"],
+    "keywords": ["min_by_key", "key", "minimum", "compare"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.min_by_key"
+  },
+  {
+    "id": "iter-max-by-key",
+    "name": "Iterator::max_by_key",
+    "signature": "fn max_by_key<B: Ord, F>(self, f: F) -> Option<Self::Item> where F: FnMut(&Self::Item) -> B",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the element that yields the maximum key from the given key-extraction closure.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(&Self::Item) -> B",
+        "description": "Closure mapping &Self::Item to an Ord key."
+      }
+    ],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the longest word by string length.\n    let longest = [\"rust\", \"c\", \"python\"].into_iter().max_by_key(|s| s.len());\n    // Print the longest word.\n    println!(\"{:?}\", longest);\n}",
+      "output": "Some(\"python\")",
+      "caption": "Selecting the maximum element by a computed key"
+    },
+    "gotcha": "If multiple elements tie for the maximum key, max_by_key returns the last tied element.",
+    "related": ["iter-min-by-key", "iter-max"],
+    "keywords": ["max_by_key", "key", "maximum", "compare"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.max_by_key"
+  },
+  {
+    "id": "iter-partition",
+    "name": "Iterator::partition",
+    "signature": "fn partition<B, F>(self, f: F) -> (B, B) where B: Default + Extend<Self::Item>, F: FnMut(&Self::Item) -> bool",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Splits an iterator into two collections: the first holds items where the predicate is true, the second holds the rest.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(&Self::Item) -> bool",
+        "description": "Predicate deciding which collection receives each item."
+      }
+    ],
+    "returns": "(B, B)",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Split numbers into evens and odds in one pass.\n    let (evens, odds): (Vec<i32>, Vec<i32>) = [1, 2, 3, 4].into_iter().partition(|n| n % 2 == 0);\n    // Print both groups.\n    println!(\"{:?} {:?}\", evens, odds);\n}",
+      "output": "[2, 4] [1, 3]",
+      "caption": "Splitting elements into two buckets with partition"
+    },
+    "gotcha": "Both output collections must have the same type B; if you need different types, use fold or a loop.",
+    "related": ["iter-filter", "iter-unzip"],
+    "keywords": ["partition", "split", "group", "predicate"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.partition"
+  },
+  {
+    "id": "iter-unzip",
+    "name": "Iterator::unzip",
+    "signature": "fn unzip<A, B, FromA, FromB>(self) -> (FromA, FromB) where FromA: Default + Extend<A>, FromB: Default + Extend<B>, Self: Iterator<Item = (A, B)>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Converts an iterator of (A, B) pairs into a pair of separate collections.",
+    "params": [],
+    "returns": "(FromA, FromB)",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Split pairs into two separate vectors.\n    let (keys, vals): (Vec<_>, Vec<_>) = [(\"a\", 1), (\"b\", 2)].into_iter().unzip();\n    // Print both resulting vectors.\n    println!(\"{:?} {:?}\", keys, vals);\n}",
+      "output": "[\"a\", \"b\"] [1, 2]",
+      "caption": "Unzipping pairs into two collections"
+    },
+    "gotcha": "Like collect, unzip needs type annotations for the two target collections (e.g. (Vec<_>, Vec<_>)).",
+    "related": ["iter-zip", "iter-collect", "iter-partition"],
+    "keywords": ["unzip", "pairs", "split", "tuple"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.unzip"
+  },
+  {
+    "id": "iter-nth",
+    "name": "Iterator::nth",
+    "signature": "fn nth(&mut self, n: usize) -> Option<Self::Item>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Advances the iterator and returns the zero-based nth item, or None if the iterator ends before reaching it.",
+    "params": [
+      {
+        "name": "n",
+        "type": "usize",
+        "description": "Zero-based offset from the iterator's current position."
+      }
+    ],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Get the element at index 2 without collecting into a Vec.\n    let item = [10, 20, 30, 40].iter().nth(2);\n    // Print the Option result.\n    println!(\"{:?}\", item);\n}",
+      "output": "Some(30)",
+      "caption": "Fetching the nth element from an iterator"
+    },
+    "gotcha": "nth borrows &mut self and consumes all items up to and including n, so calling nth(0) twice returns the 0th then 1st item.",
+    "related": ["iter-next", "iter-skip", "iter-last"],
+    "keywords": ["nth", "index", "advance", "element"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.nth"
+  },
+  {
+    "id": "iter-last",
+    "name": "Iterator::last",
+    "signature": "fn last(self) -> Option<Self::Item>",
+    "module": "Iterator",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Consumes the iterator and returns its final item, or None if the iterator is empty.",
+    "params": [],
+    "returns": "Option<Self::Item>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Get the last character yielded by a string's chars iterator.\n    let final_ch = \"rust\".chars().last();\n    // Print the last character.\n    println!(\"{:?}\", final_ch);\n}",
+      "output": "Some('t')",
+      "caption": "Retrieving the final element of an iterator"
+    },
+    "gotcha": "last consumes the entire iterator; if you have a DoubleEndedIterator, .next_back() or .rev().next() avoids walking from the start.",
+    "related": ["iter-next", "iter-nth", "iter-rev"],
+    "keywords": ["last", "final", "end", "tail"],
+    "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.last"
+  }
+]

@@ -1,0 +1,813 @@
+[
+  {
+    "id": "str-capitalize",
+    "name": "str.capitalize",
+    "signature": "text.capitalize()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts the first character of a string to uppercase and makes all remaining letters lowercase.",
+    "returns": "A new string with sentence-style capitalization.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a string in mixed uppercase and lowercase.\nname = \"aDA LOVELACE\"\n# Convert only the first character to uppercase and the rest to lowercase.\nclean = name.capitalize()\n# Print the formatted result.\nprint(clean)",
+      "output": "Ada lovelace"
+    },
+    "gotcha": "If the first character is a space or digit, the first letter after it stays lowercase.",
+    "related": [
+      "str-title",
+      "str-lower",
+      "str-upper"
+    ],
+    "keywords": [
+      "capitalize",
+      "sentence case",
+      "uppercase",
+      "first letter"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.capitalize"
+  },
+  {
+    "id": "str-casefold",
+    "name": "str.casefold",
+    "signature": "text.casefold()",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Converts a string to aggressive lowercase for reliable case-insensitive comparisons across Unicode languages.",
+    "returns": "A new casefolded string suitable for caseless matching.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a German word containing the sharp S character.\nword = \"Straße\"\n# Normalize both strings with casefold() before comparing.\nfolded = word.casefold()\n# Compare with the ASCII spelling \"strasse\".\nprint(folded, folded == \"strasse\")",
+      "output": "strasse True"
+    },
+    "gotcha": "Prefer casefold() over lower() when comparing international text, because lower() leaves characters like 'ß' unchanged.",
+    "related": [
+      "str-lower",
+      "str-upper"
+    ],
+    "keywords": [
+      "casefold",
+      "caseless",
+      "unicode",
+      "compare",
+      "lowercase"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.casefold"
+  },
+  {
+    "id": "str-center",
+    "name": "str.center",
+    "signature": "text.center(width, fillchar=' ')",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Centers a string inside a field of the given width by adding padding characters on both sides.",
+    "params": [
+      {
+        "name": "width",
+        "type": "int",
+        "optional": false,
+        "description": "Total character length of the resulting string."
+      },
+      {
+        "name": "fillchar",
+        "type": "str",
+        "optional": true,
+        "default": "' '",
+        "description": "Single character used for padding on the left and right."
+      }
+    ],
+    "returns": "A new string of at least width characters with the original text centered.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a short heading.\ntitle = \"Menu\"\n# Center it in 10 characters using dashes as the fill character.\nbanner = title.center(10, \"-\")\n# Print the centered banner.\nprint(banner)",
+      "output": "---Menu---"
+    },
+    "gotcha": "fillchar must be a single character; passing two or more characters raises a TypeError.",
+    "related": [
+      "str-ljust",
+      "str-rjust",
+      "str-zfill"
+    ],
+    "keywords": [
+      "center",
+      "pad",
+      "align",
+      "fillchar",
+      "width"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.center"
+  },
+  {
+    "id": "str-count",
+    "name": "str.count",
+    "signature": "text.count(sub, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Counts how many times a non-overlapping substring appears within a string or an optional slice range.",
+    "params": [
+      {
+        "name": "sub",
+        "type": "str",
+        "optional": false,
+        "description": "Substring to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to search."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to search."
+      }
+    ],
+    "returns": "An integer count of non-overlapping occurrences.",
+    "example": {
+      "lang": "python",
+      "code": "# Define a word with repeated letters.\nword = \"banana\"\n# Count all occurrences of \"na\" in the whole string.\ntotal = word.count(\"na\")\n# Count \"na\" starting from index 3.\npartial = word.count(\"na\", 3)\nprint(total, partial)",
+      "output": "2 1"
+    },
+    "gotcha": "Matches never overlap: \"aaaa\".count(\"aa\") returns 2, not 3.",
+    "related": [
+      "str-find",
+      "str-index"
+    ],
+    "keywords": [
+      "count",
+      "occurrences",
+      "substring",
+      "frequency"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.count"
+  },
+  {
+    "id": "str-encode",
+    "name": "str.encode",
+    "signature": "text.encode(encoding='utf-8', errors='strict')",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Encodes a string into a bytes object using the specified character encoding and error handling mode.",
+    "params": [
+      {
+        "name": "encoding",
+        "type": "str",
+        "optional": true,
+        "default": "'utf-8'",
+        "description": "Name of the text codec to use, such as 'utf-8' or 'ascii'."
+      },
+      {
+        "name": "errors",
+        "type": "str",
+        "optional": true,
+        "default": "'strict'",
+        "description": "How unencodable characters are handled, such as 'strict', 'ignore', or 'replace'."
+      }
+    ],
+    "returns": "A bytes object representing the encoded text.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a string containing an accented character.\ntext = \"café\"\n# Encode as UTF-8 bytes using the default encoding.\nutf8_bytes = text.encode(\"utf-8\")\n# Encode as ASCII while replacing unsupported characters.\nascii_bytes = text.encode(\"ascii\", errors=\"replace\")\nprint(utf8_bytes, ascii_bytes)",
+      "output": "b'caf\\xc3\\xa9' b'caf?'"
+    },
+    "gotcha": "With the default errors='strict', encoding a non-ASCII character as 'ascii' raises UnicodeEncodeError.",
+    "related": [
+      "str-isascii"
+    ],
+    "keywords": [
+      "encode",
+      "bytes",
+      "utf-8",
+      "ascii",
+      "codec"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.encode"
+  },
+  {
+    "id": "str-endswith",
+    "name": "str.endswith",
+    "signature": "text.endswith(suffix, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a string ends with a given suffix or with any suffix from a tuple of choices.",
+    "params": [
+      {
+        "name": "suffix",
+        "type": "str | tuple[str, ...]",
+        "optional": false,
+        "description": "A single suffix string or a tuple of suffix strings to check."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to check."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to check."
+      }
+    ],
+    "returns": "True if the string ends with the suffix, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Store a filename to check its extension.\nfilename = \"report.csv\"\n# Check for a single extension.\nis_csv = filename.endswith(\".csv\")\n# Check against multiple allowed extensions using a tuple.\nis_data = filename.endswith((\".csv\", \".json\"))\nprint(is_csv, is_data)",
+      "output": "True True"
+    },
+    "gotcha": "When checking multiple suffixes, pass a tuple like (\".csv\", \".json\"), not a list.",
+    "related": [
+      "str-startswith",
+      "str-removesuffix"
+    ],
+    "keywords": [
+      "endswith",
+      "suffix",
+      "extension",
+      "check"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.endswith"
+  },
+  {
+    "id": "str-expandtabs",
+    "name": "str.expandtabs",
+    "signature": "text.expandtabs(tabsize=8)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Replaces tab characters with enough spaces to align text to the next tab stop column.",
+    "params": [
+      {
+        "name": "tabsize",
+        "type": "int",
+        "optional": true,
+        "default": "8",
+        "description": "Number of columns between tab stops."
+      }
+    ],
+    "returns": "A new string with all tab characters expanded into spaces.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a string with tabs separating short columns.\nrow = \"a\\tb\\tc\"\n# Expand tabs using a 4-column tab stop.\naligned = row.expandtabs(4)\n# Print the aligned string.\nprint(aligned)",
+      "output": "a   b   c"
+    },
+    "gotcha": "Tabs expand to the next multiple of tabsize, not by inserting a fixed number of spaces.",
+    "related": [
+      "str-ljust",
+      "str-replace"
+    ],
+    "keywords": [
+      "expandtabs",
+      "tab",
+      "spaces",
+      "indent",
+      "columns"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.expandtabs"
+  },
+  {
+    "id": "str-find",
+    "name": "str.find",
+    "signature": "text.find(sub, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Searches for the lowest index where a substring appears and returns -1 if it is not found.",
+    "params": [
+      {
+        "name": "sub",
+        "type": "str",
+        "optional": false,
+        "description": "Substring to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to search."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to search."
+      }
+    ],
+    "returns": "The lowest matching index as an integer, or -1 if not found.",
+    "example": {
+      "lang": "python",
+      "code": "# Define a sentence to search.\nsentence = \"red apple, green apple\"\n# Find the first position of \"apple\".\nfirst = sentence.find(\"apple\")\n# Search for \"apple\" starting after index 10.\nsecond = sentence.find(\"apple\", 10)\n# Search for a word that is not present.\nmissing = sentence.find(\"pear\")\nprint(first, second, missing)",
+      "output": "4 17 -1"
+    },
+    "gotcha": "Do not write `if text.find(sub):` to check for existence, because index 0 is falsy and -1 is truthy; compare `!= -1` or use `sub in text`.",
+    "related": [
+      "str-rfind",
+      "str-index",
+      "str-count"
+    ],
+    "keywords": [
+      "find",
+      "search",
+      "index",
+      "substring",
+      "locate"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.find"
+  },
+  {
+    "id": "str-format",
+    "name": "str.format",
+    "signature": "text.format(*args, **kwargs)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Builds a formatted string by filling curly-brace placeholders with positional or keyword arguments.",
+    "params": [
+      {
+        "name": "*args",
+        "type": "Any",
+        "optional": true,
+        "description": "Positional values matched to {} or numbered placeholders like {0}."
+      },
+      {
+        "name": "**kwargs",
+        "type": "Any",
+        "optional": true,
+        "description": "Named values matched to named placeholders like {item}."
+      }
+    ],
+    "returns": "A new string with all placeholders replaced by formatted values.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a template string with named and formatted placeholders.\ntemplate = \"{item} costs ${price:.2f}\"\n# Fill the placeholders using keyword arguments.\nlabel = template.format(item=\"Tea\", price=3.5)\n# Print the formatted label.\nprint(label)",
+      "output": "Tea costs $3.50"
+    },
+    "gotcha": "Literal curly braces inside a format template must be doubled as {{ and }} to avoid a ValueError.",
+    "related": [
+      "str-format-map"
+    ],
+    "keywords": [
+      "format",
+      "template",
+      "placeholders",
+      "interpolation"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.format"
+  },
+  {
+    "id": "str-format-map",
+    "name": "str.format_map",
+    "signature": "text.format_map(mapping)",
+    "module": "str",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Formats a template string by looking up placeholder names directly from a single mapping object.",
+    "params": [
+      {
+        "name": "mapping",
+        "type": "Mapping[str, Any]",
+        "optional": false,
+        "description": "Dictionary or custom mapping object used to resolve placeholder keys."
+      }
+    ],
+    "returns": "A new formatted string populated from the mapping.",
+    "example": {
+      "lang": "python",
+      "code": "# Store values in a dictionary.\nuser = {\"name\": \"Ada\", \"role\": \"admin\"}\n# Format the template directly from the dictionary without unpacking.\nmessage = \"{name} ({role})\".format_map(user)\n# Print the formatted string.\nprint(message)",
+      "output": "Ada (admin)"
+    },
+    "gotcha": "Unlike format(**mapping), format_map(mapping) does not copy the dictionary, so custom __missing__ handlers work.",
+    "related": [
+      "str-format"
+    ],
+    "keywords": [
+      "format_map",
+      "mapping",
+      "dict",
+      "template"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.format_map"
+  },
+  {
+    "id": "str-index",
+    "name": "str.index",
+    "signature": "text.index(sub, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the lowest index of a substring and raises ValueError if the substring is missing.",
+    "params": [
+      {
+        "name": "sub",
+        "type": "str",
+        "optional": false,
+        "description": "Substring to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to search."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to search."
+      }
+    ],
+    "returns": "The lowest matching index as an integer.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a file path string.\npath = \"logs/app.log\"\n# Locate the slash separating folder and filename.\npos = path.index(\"/\")\n# Print the index and the filename after it.\nprint(pos, path[pos + 1:])",
+      "output": "4 app.log"
+    },
+    "gotcha": "Use find() instead of index() if the substring might not exist and you want -1 instead of an exception.",
+    "related": [
+      "str-find",
+      "str-rindex"
+    ],
+    "keywords": [
+      "index",
+      "search",
+      "position",
+      "ValueError"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.index"
+  },
+  {
+    "id": "str-isalnum",
+    "name": "str.isalnum",
+    "signature": "text.isalnum()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is a letter or a number.",
+    "returns": "True if all characters are alphanumeric and the string is not empty, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test an alphanumeric username and one with a hyphen.\nuser_ok = \"ada42\".isalnum()\nuser_bad = \"ada-42\".isalnum()\n# Print both results.\nprint(user_ok, user_bad)",
+      "output": "True False"
+    },
+    "gotcha": "Spaces, underscores, and empty strings all return False.",
+    "related": [
+      "str-isalpha",
+      "str-isdigit",
+      "str-isnumeric"
+    ],
+    "keywords": [
+      "isalnum",
+      "alphanumeric",
+      "letters",
+      "digits",
+      "validation"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isalnum"
+  },
+  {
+    "id": "str-isalpha",
+    "name": "str.isalpha",
+    "signature": "text.isalpha()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is an alphabetic letter.",
+    "returns": "True if all characters are letters and the string is not empty, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Check a plain word and a string containing a space.\nword = \"Python\".isalpha()\nphrase = \"Python 3\".isalpha()\n# Print both boolean results.\nprint(word, phrase)",
+      "output": "True False"
+    },
+    "gotcha": "Non-English letters like 'é' or 'Ω' return True because isalpha() checks Unicode letter categories.",
+    "related": [
+      "str-isalnum",
+      "str-isascii"
+    ],
+    "keywords": [
+      "isalpha",
+      "letters",
+      "alphabetic",
+      "validation"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isalpha"
+  },
+  {
+    "id": "str-isascii",
+    "name": "str.isascii",
+    "signature": "text.isascii()",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether the string is empty or contains only 7-bit ASCII characters (code points 0 to 127).",
+    "returns": "True if every character is ASCII (or the string is empty), otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Compare an ASCII string and one with an accented letter.\nplain = \"hello!\".isascii()\naccented = \"café\".isascii()\n# Print both results.\nprint(plain, accented)",
+      "output": "True False"
+    },
+    "gotcha": "Unlike most other is* methods, \"\".isascii() returns True for an empty string.",
+    "related": [
+      "str-encode",
+      "str-isprintable"
+    ],
+    "keywords": [
+      "isascii",
+      "ascii",
+      "unicode",
+      "encoding"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isascii"
+  },
+  {
+    "id": "str-isdecimal",
+    "name": "str.isdecimal",
+    "signature": "text.isdecimal()",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a non-empty string contains only base-10 decimal digit characters.",
+    "returns": "True if all characters are decimal digits and the string is non-empty, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Compare standard decimal digits with a superscript digit.\nplain = \"2026\".isdecimal()\nsuperscript = \"2²\".isdecimal()\n# Print both results.\nprint(plain, superscript)",
+      "output": "True False"
+    },
+    "gotcha": "isdecimal() is stricter than isdigit() and isnumeric(): superscripts like '²' and fractions like '½' return False.",
+    "related": [
+      "str-isdigit",
+      "str-isnumeric"
+    ],
+    "keywords": [
+      "isdecimal",
+      "decimal",
+      "digits",
+      "numbers"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isdecimal"
+  },
+  {
+    "id": "str-isdigit",
+    "name": "str.isdigit",
+    "signature": "text.isdigit()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is a digit, including superscripts.",
+    "returns": "True if all characters are digits and the string is not empty, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Check a string of digits and a negative number string.\nyear = \"2026\".isdigit()\nnegative = \"-5\".isdigit()\n# Print both results.\nprint(year, negative)",
+      "output": "True False"
+    },
+    "gotcha": "Minus signs and decimal points are not digits, so \"-5\".isdigit() and \"3.14\".isdigit() both return False.",
+    "related": [
+      "str-isdecimal",
+      "str-isnumeric"
+    ],
+    "keywords": [
+      "isdigit",
+      "digit",
+      "number",
+      "validation"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isdigit"
+  },
+  {
+    "id": "str-isidentifier",
+    "name": "str.isidentifier",
+    "signature": "text.isidentifier()",
+    "module": "str",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Checks whether a string follows Python's rules for a valid variable, function, or class name.",
+    "returns": "True if the string is a valid Python identifier syntax, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test a valid name and one starting with a digit.\nvalid = \"user_id\".isidentifier()\ninvalid = \"2nd_user\".isidentifier()\n# Print both results.\nprint(valid, invalid)",
+      "output": "True False"
+    },
+    "gotcha": "Reserved keywords like \"for\" return True for isidentifier(); also check keyword.iskeyword() if needed.",
+    "related": [
+      "str-isalnum"
+    ],
+    "keywords": [
+      "isidentifier",
+      "identifier",
+      "variable name",
+      "syntax"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isidentifier"
+  },
+  {
+    "id": "str-islower",
+    "name": "str.islower",
+    "signature": "text.islower()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string has at least one cased character and all cased characters are lowercase.",
+    "returns": "True if all cased characters are lowercase and at least one exists, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test a lowercase string with digits and a mixed-case string.\nall_low = \"item_1\".islower()\nmixed = \"Item_1\".islower()\n# Print both results.\nprint(all_low, mixed)",
+      "output": "True False"
+    },
+    "gotcha": "A string with only digits or symbols like \"123\" returns False because it has no cased letters.",
+    "related": [
+      "str-isupper",
+      "str-lower"
+    ],
+    "keywords": [
+      "islower",
+      "lowercase",
+      "case check"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.islower"
+  },
+  {
+    "id": "str-isnumeric",
+    "name": "str.isnumeric",
+    "signature": "text.isnumeric()",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns True if the string is non-empty and all characters are numeric, including fractions and Roman numerals.",
+    "returns": "True if all characters are numeric and the string is not empty, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test a Unicode fraction and a decimal number with a dot.\nfraction = \"½\".isnumeric()\nfloat_str = \"3.5\".isnumeric()\n# Print both results.\nprint(fraction, float_str)",
+      "output": "True False"
+    },
+    "gotcha": "Unicode fractions like '½' pass isnumeric(), but int(\"½\") will still fail with ValueError.",
+    "related": [
+      "str-isdecimal",
+      "str-isdigit"
+    ],
+    "keywords": [
+      "isnumeric",
+      "numeric",
+      "fraction",
+      "unicode"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isnumeric"
+  },
+  {
+    "id": "str-isprintable",
+    "name": "str.isprintable",
+    "signature": "text.isprintable()",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether a string is empty or contains only characters that can be printed visibly, including spaces.",
+    "returns": "True if all characters are printable (or the string is empty), otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test a normal greeting and a string containing a newline.\nclean = \"Hello!\".isprintable()\nwith_newline = \"Hello\\n\".isprintable()\n# Print both results.\nprint(clean, with_newline)",
+      "output": "True False"
+    },
+    "gotcha": "Control characters such as '\\n' and '\\t' are not printable, so they return False.",
+    "related": [
+      "str-isascii",
+      "str-isspace"
+    ],
+    "keywords": [
+      "isprintable",
+      "printable",
+      "control characters"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isprintable"
+  },
+  {
+    "id": "str-isspace",
+    "name": "str.isspace",
+    "signature": "text.isspace()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string is non-empty and every character is whitespace such as spaces, tabs, or newlines.",
+    "returns": "True if all characters are whitespace and the string is not empty, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Check a whitespace-only string and an empty string.\nblank = \"  \\t\\n\".isspace()\nempty = \"\".isspace()\n# Print both results.\nprint(blank, empty)",
+      "output": "True False"
+    },
+    "gotcha": "An empty string \"\" returns False; check `not text.strip()` if you want True for both empty and blank strings.",
+    "related": [
+      "str-strip",
+      "str-isprintable"
+    ],
+    "keywords": [
+      "isspace",
+      "whitespace",
+      "blank",
+      "spaces"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isspace"
+  },
+  {
+    "id": "str-istitle",
+    "name": "str.istitle",
+    "signature": "text.istitle()",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Checks whether each word in a non-empty string starts with an uppercase letter followed by lowercase letters.",
+    "returns": "True if the string is titlecased and has at least one cased character, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Check a properly titlecased book title and an all-caps title.\nproper = \"The Secret Garden\".istitle()\nall_caps = \"THE SECRET GARDEN\".istitle()\n# Print both results.\nprint(proper, all_caps)",
+      "output": "True False"
+    },
+    "gotcha": "A letter right after an apostrophe or hyphen counts as a new word, so \"It's\".istitle() returns False.",
+    "related": [
+      "str-title",
+      "str-isupper",
+      "str-islower"
+    ],
+    "keywords": [
+      "istitle",
+      "title case",
+      "heading",
+      "case check"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.istitle"
+  },
+  {
+    "id": "str-isupper",
+    "name": "str.isupper",
+    "signature": "text.isupper()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns True if the string has at least one cased character and all cased characters are uppercase.",
+    "returns": "True if all cased characters are uppercase and at least one exists, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test an uppercase code and a mixed-case code.\ncode_ok = \"HTTP_200\".isupper()\ncode_mixed = \"Http_200\".isupper()\n# Print both results.\nprint(code_ok, code_mixed)",
+      "output": "True False"
+    },
+    "gotcha": "Strings without any letters, such as \"200\", return False.",
+    "related": [
+      "str-islower",
+      "str-upper"
+    ],
+    "keywords": [
+      "isupper",
+      "uppercase",
+      "all caps",
+      "case check"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.isupper"
+  },
+  {
+    "id": "str-join",
+    "name": "str.join",
+    "signature": "separator.join(iterable)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Combines an iterable of strings into one string, placing the separator string between each item.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable[str]",
+        "optional": false,
+        "description": "Sequence or iterable whose items are all strings to concatenate."
+      }
+    ],
+    "returns": "A single string made by joining the items with the separator.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a list of separate words.\nwords = [\"red\", \"green\", \"blue\"]\n# Join the words using \", \" as the separator between items.\ncsv_line = \", \".join(words)\n# Join with \"-\" to build a hyphenated slug.\nslug = \"-\".join(words)\nprint(csv_line)\nprint(slug)",
+      "output": "red, green, blue\nred-green-blue"
+    },
+    "gotcha": "Every item in iterable must already be a str; numbers like [1, 2] raise a TypeError unless converted with str() first.",
+    "related": [
+      "str-split",
+      "str-rsplit"
+    ],
+    "keywords": [
+      "join",
+      "concatenate",
+      "separator",
+      "list to string"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.join"
+  }
+]

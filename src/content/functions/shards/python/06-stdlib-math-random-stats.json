@@ -1,0 +1,1133 @@
+[
+  {
+    "id": "math-sqrt",
+    "name": "math.sqrt",
+    "signature": "math.sqrt(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Calculates the non-negative square root of a number as a float.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "A non-negative number whose square root is computed."
+      }
+    ],
+    "returns": "The square root of x as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute the square root of 81\nroot = math.sqrt(81)\n# Print the float result\nprint(root)",
+      "output": "9.0"
+    },
+    "gotcha": "Raises ValueError for negative numbers; use cmath.sqrt() for complex results.",
+    "related": ["math-pow", "math-hypot"],
+    "keywords": ["square root", "radical", "math"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.sqrt"
+  },
+  {
+    "id": "math-pow",
+    "name": "math.pow",
+    "signature": "math.pow(x, y)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Raises x to the power of y and always returns the result as a floating-point number.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "The base value."
+      },
+      {
+        "name": "y",
+        "type": "float",
+        "optional": false,
+        "description": "The exponent value."
+      }
+    ],
+    "returns": "x raised to the power y as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Raise 2 to the 5th power\nval = math.pow(2, 5)\n# Print the float result\nprint(val)",
+      "output": "32.0"
+    },
+    "gotcha": "Unlike the built-in pow(x, y) or **, math.pow() always converts both arguments to floats and does not accept a modulus.",
+    "related": ["pow", "math-sqrt", "math-exp"],
+    "keywords": ["exponent", "power", "float"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.pow"
+  },
+  {
+    "id": "math-fabs",
+    "name": "math.fabs",
+    "signature": "math.fabs(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the absolute value of a real number as a floating-point number.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "A real number whose magnitude is returned."
+      }
+    ],
+    "returns": "The non-negative magnitude of x as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Get the absolute value of -12\nmag = math.fabs(-12)\n# Print the float magnitude\nprint(mag)",
+      "output": "12.0"
+    },
+    "gotcha": "Unlike built-in abs(), math.fabs() always returns a float and does not support complex numbers.",
+    "related": ["abs", "math-floor", "math-ceil"],
+    "keywords": ["absolute", "magnitude", "positive"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.fabs"
+  },
+  {
+    "id": "math-floor",
+    "name": "math.floor",
+    "signature": "math.floor(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a number down to the largest integer less than or equal to x.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "The number to round down."
+      }
+    ],
+    "returns": "The floor of x as an int.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Round a positive and negative float down\na = math.floor(3.9)\nb = math.floor(-3.1)\nprint(a, b)",
+      "output": "3 -4"
+    },
+    "gotcha": "For negative numbers, floor(-3.1) is -4 (more negative), not -3; use math.trunc() to drop the decimal toward zero.",
+    "related": ["math-ceil", "math-trunc", "round"],
+    "keywords": ["round down", "integer", "floor"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.floor"
+  },
+  {
+    "id": "math-ceil",
+    "name": "math.ceil",
+    "signature": "math.ceil(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a number up to the smallest integer greater than or equal to x.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "The number to round up."
+      }
+    ],
+    "returns": "The ceiling of x as an int.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Round 4.2 up to the next whole integer\npages = math.ceil(4.2)\n# Print the integer result\nprint(pages)",
+      "output": "5"
+    },
+    "related": ["math-floor", "math-trunc", "round"],
+    "keywords": ["round up", "ceiling", "integer"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.ceil"
+  },
+  {
+    "id": "math-trunc",
+    "name": "math.trunc",
+    "signature": "math.trunc(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Drops the fractional part of a number, rounding toward zero to an integer.",
+    "params": [
+      {
+        "name": "x",
+        "type": "Real",
+        "optional": false,
+        "description": "The number whose fractional part is removed."
+      }
+    ],
+    "returns": "The truncated integer part of x.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Truncate both positive and negative decimals toward zero\na = math.trunc(3.9)\nb = math.trunc(-3.9)\nprint(a, b)",
+      "output": "3 -3"
+    },
+    "related": ["math-floor", "math-ceil", "int"],
+    "keywords": ["truncate", "toward zero", "drop decimal"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.trunc"
+  },
+  {
+    "id": "math-isclose",
+    "name": "math.isclose",
+    "signature": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether two floating-point numbers are approximately equal within a tolerance.",
+    "params": [
+      {
+        "name": "a",
+        "type": "float",
+        "optional": false,
+        "description": "First number to compare."
+      },
+      {
+        "name": "b",
+        "type": "float",
+        "optional": false,
+        "description": "Second number to compare."
+      },
+      {
+        "name": "rel_tol",
+        "type": "float",
+        "optional": true,
+        "default": "1e-09",
+        "description": "Maximum allowed relative difference between a and b."
+      },
+      {
+        "name": "abs_tol",
+        "type": "float",
+        "optional": true,
+        "default": "0.0",
+        "description": "Minimum absolute tolerance, useful when comparing values near zero."
+      }
+    ],
+    "returns": "True if a and b are within tolerance, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compare 0.1 + 0.2 with 0.3 safely\nclose = math.isclose(0.1 + 0.2, 0.3)\n# Print the boolean result\nprint(close)",
+      "output": "True"
+    },
+    "gotcha": "When comparing a value against 0.0, pass a positive abs_tol because rel_tol alone scales with zero.",
+    "related": ["math-isnan", "math-isinf"],
+    "keywords": ["float equality", "tolerance", "epsilon"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.isclose"
+  },
+  {
+    "id": "math-gcd",
+    "name": "math.gcd",
+    "signature": "math.gcd(*integers)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the greatest common divisor of the given integers.",
+    "params": [
+      {
+        "name": "*integers",
+        "type": "int",
+        "optional": true,
+        "description": "Zero or more integers whose greatest common divisor is computed."
+      }
+    ],
+    "returns": "The non-negative greatest common divisor as an int (0 if all arguments are 0 or none are given).",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Find the greatest common divisor of 24, 36, and 60\nresult = math.gcd(24, 36, 60)\n# Print the GCD\nprint(result)",
+      "output": "12"
+    },
+    "related": ["math-lcm", "math-factorial"],
+    "keywords": ["divisor", "fraction", "simplify"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.gcd"
+  },
+  {
+    "id": "math-lcm",
+    "name": "math.lcm",
+    "signature": "math.lcm(*integers)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the least common multiple of the given integers.",
+    "params": [
+      {
+        "name": "*integers",
+        "type": "int",
+        "optional": true,
+        "description": "Zero or more integers whose least common multiple is computed."
+      }
+    ],
+    "returns": "The non-negative least common multiple as an int (1 if no arguments are given).",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Find the least common multiple of 4, 6, and 10\nresult = math.lcm(4, 6, 10)\n# Print the LCM\nprint(result)",
+      "output": "60"
+    },
+    "related": ["math-gcd", "math-prod"],
+    "keywords": ["multiple", "common denominator"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.lcm"
+  },
+  {
+    "id": "math-factorial",
+    "name": "math.factorial",
+    "signature": "math.factorial(n)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the factorial n! (the product of all positive integers up to n).",
+    "params": [
+      {
+        "name": "n",
+        "type": "int",
+        "optional": false,
+        "description": "A non-negative integer."
+      }
+    ],
+    "returns": "The exact integer factorial n!.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Calculate 5! (5 * 4 * 3 * 2 * 1)\nfact = math.factorial(5)\n# Print the exact integer result\nprint(fact)",
+      "output": "120"
+    },
+    "gotcha": "Raises ValueError if n is negative or not an integral value.",
+    "related": ["math-comb", "math-perm", "math-prod"],
+    "keywords": ["permutations", "n!", "product"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.factorial"
+  },
+  {
+    "id": "math-comb",
+    "name": "math.comb",
+    "signature": "math.comb(n, k)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the number of ways to choose k items from n items without repetition and without order.",
+    "params": [
+      {
+        "name": "n",
+        "type": "int",
+        "optional": false,
+        "description": "Total number of items to choose from (non-negative)."
+      },
+      {
+        "name": "k",
+        "type": "int",
+        "optional": false,
+        "description": "Number of items to choose (non-negative)."
+      }
+    ],
+    "returns": "The binomial coefficient C(n, k) as an int (0 if k > n).",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Count ways to pick 2 items out of 5 without order\nways = math.comb(5, 2)\n# Print the combination count\nprint(ways)",
+      "output": "10"
+    },
+    "related": ["math-perm", "math-factorial"],
+    "keywords": ["n choose k", "binomial", "combinations"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.comb"
+  },
+  {
+    "id": "math-perm",
+    "name": "math.perm",
+    "signature": "math.perm(n, k=None)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the number of ordered ways to pick k items from n items without repetition.",
+    "params": [
+      {
+        "name": "n",
+        "type": "int",
+        "optional": false,
+        "description": "Total number of items available (non-negative)."
+      },
+      {
+        "name": "k",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Number of items to arrange; defaults to n (all items)."
+      }
+    ],
+    "returns": "The permutation count P(n, k) as an int.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Count ordered 2-letter arrangements from 5 letters\nways = math.perm(5, 2)\n# Print the permutation count\nprint(ways)",
+      "output": "20"
+    },
+    "related": ["math-comb", "math-factorial"],
+    "keywords": ["permutations", "arrangements", "order"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.perm"
+  },
+  {
+    "id": "math-log",
+    "name": "math.log",
+    "signature": "math.log(x, base=math.e)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the logarithm of x to the given base, defaulting to the natural logarithm (base e).",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "A positive number."
+      },
+      {
+        "name": "base",
+        "type": "float",
+        "optional": true,
+        "default": "math.e",
+        "description": "The logarithm base; defaults to Euler's number e."
+      }
+    ],
+    "returns": "The logarithm of x in the chosen base as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute log base 3 of 81\nval = math.log(81, 3)\n# Print the float result\nprint(val)",
+      "output": "4.0"
+    },
+    "gotcha": "Raises ValueError if x <= 0; for base 2 or base 10, math.log2() and math.log10() are more accurate.",
+    "related": ["math-log2", "math-log10", "math-exp"],
+    "keywords": ["logarithm", "ln", "base"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.log"
+  },
+  {
+    "id": "math-log2",
+    "name": "math.log2",
+    "signature": "math.log2(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the base-2 logarithm of x with higher accuracy than math.log(x, 2).",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "A positive number."
+      }
+    ],
+    "returns": "The base-2 logarithm of x as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute how many bits are needed for 1024 values\nbits = math.log2(1024)\n# Print the float result\nprint(bits)",
+      "output": "10.0"
+    },
+    "related": ["math-log", "math-log10"],
+    "keywords": ["binary logarithm", "bits", "base 2"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.log2"
+  },
+  {
+    "id": "math-log10",
+    "name": "math.log10",
+    "signature": "math.log10(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the base-10 logarithm of x with higher accuracy than math.log(x, 10).",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "A positive number."
+      }
+    ],
+    "returns": "The base-10 logarithm of x as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute the base-10 logarithm of 1000\nval = math.log10(1000)\n# Print the float result\nprint(val)",
+      "output": "3.0"
+    },
+    "related": ["math-log", "math-log2"],
+    "keywords": ["common logarithm", "base 10", "decibel"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.log10"
+  },
+  {
+    "id": "math-exp",
+    "name": "math.exp",
+    "signature": "math.exp(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns Euler's number e raised to the power of x.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "The exponent to raise e to."
+      }
+    ],
+    "returns": "e**x as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute e**1 and round to 4 decimal places\nval = round(math.exp(1), 4)\n# Print the approximated value of e\nprint(val)",
+      "output": "2.7183"
+    },
+    "related": ["math-log", "math-pow"],
+    "keywords": ["exponential", "euler", "e"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.exp"
+  },
+  {
+    "id": "math-sin",
+    "name": "math.sin",
+    "signature": "math.sin(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the sine of an angle x measured in radians.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The sine of x as a float in [-1.0, 1.0].",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Convert 90 degrees to radians and take its sine\nval = math.sin(math.radians(90))\n# Print the result\nprint(val)",
+      "output": "1.0"
+    },
+    "gotcha": "Expects radians, not degrees; convert degrees first with math.radians().",
+    "related": ["math-cos", "math-tan", "math-radians"],
+    "keywords": ["trigonometry", "sine", "radians"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.sin"
+  },
+  {
+    "id": "math-cos",
+    "name": "math.cos",
+    "signature": "math.cos(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the cosine of an angle x measured in radians.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The cosine of x as a float in [-1.0, 1.0].",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute the cosine of 0 radians\nval = math.cos(0)\n# Print the result\nprint(val)",
+      "output": "1.0"
+    },
+    "gotcha": "Expects radians, not degrees; convert degrees first with math.radians().",
+    "related": ["math-sin", "math-tan", "math-radians"],
+    "keywords": ["trigonometry", "cosine", "radians"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.cos"
+  },
+  {
+    "id": "math-tan",
+    "name": "math.tan",
+    "signature": "math.tan(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns the tangent of an angle x measured in radians.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The tangent of x as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Compute tan(45 degrees) rounded to 4 decimals\nval = round(math.tan(math.radians(45)), 4)\n# Print the result\nprint(val)",
+      "output": "1.0"
+    },
+    "gotcha": "Expects radians, not degrees; convert degrees first with math.radians().",
+    "related": ["math-sin", "math-cos", "math-radians"],
+    "keywords": ["trigonometry", "tangent", "radians"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.tan"
+  },
+  {
+    "id": "math-radians",
+    "name": "math.radians",
+    "signature": "math.radians(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an angle measurement from degrees into radians.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "Angle in degrees."
+      }
+    ],
+    "returns": "The equivalent angle in radians as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Convert 180 degrees to radians\nrad = round(math.radians(180), 4)\n# Print the radian value (approx pi)\nprint(rad)",
+      "output": "3.1416"
+    },
+    "related": ["math-degrees", "math-sin", "math-cos"],
+    "keywords": ["angle", "degrees to radians", "trigonometry"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.radians"
+  },
+  {
+    "id": "math-degrees",
+    "name": "math.degrees",
+    "signature": "math.degrees(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an angle measurement from radians into degrees.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The equivalent angle in degrees as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Convert pi/2 radians to degrees\ndeg = math.degrees(math.pi / 2)\n# Print the degree value\nprint(deg)",
+      "output": "90.0"
+    },
+    "related": ["math-radians", "math-sin", "math-cos"],
+    "keywords": ["angle", "radians to degrees", "trigonometry"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.degrees"
+  },
+  {
+    "id": "math-hypot",
+    "name": "math.hypot",
+    "signature": "math.hypot(*coordinates)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the Euclidean distance from the origin to a point with the given coordinates.",
+    "params": [
+      {
+        "name": "*coordinates",
+        "type": "float",
+        "optional": true,
+        "description": "Coordinate components (e.g. x, y or x, y, z) whose root-sum-of-squares is computed."
+      }
+    ],
+    "returns": "The Euclidean norm sqrt(sum(x**2)) as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Find the hypotenuse of a 3-4-5 right triangle\ndist = math.hypot(3, 4)\n# Print the Euclidean distance\nprint(dist)",
+      "output": "5.0"
+    },
+    "related": ["math-sqrt", "math-pow"],
+    "keywords": ["pythagorean", "hypotenuse", "distance", "norm"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.hypot"
+  },
+  {
+    "id": "math-prod",
+    "name": "math.prod",
+    "signature": "math.prod(iterable, *, start=1)",
+    "module": "math",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Multiplies all numbers in an iterable together, optionally starting from a given initial value.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable[float]",
+        "optional": false,
+        "description": "An iterable of numbers to multiply together."
+      },
+      {
+        "name": "start",
+        "type": "float",
+        "optional": true,
+        "default": "1",
+        "description": "Initial value multiplied into the product (returned if iterable is empty)."
+      }
+    ],
+    "returns": "The product of start and all items in iterable.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Multiply all numbers in a list, starting from 10\nresult = math.prod([2, 3, 4], start=10)\n# Print the final product\nprint(result)",
+      "output": "240"
+    },
+    "related": ["sum", "math-factorial"],
+    "keywords": ["multiply", "product", "aggregate"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.prod"
+  },
+  {
+    "id": "math-isnan",
+    "name": "math.isnan",
+    "signature": "math.isnan(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns True if x is a floating-point NaN (Not a Number), and False otherwise.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "The number to test for NaN."
+      }
+    ],
+    "returns": "True if x is NaN, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Create a NaN float value\nmissing = float(\"nan\")\n# Check with isnan() because nan == nan is always False\nprint(math.isnan(missing))",
+      "output": "True"
+    },
+    "gotcha": "Never check `x == float('nan')`—NaN is never equal to itself; always use math.isnan(x).",
+    "related": ["math-isinf", "math-isclose"],
+    "keywords": ["nan", "not a number", "float check"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.isnan"
+  },
+  {
+    "id": "math-isinf",
+    "name": "math.isinf",
+    "signature": "math.isinf(x)",
+    "module": "math",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Returns True if x is positive or negative floating-point infinity.",
+    "params": [
+      {
+        "name": "x",
+        "type": "float",
+        "optional": false,
+        "description": "The number to test for infinity."
+      }
+    ],
+    "returns": "True if x is +inf or -inf, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the math module\nimport math\n# Create a negative infinity float\nneg_inf = float(\"-inf\")\n# Test whether it is infinite\nprint(math.isinf(neg_inf))",
+      "output": "True"
+    },
+    "related": ["math-isnan", "math-isclose"],
+    "keywords": ["infinity", "inf", "float check"],
+    "docUrl": "https://docs.python.org/3/library/math.html#math.isinf"
+  },
+  {
+    "id": "random-random",
+    "name": "random.random",
+    "signature": "random.random()",
+    "module": "random",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a random floating-point number in the half-open range [0.0, 1.0).",
+    "params": [],
+    "returns": "A random float greater than or equal to 0.0 and strictly less than 1.0.",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and fix the seed for a reproducible example\nimport random\nrandom.seed(42)\n# Generate a random float in [0.0, 1.0)\nprint(round(random.random(), 4))",
+      "output": "0.6394"
+    },
+    "gotcha": "Not cryptographically secure; use the `secrets` module for passwords or tokens.",
+    "related": ["random-uniform", "random-randint", "random-seed"],
+    "keywords": ["float", "probability", "rng"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.random"
+  },
+  {
+    "id": "random-randint",
+    "name": "random.randint",
+    "signature": "random.randint(a, b)",
+    "module": "random",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a random integer N such that a <= N <= b, including both endpoints.",
+    "params": [
+      {
+        "name": "a",
+        "type": "int",
+        "optional": false,
+        "description": "Lower bound integer (inclusive)."
+      },
+      {
+        "name": "b",
+        "type": "int",
+        "optional": false,
+        "description": "Upper bound integer (inclusive)."
+      }
+    ],
+    "returns": "A random integer between a and b inclusive.",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(7)\n# Simulate rolling a 6-sided die (1 through 6 inclusive)\nroll = random.randint(1, 6)\nprint(roll)",
+      "output": "3"
+    },
+    "gotcha": "Unlike range(a, b) and random.randrange(a, b), randint(a, b) includes b.",
+    "related": ["random-randrange", "random-choice", "random-seed"],
+    "keywords": ["integer", "dice", "inclusive"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.randint"
+  },
+  {
+    "id": "random-randrange",
+    "name": "random.randrange",
+    "signature": "random.randrange(start, stop=None, step=1)",
+    "module": "random",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a randomly selected element from range(start, stop, step) without building the range list.",
+    "params": [
+      {
+        "name": "start",
+        "type": "int",
+        "optional": false,
+        "description": "Start of the range (or stop value when stop is omitted)."
+      },
+      {
+        "name": "stop",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Exclusive upper bound of the range."
+      },
+      {
+        "name": "step",
+        "type": "int",
+        "optional": true,
+        "default": "1",
+        "description": "Step increment between valid values."
+      }
+    ],
+    "returns": "A random integer from the specified range.",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(10)\n# Pick a random even number from 0 up to (not including) 10\neven = random.randrange(0, 10, 2)\nprint(even)",
+      "output": "8"
+    },
+    "gotcha": "The stop value is exclusive, matching Python's range() behavior.",
+    "related": ["random-randint", "range"],
+    "keywords": ["range", "step", "exclusive"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.randrange"
+  },
+  {
+    "id": "random-uniform",
+    "name": "random.uniform",
+    "signature": "random.uniform(a, b)",
+    "module": "random",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns a random floating-point number between a and b.",
+    "params": [
+      {
+        "name": "a",
+        "type": "float",
+        "optional": false,
+        "description": "Lower bound of the interval."
+      },
+      {
+        "name": "b",
+        "type": "float",
+        "optional": false,
+        "description": "Upper bound of the interval."
+      }
+    ],
+    "returns": "A random float in [a, b] (or [b, a] if a > b).",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(5)\n# Generate a random float temperature between 18.0 and 25.0\ntemp = round(random.uniform(18.0, 25.0), 2)\nprint(temp)",
+      "output": "22.36"
+    },
+    "related": ["random-random", "random-randint"],
+    "keywords": ["float range", "continuous", "uniform"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.uniform"
+  },
+  {
+    "id": "random-choice",
+    "name": "random.choice",
+    "signature": "random.choice(seq)",
+    "module": "random",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Picks and returns a single random element from a non-empty sequence.",
+    "params": [
+      {
+        "name": "seq",
+        "type": "Sequence",
+        "optional": false,
+        "description": "A non-empty sequence (such as a list, tuple, or string) to pick from."
+      }
+    ],
+    "returns": "One randomly chosen element from seq.",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(3)\n# Pick one snack at random from a list\nsnack = random.choice([\"apple\", \"pretzel\", \"cookie\"])\nprint(snack)",
+      "output": "apple"
+    },
+    "gotcha": "Raises IndexError if the sequence is empty, and TypeError on sets (convert sets to a list or tuple first).",
+    "related": ["random-choices", "random-sample", "random-shuffle"],
+    "keywords": ["pick one", "select", "sequence"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.choice"
+  },
+  {
+    "id": "random-choices",
+    "name": "random.choices",
+    "signature": "random.choices(population, weights=None, *, cum_weights=None, k=1)",
+    "module": "random",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a list of k elements chosen from population with replacement, optionally using weights.",
+    "params": [
+      {
+        "name": "population",
+        "type": "Sequence",
+        "optional": false,
+        "description": "A non-empty sequence of items to sample from."
+      },
+      {
+        "name": "weights",
+        "type": "Sequence[float] | None",
+        "optional": true,
+        "default": "None",
+        "description": "Relative weights for each item in population."
+      },
+      {
+        "name": "cum_weights",
+        "type": "Sequence[float] | None",
+        "optional": true,
+        "default": "None",
+        "description": "Cumulative weights (cannot be specified together with weights)."
+      },
+      {
+        "name": "k",
+        "type": "int",
+        "optional": true,
+        "default": "1",
+        "description": "Number of elements to return in the resulting list."
+      }
+    ],
+    "returns": "A list of k elements chosen with replacement.",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(1)\n# Draw 3 items with replacement, favoring \"common\"\npicks = random.choices([\"common\", \"rare\"], weights=[9, 1], k=3)\nprint(picks)",
+      "output": "['common', 'common', 'common']"
+    },
+    "gotcha": "Always returns a list even when k=1, and can repeat the same item; use random.sample() for unique picks.",
+    "related": ["random-sample", "random-choice"],
+    "keywords": ["weighted", "with replacement", "k items"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.choices"
+  },
+  {
+    "id": "random-sample",
+    "name": "random.sample",
+    "signature": "random.sample(population, k, *, counts=None)",
+    "module": "random",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a list of k unique elements chosen from the population without replacement.",
+    "params": [
+      {
+        "name": "population",
+        "type": "Sequence",
+        "optional": false,
+        "description": "Sequence to sample unique items from."
+      },
+      {
+        "name": "k",
+        "type": "int",
+        "optional": false,
+        "description": "Number of unique elements to choose."
+      },
+      {
+        "name": "counts",
+        "type": "Iterable[int] | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional repeat counts for each element in population."
+      }
+    ],
+    "returns": "A new list of k distinct elements (does not modify population).",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(2)\n# Pick 3 unique lottery numbers from 1..10\nwinners = random.sample(range(1, 11), 3)\nprint(winners)",
+      "output": "[1, 2, 9]"
+    },
+    "gotcha": "Raises ValueError if k is larger than the population size.",
+    "related": ["random-choices", "random-choice", "random-shuffle"],
+    "keywords": ["without replacement", "unique", "subset"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.sample"
+  },
+  {
+    "id": "random-shuffle",
+    "name": "random.shuffle",
+    "signature": "random.shuffle(x)",
+    "module": "random",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Randomly reorders the elements of a mutable list in place.",
+    "params": [
+      {
+        "name": "x",
+        "type": "MutableSequence",
+        "optional": false,
+        "description": "The list to shuffle in place."
+      }
+    ],
+    "returns": "None (modifies x in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Import random and set a reproducible seed\nimport random\nrandom.seed(4)\n# Shuffle a list of playing cards in place\ndeck = [\"A\", \"K\", \"Q\", \"J\"]\nrandom.shuffle(deck)\nprint(deck)",
+      "output": "['Q', 'A', 'J', 'K']"
+    },
+    "gotcha": "Returns None and mutates the list; use random.sample(seq, len(seq)) if you want a new shuffled list.",
+    "related": ["random-sample", "random-choice"],
+    "keywords": ["reorder", "in place", "cards"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.shuffle"
+  },
+  {
+    "id": "random-seed",
+    "name": "random.seed",
+    "signature": "random.seed(a=None, version=2)",
+    "module": "random",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Initializes the random number generator so subsequent random calls can be reproduced.",
+    "params": [
+      {
+        "name": "a",
+        "type": "int | float | str | bytes | bytearray | None",
+        "optional": true,
+        "default": "None",
+        "description": "Seed value; when None, the current system time or OS randomness is used."
+      },
+      {
+        "name": "version",
+        "type": "int",
+        "optional": true,
+        "default": "2",
+        "description": "Seeding algorithm version (2 is standard in Python 3; 1 is for older compatibility)."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the random module\nimport random\n# Reset the generator to seed 123 twice and compare\nrandom.seed(123)\na = random.randint(1, 100)\nrandom.seed(123)\nb = random.randint(1, 100)\nprint(a, b)",
+      "output": "7 7"
+    },
+    "related": ["random-random", "random-randint"],
+    "keywords": ["reproducible", "deterministic", "testing"],
+    "docUrl": "https://docs.python.org/3/library/random.html#random.seed"
+  },
+  {
+    "id": "statistics-mean",
+    "name": "statistics.mean",
+    "signature": "statistics.mean(data)",
+    "module": "statistics",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Calculates the arithmetic average of a non-empty sequence or iterable of numbers.",
+    "params": [
+      {
+        "name": "data",
+        "type": "Iterable[float]",
+        "optional": false,
+        "description": "Non-empty iterable of numeric values."
+      }
+    ],
+    "returns": "The arithmetic mean of data.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the statistics module\nimport statistics\n# Compute the average of test scores\nscores = [80, 90, 100]\nprint(statistics.mean(scores))",
+      "output": "90"
+    },
+    "gotcha": "Raises StatisticsError if data is empty.",
+    "related": ["statistics-median", "statistics-stdev", "sum"],
+    "keywords": ["average", "arithmetic mean", "stats"],
+    "docUrl": "https://docs.python.org/3/library/statistics.html#statistics.mean"
+  },
+  {
+    "id": "statistics-median",
+    "name": "statistics.median",
+    "signature": "statistics.median(data)",
+    "module": "statistics",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Finds the middle value of numeric data, averaging the two middle values when the count is even.",
+    "params": [
+      {
+        "name": "data",
+        "type": "Iterable[float]",
+        "optional": false,
+        "description": "Non-empty iterable of numeric values."
+      }
+    ],
+    "returns": "The median value of data.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the statistics module\nimport statistics\n# Find the median of an unsorted list (even count averages middle two)\nvalues = [10, 2, 100, 4]\nprint(statistics.median(values))",
+      "output": "7.0"
+    },
+    "gotcha": "Raises StatisticsError if data is empty.",
+    "related": ["statistics-mean", "statistics-mode"],
+    "keywords": ["middle", "percentile", "robust average"],
+    "docUrl": "https://docs.python.org/3/library/statistics.html#statistics.median"
+  },
+  {
+    "id": "statistics-mode",
+    "name": "statistics.mode",
+    "signature": "statistics.mode(data)",
+    "module": "statistics",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the single most frequently occurring value in discrete or nominal data.",
+    "params": [
+      {
+        "name": "data",
+        "type": "Iterable[Any]",
+        "optional": false,
+        "description": "Non-empty iterable of values (numbers, strings, or other items)."
+      }
+    ],
+    "returns": "The most common value in data.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the statistics module\nimport statistics\n# Find the most common shirt size\nsizes = [\"M\", \"L\", \"M\", \"S\", \"M\"]\nprint(statistics.mode(sizes))",
+      "output": "M"
+    },
+    "gotcha": "When there is a tie for most frequent, mode() returns the first one encountered; use statistics.multimode() to get all tied values.",
+    "related": ["statistics-mean", "statistics-median"],
+    "keywords": ["most common", "frequency", "categorical"],
+    "docUrl": "https://docs.python.org/3/library/statistics.html#statistics.mode"
+  },
+  {
+    "id": "statistics-stdev",
+    "name": "statistics.stdev",
+    "signature": "statistics.stdev(data, xbar=None)",
+    "module": "statistics",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the sample standard deviation of numeric data (dividing by n - 1).",
+    "params": [
+      {
+        "name": "data",
+        "type": "Iterable[float]",
+        "optional": false,
+        "description": "Iterable of at least two numeric values."
+      },
+      {
+        "name": "xbar",
+        "type": "float | None",
+        "optional": true,
+        "default": "None",
+        "description": "Precomputed mean of data to avoid recalculating it."
+      }
+    ],
+    "returns": "The sample standard deviation as a float.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the statistics module\nimport statistics\n# Compute sample standard deviation of measurements\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(round(statistics.stdev(data), 4))",
+      "output": "2.1381"
+    },
+    "gotcha": "Requires at least two data points (raises StatisticsError otherwise); use statistics.pstdev() for population standard deviation.",
+    "related": ["statistics-mean", "statistics-median"],
+    "keywords": ["spread", "standard deviation", "variance"],
+    "docUrl": "https://docs.python.org/3/library/statistics.html#statistics.stdev"
+  }
+]

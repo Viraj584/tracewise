@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "str-len",
+    "name": "str::len",
+    "signature": "pub const fn len(&self) -> usize",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns the length of a string slice in UTF-8 bytes, not the count of characters or grapheme clusters.",
+    "params": [],
+    "returns": "usize",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Compare an ASCII string and a multi-byte UTF-8 string.\n    let ascii = \"hello\";\n    let emoji = \"🦀\";\n    // len() counts UTF-8 bytes, so the crab emoji is 4 bytes.\n    println!(\"{} {}\", ascii.len(), emoji.len());\n}",
+      "output": "5 4",
+      "caption": "Measuring string byte length with str::len"
+    },
+    "gotcha": "len() returns bytes, not Unicode scalar values; use s.chars().count() when you need the number of characters.",
+    "related": ["str-is-empty", "str-chars", "str-bytes"],
+    "keywords": ["len", "length", "bytes", "size", "utf8"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.len"
+  },
+  {
+    "id": "str-is-empty",
+    "name": "str::is_empty",
+    "signature": "pub const fn is_empty(&self) -> bool",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the string slice has a byte length of zero, and false otherwise.",
+    "params": [],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check an empty string and a non-empty string.\n    let empty = \"\";\n    let space = \" \";\n    // Whitespace counts as non-empty.\n    println!(\"{} {}\", empty.is_empty(), space.is_empty());\n}",
+      "output": "true false",
+      "caption": "Checking whether a string is empty"
+    },
+    "gotcha": "A string containing spaces like \" \" is not empty; combine with trim().is_empty() to check for blank text.",
+    "related": ["str-len", "str-trim"],
+    "keywords": ["empty", "blank", "length", "zero"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.is_empty"
+  },
+  {
+    "id": "str-chars",
+    "name": "str::chars",
+    "signature": "pub fn chars(&self) -> Chars<'_>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns an iterator over the Unicode scalar values (char) of a string slice, decoding UTF-8 automatically.",
+    "params": [],
+    "returns": "Chars<'_>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a string with a multi-byte character.\n    let word = \"café\";\n    // Count Unicode characters instead of bytes.\n    let count = word.chars().count();\n    println!(\"chars = {count}, bytes = {}\", word.len());\n}",
+      "output": "chars = 4, bytes = 5",
+      "caption": "Iterating over Unicode characters with str::chars"
+    },
+    "gotcha": "A char is a Unicode scalar value, so accented letters using combining marks or compound emojis may span multiple chars.",
+    "related": ["str-bytes", "str-char-indices", "str-len"],
+    "keywords": ["chars", "unicode", "iterate", "characters"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.chars"
+  },
+  {
+    "id": "str-bytes",
+    "name": "str::bytes",
+    "signature": "pub fn bytes(&self) -> Bytes<'_>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an iterator over the raw UTF-8 u8 bytes of a string slice without allocating.",
+    "params": [],
+    "returns": "Bytes<'_>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Inspect the raw ASCII byte values of \"ABC\".\n    let text = \"ABC\";\n    let bytes: Vec<u8> = text.bytes().collect();\n    // Print the collected byte vector.\n    println!(\"{bytes:?}\");\n}",
+      "output": "[65, 66, 67]",
+      "caption": "Iterating over raw UTF-8 bytes"
+    },
+    "gotcha": "Non-ASCII characters produce multiple u8 values in bytes(), so use chars() when working with characters.",
+    "related": ["str-as-bytes", "str-chars"],
+    "keywords": ["bytes", "u8", "utf8", "ascii"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.bytes"
+  },
+  {
+    "id": "str-char-indices",
+    "name": "str::char_indices",
+    "signature": "pub fn char_indices(&self) -> CharIndices<'_>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an iterator of (byte_index, char) pairs so you know both each character and its UTF-8 byte offset.",
+    "params": [],
+    "returns": "CharIndices<'_>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Mix ASCII and a 2-byte character.\n    let s = \"aé!\";\n    // Collect each character alongside its starting byte index.\n    let pairs: Vec<(usize, char)> = s.char_indices().collect();\n    println!(\"{pairs:?}\");\n}",
+      "output": "[(0, 'a'), (1, 'é'), (3, '!')]",
+      "caption": "Getting byte offsets for each char"
+    },
+    "gotcha": "The index yielded is the byte offset, not the character position, which is exactly what you need for safe string slicing.",
+    "related": ["str-chars", "str-find"],
+    "keywords": ["char_indices", "offset", "index", "unicode"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.char_indices"
+  },
+  {
+    "id": "str-trim",
+    "name": "str::trim",
+    "signature": "pub fn trim(&self) -> &str",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a string slice with all leading and trailing Unicode whitespace removed, without modifying the original.",
+    "params": [],
+    "returns": "&str",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Start with text surrounded by spaces and a newline.\n    let raw = \"  hello rust \\n\";\n    // Strip whitespace from both ends.\n    let clean = raw.trim();\n    println!(\"[{clean}]\");\n}",
+      "output": "[hello rust]",
+      "caption": "Trimming whitespace from both ends"
+    },
+    "gotcha": "trim() only removes whitespace at the start and end; spaces inside the string are untouched.",
+    "related": ["str-trim-start", "str-trim-end", "str-trim-matches"],
+    "keywords": ["trim", "strip", "whitespace", "clean"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.trim"
+  },
+  {
+    "id": "str-trim-start",
+    "name": "str::trim_start",
+    "signature": "pub fn trim_start(&self) -> &str",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a string slice with leading Unicode whitespace removed while keeping any trailing whitespace.",
+    "params": [],
+    "returns": "&str",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a string with spaces on both sides.\n    let text = \"   hello  \";\n    // Remove only the leading spaces.\n    let trimmed = text.trim_start();\n    println!(\"[{trimmed}]\");\n}",
+      "output": "[hello  ]",
+      "caption": "Trimming leading whitespace with str::trim_start"
+    },
+    "gotcha": "trim_start() replaced the deprecated trim_left() name in Rust.",
+    "related": ["str-trim", "str-trim-end"],
+    "keywords": ["trim_start", "lstrip", "leading", "whitespace"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.trim_start"
+  },
+  {
+    "id": "str-trim-end",
+    "name": "str::trim_end",
+    "signature": "pub fn trim_end(&self) -> &str",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a string slice with trailing Unicode whitespace removed while keeping any leading whitespace.",
+    "params": [],
+    "returns": "&str",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a string with a trailing newline and spaces.\n    let text = \"  hello\\n  \";\n    // Remove only the trailing whitespace.\n    let trimmed = text.trim_end();\n    println!(\"[{trimmed}]\");\n}",
+      "output": "[  hello]",
+      "caption": "Trimming trailing whitespace with str::trim_end"
+    },
+    "gotcha": "trim_end() replaced the deprecated trim_right() name in Rust.",
+    "related": ["str-trim", "str-trim-start"],
+    "keywords": ["trim_end", "rstrip", "trailing", "whitespace"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.trim_end"
+  },
+  {
+    "id": "str-trim-matches",
+    "name": "str::trim_matches",
+    "signature": "pub fn trim_matches<'a, P>(&'a self, pat: P) -> &'a str",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Repeatedly removes all leading and trailing characters or substrings matching a pattern.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern (char, &[char], &str, or closure) to strip from both ends."
+      }
+    ],
+    "returns": "&str",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Strip surrounding slashes or dashes from a slug.\n    let raw = \"--/api/users/--\";\n    // Pass a slice of characters to remove from both ends.\n    let clean = raw.trim_matches(&['-', '/'][..]);\n    println!(\"{clean}\");\n}",
+      "output": "api/users",
+      "caption": "Stripping custom characters from both ends"
+    },
+    "gotcha": "trim_matches removes all repeated matches at both ends; use strip_prefix or strip_suffix to remove a single exact affix.",
+    "related": ["str-trim", "str-strip-prefix", "str-strip-suffix"],
+    "keywords": ["trim_matches", "strip", "pattern", "characters"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.trim_matches"
+  },
+  {
+    "id": "str-split",
+    "name": "str::split",
+    "signature": "pub fn split<'a, P>(&'a self, pat: P) -> Split<'a, P>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns an iterator over substrings separated by a given pattern such as a character, string slice, or predicate.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Separator pattern (char, &str, or fn(char) -> bool) to split on."
+      }
+    ],
+    "returns": "Split<'a, P>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Split a comma-separated string into parts.\n    let csv = \"red,green,blue\";\n    let parts: Vec<&str> = csv.split(',').collect();\n    // Print the resulting vector of slices.\n    println!(\"{parts:?}\");\n}",
+      "output": "[\"red\", \"green\", \"blue\"]",
+      "caption": "Splitting a string by a delimiter"
+    },
+    "gotcha": "Splitting an empty string \"\" yields one empty slice [\"\"], and trailing delimiters produce a trailing empty slice.",
+    "related": ["str-rsplit", "str-splitn", "str-split-once", "str-split-whitespace"],
+    "keywords": ["split", "delimiter", "csv", "tokenize"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.split"
+  },
+  {
+    "id": "str-rsplit",
+    "name": "str::rsplit",
+    "signature": "pub fn rsplit<'a, P>(&'a self, pat: P) -> RSplit<'a, P>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns an iterator over substrings separated by a pattern, yielding pieces from the end of the string backward.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Separator pattern to split on from right to left."
+      }
+    ],
+    "returns": "RSplit<'a, P>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Split a dotted name from right to left.\n    let domain = \"a.b.c\";\n    let parts: Vec<&str> = domain.rsplit('.').collect();\n    // Pieces are yielded in reverse order.\n    println!(\"{parts:?}\");\n}",
+      "output": "[\"c\", \"b\", \"a\"]",
+      "caption": "Splitting from right to left with str::rsplit"
+    },
+    "gotcha": "rsplit yields substrings in reverse order, starting from the rightmost segment.",
+    "related": ["str-split", "str-rsplit-once"],
+    "keywords": ["rsplit", "reverse", "split", "delimiter"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.rsplit"
+  },
+  {
+    "id": "str-splitn",
+    "name": "str::splitn",
+    "signature": "pub fn splitn<'a, P>(&'a self, n: usize, pat: P) -> SplitN<'a, P>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string by a pattern into at most n substrings, leaving the unsplit remainder in the final substring.",
+    "params": [
+      {
+        "name": "n",
+        "type": "usize",
+        "description": "Maximum number of substrings to return."
+      },
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Separator pattern to split on."
+      }
+    ],
+    "returns": "SplitN<'a, P>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Split a log line into at most 3 parts.\n    let line = \"2026-12-16:INFO:user logged in:ok\";\n    let parts: Vec<&str> = line.splitn(3, ':').collect();\n    // The 3rd element keeps the rest of the string.\n    println!(\"{parts:?}\");\n}",
+      "output": "[\"2026-12-16\", \"INFO\", \"user logged in:ok\"]",
+      "caption": "Limiting the number of splits with str::splitn"
+    },
+    "gotcha": "Note that n is the first argument and pat is the second; if n == 0, the iterator yields nothing.",
+    "related": ["str-split", "str-split-once"],
+    "keywords": ["splitn", "limit", "max", "split"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.splitn"
+  },
+  {
+    "id": "str-split-once",
+    "name": "str::split_once",
+    "signature": "pub fn split_once<P>(&self, delimiter: P) -> Option<(&str, &str)>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string at the first occurrence of a delimiter and returns Some((before, after)), or None if not found.",
+    "params": [
+      {
+        "name": "delimiter",
+        "type": "P",
+        "description": "Pattern to search for at its first occurrence."
+      }
+    ],
+    "returns": "Option<(&str, &str)>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse a key=value pair that may contain '=' in the value.\n    let entry = \"token=abc=123\";\n    if let Some((key, val)) = entry.split_once('=') {\n        println!(\"key={key}, val={val}\");\n    }\n}",
+      "output": "key=token, val=abc=123",
+      "caption": "Parsing key-value pairs cleanly with split_once"
+    },
+    "gotcha": "Prefer split_once over splitn(2, ...).collect() when you want a two-part tuple without allocating a Vec.",
+    "related": ["str-rsplit-once", "str-splitn"],
+    "keywords": ["split_once", "key value", "parse", "delimiter"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.split_once"
+  },
+  {
+    "id": "str-rsplit-once",
+    "name": "str::rsplit_once",
+    "signature": "pub fn rsplit_once<P>(&self, delimiter: P) -> Option<(&str, &str)>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string at the last occurrence of a delimiter and returns Some((before, after)), or None if not found.",
+    "params": [
+      {
+        "name": "delimiter",
+        "type": "P",
+        "description": "Pattern to search for at its rightmost occurrence."
+      }
+    ],
+    "returns": "Option<(&str, &str)>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Separate a filename from its final extension.\n    let file = \"archive.tar.gz\";\n    if let Some((stem, ext)) = file.rsplit_once('.') {\n        println!(\"stem={stem}, ext={ext}\");\n    }\n}",
+      "output": "stem=archive.tar, ext=gz",
+      "caption": "Splitting at the last delimiter with rsplit_once"
+    },
+    "gotcha": "Unlike rsplit, rsplit_once still returns (before, after) in left-to-right order.",
+    "related": ["str-split-once", "str-rsplit"],
+    "keywords": ["rsplit_once", "extension", "last", "split"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.rsplit_once"
+  },
+  {
+    "id": "str-split-whitespace",
+    "name": "str::split_whitespace",
+    "signature": "pub fn split_whitespace(&self) -> SplitWhitespace<'_>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string by any run of Unicode whitespace, automatically skipping leading, trailing, and consecutive spaces.",
+    "params": [],
+    "returns": "SplitWhitespace<'_>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Text with irregular spaces, tabs, and newlines.\n    let messy = \"  rust   is\\tfast\\n \";\n    // Collect non-empty words separated by whitespace.\n    let words: Vec<&str> = messy.split_whitespace().collect();\n    println!(\"{words:?}\");\n}",
+      "output": "[\"rust\", \"is\", \"fast\"]",
+      "caption": "Splitting words regardless of extra whitespace"
+    },
+    "gotcha": "Unlike split(' '), split_whitespace collapses consecutive spaces and never produces empty strings.",
+    "related": ["str-split-ascii-whitespace", "str-split"],
+    "keywords": ["whitespace", "words", "tokenize", "spaces"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.split_whitespace"
+  },
+  {
+    "id": "str-split-ascii-whitespace",
+    "name": "str::split_ascii_whitespace",
+    "signature": "pub fn split_ascii_whitespace(&self) -> SplitAsciiWhitespace<'_>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string on ASCII whitespace (space, tab, newline, form feed, carriage return) for faster parsing of ASCII text.",
+    "params": [],
+    "returns": "SplitAsciiWhitespace<'_>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse space-separated numbers from an ASCII input line.\n    let line = \"10  20\\t30\";\n    let nums: Vec<i32> = line.split_ascii_whitespace()\n        .map(|s| s.parse().unwrap())\n        .collect();\n    println!(\"{nums:?}\");\n}",
+      "output": "[10, 20, 30]",
+      "caption": "Fast ASCII whitespace splitting"
+    },
+    "gotcha": "Non-ASCII Unicode whitespace like non-breaking space (U+00A0) is not treated as a separator by split_ascii_whitespace.",
+    "related": ["str-split-whitespace", "str-split"],
+    "keywords": ["ascii", "whitespace", "performance", "words"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.split_ascii_whitespace"
+  },
+  {
+    "id": "str-lines",
+    "name": "str::lines",
+    "signature": "pub fn lines(&self) -> Lines<'_>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns an iterator over the lines of a string, stripping both \\n and \\r\\n line endings.",
+    "params": [],
+    "returns": "Lines<'_>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Multi-line text with Unix and Windows line endings.\n    let text = \"first\\nsecond\\r\\nthird\\n\";\n    // Collect each line without its trailing newline.\n    let lines: Vec<&str> = text.lines().collect();\n    println!(\"{lines:?}\");\n}",
+      "output": "[\"first\", \"second\", \"third\"]",
+      "caption": "Iterating over lines of a string"
+    },
+    "gotcha": "A final trailing newline does not produce an extra empty string at the end, and lines() does not split on bare \\r.",
+    "related": ["str-split", "io-bufread-lines"],
+    "keywords": ["lines", "newline", "crlf", "lf"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.lines"
+  },
+  {
+    "id": "str-contains",
+    "name": "str::contains",
+    "signature": "pub fn contains<P>(&self, pat: P) -> bool",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the given pattern (substring, character, or predicate) matches anywhere inside the string slice.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern (&str, char, or closure) to search for."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if a sentence contains a word or character.\n    let msg = \"Rust is memory safe\";\n    let has_safe = msg.contains(\"safe\");\n    let has_digit = msg.contains(char::is_numeric);\n    println!(\"{has_safe} {has_digit}\");\n}",
+      "output": "true false",
+      "caption": "Checking substring and predicate matches"
+    },
+    "gotcha": "contains() is case-sensitive; convert with to_ascii_lowercase() or eq_ignore_ascii_case() if you need case-insensitive matching.",
+    "related": ["str-starts-with", "str-ends-with", "str-find"],
+    "keywords": ["contains", "substring", "search", "match"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.contains"
+  },
+  {
+    "id": "str-starts-with",
+    "name": "str::starts_with",
+    "signature": "pub fn starts_with<P>(&self, pat: P) -> bool",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the string slice begins with the given pattern (substring, character, or predicate).",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern to check at the beginning of the string."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check whether a URL uses HTTPS.\n    let url = \"https://rust-lang.org\";\n    let secure = url.starts_with(\"https://\");\n    // Print the result.\n    println!(\"secure: {secure}\");\n}",
+      "output": "secure: true",
+      "caption": "Checking a string prefix with starts_with"
+    },
+    "gotcha": "If you also want to remove the prefix when it matches, use strip_prefix instead of calling starts_with followed by slicing.",
+    "related": ["str-ends-with", "str-strip-prefix", "str-contains"],
+    "keywords": ["starts_with", "prefix", "begins"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.starts_with"
+  },
+  {
+    "id": "str-ends-with",
+    "name": "str::ends_with",
+    "signature": "pub fn ends_with<P>(&self, pat: P) -> bool",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns true if the string slice ends with the given pattern (substring, character, or predicate).",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern to check at the end of the string."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if a filename has a .rs extension.\n    let file = \"main.rs\";\n    let is_rust = file.ends_with(\".rs\");\n    // Print the boolean result.\n    println!(\"is_rust: {is_rust}\");\n}",
+      "output": "is_rust: true",
+      "caption": "Checking a string suffix with ends_with"
+    },
+    "gotcha": "If you want to remove the suffix when it matches, use strip_suffix rather than slicing manually.",
+    "related": ["str-starts-with", "str-strip-suffix"],
+    "keywords": ["ends_with", "suffix", "extension"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.ends_with"
+  },
+  {
+    "id": "str-strip-prefix",
+    "name": "str::strip_prefix",
+    "signature": "pub fn strip_prefix<P>(&self, prefix: P) -> Option<&str>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes a matching prefix once and returns Some(rest), or returns None if the string does not start with the prefix.",
+    "params": [
+      {
+        "name": "prefix",
+        "type": "P",
+        "description": "Prefix pattern to remove once from the start."
+      }
+    ],
+    "returns": "Option<&str>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Remove a known \"Bearer \" prefix from an auth header.\n    let header = \"Bearer secret123\";\n    let token = header.strip_prefix(\"Bearer \");\n    // Print the extracted token.\n    println!(\"{token:?}\");\n}",
+      "output": "Some(\"secret123\")",
+      "caption": "Safely removing a prefix with strip_prefix"
+    },
+    "gotcha": "Unlike trim_start_matches, strip_prefix removes the prefix at most once.",
+    "related": ["str-strip-suffix", "str-starts-with"],
+    "keywords": ["strip_prefix", "remove", "prefix", "option"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.strip_prefix"
+  },
+  {
+    "id": "str-strip-suffix",
+    "name": "str::strip_suffix",
+    "signature": "pub fn strip_suffix<P>(&self, suffix: P) -> Option<&str>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes a matching suffix once and returns Some(rest), or returns None if the string does not end with the suffix.",
+    "params": [
+      {
+        "name": "suffix",
+        "type": "P",
+        "description": "Suffix pattern to remove once from the end."
+      }
+    ],
+    "returns": "Option<&str>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Remove the .json extension if present.\n    let name = \"config.json\";\n    let stem = name.strip_suffix(\".json\").unwrap_or(name);\n    // Print the filename without extension.\n    println!(\"{stem}\");\n}",
+      "output": "config",
+      "caption": "Safely removing a suffix with strip_suffix"
+    },
+    "gotcha": "strip_suffix only removes the suffix once and returns None if the suffix is absent.",
+    "related": ["str-strip-prefix", "str-ends-with"],
+    "keywords": ["strip_suffix", "remove", "suffix", "extension"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.strip_suffix"
+  },
+  {
+    "id": "str-find",
+    "name": "str::find",
+    "signature": "pub fn find<P>(&self, pat: P) -> Option<usize>",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Searches from the start of the string for a pattern and returns Some(byte_index) of the first match, or None.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern (&str, char, or predicate) to locate."
+      }
+    ],
+    "returns": "Option<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Locate the '@' character in an email address.\n    let email = \"ada@example.com\";\n    let pos = email.find('@');\n    // Print the byte index where '@' starts.\n    println!(\"{pos:?}\");\n}",
+      "output": "Some(3)",
+      "caption": "Finding the byte index of a pattern"
+    },
+    "gotcha": "The returned index is a byte offset, not a character count; use it only for slicing at valid UTF-8 boundaries.",
+    "related": ["str-rfind", "str-contains", "str-char-indices"],
+    "keywords": ["find", "index", "search", "offset"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.find"
+  },
+  {
+    "id": "str-rfind",
+    "name": "str::rfind",
+    "signature": "pub fn rfind<P>(&self, pat: P) -> Option<usize>",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Searches from the end of the string backward for a pattern and returns Some(byte_index) of the last match, or None.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern (&str, char, or predicate) to locate from the end."
+      }
+    ],
+    "returns": "Option<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Find the last path separator in a file path.\n    let path = \"/usr/local/bin\";\n    let last_slash = path.rfind('/');\n    // Print the byte index of the final '/'.\n    println!(\"{last_slash:?}\");\n}",
+      "output": "Some(10)",
+      "caption": "Finding the last occurrence of a pattern"
+    },
+    "gotcha": "rfind still returns a byte index measured from the start of the string, even though it searches backward.",
+    "related": ["str-find", "str-rsplit-once"],
+    "keywords": ["rfind", "last", "index", "search"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.rfind"
+  },
+  {
+    "id": "str-replace",
+    "name": "str::replace",
+    "signature": "pub fn replace<'a, P>(&'a self, from: P, to: &str) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Replaces all non-overlapping matches of a pattern with another string slice and returns a newly allocated String.",
+    "params": [
+      {
+        "name": "from",
+        "type": "P",
+        "description": "Pattern (such as &str or char) to replace."
+      },
+      {
+        "name": "to",
+        "type": "&str",
+        "description": "Replacement string slice."
+      }
+    ],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Replace hyphens with underscores in an identifier.\n    let raw = \"hello-rust-world\";\n    let snake = raw.replace('-', \"_\");\n    // Print the newly allocated String.\n    println!(\"{snake}\");\n}",
+      "output": "hello_rust_world",
+      "caption": "Replacing all occurrences of a pattern"
+    },
+    "gotcha": "replace() always allocates a new String and does not mutate the original; use replacen() to limit the number of replacements.",
+    "related": ["str-replacen", "str-trim"],
+    "keywords": ["replace", "substitute", "string"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.replace"
+  },
+  {
+    "id": "str-replacen",
+    "name": "str::replacen",
+    "signature": "pub fn replacen<'a, P>(&'a self, pat: P, to: &str, count: usize) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Replaces up to count non-overlapping matches of a pattern with another string slice, returning a new String.",
+    "params": [
+      {
+        "name": "pat",
+        "type": "P",
+        "description": "Pattern (&str or char) to search for."
+      },
+      {
+        "name": "to",
+        "type": "&str",
+        "description": "Replacement string slice."
+      },
+      {
+        "name": "count",
+        "type": "usize",
+        "description": "Maximum number of matches to replace."
+      }
+    ],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Replace only the first two occurrences of \"ha\".\n    let text = \"ha ha ha\";\n    let updated = text.replacen(\"ha\", \"ho\", 2);\n    // The third \"ha\" remains unchanged.\n    println!(\"{updated}\");\n}",
+      "output": "ho ho ha",
+      "caption": "Limiting replacements with str::replacen"
+    },
+    "gotcha": "Passing count = 0 returns a copy of the original string with no replacements made.",
+    "related": ["str-replace"],
+    "keywords": ["replacen", "limit", "substitute", "count"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.replacen"
+  },
+  {
+    "id": "str-to-lowercase",
+    "name": "str::to_lowercase",
+    "signature": "pub fn to_lowercase(&self) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a new String converted to full Unicode lowercase according to Unicode case-mapping rules.",
+    "params": [],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert mixed-case text including non-ASCII letters.\n    let title = \"Rust & ÜBER\";\n    let lower = title.to_lowercase();\n    // Print the lowercased String.\n    println!(\"{lower}\");\n}",
+      "output": "rust & über",
+      "caption": "Unicode-aware lowercasing with to_lowercase"
+    },
+    "gotcha": "Unicode case conversion can change string length; if you only need ASCII, to_ascii_lowercase() is faster.",
+    "related": ["str-to-uppercase", "str-to-ascii-lowercase"],
+    "keywords": ["lowercase", "unicode", "case", "string"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.to_lowercase"
+  },
+  {
+    "id": "str-to-uppercase",
+    "name": "str::to_uppercase",
+    "signature": "pub fn to_uppercase(&self) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a new String converted to full Unicode uppercase, handling multi-character expansions like 'ß' -> 'SS'.",
+    "params": [],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert a German word containing 'ß' to uppercase.\n    let word = \"straße\";\n    let upper = word.to_uppercase();\n    // 'ß' expands to \"SS\" under Unicode uppercase rules.\n    println!(\"{upper}\");\n}",
+      "output": "STRASSE",
+      "caption": "Unicode-aware uppercasing with to_uppercase"
+    },
+    "gotcha": "Because 'ß' expands to 'SS', to_uppercase() may return a String with more bytes than the input.",
+    "related": ["str-to-lowercase", "str-to-ascii-uppercase"],
+    "keywords": ["uppercase", "unicode", "case", "string"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.to_uppercase"
+  },
+  {
+    "id": "str-to-ascii-lowercase",
+    "name": "str::to_ascii_lowercase",
+    "signature": "pub fn to_ascii_lowercase(&self) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a new String with only ASCII letters A-Z converted to lowercase, leaving all non-ASCII characters untouched.",
+    "params": [],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Normalize an HTTP header name using ASCII-only rules.\n    let header = \"Content-Type\";\n    let lower = header.to_ascii_lowercase();\n    // Print the normalized ASCII string.\n    println!(\"{lower}\");\n}",
+      "output": "content-type",
+      "caption": "Fast ASCII lowercasing for protocol strings"
+    },
+    "gotcha": "Non-ASCII uppercase letters such as 'É' or 'Ü' are not changed by to_ascii_lowercase().",
+    "related": ["str-to-lowercase", "str-to-ascii-uppercase"],
+    "keywords": ["ascii", "lowercase", "fast", "case"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.to_ascii_lowercase"
+  },
+  {
+    "id": "str-to-ascii-uppercase",
+    "name": "str::to_ascii_uppercase",
+    "signature": "pub fn to_ascii_uppercase(&self) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a new String with only ASCII letters a-z converted to uppercase, leaving non-ASCII characters unchanged.",
+    "params": [],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert an ASCII command keyword to uppercase.\n    let cmd = \"get\";\n    let upper = cmd.to_ascii_uppercase();\n    // Print the uppercase command.\n    println!(\"{upper}\");\n}",
+      "output": "GET",
+      "caption": "Fast ASCII uppercasing with to_ascii_uppercase"
+    },
+    "gotcha": "Use to_uppercase() instead if you need case conversion for non-ASCII scripts.",
+    "related": ["str-to-uppercase", "str-to-ascii-lowercase"],
+    "keywords": ["ascii", "uppercase", "fast", "case"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.to_ascii_uppercase"
+  },
+  {
+    "id": "str-repeat",
+    "name": "str::repeat",
+    "signature": "pub fn repeat(&self, n: usize) -> String",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Creates a new String by repeating the string slice n times consecutively.",
+    "params": [
+      {
+        "name": "n",
+        "type": "usize",
+        "description": "Number of times to repeat the string slice."
+      }
+    ],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Build a divider line by repeating a dash.\n    let divider = \"-\".repeat(5);\n    // Repeat a short pattern three times.\n    let echo = \"ha\".repeat(3);\n    println!(\"{divider} {echo}\");\n}",
+      "output": "----- hahaha",
+      "caption": "Repeating strings with str::repeat"
+    },
+    "gotcha": "repeat() panics if the resulting byte length overflows usize or memory allocation fails.",
+    "related": ["macro-vec"],
+    "keywords": ["repeat", "multiply", "duplicate", "string"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.repeat"
+  },
+  {
+    "id": "str-parse",
+    "name": "str::parse",
+    "signature": "pub fn parse<F: FromStr>(&self) -> Result<F, F::Err>",
+    "module": "str",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Parses a string slice into another type that implements FromStr (such as i32, f64, bool, or IpAddr), returning a Result.",
+    "params": [],
+    "returns": "Result<F, F::Err>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Parse a numeric string using turbofish type annotation.\n    let raw = \"42\";\n    let num = raw.parse::<i32>().unwrap();\n    // Use the parsed integer in arithmetic.\n    println!(\"{}\", num + 8);\n}",
+      "output": "50",
+      "caption": "Parsing a string into a number with str::parse"
+    },
+    "gotcha": "parse() fails on leading or trailing whitespace (including '\\n'), so call .trim() first when parsing user input.",
+    "related": ["str-trim", "io-stdin-read-line"],
+    "keywords": ["parse", "convert", "fromstr", "integer", "float"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.parse"
+  },
+  {
+    "id": "str-as-bytes",
+    "name": "str::as_bytes",
+    "signature": "pub const fn as_bytes(&self) -> &[u8]",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Converts a string slice into a borrowed byte slice &[u8] in constant time with zero copying.",
+    "params": [],
+    "returns": "&[u8]",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Borrow the underlying UTF-8 bytes of a string.\n    let s = \"Hi!\";\n    let bytes = s.as_bytes();\n    // Print the byte slice directly.\n    println!(\"{bytes:?}\");\n}",
+      "output": "[72, 105, 33]",
+      "caption": "Zero-copy conversion from &str to &[u8]"
+    },
+    "gotcha": "as_bytes() is a zero-cost view; use String::into_bytes() if you need an owned Vec<u8> without copying.",
+    "related": ["str-bytes", "string-into-bytes"],
+    "keywords": ["as_bytes", "bytes", "slice", "utf8", "zero copy"],
+    "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.as_bytes"
+  },
+  {
+    "id": "string-new",
+    "name": "String::new",
+    "signature": "pub const fn new() -> String",
+    "module": "String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Creates a new empty owned String without allocating any heap memory until characters are pushed into it.",
+    "params": [],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create an empty String with zero initial heap allocation.\n    let mut s = String::new();\n    // Append text to it.\n    s.push_str(\"hello\");\n    println!(\"{s} (len={})\", s.len());\n}",
+      "output": "hello (len=5)",
+      "caption": "Creating an empty String with String::new"
+    },
+    "gotcha": "If you know roughly how many bytes you will append, use String::with_capacity() to avoid reallocations.",
+    "related": ["string-with-capacity", "string-from", "string-push-str"],
+    "keywords": ["new", "empty", "string", "allocate"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.new"
+  },
+  {
+    "id": "string-with-capacity",
+    "name": "String::with_capacity",
+    "signature": "pub fn with_capacity(capacity: usize) -> String",
+    "module": "String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Creates a new empty String pre-allocated with space for at least capacity bytes to reduce reallocations.",
+    "params": [
+      {
+        "name": "capacity",
+        "type": "usize",
+        "description": "Minimum number of bytes to pre-allocate on the heap."
+      }
+    ],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Pre-allocate 16 bytes for a String.\n    let mut buf = String::with_capacity(16);\n    // Push text without triggering a reallocation.\n    buf.push_str(\"rust\");\n    println!(\"len={}, cap={}\", buf.len(), buf.capacity());\n}",
+      "output": "len=4, cap=16",
+      "caption": "Pre-allocating String capacity"
+    },
+    "gotcha": "with_capacity sets capacity(), not len(); the String still starts empty with len() == 0.",
+    "related": ["string-new", "vec-with-capacity"],
+    "keywords": ["capacity", "preallocate", "performance", "string"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.with_capacity"
+  },
+  {
+    "id": "string-from",
+    "name": "String::from",
+    "signature": "fn from(s: &str) -> String",
+    "module": "String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Allocates a new owned String by copying the contents of a borrowed string slice &str.",
+    "params": [
+      {
+        "name": "s",
+        "type": "&str",
+        "description": "String slice to copy into a new owned String."
+      }
+    ],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Convert a string literal (&str) into an owned String.\n    let mut greeting = String::from(\"Hello\");\n    // Mutate the owned String.\n    greeting.push_str(\", world!\");\n    println!(\"{greeting}\");\n}",
+      "output": "Hello, world!",
+      "caption": "Creating an owned String from a string literal"
+    },
+    "gotcha": "String::from(\"abc\") and \"abc\".to_string() do the same thing; String::from is often clearer when converting from &str.",
+    "related": ["string-new", "string-push-str"],
+    "keywords": ["from", "convert", "owned", "str", "to_string"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#impl-From%3C%26str%3E-for-String"
+  },
+  {
+    "id": "string-push",
+    "name": "String::push",
+    "signature": "pub fn push(&mut self, ch: char)",
+    "module": "String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a single Unicode char to the end of a mutable String, encoding it as UTF-8.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "char",
+        "description": "Single character to append to the end of the String."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Start with a mutable String.\n    let mut s = String::from(\"Rus\");\n    // Append a single character.\n    s.push('t');\n    println!(\"{s}\");\n}",
+      "output": "Rust",
+      "caption": "Appending a single char with String::push"
+    },
+    "gotcha": "push() only accepts a single char ('t'); use push_str() to append a string slice (\"t\").",
+    "related": ["string-push-str", "string-pop"],
+    "keywords": ["push", "append", "char", "mutate"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.push"
+  },
+  {
+    "id": "string-push-str",
+    "name": "String::push_str",
+    "signature": "pub fn push_str(&mut self, string: &str)",
+    "module": "String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a string slice onto the end of a mutable String in place.",
+    "params": [
+      {
+        "name": "string",
+        "type": "&str",
+        "description": "String slice to append to the end."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a mutable String.\n    let mut msg = String::from(\"Hello\");\n    // Append another slice without taking ownership of it.\n    let suffix = \", Rust!\";\n    msg.push_str(suffix);\n    println!(\"{msg}\");\n}",
+      "output": "Hello, Rust!",
+      "caption": "Appending a &str with String::push_str"
+    },
+    "gotcha": "push_str borrows its argument (&str), so you can still use the appended slice afterward.",
+    "related": ["string-push", "string-insert-str"],
+    "keywords": ["push_str", "append", "concat", "string"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.push_str"
+  },
+  {
+    "id": "string-pop",
+    "name": "String::pop",
+    "signature": "pub fn pop(&mut self) -> Option<char>",
+    "module": "String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes the last Unicode char from a String and returns Some(ch), or returns None if the String is empty.",
+    "params": [],
+    "returns": "Option<char>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Remove the trailing punctuation from a String.\n    let mut s = String::from(\"hi!\");\n    let last = s.pop();\n    // Print both the popped char and remaining String.\n    println!(\"popped={last:?}, rest={s}\");\n}",
+      "output": "popped=Some('!'), rest=hi",
+      "caption": "Popping the last character from a String"
+    },
+    "gotcha": "pop() removes one full UTF-8 character, even if that character is 2 to 4 bytes long.",
+    "related": ["string-push", "string-truncate"],
+    "keywords": ["pop", "remove", "last", "char"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.pop"
+  },
+  {
+    "id": "string-insert-str",
+    "name": "String::insert_str",
+    "signature": "pub fn insert_str(&mut self, idx: usize, string: &str)",
+    "module": "String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Inserts a string slice into a mutable String at a given UTF-8 byte index, shifting later bytes to the right.",
+    "params": [
+      {
+        "name": "idx",
+        "type": "usize",
+        "description": "UTF-8 byte boundary index at which to insert the slice."
+      },
+      {
+        "name": "string",
+        "type": "&str",
+        "description": "String slice to insert."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Insert a word in the middle of an existing String.\n    let mut s = String::from(\"hello world\");\n    // Byte index 6 is right before \"world\".\n    s.insert_str(6, \"fast \");\n    println!(\"{s}\");\n}",
+      "output": "hello fast world",
+      "caption": "Inserting text at a byte index"
+    },
+    "gotcha": "Panics if idx is out of bounds or does not fall on a valid UTF-8 character boundary.",
+    "related": ["string-push-str", "string-truncate"],
+    "keywords": ["insert_str", "insert", "splice", "index"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.insert_str"
+  },
+  {
+    "id": "string-truncate",
+    "name": "String::truncate",
+    "signature": "pub fn truncate(&mut self, new_len: usize)",
+    "module": "String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Shortens a String in place to the specified byte length, doing nothing if new_len is greater than or equal to current length.",
+    "params": [
+      {
+        "name": "new_len",
+        "type": "usize",
+        "description": "Target byte length, which must be on a UTF-8 char boundary if less than len()."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Shorten a String to its first 5 bytes.\n    let mut s = String::from(\"hello world\");\n    s.truncate(5);\n    // Print the truncated String.\n    println!(\"{s}\");\n}",
+      "output": "hello",
+      "caption": "Shortening a String in place with truncate"
+    },
+    "gotcha": "truncate() panics if new_len lands inside a multi-byte UTF-8 character, and it does not free allocated capacity.",
+    "related": ["string-clear", "string-pop"],
+    "keywords": ["truncate", "shorten", "cut", "length"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.truncate"
+  },
+  {
+    "id": "string-clear",
+    "name": "String::clear",
+    "signature": "pub fn clear(&mut self)",
+    "module": "String",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes all contents from a String, setting its length to zero while keeping its allocated capacity for reuse.",
+    "params": [],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a String and clear it for reuse.\n    let mut line = String::from(\"old data\");\n    line.clear();\n    // Length is 0, but capacity is preserved.\n    println!(\"empty={}, cap>0={}\", line.is_empty(), line.capacity() > 0);\n}",
+      "output": "empty=true, cap>0=true",
+      "caption": "Clearing a String while keeping its buffer"
+    },
+    "gotcha": "Call clear() before reusing a String buffer in a loop with stdin().read_line(), because read_line appends rather than overwriting.",
+    "related": ["string-truncate", "io-stdin-read-line"],
+    "keywords": ["clear", "reset", "reuse", "buffer"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.clear"
+  },
+  {
+    "id": "string-retain",
+    "name": "String::retain",
+    "signature": "pub fn retain<F>(&mut self, f: F) where F: FnMut(char) -> bool",
+    "module": "String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Keeps only the characters for which the predicate closure returns true, removing all others in place.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnMut(char) -> bool",
+        "description": "Predicate called for each char; returning false removes that char."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Keep only digits from a formatted phone number.\n    let mut phone = String::from(\"(555) 123-4567\");\n    phone.retain(|c| c.is_ascii_digit());\n    // Print the filtered digits.\n    println!(\"{phone}\");\n}",
+      "output": "5551234567",
+      "caption": "Filtering characters in place with String::retain"
+    },
+    "gotcha": "retain() preserves the relative order of kept characters and modifies the String in place without allocating.",
+    "related": ["vec-retain", "str-chars"],
+    "keywords": ["retain", "filter", "in-place", "chars"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.retain"
+  },
+  {
+    "id": "string-into-bytes",
+    "name": "String::into_bytes",
+    "signature": "pub fn into_bytes(self) -> Vec<u8>",
+    "module": "String",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Consumes an owned String and returns its underlying Vec<u8> byte buffer without copying or reallocating.",
+    "params": [],
+    "returns": "Vec<u8>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Consume a String into its underlying byte vector.\n    let s = String::from(\"OK\");\n    let bytes = s.into_bytes();\n    // Print the owned Vec<u8>.\n    println!(\"{bytes:?}\");\n}",
+      "output": "[79, 75]",
+      "caption": "Converting an owned String to Vec<u8>"
+    },
+    "gotcha": "into_bytes() moves the String so it can no longer be used; use as_bytes() if you only need a temporary &[u8] borrow.",
+    "related": ["str-as-bytes", "str-bytes"],
+    "keywords": ["into_bytes", "vec", "bytes", "ownership", "zero copy"],
+    "docUrl": "https://doc.rust-lang.org/std/string/struct.String.html#method.into_bytes"
+  }
+]

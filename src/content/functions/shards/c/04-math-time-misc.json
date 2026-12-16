@@ -1,0 +1,1251 @@
+[
+  {
+    "id": "fabs",
+    "name": "fabs",
+    "signature": "double fabs(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the absolute (non-negative) value of a floating-point number.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value whose magnitude to compute."
+      }
+    ],
+    "returns": "The non-negative magnitude |arg| as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the absolute difference between two measurements.\ndouble diff = 2.5 - 6.0;\ndouble mag = fabs(diff);\n// Print the positive magnitude.\nprintf(\"mag=%.1f\\n\", mag);",
+      "output": "mag=3.5"
+    },
+    "gotcha": "Do not use abs() on floats or doubles—abs() truncates to int! Always use fabs() for floating-point values.",
+    "related": ["abs", "fmax", "fmin"],
+    "keywords": ["absolute", "float", "double", "magnitude"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/fabs"
+  },
+  {
+    "id": "fmod",
+    "name": "fmod",
+    "signature": "double fmod(double x, double y)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the floating-point remainder of x / y with the same sign as the dividend x.",
+    "params": [
+      {
+        "name": "x",
+        "type": "double",
+        "description": "Floating-point dividend."
+      },
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Floating-point divisor (must not be 0)."
+      }
+    ],
+    "returns": "The remainder x - trunc(x / y) * y as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Wrap an angle of 390.5 degrees into [0, 360).\ndouble angle = fmod(390.5, 360.0);\n// Print the wrapped angle.\nprintf(\"angle=%.1f\\n\", angle);",
+      "output": "angle=30.5"
+    },
+    "gotcha": "The % operator only works on integers in C; use fmod() for floating-point remainders.",
+    "related": ["remainder", "trunc", "div"],
+    "keywords": ["modulo", "remainder", "float", "wrap"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/fmod"
+  },
+  {
+    "id": "remainder",
+    "name": "remainder",
+    "signature": "double remainder(double x, double y)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "advanced",
+    "summary": "Computes the IEEE-754 floating-point remainder of x / y using round-to-nearest integer quotient.",
+    "params": [
+      {
+        "name": "x",
+        "type": "double",
+        "description": "Floating-point dividend."
+      },
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Floating-point divisor."
+      }
+    ],
+    "returns": "The signed remainder in the range [-|y|/2, +|y|/2].",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the IEEE remainder of 5.1 divided by 3.0.\ndouble r = remainder(5.1, 3.0);\n// Since 5.1 is closer to 2*3.0=6.0, remainder is -0.9.\nprintf(\"r=%.1f\\n\", r);",
+      "output": "r=-0.9"
+    },
+    "gotcha": "Unlike fmod, remainder can return negative values for positive inputs because it rounds the quotient to nearest.",
+    "related": ["fmod", "round"],
+    "keywords": ["ieee", "remainder", "modulo", "float"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/remainder"
+  },
+  {
+    "id": "fma",
+    "name": "fma",
+    "signature": "double fma(double x, double y, double z)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "advanced",
+    "summary": "Computes (x * y) + z with a single final rounding step for higher precision and hardware FMA speed.",
+    "params": [
+      {
+        "name": "x",
+        "type": "double",
+        "description": "First multiplicand."
+      },
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Second multiplicand."
+      },
+      {
+        "name": "z",
+        "type": "double",
+        "description": "Addend added to the exact product x * y."
+      }
+    ],
+    "returns": "The fused multiply-add result (x * y) + z as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute 2.5 * 4.0 + 1.5 with fused multiply-add.\ndouble res = fma(2.5, 4.0, 1.5);\n// Print the result.\nprintf(\"res=%.1f\\n\", res);",
+      "output": "res=11.5"
+    },
+    "gotcha": "fma avoids intermediate rounding error in x * y, which is critical in dot products and polynomial evaluation.",
+    "related": ["pow", "sqrt"],
+    "keywords": ["fused multiply add", "precision", "dot product"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/fma"
+  },
+  {
+    "id": "fmax",
+    "name": "fmax",
+    "signature": "double fmax(double x, double y)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the larger of two floating-point numbers, treating NaN as missing data if the other is valid.",
+    "params": [
+      {
+        "name": "x",
+        "type": "double",
+        "description": "First floating-point value."
+      },
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Second floating-point value."
+      }
+    ],
+    "returns": "The greater of x and y (or the non-NaN argument if one is NaN).",
+    "example": {
+      "lang": "c",
+      "code": "// Find the maximum of two sensor readings.\ndouble a = 18.4, b = 22.7;\ndouble peak = fmax(a, b);\n// Print the higher reading.\nprintf(\"peak=%.1f\\n\", peak);",
+      "output": "peak=22.7"
+    },
+    "gotcha": "Unlike `(a > b) ? a : b`, fmax evaluates each argument only once and handles NaN cleanly.",
+    "related": ["fmin", "fabs"],
+    "keywords": ["max", "maximum", "larger", "float"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/fmax"
+  },
+  {
+    "id": "fmin",
+    "name": "fmin",
+    "signature": "double fmin(double x, double y)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the smaller of two floating-point numbers, ignoring NaN if the other argument is a valid number.",
+    "params": [
+      {
+        "name": "x",
+        "type": "double",
+        "description": "First floating-point value."
+      },
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Second floating-point value."
+      }
+    ],
+    "returns": "The smaller of x and y (or the non-NaN argument if one is NaN).",
+    "example": {
+      "lang": "c",
+      "code": "// Clamp a value below an upper limit of 10.0.\ndouble raw = 14.2;\ndouble clamped = fmin(raw, 10.0);\n// Print the clamped value.\nprintf(\"clamped=%.1f\\n\", clamped);",
+      "output": "clamped=10.0"
+    },
+    "gotcha": "Pair fmax and fmin (`fmax(lo, fmin(x, hi))`) to clamp a floating-point value into [lo, hi].",
+    "related": ["fmax", "fabs"],
+    "keywords": ["min", "minimum", "smaller", "clamp"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/fmin"
+  },
+  {
+    "id": "exp",
+    "name": "exp",
+    "signature": "double exp(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the natural exponential e raised to the power of arg (e^arg).",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Exponent applied to Euler's number e (~2.71828)."
+      }
+    ],
+    "returns": "e^arg as a double (or HUGE_VAL with ERANGE on overflow).",
+    "example": {
+      "lang": "c",
+      "code": "// Compute e^1.0 (Euler's number e).\ndouble e = exp(1.0);\n// Print e rounded to 4 decimal places.\nprintf(\"e=%.4f\\n\", e);",
+      "output": "e=2.7183"
+    },
+    "gotcha": "For arg near 0, expm1(arg) is much more accurate than `exp(arg) - 1.0`.",
+    "related": ["exp2", "log", "pow"],
+    "keywords": ["exponential", "euler", "power", "math"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/exp"
+  },
+  {
+    "id": "exp2",
+    "name": "exp2",
+    "signature": "double exp2(double n)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes 2 raised to the floating-point power n (2^n).",
+    "params": [
+      {
+        "name": "n",
+        "type": "double",
+        "description": "Exponent for base 2."
+      }
+    ],
+    "returns": "2^n as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute 2^10 using exp2.\ndouble kb = exp2(10.0);\n// Print the result.\nprintf(\"2^10=%.0f\\n\", kb);",
+      "output": "2^10=1024"
+    },
+    "gotcha": "exp2 is exact for integer exponents within double's range and faster/more accurate than pow(2.0, n).",
+    "related": ["exp", "log2", "pow"],
+    "keywords": ["power of 2", "binary", "exponential"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/exp2"
+  },
+  {
+    "id": "log",
+    "name": "log",
+    "signature": "double log(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the natural logarithm (base e) of a positive floating-point number.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Positive floating-point argument (> 0)."
+      }
+    ],
+    "returns": "The natural logarithm ln(arg) as a double, or NaN for negative inputs.",
+    "example": {
+      "lang": "c",
+      "code": "// Verify that ln(e) equals 1.\ndouble x = exp(1.0);\ndouble y = log(x);\n// Print the natural log.\nprintf(\"ln(e)=%.1f\\n\", y);",
+      "output": "ln(e)=1.0"
+    },
+    "gotcha": "In C, `log()` is base-e (natural log), NOT base-10; use `log10()` for base-10.",
+    "related": ["log10", "log2", "exp"],
+    "keywords": ["logarithm", "ln", "natural log", "math"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/log"
+  },
+  {
+    "id": "log10",
+    "name": "log10",
+    "signature": "double log10(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the common (base-10) logarithm of a positive floating-point number.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Positive floating-point value (> 0)."
+      }
+    ],
+    "returns": "The base-10 logarithm of arg as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute log base 10 of 1000.\ndouble p = log10(1000.0);\n// Print the exponent.\nprintf(\"log10(1000)=%.1f\\n\", p);",
+      "output": "log10(1000)=3.0"
+    },
+    "gotcha": "Passing 0.0 returns -HUGE_VAL (negative infinity) and sets a pole error.",
+    "related": ["log", "log2", "pow"],
+    "keywords": ["logarithm", "base 10", "decibel", "digits"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/log10"
+  },
+  {
+    "id": "log2",
+    "name": "log2",
+    "signature": "double log2(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the binary (base-2) logarithm of a positive floating-point number.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Positive floating-point value (> 0)."
+      }
+    ],
+    "returns": "The base-2 logarithm of arg as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Find how many bits are needed to represent 256 values.\ndouble bits = log2(256.0);\n// Print the base-2 logarithm.\nprintf(\"log2(256)=%.0f\\n\", bits);",
+      "output": "log2(256)=8"
+    },
+    "gotcha": "Passing a negative number triggers a domain error (EDOM) and returns NaN.",
+    "related": ["exp2", "log", "log10"],
+    "keywords": ["logarithm", "base 2", "bits", "entropy"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/log2"
+  },
+  {
+    "id": "pow",
+    "name": "pow",
+    "signature": "double pow(double base, double exponent)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Raises base to the given exponent (base^exponent) for floating-point numbers.",
+    "params": [
+      {
+        "name": "base",
+        "type": "double",
+        "description": "Base value."
+      },
+      {
+        "name": "exponent",
+        "type": "double",
+        "description": "Power to raise base to."
+      }
+    ],
+    "returns": "base^exponent as a double, or NaN on domain error (e.g. negative base with fractional exponent).",
+    "example": {
+      "lang": "c",
+      "code": "// Compute 3 raised to the 4th power.\ndouble res = pow(3.0, 4.0);\n// Print the result.\nprintf(\"3^4=%.0f\\n\", res);",
+      "output": "3^4=81"
+    },
+    "gotcha": "Remember that `^` in C is bitwise XOR, not exponentiation; use `x * x` for squaring and `pow()` for general powers.",
+    "related": ["sqrt", "cbrt", "exp", "exp2"],
+    "keywords": ["power", "exponent", "raise", "math"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/pow"
+  },
+  {
+    "id": "sqrt",
+    "name": "sqrt",
+    "signature": "double sqrt(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the non-negative square root of a floating-point number.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Non-negative floating-point number (>= 0)."
+      }
+    ],
+    "returns": "The square root of arg as a double, or NaN if arg < 0.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the square root of 144.\ndouble root = sqrt(144.0);\n// Print the square root.\nprintf(\"sqrt(144)=%.1f\\n\", root);",
+      "output": "sqrt(144)=12.0"
+    },
+    "gotcha": "On Linux/GCC, linking a file that calls <math.h> functions often requires the `-lm` linker flag.",
+    "related": ["cbrt", "hypot", "pow"],
+    "keywords": ["square root", "math", "geometry"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/sqrt"
+  },
+  {
+    "id": "cbrt",
+    "name": "cbrt",
+    "signature": "double cbrt(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the real cube root of any floating-point number, including negative values.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value (may be positive, zero, or negative)."
+      }
+    ],
+    "returns": "The real cube root arg^(1/3) as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the cube root of -27.\ndouble r = cbrt(-27.0);\n// Print the negative real cube root.\nprintf(\"cbrt(-27)=%.1f\\n\", r);",
+      "output": "cbrt(-27)=-3.0"
+    },
+    "gotcha": "Unlike `pow(-27.0, 1.0/3.0)` which returns NaN, `cbrt(-27.0)` cleanly returns `-3.0`.",
+    "related": ["sqrt", "pow"],
+    "keywords": ["cube root", "root", "math"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/cbrt"
+  },
+  {
+    "id": "hypot",
+    "name": "hypot",
+    "signature": "double hypot(double x, double y)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the Euclidean hypotenuse sqrt(x^2 + y^2) without intermediate overflow or underflow.",
+    "params": [
+      {
+        "name": "x",
+        "type": "double",
+        "description": "First leg of the right triangle."
+      },
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Second leg of the right triangle."
+      }
+    ],
+    "returns": "The distance sqrt(x^2 + y^2) as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the hypotenuse of a 3-4-5 right triangle.\ndouble h = hypot(3.0, 4.0);\n// Print the hypotenuse length.\nprintf(\"hypot=%.1f\\n\", h);",
+      "output": "hypot=5.0"
+    },
+    "gotcha": "Prefer hypot(x, y) over sqrt(x*x + y*y) because x*x can overflow double even when the final hypotenuse fits.",
+    "related": ["sqrt", "atan2", "pow"],
+    "keywords": ["hypotenuse", "distance", "pythagoras", "vector"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/hypot"
+  },
+  {
+    "id": "sin",
+    "name": "sin",
+    "signature": "double sin(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the sine of an angle given in radians.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The sine of arg in the range [-1.0, 1.0].",
+    "example": {
+      "lang": "c",
+      "code": "// Compute sin(pi / 2) in radians.\ndouble half_pi = 1.57079632679;\ndouble s = sin(half_pi);\n// Print the sine value.\nprintf(\"sin(pi/2)=%.2f\\n\", s);",
+      "output": "sin(pi/2)=1.00"
+    },
+    "gotcha": "C trigonometry functions expect radians, not degrees; multiply degrees by (pi / 180.0) first.",
+    "related": ["cos", "tan", "asin"],
+    "keywords": ["sine", "trigonometry", "radians", "wave"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/sin"
+  },
+  {
+    "id": "cos",
+    "name": "cos",
+    "signature": "double cos(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the cosine of an angle given in radians.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The cosine of arg in the range [-1.0, 1.0].",
+    "example": {
+      "lang": "c",
+      "code": "// Compute cos(0.0) in radians.\ndouble c = cos(0.0);\n// Print the cosine value.\nprintf(\"cos(0)=%.1f\\n\", c);",
+      "output": "cos(0)=1.0"
+    },
+    "gotcha": "Remember to pass radians rather than degrees.",
+    "related": ["sin", "tan", "acos"],
+    "keywords": ["cosine", "trigonometry", "radians", "angle"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/cos"
+  },
+  {
+    "id": "tan",
+    "name": "tan",
+    "signature": "double tan(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the tangent (sin / cos) of an angle given in radians.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Angle in radians."
+      }
+    ],
+    "returns": "The tangent of arg as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute tan(pi / 4), which is 1.0.\ndouble quarter_pi = 0.78539816339;\ndouble t = tan(quarter_pi);\n// Print the tangent value.\nprintf(\"tan(pi/4)=%.2f\\n\", t);",
+      "output": "tan(pi/4)=1.00"
+    },
+    "gotcha": "Near odd multiples of pi/2, tan grows very large because cos approaches 0.",
+    "related": ["sin", "cos", "atan", "atan2"],
+    "keywords": ["tangent", "trigonometry", "radians", "slope"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/tan"
+  },
+  {
+    "id": "asin",
+    "name": "asin",
+    "signature": "double asin(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the principal arc sine (inverse sine) of arg, returning an angle in radians.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Value in the range [-1.0, 1.0]."
+      }
+    ],
+    "returns": "Angle in radians in [-pi/2, +pi/2], or NaN if |arg| > 1.0.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute asin(1.0), which equals pi/2.\ndouble rad = asin(1.0);\n// Print the angle in radians.\nprintf(\"asin(1)=%.4f\\n\", rad);",
+      "output": "asin(1)=1.5708"
+    },
+    "gotcha": "Floating-point rounding can sometimes yield 1.0000000000000002; clamp to [-1, 1] before calling asin.",
+    "related": ["sin", "acos", "atan"],
+    "keywords": ["arcsine", "inverse", "trigonometry", "radians"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/asin"
+  },
+  {
+    "id": "acos",
+    "name": "acos",
+    "signature": "double acos(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the principal arc cosine (inverse cosine) of arg, returning an angle in radians.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Value in the range [-1.0, 1.0]."
+      }
+    ],
+    "returns": "Angle in radians in [0, pi], or NaN if |arg| > 1.0.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute acos(-1.0), which equals pi.\ndouble pi = acos(-1.0);\n// Print pi to 4 decimal places.\nprintf(\"pi=%.4f\\n\", pi);",
+      "output": "pi=3.1416"
+    },
+    "gotcha": "Clamp dot-product inputs to [-1.0, 1.0] before passing to acos to avoid NaN from tiny rounding errors.",
+    "related": ["cos", "asin", "atan"],
+    "keywords": ["arccosine", "inverse", "angle", "pi"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/acos"
+  },
+  {
+    "id": "atan",
+    "name": "atan",
+    "signature": "double atan(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the principal arc tangent (inverse tangent) of a slope, returning radians in [-pi/2, pi/2].",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Tangent value (y / x slope)."
+      }
+    ],
+    "returns": "Angle in radians in [-pi/2, +pi/2].",
+    "example": {
+      "lang": "c",
+      "code": "// Compute atan(1.0), which equals pi/4.\ndouble rad = atan(1.0);\n// Print the angle in radians.\nprintf(\"atan(1)=%.4f\\n\", rad);",
+      "output": "atan(1)=0.7854"
+    },
+    "gotcha": "atan loses quadrant information for negative x; use atan2(y, x) when converting 2D coordinates to an angle.",
+    "related": ["atan2", "tan", "asin", "acos"],
+    "keywords": ["arctangent", "inverse", "slope", "radians"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/atan"
+  },
+  {
+    "id": "atan2",
+    "name": "atan2",
+    "signature": "double atan2(double y, double x)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the full-circle angle in radians from the positive x-axis to the point (x, y) across all four quadrants.",
+    "params": [
+      {
+        "name": "y",
+        "type": "double",
+        "description": "Vertical (y) coordinate."
+      },
+      {
+        "name": "x",
+        "type": "double",
+        "description": "Horizontal (x) coordinate."
+      }
+    ],
+    "returns": "Angle in radians in [-pi, +pi].",
+    "example": {
+      "lang": "c",
+      "code": "// Find the angle to point (x=0, y=5) straight up.\ndouble angle = atan2(5.0, 0.0);\n// Print the angle in radians (pi/2).\nprintf(\"angle=%.4f\\n\", angle);",
+      "output": "angle=1.5708"
+    },
+    "gotcha": "Notice the parameter order is (y, x), NOT (x, y)! atan2 handles x == 0 safely without dividing by zero.",
+    "related": ["atan", "hypot", "sin", "cos"],
+    "keywords": ["angle", "polar", "quadrant", "2d"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/atan2"
+  },
+  {
+    "id": "ceil",
+    "name": "ceil",
+    "signature": "double ceil(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a floating-point number upward to the smallest integer value not less than arg.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value to round up."
+      }
+    ],
+    "returns": "The smallest integer >= arg as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Round 2.1 up to 3.0 and -2.1 up to -2.0.\nprintf(\"ceil(2.1)=%.1f\\n\", ceil(2.1));\n// Negative numbers round toward zero (upward).\nprintf(\"ceil(-2.1)=%.1f\\n\", ceil(-2.1));",
+      "output": "ceil(2.1)=3.0\nceil(-2.1)=-2.0"
+    },
+    "gotcha": "ceil returns a double, not an int; cast or use lround if you need an integer type.",
+    "related": ["floor", "trunc", "round"],
+    "keywords": ["round up", "ceiling", "integer", "float"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/ceil"
+  },
+  {
+    "id": "floor",
+    "name": "floor",
+    "signature": "double floor(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a floating-point number downward to the largest integer value not greater than arg.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value to round down."
+      }
+    ],
+    "returns": "The largest integer <= arg as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Round 2.9 down to 2.0 and -2.1 down to -3.0.\nprintf(\"floor(2.9)=%.1f\\n\", floor(2.9));\n// Negative numbers round away from zero (downward).\nprintf(\"floor(-2.1)=%.1f\\n\", floor(-2.1));",
+      "output": "floor(2.9)=2.0\nfloor(-2.1)=-3.0"
+    },
+    "gotcha": "For negative numbers, floor(-2.1) is -3.0, whereas trunc(-2.1) is -2.0.",
+    "related": ["ceil", "trunc", "round"],
+    "keywords": ["round down", "floor", "integer", "float"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/floor"
+  },
+  {
+    "id": "trunc",
+    "name": "trunc",
+    "signature": "double trunc(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Drops the fractional part of a floating-point number, rounding toward zero.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value to truncate."
+      }
+    ],
+    "returns": "The nearest integer value not greater in magnitude than arg, as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Truncate both positive and negative numbers toward zero.\nprintf(\"trunc(2.9)=%.1f\\n\", trunc(2.9));\nprintf(\"trunc(-2.9)=%.1f\\n\", trunc(-2.9));",
+      "output": "trunc(2.9)=2.0\ntrunc(-2.9)=-2.0"
+    },
+    "gotcha": "Unlike casting to `(int)`, trunc keeps the result as a double and avoids integer overflow for huge floats.",
+    "related": ["floor", "ceil", "round"],
+    "keywords": ["truncate", "toward zero", "fractional", "drop"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/trunc"
+  },
+  {
+    "id": "round",
+    "name": "round",
+    "signature": "double round(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Rounds a floating-point number to the nearest integer value, rounding halfway cases away from zero.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value to round."
+      }
+    ],
+    "returns": "The rounded integer value as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Round 2.5 away from zero to 3.0, and -2.5 to -3.0.\nprintf(\"round(2.5)=%.1f\\n\", round(2.5));\nprintf(\"round(-2.5)=%.1f\\n\", round(-2.5));",
+      "output": "round(2.5)=3.0\nround(-2.5)=-3.0"
+    },
+    "gotcha": "round returns a double; use lround() if you want a long integer directly.",
+    "related": ["lround", "floor", "ceil", "trunc"],
+    "keywords": ["round", "nearest", "halfway", "float"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/round"
+  },
+  {
+    "id": "lround",
+    "name": "lround",
+    "signature": "long lround(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Rounds a floating-point number to the nearest integer (halfway away from zero) and returns it as a long.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value to round into a long."
+      }
+    ],
+    "returns": "The rounded value as a long integer.",
+    "example": {
+      "lang": "c",
+      "code": "// Round 4.6 directly into a long integer.\nlong n = lround(4.6);\n// Print the integer result.\nprintf(\"n=%ld\\n\", n);",
+      "output": "n=5"
+    },
+    "gotcha": "If arg is NaN, infinite, or outside the range of long, lround raises a domain/range error and returns an unspecified value.",
+    "related": ["round", "floor", "ceil"],
+    "keywords": ["round", "long", "integer", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/round"
+  },
+  {
+    "id": "isnan",
+    "name": "isnan",
+    "signature": "int isnan(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether a floating-point value is Not-a-Number (NaN), which cannot be detected with ==.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value (float, double, or long double) to inspect."
+      }
+    ],
+    "returns": "Non-zero if arg is NaN, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Taking sqrt of -1.0 produces NaN.\ndouble bad = sqrt(-1.0);\n// Use isnan() because NaN != NaN is always true.\nif (isnan(bad)) {\n  puts(\"Result is NaN\");\n}",
+      "output": "Result is NaN"
+    },
+    "gotcha": "NaN never equals itself (`x == NaN` is always false), so `isnan(x)` is the standard way to detect it.",
+    "related": ["isinf", "isfinite"],
+    "keywords": ["nan", "not a number", "ieee754", "validate"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/isnan"
+  },
+  {
+    "id": "isinf",
+    "name": "isinf",
+    "signature": "int isinf(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether a floating-point value is positive or negative infinity.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value (float, double, or long double) to inspect."
+      }
+    ],
+    "returns": "Non-zero if arg is +infinity or -infinity, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Divide 1.0 by 0.0 to produce +infinity.\ndouble inf = 1.0 / 0.0;\n// Check with isinf.\nif (isinf(inf)) {\n  puts(\"Value is infinite\");\n}",
+      "output": "Value is infinite"
+    },
+    "gotcha": "isinf returns non-zero for both +INFINITY and -INFINITY.",
+    "related": ["isnan", "isfinite"],
+    "keywords": ["infinity", "overflow", "ieee754", "check"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/isinf"
+  },
+  {
+    "id": "isfinite",
+    "name": "isfinite",
+    "signature": "int isfinite(double arg)",
+    "module": "math.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Checks whether a floating-point value is a normal finite number (neither NaN nor infinite).",
+    "params": [
+      {
+        "name": "arg",
+        "type": "double",
+        "description": "Floating-point value (float, double, or long double) to check."
+      }
+    ],
+    "returns": "Non-zero if arg is finite (zero, subnormal, or normal), or 0 if NaN or infinity.",
+    "example": {
+      "lang": "c",
+      "code": "// Test a normal number vs infinity.\ndouble ok = 3.14;\ndouble inf = 1.0 / 0.0;\nprintf(\"ok=%d inf=%d\\n\", isfinite(ok) != 0, isfinite(inf) != 0);",
+      "output": "ok=1 inf=0"
+    },
+    "gotcha": "Use isfinite(x) as a single guard before saving or rendering floats instead of checking !isnan(x) && !isinf(x).",
+    "related": ["isnan", "isinf"],
+    "keywords": ["finite", "valid", "ieee754", "guard"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/isfinite"
+  },
+  {
+    "id": "time",
+    "name": "time",
+    "signature": "time_t time(time_t *arg)",
+    "module": "time.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Returns the current calendar time as a time_t timestamp (typically seconds since Unix epoch 1970-01-01).",
+    "params": [
+      {
+        "name": "arg",
+        "type": "time_t *",
+        "description": "Optional pointer to store the timestamp, or NULL to only use the return value."
+      }
+    ],
+    "returns": "Current calendar time as time_t, or (time_t)(-1) if unavailable.",
+    "example": {
+      "lang": "c",
+      "code": "// Query the current Unix timestamp.\ntime_t now = time(NULL);\n// Verify it succeeded and print it.\nif (now != (time_t)-1) {\n  printf(\"Timestamp valid: %d\\n\", now > 0);\n}",
+      "output": "Timestamp valid: 1"
+    },
+    "gotcha": "time() only has 1-second resolution; use clock() or timespec_get() for sub-second timing.",
+    "related": ["difftime", "localtime", "gmtime", "ctime"],
+    "keywords": ["timestamp", "epoch", "now", "clock"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/time"
+  },
+  {
+    "id": "clock",
+    "name": "clock",
+    "signature": "clock_t clock(void)",
+    "module": "time.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the approximate processor time consumed by the program, which can be divided by CLOCKS_PER_SEC for seconds.",
+    "params": [],
+    "returns": "Elapsed CPU ticks as clock_t, or (clock_t)(-1) if unavailable.",
+    "example": {
+      "lang": "c",
+      "code": "// Measure CPU time for a small loop.\nclock_t start = clock();\nvolatile long sum = 0;\nfor (long i = 0; i < 100000; i++) sum += i;\nclock_t end = clock();\n// Convert ticks to seconds using CLOCKS_PER_SEC.\ndouble secs = (double)(end - start) / CLOCKS_PER_SEC;\nprintf(\"elapsed >= 0: %d\\n\", secs >= 0.0);",
+      "output": "elapsed >= 0: 1"
+    },
+    "gotcha": "clock() measures CPU time (not wall-clock time on POSIX), so sleeping does not advance it and multithreaded CPU time sums across cores.",
+    "related": ["timespec_get", "difftime", "time"],
+    "keywords": ["benchmark", "cpu", "ticks", "profiling"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/clock"
+  },
+  {
+    "id": "difftime",
+    "name": "difftime",
+    "signature": "double difftime(time_t time_end, time_t time_beg)",
+    "module": "time.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Computes the elapsed time in seconds between two time_t timestamps (time_end - time_beg).",
+    "params": [
+      {
+        "name": "time_end",
+        "type": "time_t",
+        "description": "Later calendar timestamp."
+      },
+      {
+        "name": "time_beg",
+        "type": "time_t",
+        "description": "Earlier calendar timestamp."
+      }
+    ],
+    "returns": "Difference in seconds as a double.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the difference between two timestamps 90 seconds apart.\ntime_t t1 = 1000;\ntime_t t2 = 1090;\n// Use difftime for portable time_t subtraction.\ndouble diff = difftime(t2, t1);\nprintf(\"diff=%.0f seconds\\n\", diff);",
+      "output": "diff=90 seconds"
+    },
+    "gotcha": "Always use difftime() instead of `t2 - t1` in portable C because time_t is not guaranteed to be in seconds on all platforms.",
+    "related": ["time", "mktime", "clock"],
+    "keywords": ["elapsed", "duration", "difference", "seconds"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/difftime"
+  },
+  {
+    "id": "mktime",
+    "name": "mktime",
+    "signature": "time_t mktime(struct tm *arg)",
+    "module": "time.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts a local broken-down `struct tm` calendar date/time into a `time_t` timestamp and normalizes out-of-range fields.",
+    "params": [
+      {
+        "name": "arg",
+        "type": "struct tm *",
+        "description": "Pointer to a `struct tm` representing local time (modified in place to normalize fields)."
+      }
+    ],
+    "returns": "The corresponding time_t value, or (time_t)(-1) if it cannot be represented.",
+    "example": {
+      "lang": "c",
+      "code": "// Build a struct tm for 2026-01-01 00:00:00.\nstruct tm t = {0};\nt.tm_year = 2026 - 1900; // years since 1900\nt.tm_mon = 0;            // January (0-11)\nt.tm_mday = 1;\nt.tm_isdst = -1;         // let mktime determine DST\ntime_t ts = mktime(&t);\nprintf(\"valid=%d\\n\", ts != (time_t)-1);",
+      "output": "valid=1"
+    },
+    "gotcha": "Remember `tm_year` is years since 1900 and `tm_mon` is 0-based (0 = January); set `tm_isdst = -1` so DST is auto-detected.",
+    "related": ["localtime", "gmtime", "strftime"],
+    "keywords": ["calendar", "struct tm", "timestamp", "date"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/mktime"
+  },
+  {
+    "id": "gmtime",
+    "name": "gmtime",
+    "signature": "struct tm *gmtime(const time_t *timer)",
+    "module": "time.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Converts a `time_t` timestamp into a broken-down `struct tm` expressed in Coordinated Universal Time (UTC).",
+    "params": [
+      {
+        "name": "timer",
+        "type": "const time_t *",
+        "description": "Pointer to the time_t timestamp to convert."
+      }
+    ],
+    "returns": "Pointer to a static `struct tm` in UTC, or NULL on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Convert Unix epoch 0 into UTC struct tm.\ntime_t epoch = 0;\nstruct tm *utc = gmtime(&epoch);\n// Print the UTC year (tm_year + 1900).\nprintf(\"UTC year=%d\\n\", utc->tm_year + 1900);",
+      "output": "UTC year=1970"
+    },
+    "gotcha": "gmtime returns a pointer to a shared static struct overwritten by subsequent gmtime/localtime calls and is not thread-safe.",
+    "related": ["localtime", "mktime", "strftime"],
+    "keywords": ["utc", "gmt", "calendar", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/gmtime"
+  },
+  {
+    "id": "localtime",
+    "name": "localtime",
+    "signature": "struct tm *localtime(const time_t *timer)",
+    "module": "time.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts a `time_t` timestamp into a broken-down `struct tm` in the system's local timezone.",
+    "params": [
+      {
+        "name": "timer",
+        "type": "const time_t *",
+        "description": "Pointer to the time_t timestamp to convert."
+      }
+    ],
+    "returns": "Pointer to a static `struct tm` in local time, or NULL on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Get current time and convert to local calendar fields.\ntime_t now = time(NULL);\nstruct tm *local = localtime(&now);\n// Check pointer and print whether month is valid (0-11).\nif (local != NULL) {\n  printf(\"month_ok=%d\\n\", local->tm_mon >= 0 && local->tm_mon <= 11);\n}",
+      "output": "month_ok=1"
+    },
+    "gotcha": "The returned pointer references a static buffer shared with gmtime; copy the struct if you need to keep it.",
+    "related": ["gmtime", "strftime", "mktime", "ctime"],
+    "keywords": ["timezone", "local", "date", "calendar"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/localtime"
+  },
+  {
+    "id": "strftime",
+    "name": "strftime",
+    "signature": "size_t strftime(char *str, size_t count, const char *format, const struct tm *tp)",
+    "module": "time.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Formats a broken-down `struct tm` date/time into a human-readable string using format specifiers like %Y-%m-%d.",
+    "params": [
+      {
+        "name": "str",
+        "type": "char *",
+        "description": "Destination character buffer for the formatted date/time string."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Maximum number of bytes to write to str (including '\\0')."
+      },
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "Format string with placeholders like %Y, %m, %d, %H, %M, %S."
+      },
+      {
+        "name": "tp",
+        "type": "const struct tm *",
+        "description": "Pointer to the `struct tm` to format."
+      }
+    ],
+    "returns": "Number of bytes written (excluding '\\0'), or 0 if the buffer was too small.",
+    "example": {
+      "lang": "c",
+      "code": "// Format Unix epoch 0 in UTC as YYYY-MM-DD.\ntime_t epoch = 0;\nstruct tm *utc = gmtime(&epoch);\nchar buf[32];\nstrftime(buf, sizeof(buf), \"%Y-%m-%d\", utc);\nprintf(\"%s\\n\", buf);",
+      "output": "1970-01-01"
+    },
+    "gotcha": "If strftime returns 0, the contents of str are indeterminate (unless format was empty).",
+    "related": ["localtime", "gmtime", "mktime", "snprintf"],
+    "keywords": ["format", "date", "time", "iso8601"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/strftime"
+  },
+  {
+    "id": "ctime",
+    "name": "ctime",
+    "signature": "char *ctime(const time_t *timer)",
+    "module": "time.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a `time_t` timestamp directly into a fixed-format local time string ending with a newline.",
+    "params": [
+      {
+        "name": "timer",
+        "type": "const time_t *",
+        "description": "Pointer to the time_t timestamp to format."
+      }
+    ],
+    "returns": "Pointer to a static 26-character string like \"Thu Jan  1 00:00:00 1970\\n\".",
+    "example": {
+      "lang": "c",
+      "code": "// Format the current timestamp using ctime.\ntime_t now = time(NULL);\nconst char *str = ctime(&now);\n// ctime already includes a trailing '\\n'.\nprintf(\"len=%zu\\n\", strlen(str));",
+      "output": "len=25"
+    },
+    "gotcha": "ctime appends a trailing '\\n', is not locale-customizable, and uses a non-thread-safe static buffer; prefer strftime.",
+    "related": ["strftime", "localtime", "time"],
+    "keywords": ["format", "date", "string", "timestamp"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/ctime"
+  },
+  {
+    "id": "timespec_get",
+    "name": "timespec_get",
+    "signature": "int timespec_get(struct timespec *ts, int base)",
+    "module": "time.h",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Fills a `struct timespec` with the current calendar time at up to nanosecond precision (C11).",
+    "params": [
+      {
+        "name": "ts",
+        "type": "struct timespec *",
+        "description": "Pointer to a `struct timespec` receiving `.tv_sec` and `.tv_nsec`."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "description": "Time base constant, typically TIME_UTC."
+      }
+    ],
+    "returns": "base (e.g. TIME_UTC) on success, or 0 on failure.",
+    "example": {
+      "lang": "c",
+      "code": "// Query high-resolution UTC time (C11).\nstruct timespec ts;\nif (timespec_get(&ts, TIME_UTC) == TIME_UTC) {\n  // Confirm nanoseconds are in [0, 999999999].\n  printf(\"nsec_ok=%d\\n\", ts.tv_nsec >= 0 && ts.tv_nsec < 1000000000L);\n}",
+      "output": "nsec_ok=1"
+    },
+    "gotcha": "TIME_UTC reflects wall-clock time which can jump if the system clock is adjusted (e.g. via NTP).",
+    "related": ["time", "clock"],
+    "keywords": ["nanosecond", "high resolution", "c11", "timespec"],
+    "docUrl": "https://en.cppreference.com/w/c/chrono/timespec_get"
+  },
+  {
+    "id": "assert",
+    "name": "assert",
+    "signature": "void assert(scalar expression)",
+    "module": "assert.h",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Evaluates a condition at runtime in debug builds and aborts the program with a diagnostic if it is false (0).",
+    "params": [
+      {
+        "name": "expression",
+        "type": "scalar",
+        "description": "Boolean or scalar expression expected to evaluate to non-zero."
+      }
+    ],
+    "returns": "Nothing (void); aborts via abort() if expression evaluates to 0.",
+    "example": {
+      "lang": "c",
+      "code": "// Verify a precondition before dividing.\nint divisor = 4;\nassert(divisor != 0);\n// Safe to divide once assertion passes.\nprintf(\"100 / %d = %d\\n\", divisor, 100 / divisor);",
+      "output": "100 / 4 = 25"
+    },
+    "gotcha": "When NDEBUG is defined (release builds), assert() expands to nothing—never put expressions with side effects inside assert()!",
+    "related": ["abort", "exit"],
+    "keywords": ["debug", "invariant", "precondition", "ndebug"],
+    "docUrl": "https://en.cppreference.com/w/c/error/assert"
+  },
+  {
+    "id": "va_start",
+    "name": "va_start",
+    "signature": "void va_start(va_list ap, parmN)",
+    "module": "stdarg.h",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Initializes a `va_list` object so a variadic function can begin reading arguments after its last named parameter.",
+    "params": [
+      {
+        "name": "ap",
+        "type": "va_list",
+        "description": "The va_list variable to initialize."
+      },
+      {
+        "name": "parmN",
+        "type": "identifier",
+        "description": "The name of the last fixed parameter before `...` in the function signature."
+      }
+    ],
+    "returns": "Nothing (macro).",
+    "example": {
+      "lang": "c",
+      "code": "// Sum `count` integers passed as variadic arguments.\nint sum_ints(int count, ...) {\n  va_list ap;\n  va_start(ap, count);\n  int total = 0;\n  for (int i = 0; i < count; i++) total += va_arg(ap, int);\n  va_end(ap);\n  return total;\n}\nprintf(\"sum=%d\\n\", sum_ints(3, 10, 20, 30));",
+      "output": "sum=60"
+    },
+    "gotcha": "Every va_start must have a matching va_end in the same function before returning.",
+    "related": ["va_arg", "va_end", "vprintf"],
+    "keywords": ["variadic", "stdarg", "va_list", "ellipsis"],
+    "docUrl": "https://en.cppreference.com/w/c/variadic/va_start"
+  },
+  {
+    "id": "va_arg",
+    "name": "va_arg",
+    "signature": "T va_arg(va_list ap, T)",
+    "module": "stdarg.h",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Retrieves the next argument of type T from an initialized `va_list` and advances to the following argument.",
+    "params": [
+      {
+        "name": "ap",
+        "type": "va_list",
+        "description": "An initialized va_list previously prepared by va_start or va_copy."
+      },
+      {
+        "name": "T",
+        "type": "type",
+        "description": "Promoted type of the next argument (e.g. int, double, const char *)."
+      }
+    ],
+    "returns": "The next variadic argument cast to type T.",
+    "example": {
+      "lang": "c",
+      "code": "// Read two doubles from a variadic function.\ndouble add2(int dummy, ...) {\n  va_list ap;\n  va_start(ap, dummy);\n  double a = va_arg(ap, double);\n  double b = va_arg(ap, double);\n  va_end(ap);\n  return a + b;\n}\nprintf(\"total=%.1f\\n\", add2(0, 1.5, 2.5));",
+      "output": "total=4.0"
+    },
+    "gotcha": "Default argument promotions apply to `...`: pass `int` instead of `char`/`short`, and `double` instead of `float` to va_arg.",
+    "related": ["va_start", "va_end", "vprintf"],
+    "keywords": ["variadic", "next argument", "va_list", "promotion"],
+    "docUrl": "https://en.cppreference.com/w/c/variadic/va_arg"
+  },
+  {
+    "id": "va_end",
+    "name": "va_end",
+    "signature": "void va_end(va_list ap)",
+    "module": "stdarg.h",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Cleans up a `va_list` object after all variadic arguments have been read.",
+    "params": [
+      {
+        "name": "ap",
+        "type": "va_list",
+        "description": "The va_list variable previously initialized by va_start or va_copy."
+      }
+    ],
+    "returns": "Nothing (macro).",
+    "example": {
+      "lang": "c",
+      "code": "// Read one int argument and clean up the va_list.\nint first_int(int tag, ...) {\n  va_list ap;\n  va_start(ap, tag);\n  int val = va_arg(ap, int);\n  va_end(ap);\n  return val;\n}\nprintf(\"first=%d\\n\", first_int(0, 77));",
+      "output": "first=77"
+    },
+    "gotcha": "Failing to call va_end before returning from a variadic function is undefined behavior.",
+    "related": ["va_start", "va_arg", "vprintf"],
+    "keywords": ["variadic", "cleanup", "va_list"],
+    "docUrl": "https://en.cppreference.com/w/c/variadic/va_end"
+  },
+  {
+    "id": "signal",
+    "name": "signal",
+    "signature": "void (*signal(int sig, void (*func)(int)))(int)",
+    "module": "signal.h",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Registers a handler function (or SIG_IGN / SIG_DFL) to respond when a specific OS signal such as SIGINT arrives.",
+    "params": [
+      {
+        "name": "sig",
+        "type": "int",
+        "description": "Signal number to handle (such as SIGINT, SIGTERM, or SIGABRT)."
+      },
+      {
+        "name": "func",
+        "type": "void (*)(int)",
+        "description": "Handler function pointer, SIG_DFL (default), or SIG_IGN (ignore)."
+      }
+    ],
+    "returns": "The previous signal handler on success, or SIG_ERR on failure.",
+    "example": {
+      "lang": "c",
+      "code": "// Define a minimal async-signal-safe handler.\nvolatile sig_atomic_t got_sig = 0;\nvoid on_sig(int s) { got_sig = s; }\n// Install the handler for SIGINT and trigger it with raise.\nsignal(SIGINT, on_sig);\nraise(SIGINT);\nprintf(\"caught=%d\\n\", got_sig == SIGINT);",
+      "output": "caught=1"
+    },
+    "gotcha": "Inside a signal handler, only set `volatile sig_atomic_t` flags or call async-signal-safe functions—never call printf or malloc.",
+    "related": ["raise", "abort"],
+    "keywords": ["signal", "interrupt", "handler", "sigint"],
+    "docUrl": "https://en.cppreference.com/w/c/program/signal"
+  },
+  {
+    "id": "raise",
+    "name": "raise",
+    "signature": "int raise(int sig)",
+    "module": "signal.h",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Sends a signal synchronously to the currently executing program.",
+    "params": [
+      {
+        "name": "sig",
+        "type": "int",
+        "description": "Signal number to send (e.g. SIGINT, SIGTERM, SIGABRT)."
+      }
+    ],
+    "returns": "0 on success, or a non-zero value if sending the signal failed.",
+    "example": {
+      "lang": "c",
+      "code": "// Ignore SIGTERM, then raise it safely.\nsignal(SIGTERM, SIG_IGN);\nint rc = raise(SIGTERM);\n// Print 0 if raise succeeded.\nprintf(\"raise_rc=%d\\n\", rc);",
+      "output": "raise_rc=0"
+    },
+    "gotcha": "Raising a signal whose handler is SIG_DFL (like SIGABRT or SIGTERM) will terminate the program immediately.",
+    "related": ["signal", "abort"],
+    "keywords": ["signal", "send", "trigger", "sigterm"],
+    "docUrl": "https://en.cppreference.com/w/c/program/raise"
+  }
+]

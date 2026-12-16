@@ -1,5 +1,5 @@
 import { Check, Copy, Play, Terminal } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { HighlighterCore, LanguageRegistration } from 'shiki/core'
 import { getRunnerMode, TryItRunner } from '@/features/study/TryItRunner'
 import { cn } from '@/lib/utils'
@@ -134,10 +134,30 @@ export function AnnotatedCodeExample({
   const [html, setHtml] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [showRunner, setShowRunner] = useState(false)
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined')
+  const figureRef = useRef<HTMLElement>(null)
   const runnerMode = getRunnerMode(lang)
   const lines = useMemo(() => code.replace(/\r\n/g, '\n').split('\n'), [code])
 
   useEffect(() => {
+    if (visible || typeof IntersectionObserver === 'undefined') return
+    const node = figureRef.current
+    if (!node) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '320px 0px' },
+    )
+    io.observe(node)
+    return () => io.disconnect()
+  }, [visible])
+
+  useEffect(() => {
+    if (!visible) return
     let alive = true
     highlightWithLines(code, lang)
       .then((h) => {
@@ -149,7 +169,7 @@ export function AnnotatedCodeExample({
     return () => {
       alive = false
     }
-  }, [code, lang])
+  }, [code, lang, visible])
 
   const copy = () => {
     navigator.clipboard?.writeText(code)
@@ -158,7 +178,7 @@ export function AnnotatedCodeExample({
   }
 
   return (
-    <figure className={cn('relative overflow-hidden border-y border-line bg-mask-sunken', className)}>
+    <figure ref={figureRef} className={cn('relative overflow-hidden border-y border-line bg-mask-sunken', className)}>
       <span aria-hidden className="copper-bus pointer-events-none absolute inset-x-0 top-0 z-10 h-px opacity-85" />
 
       {/* Top datum bar */}

@@ -1,0 +1,1160 @@
+[
+  {
+    "id": "list-append",
+    "name": "list.append",
+    "signature": "list.append(object)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds a single item to the end of the list, modifying the list in place.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The item to add to the end of the list."
+      }
+    ],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a list of two fruits\nfruits = [\"apple\", \"banana\"]\n# Add a third fruit to the end\nfruits.append(\"cherry\")\n# Print the updated list\nprint(fruits)",
+      "output": "['apple', 'banana', 'cherry']"
+    },
+    "gotcha": "Passing another list adds that list as one nested item; use list.extend() to add each item individually.",
+    "related": ["list-extend", "list-insert", "list-pop"],
+    "keywords": ["add", "push", "end", "mutate"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.append"
+  },
+  {
+    "id": "list-clear",
+    "name": "list.clear",
+    "signature": "list.clear()",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes all items from the list, leaving it empty in place.",
+    "params": [],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a list of pending tasks\ntasks = [\"email\", \"build\", \"test\"]\n# Remove every item from the list\ntasks.clear()\n# Print the now-empty list\nprint(tasks)",
+      "output": "[]"
+    },
+    "gotcha": "Unlike assigning [], clear() empties the existing list object so any other references to it also see an empty list.",
+    "related": ["list-pop", "list-remove", "dict-clear"],
+    "keywords": ["empty", "reset", "remove all"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.clear"
+  },
+  {
+    "id": "list-copy",
+    "name": "list.copy",
+    "signature": "list.copy()",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new shallow copy of the list so top-level changes do not affect the original.",
+    "params": [],
+    "returns": "A new list containing the same elements.",
+    "example": {
+      "lang": "python",
+      "code": "# Create the original list of scores\nscores = [10, 20, 30]\n# Make an independent shallow copy\nbackup = scores.copy()\n# Modify the copy without changing the original\nbackup.append(40)\nprint(scores, backup)",
+      "output": "[10, 20, 30] [10, 20, 30, 40]"
+    },
+    "gotcha": "This is a shallow copy: nested lists or dicts inside the list are still shared between the original and the copy.",
+    "related": ["list-clear", "dict-copy", "set-copy"],
+    "keywords": ["clone", "duplicate", "shallow copy"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.copy"
+  },
+  {
+    "id": "list-count",
+    "name": "list.count",
+    "signature": "list.count(value)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Counts how many times a given value appears in the list.",
+    "params": [
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to count occurrences of."
+      }
+    ],
+    "returns": "An integer count of matching elements (0 if not found).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a list of coin flip results\nflips = [\"H\", \"T\", \"H\", \"H\", \"T\"]\n# Count how many times heads appeared\nheads = flips.count(\"H\")\n# Print the total count\nprint(heads)",
+      "output": "3"
+    },
+    "related": ["list-index", "tuple-count", "str-count"],
+    "keywords": ["frequency", "occurrences", "tally"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.count"
+  },
+  {
+    "id": "list-extend",
+    "name": "list.extend",
+    "signature": "list.extend(iterable)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Appends every item from another iterable to the end of the list in place.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "An iterable whose elements are added one by one to the list."
+      }
+    ],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a list of numbers\nnums = [1, 2]\n# Append all items from another list\nnums.extend([3, 4, 5])\n# Print the combined list\nprint(nums)",
+      "output": "[1, 2, 3, 4, 5]"
+    },
+    "gotcha": "Passing a string adds each character separately because strings are iterable.",
+    "related": ["list-append", "list-insert", "set-update"],
+    "keywords": ["concat", "merge", "append many"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.extend"
+  },
+  {
+    "id": "list-index",
+    "name": "list.index",
+    "signature": "list.index(value, start=0, stop=sys.maxsize)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Finds and returns the zero-based position of the first matching value in the list.",
+    "params": [
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Index at which to start searching."
+      },
+      {
+        "name": "stop",
+        "type": "int",
+        "optional": true,
+        "default": "sys.maxsize",
+        "description": "Index at which to stop searching (exclusive)."
+      }
+    ],
+    "returns": "The zero-based integer index of the first match.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a list of colors\ncolors = [\"red\", \"blue\", \"green\", \"blue\"]\n# Find the first \"blue\" starting from index 2\npos = colors.index(\"blue\", 2)\n# Print the found index\nprint(pos)",
+      "output": "3"
+    },
+    "gotcha": "Raises ValueError if the value is not found; check with `in` first if it might be missing.",
+    "related": ["list-count", "tuple-index", "str-index"],
+    "keywords": ["find", "search", "position"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.index"
+  },
+  {
+    "id": "list-insert",
+    "name": "list.insert",
+    "signature": "list.insert(index, object)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts an item into the list right before the specified index, shifting later items right.",
+    "params": [
+      {
+        "name": "index",
+        "type": "int",
+        "optional": false,
+        "description": "Position before which the new item is inserted."
+      },
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The item to insert into the list."
+      }
+    ],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with an ordered list of steps\nsteps = [\"open\", \"close\"]\n# Insert \"edit\" at index 1 (between open and close)\nsteps.insert(1, \"edit\")\n# Print the updated list\nprint(steps)",
+      "output": "['open', 'edit', 'close']"
+    },
+    "gotcha": "Inserting near the start of a huge list shifts every following element and takes linear time.",
+    "related": ["list-append", "list-pop", "list-remove"],
+    "keywords": ["add at index", "prepend", "shift"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.insert"
+  },
+  {
+    "id": "list-pop",
+    "name": "list.pop",
+    "signature": "list.pop(index=-1)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the item at the given index (the last item by default) and returns it.",
+    "params": [
+      {
+        "name": "index",
+        "type": "int",
+        "optional": true,
+        "default": "-1",
+        "description": "Index of the item to remove and return; defaults to the last item."
+      }
+    ],
+    "returns": "The removed element from the list.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a stack of plates\nplates = [\"p1\", \"p2\", \"p3\"]\n# Remove and capture the top (last) plate\ntop = plates.pop()\n# Print the removed plate and remaining stack\nprint(top, plates)",
+      "output": "p3 ['p1', 'p2']"
+    },
+    "gotcha": "Raises IndexError if the list is empty or the index is out of range.",
+    "related": ["list-append", "list-remove", "dict-pop"],
+    "keywords": ["remove", "stack", "take last"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.pop"
+  },
+  {
+    "id": "list-remove",
+    "name": "list.remove",
+    "signature": "list.remove(value)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes the first occurrence of a matching value from the list in place.",
+    "params": [
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to find and remove from the list."
+      }
+    ],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a list containing a duplicate\ntags = [\"dev\", \"wip\", \"dev\"]\n# Remove only the first \"dev\"\ntags.remove(\"dev\")\n# Print the remaining items\nprint(tags)",
+      "output": "['wip', 'dev']"
+    },
+    "gotcha": "Raises ValueError if the value is not in the list, and only removes the first match.",
+    "related": ["list-pop", "list-clear", "set-remove"],
+    "keywords": ["delete", "drop value", "first match"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.remove"
+  },
+  {
+    "id": "list-reverse",
+    "name": "list.reverse",
+    "signature": "list.reverse()",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Reverses the order of all elements in the list in place.",
+    "params": [],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a list in ascending order\nnums = [1, 2, 3, 4]\n# Reverse the list in place\nnums.reverse()\n# Print the reversed list\nprint(nums)",
+      "output": "[4, 3, 2, 1]"
+    },
+    "gotcha": "Returns None rather than a new list; use reversed() or slicing [::-1] if you need a new copy.",
+    "related": ["list-sort", "reversed"],
+    "keywords": ["invert", "backwards", "in place"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.reverse"
+  },
+  {
+    "id": "list-sort",
+    "name": "list.sort",
+    "signature": "list.sort(*, key=None, reverse=False)",
+    "module": "list",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Sorts the list in place in ascending order, with optional custom key and reverse order.",
+    "params": [
+      {
+        "name": "key",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "A one-argument function used to extract a comparison key from each element."
+      },
+      {
+        "name": "reverse",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "Set to True to sort in descending order instead of ascending."
+      }
+    ],
+    "returns": "None (modifies the list in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a list of words of varying lengths\nwords = [\"pear\", \"fig\", \"banana\"]\n# Sort from longest to shortest using key and reverse\nwords.sort(key=len, reverse=True)\n# Print the sorted list\nprint(words)",
+      "output": "['banana', 'pear', 'fig']"
+    },
+    "gotcha": "Returns None, so never write `x = items.sort()`; use `sorted(items)` when you want a new sorted list.",
+    "related": ["sorted", "list-reverse"],
+    "keywords": ["order", "ascending", "descending", "key"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#list.sort"
+  },
+  {
+    "id": "dict-clear",
+    "name": "dict.clear",
+    "signature": "dict.clear()",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes every key-value pair from the dictionary in place.",
+    "params": [],
+    "returns": "None (modifies the dictionary in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary of cache entries\ncache = {\"a\": 1, \"b\": 2}\n# Remove all entries from the dictionary\ncache.clear()\n# Print the empty dictionary\nprint(cache)",
+      "output": "{}"
+    },
+    "related": ["dict-pop", "list-clear", "set-clear"],
+    "keywords": ["empty", "reset", "delete all"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.clear"
+  },
+  {
+    "id": "dict-copy",
+    "name": "dict.copy",
+    "signature": "dict.copy()",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new shallow copy of the dictionary.",
+    "params": [],
+    "returns": "A new dict with the same key-value pairs.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a default configuration dictionary\ndefaults = {\"theme\": \"light\", \"size\": 12}\n# Copy it before making user-specific edits\nuser_cfg = defaults.copy()\nuser_cfg[\"theme\"] = \"dark\"\nprint(defaults[\"theme\"], user_cfg[\"theme\"])",
+      "output": "light dark"
+    },
+    "gotcha": "Mutable values such as nested lists or dicts inside the dictionary are still shared with the original.",
+    "related": ["list-copy", "set-copy", "dict-update"],
+    "keywords": ["clone", "shallow copy", "duplicate"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.copy"
+  },
+  {
+    "id": "dict-fromkeys",
+    "name": "dict.fromkeys",
+    "signature": "dict.fromkeys(iterable, value=None)",
+    "module": "dict",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a new dictionary using keys from an iterable, each initialized to the same value.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "Keys for the new dictionary."
+      },
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": true,
+        "default": "None",
+        "description": "Default value assigned to every key."
+      }
+    ],
+    "returns": "A new dictionary with each key mapped to value.",
+    "example": {
+      "lang": "python",
+      "code": "# Define the list of player names\nplayers = [\"Ada\", \"Bob\", \"Cy\"]\n# Create a scoreboard starting every player at 0\nscores = dict.fromkeys(players, 0)\n# Print the initialized dictionary\nprint(scores)",
+      "output": "{'Ada': 0, 'Bob': 0, 'Cy': 0}"
+    },
+    "gotcha": "Never pass a mutable object like [] as value—all keys would share the exact same list instance.",
+    "related": ["dict-setdefault", "dict-get"],
+    "keywords": ["initialize", "default values", "keys"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.fromkeys"
+  },
+  {
+    "id": "dict-get",
+    "name": "dict.get",
+    "signature": "dict.get(key, default=None)",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Looks up a key in the dictionary and returns a fallback value instead of crashing if missing.",
+    "params": [
+      {
+        "name": "key",
+        "type": "Any",
+        "optional": false,
+        "description": "The key to look up."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "None",
+        "description": "Value to return when the key is not in the dictionary."
+      }
+    ],
+    "returns": "The value for key if present, otherwise default.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary of item prices\nprices = {\"apple\": 2, \"bread\": 3}\n# Safely look up a missing item with a 0 fallback\nmilk_price = prices.get(\"milk\", 0)\n# Print the fallback price\nprint(milk_price)",
+      "output": "0"
+    },
+    "gotcha": "Does not insert the key into the dictionary if missing; use dict.setdefault() if you want to insert it.",
+    "related": ["dict-setdefault", "dict-pop", "dict-keys"],
+    "keywords": ["lookup", "safe access", "fallback"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.get"
+  },
+  {
+    "id": "dict-items",
+    "name": "dict.items",
+    "signature": "dict.items()",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a live view of the dictionary's (key, value) pairs for easy looping.",
+    "params": [],
+    "returns": "A dict_items view object yielding (key, value) tuples.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary of stock counts\nstock = {\"pens\": 5, \"pads\": 2}\n# Convert the (key, value) view to a sorted list for display\npairs = list(stock.items())\n# Print the key-value pairs\nprint(pairs)",
+      "output": "[('pens', 5), ('pads', 2)]"
+    },
+    "gotcha": "Returns a dynamic view, not a list; modifying the dict while iterating over items() raises RuntimeError.",
+    "related": ["dict-keys", "dict-values"],
+    "keywords": ["entries", "pairs", "iterate"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.items"
+  },
+  {
+    "id": "dict-keys",
+    "name": "dict.keys",
+    "signature": "dict.keys()",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a live view of all keys in the dictionary in insertion order.",
+    "params": [],
+    "returns": "A dict_keys view object containing all keys.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary of user roles\nroles = {\"alice\": \"admin\", \"bob\": \"editor\"}\n# Materialize the keys view as a list\nnames = list(roles.keys())\n# Print the list of keys\nprint(names)",
+      "output": "['alice', 'bob']"
+    },
+    "related": ["dict-values", "dict-items"],
+    "keywords": ["keys", "view", "names"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.keys"
+  },
+  {
+    "id": "dict-pop",
+    "name": "dict.pop",
+    "signature": "dict.pop(key, default=...)",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes a key from the dictionary and returns its value, or a default if provided.",
+    "params": [
+      {
+        "name": "key",
+        "type": "Any",
+        "optional": false,
+        "description": "The key to remove from the dictionary."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "description": "Fallback value to return if key is not found; if omitted, KeyError is raised."
+      }
+    ],
+    "returns": "The removed value, or default if the key was absent and default was given.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary of options\nopts = {\"debug\": True, \"port\": 8080}\n# Remove \"debug\" and capture its value\ndebug = opts.pop(\"debug\")\n# Print the popped value and remaining dict\nprint(debug, opts)",
+      "output": "True {'port': 8080}"
+    },
+    "gotcha": "Raises KeyError if the key is missing and no second default argument is passed.",
+    "related": ["dict-popitem", "dict-get", "list-pop"],
+    "keywords": ["remove", "extract", "delete key"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.pop"
+  },
+  {
+    "id": "dict-popitem",
+    "name": "dict.popitem",
+    "signature": "dict.popitem()",
+    "module": "dict",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes and returns the most recently inserted (key, value) pair as a 2-tuple.",
+    "params": [],
+    "returns": "A (key, value) tuple representing the last inserted item.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary with two ordered entries\norder = {\"first\": 1, \"second\": 2}\n# Pop the last inserted (key, value) pair\nlast = order.popitem()\n# Print the popped pair and remaining dictionary\nprint(last, order)",
+      "output": "('second', 2) {'first': 1}"
+    },
+    "gotcha": "Raises KeyError if the dictionary is empty.",
+    "related": ["dict-pop", "dict-items"],
+    "keywords": ["lifo", "last item", "pair"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.popitem"
+  },
+  {
+    "id": "dict-setdefault",
+    "name": "dict.setdefault",
+    "signature": "dict.setdefault(key, default=None)",
+    "module": "dict",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns the key's value if it exists, or inserts the key with a default value and returns it.",
+    "params": [
+      {
+        "name": "key",
+        "type": "Any",
+        "optional": false,
+        "description": "The key to look up or insert."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "None",
+        "description": "Value to insert and return if key is not already present."
+      }
+    ],
+    "returns": "The existing value for key, or default after inserting it.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with an empty grouping dictionary\ngroups = {}\n# Ensure \"fruit\" has a list, then append \"apple\"\ngroups.setdefault(\"fruit\", []).append(\"apple\")\n# Print the updated dictionary\nprint(groups)",
+      "output": "{'fruit': ['apple']}"
+    },
+    "gotcha": "The default expression is evaluated on every call even when the key already exists.",
+    "related": ["dict-get", "dict-fromkeys"],
+    "keywords": ["insert if missing", "grouping", "default"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.setdefault"
+  },
+  {
+    "id": "dict-update",
+    "name": "dict.update",
+    "signature": "dict.update(other=(), **kwargs)",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Merges key-value pairs from another mapping, iterable, or keyword arguments into the dictionary in place.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Mapping | Iterable",
+        "optional": true,
+        "description": "Another dictionary or iterable of (key, value) pairs to merge."
+      },
+      {
+        "name": "**kwargs",
+        "type": "Any",
+        "optional": true,
+        "description": "Additional key=value pairs to insert or overwrite."
+      }
+    ],
+    "returns": "None (modifies the dictionary in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with base settings\ncfg = {\"host\": \"localhost\", \"port\": 8000}\n# Override port and add timeout\ncfg.update({\"port\": 9000}, timeout=30)\n# Print the merged settings\nprint(cfg)",
+      "output": "{'host': 'localhost', 'port': 9000, 'timeout': 30}"
+    },
+    "gotcha": "Existing keys are silently overwritten by the new values; use `d1 | d2` in Python 3.9+ for a new dict.",
+    "related": ["dict-copy", "dict-setdefault", "set-update"],
+    "keywords": ["merge", "overwrite", "assign"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.update"
+  },
+  {
+    "id": "dict-values",
+    "name": "dict.values",
+    "signature": "dict.values()",
+    "module": "dict",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a live view of all values stored in the dictionary.",
+    "params": [],
+    "returns": "A dict_values view object containing all values.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a dictionary of item counts\ncart = {\"apples\": 3, \"pears\": 2}\n# Sum all values from the dict_values view\ntotal = sum(cart.values())\n# Print the total item count\nprint(total)",
+      "output": "5"
+    },
+    "related": ["dict-keys", "dict-items"],
+    "keywords": ["values", "view", "sum"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.values"
+  },
+  {
+    "id": "set-add",
+    "name": "set.add",
+    "signature": "set.add(elem)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds an element to the set in place if it is not already present.",
+    "params": [
+      {
+        "name": "elem",
+        "type": "Hashable",
+        "optional": false,
+        "description": "The hashable element to add to the set."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a set of unique IDs\nids = {101, 102}\n# Add a new ID and a duplicate ID\nids.add(103)\nids.add(101)\nprint(sorted(ids))",
+      "output": "[101, 102, 103]"
+    },
+    "gotcha": "Elements must be hashable; trying to add a list or dict raises TypeError.",
+    "related": ["set-remove", "set-discard", "set-update"],
+    "keywords": ["insert", "unique", "element"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.add"
+  },
+  {
+    "id": "set-clear",
+    "name": "set.clear",
+    "signature": "set.clear()",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes all elements from the set in place, leaving an empty set.",
+    "params": [],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a set of active tags\ntags = {\"alpha\", \"beta\"}\n# Remove all elements from the set\ntags.clear()\n# Print the empty set\nprint(tags)",
+      "output": "set()"
+    },
+    "gotcha": "An empty set prints as `set()`, whereas `{}` in Python is an empty dictionary.",
+    "related": ["set-pop", "list-clear", "dict-clear"],
+    "keywords": ["empty", "reset", "remove all"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.clear"
+  },
+  {
+    "id": "set-copy",
+    "name": "set.copy",
+    "signature": "set.copy()",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new shallow copy of the set so adding or removing elements does not affect the original.",
+    "params": [],
+    "returns": "A new set containing the same elements.",
+    "example": {
+      "lang": "python",
+      "code": "# Create an initial set of permissions\nbase = {\"read\", \"write\"}\n# Copy the set and add an extra permission\nadmin = base.copy()\nadmin.add(\"delete\")\nprint(len(base), len(admin))",
+      "output": "2 3"
+    },
+    "related": ["list-copy", "dict-copy"],
+    "keywords": ["clone", "duplicate", "shallow copy"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.copy"
+  },
+  {
+    "id": "set-difference",
+    "name": "set.difference",
+    "signature": "set.difference(*others)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new set with elements that are in this set but not in any of the other iterables.",
+    "params": [
+      {
+        "name": "*others",
+        "type": "Iterable",
+        "optional": true,
+        "description": "One or more iterables whose elements are excluded from the result."
+      }
+    ],
+    "returns": "A new set containing elements unique to this set.",
+    "example": {
+      "lang": "python",
+      "code": "# Define all users and banned users\nusers = {\"ada\", \"bob\", \"cy\"}\nbanned = {\"bob\"}\n# Find users who are not banned\nactive = users.difference(banned)\nprint(sorted(active))",
+      "output": "['ada', 'cy']"
+    },
+    "related": ["set-difference_update", "set-symmetric_difference", "set-intersection"],
+    "keywords": ["subtract", "exclude", "minus"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.difference"
+  },
+  {
+    "id": "set-difference_update",
+    "name": "set.difference_update",
+    "signature": "set.difference_update(*others)",
+    "module": "set",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Removes from the set in place all elements found in any of the other iterables.",
+    "params": [
+      {
+        "name": "*others",
+        "type": "Iterable",
+        "optional": true,
+        "description": "One or more iterables whose elements should be removed from this set."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a set of available seats\nseats = {1, 2, 3, 4}\n# Remove already-booked seats in place\nseats.difference_update([2, 4])\n# Print the remaining seats\nprint(sorted(seats))",
+      "output": "[1, 3]"
+    },
+    "related": ["set-difference", "set-discard", "set-remove"],
+    "keywords": ["subtract in place", "remove many", "filter"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.difference_update"
+  },
+  {
+    "id": "set-discard",
+    "name": "set.discard",
+    "signature": "set.discard(elem)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes an element from the set if it is present, doing nothing if it is absent.",
+    "params": [
+      {
+        "name": "elem",
+        "type": "Hashable",
+        "optional": false,
+        "description": "The element to remove if present."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a set of colors\ncolors = {\"red\", \"blue\"}\n# Discard an existing item and a missing item safely\ncolors.discard(\"blue\")\ncolors.discard(\"green\")\nprint(colors)",
+      "output": "{'red'}"
+    },
+    "gotcha": "Unlike set.remove(), discard() never raises KeyError when the element is missing.",
+    "related": ["set-remove", "set-pop", "set-add"],
+    "keywords": ["safe remove", "delete", "no error"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.discard"
+  },
+  {
+    "id": "set-intersection",
+    "name": "set.intersection",
+    "signature": "set.intersection(*others)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new set containing only the elements present in this set and all given iterables.",
+    "params": [
+      {
+        "name": "*others",
+        "type": "Iterable",
+        "optional": true,
+        "description": "One or more iterables to intersect with this set."
+      }
+    ],
+    "returns": "A new set of common elements.",
+    "example": {
+      "lang": "python",
+      "code": "# Define skills for two team members\na = {\"python\", \"sql\", \"git\"}\nb = {\"git\", \"rust\", \"sql\"}\n# Find skills shared by both\nshared = a.intersection(b)\nprint(sorted(shared))",
+      "output": "['git', 'sql']"
+    },
+    "related": ["set-intersection_update", "set-union", "set-isdisjoint"],
+    "keywords": ["common", "overlap", "and"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.intersection"
+  },
+  {
+    "id": "set-intersection_update",
+    "name": "set.intersection_update",
+    "signature": "set.intersection_update(*others)",
+    "module": "set",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Updates the set in place, keeping only elements found in it and all given iterables.",
+    "params": [
+      {
+        "name": "*others",
+        "type": "Iterable",
+        "optional": true,
+        "description": "One or more iterables whose common elements are kept."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a set of candidate IDs\ncandidates = {1, 2, 3, 4}\n# Keep only IDs that also appear in the approved list\ncandidates.intersection_update([2, 3, 5])\n# Print the filtered set\nprint(sorted(candidates))",
+      "output": "[2, 3]"
+    },
+    "related": ["set-intersection", "set-difference_update"],
+    "keywords": ["keep common", "in place", "filter"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.intersection_update"
+  },
+  {
+    "id": "set-isdisjoint",
+    "name": "set.isdisjoint",
+    "signature": "set.isdisjoint(other)",
+    "module": "set",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns True if the set and another iterable share no elements at all.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Iterable",
+        "optional": false,
+        "description": "Another iterable to check for overlapping elements."
+      }
+    ],
+    "returns": "True if the two collections have no elements in common, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Define even and odd number sets\nevens = {2, 4, 6}\nodds = {1, 3, 5}\n# Check whether they share any elements\nprint(evens.isdisjoint(odds))",
+      "output": "True"
+    },
+    "related": ["set-intersection", "set-issubset"],
+    "keywords": ["no overlap", "mutually exclusive", "disjoint"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.isdisjoint"
+  },
+  {
+    "id": "set-issubset",
+    "name": "set.issubset",
+    "signature": "set.issubset(other)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns True if every element in this set is also present in the other iterable.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Iterable",
+        "optional": false,
+        "description": "An iterable that may contain all elements of this set."
+      }
+    ],
+    "returns": "True if this set is a subset of other, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Define required permissions and user permissions\nrequired = {\"read\", \"write\"}\nuser_perms = {\"read\", \"write\", \"admin\"}\n# Check if all required permissions are present\nprint(required.issubset(user_perms))",
+      "output": "True"
+    },
+    "related": ["set-issuperset", "set-isdisjoint"],
+    "keywords": ["contained in", "subset", "all in"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.issubset"
+  },
+  {
+    "id": "set-issuperset",
+    "name": "set.issuperset",
+    "signature": "set.issuperset(other)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns True if this set contains every element from the other iterable.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Iterable",
+        "optional": false,
+        "description": "An iterable whose elements must all appear in this set."
+      }
+    ],
+    "returns": "True if this set is a superset of other, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Define available toppings and requested toppings\navailable = {\"cheese\", \"olives\", \"basil\"}\norder = [\"cheese\", \"basil\"]\n# Check if the kitchen has every requested topping\nprint(available.issuperset(order))",
+      "output": "True"
+    },
+    "related": ["set-issubset", "set-isdisjoint"],
+    "keywords": ["contains all", "superset"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.issuperset"
+  },
+  {
+    "id": "set-pop",
+    "name": "set.pop",
+    "signature": "set.pop()",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes and returns an arbitrary element from the set.",
+    "params": [],
+    "returns": "The removed element from the set.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a set with a single guaranteed item\nitems = {\"only\"}\n# Pop and capture an element from the set\npicked = items.pop()\n# Print the popped item and the now-empty set\nprint(picked, items)",
+      "output": "only set()"
+    },
+    "gotcha": "Sets are unordered, so you cannot predict which element pop() will return; raises KeyError if empty.",
+    "related": ["set-remove", "set-discard", "list-pop"],
+    "keywords": ["remove arbitrary", "take one"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.pop"
+  },
+  {
+    "id": "set-remove",
+    "name": "set.remove",
+    "signature": "set.remove(elem)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes a specific element from the set in place, raising KeyError if it is not found.",
+    "params": [
+      {
+        "name": "elem",
+        "type": "Hashable",
+        "optional": false,
+        "description": "The element to remove from the set."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a set of active flags\nflags = {\"fast\", \"verbose\", \"color\"}\n# Remove \"verbose\" from the set\nflags.remove(\"verbose\")\n# Print the remaining flags sorted\nprint(sorted(flags))",
+      "output": "['color', 'fast']"
+    },
+    "gotcha": "Raises KeyError if elem is absent; use set.discard() when missing elements should be ignored.",
+    "related": ["set-discard", "set-pop", "list-remove"],
+    "keywords": ["delete", "strict remove"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.remove"
+  },
+  {
+    "id": "set-symmetric_difference",
+    "name": "set.symmetric_difference",
+    "signature": "set.symmetric_difference(other)",
+    "module": "set",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a new set with elements that are in either this set or the other iterable, but not both.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Iterable",
+        "optional": false,
+        "description": "Another iterable to compare against this set."
+      }
+    ],
+    "returns": "A new set of elements exclusive to one collection.",
+    "example": {
+      "lang": "python",
+      "code": "# Compare yesterday's and today's items\nyesterday = {\"a\", \"b\", \"c\"}\ntoday = {\"b\", \"c\", \"d\"}\n# Find items that changed (in one day only)\nchanged = yesterday.symmetric_difference(today)\nprint(sorted(changed))",
+      "output": "['a', 'd']"
+    },
+    "related": ["set-symmetric_difference_update", "set-difference", "set-union"],
+    "keywords": ["xor", "exclusive", "diff"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.symmetric_difference"
+  },
+  {
+    "id": "set-symmetric_difference_update",
+    "name": "set.symmetric_difference_update",
+    "signature": "set.symmetric_difference_update(other)",
+    "module": "set",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Updates the set in place to keep only elements found in either this set or other, but not both.",
+    "params": [
+      {
+        "name": "other",
+        "type": "Iterable",
+        "optional": false,
+        "description": "Another iterable to XOR with this set in place."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a set of toggled switches\ns = {1, 2, 3}\n# Toggle switches 2 and 4 (2 turns off, 4 turns on)\ns.symmetric_difference_update([2, 4])\n# Print the resulting set\nprint(sorted(s))",
+      "output": "[1, 3, 4]"
+    },
+    "related": ["set-symmetric_difference", "set-difference_update"],
+    "keywords": ["xor in place", "toggle"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.symmetric_difference_update"
+  },
+  {
+    "id": "set-union",
+    "name": "set.union",
+    "signature": "set.union(*others)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a new set containing all unique elements from this set and all given iterables.",
+    "params": [
+      {
+        "name": "*others",
+        "type": "Iterable",
+        "optional": true,
+        "description": "One or more iterables whose elements are combined into the new set."
+      }
+    ],
+    "returns": "A new set containing the combined unique elements.",
+    "example": {
+      "lang": "python",
+      "code": "# Define two sets of tags\na = {\"web\", \"api\"}\nb = {\"api\", \"db\"}\n# Combine both sets without duplicates\nall_tags = a.union(b)\nprint(sorted(all_tags))",
+      "output": "['api', 'db', 'web']"
+    },
+    "related": ["set-update", "set-intersection", "set-difference"],
+    "keywords": ["combine", "merge", "or"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.union"
+  },
+  {
+    "id": "set-update",
+    "name": "set.update",
+    "signature": "set.update(*others)",
+    "module": "set",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds all elements from one or more iterables into the set in place.",
+    "params": [
+      {
+        "name": "*others",
+        "type": "Iterable",
+        "optional": true,
+        "description": "One or more iterables whose elements are added to this set."
+      }
+    ],
+    "returns": "None (modifies the set in place).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a set of seen visitors\nseen = {\"ada\"}\n# Add a batch of new visitors in place\nseen.update([\"bob\", \"ada\", \"cy\"])\n# Print the unique visitors\nprint(sorted(seen))",
+      "output": "['ada', 'bob', 'cy']"
+    },
+    "related": ["set-union", "set-add", "list-extend"],
+    "keywords": ["add many", "merge in place"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#frozenset.update"
+  },
+  {
+    "id": "tuple-count",
+    "name": "tuple.count",
+    "signature": "tuple.count(value)",
+    "module": "tuple",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Counts how many times a given value appears in the tuple.",
+    "params": [
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to count occurrences of."
+      }
+    ],
+    "returns": "An integer count of matching elements (0 if not found).",
+    "example": {
+      "lang": "python",
+      "code": "# Create a tuple of dice rolls\nrolls = (6, 2, 6, 4, 6)\n# Count how many sixes were rolled\nsixes = rolls.count(6)\n# Print the count\nprint(sixes)",
+      "output": "3"
+    },
+    "related": ["tuple-index", "list-count"],
+    "keywords": ["occurrences", "tally", "tuple"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+  },
+  {
+    "id": "tuple-index",
+    "name": "tuple.index",
+    "signature": "tuple.index(value, start=0, stop=sys.maxsize)",
+    "module": "tuple",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the zero-based index of the first matching value in the tuple.",
+    "params": [
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Index at which to start searching."
+      },
+      {
+        "name": "stop",
+        "type": "int",
+        "optional": true,
+        "default": "sys.maxsize",
+        "description": "Index at which to stop searching (exclusive)."
+      }
+    ],
+    "returns": "The zero-based integer index of the first match.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a tuple of RGB channel names\nchannels = (\"R\", \"G\", \"B\", \"A\")\n# Find the position of the green channel\npos = channels.index(\"G\")\n# Print the index\nprint(pos)",
+      "output": "1"
+    },
+    "gotcha": "Raises ValueError if the value is not in the tuple.",
+    "related": ["tuple-count", "list-index"],
+    "keywords": ["find", "position", "tuple"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+  },
+  {
+    "id": "bytes-decode",
+    "name": "bytes.decode",
+    "signature": "bytes.decode(encoding='utf-8', errors='strict')",
+    "module": "bytes",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Decodes a bytes object into a text string using the specified character encoding.",
+    "params": [
+      {
+        "name": "encoding",
+        "type": "str",
+        "optional": true,
+        "default": "'utf-8'",
+        "description": "The character encoding used to decode the bytes."
+      },
+      {
+        "name": "errors",
+        "type": "str",
+        "optional": true,
+        "default": "'strict'",
+        "description": "Error handling scheme such as 'strict', 'ignore', or 'replace'."
+      }
+    ],
+    "returns": "A decoded str object.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with UTF-8 encoded bytes\nraw = b\"hello world\"\n# Decode the bytes into a Python string\ntext = raw.decode(\"utf-8\")\n# Print the string and its type\nprint(text, type(text).__name__)",
+      "output": "hello world str"
+    },
+    "gotcha": "Raises UnicodeDecodeError if the bytes are not valid in the chosen encoding and errors='strict'.",
+    "related": ["str-encode", "int-from_bytes"],
+    "keywords": ["utf-8", "bytes to str", "text"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#bytes.decode"
+  },
+  {
+    "id": "int-from_bytes",
+    "name": "int.from_bytes",
+    "signature": "int.from_bytes(bytes, byteorder='big', *, signed=False)",
+    "module": "int",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Converts a sequence of raw bytes into an integer using the specified byte order and sign.",
+    "params": [
+      {
+        "name": "bytes",
+        "type": "bytes | bytearray",
+        "optional": false,
+        "description": "The byte sequence representing the integer."
+      },
+      {
+        "name": "byteorder",
+        "type": "str",
+        "optional": true,
+        "default": "'big'",
+        "description": "Byte ordering: 'big' (most significant byte first) or 'little'."
+      },
+      {
+        "name": "signed",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "Whether two's complement is used to represent negative integers."
+      }
+    ],
+    "returns": "The decoded Python int.",
+    "example": {
+      "lang": "python",
+      "code": "# Represent 258 (0x0102) as two big-endian bytes\nraw = b\"\\x01\\x02\"\n# Convert the bytes back into an integer\nnum = int.from_bytes(raw, byteorder=\"big\")\n# Print the integer value\nprint(num)",
+      "output": "258"
+    },
+    "gotcha": "Using the wrong byteorder ('big' vs 'little') silently produces a completely different number.",
+    "related": ["bytes-decode", "int"],
+    "keywords": ["endian", "binary", "decode integer"],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#int.from_bytes"
+  }
+]

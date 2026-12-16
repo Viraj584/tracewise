@@ -1,0 +1,1620 @@
+[
+  {
+    "id": "std-cout",
+    "name": "std::cout",
+    "signature": "ostream& operator<<(ostream& os, const T& value)",
+    "module": "iostream",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes formatted values to the standard output stream using the insertion operator.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T&",
+        "description": "The value to format and insert into standard output."
+      }
+    ],
+    "returns": "ostream&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include the standard I/O stream header.\n#include <iostream>\nint main() {\n    // Store an integer and a label.\n    int score = 42;\n    // Print both values separated by text and a newline.\n    std::cout << \"score = \" << score << '\\n';\n    return 0;\n}",
+      "output": "score = 42"
+    },
+    "gotcha": "Prefer '\\n' over std::endl in loops because std::endl flushes the output buffer every time and slows down I/O.",
+    "related": [
+      "std-cerr",
+      "std-cin",
+      "std-println"
+    ],
+    "keywords": [
+      "cout",
+      "print",
+      "stdout",
+      "ostream",
+      "output"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/cout"
+  },
+  {
+    "id": "std-cerr",
+    "name": "std::cerr",
+    "signature": "ostream& operator<<(ostream& os, const T& value)",
+    "module": "iostream",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes diagnostic and error messages to the unbuffered standard error stream.",
+    "params": [
+      {
+        "name": "value",
+        "type": "const T&",
+        "description": "The error text or value to write to standard error."
+      }
+    ],
+    "returns": "ostream&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include the standard I/O stream header.\n#include <iostream>\nint main() {\n    // Simulate a missing configuration value.\n    int port = -1;\n    // Report the problem to standard error.\n    if (port < 0) {\n        std::cerr << \"Error: invalid port \" << port << '\\n';\n    }\n    return 0;\n}",
+      "output": "Error: invalid port -1"
+    },
+    "gotcha": "std::cerr sets unitbuf by default, so it flushes after every insertion and keeps error logs separate from redirected stdout.",
+    "related": [
+      "std-cout",
+      "std-cin"
+    ],
+    "keywords": [
+      "cerr",
+      "stderr",
+      "error",
+      "logging",
+      "diagnostics"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/cerr"
+  },
+  {
+    "id": "std-cin",
+    "name": "std::cin",
+    "signature": "istream& operator>>(istream& is, T& value)",
+    "module": "iostream",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads whitespace-delimited values from standard input into typed variables.",
+    "params": [
+      {
+        "name": "value",
+        "type": "T&",
+        "description": "The variable that receives the parsed input value."
+      }
+    ],
+    "returns": "istream&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include the standard I/O stream header.\n#include <iostream>\nint main() {\n    // Read two integers from standard input (e.g., \"3 4\").\n    int a = 0, b = 0;\n    if (std::cin >> a >> b) {\n        // Print their sum.\n        std::cout << (a + b) << '\\n';\n    }\n    return 0;\n}",
+      "output": "7"
+    },
+    "gotcha": "The >> operator stops at whitespace and leaves the trailing newline in the buffer, which trips up a subsequent std::getline.",
+    "related": [
+      "std-getline",
+      "std-cout"
+    ],
+    "keywords": [
+      "cin",
+      "stdin",
+      "input",
+      "read",
+      "istream"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/cin"
+  },
+  {
+    "id": "std-getline",
+    "name": "std::getline",
+    "signature": "istream& getline(istream& input, string& str, char delim = '\\n')",
+    "module": "string",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads characters from an input stream into a string until a delimiter character or end-of-file is reached.",
+    "params": [
+      {
+        "name": "input",
+        "type": "istream&",
+        "description": "The input stream to read characters from."
+      },
+      {
+        "name": "str",
+        "type": "string&",
+        "description": "The string whose contents are replaced with the extracted line."
+      },
+      {
+        "name": "delim",
+        "type": "char",
+        "optional": true,
+        "default": "'\\n'",
+        "description": "The delimiter character that ends extraction and is consumed but not stored."
+      }
+    ],
+    "returns": "istream&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include string and stringstream headers.\n#include <iostream>\n#include <sstream>\n#include <string>\nint main() {\n    // Use a stringstream to simulate multi-line input.\n    std::istringstream input(\"Ada Lovelace\\nGrace Hopper\\n\");\n    std::string line;\n    // Read the first full line including spaces.\n    std::getline(input, line);\n    std::cout << line << '\\n';\n    return 0;\n}",
+      "output": "Ada Lovelace"
+    },
+    "gotcha": "If you mixed std::cin >> var earlier, call std::cin >> std::ws or std::cin.ignore() before std::getline to discard the leftover newline.",
+    "related": [
+      "std-cin",
+      "std-stringstream"
+    ],
+    "keywords": [
+      "getline",
+      "line",
+      "read",
+      "delimiter",
+      "input"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/getline"
+  },
+  {
+    "id": "std-format",
+    "name": "std::format",
+    "signature": "string format(format_string<Args...> fmt, Args&&... args)",
+    "module": "format",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Formats arguments into a new std::string using Python-style type-safe replacement fields (C++20).",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_string<Args...>",
+        "description": "A compile-time checked format string containing {} placeholders and optional format specs."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "The values to format into the placeholders."
+      }
+    ],
+    "returns": "string",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include format and iostream headers (C++20).\n#include <format>\n#include <iostream>\nint main() {\n    // Format a name and a floating-point number to 2 decimal places.\n    std::string msg = std::format(\"Pi for {} is {:.2f}\", \"circle\", 3.14159);\n    // Print the formatted string.\n    std::cout << msg << '\\n';\n    return 0;\n}",
+      "output": "Pi for circle is 3.14"
+    },
+    "gotcha": "The format string must be a compile-time constant; use std::vformat for runtime format strings.",
+    "related": [
+      "std-print",
+      "std-println",
+      "std-setprecision"
+    ],
+    "keywords": [
+      "format",
+      "c++20",
+      "interpolation",
+      "placeholders",
+      "printf"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/utility/format/format"
+  },
+  {
+    "id": "std-print",
+    "name": "std::print",
+    "signature": "void print(FILE* stream = stdout, format_string<Args...> fmt, Args&&... args)",
+    "module": "print",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Formats and writes text directly to stdout or a C FILE* stream without adding a newline (C++23).",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE*",
+        "optional": true,
+        "default": "stdout",
+        "description": "Optional target C stream such as stderr; defaults to stdout when omitted."
+      },
+      {
+        "name": "fmt",
+        "type": "format_string<Args...>",
+        "description": "Compile-time checked format string."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Values substituted into the format string."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include the C++23 print header.\n#include <print>\nint main() {\n    // Print two parts on the same line without an automatic newline.\n    std::print(\"Loading \");\n    std::print(\"{}%\\n\", 100);\n    return 0;\n}",
+      "output": "Loading 100%"
+    },
+    "gotcha": "Requires C++23 (<print>); unlike std::println, std::print does not append a newline automatically.",
+    "related": [
+      "std-println",
+      "std-format",
+      "std-cout"
+    ],
+    "keywords": [
+      "print",
+      "c++23",
+      "format",
+      "stdout"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/print"
+  },
+  {
+    "id": "std-println",
+    "name": "std::println",
+    "signature": "void println(FILE* stream = stdout, format_string<Args...> fmt, Args&&... args)",
+    "module": "print",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Formats arguments and writes them to stdout or a FILE* stream followed by a newline (C++23).",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE*",
+        "optional": true,
+        "default": "stdout",
+        "description": "Optional target C stream such as stderr; defaults to stdout when omitted."
+      },
+      {
+        "name": "fmt",
+        "type": "format_string<Args...>",
+        "description": "Compile-time checked format string; can be omitted to print a blank line."
+      },
+      {
+        "name": "args",
+        "type": "Args&&...",
+        "description": "Values substituted into the format string."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include the C++23 print header.\n#include <print>\nint main() {\n    // Format and print a complete line with an automatic newline.\n    std::println(\"Item #{}: {}\", 1, \"Ready\");\n    return 0;\n}",
+      "output": "Item #1: Ready"
+    },
+    "gotcha": "To print literal braces '{' or '}', escape them by doubling as '{{' and '}}'.",
+    "related": [
+      "std-print",
+      "std-format",
+      "std-cout"
+    ],
+    "keywords": [
+      "println",
+      "c++23",
+      "newline",
+      "format"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/println"
+  },
+  {
+    "id": "std-setw",
+    "name": "std::setw",
+    "signature": "/*unspecified*/ setw(int n)",
+    "module": "iomanip",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that sets the minimum field width for the very next formatted output or input operation.",
+    "params": [
+      {
+        "name": "n",
+        "type": "int",
+        "description": "Minimum field width in characters."
+      }
+    ],
+    "returns": "unspecified manipulator",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and iomanip for field width formatting.\n#include <iomanip>\n#include <iostream>\nint main() {\n    // Right-align 42 in a 5-character wide field.\n    std::cout << '[' << std::setw(5) << 42 << ']' << '\\n';\n    return 0;\n}",
+      "output": "[   42]"
+    },
+    "gotcha": "Unlike most manipulators, std::setw is NOT sticky: it resets to 0 immediately after the next insertion or extraction.",
+    "related": [
+      "std-setprecision",
+      "std-fixed",
+      "std-cout"
+    ],
+    "keywords": [
+      "setw",
+      "width",
+      "padding",
+      "align",
+      "iomanip"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/manip/setw"
+  },
+  {
+    "id": "std-setprecision",
+    "name": "std::setprecision",
+    "signature": "/*unspecified*/ setprecision(int n)",
+    "module": "iomanip",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that sets the number of digits printed for floating-point values.",
+    "params": [
+      {
+        "name": "n",
+        "type": "int",
+        "description": "Number of significant digits (default mode) or digits after the decimal point (with std::fixed)."
+      }
+    ],
+    "returns": "unspecified manipulator",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and iomanip for precision formatting.\n#include <iomanip>\n#include <iostream>\nint main() {\n    double pi = 3.14159265;\n    // Print 3 digits after the decimal point using fixed + setprecision.\n    std::cout << std::fixed << std::setprecision(3) << pi << '\\n';\n    return 0;\n}",
+      "output": "3.142"
+    },
+    "gotcha": "Without std::fixed or std::scientific, setprecision(n) controls total significant digits rather than decimal places.",
+    "related": [
+      "std-fixed",
+      "std-setw",
+      "std-format"
+    ],
+    "keywords": [
+      "setprecision",
+      "decimals",
+      "float",
+      "rounding",
+      "iomanip"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/manip/setprecision"
+  },
+  {
+    "id": "std-fixed",
+    "name": "std::fixed",
+    "signature": "ios_base& fixed(ios_base& str)",
+    "module": "iostream",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that switches floating-point output to fixed-point decimal notation.",
+    "params": [
+      {
+        "name": "str",
+        "type": "ios_base&",
+        "description": "The stream whose floatfield format flag is updated (usually passed via <<)."
+      }
+    ],
+    "returns": "ios_base&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and iomanip.\n#include <iomanip>\n#include <iostream>\nint main() {\n    double price = 19.5;\n    // Force fixed-point notation with two decimal places.\n    std::cout << std::fixed << std::setprecision(2) << price << '\\n';\n    return 0;\n}",
+      "output": "19.50"
+    },
+    "gotcha": "std::fixed is sticky for the lifetime of the stream; reset it with std::defaultfloat if you want default formatting again.",
+    "related": [
+      "std-setprecision",
+      "std-boolalpha",
+      "std-cout"
+    ],
+    "keywords": [
+      "fixed",
+      "float",
+      "decimal",
+      "notation",
+      "manipulator"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/manip/fixed"
+  },
+  {
+    "id": "std-ifstream",
+    "name": "std::ifstream",
+    "signature": "explicit ifstream(const string& filename, ios_base::openmode mode = ios_base::in)",
+    "module": "fstream",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Input file stream class for reading text or binary data from a file on disk using RAII.",
+    "params": [
+      {
+        "name": "filename",
+        "type": "const string&",
+        "optional": true,
+        "description": "Path to the file to open for reading."
+      },
+      {
+        "name": "mode",
+        "type": "ios_base::openmode",
+        "optional": true,
+        "default": "ios_base::in",
+        "description": "Open mode flags such as std::ios::binary."
+      }
+    ],
+    "returns": "ifstream",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include fstream, iostream, and string headers.\n#include <fstream>\n#include <iostream>\n#include <string>\nint main() {\n    // Open a file for reading; closes automatically when out of scope.\n    std::ifstream file(\"greeting.txt\");\n    std::string line;\n    if (std::getline(file, line)) {\n        std::cout << line << '\\n';\n    }\n    return 0;\n}",
+      "output": "Hello from file"
+    },
+    "gotcha": "Always check if (file) or file.is_open() before reading; constructing std::ifstream on a missing file does not throw by default.",
+    "related": [
+      "std-ofstream",
+      "std-getline"
+    ],
+    "keywords": [
+      "ifstream",
+      "file",
+      "read",
+      "fstream",
+      "raii"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/basic_ifstream"
+  },
+  {
+    "id": "std-ofstream",
+    "name": "std::ofstream",
+    "signature": "explicit ofstream(const string& filename, ios_base::openmode mode = ios_base::out)",
+    "module": "fstream",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Output file stream class for creating or writing to files on disk with automatic closing.",
+    "params": [
+      {
+        "name": "filename",
+        "type": "const string&",
+        "optional": true,
+        "description": "Path to the file to open or create for writing."
+      },
+      {
+        "name": "mode",
+        "type": "ios_base::openmode",
+        "optional": true,
+        "default": "ios_base::out",
+        "description": "Open mode flags, such as std::ios::app to append instead of truncating."
+      }
+    ],
+    "returns": "ofstream",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include fstream and iostream headers.\n#include <fstream>\n#include <iostream>\nint main() {\n    // Open or create out.txt and write a line.\n    std::ofstream out(\"out.txt\");\n    if (out) {\n        out << \"Saved\\n\";\n        std::cout << \"Wrote file\\n\";\n    }\n    return 0;\n}",
+      "output": "Wrote file"
+    },
+    "gotcha": "Opening an existing file with default std::ios::out truncates it to zero bytes; pass std::ios::app to append.",
+    "related": [
+      "std-ifstream",
+      "std-cout"
+    ],
+    "keywords": [
+      "ofstream",
+      "file",
+      "write",
+      "append",
+      "fstream"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/basic_ofstream"
+  },
+  {
+    "id": "std-stringstream",
+    "name": "std::stringstream",
+    "signature": "explicit stringstream(const string& str = \"\", ios_base::openmode mode = ios_base::in | ios_base::out)",
+    "module": "sstream",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "In-memory stream that supports both reading from and writing to a std::string.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "optional": true,
+        "default": "\"\"",
+        "description": "Initial string contents for the stream buffer."
+      },
+      {
+        "name": "mode",
+        "type": "ios_base::openmode",
+        "optional": true,
+        "default": "ios_base::in | ios_base::out",
+        "description": "Stream open mode flags."
+      }
+    ],
+    "returns": "stringstream",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include sstream, iostream, and string.\n#include <iostream>\n#include <sstream>\n#include <string>\nint main() {\n    // Parse space-separated values from an in-memory string.\n    std::stringstream ss(\"10 20\");\n    int x = 0, y = 0;\n    ss >> x >> y;\n    std::cout << (x + y) << '\\n';\n    return 0;\n}",
+      "output": "30"
+    },
+    "gotcha": "When reusing a stringstream, call both ss.str(\"\") and ss.clear() to reset both the buffer and EOF/error flags.",
+    "related": [
+      "std-getline",
+      "std-format"
+    ],
+    "keywords": [
+      "stringstream",
+      "parse",
+      "split",
+      "buffer",
+      "sstream"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/basic_stringstream"
+  },
+  {
+    "id": "std-boolalpha",
+    "name": "std::boolalpha",
+    "signature": "ios_base& boolalpha(ios_base& str)",
+    "module": "iostream",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Stream manipulator that formats boolean values as 'true'/'false' instead of '1'/'0'.",
+    "params": [
+      {
+        "name": "str",
+        "type": "ios_base&",
+        "description": "The stream whose boolalpha flag is enabled."
+      }
+    ],
+    "returns": "ios_base&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream.\n#include <iostream>\nint main() {\n    bool ready = true;\n    // Enable textual boolean output.\n    std::cout << std::boolalpha << ready << ' ' << !ready << '\\n';\n    return 0;\n}",
+      "output": "true false"
+    },
+    "gotcha": "std::boolalpha remains active on the stream until you apply std::noboolalpha.",
+    "related": [
+      "std-fixed",
+      "std-cout"
+    ],
+    "keywords": [
+      "boolalpha",
+      "bool",
+      "true",
+      "false",
+      "manipulator"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/io/manip/boolalpha"
+  },
+  {
+    "id": "string-size",
+    "name": "string::size",
+    "signature": "size_type size() const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns the number of char elements (bytes) currently stored in the string.",
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string word = \"C++23\";\n    // Query the byte length of the string.\n    std::cout << word.size() << '\\n';\n    return 0;\n}",
+      "output": "5"
+    },
+    "gotcha": "size() returns an unsigned size_t and counts bytes, not Unicode code points in UTF-8 strings.",
+    "related": [
+      "string-empty",
+      "string-reserve",
+      "vector-size"
+    ],
+    "keywords": [
+      "size",
+      "length",
+      "bytes",
+      "count",
+      "string"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/size"
+  },
+  {
+    "id": "string-empty",
+    "name": "string::empty",
+    "signature": "bool empty() const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string contains zero characters.",
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string s;\n    // Check if the default-constructed string is empty.\n    std::cout << std::boolalpha << s.empty() << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Prefer s.empty() over s.size() == 0 for clarity and consistency with all standard containers.",
+    "related": [
+      "string-size",
+      "string-clear"
+    ],
+    "keywords": [
+      "empty",
+      "blank",
+      "zero",
+      "check",
+      "string"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/empty"
+  },
+  {
+    "id": "string-at",
+    "name": "string::at",
+    "signature": "reference at(size_type pos)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a reference to the character at index pos with bounds checking.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "size_t",
+        "description": "Zero-based index of the character to access."
+      }
+    ],
+    "returns": "char& (or const char& on const string)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string lang = \"C++\";\n    // Safely access and print the second character.\n    std::cout << lang.at(1) << '\\n';\n    return 0;\n}",
+      "output": "+"
+    },
+    "gotcha": "Throws std::out_of_range if pos >= size(), unlike operator[] which causes undefined behavior.",
+    "related": [
+      "string-substr",
+      "vector-at"
+    ],
+    "keywords": [
+      "at",
+      "index",
+      "bounds",
+      "character",
+      "out_of_range"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/at"
+  },
+  {
+    "id": "string-push-back",
+    "name": "string::push_back",
+    "signature": "void push_back(char ch)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends a single character to the end of the string.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "char",
+        "description": "The character to append."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string word = \"hi\";\n    // Append a single exclamation mark.\n    word.push_back('!');\n    std::cout << word << '\\n';\n    return 0;\n}",
+      "output": "hi!"
+    },
+    "gotcha": "push_back only accepts a single char; use append() or += to add a string or string literal.",
+    "related": [
+      "string-pop-back",
+      "string-append"
+    ],
+    "keywords": [
+      "push_back",
+      "append",
+      "char",
+      "add"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/push_back"
+  },
+  {
+    "id": "string-pop-back",
+    "name": "string::pop_back",
+    "signature": "void pop_back()",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes the last character from the string, reducing its size by one.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string csv = \"a,b,\";\n    // Remove the trailing comma if present.\n    if (!csv.empty()) {\n        csv.pop_back();\n    }\n    std::cout << csv << '\\n';\n    return 0;\n}",
+      "output": "a,b"
+    },
+    "gotcha": "Calling pop_back() on an empty string is undefined behavior; always check !s.empty() first.",
+    "related": [
+      "string-push-back",
+      "string-erase"
+    ],
+    "keywords": [
+      "pop_back",
+      "remove",
+      "trailing",
+      "last"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/pop_back"
+  },
+  {
+    "id": "string-append",
+    "name": "string::append",
+    "signature": "string& append(const string& str, size_type subpos = 0, size_type sublen = npos)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Appends characters from another string, C-string, or repeated char to the end of the string.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "The source string to append."
+      },
+      {
+        "name": "subpos",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index in str when appending a substring."
+      },
+      {
+        "name": "sublen",
+        "type": "size_t",
+        "optional": true,
+        "default": "npos",
+        "description": "Maximum number of characters to append from str."
+      }
+    ],
+    "returns": "string&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string msg = \"Hello\";\n    // Append a comma, space, and \"world\" in place.\n    msg.append(\", world\");\n    std::cout << msg << '\\n';\n    return 0;\n}",
+      "output": "Hello, world"
+    },
+    "gotcha": "append() returns *this, so multiple calls can be chained, and it avoids temporary allocations compared to +.",
+    "related": [
+      "string-push-back",
+      "string-insert"
+    ],
+    "keywords": [
+      "append",
+      "concatenate",
+      "join",
+      "string"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/append"
+  },
+  {
+    "id": "string-insert",
+    "name": "string::insert",
+    "signature": "string& insert(size_type index, const string& str)",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Inserts characters or another string at the specified position, shifting later characters right.",
+    "params": [
+      {
+        "name": "index",
+        "type": "size_t",
+        "description": "Zero-based position at which to insert."
+      },
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "The string to insert."
+      }
+    ],
+    "returns": "string&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string text = \"Hello world\";\n    // Insert \"C++ \" before \"world\" at index 6.\n    text.insert(6, \"C++ \");\n    std::cout << text << '\\n';\n    return 0;\n}",
+      "output": "Hello C++ world"
+    },
+    "gotcha": "Inserting near the beginning of a long string is O(n) because all subsequent characters must be shifted.",
+    "related": [
+      "string-erase",
+      "string-replace",
+      "string-append"
+    ],
+    "keywords": [
+      "insert",
+      "splice",
+      "modify",
+      "string"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/insert"
+  },
+  {
+    "id": "string-erase",
+    "name": "string::erase",
+    "signature": "string& erase(size_type index = 0, size_type count = npos)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes count characters starting at index, or erases to the end of the string by default.",
+    "params": [
+      {
+        "name": "index",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index from which characters are removed."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "optional": true,
+        "default": "npos",
+        "description": "Number of characters to remove; npos removes through the end."
+      }
+    ],
+    "returns": "string&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string text = \"Hello, world!\";\n    // Remove \", world\" (7 characters starting at index 5).\n    text.erase(5, 7);\n    std::cout << text << '\\n';\n    return 0;\n}",
+      "output": "Hello!"
+    },
+    "gotcha": "Calling s.erase(pos) with one index argument removes everything from pos to the end, whereas iterator erase(it) removes one char.",
+    "related": [
+      "string-clear",
+      "string-replace",
+      "string-pop-back"
+    ],
+    "keywords": [
+      "erase",
+      "remove",
+      "delete",
+      "truncate"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/erase"
+  },
+  {
+    "id": "string-replace",
+    "name": "string::replace",
+    "signature": "string& replace(size_type pos, size_type count, const string& str)",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Replaces a range of count characters starting at pos with another string.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "size_t",
+        "description": "Starting index of the range to replace."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of characters to replace."
+      },
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "Replacement string (does not need to have the same length)."
+      }
+    ],
+    "returns": "string&",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string msg = \"I like cats\";\n    // Replace \"cats\" (index 7, length 4) with \"C++\".\n    msg.replace(7, 4, \"C++\");\n    std::cout << msg << '\\n';\n    return 0;\n}",
+      "output": "I like C++"
+    },
+    "gotcha": "Unlike Python's str.replace, C++ string::replace operates on index/length ranges, not substring search-and-replace.",
+    "related": [
+      "string-find",
+      "string-erase",
+      "string-insert"
+    ],
+    "keywords": [
+      "replace",
+      "substitute",
+      "range",
+      "modify"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/replace"
+  },
+  {
+    "id": "string-substr",
+    "name": "string::substr",
+    "signature": "string substr(size_type pos = 0, size_type count = npos) const",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a newly allocated copy of the substring starting at pos with up to count characters.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Zero-based starting index of the substring."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "optional": true,
+        "default": "npos",
+        "description": "Maximum number of characters to include."
+      }
+    ],
+    "returns": "string",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string date = \"2026-12-16\";\n    // Extract the 4-digit year starting at index 0.\n    std::string year = date.substr(0, 4);\n    std::cout << year << '\\n';\n    return 0;\n}",
+      "output": "2026"
+    },
+    "gotcha": "Remember the second argument is a character count, not an end index; use std::string_view::substr for zero-copy slicing.",
+    "related": [
+      "string-view-substr",
+      "string-find"
+    ],
+    "keywords": [
+      "substr",
+      "slice",
+      "substring",
+      "extract"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/substr"
+  },
+  {
+    "id": "string-find",
+    "name": "string::find",
+    "signature": "size_type find(const string& str, size_type pos = 0) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the first occurrence of a substring or character starting at pos, returning std::string::npos if not found.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "Substring or character to search for."
+      },
+      {
+        "name": "pos",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Index at which to begin searching forward."
+      }
+    ],
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string path = \"src/main.cpp\";\n    // Locate the first slash.\n    size_t idx = path.find('/');\n    if (idx != std::string::npos) {\n        std::cout << \"Found at \" << idx << '\\n';\n    }\n    return 0;\n}",
+      "output": "Found at 3"
+    },
+    "gotcha": "Never store the result in an int or test if (pos) directly; always compare against std::string::npos.",
+    "related": [
+      "string-rfind",
+      "string-contains",
+      "string-find-first-of"
+    ],
+    "keywords": [
+      "find",
+      "search",
+      "index",
+      "npos"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/find"
+  },
+  {
+    "id": "string-rfind",
+    "name": "string::rfind",
+    "signature": "size_type rfind(const string& str, size_type pos = npos) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds the last occurrence of a substring or character, searching backward from pos.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "Substring or character to search for."
+      },
+      {
+        "name": "pos",
+        "type": "size_t",
+        "optional": true,
+        "default": "npos",
+        "description": "Maximum starting index for the match when searching backward."
+      }
+    ],
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string file = \"archive.tar.gz\";\n    // Find the last dot to isolate the final extension.\n    size_t dot = file.rfind('.');\n    std::cout << file.substr(dot) << '\\n';\n    return 0;\n}",
+      "output": ".gz"
+    },
+    "gotcha": "Returns std::string::npos if not found; passing dot directly to substr without checking npos throws std::out_of_range.",
+    "related": [
+      "string-find",
+      "string-ends-with"
+    ],
+    "keywords": [
+      "rfind",
+      "last",
+      "reverse",
+      "search",
+      "extension"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/rfind"
+  },
+  {
+    "id": "string-find-first-of",
+    "name": "string::find_first_of",
+    "signature": "size_type find_first_of(const string& str, size_type pos = 0) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Finds the first character in the string that matches ANY character in the given set str.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "Set of characters to match against."
+      },
+      {
+        "name": "pos",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Index at which to start searching."
+      }
+    ],
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string text = \"item42\";\n    // Find the index of the first digit.\n    size_t pos = text.find_first_of(\"0123456789\");\n    std::cout << pos << '\\n';\n    return 0;\n}",
+      "output": "4"
+    },
+    "gotcha": "find_first_of(\"abc\") matches 'a', 'b', OR 'c', not the whole substring \"abc\".",
+    "related": [
+      "string-find-first-not-of",
+      "string-find"
+    ],
+    "keywords": [
+      "find_first_of",
+      "charset",
+      "delimiter",
+      "digits"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/find_first_of"
+  },
+  {
+    "id": "string-find-first-not-of",
+    "name": "string::find_first_not_of",
+    "signature": "size_type find_first_not_of(const string& str, size_type pos = 0) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Finds the first character in the string that is NOT in the given character set str.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "Set of characters to skip over."
+      },
+      {
+        "name": "pos",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Index at which to start scanning."
+      }
+    ],
+    "returns": "size_t",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string padded = \"   hello\";\n    // Find the first non-whitespace character to trim leading spaces.\n    size_t start = padded.find_first_not_of(\" \\t\\n\");\n    std::cout << padded.substr(start) << '\\n';\n    return 0;\n}",
+      "output": "hello"
+    },
+    "gotcha": "If every character in the string belongs to str (e.g., all spaces), it returns std::string::npos.",
+    "related": [
+      "string-find-first-of",
+      "string-view-remove-prefix"
+    ],
+    "keywords": [
+      "find_first_not_of",
+      "trim",
+      "whitespace",
+      "skip"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/find_first_not_of"
+  },
+  {
+    "id": "string-starts-with",
+    "name": "string::starts_with",
+    "signature": "bool starts_with(string_view sv) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string begins with the given prefix (C++20).",
+    "params": [
+      {
+        "name": "sv",
+        "type": "string_view",
+        "description": "Prefix string, string_view, or single char to test."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string (C++20).\n#include <iostream>\n#include <string>\nint main() {\n    std::string url = \"https://cppreference.com\";\n    // Check if the URL uses HTTPS.\n    std::cout << std::boolalpha << url.starts_with(\"https://\") << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++20; in C++17 and earlier, check s.rfind(prefix, 0) == 0 instead.",
+    "related": [
+      "string-ends-with",
+      "string-contains"
+    ],
+    "keywords": [
+      "starts_with",
+      "prefix",
+      "c++20",
+      "begin"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/starts_with"
+  },
+  {
+    "id": "string-ends-with",
+    "name": "string::ends_with",
+    "signature": "bool ends_with(string_view sv) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string ends with the given suffix (C++20).",
+    "params": [
+      {
+        "name": "sv",
+        "type": "string_view",
+        "description": "Suffix string, string_view, or single char to test."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string (C++20).\n#include <iostream>\n#include <string>\nint main() {\n    std::string filename = \"main.cpp\";\n    // Check for a .cpp file extension.\n    std::cout << std::boolalpha << filename.ends_with(\".cpp\") << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++20 and is case-sensitive.",
+    "related": [
+      "string-starts-with",
+      "string-contains"
+    ],
+    "keywords": [
+      "ends_with",
+      "suffix",
+      "extension",
+      "c++20"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/ends_with"
+  },
+  {
+    "id": "string-contains",
+    "name": "string::contains",
+    "signature": "bool contains(string_view sv) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the string contains the given substring or character (C++23).",
+    "params": [
+      {
+        "name": "sv",
+        "type": "string_view",
+        "description": "Substring or character to search for."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string (C++23).\n#include <iostream>\n#include <string>\nint main() {\n    std::string log = \"WARN: disk 90% full\";\n    // Check if the log line mentions WARN.\n    std::cout << std::boolalpha << log.contains(\"WARN\") << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "Requires C++23; in C++20 or earlier, use s.find(sub) != std::string::npos.",
+    "related": [
+      "string-find",
+      "string-starts-with",
+      "string-ends-with"
+    ],
+    "keywords": [
+      "contains",
+      "substring",
+      "includes",
+      "c++23"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/contains"
+  },
+  {
+    "id": "string-compare",
+    "name": "string::compare",
+    "signature": "int compare(const string& str) const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Performs a lexicographical three-way comparison against another string or substring.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "The string to compare against."
+      }
+    ],
+    "returns": "int (< 0 if less, 0 if equal, > 0 if greater)",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string a = \"apple\";\n    std::string b = \"banana\";\n    // Negative result means \"apple\" comes before \"banana\".\n    std::cout << (a.compare(b) < 0) << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "Returns 0 when equal, so if (a.compare(b)) is true when they are DIFFERENT; prefer == or < for simple comparisons.",
+    "related": [
+      "string-find",
+      "string-starts-with"
+    ],
+    "keywords": [
+      "compare",
+      "lexicographical",
+      "order",
+      "strcmp"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/compare"
+  },
+  {
+    "id": "string-c-str",
+    "name": "string::c_str",
+    "signature": "const char* c_str() const noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Returns a pointer to a null-terminated C-style character array representing the string's contents.",
+    "returns": "const char*",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include cstdio, iostream, and string.\n#include <cstdio>\n#include <string>\nint main() {\n    std::string name = \"Ada\";\n    // Pass a null-terminated const char* to a C API.\n    std::printf(\"Hello, %s\\n\", name.c_str());\n    return 0;\n}",
+      "output": "Hello, Ada"
+    },
+    "gotcha": "The returned pointer is invalidated if the string is later modified or destroyed; never store it past the string's lifetime.",
+    "related": [
+      "string-size",
+      "vector-data"
+    ],
+    "keywords": [
+      "c_str",
+      "c-string",
+      "null-terminated",
+      "pointer",
+      "ffi"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/c_str"
+  },
+  {
+    "id": "string-clear",
+    "name": "string::clear",
+    "signature": "void clear() noexcept",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes all characters from the string, leaving its size at 0 while usually keeping allocated capacity.",
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string buf = \"temporary\";\n    // Empty the string while keeping its buffer for reuse.\n    buf.clear();\n    std::cout << std::boolalpha << buf.empty() << '\\n';\n    return 0;\n}",
+      "output": "true"
+    },
+    "gotcha": "clear() does not free heap capacity; call shrink_to_fit() afterward if you need to release memory.",
+    "related": [
+      "string-empty",
+      "string-erase",
+      "string-reserve"
+    ],
+    "keywords": [
+      "clear",
+      "empty",
+      "reset",
+      "buffer"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/clear"
+  },
+  {
+    "id": "string-reserve",
+    "name": "string::reserve",
+    "signature": "void reserve(size_type new_cap = 0)",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Pre-allocates storage for at least new_cap characters to avoid repeated reallocations when appending.",
+    "params": [
+      {
+        "name": "new_cap",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Minimum desired capacity in characters."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string out;\n    // Pre-allocate capacity before building a string.\n    out.reserve(64);\n    out.append(\"ok\");\n    std::cout << (out.capacity() >= 64) << '\\n';\n    return 0;\n}",
+      "output": "1"
+    },
+    "gotcha": "reserve() changes capacity, not size(); use resize() if you want to create actual characters.",
+    "related": [
+      "string-size",
+      "vector-reserve"
+    ],
+    "keywords": [
+      "reserve",
+      "capacity",
+      "preallocate",
+      "performance"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/reserve"
+  },
+  {
+    "id": "std-to-string",
+    "name": "std::to_string",
+    "signature": "string to_string(T value)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a numeric value (int, long, double, etc.) into its decimal std::string representation.",
+    "params": [
+      {
+        "name": "value",
+        "type": "int | long | long long | unsigned | double | ...",
+        "description": "The numeric value to convert."
+      }
+    ],
+    "returns": "string",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    int count = 7;\n    // Convert an integer to a string for concatenation.\n    std::string label = \"Count: \" + std::to_string(count);\n    std::cout << label << '\\n';\n    return 0;\n}",
+      "output": "Count: 7"
+    },
+    "gotcha": "For floating-point numbers, std::to_string uses %f (6 decimal places); use std::format for custom precision.",
+    "related": [
+      "std-stoi",
+      "std-stod",
+      "std-format"
+    ],
+    "keywords": [
+      "to_string",
+      "convert",
+      "number",
+      "stringify"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/to_string"
+  },
+  {
+    "id": "std-stoi",
+    "name": "std::stoi",
+    "signature": "int stoi(const string& str, size_t* pos = nullptr, int base = 10)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Parses a signed integer from a std::string, skipping leading whitespace.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "String containing the integer representation."
+      },
+      {
+        "name": "pos",
+        "type": "size_t*",
+        "optional": true,
+        "default": "nullptr",
+        "description": "Optional pointer receiving the index of the first unconverted character."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "optional": true,
+        "default": "10",
+        "description": "Numeric base (0 for auto-detect, or 2..36)."
+      }
+    ],
+    "returns": "int",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string raw = \"42px\";\n    size_t used = 0;\n    // Parse the leading integer and record how many characters were consumed.\n    int val = std::stoi(raw, &used);\n    std::cout << val << \" (used \" << used << \")\\n\";\n    return 0;\n}",
+      "output": "42 (used 2)"
+    },
+    "gotcha": "Throws std::invalid_argument on non-numeric input and std::out_of_range on overflow; it also ignores trailing junk unless you check *pos == str.size().",
+    "related": [
+      "std-stol",
+      "std-stod",
+      "std-to-string"
+    ],
+    "keywords": [
+      "stoi",
+      "parse",
+      "int",
+      "convert"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/stol"
+  },
+  {
+    "id": "std-stol",
+    "name": "std::stol",
+    "signature": "long stol(const string& str, size_t* pos = nullptr, int base = 10)",
+    "module": "string",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Parses a signed long integer from a std::string in the specified base.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "String containing the integer text."
+      },
+      {
+        "name": "pos",
+        "type": "size_t*",
+        "optional": true,
+        "default": "nullptr",
+        "description": "Optional pointer receiving the index of the first unparsed character."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "optional": true,
+        "default": "10",
+        "description": "Numeric base (0 for auto-detect, or 2..36)."
+      }
+    ],
+    "returns": "long",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string hex = \"ff\";\n    // Parse a hexadecimal string using base 16.\n    long n = std::stol(hex, nullptr, 16);\n    std::cout << n << '\\n';\n    return 0;\n}",
+      "output": "255"
+    },
+    "gotcha": "long is 32-bit on Windows (LLP64) and 64-bit on Linux/macOS (LP64); use std::stoll for guaranteed 64-bit integers.",
+    "related": [
+      "std-stoi",
+      "std-stod",
+      "std-to-string"
+    ],
+    "keywords": [
+      "stol",
+      "long",
+      "hex",
+      "parse",
+      "base"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/stol"
+  },
+  {
+    "id": "std-stod",
+    "name": "std::stod",
+    "signature": "double stod(const string& str, size_t* pos = nullptr)",
+    "module": "string",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Parses a double-precision floating-point number from a std::string.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const string&",
+        "description": "String containing the floating-point text."
+      },
+      {
+        "name": "pos",
+        "type": "size_t*",
+        "optional": true,
+        "default": "nullptr",
+        "description": "Optional pointer receiving the index of the first unconverted character."
+      }
+    ],
+    "returns": "double",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string.\n#include <iostream>\n#include <string>\nint main() {\n    std::string input = \"3.5\";\n    // Convert text to double and double it.\n    double x = std::stod(input);\n    std::cout << (x * 2) << '\\n';\n    return 0;\n}",
+      "output": "7"
+    },
+    "gotcha": "Throws std::invalid_argument or std::out_of_range on failure and depends on the C locale's decimal point.",
+    "related": [
+      "std-stoi",
+      "std-stol",
+      "std-to-string"
+    ],
+    "keywords": [
+      "stod",
+      "double",
+      "float",
+      "parse"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/stof"
+  },
+  {
+    "id": "string-view-substr",
+    "name": "string_view::substr",
+    "signature": "constexpr string_view substr(size_type pos = 0, size_type count = npos) const",
+    "module": "string_view",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a zero-copy view of a substring in O(1) time without allocating memory.",
+    "params": [
+      {
+        "name": "pos",
+        "type": "size_t",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the sub-view."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "optional": true,
+        "default": "npos",
+        "description": "Maximum number of characters in the returned view."
+      }
+    ],
+    "returns": "string_view",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string_view (C++17).\n#include <iostream>\n#include <string_view>\nint main() {\n    std::string_view sv = \"key=value\";\n    // Slice after '=' without copying any characters.\n    std::string_view val = sv.substr(4);\n    std::cout << val << '\\n';\n    return 0;\n}",
+      "output": "value"
+    },
+    "gotcha": "A string_view does not own its characters and is NOT guaranteed to be null-terminated; never let it outlive the underlying string.",
+    "related": [
+      "string-substr",
+      "string-view-remove-prefix",
+      "string-view-remove-suffix"
+    ],
+    "keywords": [
+      "string_view",
+      "substr",
+      "zero-copy",
+      "slice",
+      "c++17"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string_view/substr"
+  },
+  {
+    "id": "string-view-remove-prefix",
+    "name": "string_view::remove_prefix",
+    "signature": "constexpr void remove_prefix(size_type n)",
+    "module": "string_view",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Advances the start of the string_view forward by n characters in O(1) without modifying the underlying data.",
+    "params": [
+      {
+        "name": "n",
+        "type": "size_t",
+        "description": "Number of characters to trim from the front (must be <= size())."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string_view (C++17).\n#include <iostream>\n#include <string_view>\nint main() {\n    std::string_view sv = \"   trimmed\";\n    // Shrink the view from the left past the 3 spaces.\n    sv.remove_prefix(3);\n    std::cout << sv << '\\n';\n    return 0;\n}",
+      "output": "trimmed"
+    },
+    "gotcha": "Passing n > size() is undefined behavior; clamp with std::min(n, sv.size()) if n comes from untrusted input.",
+    "related": [
+      "string-view-remove-suffix",
+      "string-view-substr"
+    ],
+    "keywords": [
+      "remove_prefix",
+      "trim",
+      "string_view",
+      "ltrim"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string_view/remove_prefix"
+  },
+  {
+    "id": "string-view-remove-suffix",
+    "name": "string_view::remove_suffix",
+    "signature": "constexpr void remove_suffix(size_type n)",
+    "module": "string_view",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Shrinks the end of the string_view backward by n characters in O(1) without copying or mutating data.",
+    "params": [
+      {
+        "name": "n",
+        "type": "size_t",
+        "description": "Number of characters to trim from the end (must be <= size())."
+      }
+    ],
+    "returns": "void",
+    "example": {
+      "lang": "cpp",
+      "code": "// Include iostream and string_view (C++17).\n#include <iostream>\n#include <string_view>\nint main() {\n    std::string_view sv = \"report.txt\";\n    // Drop the 4-character \".txt\" suffix from the view.\n    sv.remove_suffix(4);\n    std::cout << sv << '\\n';\n    return 0;\n}",
+      "output": "report"
+    },
+    "gotcha": "Passing n > size() is undefined behavior, and remove_suffix does not add a null terminator at the new end.",
+    "related": [
+      "string-view-remove-prefix",
+      "string-view-substr"
+    ],
+    "keywords": [
+      "remove_suffix",
+      "trim",
+      "string_view",
+      "rtrim"
+    ],
+    "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string_view/remove_suffix"
+  }
+]

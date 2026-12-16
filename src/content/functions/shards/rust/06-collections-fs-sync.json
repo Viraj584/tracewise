@@ -1,0 +1,1149 @@
+[
+  {
+    "id": "hashmap-new",
+    "name": "HashMap::new",
+    "signature": "fn new() -> HashMap<K, V, RandomState>",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates an empty HashMap without allocating heap memory until the first key-value pair is inserted.",
+    "params": [],
+    "returns": "HashMap<K, V, RandomState>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Create an empty map and insert one entry.\n    let mut scores = HashMap::new();\n    scores.insert(\"Ada\", 100);\n    // Print the number of entries.\n    println!(\"{}\", scores.len());\n}",
+      "output": "1",
+      "caption": "Creating an empty HashMap"
+    },
+    "gotcha": "HashMap uses a randomized hasher by default (RandomState) for HashDoS resistance, so iteration order is non-deterministic.",
+    "related": ["hashmap-insert", "hashmap-entry"],
+    "keywords": ["hashmap", "new", "map", "dictionary"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.new"
+  },
+  {
+    "id": "hashmap-insert",
+    "name": "HashMap::insert",
+    "signature": "fn insert(&mut self, k: K, v: V) -> Option<V>",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Inserts a key-value pair into the map, returning None if the key was new or Some(old_value) if it replaced an existing value.",
+    "params": [
+      {
+        "name": "k",
+        "type": "K",
+        "description": "Key to insert into the map."
+      },
+      {
+        "name": "v",
+        "type": "V",
+        "description": "Value to associate with the key."
+      }
+    ],
+    "returns": "Option<V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Insert a key twice and inspect the returned previous value.\n    let mut map = HashMap::new();\n    println!(\"{:?}\", map.insert(\"a\", 1));\n    println!(\"{:?}\", map.insert(\"a\", 2));\n}",
+      "output": "None\nSome(1)",
+      "caption": "Inserting and overwriting a key in HashMap"
+    },
+    "gotcha": "When overwriting an existing key, insert updates the value but keeps the original key allocation.",
+    "related": ["hashmap-get", "hashmap-entry", "hashmap-remove"],
+    "keywords": ["insert", "put", "hashmap", "upsert"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.insert"
+  },
+  {
+    "id": "hashmap-get",
+    "name": "HashMap::get",
+    "signature": "fn get<Q: ?Sized>(&self, k: &Q) -> Option<&V> where K: Borrow<Q>, Q: Hash + Eq",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a shared reference to the value corresponding to the key, or None if the key is absent.",
+    "params": [
+      {
+        "name": "k",
+        "type": "&Q",
+        "description": "Borrowed key (e.g. &str for a HashMap<String, V>) to look up."
+      }
+    ],
+    "returns": "Option<&V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Look up a String key using a &str slice.\n    let mut ages = HashMap::new();\n    ages.insert(String::from(\"Ada\"), 36);\n    // Print the borrowed value.\n    println!(\"{:?}\", ages.get(\"Ada\"));\n}",
+      "output": "Some(36)",
+      "caption": "Looking up a value by borrowed key"
+    },
+    "gotcha": "Unlike indexing (map[key]), get returns None instead of panicking when the key is missing.",
+    "related": ["hashmap-get-mut", "hashmap-contains-key", "hashmap-insert"],
+    "keywords": ["get", "lookup", "hashmap", "borrow"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.get"
+  },
+  {
+    "id": "hashmap-get-mut",
+    "name": "HashMap::get_mut",
+    "signature": "fn get_mut<Q: ?Sized>(&mut self, k: &Q) -> Option<&mut V> where K: Borrow<Q>, Q: Hash + Eq",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns a mutable reference to the value for a key so it can be modified in place, or None if absent.",
+    "params": [
+      {
+        "name": "k",
+        "type": "&Q",
+        "description": "Borrowed key to look up mutably."
+      }
+    ],
+    "returns": "Option<&mut V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Increment a stored counter in place.\n    let mut counts = HashMap::from([(\"hits\", 1)]);\n    if let Some(c) = counts.get_mut(\"hits\") {\n        *c += 1;\n    }\n    println!(\"{}\", counts[\"hits\"]);\n}",
+      "output": "2",
+      "caption": "Updating an existing HashMap value in place"
+    },
+    "gotcha": "If you want to insert a default when the key is missing and then mutate it, use entry(...).or_insert(...) instead of get_mut.",
+    "related": ["hashmap-get", "hashmap-entry"],
+    "keywords": ["get_mut", "mutate", "hashmap", "in-place"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.get_mut"
+  },
+  {
+    "id": "hashmap-contains-key",
+    "name": "HashMap::contains_key",
+    "signature": "fn contains_key<Q: ?Sized>(&self, k: &Q) -> bool where K: Borrow<Q>, Q: Hash + Eq",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if the map contains an entry for the specified key.",
+    "params": [
+      {
+        "name": "k",
+        "type": "&Q",
+        "description": "Borrowed key to check for membership."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Check whether a key is present in the map.\n    let map = HashMap::from([(\"host\", \"localhost\")]);\n    // Print true for \"host\".\n    println!(\"{}\", map.contains_key(\"host\"));\n}",
+      "output": "true",
+      "caption": "Checking key membership in a HashMap"
+    },
+    "gotcha": "If you need the value right after checking, call get(k) instead of contains_key(k) followed by map[k] to avoid hashing twice.",
+    "related": ["hashmap-get", "hashset-contains"],
+    "keywords": ["contains_key", "has", "exists", "hashmap"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.contains_key"
+  },
+  {
+    "id": "hashmap-remove",
+    "name": "HashMap::remove",
+    "signature": "fn remove<Q: ?Sized>(&mut self, k: &Q) -> Option<V> where K: Borrow<Q>, Q: Hash + Eq",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes a key from the map and returns its owned value in Some, or None if the key was not present.",
+    "params": [
+      {
+        "name": "k",
+        "type": "&Q",
+        "description": "Borrowed key to remove from the map."
+      }
+    ],
+    "returns": "Option<V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Remove an entry and capture its value.\n    let mut map = HashMap::from([(\"a\", 10), (\"b\", 20)]);\n    let removed = map.remove(\"a\");\n    // Print the removed value and remaining length.\n    println!(\"{:?} len={}\", removed, map.len());\n}",
+      "output": "Some(10) len=1",
+      "caption": "Removing a key-value pair from HashMap"
+    },
+    "gotcha": "remove does not shrink the underlying table capacity; call shrink_to_fit if you remove many items and need to free memory.",
+    "related": ["hashmap-insert", "hashmap-get"],
+    "keywords": ["remove", "delete", "pop", "hashmap"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.remove"
+  },
+  {
+    "id": "hashmap-entry",
+    "name": "HashMap::entry",
+    "signature": "fn entry(&mut self, key: K) -> Entry<'_, K, V>",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Gets the Entry enum for a key so you can insert or update in place with a single hash lookup.",
+    "params": [
+      {
+        "name": "key",
+        "type": "K",
+        "description": "Owned key whose Occupied or Vacant entry is returned."
+      }
+    ],
+    "returns": "Entry<'_, K, V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Count word occurrences with a single lookup per word.\n    let mut counts = HashMap::new();\n    for word in [\"go\", \"rust\", \"go\"] {\n        *counts.entry(word).or_insert(0) += 1;\n    }\n    println!(\"{}\", counts[\"go\"]);\n}",
+      "output": "2",
+      "caption": "Counting frequencies with HashMap::entry"
+    },
+    "gotcha": "entry requires an owned key K even if the key is already in the map, unlike get which accepts a borrowed &Q.",
+    "related": ["entry-or-insert", "entry-or-insert-with", "entry-and-modify"],
+    "keywords": ["entry", "upsert", "counter", "hashmap"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.entry"
+  },
+  {
+    "id": "entry-or-insert",
+    "name": "Entry::or_insert",
+    "signature": "fn or_insert(self, default: V) -> &'a mut V",
+    "module": "Entry",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Inserts default if the Entry is Vacant, and returns a mutable reference to the value in the map.",
+    "params": [
+      {
+        "name": "default",
+        "type": "V",
+        "description": "Value inserted when the key is not yet present."
+      }
+    ],
+    "returns": "&'a mut V",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Ensure a vector exists for a key, then push into it.\n    let mut groups: HashMap<&str, Vec<i32>> = HashMap::new();\n    groups.entry(\"even\").or_insert(Vec::new()).push(2);\n    // Print the group.\n    println!(\"{:?}\", groups[\"even\"]);\n}",
+      "output": "[2]",
+      "caption": "Initializing missing map values with Entry::or_insert"
+    },
+    "gotcha": "default is evaluated eagerly even when the key is already occupied; use or_insert_with when creating the default allocates.",
+    "related": ["hashmap-entry", "entry-or-insert-with", "entry-and-modify"],
+    "keywords": ["or_insert", "entry", "default", "hashmap"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html#method.or_insert"
+  },
+  {
+    "id": "entry-or-insert-with",
+    "name": "Entry::or_insert_with",
+    "signature": "fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V",
+    "module": "Entry",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Lazily calls default() to insert a value only if the Entry is Vacant, returning &mut V.",
+    "params": [
+      {
+        "name": "default",
+        "type": "F: FnOnce() -> V",
+        "description": "Closure invoked only when the key is absent."
+      }
+    ],
+    "returns": "&'a mut V",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Lazily allocate a Vec only when the key is missing.\n    let mut buckets: HashMap<&str, Vec<i32>> = HashMap::new();\n    buckets.entry(\"ids\").or_insert_with(|| vec![1, 2]);\n    // Print the bucket.\n    println!(\"{:?}\", buckets[\"ids\"]);\n}",
+      "output": "[1, 2]",
+      "caption": "Lazy initialization with Entry::or_insert_with"
+    },
+    "gotcha": "For types implementing Default (like Vec::new() or 0), you can also use the shorter .or_default().",
+    "related": ["hashmap-entry", "entry-or-insert", "entry-and-modify"],
+    "keywords": ["or_insert_with", "lazy", "entry", "hashmap"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html#method.or_insert_with"
+  },
+  {
+    "id": "entry-and-modify",
+    "name": "Entry::and_modify",
+    "signature": "fn and_modify<F>(self, f: F) -> Entry<'a, K, V> where F: FnOnce(&mut V)",
+    "module": "Entry",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Runs a closure on &mut V only if the Entry is Occupied, then returns the Entry for chaining with or_insert.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnOnce(&mut V)",
+        "description": "Closure modifying the existing value if present."
+      }
+    ],
+    "returns": "Entry<'a, K, V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Double existing values or insert 1 if absent.\n    let mut map = HashMap::from([(\"a\", 5)]);\n    map.entry(\"a\").and_modify(|v| *v *= 2).or_insert(1);\n    map.entry(\"b\").and_modify(|v| *v *= 2).or_insert(1);\n    println!(\"a={} b={}\", map[\"a\"], map[\"b\"]);\n}",
+      "output": "a=10 b=1",
+      "caption": "Updating existing entries without touching new ones"
+    },
+    "gotcha": "and_modify must come before or_insert; if you only want to run the same update on both existing and inserted values, mutate the &mut V returned by or_insert instead.",
+    "related": ["hashmap-entry", "entry-or-insert"],
+    "keywords": ["and_modify", "entry", "update", "occupied"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html#method.and_modify"
+  },
+  {
+    "id": "hashmap-keys",
+    "name": "HashMap::keys",
+    "signature": "fn keys(&self) -> Keys<'_, K, V>",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator visiting all keys in the HashMap in arbitrary order.",
+    "params": [],
+    "returns": "Keys<'_, K, V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Collect and sort keys for deterministic output.\n    let map = HashMap::from([(\"b\", 2), (\"a\", 1)]);\n    let mut keys: Vec<_> = map.keys().copied().collect();\n    keys.sort();\n    println!(\"{:?}\", keys);\n}",
+      "output": "[\"a\", \"b\"]",
+      "caption": "Iterating over HashMap keys"
+    },
+    "gotcha": "Iteration order is randomized per HashMap instance; sort the collected keys if you need deterministic ordering.",
+    "related": ["hashmap-values", "hashmap-get"],
+    "keywords": ["keys", "iterate", "hashmap", "collection"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.keys"
+  },
+  {
+    "id": "hashmap-values",
+    "name": "HashMap::values",
+    "signature": "fn values(&self) -> Values<'_, K, V>",
+    "module": "HashMap",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns an iterator visiting all values in the HashMap in arbitrary order.",
+    "params": [],
+    "returns": "Values<'_, K, V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashMap;\nfn main() {\n    // Sum all values stored in a HashMap.\n    let scores = HashMap::from([(\"a\", 10), (\"b\", 25)]);\n    let total: i32 = scores.values().sum();\n    // Print the sum.\n    println!(\"{total}\");\n}",
+      "output": "35",
+      "caption": "Summing all values in a HashMap"
+    },
+    "gotcha": "values() yields shared references (&V); use values_mut() if you need to modify values in place.",
+    "related": ["hashmap-keys", "hashmap-get-mut"],
+    "keywords": ["values", "iterate", "hashmap", "sum"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.values"
+  },
+  {
+    "id": "hashset-insert",
+    "name": "HashSet::insert",
+    "signature": "fn insert(&mut self, value: T) -> bool",
+    "module": "HashSet",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Adds a value to the set, returning true if it was newly inserted or false if it was already present.",
+    "params": [
+      {
+        "name": "value",
+        "type": "T",
+        "description": "Value to insert into the set."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashSet;\nfn main() {\n    // Insert a value twice and print whether each insert was new.\n    let mut seen = HashSet::new();\n    println!(\"{} {}\", seen.insert(\"rust\"), seen.insert(\"rust\"));\n}",
+      "output": "true false",
+      "caption": "Deduplicating items with HashSet::insert"
+    },
+    "gotcha": "If the value is already in the set, insert leaves the existing element untouched and returns false.",
+    "related": ["hashset-contains", "hashset-union"],
+    "keywords": ["hashset", "insert", "unique", "dedup"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.insert"
+  },
+  {
+    "id": "hashset-contains",
+    "name": "HashSet::contains",
+    "signature": "fn contains<Q: ?Sized>(&self, value: &Q) -> bool where T: Borrow<Q>, Q: Hash + Eq",
+    "module": "HashSet",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns true if the set contains a value equal to the borrowed query.",
+    "params": [
+      {
+        "name": "value",
+        "type": "&Q",
+        "description": "Borrowed value to check for membership."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashSet;\nfn main() {\n    // Check O(1) membership in a HashSet.\n    let tags = HashSet::from([\"cli\", \"web\"]);\n    // Print whether \"cli\" is in the set.\n    println!(\"{}\", tags.contains(\"cli\"));\n}",
+      "output": "true",
+      "caption": "Testing membership in a HashSet"
+    },
+    "gotcha": "Because of Borrow<Q>, you can pass a &str to a HashSet<String> without allocating a temporary String.",
+    "related": ["hashset-insert", "hashmap-contains-key"],
+    "keywords": ["contains", "hashset", "membership", "lookup"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.contains"
+  },
+  {
+    "id": "hashset-union",
+    "name": "HashSet::union",
+    "signature": "fn union<'a>(&'a self, other: &'a HashSet<T, S>) -> Union<'a, T, S>",
+    "module": "HashSet",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a lazy iterator yielding all unique elements present in self, other, or both.",
+    "params": [
+      {
+        "name": "other",
+        "type": "&'a HashSet<T, S>",
+        "description": "Second set to combine with self."
+      }
+    ],
+    "returns": "Union<'a, T, S>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashSet;\nfn main() {\n    // Compute the union of two sets and sort for display.\n    let a = HashSet::from([1, 2]);\n    let b = HashSet::from([2, 3]);\n    let mut combined: Vec<i32> = a.union(&b).copied().collect();\n    combined.sort();\n    println!(\"{:?}\", combined);\n}",
+      "output": "[1, 2, 3]",
+      "caption": "Computing the union of two HashSets"
+    },
+    "gotcha": "union returns an iterator of &T, not a new HashSet; call .copied().collect() or use &a | &b for a new HashSet.",
+    "related": ["hashset-intersection", "hashset-difference"],
+    "keywords": ["union", "hashset", "set", "combine"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.union"
+  },
+  {
+    "id": "hashset-intersection",
+    "name": "HashSet::intersection",
+    "signature": "fn intersection<'a>(&'a self, other: &'a HashSet<T, S>) -> Intersection<'a, T, S>",
+    "module": "HashSet",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a lazy iterator yielding references to elements present in both self and other.",
+    "params": [
+      {
+        "name": "other",
+        "type": "&'a HashSet<T, S>",
+        "description": "Second set to intersect with self."
+      }
+    ],
+    "returns": "Intersection<'a, T, S>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashSet;\nfn main() {\n    // Find elements shared by both sets.\n    let a = HashSet::from([1, 2, 3]);\n    let b = HashSet::from([2, 3, 4]);\n    let mut shared: Vec<i32> = a.intersection(&b).copied().collect();\n    shared.sort();\n    println!(\"{:?}\", shared);\n}",
+      "output": "[2, 3]",
+      "caption": "Finding common elements with HashSet::intersection"
+    },
+    "gotcha": "Yields &T references in arbitrary order; you can also use &a & &b when you want a new HashSet directly.",
+    "related": ["hashset-union", "hashset-difference"],
+    "keywords": ["intersection", "common", "hashset", "set"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.intersection"
+  },
+  {
+    "id": "hashset-difference",
+    "name": "HashSet::difference",
+    "signature": "fn difference<'a>(&'a self, other: &'a HashSet<T, S>) -> Difference<'a, T, S>",
+    "module": "HashSet",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a lazy iterator yielding elements that are in self but not in other.",
+    "params": [
+      {
+        "name": "other",
+        "type": "&'a HashSet<T, S>",
+        "description": "Set of elements to exclude from self."
+      }
+    ],
+    "returns": "Difference<'a, T, S>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::HashSet;\nfn main() {\n    // Find items in a that are missing from b.\n    let a = HashSet::from([1, 2, 3]);\n    let b = HashSet::from([2]);\n    let mut diff: Vec<i32> = a.difference(&b).copied().collect();\n    diff.sort();\n    println!(\"{:?}\", diff);\n}",
+      "output": "[1, 3]",
+      "caption": "Computing set difference with HashSet::difference"
+    },
+    "gotcha": "difference is asymmetric (a - b); elements only in other are not yielded (use symmetric_difference for XOR).",
+    "related": ["hashset-union", "hashset-intersection"],
+    "keywords": ["difference", "subtract", "hashset", "set"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashSet.html#method.difference"
+  },
+  {
+    "id": "btreemap-range",
+    "name": "BTreeMap::range",
+    "signature": "fn range<T: ?Sized, R>(&self, range: R) -> Range<'_, K, V> where K: Borrow<T> + Ord, R: RangeBounds<T>, T: Ord",
+    "module": "BTreeMap",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns a sorted double-ended iterator over key-value pairs whose keys fall within the given range.",
+    "params": [
+      {
+        "name": "range",
+        "type": "R: RangeBounds<T>",
+        "description": "Key range such as 2..=5 or \"a\"..\"d\"."
+      }
+    ],
+    "returns": "Range<'_, K, V>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::BTreeMap;\nfn main() {\n    // Query all entries with keys in the inclusive range 2..=4.\n    let map = BTreeMap::from([(1, \"one\"), (2, \"two\"), (4, \"four\"), (6, \"six\")]);\n    let slice: Vec<_> = map.range(2..=4).collect();\n    // Print the matched key-value pairs in sorted order.\n    println!(\"{:?}\", slice);\n}",
+      "output": "[(2, \"two\"), (4, \"four\")]",
+      "caption": "Range querying a sorted BTreeMap"
+    },
+    "gotcha": "Panics if the range lower bound is greater than the upper bound, or if both bounds are Excluded on the same key.",
+    "related": ["hashmap-get", "hashmap-keys"],
+    "keywords": ["btreemap", "range", "sorted", "query"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.BTreeMap.html#method.range"
+  },
+  {
+    "id": "vecdeque-push-front",
+    "name": "VecDeque::push_front",
+    "signature": "fn push_front(&mut self, value: T)",
+    "module": "VecDeque",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Prepends an element to the front of a double-ended queue in amortized O(1) time.",
+    "params": [
+      {
+        "name": "value",
+        "type": "T",
+        "description": "Element to insert at index 0."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::VecDeque;\nfn main() {\n    // Prepend items to the front of a VecDeque.\n    let mut dq = VecDeque::from([2, 3]);\n    dq.push_front(1);\n    // Print the updated queue.\n    println!(\"{:?}\", dq);\n}",
+      "output": "[1, 2, 3]",
+      "caption": "Prepending to a VecDeque in O(1) time"
+    },
+    "gotcha": "Unlike Vec::insert(0, val) which shifts every element in O(n), VecDeque::push_front uses a ring buffer for O(1) prepends.",
+    "related": ["vecdeque-pop-front", "vec-push"],
+    "keywords": ["vecdeque", "push_front", "deque", "queue"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.VecDeque.html#method.push_front"
+  },
+  {
+    "id": "vecdeque-pop-front",
+    "name": "VecDeque::pop_front",
+    "signature": "fn pop_front(&mut self) -> Option<T>",
+    "module": "VecDeque",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Removes and returns the first element from the front of the VecDeque in O(1) time, or None if empty.",
+    "params": [],
+    "returns": "Option<T>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::VecDeque;\nfn main() {\n    // Pop items in FIFO order from a VecDeque.\n    let mut dq = VecDeque::from([\"first\", \"second\"]);\n    let head = dq.pop_front();\n    // Print the popped item and remaining queue.\n    println!(\"{:?} {:?}\", head, dq);\n}",
+      "output": "Some(\"first\") [\"second\"]",
+      "caption": "Dequeuing from the front of a VecDeque"
+    },
+    "gotcha": "Use VecDeque with push_back + pop_front for FIFO queues instead of Vec::remove(0).",
+    "related": ["vecdeque-push-front", "vec-pop"],
+    "keywords": ["vecdeque", "pop_front", "fifo", "dequeue"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.VecDeque.html#method.pop_front"
+  },
+  {
+    "id": "binaryheap-push",
+    "name": "BinaryHeap::push",
+    "signature": "fn push(&mut self, item: T)",
+    "module": "BinaryHeap",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Pushes an item onto the priority queue in O(log n) time, maintaining the max-heap property.",
+    "params": [
+      {
+        "name": "item",
+        "type": "T",
+        "description": "Element implementing Ord to insert into the heap."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "use std::collections::BinaryHeap;\nfn main() {\n    // Push numbers into a max-heap and pop the largest.\n    let mut heap = BinaryHeap::new();\n    heap.push(3);\n    heap.push(10);\n    heap.push(5);\n    println!(\"{:?}\", heap.pop());\n}",
+      "output": "Some(10)",
+      "caption": "Using BinaryHeap as a max-priority queue"
+    },
+    "gotcha": "BinaryHeap is a max-heap by default; wrap elements in std::cmp::Reverse(x) if you need a min-heap.",
+    "related": ["ord-clamp", "vec-push"],
+    "keywords": ["binaryheap", "heap", "priority-queue", "push"],
+    "docUrl": "https://doc.rust-lang.org/std/collections/struct.BinaryHeap.html#method.push"
+  },
+  {
+    "id": "fs-read-to-string",
+    "name": "fs::read_to_string",
+    "signature": "fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String>",
+    "module": "std::fs",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads the entire contents of a file into a UTF-8 String in a single call.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Path to the file to read."
+      }
+    ],
+    "returns": "io::Result<String>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fs;\nfn main() -> std::io::Result<()> {\n    // Write a temporary file and read it back as a String.\n    let p = std::env::temp_dir().join(\"tw_read_str.txt\");\n    fs::write(&p, \"hello rust\")?;\n    let text = fs::read_to_string(&p)?;\n    fs::remove_file(&p)?;\n    println!(\"{text}\");\n    Ok(())\n}",
+      "output": "hello rust",
+      "caption": "Reading a whole text file with fs::read_to_string"
+    },
+    "gotcha": "Returns an Err if the file is not valid UTF-8 or is very large and exhausts memory; use fs::read for binary data or BufReader for streaming.",
+    "related": ["fs-read", "fs-write", "fs-remove-file"],
+    "keywords": ["read_to_string", "file", "fs", "utf8"],
+    "docUrl": "https://doc.rust-lang.org/std/fs/fn.read_to_string.html"
+  },
+  {
+    "id": "fs-read",
+    "name": "fs::read",
+    "signature": "fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>>",
+    "module": "std::fs",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads the entire contents of a file into a byte vector Vec<u8>.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Path to the file to read as raw bytes."
+      }
+    ],
+    "returns": "io::Result<Vec<u8>>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fs;\nfn main() -> std::io::Result<()> {\n    // Write raw bytes and read them back with fs::read.\n    let p = std::env::temp_dir().join(\"tw_read_bytes.bin\");\n    fs::write(&p, [1u8, 2, 3])?;\n    let bytes = fs::read(&p)?;\n    fs::remove_file(&p)?;\n    println!(\"{:?}\", bytes);\n    Ok(())\n}",
+      "output": "[1, 2, 3]",
+      "caption": "Reading binary bytes from a file"
+    },
+    "gotcha": "Loads the entire file into memory at once; for multi-gigabyte files, stream with File::open and BufReader.",
+    "related": ["fs-read-to-string", "fs-write"],
+    "keywords": ["read", "bytes", "binary", "fs"],
+    "docUrl": "https://doc.rust-lang.org/std/fs/fn.read.html"
+  },
+  {
+    "id": "fs-write",
+    "name": "fs::write",
+    "signature": "fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()>",
+    "module": "std::fs",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a file if it does not exist, or truncates it if it does, and writes the entire byte slice to it.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Destination file path."
+      },
+      {
+        "name": "contents",
+        "type": "C: AsRef<[u8]>",
+        "description": "String or byte slice to write."
+      }
+    ],
+    "returns": "io::Result<()>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fs;\nfn main() -> std::io::Result<()> {\n    // Write text to a file, verify its size, then clean up.\n    let p = std::env::temp_dir().join(\"tw_write.txt\");\n    fs::write(&p, \"saved\")?;\n    println!(\"len={}\", fs::read_to_string(&p)?.len());\n    fs::remove_file(&p)?;\n    Ok(())\n}",
+      "output": "len=5",
+      "caption": "Writing a string or bytes to a file"
+    },
+    "gotcha": "fs::write overwrites existing files without warning and fails if the parent directory does not exist.",
+    "related": ["fs-read-to-string", "fs-create-dir-all"],
+    "keywords": ["write", "file", "save", "fs"],
+    "docUrl": "https://doc.rust-lang.org/std/fs/fn.write.html"
+  },
+  {
+    "id": "fs-create-dir-all",
+    "name": "fs::create_dir_all",
+    "signature": "fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()>",
+    "module": "std::fs",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Recursively creates a directory and all of its missing parent directories, like mkdir -p.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Directory path to create."
+      }
+    ],
+    "returns": "io::Result<()>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fs;\nfn main() -> std::io::Result<()> {\n    // Create nested directories safely.\n    let dir = std::env::temp_dir().join(\"tw_nested/sub\");\n    fs::create_dir_all(&dir)?;\n    println!(\"{}\", dir.exists());\n    fs::remove_dir_all(std::env::temp_dir().join(\"tw_nested\"))?;\n    Ok(())\n}",
+      "output": "true",
+      "caption": "Creating nested directories with create_dir_all"
+    },
+    "gotcha": "Unlike create_dir, create_dir_all succeeds without error if the directory already exists.",
+    "related": ["fs-write", "path-exists", "path-join"],
+    "keywords": ["create_dir_all", "mkdir", "directory", "fs"],
+    "docUrl": "https://doc.rust-lang.org/std/fs/fn.create_dir_all.html"
+  },
+  {
+    "id": "fs-read-dir",
+    "name": "fs::read_dir",
+    "signature": "fn read_dir<P: AsRef<Path>>(path: P) -> io::Result<ReadDir>",
+    "module": "std::fs",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Returns an iterator over the entries within a directory, where each entry is an io::Result<DirEntry>.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Path to the directory to list."
+      }
+    ],
+    "returns": "io::Result<ReadDir>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fs;\nfn main() -> std::io::Result<()> {\n    // Create a temp directory with one file and count its entries.\n    let dir = std::env::temp_dir().join(\"tw_readdir\");\n    fs::create_dir_all(&dir)?;\n    fs::write(dir.join(\"a.txt\"), \"ok\")?;\n    let count = fs::read_dir(&dir)?.count();\n    fs::remove_dir_all(&dir)?;\n    println!(\"{count}\");\n    Ok(())\n}",
+      "output": "1",
+      "caption": "Listing entries in a directory"
+    },
+    "gotcha": "read_dir is non-recursive and yields entries in filesystem order (not sorted), excluding . and ..",
+    "related": ["fs-create-dir-all", "path-file-name"],
+    "keywords": ["read_dir", "list", "directory", "entries"],
+    "docUrl": "https://doc.rust-lang.org/std/fs/fn.read_dir.html"
+  },
+  {
+    "id": "fs-remove-file",
+    "name": "fs::remove_file",
+    "signature": "fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()>",
+    "module": "std::fs",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes a file from the filesystem.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Path of the file to remove."
+      }
+    ],
+    "returns": "io::Result<()>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fs;\nfn main() -> std::io::Result<()> {\n    // Create a file, remove it, and confirm it no longer exists.\n    let p = std::env::temp_dir().join(\"tw_rm.txt\");\n    fs::write(&p, \"bye\")?;\n    fs::remove_file(&p)?;\n    println!(\"{}\", p.exists());\n    Ok(())\n}",
+      "output": "false",
+      "caption": "Deleting a file with fs::remove_file"
+    },
+    "gotcha": "remove_file only removes files (and symlinks); use fs::remove_dir or fs::remove_dir_all for directories.",
+    "related": ["fs-write", "path-exists"],
+    "keywords": ["remove_file", "delete", "unlink", "fs"],
+    "docUrl": "https://doc.rust-lang.org/std/fs/fn.remove_file.html"
+  },
+  {
+    "id": "path-join",
+    "name": "Path::join",
+    "signature": "fn join<P: AsRef<Path>>(&self, path: P) -> PathBuf",
+    "module": "std::path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a new owned PathBuf by appending a path segment onto self using the platform's path separator.",
+    "params": [
+      {
+        "name": "path",
+        "type": "P: AsRef<Path>",
+        "description": "Relative path segment to append."
+      }
+    ],
+    "returns": "PathBuf",
+    "example": {
+      "lang": "rust",
+      "code": "use std::path::Path;\nfn main() {\n    // Join a directory path and a filename.\n    let full = Path::new(\"src\").join(\"main.rs\");\n    // Print the resulting path.\n    println!(\"{}\", full.display());\n}",
+      "output": "src/main.rs",
+      "caption": "Building paths safely with Path::join"
+    },
+    "gotcha": "If the argument passed to join is an absolute path (e.g. \"/etc/hosts\"), join replaces the base path completely.",
+    "related": ["path-file-name", "path-extension", "path-exists"],
+    "keywords": ["path", "join", "pathbuf", "combine"],
+    "docUrl": "https://doc.rust-lang.org/std/path/struct.Path.html#method.join"
+  },
+  {
+    "id": "path-exists",
+    "name": "Path::exists",
+    "signature": "fn exists(&self) -> bool",
+    "module": "std::path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns true if the path points to an existing file or directory on disk.",
+    "params": [],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "use std::path::Path;\nfn main() {\n    // Check if a non-existent path exists on disk.\n    let p = Path::new(\"definitely_missing_12345.txt\");\n    // Print false.\n    println!(\"{}\", p.exists());\n}",
+      "output": "false",
+      "caption": "Checking whether a path exists"
+    },
+    "gotcha": "exists traverses symlinks and returns false on permission errors or broken symlinks; use try_exists() if you need to distinguish I/O errors.",
+    "related": ["path-join", "fs-read-to-string"],
+    "keywords": ["exists", "path", "file", "check"],
+    "docUrl": "https://doc.rust-lang.org/std/path/struct.Path.html#method.exists"
+  },
+  {
+    "id": "path-extension",
+    "name": "Path::extension",
+    "signature": "fn extension(&self) -> Option<&OsStr>",
+    "module": "std::path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Extracts the file extension (without the leading dot) from the path's filename, if one exists.",
+    "params": [],
+    "returns": "Option<&OsStr>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::path::Path;\nfn main() {\n    // Extract the extension of a Rust source file.\n    let ext = Path::new(\"src/lib.rs\").extension();\n    // Print the optional extension.\n    println!(\"{:?}\", ext);\n}",
+      "output": "Some(\"rs\")",
+      "caption": "Reading a file extension with Path::extension"
+    },
+    "gotcha": "Returns &OsStr (not &str) and omits the dot; dotfiles like \".gitignore\" have no extension and return None.",
+    "related": ["path-file-name", "path-join"],
+    "keywords": ["extension", "path", "suffix", "file"],
+    "docUrl": "https://doc.rust-lang.org/std/path/struct.Path.html#method.extension"
+  },
+  {
+    "id": "path-file-name",
+    "name": "Path::file_name",
+    "signature": "fn file_name(&self) -> Option<&OsStr>",
+    "module": "std::path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns the final component of a path if it is a normal file or directory name, or None if the path ends in .. or /.",
+    "params": [],
+    "returns": "Option<&OsStr>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::path::Path;\nfn main() {\n    // Extract the filename from a full path.\n    let name = Path::new(\"/tmp/report.csv\").file_name();\n    // Print the filename.\n    println!(\"{:?}\", name);\n}",
+      "output": "Some(\"report.csv\")",
+      "caption": "Extracting the final filename from a Path"
+    },
+    "gotcha": "Paths ending in \"..\" or \"/\" (root) return None; call .and_then(|s| s.to_str()) to convert &OsStr to &str.",
+    "related": ["path-extension", "path-join"],
+    "keywords": ["file_name", "basename", "path", "filename"],
+    "docUrl": "https://doc.rust-lang.org/std/path/struct.Path.html#method.file_name"
+  },
+  {
+    "id": "env-args",
+    "name": "env::args",
+    "signature": "fn args() -> Args",
+    "module": "std::env",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Returns an iterator over the command-line arguments passed to the program as Strings.",
+    "params": [],
+    "returns": "Args",
+    "example": {
+      "lang": "rust",
+      "code": "use std::env;\nfn main() {\n    // The first argument is always the program path or name.\n    let count = env::args().count();\n    // Print whether at least one argument (program name) is present.\n    println!(\"{}\", count >= 1);\n}",
+      "output": "true",
+      "caption": "Reading command-line arguments with env::args"
+    },
+    "gotcha": "env::args panics if any argument contains invalid Unicode; use env::args_os() when handling arbitrary OS strings.",
+    "related": ["env-var", "iter-skip"],
+    "keywords": ["args", "cli", "argv", "env"],
+    "docUrl": "https://doc.rust-lang.org/std/env/fn.args.html"
+  },
+  {
+    "id": "env-var",
+    "name": "env::var",
+    "signature": "fn var<K: AsRef<OsStr>>(key: K) -> Result<String, VarError>",
+    "module": "std::env",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Fetches the environment variable key from the current process, returning Err if missing or not valid UTF-8.",
+    "params": [
+      {
+        "name": "key",
+        "type": "K: AsRef<OsStr>",
+        "description": "Name of the environment variable to look up."
+      }
+    ],
+    "returns": "Result<String, VarError>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::env;\nfn main() {\n    // Read a missing environment variable with a fallback.\n    let mode = env::var(\"TW_DEMO_MODE\").unwrap_or_else(|_| \"dev\".into());\n    // Print the resolved mode.\n    println!(\"{mode}\");\n}",
+      "output": "dev",
+      "caption": "Reading an environment variable with a default"
+    },
+    "gotcha": "VarError distinguishes NotPresent from NotUnicode; use env::var_os if the value may contain non-UTF-8 bytes.",
+    "related": ["env-args", "result-unwrap-or-else"],
+    "keywords": ["var", "env", "environment", "config"],
+    "docUrl": "https://doc.rust-lang.org/std/env/fn.var.html"
+  },
+  {
+    "id": "thread-spawn",
+    "name": "thread::spawn",
+    "signature": "fn spawn<F, T>(f: F) -> JoinHandle<T> where F: FnOnce() -> T + Send + 'static, T: Send + 'static",
+    "module": "std::thread",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Spawns a new OS thread running the given closure and returns a JoinHandle for waiting on its result.",
+    "params": [
+      {
+        "name": "f",
+        "type": "F: FnOnce() -> T + Send + 'static",
+        "description": "Closure executed on the new thread."
+      }
+    ],
+    "returns": "JoinHandle<T>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::thread;\nfn main() {\n    // Spawn a worker thread that computes a value.\n    let handle = thread::spawn(|| 21 * 2);\n    // Wait for the thread to finish and print its result.\n    println!(\"{}\", handle.join().unwrap());\n}",
+      "output": "42",
+      "caption": "Spawning an OS thread and reading its return value"
+    },
+    "gotcha": "If you drop a JoinHandle without calling join(), the thread is detached and may be killed when main exits.",
+    "related": ["joinhandle-join", "arc-new", "mpsc-channel"],
+    "keywords": ["spawn", "thread", "concurrency", "parallel"],
+    "docUrl": "https://doc.rust-lang.org/std/thread/fn.spawn.html"
+  },
+  {
+    "id": "joinhandle-join",
+    "name": "JoinHandle::join",
+    "signature": "fn join(self) -> Result<T>",
+    "module": "std::thread",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Blocks the current thread until the spawned thread finishes, returning Ok(value) or Err if the thread panicked.",
+    "params": [],
+    "returns": "thread::Result<T>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::thread;\nfn main() {\n    // Spawn a thread and join it to synchronize completion.\n    let handle = thread::spawn(|| \"done\");\n    let msg = handle.join().unwrap();\n    // Print the returned string.\n    println!(\"{msg}\");\n}",
+      "output": "done",
+      "caption": "Waiting for a thread to complete with join"
+    },
+    "gotcha": "join consumes the JoinHandle; store handles in a Vec and loop over them when joining multiple threads.",
+    "related": ["thread-spawn", "mpsc-channel"],
+    "keywords": ["join", "thread", "wait", "synchronize"],
+    "docUrl": "https://doc.rust-lang.org/std/thread/struct.JoinHandle.html#method.join"
+  },
+  {
+    "id": "arc-new",
+    "name": "Arc::new",
+    "signature": "fn new(data: T) -> Arc<T>",
+    "module": "std::sync",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Wraps a value in an atomically reference-counted pointer so it can be shared immutably across multiple threads.",
+    "params": [
+      {
+        "name": "data",
+        "type": "T",
+        "description": "Value to place on the heap for thread-safe shared ownership."
+      }
+    ],
+    "returns": "Arc<T>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::sync::Arc;\nuse std::thread;\nfn main() {\n    // Share a read-only vector with a spawned thread via Arc::clone.\n    let nums = Arc::new(vec![10, 20]);\n    let nums_t = Arc::clone(&nums);\n    let sum = thread::spawn(move || nums_t.iter().sum::<i32>()).join().unwrap();\n    println!(\"{sum} len={}\", nums.len());\n}",
+      "output": "30 len=2",
+      "caption": "Sharing immutable data across threads with Arc"
+    },
+    "gotcha": "Arc only grants shared (&T) access; combine it with Mutex<T> (Arc<Mutex<T>>) when threads need to mutate the shared data.",
+    "related": ["mutex-new", "thread-spawn"],
+    "keywords": ["arc", "shared", "atomic", "sync"],
+    "docUrl": "https://doc.rust-lang.org/std/sync/struct.Arc.html#method.new"
+  },
+  {
+    "id": "mutex-new",
+    "name": "Mutex::new",
+    "signature": "const fn new(t: T) -> Mutex<T>",
+    "module": "std::sync",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Creates a new mutual-exclusion lock protecting a value for safe interior mutability across threads.",
+    "params": [
+      {
+        "name": "t",
+        "type": "T",
+        "description": "Initial value guarded by the mutex."
+      }
+    ],
+    "returns": "Mutex<T>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::sync::Mutex;\nfn main() {\n    // Create a Mutex, lock it to mutate the inner counter, and print it.\n    let counter = Mutex::new(0);\n    *counter.lock().unwrap() += 1;\n    // Print the updated counter.\n    println!(\"{}\", *counter.lock().unwrap());\n}",
+      "output": "1",
+      "caption": "Guarding mutable state with Mutex::new"
+    },
+    "gotcha": "Locking a Mutex twice on the same thread before dropping the first MutexGuard causes a deadlock.",
+    "related": ["arc-new", "thread-spawn"],
+    "keywords": ["mutex", "lock", "sync", "thread-safe"],
+    "docUrl": "https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.new"
+  },
+  {
+    "id": "mpsc-channel",
+    "name": "mpsc::channel",
+    "signature": "fn channel<T>() -> (Sender<T>, Receiver<T>)",
+    "module": "std::sync",
+    "category": "async",
+    "level": "intermediate",
+    "summary": "Creates an asynchronous multi-producer, single-consumer FIFO channel returning a (Sender, Receiver) pair.",
+    "params": [],
+    "returns": "(Sender<T>, Receiver<T>)",
+    "example": {
+      "lang": "rust",
+      "code": "use std::sync::mpsc;\nuse std::thread;\nfn main() {\n    // Send a message from a spawned thread to main.\n    let (tx, rx) = mpsc::channel();\n    thread::spawn(move || tx.send(\"ping\").unwrap());\n    println!(\"{}\", rx.recv().unwrap());\n}",
+      "output": "ping",
+      "caption": "Passing messages between threads with mpsc::channel"
+    },
+    "gotcha": "mpsc::channel is unbounded; clone Sender for multiple producers, and note that rx.recv() returns Err once all Senders are dropped.",
+    "related": ["thread-spawn", "joinhandle-join"],
+    "keywords": ["mpsc", "channel", "sender", "receiver"],
+    "docUrl": "https://doc.rust-lang.org/std/sync/mpsc/fn.channel.html"
+  },
+  {
+    "id": "mem-swap",
+    "name": "mem::swap",
+    "signature": "const fn swap<T>(x: &mut T, y: &mut T)",
+    "module": "std::mem",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Swaps the values at two mutable locations without deinitializing either or requiring Clone.",
+    "params": [
+      {
+        "name": "x",
+        "type": "&mut T",
+        "description": "First mutable reference."
+      },
+      {
+        "name": "y",
+        "type": "&mut T",
+        "description": "Second mutable reference."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "use std::mem;\nfn main() {\n    // Swap two Strings in place without cloning.\n    let mut a = String::from(\"left\");\n    let mut b = String::from(\"right\");\n    mem::swap(&mut a, &mut b);\n    println!(\"{a} {b}\");\n}",
+      "output": "right left",
+      "caption": "Swapping two mutable values with mem::swap"
+    },
+    "gotcha": "To swap two elements inside the same slice or Vec, use slice::swap(i, j) since Rust forbids two simultaneous &mut references into one slice.",
+    "related": ["mem-replace", "mem-take"],
+    "keywords": ["swap", "mem", "exchange", "move"],
+    "docUrl": "https://doc.rust-lang.org/std/mem/fn.swap.html"
+  },
+  {
+    "id": "mem-replace",
+    "name": "mem::replace",
+    "signature": "const fn replace<T>(dest: &mut T, src: T) -> T",
+    "module": "std::mem",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Moves src into the referenced dest, returning the previous value of dest without cloning.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "&mut T",
+        "description": "Mutable location to overwrite."
+      },
+      {
+        "name": "src",
+        "type": "T",
+        "description": "New value moved into dest."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "use std::mem;\nfn main() {\n    // Replace a String behind &mut and take ownership of the old one.\n    let mut name = String::from(\"old\");\n    let prev = mem::replace(&mut name, String::from(\"new\"));\n    println!(\"prev={prev} now={name}\");\n}",
+      "output": "prev=old now=new",
+      "caption": "Replacing a value behind a mutable reference"
+    },
+    "gotcha": "When the replacement value is T::default(), prefer mem::take(dest) for brevity.",
+    "related": ["mem-take", "mem-swap", "option-replace"],
+    "keywords": ["replace", "mem", "ownership", "move"],
+    "docUrl": "https://doc.rust-lang.org/std/mem/fn.replace.html"
+  },
+  {
+    "id": "mem-take",
+    "name": "mem::take",
+    "signature": "fn take<T: Default>(dest: &mut T) -> T",
+    "module": "std::mem",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Replaces dest with T::default() and returns the previous value, moving ownership out of &mut T.",
+    "params": [
+      {
+        "name": "dest",
+        "type": "&mut T",
+        "description": "Mutable reference to a Default type."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "use std::mem;\nfn main() {\n    // Take ownership of a Vec, leaving an empty Vec in its place.\n    let mut items = vec![1, 2, 3];\n    let taken = mem::take(&mut items);\n    println!(\"taken={:?} items={:?}\", taken, items);\n}",
+      "output": "taken=[1, 2, 3] items=[]",
+      "caption": "Moving a Default value out of &mut T with mem::take"
+    },
+    "gotcha": "Requires T: Default; for Option<T>, Option::take() is a method and works even when T itself is not Default.",
+    "related": ["mem-replace", "option-take"],
+    "keywords": ["take", "mem", "default", "move"],
+    "docUrl": "https://doc.rust-lang.org/std/mem/fn.take.html"
+  },
+  {
+    "id": "mem-drop",
+    "name": "mem::drop",
+    "signature": "const fn drop<T>(_x: T)",
+    "module": "std::mem",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Explicitly takes ownership of a value and immediately drops it before the end of its enclosing scope.",
+    "params": [
+      {
+        "name": "_x",
+        "type": "T",
+        "description": "Value to drop immediately."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "use std::sync::Mutex;\nfn main() {\n    // Drop a MutexGuard early so the lock can be acquired again.\n    let m = Mutex::new(5);\n    let guard = m.lock().unwrap();\n    drop(guard);\n    println!(\"{}\", *m.lock().unwrap());\n}",
+      "output": "5",
+      "caption": "Releasing a lock early with drop"
+    },
+    "gotcha": "Passing a Copy value (like i32) or a shared reference (&T) to drop() only drops the copy or reference, not the original.",
+    "related": ["mutex-new", "mem-take"],
+    "keywords": ["drop", "mem", "raii", "release"],
+    "docUrl": "https://doc.rust-lang.org/std/mem/fn.drop.html"
+  },
+  {
+    "id": "ord-clamp",
+    "name": "Ord::clamp",
+    "signature": "fn clamp(self, min: Self, max: Self) -> Self",
+    "module": "std::cmp",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Restricts a value to the inclusive interval [min, max], returning min if too small or max if too large.",
+    "params": [
+      {
+        "name": "min",
+        "type": "Self",
+        "description": "Lower inclusive bound."
+      },
+      {
+        "name": "max",
+        "type": "Self",
+        "description": "Upper inclusive bound (must satisfy min <= max)."
+      }
+    ],
+    "returns": "Self",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Clamp a volume level to the valid 0..=100 range.\n    let vol = 120i32.clamp(0, 100);\n    // Print the clamped value.\n    println!(\"{vol}\");\n}",
+      "output": "100",
+      "caption": "Clamping a number to a bounded range"
+    },
+    "gotcha": "Panics at runtime if min > max; floats (f32/f64) also have their own clamp method that panics on NaN bounds.",
+    "related": ["iter-min", "iter-max"],
+    "keywords": ["clamp", "bound", "range", "limit"],
+    "docUrl": "https://doc.rust-lang.org/std/cmp/trait.Ord.html#method.clamp"
+  },
+  {
+    "id": "instant-now",
+    "name": "Instant::now",
+    "signature": "fn now() -> Instant",
+    "module": "std::time",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Captures the current monotonic clock timestamp for measuring elapsed durations.",
+    "params": [],
+    "returns": "Instant",
+    "example": {
+      "lang": "rust",
+      "code": "use std::time::Instant;\nfn main() {\n    // Measure elapsed time using a monotonic Instant.\n    let start = Instant::now();\n    let elapsed = start.elapsed();\n    // Print true because monotonic time is non-negative.\n    println!(\"{}\", elapsed.as_nanos() >= 0);\n}",
+      "output": "true",
+      "caption": "Benchmarking with Instant::now"
+    },
+    "gotcha": "Instant is opaque and monotonic (for elapsed durations, not wall-clock dates); use SystemTime::now() for calendar timestamps.",
+    "related": ["thread-spawn"],
+    "keywords": ["instant", "now", "time", "benchmark"],
+    "docUrl": "https://doc.rust-lang.org/std/time/struct.Instant.html#method.now"
+  }
+]

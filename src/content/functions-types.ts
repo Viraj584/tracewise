@@ -22,6 +22,7 @@ export interface FunctionParam {
   name: string
   type?: string
   optional?: boolean
+  default?: string
   description: string
 }
 

@@ -1,0 +1,947 @@
+[
+  {
+    "id": "malloc",
+    "name": "malloc",
+    "signature": "void *malloc(size_t size)",
+    "module": "stdlib.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Allocates a contiguous block of uninitialized memory of size bytes on the heap.",
+    "params": [
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Number of bytes to allocate on the heap."
+      }
+    ],
+    "returns": "A pointer to the allocated memory block, or NULL if allocation fails.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate space for 3 integers on the heap.\nint *arr = malloc(3 * sizeof(int));\nif (arr != NULL) {\n  // Store a value and print it, then free the memory.\n  arr[0] = 42;\n  printf(\"%d\\n\", arr[0]);\n  free(arr);\n}",
+      "output": "42"
+    },
+    "gotcha": "Memory returned by malloc is uninitialized and contains garbage bytes; always check for NULL and call free when done.",
+    "related": ["calloc", "realloc", "free", "aligned_alloc"],
+    "keywords": ["allocate", "heap", "memory", "pointer"],
+    "docUrl": "https://en.cppreference.com/w/c/memory/malloc"
+  },
+  {
+    "id": "calloc",
+    "name": "calloc",
+    "signature": "void *calloc(size_t num, size_t size)",
+    "module": "stdlib.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Allocates memory for an array of num elements of size bytes each and initializes every byte to zero.",
+    "params": [
+      {
+        "name": "num",
+        "type": "size_t",
+        "description": "Number of elements to allocate."
+      },
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Size in bytes of each individual element."
+      }
+    ],
+    "returns": "A pointer to the zero-initialized memory block, or NULL on failure.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate and zero-initialize an array of 4 ints.\nint *counts = calloc(4, sizeof(int));\nif (counts != NULL) {\n  // Confirm the elements start at 0.\n  printf(\"%d %d\\n\", counts[0], counts[3]);\n  free(counts);\n}",
+      "output": "0 0"
+    },
+    "gotcha": "calloc also checks for integer overflow in num * size, making it safer than malloc(num * size).",
+    "related": ["malloc", "realloc", "free"],
+    "keywords": ["allocate", "zero", "array", "heap"],
+    "docUrl": "https://en.cppreference.com/w/c/memory/calloc"
+  },
+  {
+    "id": "realloc",
+    "name": "realloc",
+    "signature": "void *realloc(void *ptr, size_t new_size)",
+    "module": "stdlib.h",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Resizes a previously allocated heap memory block to new_size bytes, preserving existing contents.",
+    "params": [
+      {
+        "name": "ptr",
+        "type": "void *",
+        "description": "Pointer to an existing heap block (or NULL to behave like malloc)."
+      },
+      {
+        "name": "new_size",
+        "type": "size_t",
+        "description": "Desired new size in bytes."
+      }
+    ],
+    "returns": "Pointer to the resized block (which may have moved), or NULL if resizing fails.",
+    "example": {
+      "lang": "c",
+      "code": "// Start with space for 2 ints.\nint *nums = malloc(2 * sizeof(int));\nnums[0] = 10; nums[1] = 20;\n// Grow the array to hold 3 ints using a temporary pointer.\nint *tmp = realloc(nums, 3 * sizeof(int));\nif (tmp != NULL) { nums = tmp; nums[2] = 30; }\nprintf(\"%d %d %d\\n\", nums[0], nums[1], nums[2]);\nfree(nums);",
+      "output": "10 20 30"
+    },
+    "gotcha": "Never write `ptr = realloc(ptr, size)` directly; if realloc returns NULL, you lose the original pointer and leak memory.",
+    "related": ["malloc", "calloc", "free"],
+    "keywords": ["resize", "grow", "heap", "dynamic array"],
+    "docUrl": "https://en.cppreference.com/w/c/memory/realloc"
+  },
+  {
+    "id": "aligned_alloc",
+    "name": "aligned_alloc",
+    "signature": "void *aligned_alloc(size_t alignment, size_t size)",
+    "module": "stdlib.h",
+    "category": "core",
+    "level": "advanced",
+    "summary": "Allocates size bytes of uninitialized heap memory whose starting address is a multiple of alignment.",
+    "params": [
+      {
+        "name": "alignment",
+        "type": "size_t",
+        "description": "Required power-of-two byte alignment (such as 16, 32, or 64)."
+      },
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Number of bytes to allocate (must be a multiple of alignment in C11)."
+      }
+    ],
+    "returns": "Pointer to the aligned memory block, or NULL on failure.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate 64 bytes aligned to a 32-byte boundary.\nvoid *buf = aligned_alloc(32, 64);\nif (buf != NULL) {\n  // Verify alignment using uintptr_t modulo 32.\n  printf(\"aligned=%d\\n\", ((uintptr_t)buf % 32) == 0);\n  free(buf);\n}",
+      "output": "aligned=1"
+    },
+    "gotcha": "In C11, size had to be an integral multiple of alignment (relaxed in C17); always pass aligned memory to free.",
+    "related": ["malloc", "free"],
+    "keywords": ["alignment", "simd", "cache line", "memory"],
+    "docUrl": "https://en.cppreference.com/w/c/memory/aligned_alloc"
+  },
+  {
+    "id": "free",
+    "name": "free",
+    "signature": "void free(void *ptr)",
+    "module": "stdlib.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Releases a heap memory block previously allocated by malloc, calloc, realloc, or aligned_alloc.",
+    "params": [
+      {
+        "name": "ptr",
+        "type": "void *",
+        "description": "Pointer to the heap block to release, or NULL (which safely does nothing)."
+      }
+    ],
+    "returns": "Nothing (void).",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate a single integer on the heap.\nint *p = malloc(sizeof(int));\n*p = 99;\n// Free the memory and reset the pointer to NULL.\nfree(p);\np = NULL;\nputs(\"Freed safely\");",
+      "output": "Freed safely"
+    },
+    "gotcha": "Calling free twice on the same non-NULL pointer (double free) or freeing stack memory causes undefined behavior.",
+    "related": ["malloc", "calloc", "realloc"],
+    "keywords": ["deallocate", "release", "cleanup", "memory leak"],
+    "docUrl": "https://en.cppreference.com/w/c/memory/free"
+  },
+  {
+    "id": "atoi",
+    "name": "atoi",
+    "signature": "int atoi(const char *str)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Parses leading whitespace and digits from a string into a signed int value.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string containing an integer representation."
+      }
+    ],
+    "returns": "The converted int value, or 0 if no valid conversion could be performed.",
+    "example": {
+      "lang": "c",
+      "code": "// Convert a numeric string to an int.\nconst char *s = \"  -42\";\nint val = atoi(s);\n// Print the parsed integer.\nprintf(\"val=%d\\n\", val);",
+      "output": "val=-42"
+    },
+    "gotcha": "atoi cannot distinguish invalid input like \"abc\" from \"0\" and overflows are undefined behavior; prefer strtol.",
+    "related": ["strtol", "atol", "atof"],
+    "keywords": ["parse", "string to int", "convert", "integer"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/atoi"
+  },
+  {
+    "id": "atol",
+    "name": "atol",
+    "signature": "long atol(const char *str)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a null-terminated numeric string into a signed long integer.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string representing a base-10 integer."
+      }
+    ],
+    "returns": "The converted long value, or 0L if no conversion could be performed.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a large integer string into a long.\nconst char *s = \"1234567\";\nlong n = atol(s);\n// Print the converted long.\nprintf(\"n=%ld\\n\", n);",
+      "output": "n=1234567"
+    },
+    "gotcha": "Like atoi, atol provides no error reporting on invalid text or overflow; use strtol for robust parsing.",
+    "related": ["atoi", "atoll", "strtol"],
+    "keywords": ["parse", "long", "convert", "integer"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/atoi"
+  },
+  {
+    "id": "atoll",
+    "name": "atoll",
+    "signature": "long long atoll(const char *str)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Converts a null-terminated numeric string into a 64-bit signed long long integer.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string representing a base-10 integer."
+      }
+    ],
+    "returns": "The converted long long value, or 0LL if no conversion could be performed.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a 64-bit integer string.\nconst char *big = \"9000000000\";\nlong long n = atoll(big);\n// Print the result.\nprintf(\"n=%lld\\n\", n);",
+      "output": "n=9000000000"
+    },
+    "gotcha": "Use strtoll instead of atoll when you need to detect overflow or trailing non-numeric characters.",
+    "related": ["strtoll", "atol", "atoi"],
+    "keywords": ["parse", "64-bit", "long long", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/atoi"
+  },
+  {
+    "id": "atof",
+    "name": "atof",
+    "signature": "double atof(const char *str)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a null-terminated string representing a decimal or scientific-notation number into a double.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string containing a floating-point number."
+      }
+    ],
+    "returns": "The converted double value, or 0.0 if no valid conversion could be performed.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a floating-point string.\nconst char *s = \"3.14159\";\ndouble pi = atof(s);\n// Print with two decimal places.\nprintf(\"pi=%.2f\\n\", pi);",
+      "output": "pi=3.14"
+    },
+    "gotcha": "atof does not report errors on invalid input; use strtod when you need validation.",
+    "related": ["strtod", "strtof", "atoi"],
+    "keywords": ["parse", "float", "double", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/atof"
+  },
+  {
+    "id": "strtol",
+    "name": "strtol",
+    "signature": "long strtol(const char *str, char **str_end, int base)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a string into a long integer in a given base (2-36 or 0 for auto-detect) with error checking.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to parse."
+      },
+      {
+        "name": "str_end",
+        "type": "char **",
+        "description": "Optional output pointer set to the first unparsed character (or NULL to ignore)."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "description": "Number base (2 to 36), or 0 to auto-detect decimal, octal (0...), or hex (0x...)."
+      }
+    ],
+    "returns": "The parsed long value, or LONG_MAX/LONG_MIN with errno set to ERANGE on overflow.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a hexadecimal string using base 16.\nconst char *hex = \"1f px\";\nchar *end = NULL;\nlong val = strtol(hex, &end, 16);\n// Print the parsed number and remaining suffix.\nprintf(\"val=%ld rest=%s\\n\", val, end);",
+      "output": "val=31 rest= px"
+    },
+    "gotcha": "To check if any digits were parsed at all, verify that end != str after calling strtol.",
+    "related": ["strtoul", "strtoll", "strtod", "atoi"],
+    "keywords": ["parse", "hex", "base", "safe", "long"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strtol"
+  },
+  {
+    "id": "strtoul",
+    "name": "strtoul",
+    "signature": "unsigned long strtoul(const char *str, char **str_end, int base)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a string into an unsigned long integer in the specified base with end-pointer tracking.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to parse."
+      },
+      {
+        "name": "str_end",
+        "type": "char **",
+        "description": "Optional pointer updated to point after the last parsed digit."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "description": "Radix from 2 to 36, or 0 for automatic base detection."
+      }
+    ],
+    "returns": "The parsed unsigned long value, or ULONG_MAX with errno = ERANGE on overflow.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a binary string using base 2.\nconst char *bin = \"10110\";\nunsigned long val = strtoul(bin, NULL, 2);\n// Print the decimal equivalent.\nprintf(\"val=%lu\\n\", val);",
+      "output": "val=22"
+    },
+    "gotcha": "strtoul accepts a leading '-' sign and wraps the negated value modulo ULONG_MAX + 1 without reporting an error.",
+    "related": ["strtol", "strtoll", "strtod"],
+    "keywords": ["unsigned", "parse", "binary", "hex", "base"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strtoul"
+  },
+  {
+    "id": "strtoll",
+    "name": "strtoll",
+    "signature": "long long strtoll(const char *str, char **str_end, int base)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a string into a signed long long integer in a chosen base with overflow and end-pointer reporting.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to parse."
+      },
+      {
+        "name": "str_end",
+        "type": "char **",
+        "description": "Optional output pointer to the first character after the parsed number."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "description": "Number base (2-36) or 0 to auto-detect decimal, octal, or hex."
+      }
+    ],
+    "returns": "The parsed long long value, or LLONG_MIN/LLONG_MAX with errno = ERANGE on overflow.",
+    "example": {
+      "lang": "c",
+      "code": "// Auto-detect hex prefix \"0x\" with base 0.\nconst char *s = \"0x100000000\";\nlong long n = strtoll(s, NULL, 0);\n// Print the 64-bit integer.\nprintf(\"n=%lld\\n\", n);",
+      "output": "n=4294967296"
+    },
+    "gotcha": "Reset errno = 0 before calling strtoll if you plan to check errno == ERANGE afterward.",
+    "related": ["strtol", "strtoul", "atoll"],
+    "keywords": ["64-bit", "parse", "long long", "base"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strtol"
+  },
+  {
+    "id": "strtod",
+    "name": "strtod",
+    "signature": "double strtod(const char *str, char **str_end)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a floating-point number from a string into a double and reports where parsing stopped.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string containing a floating-point number."
+      },
+      {
+        "name": "str_end",
+        "type": "char **",
+        "description": "Optional pointer updated to the first character after the number."
+      }
+    ],
+    "returns": "The parsed double value, or +/-HUGE_VAL with errno = ERANGE on overflow.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a number followed by a unit.\nconst char *input = \"9.81m/s\";\nchar *end = NULL;\ndouble g = strtod(input, &end);\n// Print the double and remaining unit text.\nprintf(\"g=%.2f unit=%s\\n\", g, end);",
+      "output": "g=9.81 unit=m/s"
+    },
+    "gotcha": "strtod also recognizes \"inf\", \"infinity\", and \"nan\" (case-insensitively) as special IEEE-754 values.",
+    "related": ["strtof", "atof", "strtol"],
+    "keywords": ["double", "float", "parse", "safe"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strtof"
+  },
+  {
+    "id": "strtof",
+    "name": "strtof",
+    "signature": "float strtof(const char *str, char **str_end)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Safely parses a floating-point number from a string directly into a single-precision float.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string containing a floating-point number."
+      },
+      {
+        "name": "str_end",
+        "type": "char **",
+        "description": "Optional pointer updated to the first unparsed character."
+      }
+    ],
+    "returns": "The parsed float value, or +/-HUGE_VALF with errno = ERANGE on overflow.",
+    "example": {
+      "lang": "c",
+      "code": "// Parse a single-precision float string.\nconst char *s = \"2.5\";\nfloat f = strtof(s, NULL);\n// Print the parsed float.\nprintf(\"f=%.1f\\n\", f);",
+      "output": "f=2.5"
+    },
+    "gotcha": "Decimal separators depend on the active C locale (LC_NUMERIC), though '.' is used in the default \"C\" locale.",
+    "related": ["strtod", "atof", "strtol"],
+    "keywords": ["float", "parse", "single precision", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/string/byte/strtof"
+  },
+  {
+    "id": "rand",
+    "name": "rand",
+    "signature": "int rand(void)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Generates a pseudo-random integer in the range 0 through RAND_MAX.",
+    "params": [],
+    "returns": "A pseudo-random int between 0 and RAND_MAX inclusive.",
+    "example": {
+      "lang": "c",
+      "code": "// Seed the generator with a fixed value for reproducible output.\nsrand(1);\n// Generate a pseudo-random die roll between 1 and 6.\nint roll = (rand() % 6) + 1;\nprintf(\"Rolled: %d\\n\", roll);",
+      "output": "Rolled: 6"
+    },
+    "gotcha": "Without calling srand(), rand() behaves as if srand(1) was called and produces the exact same sequence every run; never use rand() for cryptography.",
+    "related": ["srand"],
+    "keywords": ["random", "prng", "dice", "number"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/random/rand"
+  },
+  {
+    "id": "srand",
+    "name": "srand",
+    "signature": "void srand(unsigned int seed)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Seeds the pseudo-random number generator used by rand() so each run can produce a different sequence.",
+    "params": [
+      {
+        "name": "seed",
+        "type": "unsigned int",
+        "description": "Starting seed value (commonly `(unsigned int)time(NULL)` for varied runs)."
+      }
+    ],
+    "returns": "Nothing (void).",
+    "example": {
+      "lang": "c",
+      "code": "// Seed rand() once at program startup.\nsrand(42);\n// Draw a deterministic pseudo-random number.\nint r = rand() % 100;\nprintf(\"First: %d\\n\", r);",
+      "output": "First: 66"
+    },
+    "gotcha": "Call srand() only once at startup—calling srand(time(NULL)) inside a tight loop resets the sequence every iteration.",
+    "related": ["rand", "time"],
+    "keywords": ["seed", "random", "prng", "initialize"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/random/srand"
+  },
+  {
+    "id": "abs",
+    "name": "abs",
+    "signature": "int abs(int n)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes the absolute (non-negative) value of a signed int.",
+    "params": [
+      {
+        "name": "n",
+        "type": "int",
+        "description": "Signed integer whose magnitude you want."
+      }
+    ],
+    "returns": "The non-negative magnitude |n| as an int.",
+    "example": {
+      "lang": "c",
+      "code": "// Compute the distance between two integers.\nint diff = 10 - 25;\nint dist = abs(diff);\n// Print the non-negative distance.\nprintf(\"dist=%d\\n\", dist);",
+      "output": "dist=15"
+    },
+    "gotcha": "abs(INT_MIN) causes undefined behavior on two's-complement systems because +|INT_MIN| overflows int; use fabs for floats/doubles.",
+    "related": ["labs", "llabs", "fabs"],
+    "keywords": ["absolute", "magnitude", "int", "positive"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/abs"
+  },
+  {
+    "id": "labs",
+    "name": "labs",
+    "signature": "long labs(long n)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the absolute value of a signed long integer.",
+    "params": [
+      {
+        "name": "n",
+        "type": "long",
+        "description": "Signed long integer."
+      }
+    ],
+    "returns": "The non-negative magnitude |n| as a long.",
+    "example": {
+      "lang": "c",
+      "code": "// Take the absolute value of a negative long.\nlong delta = -500000L;\nlong mag = labs(delta);\n// Print the result.\nprintf(\"mag=%ld\\n\", mag);",
+      "output": "mag=500000"
+    },
+    "gotcha": "Passing a long to abs() instead of labs() silently truncates the value on 64-bit LP64 systems.",
+    "related": ["abs", "llabs", "fabs"],
+    "keywords": ["absolute", "long", "magnitude"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/abs"
+  },
+  {
+    "id": "llabs",
+    "name": "llabs",
+    "signature": "long long llabs(long long n)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes the absolute value of a 64-bit signed long long integer.",
+    "params": [
+      {
+        "name": "n",
+        "type": "long long",
+        "description": "Signed long long integer."
+      }
+    ],
+    "returns": "The non-negative magnitude |n| as a long long.",
+    "example": {
+      "lang": "c",
+      "code": "// Take the absolute value of a negative 64-bit integer.\nlong long x = -9000000000LL;\nlong long y = llabs(x);\n// Print the positive magnitude.\nprintf(\"y=%lld\\n\", y);",
+      "output": "y=9000000000"
+    },
+    "gotcha": "Like abs(), llabs(LLONG_MIN) overflows and is undefined behavior.",
+    "related": ["abs", "labs"],
+    "keywords": ["absolute", "long long", "64-bit", "magnitude"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/abs"
+  },
+  {
+    "id": "div",
+    "name": "div",
+    "signature": "div_t div(int x, int y)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes both the integer quotient and remainder of x / y in a single operation, returning a div_t struct.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int",
+        "description": "Dividend (numerator)."
+      },
+      {
+        "name": "y",
+        "type": "int",
+        "description": "Divisor (denominator, must be non-zero)."
+      }
+    ],
+    "returns": "A div_t struct containing `.quot` (quotient) and `.rem` (remainder).",
+    "example": {
+      "lang": "c",
+      "code": "// Divide 17 by 5 to get quotient and remainder together.\ndiv_t res = div(17, 5);\n// Print both fields of the div_t struct.\nprintf(\"quot=%d rem=%d\\n\", res.quot, res.rem);",
+      "output": "quot=3 rem=2"
+    },
+    "gotcha": "Division by zero (y == 0) causes undefined behavior.",
+    "related": ["ldiv", "fmod", "remainder"],
+    "keywords": ["divide", "quotient", "remainder", "modulo"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/div"
+  },
+  {
+    "id": "ldiv",
+    "name": "ldiv",
+    "signature": "ldiv_t ldiv(long x, long y)",
+    "module": "stdlib.h",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Computes both the quotient and remainder of dividing two long integers, returning an ldiv_t struct.",
+    "params": [
+      {
+        "name": "x",
+        "type": "long",
+        "description": "Long dividend."
+      },
+      {
+        "name": "y",
+        "type": "long",
+        "description": "Long divisor (must be non-zero)."
+      }
+    ],
+    "returns": "An ldiv_t struct with `.quot` and `.rem` fields of type long.",
+    "example": {
+      "lang": "c",
+      "code": "// Divide 100000L by 60L (e.g., seconds to minutes + seconds).\nldiv_t t = ldiv(125L, 60L);\n// Print minutes and remaining seconds.\nprintf(\"%ldm %lds\\n\", t.quot, t.rem);",
+      "output": "2m 5s"
+    },
+    "gotcha": "Use lldiv for long long integers.",
+    "related": ["div", "labs"],
+    "keywords": ["divide", "long", "quotient", "remainder"],
+    "docUrl": "https://en.cppreference.com/w/c/numeric/math/div"
+  },
+  {
+    "id": "qsort",
+    "name": "qsort",
+    "signature": "void qsort(void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))",
+    "module": "stdlib.h",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Sorts an array of any element type in place using a caller-supplied comparison callback function.",
+    "params": [
+      {
+        "name": "ptr",
+        "type": "void *",
+        "description": "Pointer to the first element of the array to sort."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of elements in the array."
+      },
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Size in bytes of each element."
+      },
+      {
+        "name": "comp",
+        "type": "int (*)(const void *, const void *)",
+        "description": "Comparator returning <0 if a<b, 0 if a==b, or >0 if a>b."
+      }
+    ],
+    "returns": "Nothing (void); the array is sorted in place.",
+    "example": {
+      "lang": "c",
+      "code": "// Comparator for ascending ints.\nint cmp_int(const void *a, const void *b) {\n  int x = *(const int *)a, y = *(const int *)b;\n  return (x > y) - (x < y);\n}\nint nums[4] = {40, 10, 30, 20};\n// Sort the array in place.\nqsort(nums, 4, sizeof(int), cmp_int);\nprintf(\"%d %d %d %d\\n\", nums[0], nums[1], nums[2], nums[3]);",
+      "output": "10 20 30 40"
+    },
+    "gotcha": "Avoid writing `return *(int*)a - *(int*)b` in comparators—it overflows for large positive/negative ints. Use `(x > y) - (x < y)` instead.",
+    "related": ["bsearch", "strcmp"],
+    "keywords": ["sort", "array", "comparator", "quicksort"],
+    "docUrl": "https://en.cppreference.com/w/c/algorithm/qsort"
+  },
+  {
+    "id": "bsearch",
+    "name": "bsearch",
+    "signature": "void *bsearch(const void *key, const void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))",
+    "module": "stdlib.h",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Performs a fast binary search for key in an already-sorted array using a comparison callback.",
+    "params": [
+      {
+        "name": "key",
+        "type": "const void *",
+        "description": "Pointer to the target value to search for."
+      },
+      {
+        "name": "ptr",
+        "type": "const void *",
+        "description": "Pointer to the sorted array."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of elements in the array."
+      },
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Size in bytes of each element."
+      },
+      {
+        "name": "comp",
+        "type": "int (*)(const void *, const void *)",
+        "description": "Comparator matching the order used to sort the array."
+      }
+    ],
+    "returns": "Pointer to a matching element in ptr, or NULL if key is not found.",
+    "example": {
+      "lang": "c",
+      "code": "// Sorted array and target key.\nint arr[4] = {10, 20, 30, 40};\nint key = 30;\n// Search using the same comparator as qsort.\nint *hit = bsearch(&key, arr, 4, sizeof(int), cmp_int);\nif (hit != NULL) {\n  printf(\"Found %d at index %ld\\n\", *hit, (long)(hit - arr));\n}",
+      "output": "Found 30 at index 2"
+    },
+    "gotcha": "The array MUST be sorted according to comp before calling bsearch, or the search will silently fail.",
+    "related": ["qsort"],
+    "keywords": ["binary search", "find", "sorted", "lookup"],
+    "docUrl": "https://en.cppreference.com/w/c/algorithm/bsearch"
+  },
+  {
+    "id": "exit",
+    "name": "exit",
+    "signature": "noreturn void exit(int exit_code)",
+    "module": "stdlib.h",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Terminates the program normally, running atexit handlers and flushing all open stdio streams before returning exit_code.",
+    "params": [
+      {
+        "name": "exit_code",
+        "type": "int",
+        "description": "Status code returned to the OS (typically EXIT_SUCCESS / 0 or EXIT_FAILURE / 1)."
+      }
+    ],
+    "returns": "Does not return to the caller.",
+    "example": {
+      "lang": "c",
+      "code": "// Print a final message and exit with success status.\nputs(\"Shutting down cleanly\");\n// Flush streams, run atexit callbacks, and terminate.\nexit(EXIT_SUCCESS);",
+      "output": "Shutting down cleanly"
+    },
+    "gotcha": "exit() does not unwind stack frames like returning from main(); local variables in caller functions won't be cleaned up automatically.",
+    "related": ["_Exit", "atexit", "abort"],
+    "keywords": ["terminate", "quit", "status", "process"],
+    "docUrl": "https://en.cppreference.com/w/c/program/exit"
+  },
+  {
+    "id": "_Exit",
+    "name": "_Exit",
+    "signature": "noreturn void _Exit(int exit_code)",
+    "module": "stdlib.h",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Terminates the program immediately without running atexit handlers or flushing stdio buffers.",
+    "params": [
+      {
+        "name": "exit_code",
+        "type": "int",
+        "description": "Exit status code passed directly to the operating system."
+      }
+    ],
+    "returns": "Does not return to the caller.",
+    "example": {
+      "lang": "c",
+      "code": "// Flush stdout manually since _Exit skips stdio flushing.\nputs(\"Immediate exit\");\nfflush(stdout);\n// Terminate immediately without running atexit handlers.\n_Exit(0);",
+      "output": "Immediate exit"
+    },
+    "gotcha": "Any buffered output not yet flushed to disk or stdout may be lost when calling _Exit.",
+    "related": ["exit", "abort", "atexit"],
+    "keywords": ["terminate", "immediate", "exit", "fork"],
+    "docUrl": "https://en.cppreference.com/w/c/program/_Exit"
+  },
+  {
+    "id": "atexit",
+    "name": "atexit",
+    "signature": "int atexit(void (*func)(void))",
+    "module": "stdlib.h",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Registers a cleanup callback function to be called automatically in reverse registration order when the program exits normally.",
+    "params": [
+      {
+        "name": "func",
+        "type": "void (*)(void)",
+        "description": "Function taking no arguments and returning void to run on normal exit."
+      }
+    ],
+    "returns": "0 if registration succeeded, or non-zero if it failed.",
+    "example": {
+      "lang": "c",
+      "code": "// Define a cleanup callback.\nvoid cleanup(void) { puts(\"Cleanup ran\"); }\n// Register it to run when main returns or exit() is called.\natexit(cleanup);\nputs(\"Main finished\");",
+      "output": "Main finished\nCleanup ran"
+    },
+    "gotcha": "atexit handlers are NOT called if the program terminates via abort(), _Exit(), or a fatal signal.",
+    "related": ["exit", "_Exit", "abort"],
+    "keywords": ["cleanup", "hook", "shutdown", "callback"],
+    "docUrl": "https://en.cppreference.com/w/c/program/atexit"
+  },
+  {
+    "id": "abort",
+    "name": "abort",
+    "signature": "noreturn void abort(void)",
+    "module": "stdlib.h",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Causes abnormal program termination by raising SIGABRT, typically generating a crash/core dump for debugging.",
+    "params": [],
+    "returns": "Does not return to the caller.",
+    "example": {
+      "lang": "c",
+      "code": "// Check an invariant; abort if an impossible state is reached.\nint critical_ok = 0;\nif (!critical_ok) {\n  fputs(\"Fatal invariant failure\\n\", stderr);\n  abort();\n}",
+      "output": "Fatal invariant failure"
+    },
+    "gotcha": "abort() skips atexit() handlers and may not flush open stdio buffers.",
+    "related": ["exit", "_Exit", "assert", "raise"],
+    "keywords": ["crash", "sigabrt", "panic", "terminate"],
+    "docUrl": "https://en.cppreference.com/w/c/program/abort"
+  },
+  {
+    "id": "getenv",
+    "name": "getenv",
+    "signature": "char *getenv(const char *name)",
+    "module": "stdlib.h",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Looks up the value of an environment variable by name in the host operating system's environment.",
+    "params": [
+      {
+        "name": "name",
+        "type": "const char *",
+        "description": "Null-terminated name of the environment variable (e.g. \"HOME\" or \"PATH\")."
+      }
+    ],
+    "returns": "Pointer to the variable's value string, or NULL if the variable is not defined.",
+    "example": {
+      "lang": "c",
+      "code": "// Look up the HOME environment variable.\nconst char *home = getenv(\"HOME\");\n// Check for NULL before printing.\nif (home != NULL) {\n  printf(\"HOME=%s\\n\", home);\n}",
+      "output": "HOME=/home/user"
+    },
+    "gotcha": "Never modify the string returned by getenv(), and copy it if you need to keep it across future getenv() calls.",
+    "related": ["system"],
+    "keywords": ["environment", "variable", "config", "os"],
+    "docUrl": "https://en.cppreference.com/w/c/program/getenv"
+  },
+  {
+    "id": "system",
+    "name": "system",
+    "signature": "int system(const char *command)",
+    "module": "stdlib.h",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Passes a command string to the host operating system's command shell for execution and waits for it to finish.",
+    "params": [
+      {
+        "name": "command",
+        "type": "const char *",
+        "description": "Shell command to execute, or NULL to check if a command processor is available."
+      }
+    ],
+    "returns": "Implementation-defined exit status of the command (or non-zero if command is NULL and a shell exists).",
+    "example": {
+      "lang": "c",
+      "code": "// Run a simple echo command via the system shell.\nint status = system(\"echo Hello from shell\");\n// Confirm the command exited with status 0.\nprintf(\"status=%d\\n\", status == 0);",
+      "output": "Hello from shell\nstatus=1"
+    },
+    "gotcha": "Never pass untrusted user input to system(), as it opens a severe shell command-injection vulnerability.",
+    "related": ["getenv", "exit"],
+    "keywords": ["shell", "exec", "command", "subprocess"],
+    "docUrl": "https://en.cppreference.com/w/c/program/system"
+  },
+  {
+    "id": "mblen",
+    "name": "mblen",
+    "signature": "int mblen(const char *s, size_t n)",
+    "module": "stdlib.h",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Determines the byte length of the next multibyte character in s according to the current LC_CTYPE locale.",
+    "params": [
+      {
+        "name": "s",
+        "type": "const char *",
+        "description": "Pointer to the multibyte character sequence, or NULL to reset shift state."
+      },
+      {
+        "name": "n",
+        "type": "size_t",
+        "description": "Maximum number of bytes to inspect."
+      }
+    ],
+    "returns": "Byte length of the multibyte character, 0 if s points to '\\0', or -1 if invalid.",
+    "example": {
+      "lang": "c",
+      "code": "// Measure the byte length of an ASCII character 'A'.\nconst char *s = \"ABC\";\nint bytes = mblen(s, 3);\n// Print the byte count.\nprintf(\"bytes=%d\\n\", bytes);",
+      "output": "bytes=1"
+    },
+    "gotcha": "mblen uses internal shift state and is not thread-safe; prefer mbrlen from <wchar.h> in multithreaded code.",
+    "related": ["mbstowcs", "wcstombs", "strlen"],
+    "keywords": ["multibyte", "utf8", "locale", "encoding"],
+    "docUrl": "https://en.cppreference.com/w/c/string/multibyte/mblen"
+  },
+  {
+    "id": "mbstowcs",
+    "name": "mbstowcs",
+    "signature": "size_t mbstowcs(wchar_t *dst, const char *src, size_t len)",
+    "module": "stdlib.h",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Converts a null-terminated multibyte character string into a wide-character (wchar_t) string.",
+    "params": [
+      {
+        "name": "dst",
+        "type": "wchar_t *",
+        "description": "Destination wide-character array, or NULL to query the required length."
+      },
+      {
+        "name": "src",
+        "type": "const char *",
+        "description": "Null-terminated multibyte source string."
+      },
+      {
+        "name": "len",
+        "type": "size_t",
+        "description": "Maximum number of wchar_t elements to write into dst."
+      }
+    ],
+    "returns": "Number of wide characters converted (excluding L'\\0'), or (size_t)-1 on invalid multibyte sequence.",
+    "example": {
+      "lang": "c",
+      "code": "// Convert a narrow ASCII string to wide characters.\nconst char *narrow = \"hi\";\nwchar_t wide[8];\nsize_t count = mbstowcs(wide, narrow, 8);\n// Print how many wide characters were produced.\nprintf(\"converted=%zu\\n\", count);",
+      "output": "converted=2"
+    },
+    "gotcha": "If src fills all len slots before hitting '\\0', dst will not be null-terminated.",
+    "related": ["wcstombs", "mblen"],
+    "keywords": ["wide char", "wchar_t", "multibyte", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/string/multibyte/mbstowcs"
+  },
+  {
+    "id": "wcstombs",
+    "name": "wcstombs",
+    "signature": "size_t wcstombs(char *dst, const wchar_t *src, size_t len)",
+    "module": "stdlib.h",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Converts a null-terminated wide-character (wchar_t) string into a multibyte char string.",
+    "params": [
+      {
+        "name": "dst",
+        "type": "char *",
+        "description": "Destination char buffer, or NULL to calculate the required byte count."
+      },
+      {
+        "name": "src",
+        "type": "const wchar_t *",
+        "description": "Null-terminated wide-character source string."
+      },
+      {
+        "name": "len",
+        "type": "size_t",
+        "description": "Maximum number of bytes to write into dst."
+      }
+    ],
+    "returns": "Number of bytes written (excluding '\\0'), or (size_t)-1 if a wide character cannot be represented.",
+    "example": {
+      "lang": "c",
+      "code": "// Convert a wide string literal to a multibyte char buffer.\nconst wchar_t *wide = L\"ok\";\nchar out[8];\nsize_t bytes = wcstombs(out, wide, sizeof(out));\n// Print the converted string and byte count.\nprintf(\"%s (%zu bytes)\\n\", out, bytes);",
+      "output": "ok (2 bytes)"
+    },
+    "gotcha": "Set the locale with setlocale(LC_CTYPE, \"\") before converting non-ASCII wide characters to UTF-8.",
+    "related": ["mbstowcs", "mblen"],
+    "keywords": ["wide char", "multibyte", "utf8", "convert"],
+    "docUrl": "https://en.cppreference.com/w/c/string/multibyte/wcstombs"
+  }
+]

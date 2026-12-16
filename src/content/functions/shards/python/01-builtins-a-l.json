@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "abs",
+    "name": "abs",
+    "signature": "abs(x, /)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Returns the non-negative distance of a number from zero, removing any minus sign.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int | float | complex",
+        "optional": false,
+        "description": "An integer, floating-point number, complex number, or object implementing __abs__()."
+      }
+    ],
+    "returns": "The absolute value of x (magnitude if x is a complex number).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a negative temperature change.\ndelta = -12.5\n# Compute the unsigned magnitude.\ndistance = abs(delta)\n# Display the positive result.\nprint(distance)",
+      "output": "12.5"
+    },
+    "gotcha": "For a complex number like 3 + 4j, abs() returns its float magnitude (5.0) rather than removing a sign.",
+    "related": ["round", "pow", "divmod"],
+    "keywords": ["absolute", "magnitude", "positive", "distance", "math"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#abs"
+  },
+  {
+    "id": "aiter",
+    "name": "aiter",
+    "signature": "aiter(async_iterable, /)",
+    "module": "builtins",
+    "category": "async",
+    "level": "advanced",
+    "summary": "Returns an asynchronous iterator from an async iterable object so items can be awaited.",
+    "params": [
+      {
+        "name": "async_iterable",
+        "type": "AsyncIterable",
+        "optional": false,
+        "description": "An object that implements __aiter__() to produce items asynchronously."
+      }
+    ],
+    "returns": "An AsyncIterator object ready for use with anext() or async for.",
+    "example": {
+      "lang": "python",
+      "code": "# Define an async generator that yields two numbers.\nasync def ticker():\n    yield 1\n    yield 2\n# Get an async iterator and inspect its type.\nit = aiter(ticker())\nprint(type(it).__name__)",
+      "output": "async_generator"
+    },
+    "gotcha": "aiter() only works on objects defining __aiter__(), not regular synchronous lists or generators.",
+    "related": ["anext", "iter", "next"],
+    "keywords": ["async", "iterator", "aiter", "coroutine", "stream"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#aiter"
+  },
+  {
+    "id": "all",
+    "name": "all",
+    "signature": "all(iterable, /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks whether every item in an iterable is truthy and returns True or False.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "A sequence or iterable whose elements are tested for truthiness."
+      }
+    ],
+    "returns": "True if all elements are truthy (or the iterable is empty); otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Store quiz pass/fail flags for three students.\npassed = [True, True, False]\n# Check if every student passed.\neveryone_passed = all(passed)\n# Print the combined boolean result.\nprint(everyone_passed)",
+      "output": "False"
+    },
+    "gotcha": "Calling all([]) on an empty iterable returns True (vacuous truth), which can surprise beginners.",
+    "related": ["any", "bool", "filter"],
+    "keywords": ["every", "boolean", "truthy", "check", "validate"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#all"
+  },
+  {
+    "id": "anext",
+    "name": "anext",
+    "signature": "anext(async_iterator, default=...)",
+    "module": "builtins",
+    "category": "async",
+    "level": "advanced",
+    "summary": "Awaits and returns the next item from an asynchronous iterator, with an optional fallback.",
+    "params": [
+      {
+        "name": "async_iterator",
+        "type": "AsyncIterator",
+        "optional": false,
+        "description": "The async iterator to pull the next item from."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "raises StopAsyncIteration",
+        "description": "Value returned when the async iterator is exhausted instead of raising StopAsyncIteration."
+      }
+    ],
+    "returns": "An awaitable that resolves to the next item or the default value.",
+    "example": {
+      "lang": "python",
+      "code": "import asyncio\n# Create an async generator with one value.\nasync def one():\n    yield \"ping\"\n# Pull the first item and then use the fallback.\nasync def main():\n    it = aiter(one())\n    print(await anext(it), await anext(it, \"done\"))\nasyncio.run(main())",
+      "output": "ping done"
+    },
+    "gotcha": "You must await the result of anext() inside an async function; calling it without await returns a coroutine.",
+    "related": ["aiter", "next", "iter"],
+    "keywords": ["async", "next", "await", "iterator", "fallback"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#anext"
+  },
+  {
+    "id": "any",
+    "name": "any",
+    "signature": "any(iterable, /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Checks whether at least one item in an iterable is truthy and returns True or False.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "A sequence or iterable whose elements are tested for truthiness."
+      }
+    ],
+    "returns": "True if at least one element is truthy; False if all are falsy or the iterable is empty.",
+    "example": {
+      "lang": "python",
+      "code": "# Check whether any item in a cart is out of stock.\nout_of_stock = [False, True, False]\n# Stop as soon as one True value is found.\nhas_missing = any(out_of_stock)\n# Show whether the order needs attention.\nprint(has_missing)",
+      "output": "True"
+    },
+    "gotcha": "Calling any([]) on an empty iterable returns False, and any() short-circuits on the first truthy item.",
+    "related": ["all", "bool", "filter"],
+    "keywords": ["some", "boolean", "truthy", "exists", "check"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#any"
+  },
+  {
+    "id": "ascii",
+    "name": "ascii",
+    "signature": "ascii(object, /)",
+    "module": "builtins",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Returns a printable string representation of an object with non-ASCII characters escaped.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "Any Python object to represent using only ASCII characters."
+      }
+    ],
+    "returns": "A string like repr(object) where non-ASCII characters become \\x, \\u, or \\U escapes.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a string containing an accented letter.\nword = \"café\"\n# Escape any non-ASCII characters for safe logging.\nsafe = ascii(word)\n# Print the escaped ASCII-only representation.\nprint(safe)",
+      "output": "'caf\\xe9'"
+    },
+    "gotcha": "Unlike str(), ascii() wraps strings in quotes and escapes non-ASCII characters just like repr().",
+    "related": ["repr", "str", "ord"],
+    "keywords": ["escape", "unicode", "encoding", "repr", "printable"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#ascii"
+  },
+  {
+    "id": "bin",
+    "name": "bin",
+    "signature": "bin(x, /)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an integer into a binary string prefixed with '0b'.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int",
+        "optional": false,
+        "description": "An integer (or object defining __index__()) to format in base 2."
+      }
+    ],
+    "returns": "A string showing the base-2 representation prefixed with '0b' (or '-0b' if negative).",
+    "example": {
+      "lang": "python",
+      "code": "# Pick a small decimal integer.\nnum = 13\n# Convert it to a binary string.\nbits = bin(num)\n# Display the 0b-prefixed result.\nprint(bits)",
+      "output": "0b1101"
+    },
+    "gotcha": "bin() raises a TypeError if given a float; use format(num, 'b') if you want binary digits without the '0b' prefix.",
+    "related": ["hex", "oct", "int"],
+    "keywords": ["binary", "bits", "base2", "convert", "integer"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#bin"
+  },
+  {
+    "id": "bool",
+    "name": "bool",
+    "signature": "bool(object=False, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Converts any value to True or False using Python's standard truthiness rules.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": true,
+        "default": "False",
+        "description": "The value to test for truthiness; returns False when omitted."
+      }
+    ],
+    "returns": "True if the value is truthy, or False if it is 0, None, empty, or False.",
+    "example": {
+      "lang": "python",
+      "code": "# Test an empty list and a non-empty string.\nempty_flag = bool([])\ntext_flag = bool(\"Ada\")\n# Print both boolean conversions.\nprint(empty_flag, text_flag)",
+      "output": "False True"
+    },
+    "gotcha": "bool(\"False\") is True because any non-empty string is truthy, regardless of its spelling.",
+    "related": ["all", "any", "int"],
+    "keywords": ["boolean", "truthy", "falsy", "true", "false"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#bool"
+  },
+  {
+    "id": "breakpoint",
+    "name": "breakpoint",
+    "signature": "breakpoint(*args, **kws)",
+    "module": "builtins",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Pauses program execution and drops into the Python debugger at the current line.",
+    "params": [
+      {
+        "name": "*args",
+        "type": "Any",
+        "optional": true,
+        "description": "Positional arguments forwarded directly to sys.breakpointhook()."
+      },
+      {
+        "name": "**kws",
+        "type": "Any",
+        "optional": true,
+        "description": "Keyword arguments forwarded directly to sys.breakpointhook()."
+      }
+    ],
+    "returns": "The return value of sys.breakpointhook(*args, **kws), usually None.",
+    "example": {
+      "lang": "python",
+      "code": "# Inspect the default hook called by breakpoint().\nimport sys\n# Show the function name without pausing execution.\nhook_name = sys.breakpointhook.__name__\n# Print the active debugger hook.\nprint(hook_name)",
+      "output": "breakpointhook"
+    },
+    "gotcha": "Setting the environment variable PYTHONBREAKPOINT=0 disables all breakpoint() calls without editing your code.",
+    "related": ["help", "locals", "globals"],
+    "keywords": ["debug", "pdb", "debugger", "pause", "inspect"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#breakpoint"
+  },
+  {
+    "id": "bytearray",
+    "name": "bytearray",
+    "signature": "bytearray(source=b'', encoding='utf-8', errors='strict')",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates a mutable sequence of integers in the range 0 to 255 representing raw bytes.",
+    "params": [
+      {
+        "name": "source",
+        "type": "str | Iterable[int] | int | bytes",
+        "optional": true,
+        "default": "b''",
+        "description": "A string, iterable of ints, size integer, or buffer to initialize the byte array."
+      },
+      {
+        "name": "encoding",
+        "type": "str",
+        "optional": true,
+        "default": "'utf-8'",
+        "description": "Character encoding to use when source is a string."
+      },
+      {
+        "name": "errors",
+        "type": "str",
+        "optional": true,
+        "default": "'strict'",
+        "description": "Error handling scheme when encoding a string fails."
+      }
+    ],
+    "returns": "A new mutable bytearray object.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a mutable bytearray from an ASCII string.\nbuf = bytearray(\"hi!\", \"utf-8\")\n# Change the first byte from 'h' (104) to 'H' (72).\nbuf[0] = 72\n# Print the updated bytearray.\nprint(buf)",
+      "output": "bytearray(b'Hi!')"
+    },
+    "gotcha": "Passing a single integer n creates n zero bytes rather than a 1-byte array containing n.",
+    "related": ["bytes", "memoryview", "str"],
+    "keywords": ["bytes", "mutable", "buffer", "binary", "encoding"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#bytearray"
+  },
+  {
+    "id": "bytes",
+    "name": "bytes",
+    "signature": "bytes(source=b'', encoding='utf-8', errors='strict')",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Creates an immutable sequence of integers in the range 0 to 255 representing raw bytes.",
+    "params": [
+      {
+        "name": "source",
+        "type": "str | Iterable[int] | int | bytes",
+        "optional": true,
+        "default": "b''",
+        "description": "A string, iterable of ints, size integer, or buffer to copy into immutable bytes."
+      },
+      {
+        "name": "encoding",
+        "type": "str",
+        "optional": true,
+        "default": "'utf-8'",
+        "description": "Character encoding to use when source is a string."
+      },
+      {
+        "name": "errors",
+        "type": "str",
+        "optional": true,
+        "default": "'strict'",
+        "description": "Error handling scheme when encoding a string fails."
+      }
+    ],
+    "returns": "A new immutable bytes object.",
+    "example": {
+      "lang": "python",
+      "code": "# Encode a short greeting into UTF-8 bytes.\nraw = bytes(\"Ada\", \"utf-8\")\n# Print the bytes literal and its length.\nprint(raw, len(raw))",
+      "output": "b'Ada' 3"
+    },
+    "gotcha": "Indexing a bytes object like raw[0] returns an int (65), whereas slicing raw[0:1] returns a bytes object (b'A').",
+    "related": ["bytearray", "memoryview", "str"],
+    "keywords": ["binary", "immutable", "encode", "utf-8", "buffer"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#bytes"
+  },
+  {
+    "id": "callable",
+    "name": "callable",
+    "signature": "callable(object, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Reports whether an object can be called like a function using parentheses.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The object to check for a __call__() method or function-like behavior."
+      }
+    ],
+    "returns": "True if the object appears callable, False otherwise.",
+    "example": {
+      "lang": "python",
+      "code": "# Compare a built-in function with a plain integer.\nprint(callable(len))\n# An integer cannot be invoked with parentheses.\nprint(callable(42))",
+      "output": "True\nFalse"
+    },
+    "gotcha": "Classes are always callable (calling them creates an instance), even if their __init__ takes arguments.",
+    "related": ["hasattr", "getattr", "isinstance"],
+    "keywords": ["function", "invoke", "call", "check", "introspection"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#callable"
+  },
+  {
+    "id": "chr",
+    "name": "chr",
+    "signature": "chr(i, /)",
+    "module": "builtins",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts a Unicode code point integer into its corresponding single-character string.",
+    "params": [
+      {
+        "name": "i",
+        "type": "int",
+        "optional": false,
+        "description": "A Unicode code point integer from 0 to 1,114,111 (0x10ffff)."
+      }
+    ],
+    "returns": "A one-character string for the Unicode code point i.",
+    "example": {
+      "lang": "python",
+      "code": "# Look up the character for ASCII code 65.\nletter = chr(65)\n# Also look up a Unicode star symbol.\nstar = chr(9733)\n# Print both characters.\nprint(letter, star)",
+      "output": "A ★"
+    },
+    "gotcha": "chr() is the inverse of ord(); passing a negative number or a value above 0x10ffff raises ValueError.",
+    "related": ["ord", "ascii", "str"],
+    "keywords": ["unicode", "ascii", "character", "codepoint", "string"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#chr"
+  },
+  {
+    "id": "classmethod",
+    "name": "classmethod",
+    "signature": "classmethod(function, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Transforms a method so it receives the class itself as its first argument instead of an instance.",
+    "params": [
+      {
+        "name": "function",
+        "type": "Callable",
+        "optional": false,
+        "description": "A function whose first parameter will receive the class (usually named cls)."
+      }
+    ],
+    "returns": "A class method descriptor, typically applied with the @classmethod decorator.",
+    "example": {
+      "lang": "python",
+      "code": "# Define a class with an alternate constructor.\nclass User:\n    def __init__(self, name):\n        self.name = name\n    @classmethod\n    def guest(cls):\n        return cls(\"Guest\")\n# Call the class method without creating an instance first.\nprint(User.guest().name)",
+      "output": "Guest"
+    },
+    "gotcha": "Unlike @staticmethod, a @classmethod receives cls automatically, so subclasses calling it create instances of the subclass.",
+    "related": ["staticmethod", "property", "super"],
+    "keywords": ["decorator", "class", "cls", "factory", "oop"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#classmethod"
+  },
+  {
+    "id": "compile",
+    "name": "compile",
+    "signature": "compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, _feature_version=-1)",
+    "module": "builtins",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Compiles Python source code into a code object that can later be run by eval() or exec().",
+    "params": [
+      {
+        "name": "source",
+        "type": "str | bytes | AST",
+        "optional": false,
+        "description": "The Python source string, bytes, or AST object to compile."
+      },
+      {
+        "name": "filename",
+        "type": "str | PathLike",
+        "optional": false,
+        "description": "File name shown in tracebacks if the compiled code raises an error."
+      },
+      {
+        "name": "mode",
+        "type": "str",
+        "optional": false,
+        "description": "'exec' for statements, 'eval' for a single expression, or 'single' for interactive statements."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Bitmask of compiler options such as __future__ flags."
+      },
+      {
+        "name": "dont_inherit",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "If True, ignore __future__ statements active in the calling scope."
+      },
+      {
+        "name": "optimize",
+        "type": "int",
+        "optional": true,
+        "default": "-1",
+        "description": "Optimization level: -1 (interpreter default), 0 (none), 1 (no asserts), or 2 (no docstrings)."
+      }
+    ],
+    "returns": "A compiled code object ready for exec() or eval().",
+    "example": {
+      "lang": "python",
+      "code": "# Compile an expression once so it can be evaluated quickly.\ncode = compile(\"2 ** 5\", \"<inline>\", \"eval\")\n# Run the compiled code object with eval().\nresult = eval(code)\n# Print the computed value.\nprint(result)",
+      "output": "32"
+    },
+    "gotcha": "Using mode='eval' on a statement like 'x = 1' raises SyntaxError; use mode='exec' for statements.",
+    "related": ["eval", "exec"],
+    "keywords": ["bytecode", "ast", "dynamic", "code", "compiler"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#compile"
+  },
+  {
+    "id": "complex",
+    "name": "complex",
+    "signature": "complex(real=0, imag=0)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "intermediate",
+    "summary": "Creates a complex number from real and imaginary parts or parses a complex string.",
+    "params": [
+      {
+        "name": "real",
+        "type": "int | float | str",
+        "optional": true,
+        "default": "0",
+        "description": "The real part as a number, or a string like '1+2j' with no spaces around '+'."
+      },
+      {
+        "name": "imag",
+        "type": "int | float",
+        "optional": true,
+        "default": "0",
+        "description": "The imaginary part (must be omitted if real is a string)."
+      }
+    ],
+    "returns": "A complex number object with .real and .imag float attributes.",
+    "example": {
+      "lang": "python",
+      "code": "# Build a complex number with real=3 and imag=4.\nz = complex(3, 4)\n# Print the complex value and its magnitude.\nprint(z, abs(z))",
+      "output": "(3+4j) 5.0"
+    },
+    "gotcha": "Passing spaces around '+' in a string like complex('1 + 2j') raises ValueError.",
+    "related": ["abs", "float", "int"],
+    "keywords": ["imaginary", "math", "number", "j", "engineering"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#complex"
+  },
+  {
+    "id": "delattr",
+    "name": "delattr",
+    "signature": "delattr(object, name, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Deletes a named attribute from an object dynamically using the attribute name as a string.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The object whose attribute should be removed."
+      },
+      {
+        "name": "name",
+        "type": "str",
+        "optional": false,
+        "description": "The exact string name of the attribute to delete."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a simple object with an attribute.\nclass Box: pass\nb = Box()\nb.temp = 99\n# Remove the attribute by name.\ndelattr(b, \"temp\")\nprint(hasattr(b, \"temp\"))",
+      "output": "False"
+    },
+    "gotcha": "Attempting to delete an attribute that does not exist raises AttributeError.",
+    "related": ["getattr", "hasattr", "setattr"],
+    "keywords": ["attribute", "delete", "remove", "dynamic", "object"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#delattr"
+  },
+  {
+    "id": "dict",
+    "name": "dict",
+    "signature": "dict(**kwargs)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a new dictionary mapping keys to values from keyword arguments or pairs.",
+    "params": [
+      {
+        "name": "mapping_or_iterable",
+        "type": "Mapping | Iterable",
+        "optional": true,
+        "default": "{}",
+        "description": "Optional mapping or iterable of (key, value) pairs to populate the dictionary."
+      },
+      {
+        "name": "**kwargs",
+        "type": "Any",
+        "optional": true,
+        "description": "Additional key=value pairs added to the new dictionary."
+      }
+    ],
+    "returns": "A new dict object.",
+    "example": {
+      "lang": "python",
+      "code": "# Build a dictionary from keyword arguments.\nuser = dict(name=\"Ada\", role=\"admin\")\n# Look up one value by key.\nprint(user[\"name\"])",
+      "output": "Ada"
+    },
+    "gotcha": "Keys passed as keyword arguments must be valid Python identifiers; use {'a-b': 1} literal syntax for others.",
+    "related": ["list", "set", "zip"],
+    "keywords": ["dictionary", "hashmap", "key", "value", "mapping"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#dict"
+  },
+  {
+    "id": "dir",
+    "name": "dir",
+    "signature": "dir(object=...)",
+    "module": "builtins",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Lists the names defined in the current scope or the attributes and methods of an object.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": true,
+        "default": "current local scope",
+        "description": "The object to inspect; if omitted, lists names in the current local scope."
+      }
+    ],
+    "returns": "A sorted list of attribute or variable name strings.",
+    "example": {
+      "lang": "python",
+      "code": "# Inspect public methods on a string.\nnames = [n for n in dir(\"hi\") if not n.startswith(\"_\")]\n# Show the first three method names.\nprint(names[:3])",
+      "output": "['capitalize', 'casefold', 'center']"
+    },
+    "gotcha": "dir() is meant for interactive discovery and may omit dynamically generated attributes.",
+    "related": ["vars", "getattr", "help"],
+    "keywords": ["inspect", "attributes", "methods", "introspection", "explore"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#dir"
+  },
+  {
+    "id": "divmod",
+    "name": "divmod",
+    "signature": "divmod(a, b, /)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Computes both the integer quotient and the remainder of dividing two numbers in one call.",
+    "params": [
+      {
+        "name": "a",
+        "type": "int | float",
+        "optional": false,
+        "description": "The dividend (number being divided)."
+      },
+      {
+        "name": "b",
+        "type": "int | float",
+        "optional": false,
+        "description": "The non-zero divisor."
+      }
+    ],
+    "returns": "A 2-tuple (a // b, a % b) containing the quotient and remainder.",
+    "example": {
+      "lang": "python",
+      "code": "# Convert 135 minutes into hours and leftover minutes.\nhours, mins = divmod(135, 60)\n# Print the formatted result.\nprint(f\"{hours}h {mins}m\")",
+      "output": "2h 15m"
+    },
+    "gotcha": "Dividing by 0 raises ZeroDivisionError, and with negative numbers Python floors toward negative infinity.",
+    "related": ["abs", "round", "pow"],
+    "keywords": ["division", "remainder", "modulo", "quotient", "math"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#divmod"
+  },
+  {
+    "id": "enumerate",
+    "name": "enumerate",
+    "signature": "enumerate(iterable, start=0)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Pairs each item from an iterable with an automatic counter as you loop over it.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "A sequence or iterable whose items will be numbered."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "The integer value at which the counter begins."
+      }
+    ],
+    "returns": "An enumerate iterator yielding (index, item) tuples.",
+    "example": {
+      "lang": "python",
+      "code": "# List podium finishers starting from place 1.\nwinners = [\"Ada\", \"Grace\"]\n# Loop with a 1-based counter.\nfor place, name in enumerate(winners, start=1):\n    print(place, name)",
+      "output": "1 Ada\n2 Grace"
+    },
+    "gotcha": "enumerate() returns a lazy iterator, so wrap it in list() if you want to print all pairs at once.",
+    "related": ["zip", "range", "iter"],
+    "keywords": ["index", "counter", "loop", "position", "iterate"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#enumerate"
+  },
+  {
+    "id": "eval",
+    "name": "eval",
+    "signature": "eval(source, /, globals=None, locals=None)",
+    "module": "builtins",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Evaluates a single Python expression stored as a string and returns its computed value.",
+    "params": [
+      {
+        "name": "source",
+        "type": "str | CodeType",
+        "optional": false,
+        "description": "A string containing a single Python expression, or a compiled code object."
+      },
+      {
+        "name": "globals",
+        "type": "dict | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional dictionary serving as the global namespace during evaluation."
+      },
+      {
+        "name": "locals",
+        "type": "Mapping | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional mapping serving as the local namespace during evaluation."
+      }
+    ],
+    "returns": "The result of evaluating the expression.",
+    "example": {
+      "lang": "python",
+      "code": "# Evaluate a math expression with a custom variable.\nscope = {\"x\": 10}\n# Compute x * 2 + 5 safely in that namespace.\nanswer = eval(\"x * 2 + 5\", {\"__builtins__\": {}}, scope)\nprint(answer)",
+      "output": "25"
+    },
+    "gotcha": "Never pass untrusted user input to eval() because it can execute arbitrary code on your machine.",
+    "related": ["exec", "compile", "repr"],
+    "keywords": ["evaluate", "expression", "dynamic", "security", "parse"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#eval"
+  },
+  {
+    "id": "exec",
+    "name": "exec",
+    "signature": "exec(source, /, globals=None, locals=None, *, closure=None)",
+    "module": "builtins",
+    "category": "control",
+    "level": "advanced",
+    "summary": "Executes Python statements dynamically from a string or compiled code object.",
+    "params": [
+      {
+        "name": "source",
+        "type": "str | CodeType",
+        "optional": false,
+        "description": "Python code string or compiled code object containing statements."
+      },
+      {
+        "name": "globals",
+        "type": "dict | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional dictionary used as the global namespace."
+      },
+      {
+        "name": "locals",
+        "type": "Mapping | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional mapping used as the local namespace."
+      },
+      {
+        "name": "closure",
+        "type": "tuple | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional tuple of cell objects for free variables in a code object."
+      }
+    ],
+    "returns": "Always returns None.",
+    "example": {
+      "lang": "python",
+      "code": "# Run a short assignment statement inside a fresh dict.\nns = {}\n# Execute the code string and populate ns.\nexec(\"total = 3 + 4\", ns)\n# Read the created variable from the namespace.\nprint(ns[\"total\"])",
+      "output": "7"
+    },
+    "gotcha": "exec() always returns None; to capture values, read them from the globals or locals dictionary you passed in.",
+    "related": ["eval", "compile", "locals"],
+    "keywords": ["execute", "statements", "dynamic", "namespace", "security"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#exec"
+  },
+  {
+    "id": "exit",
+    "name": "exit",
+    "signature": "exit(code=None)",
+    "module": "builtins",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Terminates the interactive Python session or script by raising SystemExit.",
+    "params": [
+      {
+        "name": "code",
+        "type": "int | str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional exit status code (0 for success, non-zero for error) or message."
+      }
+    ],
+    "returns": "Does not return normally; raises SystemExit.",
+    "example": {
+      "lang": "python",
+      "code": "# Catch SystemExit to see what exit(0) raises.\ntry:\n    exit(0)\nexcept SystemExit as err:\n    print(\"Exited with code:\", err.code)",
+      "output": "Exited with code: 0"
+    },
+    "gotcha": "In production scripts, prefer sys.exit() because exit() comes from the site module and may not exist with python -S.",
+    "related": ["breakpoint", "input", "print"],
+    "keywords": ["quit", "stop", "terminate", "repl", "status"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#exit"
+  },
+  {
+    "id": "filter",
+    "name": "filter",
+    "signature": "filter(function, iterable, /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Keeps only the items in an iterable for which a predicate function returns a truthy value.",
+    "params": [
+      {
+        "name": "function",
+        "type": "Callable | None",
+        "optional": false,
+        "description": "A predicate returning True to keep an item, or None to filter out falsy items."
+      },
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": false,
+        "description": "The sequence or iterable whose items are tested."
+      }
+    ],
+    "returns": "A lazy filter iterator yielding the matching items.",
+    "example": {
+      "lang": "python",
+      "code": "# Keep only even numbers from a list.\nnums = [1, 2, 3, 4, 5]\n# Convert the lazy filter iterator to a list.\nevens = list(filter(lambda n: n % 2 == 0, nums))\nprint(evens)",
+      "output": "[2, 4]"
+    },
+    "gotcha": "filter() returns an iterator, not a list, so you can only loop over it once unless you convert it with list().",
+    "related": ["map", "any", "all"],
+    "keywords": ["select", "predicate", "where", "iterator", "functional"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#filter"
+  },
+  {
+    "id": "float",
+    "name": "float",
+    "signature": "float(x=0.0, /)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a number or numeric string into a floating-point decimal number.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int | float | str",
+        "optional": true,
+        "default": "0.0",
+        "description": "A number or numeric string (including 'inf', '-inf', 'nan') to convert."
+      }
+    ],
+    "returns": "A floating-point number (float).",
+    "example": {
+      "lang": "python",
+      "code": "# Parse a price string into a decimal number.\nprice = float(\"19.95\")\n# Add tax and display the total.\nprint(round(price * 1.1, 2))",
+      "output": "21.95"
+    },
+    "gotcha": "Floating-point math has tiny binary rounding errors (0.1 + 0.2 != 0.3); use decimal.Decimal for exact money.",
+    "related": ["int", "round", "complex"],
+    "keywords": ["decimal", "number", "parse", "convert", "ieee754"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#float"
+  },
+  {
+    "id": "format",
+    "name": "format",
+    "signature": "format(value, format_spec='', /)",
+    "module": "builtins",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Formats a single value into a string according to Python's format specification mini-language.",
+    "params": [
+      {
+        "name": "value",
+        "type": "Any",
+        "optional": false,
+        "description": "The value to format."
+      },
+      {
+        "name": "format_spec",
+        "type": "str",
+        "optional": true,
+        "default": "''",
+        "description": "Format specification string such as '.2f', '05d', or '>10'."
+      }
+    ],
+    "returns": "The formatted string returned by value.__format__(format_spec).",
+    "example": {
+      "lang": "python",
+      "code": "# Format a ratio as a percentage with one decimal place.\nratio = 0.875\n# Apply the '.1%' format specifier.\ntext = format(ratio, \".1%\")\nprint(text)",
+      "output": "87.5%"
+    },
+    "gotcha": "Invalid format codes for a type (like '.2f' on a string) raise ValueError.",
+    "related": ["str", "repr", "round"],
+    "keywords": ["formatting", "padding", "precision", "percent", "align"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#format"
+  },
+  {
+    "id": "frozenset",
+    "name": "frozenset",
+    "signature": "frozenset(iterable=(), /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Builds an immutable, hashable set of unique elements that cannot be modified after creation.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": true,
+        "default": "()",
+        "description": "Optional iterable of hashable items to include in the frozen set."
+      }
+    ],
+    "returns": "A new immutable frozenset object.",
+    "example": {
+      "lang": "python",
+      "code": "# Create an immutable set of allowed roles.\nroles = frozenset([\"read\", \"write\", \"read\"])\n# Use it safely as a dictionary key.\nperms = {roles: \"standard\"}\nprint(len(roles), perms[roles])",
+      "output": "2 standard"
+    },
+    "gotcha": "Because frozenset is immutable, methods like .add() and .remove() do not exist on it.",
+    "related": ["set", "tuple", "hash"],
+    "keywords": ["immutable", "set", "unique", "hashable", "key"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#frozenset"
+  },
+  {
+    "id": "getattr",
+    "name": "getattr",
+    "signature": "getattr(object, name, default=...)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Reads a named attribute from an object dynamically, with an optional default if missing.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The object whose attribute you want to read."
+      },
+      {
+        "name": "name",
+        "type": "str",
+        "optional": false,
+        "description": "The string name of the attribute to look up."
+      },
+      {
+        "name": "default",
+        "type": "Any",
+        "optional": true,
+        "default": "raises AttributeError",
+        "description": "Fallback value returned if the named attribute does not exist."
+      }
+    ],
+    "returns": "The attribute's value, or default if provided and the attribute is missing.",
+    "example": {
+      "lang": "python",
+      "code": "# Read an existing attribute and a missing one with a fallback.\ntext = \"hello\"\nupper_fn = getattr(text, \"upper\")\nmissing = getattr(text, \"nope\", \"N/A\")\nprint(upper_fn(), missing)",
+      "output": "HELLO N/A"
+    },
+    "gotcha": "Omitting default causes getattr() to raise AttributeError when the attribute is not found.",
+    "related": ["hasattr", "setattr", "delattr"],
+    "keywords": ["attribute", "dynamic", "reflection", "default", "object"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#getattr"
+  },
+  {
+    "id": "globals",
+    "name": "globals",
+    "signature": "globals()",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the dictionary holding all global variables and definitions in the current module.",
+    "params": [],
+    "returns": "The live dictionary representing the current module's global symbol table.",
+    "example": {
+      "lang": "python",
+      "code": "# Define a module-level variable.\napp_name = \"Tracewise\"\n# Look up the variable inside the globals dictionary.\nprint(globals()[\"app_name\"])",
+      "output": "Tracewise"
+    },
+    "gotcha": "Mutating the dictionary returned by globals() directly changes the module's actual global variables.",
+    "related": ["locals", "vars", "dir"],
+    "keywords": ["namespace", "scope", "module", "variables", "symbol"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#globals"
+  },
+  {
+    "id": "hasattr",
+    "name": "hasattr",
+    "signature": "hasattr(object, name, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Checks whether an object has an attribute with the given string name.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The object to inspect."
+      },
+      {
+        "name": "name",
+        "type": "str",
+        "optional": false,
+        "description": "The string name of the attribute to check for."
+      }
+    ],
+    "returns": "True if the object has the named attribute, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Check whether a list has 'append' and 'split' methods.\nitems = [1, 2]\nprint(hasattr(items, \"append\"), hasattr(items, \"split\"))",
+      "output": "True False"
+    },
+    "gotcha": "hasattr() calls getattr() under the hood, so any non-AttributeError raised by a @property will propagate.",
+    "related": ["getattr", "setattr", "delattr"],
+    "keywords": ["attribute", "exists", "check", "duck-typing", "introspection"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#hasattr"
+  },
+  {
+    "id": "hash",
+    "name": "hash",
+    "signature": "hash(object, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns an integer hash value used by dictionaries and sets to look up keys quickly.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Hashable",
+        "optional": false,
+        "description": "An immutable, hashable object such as an int, str, or tuple of hashables."
+      }
+    ],
+    "returns": "An integer hash value for the object.",
+    "example": {
+      "lang": "python",
+      "code": "# Equal numbers always produce the exact same hash.\nh1 = hash(42)\nh2 = hash(42.0)\n# Verify that their hashes match.\nprint(h1 == h2)",
+      "output": "True"
+    },
+    "gotcha": "String hashes are randomized across Python runs for security, and mutable objects like lists raise TypeError.",
+    "related": ["id", "frozenset", "dict"],
+    "keywords": ["hashable", "dictionary", "set", "key", "lookup"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#hash"
+  },
+  {
+    "id": "help",
+    "name": "help",
+    "signature": "help(request=...)",
+    "module": "builtins",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Displays built-in documentation for a module, function, class, or keyword.",
+    "params": [
+      {
+        "name": "request",
+        "type": "Any",
+        "optional": true,
+        "default": "interactive help prompt",
+        "description": "An object or topic name string to look up documentation for."
+      }
+    ],
+    "returns": "None (prints formatted documentation to standard output).",
+    "example": {
+      "lang": "python",
+      "code": "# Read the first line of docstring that help() displays for abs.\ndoc_line = abs.__doc__.splitlines()[0]\n# Print that documentation summary.\nprint(doc_line)",
+      "output": "Return the absolute value of the argument."
+    },
+    "gotcha": "Calling help() with no arguments starts an interactive help pager that waits for keyboard input.",
+    "related": ["dir", "breakpoint", "print"],
+    "keywords": ["docs", "documentation", "manual", "pydoc", "learn"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#help"
+  },
+  {
+    "id": "hex",
+    "name": "hex",
+    "signature": "hex(x, /)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts an integer into a lowercase hexadecimal string prefixed with '0x'.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int",
+        "optional": false,
+        "description": "An integer (or object defining __index__()) to format in base 16."
+      }
+    ],
+    "returns": "A string showing the base-16 representation prefixed with '0x' (or '-0x' if negative).",
+    "example": {
+      "lang": "python",
+      "code": "# Convert a color channel value to hexadecimal.\nchannel = 255\n# Format as a 0x-prefixed hex string.\nprint(hex(channel))",
+      "output": "0xff"
+    },
+    "gotcha": "For floats, use float.hex() instead, or format(x, 'x') if you want uppercase or no '0x' prefix.",
+    "related": ["bin", "oct", "int"],
+    "keywords": ["hexadecimal", "base16", "color", "integer", "convert"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#hex"
+  },
+  {
+    "id": "id",
+    "name": "id",
+    "signature": "id(object, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns the unique integer identity of an object while it remains alive in memory.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "Any Python object."
+      }
+    ],
+    "returns": "An integer that uniquely identifies the object during its lifetime.",
+    "example": {
+      "lang": "python",
+      "code": "# Create two variables pointing to the same list.\na = [1, 2]\nb = a\n# Confirm both names share the same object identity.\nprint(id(a) == id(b))",
+      "output": "True"
+    },
+    "gotcha": "Once an object is garbage-collected, Python may reuse its id() integer for a newly created object.",
+    "related": ["hash", "type", "isinstance"],
+    "keywords": ["identity", "memory", "reference", "is", "pointer"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#id"
+  },
+  {
+    "id": "input",
+    "name": "input",
+    "signature": "input(prompt='', /)",
+    "module": "builtins",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Displays an optional prompt and reads a line of text typed by the user as a string.",
+    "params": [
+      {
+        "name": "prompt",
+        "type": "str",
+        "optional": true,
+        "default": "''",
+        "description": "Text written to standard output before waiting for the user's input."
+      }
+    ],
+    "returns": "The entered line as a str with the trailing newline stripped.",
+    "example": {
+      "lang": "python",
+      "code": "# Ask the user for their favorite flavor.\nflavor = input(\"Flavor? \")\n# Print a message using the typed string.\nprint(\"One scoop of\", flavor)",
+      "output": "Flavor? mint\nOne scoop of mint"
+    },
+    "gotcha": "input() always returns a str, even if the user types digits; wrap it in int() or float() for math.",
+    "related": ["print", "int", "str"],
+    "keywords": ["stdin", "read", "prompt", "keyboard", "user"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#input"
+  },
+  {
+    "id": "int",
+    "name": "int",
+    "signature": "int(x=0, base=10)",
+    "module": "builtins",
+    "category": "numbers",
+    "level": "beginner",
+    "summary": "Converts a number or numeric string into an integer, truncating decimals toward zero.",
+    "params": [
+      {
+        "name": "x",
+        "type": "int | float | str | bytes",
+        "optional": true,
+        "default": "0",
+        "description": "A number or string to convert to an integer; returns 0 when omitted."
+      },
+      {
+        "name": "base",
+        "type": "int",
+        "optional": true,
+        "default": "10",
+        "description": "Number base (0 or 2–36) when x is a string or bytes."
+      }
+    ],
+    "returns": "An integer (int).",
+    "example": {
+      "lang": "python",
+      "code": "# Parse a binary string using base=2.\nbits = int(\"1010\", base=2)\n# Truncate a float toward zero.\nwhole = int(3.9)\nprint(bits, whole)",
+      "output": "10 3"
+    },
+    "gotcha": "Passing a decimal string like int('3.9') raises ValueError; convert with int(float('3.9')) instead.",
+    "related": ["float", "str", "bin"],
+    "keywords": ["integer", "parse", "convert", "base", "truncate"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#int"
+  },
+  {
+    "id": "isinstance",
+    "name": "isinstance",
+    "signature": "isinstance(object, classinfo, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Checks whether an object is an instance of a given class, subclass, or tuple of classes.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Any",
+        "optional": false,
+        "description": "The object whose type is being tested."
+      },
+      {
+        "name": "classinfo",
+        "type": "type | UnionType | tuple",
+        "optional": false,
+        "description": "A class, union type (e.g. int | float), or tuple of classes to test against."
+      }
+    ],
+    "returns": "True if object is an instance of classinfo or any of its subclasses; otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Check if a value is either an int or a float.\nscore = 95.5\nis_num = isinstance(score, (int, float))\n# Print the boolean check result.\nprint(is_num)",
+      "output": "True"
+    },
+    "gotcha": "Because bool is a subclass of int in Python, isinstance(True, int) returns True.",
+    "related": ["issubclass", "type", "callable"],
+    "keywords": ["typecheck", "class", "inheritance", "instance", "validate"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#isinstance"
+  },
+  {
+    "id": "issubclass",
+    "name": "issubclass",
+    "signature": "issubclass(cls, classinfo, /)",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Checks whether a class inherits from another class or any class in a tuple of classes.",
+    "params": [
+      {
+        "name": "cls",
+        "type": "type",
+        "optional": false,
+        "description": "The class to check."
+      },
+      {
+        "name": "classinfo",
+        "type": "type | UnionType | tuple",
+        "optional": false,
+        "description": "A base class, union type, or tuple of base classes."
+      }
+    ],
+    "returns": "True if cls is a subclass of (or the same class as) classinfo; otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Verify that bool inherits from int.\nprint(issubclass(bool, int))\n# A class is also considered a subclass of itself.\nprint(issubclass(int, int))",
+      "output": "True\nTrue"
+    },
+    "gotcha": "Both arguments must be classes (types), not instances; passing an instance raises TypeError.",
+    "related": ["isinstance", "type", "super"],
+    "keywords": ["inheritance", "subclass", "class", "oop", "hierarchy"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#issubclass"
+  },
+  {
+    "id": "iter",
+    "name": "iter",
+    "signature": "iter(object, sentinel=...)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "intermediate",
+    "summary": "Returns an iterator for an iterable object, or repeatedly calls a function until a sentinel.",
+    "params": [
+      {
+        "name": "object",
+        "type": "Iterable | Callable",
+        "optional": false,
+        "description": "An iterable object, or a zero-argument callable when sentinel is provided."
+      },
+      {
+        "name": "sentinel",
+        "type": "Any",
+        "optional": true,
+        "default": "omitted",
+        "description": "Stop value; when given, iter() calls object() repeatedly until it returns sentinel."
+      }
+    ],
+    "returns": "An iterator object.",
+    "example": {
+      "lang": "python",
+      "code": "# Create an iterator from a list of colors.\nit = iter([\"red\", \"blue\"])\n# Pull items one by one with next().\nprint(next(it), next(it))",
+      "output": "red blue"
+    },
+    "gotcha": "Once an iterator reaches its end, it cannot be rewound; call iter() again on the original collection.",
+    "related": ["next", "aiter", "enumerate"],
+    "keywords": ["iterator", "loop", "sentinel", "stream", "protocol"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#iter"
+  },
+  {
+    "id": "len",
+    "name": "len",
+    "signature": "len(s, /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Returns the number of items in a container or characters in a string.",
+    "params": [
+      {
+        "name": "s",
+        "type": "Sized",
+        "optional": false,
+        "description": "A sequence (str, list, tuple) or collection (dict, set) with a defined length."
+      }
+    ],
+    "returns": "An integer >= 0 representing the count of items.",
+    "example": {
+      "lang": "python",
+      "code": "# Count characters in a string and items in a list.\nword = \"Python\"\ntags = [\"a\", \"b\", \"c\"]\n# Print both lengths.\nprint(len(word), len(tags))",
+      "output": "6 3"
+    },
+    "gotcha": "Generators and iterators like map() or range()-exhausting streams do not have a len() (except range itself).",
+    "related": ["range", "list", "str"],
+    "keywords": ["length", "count", "size", "items", "container"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#len"
+  },
+  {
+    "id": "list",
+    "name": "list",
+    "signature": "list(iterable=(), /)",
+    "module": "builtins",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a mutable, ordered list from any iterable or an empty list when called with no arguments.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable",
+        "optional": true,
+        "default": "()",
+        "description": "An iterable whose items are copied into a new list."
+      }
+    ],
+    "returns": "A new mutable list.",
+    "example": {
+      "lang": "python",
+      "code": "# Convert a string into a list of single characters.\nletters = list(\"abc\")\n# Append a fourth letter to show it is mutable.\nletters.append(\"d\")\nprint(letters)",
+      "output": "['a', 'b', 'c', 'd']"
+    },
+    "gotcha": "Calling list() on a dict collects only its keys by default; use list(d.items()) for key-value pairs.",
+    "related": ["tuple", "set", "dict"],
+    "keywords": ["array", "sequence", "mutable", "collect", "convert"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#list"
+  },
+  {
+    "id": "locals",
+    "name": "locals",
+    "signature": "locals()",
+    "module": "builtins",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Returns a dictionary mapping local variable names to their current values in the active scope.",
+    "params": [],
+    "returns": "A dictionary of the current local symbol table.",
+    "example": {
+      "lang": "python",
+      "code": "# Define a function with two local variables.\ndef greet():\n    who = \"Ada\"\n    times = 2\n    return locals()\nprint(greet())",
+      "output": "{'who': 'Ada', 'times': 2}"
+    },
+    "gotcha": "Modifying the dictionary returned by locals() inside a function is not guaranteed to update local variables.",
+    "related": ["globals", "vars", "dir"],
+    "keywords": ["scope", "variables", "debug", "namespace", "function"],
+    "docUrl": "https://docs.python.org/3/library/functions.html#locals"
+  }
+]

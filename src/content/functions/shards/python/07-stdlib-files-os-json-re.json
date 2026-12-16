@@ -1,0 +1,1626 @@
+[
+  {
+    "id": "pathlib-cwd",
+    "name": "Path.cwd",
+    "signature": "Path.cwd()",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a Path object pointing to the current working directory where Python is running.",
+    "params": [],
+    "returns": "A Path instance representing the current working directory.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from the pathlib module.\nfrom pathlib import Path\n# Get the current working directory as a Path object.\nhere = Path.cwd()\n# Print the folder name and full path.\nprint(here.name)\nprint(here.is_dir())",
+      "output": "project\nTrue"
+    },
+    "gotcha": "Path.cwd() reflects where the script was launched from, not necessarily the folder containing the script file.",
+    "related": ["pathlib-home", "os-getcwd", "pathlib-iterdir"],
+    "keywords": ["current", "working", "directory", "pwd", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.cwd"
+  },
+  {
+    "id": "pathlib-home",
+    "name": "Path.home",
+    "signature": "Path.home()",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a Path object pointing to the current user's home directory across any operating system.",
+    "params": [],
+    "returns": "A Path instance representing the user's home directory.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Build a path to a config file inside the home folder.\nconfig = Path.home() / \".apprc\"\n# Display the file name and whether it is absolute.\nprint(config.name)\nprint(config.is_absolute())",
+      "output": ".apprc\nTrue"
+    },
+    "gotcha": "If the HOME or USERPROFILE environment variable is unset, Path.home() raises a RuntimeError.",
+    "related": ["pathlib-cwd", "os-path-join", "pathlib-exists"],
+    "keywords": ["home", "user", "tilde", "directory", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.home"
+  },
+  {
+    "id": "pathlib-exists",
+    "name": "Path.exists",
+    "signature": "path.exists(*, follow_symlinks=True)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether a file or directory currently exists at the given path on disk.",
+    "params": [
+      {
+        "name": "follow_symlinks",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "When True, checks the target of a symbolic link; when False, checks the link itself."
+      }
+    ],
+    "returns": "True if the path exists, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Point to a file that has not been created.\nnotes = Path(\"missing_notes.txt\")\n# Check if the file exists before reading it.\nprint(notes.exists())\nprint(notes.exists(follow_symlinks=False))",
+      "output": "False\nFalse"
+    },
+    "gotcha": "With follow_symlinks=True, a broken symbolic link returns False because its target does not exist.",
+    "related": ["pathlib-is-file", "pathlib-is-dir", "pathlib-mkdir"],
+    "keywords": ["exists", "check", "file", "directory", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.exists"
+  },
+  {
+    "id": "pathlib-is-file",
+    "name": "Path.is_file",
+    "signature": "path.is_file(*, follow_symlinks=True)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether the path exists and points to a regular file rather than a directory.",
+    "params": [
+      {
+        "name": "follow_symlinks",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "When True, follows symbolic links to check the target; when False, returns False for symlinks."
+      }
+    ],
+    "returns": "True if the path is a regular file, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Create a temporary file in the current folder.\nlog = Path(\"app.log\")\nlog.write_text(\"ok\", encoding=\"utf-8\")\n# Verify it is a file and not a directory.\nprint(log.is_file())\nprint(log.is_dir())\nlog.unlink()",
+      "output": "True\nFalse"
+    },
+    "gotcha": "Returns False for both missing paths and directories without raising an error.",
+    "related": ["pathlib-is-dir", "pathlib-exists", "pathlib-read-text"],
+    "keywords": ["is_file", "file", "check", "regular", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.is_file"
+  },
+  {
+    "id": "pathlib-is-dir",
+    "name": "Path.is_dir",
+    "signature": "path.is_dir(*, follow_symlinks=True)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether the path exists and points to a directory rather than a regular file.",
+    "params": [
+      {
+        "name": "follow_symlinks",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "When True, follows symbolic links to check if the target is a directory."
+      }
+    ],
+    "returns": "True if the path is a directory, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Reference the current working directory.\nfolder = Path.cwd()\n# Confirm it is a directory and not a file.\nprint(folder.is_dir())\nprint(folder.is_file())",
+      "output": "True\nFalse"
+    },
+    "gotcha": "A permission error on a parent folder can cause is_dir() to return False instead of raising.",
+    "related": ["pathlib-is-file", "pathlib-exists", "pathlib-iterdir"],
+    "keywords": ["is_dir", "directory", "folder", "check", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.is_dir"
+  },
+  {
+    "id": "pathlib-read-text",
+    "name": "Path.read_text",
+    "signature": "path.read_text(encoding=None, errors=None, newline=None)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file in text mode, reads its entire contents into a string, and closes it automatically.",
+    "params": [
+      {
+        "name": "encoding",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Text encoding such as 'utf-8'. None uses the locale default encoding."
+      },
+      {
+        "name": "errors",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Error handling scheme such as 'strict' or 'ignore' for invalid characters."
+      },
+      {
+        "name": "newline",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Controls universal newline translation when reading lines."
+      }
+    ],
+    "returns": "A string containing the full text of the file.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Write a greeting to a file, then read it back.\np = Path(\"hello.txt\")\np.write_text(\"Hello, Path!\", encoding=\"utf-8\")\n# Read the entire text in one call.\nprint(p.read_text(encoding=\"utf-8\"))\np.unlink()",
+      "output": "Hello, Path!"
+    },
+    "gotcha": "Loads the entire file into memory at once; use open() in a loop for huge files.",
+    "related": ["pathlib-write-text", "pathlib-exists", "json-load"],
+    "keywords": ["read", "text", "file", "utf-8", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.read_text"
+  },
+  {
+    "id": "pathlib-write-text",
+    "name": "Path.write_text",
+    "signature": "path.write_text(data, encoding=None, errors=None, newline=None)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file in text mode, writes a string to it (overwriting any existing content), and closes it.",
+    "params": [
+      {
+        "name": "data",
+        "type": "str",
+        "optional": false,
+        "description": "The string content to write to the file."
+      },
+      {
+        "name": "encoding",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Text encoding such as 'utf-8'. None uses the locale default encoding."
+      },
+      {
+        "name": "errors",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Error handling scheme for unencodable characters."
+      },
+      {
+        "name": "newline",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Controls how '\\n' is translated when writing to disk."
+      }
+    ],
+    "returns": "An integer giving the number of characters written.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Write a short line and capture the character count.\np = Path(\"note.txt\")\ncount = p.write_text(\"Saved!\", encoding=\"utf-8\")\n# Print the number of characters written and the content.\nprint(count, p.read_text(encoding=\"utf-8\"))\np.unlink()",
+      "output": "6 Saved!"
+    },
+    "gotcha": "write_text() always overwrites the file and fails if the parent directory does not exist.",
+    "related": ["pathlib-read-text", "pathlib-mkdir", "pathlib-unlink"],
+    "keywords": ["write", "save", "text", "file", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.write_text"
+  },
+  {
+    "id": "pathlib-mkdir",
+    "name": "Path.mkdir",
+    "signature": "path.mkdir(mode=0o777, parents=False, exist_ok=False)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a new directory at the path, optionally creating missing parent folders too.",
+    "params": [
+      {
+        "name": "mode",
+        "type": "int",
+        "optional": true,
+        "default": "0o777",
+        "description": "POSIX permission bits for the new directory (default 511 / 0o777, masked by umask)."
+      },
+      {
+        "name": "parents",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, creates any missing parent directories as needed."
+      },
+      {
+        "name": "exist_ok",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, does not raise FileExistsError if the directory already exists."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Create a nested folder safely even if it already exists.\nout = Path(\"build/logs\")\nout.mkdir(parents=True, exist_ok=True)\n# Confirm the directory now exists.\nprint(out.is_dir())",
+      "output": "True"
+    },
+    "gotcha": "Without exist_ok=True, calling mkdir() on an existing directory raises FileExistsError.",
+    "related": ["os-makedirs", "pathlib-is-dir", "pathlib-exists"],
+    "keywords": ["mkdir", "create", "directory", "folder", "parents"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir"
+  },
+  {
+    "id": "pathlib-unlink",
+    "name": "Path.unlink",
+    "signature": "path.unlink(missing_ok=False)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes a file or symbolic link from the filesystem, optionally ignoring missing files.",
+    "params": [
+      {
+        "name": "missing_ok",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, ignores FileNotFoundError if the file does not exist."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Create a temporary file, then delete it.\ntmp = Path(\"temp_item.txt\")\ntmp.write_text(\"bye\", encoding=\"utf-8\")\ntmp.unlink()\n# Safe to call again when missing_ok=True.\ntmp.unlink(missing_ok=True)\nprint(tmp.exists())",
+      "output": "False"
+    },
+    "gotcha": "unlink() only deletes files or symlinks; calling it on a directory raises IsADirectoryError or PermissionError.",
+    "related": ["os-remove", "pathlib-exists", "pathlib-write-text"],
+    "keywords": ["unlink", "delete", "remove", "file", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.unlink"
+  },
+  {
+    "id": "pathlib-rename",
+    "name": "Path.rename",
+    "signature": "path.rename(target)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Renames or moves a file or directory to a new target path and returns the new Path.",
+    "params": [
+      {
+        "name": "target",
+        "type": "str | Path",
+        "optional": false,
+        "description": "The destination filename or path."
+      }
+    ],
+    "returns": "A new Path instance pointing to the renamed target.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Create a draft file and rename it to final.\ndraft = Path(\"draft.txt\")\ndraft.write_text(\"v1\", encoding=\"utf-8\")\nfinal = draft.rename(\"final.txt\")\n# Print the new name and clean up.\nprint(final.name, draft.exists())\nfinal.unlink()",
+      "output": "final.txt False"
+    },
+    "gotcha": "On Windows, rename() raises FileExistsError if the target already exists; use replace() to overwrite.",
+    "related": ["pathlib-with-suffix", "pathlib-unlink", "pathlib-exists"],
+    "keywords": ["rename", "move", "file", "target", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.rename"
+  },
+  {
+    "id": "pathlib-glob",
+    "name": "Path.glob",
+    "signature": "path.glob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Finds all files and directories inside a folder that match a wildcard pattern like '*.py'.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str",
+        "optional": false,
+        "description": "Glob pattern such as '*.txt' or '**/*.py'."
+      },
+      {
+        "name": "case_sensitive",
+        "type": "bool | None",
+        "optional": true,
+        "default": "None",
+        "description": "Overrides platform default case sensitivity when matching names."
+      },
+      {
+        "name": "recurse_symlinks",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, '**' patterns follow directory symbolic links."
+      }
+    ],
+    "returns": "A generator yielding matching Path objects.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# List all Python files in the current directory, sorted.\nscripts = sorted(p.name for p in Path.cwd().glob(\"*.py\"))\n# Print how many were found.\nprint(type(scripts).__name__, len(scripts) >= 0)",
+      "output": "list True"
+    },
+    "gotcha": "glob() returns a lazy iterator, so wrap it in list() or sorted() if you need to reuse the results.",
+    "related": ["pathlib-rglob", "pathlib-iterdir", "os-walk"],
+    "keywords": ["glob", "wildcard", "search", "files", "pattern"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.glob"
+  },
+  {
+    "id": "pathlib-rglob",
+    "name": "Path.rglob",
+    "signature": "path.rglob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Recursively searches a directory and all its subdirectories for paths matching a pattern.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str",
+        "optional": false,
+        "description": "Relative wildcard pattern to match at any depth (equivalent to '**/' + pattern)."
+      },
+      {
+        "name": "case_sensitive",
+        "type": "bool | None",
+        "optional": true,
+        "default": "None",
+        "description": "Overrides platform default case sensitivity when matching names."
+      },
+      {
+        "name": "recurse_symlinks",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, follows symbolic links to directories during recursion."
+      }
+    ],
+    "returns": "A generator yielding matching Path objects from all subdirectories.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Recursively find all JSON files under the current directory.\nmatches = list(Path.cwd().rglob(\"*.json\"))\n# Confirm we got a list of Path objects.\nprint(isinstance(matches, list))",
+      "output": "True"
+    },
+    "gotcha": "On large directory trees, rglob() can be slow because it visits every subdirectory.",
+    "related": ["pathlib-glob", "os-walk", "pathlib-iterdir"],
+    "keywords": ["rglob", "recursive", "search", "subdirectories", "pattern"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.rglob"
+  },
+  {
+    "id": "pathlib-iterdir",
+    "name": "Path.iterdir",
+    "signature": "path.iterdir()",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Yields Path objects for every immediate file and subfolder inside a directory.",
+    "params": [],
+    "returns": "A generator yielding Path objects for each directory entry.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Iterate over entries in the current directory.\nentries = [p.name for p in Path.cwd().iterdir()]\n# Print whether the result is a list.\nprint(isinstance(entries, list))",
+      "output": "True"
+    },
+    "gotcha": "Entries are yielded in arbitrary filesystem order; sort them if deterministic order matters.",
+    "related": ["os-listdir", "pathlib-glob", "pathlib-is-dir"],
+    "keywords": ["iterdir", "list", "directory", "contents", "pathlib"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.iterdir"
+  },
+  {
+    "id": "pathlib-with-suffix",
+    "name": "Path.with_suffix",
+    "signature": "path.with_suffix(suffix)",
+    "module": "pathlib",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a new Path with the file extension replaced by a different suffix.",
+    "params": [
+      {
+        "name": "suffix",
+        "type": "str",
+        "optional": false,
+        "description": "The new extension starting with '.', or '' to remove the extension."
+      }
+    ],
+    "returns": "A new Path object with the updated suffix.",
+    "example": {
+      "lang": "python",
+      "code": "# Import Path from pathlib.\nfrom pathlib import Path\n# Change a CSV filename to a JSON filename.\nsrc = Path(\"data/report.csv\")\ndst = src.with_suffix(\".json\")\n# Print the new path.\nprint(dst.as_posix())",
+      "output": "data/report.json"
+    },
+    "gotcha": "Passing a non-empty suffix without a leading dot (like 'json' instead of '.json') raises ValueError.",
+    "related": ["os-path-splitext", "pathlib-rename", "pathlib-cwd"],
+    "keywords": ["suffix", "extension", "rename", "pathlib", "replace"],
+    "docUrl": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.with_suffix"
+  },
+  {
+    "id": "os-getcwd",
+    "name": "os.getcwd",
+    "signature": "os.getcwd()",
+    "module": "os",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns the current working directory as a plain string.",
+    "params": [],
+    "returns": "A string representing the current working directory path.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the os module.\nimport os\n# Read the current working directory as a string.\ncwd = os.getcwd()\n# Confirm it is a non-empty string.\nprint(isinstance(cwd, str), len(cwd) > 0)",
+      "output": "True True"
+    },
+    "gotcha": "Unlike Path.cwd(), os.getcwd() returns a plain str, so '/' path joining does not work on it.",
+    "related": ["pathlib-cwd", "os-listdir", "os-path-join"],
+    "keywords": ["getcwd", "cwd", "directory", "os", "pwd"],
+    "docUrl": "https://docs.python.org/3/library/os.html#os.getcwd"
+  },
+  {
+    "id": "os-listdir",
+    "name": "os.listdir",
+    "signature": "os.listdir(path=None)",
+    "module": "os",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Returns a list of filenames and folder names inside the given directory.",
+    "params": [
+      {
+        "name": "path",
+        "type": "str | Path | None",
+        "optional": true,
+        "default": "None",
+        "description": "Directory path to list. None lists the current working directory."
+      }
+    ],
+    "returns": "A list of strings naming the entries in the directory (excluding '.' and '..').",
+    "example": {
+      "lang": "python",
+      "code": "# Import the os module.\nimport os\n# List entries in the current directory.\nnames = os.listdir()\n# Confirm the result is a list.\nprint(isinstance(names, list))",
+      "output": "True"
+    },
+    "gotcha": "os.listdir() returns bare names, not full paths; join them with os.path.join() before opening.",
+    "related": ["pathlib-iterdir", "os-walk", "os-path-join"],
+    "keywords": ["listdir", "files", "directory", "names", "os"],
+    "docUrl": "https://docs.python.org/3/library/os.html#os.listdir"
+  },
+  {
+    "id": "os-makedirs",
+    "name": "os.makedirs",
+    "signature": "os.makedirs(name, mode=0o777, exist_ok=False)",
+    "module": "os",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a directory and any missing parent directories along the path.",
+    "params": [
+      {
+        "name": "name",
+        "type": "str | Path",
+        "optional": false,
+        "description": "Path of the directory tree to create."
+      },
+      {
+        "name": "mode",
+        "type": "int",
+        "optional": true,
+        "default": "0o777",
+        "description": "POSIX permission bits for created directories (511 / 0o777, masked by umask)."
+      },
+      {
+        "name": "exist_ok",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, ignores FileExistsError if the target directory already exists."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os and create nested folders safely.\nimport os\nos.makedirs(\"tmp_out/sub\", exist_ok=True)\n# Verify the nested folder exists.\nprint(os.path.isdir(\"tmp_out/sub\"))",
+      "output": "True"
+    },
+    "gotcha": "If a regular file already exists at the target path, os.makedirs() still raises FileExistsError even with exist_ok=True.",
+    "related": ["pathlib-mkdir", "os-path-join", "os-listdir"],
+    "keywords": ["makedirs", "mkdir", "create", "folders", "recursive"],
+    "docUrl": "https://docs.python.org/3/library/os.html#os.makedirs"
+  },
+  {
+    "id": "os-remove",
+    "name": "os.remove",
+    "signature": "os.remove(path, *, dir_fd=None)",
+    "module": "os",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes a single file from the filesystem (equivalent to os.unlink).",
+    "params": [
+      {
+        "name": "path",
+        "type": "str | Path",
+        "optional": false,
+        "description": "Path to the file to delete."
+      },
+      {
+        "name": "dir_fd",
+        "type": "int | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional open directory file descriptor for relative paths."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os and Path to create and delete a file.\nimport os\nfrom pathlib import Path\nPath(\"del_me.txt\").write_text(\"x\", encoding=\"utf-8\")\n# Delete the file using os.remove.\nos.remove(\"del_me.txt\")\nprint(os.path.exists(\"del_me.txt\"))",
+      "output": "False"
+    },
+    "gotcha": "Raises FileNotFoundError if the file is missing and IsADirectoryError if given a folder.",
+    "related": ["pathlib-unlink", "os-makedirs", "os-getcwd"],
+    "keywords": ["remove", "delete", "unlink", "file", "os"],
+    "docUrl": "https://docs.python.org/3/library/os.html#os.remove"
+  },
+  {
+    "id": "os-getenv",
+    "name": "os.getenv",
+    "signature": "os.getenv(key, default=None)",
+    "module": "os",
+    "category": "core",
+    "level": "beginner",
+    "summary": "Reads an environment variable by name and returns a fallback value if it is not set.",
+    "params": [
+      {
+        "name": "key",
+        "type": "str",
+        "optional": false,
+        "description": "Name of the environment variable to look up."
+      },
+      {
+        "name": "default",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Value returned when the environment variable is not defined."
+      }
+    ],
+    "returns": "The environment variable's string value, or default if it is missing.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os to read environment variables.\nimport os\n# Look up a variable with a safe fallback.\nmode = os.getenv(\"APP_MODE_DEMO\", \"development\")\n# Print the resolved setting.\nprint(mode)",
+      "output": "development"
+    },
+    "gotcha": "Environment variables are always strings; an empty string '' is returned as '' rather than default.",
+    "related": ["os-getcwd", "os-path-join", "subprocess-run"],
+    "keywords": ["getenv", "env", "environment", "config", "secret"],
+    "docUrl": "https://docs.python.org/3/library/os.html#os.getenv"
+  },
+  {
+    "id": "os-walk",
+    "name": "os.walk",
+    "signature": "os.walk(top, topdown=True, onerror=None, followlinks=False)",
+    "module": "os",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Walks a directory tree, yielding (dirpath, dirnames, filenames) tuples for every folder.",
+    "params": [
+      {
+        "name": "top",
+        "type": "str | Path",
+        "optional": false,
+        "description": "Root directory where traversal begins."
+      },
+      {
+        "name": "topdown",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "When True, visits parent directories before their subdirectories."
+      },
+      {
+        "name": "onerror",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Optional callback invoked with an OSError instance if listing fails."
+      },
+      {
+        "name": "followlinks",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, traverses symbolic links that point to directories."
+      }
+    ],
+    "returns": "A generator yielding 3-tuples (dirpath, dirnames, filenames).",
+    "example": {
+      "lang": "python",
+      "code": "# Import os to walk the current directory.\nimport os\n# Take the first tuple yielded by os.walk.\nroot, dirs, files = next(os.walk(\".\"))\n# Verify types of the yielded tuple elements.\nprint(root, isinstance(dirs, list), isinstance(files, list))",
+      "output": ". True True"
+    },
+    "gotcha": "When topdown=True, you can modify dirnames in-place to skip descending into folders like '.git'.",
+    "related": ["pathlib-rglob", "os-listdir", "os-path-join"],
+    "keywords": ["walk", "tree", "traverse", "recursive", "directories"],
+    "docUrl": "https://docs.python.org/3/library/os.html#os.walk"
+  },
+  {
+    "id": "os-path-join",
+    "name": "os.path.join",
+    "signature": "os.path.join(a, *p)",
+    "module": "os.path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Combines multiple path segments into a single path using the operating system's separator.",
+    "params": [
+      {
+        "name": "a",
+        "type": "str | Path",
+        "optional": false,
+        "description": "The base path segment."
+      },
+      {
+        "name": "*p",
+        "type": "str | Path",
+        "optional": true,
+        "default": "()",
+        "description": "Additional path segments to append."
+      }
+    ],
+    "returns": "A combined path string.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os to join path parts safely.\nimport os\n# Join a folder, subfolder, and filename.\nfull = os.path.join(\"data\", \"2026\", \"sales.csv\")\n# Print the joined path.\nprint(full.replace(\"\\\\\", \"/\"))",
+      "output": "data/2026/sales.csv"
+    },
+    "gotcha": "If any segment starts with '/', os.path.join() discards all earlier segments and starts fresh from that root.",
+    "related": ["os-path-basename", "os-path-dirname", "pathlib-cwd"],
+    "keywords": ["join", "path", "combine", "separator", "os.path"],
+    "docUrl": "https://docs.python.org/3/library/os.path.html#os.path.join"
+  },
+  {
+    "id": "os-path-basename",
+    "name": "os.path.basename",
+    "signature": "os.path.basename(p)",
+    "module": "os.path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Extracts the final filename or folder name from a full path string.",
+    "params": [
+      {
+        "name": "p",
+        "type": "str | Path",
+        "optional": false,
+        "description": "The path string to extract the final component from."
+      }
+    ],
+    "returns": "The final component of the path as a string.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os.path to inspect a file path.\nimport os\n# Extract just the filename from a nested path.\nname = os.path.basename(\"/var/log/server.log\")\n# Print the filename.\nprint(name)",
+      "output": "server.log"
+    },
+    "gotcha": "If the path ends with a trailing slash like '/var/log/', basename() returns an empty string ''.",
+    "related": ["os-path-dirname", "os-path-splitext", "os-path-join"],
+    "keywords": ["basename", "filename", "path", "os.path", "tail"],
+    "docUrl": "https://docs.python.org/3/library/os.path.html#os.path.basename"
+  },
+  {
+    "id": "os-path-dirname",
+    "name": "os.path.dirname",
+    "signature": "os.path.dirname(p)",
+    "module": "os.path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Extracts the parent directory portion of a path string, dropping the final component.",
+    "params": [
+      {
+        "name": "p",
+        "type": "str | Path",
+        "optional": false,
+        "description": "The path string to extract the directory from."
+      }
+    ],
+    "returns": "The directory part of the path as a string.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os to extract the parent directory.\nimport os\n# Get the folder containing the file.\nfolder = os.path.dirname(\"/var/log/server.log\")\n# Print the directory path.\nprint(folder)",
+      "output": "/var/log"
+    },
+    "gotcha": "For a bare filename with no slashes like 'notes.txt', dirname() returns an empty string ''.",
+    "related": ["os-path-basename", "os-path-join", "os-path-splitext"],
+    "keywords": ["dirname", "folder", "parent", "path", "os.path"],
+    "docUrl": "https://docs.python.org/3/library/os.path.html#os.path.dirname"
+  },
+  {
+    "id": "os-path-splitext",
+    "name": "os.path.splitext",
+    "signature": "os.path.splitext(p)",
+    "module": "os.path",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Splits a path into a (root, extension) pair so you can inspect or swap the file extension.",
+    "params": [
+      {
+        "name": "p",
+        "type": "str | Path",
+        "optional": false,
+        "description": "The path string to split."
+      }
+    ],
+    "returns": "A 2-tuple (root, ext) where ext begins with '.' or is empty.",
+    "example": {
+      "lang": "python",
+      "code": "# Import os to split a file extension.\nimport os\n# Separate the base path from '.tar.gz' (only last dot splits).\nroot, ext = os.path.splitext(\"archive/backup.zip\")\n# Print both parts.\nprint(root, ext)",
+      "output": "archive/backup .zip"
+    },
+    "gotcha": "Leading dots on hidden files like '.bashrc' are treated as part of root, returning ('.bashrc', '').",
+    "related": ["pathlib-with-suffix", "os-path-basename", "os-path-dirname"],
+    "keywords": ["splitext", "extension", "suffix", "split", "os.path"],
+    "docUrl": "https://docs.python.org/3/library/os.path.html#os.path.splitext"
+  },
+  {
+    "id": "json-loads",
+    "name": "json.loads",
+    "signature": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+    "module": "json",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Parses a JSON-formatted string or bytes object into native Python dicts, lists, and primitives.",
+    "params": [
+      {
+        "name": "s",
+        "type": "str | bytes | bytearray",
+        "optional": false,
+        "description": "JSON document text to deserialize."
+      },
+      {
+        "name": "cls",
+        "type": "type | None",
+        "optional": true,
+        "default": "None",
+        "description": "Custom JSONDecoder subclass."
+      },
+      {
+        "name": "object_hook",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called with each decoded dict to transform it."
+      },
+      {
+        "name": "parse_float",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called on JSON floats (e.g. decimal.Decimal)."
+      },
+      {
+        "name": "parse_int",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called on JSON integers."
+      },
+      {
+        "name": "parse_constant",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called on -Infinity, Infinity, or NaN."
+      },
+      {
+        "name": "object_pairs_hook",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called with ordered list of (key, value) pairs."
+      },
+      {
+        "name": "**kw",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Extra keyword arguments forwarded to the decoder."
+      }
+    ],
+    "returns": "The corresponding Python object (dict, list, str, int, float, bool, or None).",
+    "example": {
+      "lang": "python",
+      "code": "# Import the json module.\nimport json\n# Parse a JSON string into a Python dictionary.\nraw = '{\"user\": \"Ada\", \"active\": true}'\ndata = json.loads(raw)\n# Access a parsed field.\nprint(data[\"user\"], data[\"active\"])",
+      "output": "Ada True"
+    },
+    "gotcha": "JSON requires double quotes for keys and strings; single quotes raise json.JSONDecodeError.",
+    "related": ["json-dumps", "json-load", "json-dump"],
+    "keywords": ["json", "loads", "parse", "deserialize", "string"],
+    "docUrl": "https://docs.python.org/3/library/json.html#json.loads"
+  },
+  {
+    "id": "json-dumps",
+    "name": "json.dumps",
+    "signature": "json.dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+    "module": "json",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Converts a Python object into a JSON-formatted string with optional indentation and key sorting.",
+    "params": [
+      {
+        "name": "obj",
+        "type": "Any",
+        "optional": false,
+        "description": "Python value (dict, list, str, int, etc.) to serialize."
+      },
+      {
+        "name": "skipkeys",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, skips non-basic dict keys instead of raising TypeError."
+      },
+      {
+        "name": "ensure_ascii",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "When True, escapes non-ASCII characters as \\uXXXX; False keeps UTF-8 characters."
+      },
+      {
+        "name": "check_circular",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "Checks for circular container references to prevent infinite recursion."
+      },
+      {
+        "name": "allow_nan",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "Allows NaN, Infinity, and -Infinity in output."
+      },
+      {
+        "name": "cls",
+        "type": "type | None",
+        "optional": true,
+        "default": "None",
+        "description": "Custom JSONEncoder subclass."
+      },
+      {
+        "name": "indent",
+        "type": "int | str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Number of spaces (or string) for pretty-printing; None outputs a single line."
+      },
+      {
+        "name": "separators",
+        "type": "tuple[str, str] | None",
+        "optional": true,
+        "default": "None",
+        "description": "(item_separator, key_separator) tuple, e.g. (',', ':') for compact JSON."
+      },
+      {
+        "name": "default",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Fallback function called for objects that are not JSON serializable."
+      },
+      {
+        "name": "sort_keys",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, sorts dictionary keys alphabetically in the output."
+      },
+      {
+        "name": "**kw",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Extra keyword arguments forwarded to the encoder."
+      }
+    ],
+    "returns": "A JSON-formatted string.",
+    "example": {
+      "lang": "python",
+      "code": "# Import json and serialize a dict with formatting options.\nimport json\nitem = {\"city\": \"München\", \"id\": 7}\n# Pretty-print with sorted keys and readable Unicode.\ntext = json.dumps(item, indent=2, sort_keys=True, ensure_ascii=False)\nprint(text)",
+      "output": "{\n  \"city\": \"München\",\n  \"id\": 7\n}"
+    },
+    "gotcha": "Sets, datetime objects, and custom classes raise TypeError unless converted or handled by default=.",
+    "related": ["json-loads", "json-dump", "json-load"],
+    "keywords": ["json", "dumps", "serialize", "pretty", "indent"],
+    "docUrl": "https://docs.python.org/3/library/json.html#json.dumps"
+  },
+  {
+    "id": "json-load",
+    "name": "json.load",
+    "signature": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+    "module": "json",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads and parses JSON directly from an open file-like object into Python values.",
+    "params": [
+      {
+        "name": "fp",
+        "type": "IO[str | bytes]",
+        "optional": false,
+        "description": "An open file-like object supporting .read()."
+      },
+      {
+        "name": "cls",
+        "type": "type | None",
+        "optional": true,
+        "default": "None",
+        "description": "Custom JSONDecoder subclass."
+      },
+      {
+        "name": "object_hook",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called with each decoded dict."
+      },
+      {
+        "name": "parse_float",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called on JSON floats."
+      },
+      {
+        "name": "parse_int",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called on JSON integers."
+      },
+      {
+        "name": "parse_constant",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called on -Infinity, Infinity, or NaN."
+      },
+      {
+        "name": "object_pairs_hook",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Function called with ordered (key, value) pairs."
+      },
+      {
+        "name": "**kw",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Extra keyword arguments forwarded to the decoder."
+      }
+    ],
+    "returns": "The decoded Python object.",
+    "example": {
+      "lang": "python",
+      "code": "# Import io.StringIO and json to simulate reading a JSON file.\nimport io, json\nfake_file = io.StringIO('{\"count\": 3}')\n# Decode directly from the file-like object.\nobj = json.load(fake_file)\nprint(obj[\"count\"])",
+      "output": "3"
+    },
+    "gotcha": "json.load() takes a file object, whereas json.loads() (with an s) takes a string.",
+    "related": ["json-loads", "json-dump", "pathlib-read-text"],
+    "keywords": ["json", "load", "file", "read", "parse"],
+    "docUrl": "https://docs.python.org/3/library/json.html#json.load"
+  },
+  {
+    "id": "json-dump",
+    "name": "json.dump",
+    "signature": "json.dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+    "module": "json",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Serializes a Python object as JSON and writes it directly into an open file-like object.",
+    "params": [
+      {
+        "name": "obj",
+        "type": "Any",
+        "optional": false,
+        "description": "Python value to serialize as JSON."
+      },
+      {
+        "name": "fp",
+        "type": "IO[str]",
+        "optional": false,
+        "description": "An open text file-like object supporting .write()."
+      },
+      {
+        "name": "skipkeys",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "When True, skips non-basic dict keys."
+      },
+      {
+        "name": "ensure_ascii",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "When True, escapes non-ASCII characters."
+      },
+      {
+        "name": "check_circular",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "Checks for circular references."
+      },
+      {
+        "name": "allow_nan",
+        "type": "bool",
+        "optional": true,
+        "default": "True",
+        "description": "Allows NaN and Infinity."
+      },
+      {
+        "name": "cls",
+        "type": "type | None",
+        "optional": true,
+        "default": "None",
+        "description": "Custom JSONEncoder subclass."
+      },
+      {
+        "name": "indent",
+        "type": "int | str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Indentation level for pretty-printed output."
+      },
+      {
+        "name": "separators",
+        "type": "tuple[str, str] | None",
+        "optional": true,
+        "default": "None",
+        "description": "(item_separator, key_separator) tuple."
+      },
+      {
+        "name": "default",
+        "type": "Callable | None",
+        "optional": true,
+        "default": "None",
+        "description": "Fallback serializer for unsupported types."
+      },
+      {
+        "name": "sort_keys",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "Sorts dictionary keys alphabetically."
+      },
+      {
+        "name": "**kw",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Extra keyword arguments forwarded to the encoder."
+      }
+    ],
+    "returns": "None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import io.StringIO and json to write JSON to a stream.\nimport io, json\nbuf = io.StringIO()\n# Dump a dictionary into the stream.\njson.dump({\"ok\": True}, buf, sort_keys=True)\nprint(buf.getvalue())",
+      "output": "{\"ok\": true}"
+    },
+    "gotcha": "Open files with encoding='utf-8' when using json.dump(..., ensure_ascii=False).",
+    "related": ["json-dumps", "json-load", "pathlib-write-text"],
+    "keywords": ["json", "dump", "write", "file", "save"],
+    "docUrl": "https://docs.python.org/3/library/json.html#json.dump"
+  },
+  {
+    "id": "re-search",
+    "name": "re.search",
+    "signature": "re.search(pattern, string, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Scans anywhere inside a string for the first substring matching a regular expression.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression pattern to search for."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Text to search through."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.IGNORECASE or re.MULTILINE."
+      }
+    ],
+    "returns": "A Match object for the first match, or None if no match is found.",
+    "example": {
+      "lang": "python",
+      "code": "# Import the regular expression module.\nimport re\n# Find the first number anywhere in the text.\nm = re.search(r\"\\d+\", \"Order #402 shipped\")\n# Print the matched digits.\nprint(m.group() if m else None)",
+      "output": "402"
+    },
+    "gotcha": "Calling .group() when re.search() returns None raises AttributeError; always check 'if m:' first.",
+    "related": ["re-match", "re-fullmatch", "re-findall"],
+    "keywords": ["regex", "search", "pattern", "match", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.search"
+  },
+  {
+    "id": "re-match",
+    "name": "re.match",
+    "signature": "re.match(pattern, string, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks if a regular expression matches right at the beginning of a string.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression pattern to test at index 0."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Text to test."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.IGNORECASE."
+      }
+    ],
+    "returns": "A Match object if the start of the string matches, otherwise None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to test a prefix pattern.\nimport re\n# Check if the string starts with 'ID-'.\nm1 = re.match(r\"ID-\\d+\", \"ID-99 ok\")\nm2 = re.match(r\"ID-\\d+\", \"ok ID-99\")\nprint(bool(m1), bool(m2))",
+      "output": "True False"
+    },
+    "gotcha": "re.match() only checks the start of the string, not the whole string; use re.fullmatch() to validate the entire string.",
+    "related": ["re-search", "re-fullmatch", "re-compile"],
+    "keywords": ["regex", "match", "prefix", "start", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.match"
+  },
+  {
+    "id": "re-fullmatch",
+    "name": "re.fullmatch",
+    "signature": "re.fullmatch(pattern, string, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether the entire string from start to end matches a regular expression pattern.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression pattern that must cover the whole string."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Text to validate."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.IGNORECASE."
+      }
+    ],
+    "returns": "A Match object if the entire string matches, otherwise None.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to validate a 4-digit PIN.\nimport re\n# Entire string must be 4 digits.\nprint(bool(re.fullmatch(r\"\\d{4}\", \"1234\")))\nprint(bool(re.fullmatch(r\"\\d{4}\", \"1234a\")))",
+      "output": "True\nFalse"
+    },
+    "gotcha": "Prefer re.fullmatch() over ^...$ because $ still matches before a trailing newline '\\n'.",
+    "related": ["re-match", "re-search", "re-compile"],
+    "keywords": ["regex", "fullmatch", "validate", "exact", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.fullmatch"
+  },
+  {
+    "id": "re-findall",
+    "name": "re.findall",
+    "signature": "re.findall(pattern, string, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Finds all non-overlapping regex matches in a string and returns them as a list.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression pattern to match."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Text to scan."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.IGNORECASE."
+      }
+    ],
+    "returns": "A list of matched strings (or tuples if the pattern has capturing groups).",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to extract all hashtags.\nimport re\ntext = \"Learning #python and #regex today\"\n# Collect every hashtag word.\ntags = re.findall(r\"#\\w+\", text)\nprint(tags)",
+      "output": "['#python', '#regex']"
+    },
+    "gotcha": "If your pattern contains capturing groups '(...)', findall() returns only the captured group contents instead of full matches.",
+    "related": ["re-finditer", "re-search", "re-split"],
+    "keywords": ["regex", "findall", "extract", "list", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.findall"
+  },
+  {
+    "id": "re-finditer",
+    "name": "re.finditer",
+    "signature": "re.finditer(pattern, string, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Yields Match objects one by one for every non-overlapping match, preserving positions and groups.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression pattern to match."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Text to scan."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.MULTILINE."
+      }
+    ],
+    "returns": "An iterator yielding Match objects.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to inspect match positions.\nimport re\n# Iterate over every number and print its value and span.\nmatches = [(m.group(), m.start()) for m in re.finditer(r\"\\d+\", \"a10 b25\")]\nprint(matches)",
+      "output": "[('10', 1), ('25', 5)]"
+    },
+    "gotcha": "finditer() returns an exhausted iterator after one pass; convert to list if you need multiple passes.",
+    "related": ["re-findall", "re-search", "re-compile"],
+    "keywords": ["regex", "finditer", "iterator", "span", "positions"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.finditer"
+  },
+  {
+    "id": "re-sub",
+    "name": "re.sub",
+    "signature": "re.sub(pattern, repl, string, count=0, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Replaces occurrences of a regex pattern in a string with replacement text or a callback result.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression pattern to replace."
+      },
+      {
+        "name": "repl",
+        "type": "str | Callable",
+        "optional": false,
+        "description": "Replacement string (supporting backreferences) or function taking a Match."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Input text to transform."
+      },
+      {
+        "name": "count",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Maximum replacements to perform; 0 means replace all occurrences."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.IGNORECASE."
+      }
+    ],
+    "returns": "A new string with replacements applied.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to collapse extra whitespace.\nimport re\nraw = \"too   many    spaces\"\n# Replace runs of spaces with a single space.\nclean = re.sub(r\"\\s+\", \" \", raw)\nprint(clean)",
+      "output": "too many spaces"
+    },
+    "gotcha": "Backslashes in repl are interpreted as regex escapes; use raw strings r'...' or a callable to avoid surprises.",
+    "related": ["re-split", "re-findall", "re-escape"],
+    "keywords": ["regex", "sub", "replace", "substitute", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.sub"
+  },
+  {
+    "id": "re-split",
+    "name": "re.split",
+    "signature": "re.split(pattern, string, maxsplit=0, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string wherever a regular expression pattern matches, returning a list of pieces.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | Pattern",
+        "optional": false,
+        "description": "Regular expression delimiter pattern."
+      },
+      {
+        "name": "string",
+        "type": "str",
+        "optional": false,
+        "description": "Text to split."
+      },
+      {
+        "name": "maxsplit",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Maximum number of splits; 0 means no limit."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags such as re.IGNORECASE."
+      }
+    ],
+    "returns": "A list of substrings.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to split on commas or semicolons.\nimport re\nline = \"apple, banana; cherry\"\n# Split on comma/semicolon plus optional spaces.\nparts = re.split(r\"[,;]\\s*\", line)\nprint(parts)",
+      "output": "['apple', 'banana', 'cherry']"
+    },
+    "gotcha": "If the split pattern contains capturing parentheses '(...)', the matched delimiters are also included in the returned list.",
+    "related": ["re-findall", "re-sub", "re-compile"],
+    "keywords": ["regex", "split", "tokenize", "delimiter", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.split"
+  },
+  {
+    "id": "re-compile",
+    "name": "re.compile",
+    "signature": "re.compile(pattern, flags=0)",
+    "module": "re",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Compiles a regular expression pattern into a reusable Pattern object for repeated matching.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | bytes",
+        "optional": false,
+        "description": "Regular expression pattern to compile."
+      },
+      {
+        "name": "flags",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Regex flags baked into the compiled Pattern."
+      }
+    ],
+    "returns": "A compiled re.Pattern object.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re and pre-compile an email-like pattern.\nimport re\nWORD = re.compile(r\"[a-z]+\", re.IGNORECASE)\n# Reuse the compiled pattern on two strings.\nprint(WORD.findall(\"Hi 123 Bye\"))",
+      "output": "['Hi', 'Bye']"
+    },
+    "gotcha": "Passing flags inside the pattern's .search()/.findall() is not supported on compiled Pattern objects; pass flags to re.compile().",
+    "related": ["re-search", "re-findall", "re-escape"],
+    "keywords": ["regex", "compile", "pattern", "reuse", "flags"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.compile"
+  },
+  {
+    "id": "re-escape",
+    "name": "re.escape",
+    "signature": "re.escape(pattern)",
+    "module": "re",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Escapes special regex characters in a string so it can be matched literally.",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "str | bytes",
+        "optional": false,
+        "description": "Literal text whose regex metacharacters should be escaped."
+      }
+    ],
+    "returns": "A string with regex special characters prefixed by backslashes.",
+    "example": {
+      "lang": "python",
+      "code": "# Import re to search for literal user text containing dots and '?'.\nimport re\nquery = \"v1.2?\"\n# Escape special characters so '.' and '?' match literally.\nfound = re.search(re.escape(query), \"release v1.2? yes\")\nprint(found.group())",
+      "output": "v1.2?"
+    },
+    "gotcha": "Never pass already-escaped regex syntax into re.escape(), or it will double-escape the backslashes.",
+    "related": ["re-search", "re-compile", "re-sub"],
+    "keywords": ["regex", "escape", "literal", "sanitize", "re"],
+    "docUrl": "https://docs.python.org/3/library/re.html#re.escape"
+  },
+  {
+    "id": "csv-reader",
+    "name": "csv.reader",
+    "signature": "csv.reader(iterable, /, dialect='excel', **fmtparams)",
+    "module": "csv",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads CSV-formatted lines from a file or iterable, yielding each row as a list of strings.",
+    "params": [
+      {
+        "name": "iterable",
+        "type": "Iterable[str]",
+        "optional": false,
+        "description": "Open file or any iterable yielding CSV text lines."
+      },
+      {
+        "name": "dialect",
+        "type": "str | Dialect",
+        "optional": true,
+        "default": "'excel'",
+        "description": "Formatting dialect such as 'excel' or 'excel-tab'."
+      },
+      {
+        "name": "**fmtparams",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Formatting overrides like delimiter=',' or quotechar='\"'."
+      }
+    ],
+    "returns": "A reader iterator yielding one list of strings per row.",
+    "example": {
+      "lang": "python",
+      "code": "# Import csv and parse lines from a list.\nimport csv\nlines = [\"name,score\", \"Ada,98\", \"Bob,91\"]\n# Read all rows as lists of strings.\nrows = list(csv.reader(lines))\nprint(rows[1])",
+      "output": "['Ada', '98']"
+    },
+    "gotcha": "When opening a CSV file on disk, pass newline='' to open() so embedded newlines inside quotes work properly.",
+    "related": ["csv-dictreader", "csv-writer", "json-load"],
+    "keywords": ["csv", "reader", "parse", "rows", "spreadsheet"],
+    "docUrl": "https://docs.python.org/3/library/csv.html#csv.reader"
+  },
+  {
+    "id": "csv-dictreader",
+    "name": "csv.DictReader",
+    "signature": "csv.DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)",
+    "module": "csv",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads CSV lines into dictionaries keyed by the header row column names.",
+    "params": [
+      {
+        "name": "f",
+        "type": "Iterable[str]",
+        "optional": false,
+        "description": "Open file or iterable yielding CSV text lines."
+      },
+      {
+        "name": "fieldnames",
+        "type": "Sequence[str] | None",
+        "optional": true,
+        "default": "None",
+        "description": "Explicit column names; when None, the first row is used as headers."
+      },
+      {
+        "name": "restkey",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Key name for extra values if a row has more columns than fieldnames."
+      },
+      {
+        "name": "restval",
+        "type": "Any",
+        "optional": true,
+        "default": "None",
+        "description": "Default value for missing columns when a row is shorter than fieldnames."
+      },
+      {
+        "name": "dialect",
+        "type": "str | Dialect",
+        "optional": true,
+        "default": "'excel'",
+        "description": "CSV dialect name or class."
+      },
+      {
+        "name": "*args",
+        "type": "Any",
+        "optional": true,
+        "default": "()",
+        "description": "Positional arguments passed to csv.reader."
+      },
+      {
+        "name": "**kwds",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Formatting keyword arguments such as delimiter=','."
+      }
+    ],
+    "returns": "A DictReader iterator yielding one dict per data row.",
+    "example": {
+      "lang": "python",
+      "code": "# Import csv and parse rows with headers.\nimport csv\nlines = [\"name,role\", \"Ada,admin\"]\n# Read each row as a dictionary.\nrows = list(csv.DictReader(lines))\nprint(rows[0][\"name\"], rows[0][\"role\"])",
+      "output": "Ada admin"
+    },
+    "gotcha": "All values in DictReader rows are strings; convert numbers with int() or float() yourself.",
+    "related": ["csv-reader", "csv-writer", "json-loads"],
+    "keywords": ["csv", "DictReader", "headers", "dict", "table"],
+    "docUrl": "https://docs.python.org/3/library/csv.html#csv.DictReader"
+  },
+  {
+    "id": "csv-writer",
+    "name": "csv.writer",
+    "signature": "csv.writer(fileobj, /, dialect='excel', **fmtparams)",
+    "module": "csv",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Creates a writer object that formats Python sequences as properly quoted CSV rows.",
+    "params": [
+      {
+        "name": "fileobj",
+        "type": "SupportsWrite[str]",
+        "optional": false,
+        "description": "An open file-like object with a .write() method."
+      },
+      {
+        "name": "dialect",
+        "type": "str | Dialect",
+        "optional": true,
+        "default": "'excel'",
+        "description": "Formatting dialect such as 'excel' or 'unix'."
+      },
+      {
+        "name": "**fmtparams",
+        "type": "Any",
+        "optional": true,
+        "default": "{}",
+        "description": "Formatting overrides such as delimiter=',' or lineterminator='\\n'."
+      }
+    ],
+    "returns": "A writer object with .writerow() and .writerows() methods.",
+    "example": {
+      "lang": "python",
+      "code": "# Import csv and io.StringIO to write CSV in memory.\nimport csv, io\nbuf = io.StringIO()\n# Create a writer with Unix newline endings.\nw = csv.writer(buf, lineterminator=\"\\n\")\nw.writerow([\"item\", \"price\"])\nw.writerow([\"apple, red\", 2])\nprint(buf.getvalue().strip())",
+      "output": "item,price\n\"apple, red\",2"
+    },
+    "gotcha": "Always open output CSV files with newline='' so Python does not write extra blank lines on Windows.",
+    "related": ["csv-reader", "csv-dictreader", "json-dump"],
+    "keywords": ["csv", "writer", "export", "writerow", "table"],
+    "docUrl": "https://docs.python.org/3/library/csv.html#csv.writer"
+  }
+]

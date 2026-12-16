@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "printf",
+    "name": "printf",
+    "signature": "int printf(const char *format, ...)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Formats values like numbers and text and prints them to standard output (the console).",
+    "params": [
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "A format string containing plain text and placeholders like %d, %f, or %s."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Zero or more values matching each placeholder in the format string."
+      }
+    ],
+    "returns": "The number of characters printed, or a negative value if an output error occurs.",
+    "example": {
+      "lang": "c",
+      "code": "// Store an integer and a string to display.\nint score = 95;\nconst char *player = \"Ada\";\n// Format and print both values to the console.\nprintf(\"%s scored %d points\\n\", player, score);",
+      "output": "Ada scored 95 points"
+    },
+    "gotcha": "Mismatched format specifiers (such as passing a float for %d) cause undefined behavior.",
+    "related": ["fprintf", "sprintf", "snprintf", "puts"],
+    "keywords": ["print", "format", "stdout", "console", "output"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fprintf"
+  },
+  {
+    "id": "fprintf",
+    "name": "fprintf",
+    "signature": "int fprintf(FILE *stream, const char *format, ...)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Formats values and writes the resulting text to a specific file or output stream such as stderr.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "The destination output stream, such as stdout, stderr, or an open file pointer."
+      },
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "A format string containing plain text and format specifiers."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Values corresponding to each format specifier in format."
+      }
+    ],
+    "returns": "The number of characters written, or a negative value on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Define an error code to report.\nint err = 404;\n// Write a formatted error message to stderr.\nfprintf(stderr, \"Error %d: resource not found\\n\", err);",
+      "output": "Error 404: resource not found"
+    },
+    "gotcha": "Use stderr rather than stdout for error messages so they still appear even if stdout is redirected.",
+    "related": ["printf", "sprintf", "fopen", "fputs"],
+    "keywords": ["file", "stream", "stderr", "format", "write"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fprintf"
+  },
+  {
+    "id": "sprintf",
+    "name": "sprintf",
+    "signature": "int sprintf(char *buffer, const char *format, ...)",
+    "module": "stdio.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Formats values and writes the resulting null-terminated string into a character array in memory.",
+    "params": [
+      {
+        "name": "buffer",
+        "type": "char *",
+        "description": "Destination character array large enough to hold the formatted string and null terminator."
+      },
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "A format string containing plain text and format specifiers."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Values corresponding to each format specifier in format."
+      }
+    ],
+    "returns": "The number of characters written (excluding the null terminator), or a negative value on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Allocate a buffer large enough for the formatted text.\nchar msg[32];\n// Build a formatted string inside msg.\nsprintf(msg, \"Level %d\", 7);\n// Print the resulting string.\nprintf(\"%s\\n\", msg);",
+      "output": "Level 7"
+    },
+    "gotcha": "sprintf does not check buffer bounds and can overflow memory; prefer snprintf in production code.",
+    "related": ["snprintf", "printf", "sscanf"],
+    "keywords": ["format", "buffer", "string", "memory"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fprintf"
+  },
+  {
+    "id": "snprintf",
+    "name": "snprintf",
+    "signature": "int snprintf(char *buffer, size_t bufsz, const char *format, ...)",
+    "module": "stdio.h",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Safely formats values into a character buffer without writing past the specified maximum byte size.",
+    "params": [
+      {
+        "name": "buffer",
+        "type": "char *",
+        "description": "Destination character array where the formatted string is stored."
+      },
+      {
+        "name": "bufsz",
+        "type": "size_t",
+        "description": "Maximum number of bytes to write, including the trailing null terminator."
+      },
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "A format string containing plain text and format specifiers."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Values corresponding to each format specifier in format."
+      }
+    ],
+    "returns": "The number of characters that would have been written if bufsz were unlimited, or negative on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Create a small fixed-size buffer.\nchar buf[16];\n// Safely format a string without overflowing buf.\nsnprintf(buf, sizeof(buf), \"ID-%04d\", 42);\n// Print the safely formatted string.\nprintf(\"%s\\n\", buf);",
+      "output": "ID-0042"
+    },
+    "gotcha": "If the return value is >= bufsz, the output was truncated; always check it when truncation matters.",
+    "related": ["sprintf", "printf", "fprintf"],
+    "keywords": ["safe", "format", "buffer", "truncate", "snprintf"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fprintf"
+  },
+  {
+    "id": "vprintf",
+    "name": "vprintf",
+    "signature": "int vprintf(const char *format, va_list vlist)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "advanced",
+    "summary": "Prints formatted output to stdout using a va_list argument list, ideal for writing custom wrapper functions.",
+    "params": [
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "A format string containing plain text and format specifiers."
+      },
+      {
+        "name": "vlist",
+        "type": "va_list",
+        "description": "An initialized variable-argument list from <stdarg.h>."
+      }
+    ],
+    "returns": "The number of characters printed, or a negative value if an error occurs.",
+    "example": {
+      "lang": "c",
+      "code": "// Define a helper that forwards variadic arguments to vprintf.\nvoid log_msg(const char *fmt, ...) {\n  va_list args;\n  va_start(args, fmt);\n  vprintf(fmt, args);\n  va_end(args);\n}\n// Call the custom logger.\nlog_msg(\"Status: %s\\n\", \"OK\");",
+      "output": "Status: OK"
+    },
+    "gotcha": "Always pair va_start and va_end around vprintf, and never reuse a va_list after vprintf without va_copy.",
+    "related": ["printf", "fprintf", "snprintf"],
+    "keywords": ["variadic", "va_list", "wrapper", "logging"],
+    "docUrl": "https://en.cppreference.com/w/c/io/vfprintf"
+  },
+  {
+    "id": "scanf",
+    "name": "scanf",
+    "signature": "int scanf(const char *format, ...)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads formatted input from standard input (the keyboard) and stores parsed values into variables.",
+    "params": [
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "Format string describing the expected input types like %d, %lf, or %s."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Pointers to variables where the parsed values will be stored."
+      }
+    ],
+    "returns": "The number of input items successfully matched and assigned, or EOF on end-of-file or error.",
+    "example": {
+      "lang": "c",
+      "code": "// Declare a variable to hold the user's age.\nint age = 0;\n// Read an integer from standard input (suppose input is 21).\nint count = scanf(\"%d\", &age);\n// Print how many items were read and the value.\nprintf(\"read=%d age=%d\\n\", count, age);",
+      "output": "read=1 age=21"
+    },
+    "gotcha": "Always pass the address (&var) for scalar variables, and check the return value to confirm input succeeded.",
+    "related": ["fscanf", "sscanf", "fgets", "printf"],
+    "keywords": ["input", "stdin", "read", "parse", "keyboard"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fscanf"
+  },
+  {
+    "id": "fscanf",
+    "name": "fscanf",
+    "signature": "int fscanf(FILE *stream, const char *format, ...)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Reads and parses formatted data from an open file stream into the provided variable pointers.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "An open input file stream to read from."
+      },
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "Format string specifying how to parse the incoming text."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Pointers to variables that receive the parsed values."
+      }
+    ],
+    "returns": "The number of fields successfully assigned, or EOF if input ends before any conversion.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file containing \"42 3.14\" for reading.\nFILE *fp = fopen(\"data.txt\", \"r\");\nint n = 0;\ndouble x = 0.0;\n// Parse an integer and a double from the file.\nfscanf(fp, \"%d %lf\", &n, &x);\n// Close the file and print the parsed values.\nfclose(fp);\nprintf(\"%d %.2f\\n\", n, x);",
+      "output": "42 3.14"
+    },
+    "gotcha": "Using %s without a width limit (like %31s) risks buffer overflow on long words.",
+    "related": ["scanf", "sscanf", "fgets", "fopen"],
+    "keywords": ["file", "parse", "read", "stream", "format"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fscanf"
+  },
+  {
+    "id": "sscanf",
+    "name": "sscanf",
+    "signature": "int sscanf(const char *buffer, const char *format, ...)",
+    "module": "stdio.h",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Parses formatted values out of an existing null-terminated string in memory instead of a file.",
+    "params": [
+      {
+        "name": "buffer",
+        "type": "const char *",
+        "description": "Null-terminated source string to parse."
+      },
+      {
+        "name": "format",
+        "type": "const char *",
+        "description": "Format string describing the expected pattern in buffer."
+      },
+      {
+        "name": "...",
+        "type": "variadic",
+        "description": "Pointers to variables where parsed values are stored."
+      }
+    ],
+    "returns": "The number of input items successfully matched and assigned, or EOF on failure before conversion.",
+    "example": {
+      "lang": "c",
+      "code": "// Start with a string containing two numbers separated by a colon.\nconst char *line = \"12:45\";\nint hours = 0, mins = 0;\n// Extract both integers from the string.\nsscanf(line, \"%d:%d\", &hours, &mins);\n// Print the parsed time values.\nprintf(\"%dh %dm\\n\", hours, mins);",
+      "output": "12h 45m"
+    },
+    "gotcha": "sscanf does not advance a cursor across calls; repeatedly calling it on the same pointer re-parses from the start.",
+    "related": ["scanf", "fscanf", "sprintf", "strtok"],
+    "keywords": ["parse", "string", "extract", "split", "tokens"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fscanf"
+  },
+  {
+    "id": "puts",
+    "name": "puts",
+    "signature": "int puts(const char *str)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes a null-terminated string to stdout and automatically appends a newline character at the end.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to print to standard output."
+      }
+    ],
+    "returns": "A non-negative integer on success, or EOF if a write error occurs.",
+    "example": {
+      "lang": "c",
+      "code": "// Define a greeting string without a trailing newline.\nconst char *greeting = \"Hello, C!\";\n// Print the string; puts adds a newline automatically.\nputs(greeting);",
+      "output": "Hello, C!"
+    },
+    "gotcha": "Unlike fputs, puts always appends a newline; do not add an extra \\n unless you want a blank line.",
+    "related": ["fputs", "printf", "putchar"],
+    "keywords": ["print", "line", "stdout", "newline", "string"],
+    "docUrl": "https://en.cppreference.com/w/c/io/puts"
+  },
+  {
+    "id": "fputs",
+    "name": "fputs",
+    "signature": "int fputs(const char *str, FILE *stream)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes a null-terminated string to a specified output stream without adding a trailing newline.",
+    "params": [
+      {
+        "name": "str",
+        "type": "const char *",
+        "description": "Null-terminated string to write."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Destination output stream, such as stdout, stderr, or a file."
+      }
+    ],
+    "returns": "A non-negative integer on success, or EOF if an error occurs.",
+    "example": {
+      "lang": "c",
+      "code": "// Write the first part of a line without a newline.\nfputs(\"Loading... \", stdout);\n// Write the remainder of the line with an explicit newline.\nfputs(\"done!\\n\", stdout);",
+      "output": "Loading... done!"
+    },
+    "gotcha": "fputs does not write the null terminator and does not append a newline automatically.",
+    "related": ["puts", "fgets", "fprintf", "fputc"],
+    "keywords": ["write", "string", "stream", "file", "output"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fputs"
+  },
+  {
+    "id": "putchar",
+    "name": "putchar",
+    "signature": "int putchar(int ch)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Writes a single character to standard output (stdout), converting the int argument to unsigned char.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "The character to print, passed as an int (converted to unsigned char internally)."
+      }
+    ],
+    "returns": "The character written as an unsigned char cast to int, or EOF on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Print three individual characters to form a word.\nputchar('H');\nputchar('i');\n// End the line with a newline character.\nputchar('\\n');",
+      "output": "Hi"
+    },
+    "gotcha": "putchar takes an int rather than char so it can share the same type range as getchar and EOF.",
+    "related": ["getchar", "putc", "fputc", "puts"],
+    "keywords": ["char", "character", "stdout", "print"],
+    "docUrl": "https://en.cppreference.com/w/c/io/putchar"
+  },
+  {
+    "id": "putc",
+    "name": "putc",
+    "signature": "int putc(int ch, FILE *stream)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Writes a single character to the given output stream; may be implemented as a macro for speed.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to write (converted to unsigned char)."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Destination output stream."
+      }
+    ],
+    "returns": "The written character on success, or EOF on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Write an asterisk and a newline to stdout using putc.\nputc('*', stdout);\nputc('\\n', stdout);",
+      "output": "*"
+    },
+    "gotcha": "Because putc may be a macro that evaluates stream more than once, never pass expressions with side effects like get_stream().",
+    "related": ["fputc", "putchar", "getc"],
+    "keywords": ["char", "stream", "macro", "write"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fputc"
+  },
+  {
+    "id": "fputc",
+    "name": "fputc",
+    "signature": "int fputc(int ch, FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Writes a single character to an output stream as a guaranteed function call without macro side effects.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to write (converted to unsigned char)."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Destination output stream such as a file or stdout."
+      }
+    ],
+    "returns": "The written character on success, or EOF if a write error occurs.",
+    "example": {
+      "lang": "c",
+      "code": "// Write a single letter and newline directly to stdout.\nfputc('A', stdout);\nfputc('\\n', stdout);",
+      "output": "A"
+    },
+    "gotcha": "Always check the return value against EOF when writing to files on disk, as disk-full errors surface here.",
+    "related": ["putc", "putchar", "fgetc", "fputs"],
+    "keywords": ["char", "file", "stream", "write"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fputc"
+  },
+  {
+    "id": "getchar",
+    "name": "getchar",
+    "signature": "int getchar(void)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads the next single character from standard input (stdin) and returns it as an int or EOF.",
+    "params": [],
+    "returns": "The next character as an unsigned char cast to int, or EOF on end-of-file or error.",
+    "example": {
+      "lang": "c",
+      "code": "// Read one character from stdin (suppose input starts with 'Y').\nint ch = getchar();\n// Check that we did not hit EOF before printing.\nif (ch != EOF) {\n  printf(\"Got: %c\\n\", ch);\n}",
+      "output": "Got: Y"
+    },
+    "gotcha": "Store the result in an int, never a char, so you can reliably distinguish EOF (-1) from valid bytes.",
+    "related": ["putchar", "fgetc", "getc", "fgets"],
+    "keywords": ["stdin", "char", "read", "input", "eof"],
+    "docUrl": "https://en.cppreference.com/w/c/io/getchar"
+  },
+  {
+    "id": "getc",
+    "name": "getc",
+    "signature": "int getc(FILE *stream)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Reads the next character from a file or input stream; may be implemented as a fast macro.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Input stream to read the next character from."
+      }
+    ],
+    "returns": "The next character as an unsigned char cast to int, or EOF at end-of-file or on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Read one character from stdin (suppose input starts with 'X').\nint ch = getc(stdin);\n// Print the character code and symbol.\nprintf(\"char=%c\\n\", ch);",
+      "output": "char=X"
+    },
+    "gotcha": "Because getc may be a macro, avoid passing a stream expression with side effects.",
+    "related": ["fgetc", "getchar", "ungetc", "putc"],
+    "keywords": ["char", "stream", "read", "macro"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fgetc"
+  },
+  {
+    "id": "fgetc",
+    "name": "fgetc",
+    "signature": "int fgetc(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Reads the next character from an input stream and advances the stream position by one byte.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open input stream to read from."
+      }
+    ],
+    "returns": "The character read as an unsigned char cast to int, or EOF on end-of-file or error.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file whose first character is 'C'.\nFILE *fp = fopen(\"note.txt\", \"r\");\n// Read the first character safely into an int.\nint ch = fgetc(fp);\nfclose(fp);\nprintf(\"First char: %c\\n\", ch);",
+      "output": "First char: C"
+    },
+    "gotcha": "When fgetc returns EOF, call feof(stream) and ferror(stream) if you need to tell end-of-file apart from an I/O error.",
+    "related": ["getc", "getchar", "ungetc", "fgets", "fputc"],
+    "keywords": ["file", "read", "char", "byte", "eof"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fgetc"
+  },
+  {
+    "id": "ungetc",
+    "name": "ungetc",
+    "signature": "int ungetc(int ch, FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Pushes a single character back onto an input stream so the next read operation will receive it again.",
+    "params": [
+      {
+        "name": "ch",
+        "type": "int",
+        "description": "Character to push back (ignored if equal to EOF)."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Buffered input stream to push the character back into."
+      }
+    ],
+    "returns": "The pushed-back character on success, or EOF on failure.",
+    "example": {
+      "lang": "c",
+      "code": "// Read a character from stdin (suppose '9').\nint ch = fgetc(stdin);\n// Push '9' back onto the stream to re-read it.\nungetc(ch, stdin);\n// Read it again with fgetc.\nprintf(\"Re-read: %c\\n\", fgetc(stdin));",
+      "output": "Re-read: 9"
+    },
+    "gotcha": "The C standard only guarantees one character of pushback; calling fseek or rewind discards pushed-back characters.",
+    "related": ["fgetc", "getc", "fseek"],
+    "keywords": ["pushback", "peek", "parser", "stream", "lexer"],
+    "docUrl": "https://en.cppreference.com/w/c/io/ungetc"
+  },
+  {
+    "id": "fgets",
+    "name": "fgets",
+    "signature": "char *fgets(char *str, int count, FILE *stream)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Safely reads up to count - 1 characters or one full line from an input stream into a buffer.",
+    "params": [
+      {
+        "name": "str",
+        "type": "char *",
+        "description": "Destination character array to store the read line."
+      },
+      {
+        "name": "count",
+        "type": "int",
+        "description": "Maximum number of characters to store, including the null terminator."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Input stream to read from, such as stdin or a file."
+      }
+    ],
+    "returns": "str on success, or NULL if end-of-file is reached with no characters read or on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Declare a buffer to hold one line of input.\nchar line[64];\n// Read a line safely from stdin (suppose \"hello\").\nif (fgets(line, sizeof(line), stdin) != NULL) {\n  printf(\"Line: %s\", line);\n}",
+      "output": "Line: hello"
+    },
+    "gotcha": "fgets keeps the trailing '\\n' character if it fits in the buffer; strip it with strcspn(line, \"\\n\") if needed.",
+    "related": ["fputs", "fgetc", "scanf", "fopen"],
+    "keywords": ["line", "read", "safe", "stdin", "buffer"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fgets"
+  },
+  {
+    "id": "fopen",
+    "name": "fopen",
+    "signature": "FILE *fopen(const char *filename, const char *mode)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Opens a file at the given path in a specified mode (such as read, write, or append) and returns a stream.",
+    "params": [
+      {
+        "name": "filename",
+        "type": "const char *",
+        "description": "Path to the file to open."
+      },
+      {
+        "name": "mode",
+        "type": "const char *",
+        "description": "Access mode string such as \"r\", \"w\", \"a\", \"rb\", or \"r+\"."
+      }
+    ],
+    "returns": "A pointer to the opened FILE stream, or NULL if the file could not be opened.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file for writing.\nFILE *fp = fopen(\"out.txt\", \"w\");\n// Always check for NULL before using the file pointer.\nif (fp != NULL) {\n  fputs(\"Saved\\n\", fp);\n  fclose(fp);\n  puts(\"File written\");\n}",
+      "output": "File written"
+    },
+    "gotcha": "Opening an existing file with \"w\" immediately truncates it to zero bytes; use \"a\" to append instead.",
+    "related": ["fclose", "freopen", "fread", "fwrite", "fgets"],
+    "keywords": ["open", "file", "stream", "read", "write"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fopen"
+  },
+  {
+    "id": "freopen",
+    "name": "freopen",
+    "signature": "FILE *freopen(const char *filename, const char *mode, FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Closes an existing stream and reopens it on a new file or mode, commonly used to redirect stdin or stdout.",
+    "params": [
+      {
+        "name": "filename",
+        "type": "const char *",
+        "description": "Path to the new file to associate with the stream, or NULL to change mode only."
+      },
+      {
+        "name": "mode",
+        "type": "const char *",
+        "description": "Access mode string such as \"r\" or \"w\"."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Existing stream to reuse, such as stdout or stderr."
+      }
+    ],
+    "returns": "The reused stream pointer on success, or NULL if reopening failed.",
+    "example": {
+      "lang": "c",
+      "code": "// Redirect stdout into log.txt.\nFILE *ok = freopen(\"log.txt\", \"w\", stdout);\n// Print a message, which now goes into log.txt.\nif (ok != NULL) {\n  printf(\"Redirected\\n\");\n}",
+      "output": "Redirected"
+    },
+    "gotcha": "If freopen fails and returns NULL, the original stream is already closed and can no longer be used.",
+    "related": ["fopen", "fclose", "fflush"],
+    "keywords": ["redirect", "stdout", "stdin", "reopen", "file"],
+    "docUrl": "https://en.cppreference.com/w/c/io/freopen"
+  },
+  {
+    "id": "fclose",
+    "name": "fclose",
+    "signature": "int fclose(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Flushes any buffered output to an open file stream and releases the underlying OS file handle.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Pointer to the open FILE stream to close."
+      }
+    ],
+    "returns": "0 on success, or EOF if flushing or closing fails.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file for writing.\nFILE *fp = fopen(\"temp.txt\", \"w\");\n// Write data and close the file cleanly.\nif (fp != NULL) {\n  fputs(\"ok\", fp);\n  int status = fclose(fp);\n  printf(\"closed=%d\\n\", status);\n}",
+      "output": "closed=0"
+    },
+    "gotcha": "Never use a FILE * after passing it to fclose, and never call fclose(NULL) as it is undefined behavior.",
+    "related": ["fopen", "fflush", "freopen"],
+    "keywords": ["close", "file", "flush", "cleanup", "resource"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fclose"
+  },
+  {
+    "id": "fflush",
+    "name": "fflush",
+    "signature": "int fflush(FILE *stream)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Forces any buffered unwritten output in a stream to be written immediately to the console or file.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Output stream to flush, or NULL to flush all open output streams."
+      }
+    ],
+    "returns": "0 on success, or EOF if a write error occurs.",
+    "example": {
+      "lang": "c",
+      "code": "// Print a prompt without a trailing newline.\nprintf(\"Progress: 100%%\");\n// Flush stdout so the text appears immediately.\nfflush(stdout);\nputchar('\\n');",
+      "output": "Progress: 100%"
+    },
+    "gotcha": "Calling fflush(stdin) is undefined behavior in standard C; only pass output or update streams.",
+    "related": ["fclose", "printf", "fwrite"],
+    "keywords": ["flush", "buffer", "stdout", "sync"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fflush"
+  },
+  {
+    "id": "fread",
+    "name": "fread",
+    "signature": "size_t fread(void *buffer, size_t size, size_t count, FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Reads up to count binary items of a given byte size from an input stream into a memory buffer.",
+    "params": [
+      {
+        "name": "buffer",
+        "type": "void *",
+        "description": "Pointer to the memory block where read bytes will be stored."
+      },
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Size in bytes of each individual element to read."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of elements to read."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open input file stream (usually opened with \"rb\")."
+      }
+    ],
+    "returns": "The number of full elements successfully read (may be less than count at EOF or on error).",
+    "example": {
+      "lang": "c",
+      "code": "// Open a binary file containing 3 ints.\nFILE *fp = fopen(\"nums.bin\", \"rb\");\nint nums[3] = {0};\n// Read 3 integers from the file.\nsize_t n = fread(nums, sizeof(int), 3, fp);\nfclose(fp);\nprintf(\"Read %zu items\\n\", n);",
+      "output": "Read 3 items"
+    },
+    "gotcha": "fread does not add a null terminator when reading text; open files with \"rb\" to avoid newline translation.",
+    "related": ["fwrite", "fopen", "feof", "ferror"],
+    "keywords": ["binary", "read", "bytes", "buffer", "file"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fread"
+  },
+  {
+    "id": "fwrite",
+    "name": "fwrite",
+    "signature": "size_t fwrite(const void *buffer, size_t size, size_t count, FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Writes count binary elements of a given byte size from a memory buffer to an output file stream.",
+    "params": [
+      {
+        "name": "buffer",
+        "type": "const void *",
+        "description": "Pointer to the array or struct in memory to write."
+      },
+      {
+        "name": "size",
+        "type": "size_t",
+        "description": "Size in bytes of each element."
+      },
+      {
+        "name": "count",
+        "type": "size_t",
+        "description": "Number of elements to write."
+      },
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open output stream (usually opened with \"wb\")."
+      }
+    ],
+    "returns": "The number of elements successfully written; if less than count, a write error occurred.",
+    "example": {
+      "lang": "c",
+      "code": "// Prepare an array of integers to save.\nint vals[2] = {10, 20};\n// Open a binary file for writing.\nFILE *fp = fopen(\"vals.bin\", \"wb\");\nsize_t written = fwrite(vals, sizeof(int), 2, fp);\nfclose(fp);\nprintf(\"Wrote %zu items\\n\", written);",
+      "output": "Wrote 2 items"
+    },
+    "gotcha": "Raw binary structs written with fwrite may not be portable across architectures with different endianness or padding.",
+    "related": ["fread", "fopen", "fflush"],
+    "keywords": ["binary", "write", "bytes", "struct", "file"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fwrite"
+  },
+  {
+    "id": "fseek",
+    "name": "fseek",
+    "signature": "int fseek(FILE *stream, long offset, int origin)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Moves the file read/write position indicator to a new offset relative to the start, current position, or end.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream to reposition."
+      },
+      {
+        "name": "offset",
+        "type": "long",
+        "description": "Number of bytes to move from origin (can be negative for SEEK_CUR or SEEK_END)."
+      },
+      {
+        "name": "origin",
+        "type": "int",
+        "description": "Reference point: SEEK_SET (start), SEEK_CUR (current), or SEEK_END (end)."
+      }
+    ],
+    "returns": "0 on success, or a non-zero value if the seek fails.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a binary file containing \"ABCDEF\".\nFILE *fp = fopen(\"alpha.txt\", \"rb\");\n// Jump 3 bytes forward from the start of the file.\nfseek(fp, 3, SEEK_SET);\n// Read the byte at index 3 ('D').\nprintf(\"Char: %c\\n\", fgetc(fp));\nfclose(fp);",
+      "output": "Char: D"
+    },
+    "gotcha": "fseek clears the end-of-file indicator and discards any character pushed back by ungetc.",
+    "related": ["ftell", "rewind", "fsetpos", "fgetpos"],
+    "keywords": ["seek", "offset", "position", "random access", "file"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fseek"
+  },
+  {
+    "id": "ftell",
+    "name": "ftell",
+    "signature": "long ftell(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Returns the current byte offset of the file position indicator from the beginning of the stream.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream whose position you want to query."
+      }
+    ],
+    "returns": "The current byte offset as a long on success, or -1L on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a binary file and seek to the end.\nFILE *fp = fopen(\"data.bin\", \"rb\");\nfseek(fp, 0, SEEK_END);\n// Get the file size in bytes using ftell.\nlong size = ftell(fp);\nfclose(fp);\nprintf(\"Size: %ld bytes\\n\", size);",
+      "output": "Size: 128 bytes"
+    },
+    "gotcha": "On text streams, ftell returns an opaque value rather than an exact byte count; use binary mode (\"rb\") for byte sizes.",
+    "related": ["fseek", "rewind", "fgetpos"],
+    "keywords": ["position", "offset", "size", "file"],
+    "docUrl": "https://en.cppreference.com/w/c/io/ftell"
+  },
+  {
+    "id": "rewind",
+    "name": "rewind",
+    "signature": "void rewind(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Resets the file position indicator back to the very beginning of the stream and clears any error flags.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream to reset to the start."
+      }
+    ],
+    "returns": "Nothing (void).",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file starting with \"Hi\" and read the first char.\nFILE *fp = fopen(\"hi.txt\", \"r\");\nfgetc(fp);\n// Rewind back to the start of the file.\nrewind(fp);\nprintf(\"Again: %c\\n\", fgetc(fp));\nfclose(fp);",
+      "output": "Again: H"
+    },
+    "gotcha": "rewind also clears the stream's error indicator without reporting errors; use fseek(fp, 0, SEEK_SET) if you need error checking.",
+    "related": ["fseek", "ftell", "clearerr"],
+    "keywords": ["reset", "start", "beginning", "file"],
+    "docUrl": "https://en.cppreference.com/w/c/io/rewind"
+  },
+  {
+    "id": "fgetpos",
+    "name": "fgetpos",
+    "signature": "int fgetpos(FILE *stream, fpos_t *pos)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Saves the current file position (and multibyte parse state) into an fpos_t object for later restoration.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream whose position is saved."
+      },
+      {
+        "name": "pos",
+        "type": "fpos_t *",
+        "description": "Pointer to an fpos_t variable that receives the saved position."
+      }
+    ],
+    "returns": "0 on success, or a non-zero value on error (setting errno).",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file and save its initial position.\nFILE *fp = fopen(\"note.txt\", \"r\");\nfpos_t saved;\nfgetpos(fp, &saved);\n// Read a character, then restore the saved position.\nfgetc(fp);\nfsetpos(fp, &saved);\nprintf(\"Restored: %c\\n\", fgetc(fp));\nfclose(fp);",
+      "output": "Restored: A"
+    },
+    "gotcha": "fpos_t is an opaque type that may not be a simple integer; do not perform arithmetic on it.",
+    "related": ["fsetpos", "ftell", "fseek"],
+    "keywords": ["position", "bookmark", "large file", "fpos_t"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fgetpos"
+  },
+  {
+    "id": "fsetpos",
+    "name": "fsetpos",
+    "signature": "int fsetpos(FILE *stream, const fpos_t *pos)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "advanced",
+    "summary": "Restores a file stream's position to a bookmark previously recorded by fgetpos on the same stream.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream to reposition."
+      },
+      {
+        "name": "pos",
+        "type": "const fpos_t *",
+        "description": "Pointer to an fpos_t value previously obtained from fgetpos."
+      }
+    ],
+    "returns": "0 on success, or a non-zero value on failure.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file and bookmark the starting position.\nFILE *fp = fopen(\"note.txt\", \"r\");\nfpos_t start;\nfgetpos(fp, &start);\n// Advance one char, then jump back to start.\nfgetc(fp);\nfsetpos(fp, &start);\nprintf(\"At start: %c\\n\", fgetc(fp));\nfclose(fp);",
+      "output": "At start: A"
+    },
+    "gotcha": "Unlike fseek, fsetpos supports files larger than 2 GB on 32-bit systems where long is 32 bits.",
+    "related": ["fgetpos", "fseek", "rewind"],
+    "keywords": ["restore", "position", "bookmark", "fpos_t"],
+    "docUrl": "https://en.cppreference.com/w/c/io/fsetpos"
+  },
+  {
+    "id": "feof",
+    "name": "feof",
+    "signature": "int feof(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Checks whether a file stream's end-of-file indicator has been set by a previous failed read attempt.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream to inspect."
+      }
+    ],
+    "returns": "Non-zero if the end-of-file indicator is set, or 0 otherwise.",
+    "example": {
+      "lang": "c",
+      "code": "// Open an empty file and attempt a read.\nFILE *fp = fopen(\"empty.txt\", \"r\");\nint ch = fgetc(fp);\n// Check feof AFTER a read returns EOF.\nif (ch == EOF && feof(fp)) {\n  puts(\"Reached end of file\");\n}\nfclose(fp);",
+      "output": "Reached end of file"
+    },
+    "gotcha": "Never write `while (!feof(fp))` as a loop condition; feof only becomes true AFTER a read tries to go past the end.",
+    "related": ["ferror", "clearerr", "fgetc", "fread"],
+    "keywords": ["eof", "end of file", "stream", "loop"],
+    "docUrl": "https://en.cppreference.com/w/c/io/feof"
+  },
+  {
+    "id": "ferror",
+    "name": "ferror",
+    "signature": "int ferror(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Checks whether an I/O error indicator has been set on the given file stream during reading or writing.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream to inspect for errors."
+      }
+    ],
+    "returns": "Non-zero if an error occurred on the stream, or 0 if no error is flagged.",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file for reading and check its error flag.\nFILE *fp = fopen(\"data.txt\", \"r\");\nfgetc(fp);\nif (!ferror(fp)) {\n  puts(\"No I/O errors\");\n}\nfclose(fp);",
+      "output": "No I/O errors"
+    },
+    "gotcha": "The error flag stays set until you call clearerr, rewind, or close the stream.",
+    "related": ["feof", "clearerr", "perror"],
+    "keywords": ["error", "stream", "file", "check"],
+    "docUrl": "https://en.cppreference.com/w/c/io/ferror"
+  },
+  {
+    "id": "clearerr",
+    "name": "clearerr",
+    "signature": "void clearerr(FILE *stream)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Clears both the end-of-file and error indicators on a file stream so reading or writing can resume.",
+    "params": [
+      {
+        "name": "stream",
+        "type": "FILE *",
+        "description": "Open file stream whose error and EOF flags should be reset."
+      }
+    ],
+    "returns": "Nothing (void).",
+    "example": {
+      "lang": "c",
+      "code": "// Open a file, hit EOF, then clear the EOF flag.\nFILE *fp = fopen(\"empty.txt\", \"r\");\nfgetc(fp);\nclearerr(fp);\n// Confirm feof is now 0 again.\nprintf(\"feof=%d\\n\", feof(fp));\nfclose(fp);",
+      "output": "feof=0"
+    },
+    "gotcha": "Clearing the error flag does not fix the underlying OS problem (such as a disconnected drive); it only resets the stream state.",
+    "related": ["feof", "ferror", "rewind"],
+    "keywords": ["clear", "reset", "eof", "error", "stream"],
+    "docUrl": "https://en.cppreference.com/w/c/io/clearerr"
+  },
+  {
+    "id": "perror",
+    "name": "perror",
+    "signature": "void perror(const char *s)",
+    "module": "stdio.h",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints a custom prefix followed by a human-readable description of the current errno value to stderr.",
+    "params": [
+      {
+        "name": "s",
+        "type": "const char *",
+        "description": "Optional prefix string printed before \": \" and the system error message (may be NULL or \"\")."
+      }
+    ],
+    "returns": "Nothing (void).",
+    "example": {
+      "lang": "c",
+      "code": "// Try to open a file that does not exist.\nFILE *fp = fopen(\"missing.txt\", \"r\");\n// Print a descriptive system error message if fopen failed.\nif (fp == NULL) {\n  perror(\"fopen\");\n}",
+      "output": "fopen: No such file or directory"
+    },
+    "gotcha": "Call perror immediately after the failing function, before another library call overwrites errno.",
+    "related": ["strerror", "ferror", "fopen"],
+    "keywords": ["error", "errno", "stderr", "diagnostic", "message"],
+    "docUrl": "https://en.cppreference.com/w/c/io/perror"
+  },
+  {
+    "id": "remove",
+    "name": "remove",
+    "signature": "int remove(const char *pathname)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Deletes the file (or empty directory on some systems) at the specified path from the filesystem.",
+    "params": [
+      {
+        "name": "pathname",
+        "type": "const char *",
+        "description": "Path to the file to delete."
+      }
+    ],
+    "returns": "0 if the file was successfully deleted, or a non-zero value on error.",
+    "example": {
+      "lang": "c",
+      "code": "// Delete a temporary file named old.txt.\nint status = remove(\"old.txt\");\n// Report whether the deletion succeeded.\nif (status == 0) {\n  puts(\"Deleted old.txt\");\n}",
+      "output": "Deleted old.txt"
+    },
+    "gotcha": "Close any open FILE * pointing to the file before calling remove, especially on Windows where open files are locked.",
+    "related": ["rename", "tmpfile", "fopen"],
+    "keywords": ["delete", "unlink", "file", "filesystem"],
+    "docUrl": "https://en.cppreference.com/w/c/io/remove"
+  },
+  {
+    "id": "rename",
+    "name": "rename",
+    "signature": "int rename(const char *old_filename, const char *new_filename)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "beginner",
+    "summary": "Renames a file or moves it to a new path on the filesystem.",
+    "params": [
+      {
+        "name": "old_filename",
+        "type": "const char *",
+        "description": "Current path of the existing file."
+      },
+      {
+        "name": "new_filename",
+        "type": "const char *",
+        "description": "Desired new name or path for the file."
+      }
+    ],
+    "returns": "0 on success, or a non-zero value if the rename fails.",
+    "example": {
+      "lang": "c",
+      "code": "// Rename draft.txt to final.txt.\nif (rename(\"draft.txt\", \"final.txt\") == 0) {\n  // Confirm the rename succeeded.\n  puts(\"Renamed successfully\");\n}",
+      "output": "Renamed successfully"
+    },
+    "gotcha": "If new_filename already exists, behavior varies by OS (POSIX overwrites it; Windows may fail).",
+    "related": ["remove", "fopen"],
+    "keywords": ["move", "rename", "file", "filesystem"],
+    "docUrl": "https://en.cppreference.com/w/c/io/rename"
+  },
+  {
+    "id": "tmpfile",
+    "name": "tmpfile",
+    "signature": "FILE *tmpfile(void)",
+    "module": "stdio.h",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Creates and opens a unique temporary binary file in \"wb+\" mode that is automatically deleted when closed.",
+    "params": [],
+    "returns": "A FILE * to the temporary stream, or NULL if no temporary file could be created.",
+    "example": {
+      "lang": "c",
+      "code": "// Create an auto-deleted temporary file.\nFILE *tmp = tmpfile();\nif (tmp != NULL) {\n  // Write data and rewind to read it back.\n  fputs(\"scratch\", tmp);\n  rewind(tmp);\n  char buf[16];\n  fgets(buf, sizeof(buf), tmp);\n  printf(\"%s\\n\", buf);\n  fclose(tmp);\n}",
+      "output": "scratch"
+    },
+    "gotcha": "Because the file is deleted when closed or when the program exits normally, do not use tmpfile for data you need to keep.",
+    "related": ["fopen", "fclose", "remove"],
+    "keywords": ["temporary", "scratch", "file", "cleanup"],
+    "docUrl": "https://en.cppreference.com/w/c/io/tmpfile"
+  }
+]

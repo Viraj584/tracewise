@@ -1,0 +1,894 @@
+[
+  {
+    "id": "str-ljust",
+    "name": "str.ljust",
+    "signature": "text.ljust(width, fillchar=' ')",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Left-aligns a string inside a field of the given width by adding padding characters on the right.",
+    "params": [
+      {
+        "name": "width",
+        "type": "int",
+        "optional": false,
+        "description": "Minimum total length of the returned string."
+      },
+      {
+        "name": "fillchar",
+        "type": "str",
+        "optional": true,
+        "default": "' '",
+        "description": "Single character used to pad the right side."
+      }
+    ],
+    "returns": "A new left-justified string of at least width characters.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a short label.\nlabel = \"Tea\"\n# Pad on the right with dots to reach 8 characters.\npadded = label.ljust(8, \".\")\n# Print the padded label.\nprint(padded)",
+      "output": "Tea....."
+    },
+    "gotcha": "If the string is already longer than width, it is returned unchanged rather than truncated.",
+    "related": [
+      "str-rjust",
+      "str-center",
+      "str-zfill"
+    ],
+    "keywords": [
+      "ljust",
+      "left justify",
+      "pad",
+      "align"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.ljust"
+  },
+  {
+    "id": "str-lower",
+    "name": "str.lower",
+    "signature": "text.lower()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts all uppercase letters in a string to lowercase while leaving other characters unchanged.",
+    "returns": "A new string with all cased characters converted to lowercase.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a mixed-case email address.\nemail = \"Ada.Lovelace@Example.COM\"\n# Convert all letters to lowercase.\nnormalized = email.lower()\n# Print the normalized email.\nprint(normalized)",
+      "output": "ada.lovelace@example.com"
+    },
+    "gotcha": "Strings are immutable in Python, so lower() returns a new string instead of changing the original.",
+    "related": [
+      "str-upper",
+      "str-casefold",
+      "str-islower"
+    ],
+    "keywords": [
+      "lower",
+      "lowercase",
+      "normalize",
+      "case"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.lower"
+  },
+  {
+    "id": "str-lstrip",
+    "name": "str.lstrip",
+    "signature": "text.lstrip(chars=None)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes leading whitespace or specified characters from the left end of a string.",
+    "params": [
+      {
+        "name": "chars",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Set of characters to remove from the left; None removes whitespace."
+      }
+    ],
+    "returns": "A new string with leading characters removed.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with leading spaces and a trailing space.\ntext = \"   hello \"\n# Strip only the leading whitespace on the left.\nclean = text.lstrip()\n# Print inside brackets so the trailing space remains visible.\nprint(\"[\" + clean + \"]\")",
+      "output": "[hello ]"
+    },
+    "gotcha": "chars is treated as a set of characters to strip, not a prefix; use removeprefix() to remove an exact prefix.",
+    "related": [
+      "str-strip",
+      "str-rstrip",
+      "str-removeprefix"
+    ],
+    "keywords": [
+      "lstrip",
+      "trim",
+      "left strip",
+      "whitespace"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.lstrip"
+  },
+  {
+    "id": "str-maketrans",
+    "name": "str.maketrans",
+    "signature": "str.maketrans(x, y=None, z=None)",
+    "module": "str",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Creates a character translation table mapping characters to replacements or deletions for str.translate().",
+    "params": [
+      {
+        "name": "x",
+        "type": "dict | str",
+        "optional": false,
+        "description": "A mapping dictionary if used alone, or a string of characters to replace when y is given."
+      },
+      {
+        "name": "y",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "String of replacement characters with the same length as x."
+      },
+      {
+        "name": "z",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "String of characters to delete completely (mapped to None)."
+      }
+    ],
+    "returns": "A dictionary mapping Unicode ordinal integers to replacement ordinals, strings, or None.",
+    "example": {
+      "lang": "python",
+      "code": "# Build a table that swaps vowels for digits and deletes '!'.\ntable = str.maketrans(\"aei\", \"431\", \"!\")\n# Apply the translation table to a message.\nmasked = \"save it!\".translate(table)\n# Print the translated string.\nprint(masked)",
+      "output": "s4v3 1t"
+    },
+    "gotcha": "When passing two strings x and y, they must have the exact same length or ValueError is raised.",
+    "related": [
+      "str-translate",
+      "str-replace"
+    ],
+    "keywords": [
+      "maketrans",
+      "translate",
+      "mapping",
+      "character map"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.maketrans"
+  },
+  {
+    "id": "str-partition",
+    "name": "str.partition",
+    "signature": "text.partition(sep)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string at the first occurrence of a separator into a 3-item tuple: before, separator, after.",
+    "params": [
+      {
+        "name": "sep",
+        "type": "str",
+        "optional": false,
+        "description": "Non-empty separator string to split on at its first match."
+      }
+    ],
+    "returns": "A 3-tuple (head, sep, tail); if sep is not found, returns (text, '', '').",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a key=value setting that contains another '=' in the value.\nentry = \"url=https://example.com?a=1\"\n# Split only at the first '=' into three parts.\nkey, sep, value = entry.partition(\"=\")\n# Print the key and value.\nprint(key, \"|\", value)",
+      "output": "url | https://example.com?a=1"
+    },
+    "gotcha": "Always returns a 3-tuple even when sep is missing, which makes unpacking safe without checking first.",
+    "related": [
+      "str-rpartition",
+      "str-split"
+    ],
+    "keywords": [
+      "partition",
+      "split once",
+      "tuple",
+      "key value"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.partition"
+  },
+  {
+    "id": "str-removeprefix",
+    "name": "str.removeprefix",
+    "signature": "text.removeprefix(prefix)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes an exact leading prefix string if present, or returns the original string unchanged.",
+    "params": [
+      {
+        "name": "prefix",
+        "type": "str",
+        "optional": false,
+        "description": "Exact prefix string to remove from the start."
+      }
+    ],
+    "returns": "A new string without the prefix if it matched, otherwise the original string.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a URL that has an https:// prefix.\nurl = \"https://docs.python.org\"\n# Remove the exact \"https://\" prefix.\nhost = url.removeprefix(\"https://\")\n# Print the remaining host.\nprint(host)",
+      "output": "docs.python.org"
+    },
+    "gotcha": "Available in Python 3.9+; unlike lstrip(), it removes the whole prefix once rather than individual characters.",
+    "related": [
+      "str-removesuffix",
+      "str-startswith",
+      "str-lstrip"
+    ],
+    "keywords": [
+      "removeprefix",
+      "prefix",
+      "trim",
+      "start"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.removeprefix"
+  },
+  {
+    "id": "str-removesuffix",
+    "name": "str.removesuffix",
+    "signature": "text.removesuffix(suffix)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes an exact trailing suffix string if present, or returns the original string unchanged.",
+    "params": [
+      {
+        "name": "suffix",
+        "type": "str",
+        "optional": false,
+        "description": "Exact suffix string to remove from the end."
+      }
+    ],
+    "returns": "A new string without the suffix if it matched, otherwise the original string.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a filename that has a .json extension.\nfilename = \"users.json\"\n# Remove the exact \".json\" suffix.\nstem = filename.removesuffix(\".json\")\n# Print the filename stem.\nprint(stem)",
+      "output": "users"
+    },
+    "gotcha": "Available in Python 3.9+; unlike rstrip(), it removes only the exact suffix once.",
+    "related": [
+      "str-removeprefix",
+      "str-endswith",
+      "str-rstrip"
+    ],
+    "keywords": [
+      "removesuffix",
+      "suffix",
+      "extension",
+      "end"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.removesuffix"
+  },
+  {
+    "id": "str-replace",
+    "name": "str.replace",
+    "signature": "text.replace(old, new, count=-1)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Replaces occurrences of a substring with another string, optionally limiting how many replacements happen.",
+    "params": [
+      {
+        "name": "old",
+        "type": "str",
+        "optional": false,
+        "description": "Substring to search for and replace."
+      },
+      {
+        "name": "new",
+        "type": "str",
+        "optional": false,
+        "description": "Replacement string to insert."
+      },
+      {
+        "name": "count",
+        "type": "int",
+        "optional": true,
+        "default": "-1",
+        "description": "Maximum number of occurrences to replace; -1 replaces all occurrences."
+      }
+    ],
+    "returns": "A new string with the requested replacements applied.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a sentence containing \"cat\" twice.\nsentence = \"one cat, two cat\"\n# Replace every occurrence of \"cat\" using the default count=-1.\nall_dogs = sentence.replace(\"cat\", \"dog\")\n# Replace only the first occurrence by passing count=1.\nfirst_only = sentence.replace(\"cat\", \"dog\", 1)\nprint(all_dogs)\nprint(first_only)",
+      "output": "one dog, two dog\none dog, two cat"
+    },
+    "gotcha": "replace() matches exact characters, so \"cat\" will also match inside \"scatter\".",
+    "related": [
+      "str-translate",
+      "str-split",
+      "str-strip"
+    ],
+    "keywords": [
+      "replace",
+      "substitute",
+      "count",
+      "substring"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.replace"
+  },
+  {
+    "id": "str-rfind",
+    "name": "str.rfind",
+    "signature": "text.rfind(sub, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Searches from the right for the highest index of a substring, returning -1 if it is not found.",
+    "params": [
+      {
+        "name": "sub",
+        "type": "str",
+        "optional": false,
+        "description": "Substring to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to search."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to search."
+      }
+    ],
+    "returns": "The highest matching index as an integer, or -1 if not found.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a nested file path.\npath = \"src/utils/date.py\"\n# Find the last slash to separate directory and filename.\nlast_slash = path.rfind(\"/\")\n# Slice out the filename after the last slash.\nprint(last_slash, path[last_slash + 1:])",
+      "output": "9 date.py"
+    },
+    "gotcha": "The returned index is still counted from the start of the string (0-based), not from the right.",
+    "related": [
+      "str-find",
+      "str-rindex",
+      "str-rpartition"
+    ],
+    "keywords": [
+      "rfind",
+      "last index",
+      "reverse search",
+      "find"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.rfind"
+  },
+  {
+    "id": "str-rindex",
+    "name": "str.rindex",
+    "signature": "text.rindex(sub, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Finds the highest index of a substring from the right and raises ValueError if it is missing.",
+    "params": [
+      {
+        "name": "sub",
+        "type": "str",
+        "optional": false,
+        "description": "Substring to search for."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to search."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to search."
+      }
+    ],
+    "returns": "The highest matching index as an integer.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a filename that has multiple dots.\nname = \"archive.tar.gz\"\n# Find the last dot position.\ndot = name.rindex(\".\")\n# Print the index and extension.\nprint(dot, name[dot:])",
+      "output": "11 .gz"
+    },
+    "gotcha": "Raises ValueError when sub is not found; use rfind() if you prefer -1.",
+    "related": [
+      "str-rfind",
+      "str-index"
+    ],
+    "keywords": [
+      "rindex",
+      "last index",
+      "ValueError",
+      "reverse search"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.rindex"
+  },
+  {
+    "id": "str-rjust",
+    "name": "str.rjust",
+    "signature": "text.rjust(width, fillchar=' ')",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Right-aligns a string inside a field of the given width by adding padding characters on the left.",
+    "params": [
+      {
+        "name": "width",
+        "type": "int",
+        "optional": false,
+        "description": "Minimum total length of the returned string."
+      },
+      {
+        "name": "fillchar",
+        "type": "str",
+        "optional": true,
+        "default": "' '",
+        "description": "Single character used to pad the left side."
+      }
+    ],
+    "returns": "A new right-justified string of at least width characters.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a short price string.\nprice = \"9.50\"\n# Right-align it to 7 characters using spaces.\naligned = price.rjust(7)\n# Print with brackets to show the left padding.\nprint(\"[\" + aligned + \"]\")",
+      "output": "[   9.50]"
+    },
+    "gotcha": "For padding negative numbers with zeros (like \"-42\" -> \"-0042\"), use zfill() instead of rjust(width, \"0\").",
+    "related": [
+      "str-ljust",
+      "str-center",
+      "str-zfill"
+    ],
+    "keywords": [
+      "rjust",
+      "right justify",
+      "pad",
+      "align"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.rjust"
+  },
+  {
+    "id": "str-rpartition",
+    "name": "str.rpartition",
+    "signature": "text.rpartition(sep)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string at the last occurrence of a separator into a 3-item tuple: before, separator, after.",
+    "params": [
+      {
+        "name": "sep",
+        "type": "str",
+        "optional": false,
+        "description": "Non-empty separator string to split on at its last match."
+      }
+    ],
+    "returns": "A 3-tuple (head, sep, tail); if sep is not found, returns ('', '', text).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a file name containing two dots.\nfilename = \"backup.2026.zip\"\n# Split at the last dot to isolate the extension.\nstem, dot, ext = filename.rpartition(\".\")\n# Print the stem and extension.\nprint(stem, ext)",
+      "output": "backup.2026 zip"
+    },
+    "gotcha": "When sep is not found, rpartition puts the original string in the third slot ('', '', text), unlike partition.",
+    "related": [
+      "str-partition",
+      "str-rsplit"
+    ],
+    "keywords": [
+      "rpartition",
+      "split last",
+      "tuple",
+      "extension"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.rpartition"
+  },
+  {
+    "id": "str-rsplit",
+    "name": "str.rsplit",
+    "signature": "text.rsplit(sep=None, maxsplit=-1)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a string into a list of substrings starting from the right end, with an optional split limit.",
+    "params": [
+      {
+        "name": "sep",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Delimiter string; None splits on runs of whitespace and strips ends."
+      },
+      {
+        "name": "maxsplit",
+        "type": "int",
+        "optional": true,
+        "default": "-1",
+        "description": "Maximum number of splits from the right; -1 means no limit."
+      }
+    ],
+    "returns": "A list of substrings in left-to-right order.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a slash-separated path.\npath = \"home/ada/notes/todo.txt\"\n# Split at most once from the right using sep=\"/\" and maxsplit=1.\nfolder, filename = path.rsplit(\"/\", maxsplit=1)\n# Print the directory and filename separately.\nprint(folder, \"|\", filename)",
+      "output": "home/ada/notes | todo.txt"
+    },
+    "gotcha": "The returned list is still ordered left-to-right even though splitting starts from the right.",
+    "related": [
+      "str-split",
+      "str-rpartition",
+      "str-join"
+    ],
+    "keywords": [
+      "rsplit",
+      "split",
+      "maxsplit",
+      "right"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.rsplit"
+  },
+  {
+    "id": "str-rstrip",
+    "name": "str.rstrip",
+    "signature": "text.rstrip(chars=None)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes trailing whitespace or specified characters from the right end of a string.",
+    "params": [
+      {
+        "name": "chars",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Set of characters to remove from the right; None removes whitespace."
+      }
+    ],
+    "returns": "A new string with trailing characters removed.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a line ending in spaces and a newline.\nline = \"hello   \\n\"\n# Remove trailing whitespace on the right.\nclean = line.rstrip()\n# Print with brackets to confirm the right side is trimmed.\nprint(\"[\" + clean + \"]\")",
+      "output": "[hello]"
+    },
+    "gotcha": "chars specifies a set of characters, not a suffix; use removesuffix() to strip an exact ending word.",
+    "related": [
+      "str-strip",
+      "str-lstrip",
+      "str-removesuffix"
+    ],
+    "keywords": [
+      "rstrip",
+      "trim",
+      "trailing",
+      "newline"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.rstrip"
+  },
+  {
+    "id": "str-split",
+    "name": "str.split",
+    "signature": "text.split(sep=None, maxsplit=-1)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Splits a string into a list of substrings using a separator, or splits on whitespace by default.",
+    "params": [
+      {
+        "name": "sep",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Delimiter string; None splits on any whitespace run and ignores leading/trailing spaces."
+      },
+      {
+        "name": "maxsplit",
+        "type": "int",
+        "optional": true,
+        "default": "-1",
+        "description": "Maximum number of splits to perform; -1 means split all occurrences."
+      }
+    ],
+    "returns": "A list of substrings.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a log line containing a timestamp, level, and message.\nlog = \"2026-01-05 ERROR Disk almost full\"\n# Split on whitespace by default (sep=None) into all words.\nwords = log.split()\n# Use sep=\" \" and maxsplit=2 to keep the message together as one string.\nparts = log.split(sep=\" \", maxsplit=2)\nprint(words)\nprint(parts)",
+      "output": "['2026-01-05', 'ERROR', 'Disk', 'almost', 'full']\n['2026-01-05', 'ERROR', 'Disk almost full']"
+    },
+    "gotcha": "Passing sep=\" \" treats consecutive spaces as empty items, whereas default sep=None collapses runs of whitespace.",
+    "related": [
+      "str-rsplit",
+      "str-join",
+      "str-splitlines",
+      "str-partition"
+    ],
+    "keywords": [
+      "split",
+      "sep",
+      "maxsplit",
+      "tokenize",
+      "list"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.split"
+  },
+  {
+    "id": "str-splitlines",
+    "name": "str.splitlines",
+    "signature": "text.splitlines(keepends=False)",
+    "module": "str",
+    "category": "strings",
+    "level": "intermediate",
+    "summary": "Splits a multi-line string at line boundaries such as \\n and \\r\\n into a list of lines.",
+    "params": [
+      {
+        "name": "keepends",
+        "type": "bool",
+        "optional": true,
+        "default": "False",
+        "description": "If True, line break characters are kept at the end of each line."
+      }
+    ],
+    "returns": "A list of lines from the string.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a string with mixed line endings.\ntext = \"line 1\\nline 2\\r\\nline 3\"\n# Split into lines without line breaks (default keepends=False).\nlines = text.splitlines()\n# Split again while keeping the line ending characters.\nwith_ends = text.splitlines(keepends=True)\nprint(lines)\nprint(with_ends)",
+      "output": "['line 1', 'line 2', 'line 3']\n['line 1\\n', 'line 2\\r\\n', 'line 3']"
+    },
+    "gotcha": "Unlike split(\"\\n\"), splitlines() returns [] for an empty string and handles \\r\\n automatically.",
+    "related": [
+      "str-split",
+      "str-join"
+    ],
+    "keywords": [
+      "splitlines",
+      "lines",
+      "newline",
+      "keepends"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.splitlines"
+  },
+  {
+    "id": "str-startswith",
+    "name": "str.startswith",
+    "signature": "text.startswith(prefix, start=0, end=len)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Checks whether a string begins with a given prefix or with any prefix from a tuple of choices.",
+    "params": [
+      {
+        "name": "prefix",
+        "type": "str | tuple[str, ...]",
+        "optional": false,
+        "description": "A single prefix string or a tuple of prefix strings to check."
+      },
+      {
+        "name": "start",
+        "type": "int",
+        "optional": true,
+        "default": "0",
+        "description": "Starting index of the slice to check."
+      },
+      {
+        "name": "end",
+        "type": "int",
+        "optional": true,
+        "default": "len",
+        "description": "Ending index (exclusive) of the slice to check."
+      }
+    ],
+    "returns": "True if the string starts with the prefix, otherwise False.",
+    "example": {
+      "lang": "python",
+      "code": "# Store a web address.\nurl = \"https://python.org\"\n# Check if it starts with \"https://\" or \"http://\" using a tuple.\nis_web = url.startswith((\"https://\", \"http://\"))\n# Print the result.\nprint(is_web)",
+      "output": "True"
+    },
+    "gotcha": "Pass a tuple when checking multiple prefixes; passing a list raises a TypeError.",
+    "related": [
+      "str-endswith",
+      "str-removeprefix"
+    ],
+    "keywords": [
+      "startswith",
+      "prefix",
+      "begins with",
+      "check"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.startswith"
+  },
+  {
+    "id": "str-strip",
+    "name": "str.strip",
+    "signature": "text.strip(chars=None)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Removes whitespace or specified characters from both the start and end of a string.",
+    "params": [
+      {
+        "name": "chars",
+        "type": "str | None",
+        "optional": true,
+        "default": "None",
+        "description": "Set of characters to trim from both ends; None trims whitespace."
+      }
+    ],
+    "returns": "A new string with leading and trailing characters removed.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a string that has extra spaces on both ends.\nraw = \"  mint tea  \"\n# Call strip() with default chars=None to trim outer whitespace.\nclean = raw.strip()\n# Pass chars=\"*!\" to trim specific characters from both ends.\nbadge = \"**Sale!**\".strip(\"*!\")\nprint(\"[\" + clean + \"]\", badge)",
+      "output": "[mint tea] Sale"
+    },
+    "gotcha": "chars is treated as a set of characters to strip from either end, not an exact word.",
+    "related": [
+      "str-lstrip",
+      "str-rstrip",
+      "str-replace"
+    ],
+    "keywords": [
+      "strip",
+      "trim",
+      "whitespace",
+      "chars"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.strip"
+  },
+  {
+    "id": "str-swapcase",
+    "name": "str.swapcase",
+    "signature": "text.swapcase()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Flips every uppercase letter to lowercase and every lowercase letter to uppercase in a string.",
+    "returns": "A new string with all letter cases inverted.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a string mixing uppercase and lowercase letters.\ntext = \"PyThOn 3\"\n# Invert the case of every letter.\nswapped = text.swapcase()\n# Print the result.\nprint(swapped)",
+      "output": "pYtHoN 3"
+    },
+    "gotcha": "Non-letter characters like digits and punctuation are left untouched.",
+    "related": [
+      "str-lower",
+      "str-upper"
+    ],
+    "keywords": [
+      "swapcase",
+      "toggle case",
+      "invert",
+      "uppercase",
+      "lowercase"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.swapcase"
+  },
+  {
+    "id": "str-title",
+    "name": "str.title",
+    "signature": "text.title()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Capitalizes the first letter of each word and converts the rest of each word to lowercase.",
+    "returns": "A new titlecased string.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a lowercase book title.\nheading = \"the secret garden\"\n# Convert each word to start with a capital letter.\nformatted = heading.title()\n# Print the titlecased heading.\nprint(formatted)",
+      "output": "The Secret Garden"
+    },
+    "gotcha": "Punctuation like apostrophes starts a new word, turning \"they're\" into \"They'Re\".",
+    "related": [
+      "str-capitalize",
+      "str-istitle"
+    ],
+    "keywords": [
+      "title",
+      "title case",
+      "heading",
+      "capitalize"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.title"
+  },
+  {
+    "id": "str-translate",
+    "name": "str.translate",
+    "signature": "text.translate(table)",
+    "module": "str",
+    "category": "strings",
+    "level": "advanced",
+    "summary": "Replaces or deletes characters in a string in one pass using a translation table from str.maketrans().",
+    "params": [
+      {
+        "name": "table",
+        "type": "Mapping[int, int | str | None]",
+        "optional": false,
+        "description": "Translation table mapping Unicode code points to replacements or None."
+      }
+    ],
+    "returns": "A new string with each mapped character replaced or deleted.",
+    "example": {
+      "lang": "python",
+      "code": "# Create a translation table that removes hyphens and spaces.\ntable = str.maketrans(\"\", \"\", \"- \")\n# Clean a phone number in one pass.\nphone = \"555-123 4567\".translate(table)\n# Print the cleaned digits.\nprint(phone)",
+      "output": "5551234567"
+    },
+    "gotcha": "Keys in table must be integer code points (from ord() or str.maketrans()), not single-character strings.",
+    "related": [
+      "str-maketrans",
+      "str-replace"
+    ],
+    "keywords": [
+      "translate",
+      "maketrans",
+      "character map",
+      "strip characters"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.translate"
+  },
+  {
+    "id": "str-upper",
+    "name": "str.upper",
+    "signature": "text.upper()",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Converts all lowercase letters in a string to uppercase while leaving other characters unchanged.",
+    "returns": "A new string with all cased characters converted to uppercase.",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a lowercase status code.\nstatus = \"ok_200\"\n# Convert all letters to uppercase.\nshout = status.upper()\n# Print the uppercase string.\nprint(shout)",
+      "output": "OK_200"
+    },
+    "gotcha": "Remember to assign the result, since upper() returns a new string and does not modify the original.",
+    "related": [
+      "str-lower",
+      "str-isupper",
+      "str-capitalize"
+    ],
+    "keywords": [
+      "upper",
+      "uppercase",
+      "caps",
+      "case"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.upper"
+  },
+  {
+    "id": "str-zfill",
+    "name": "str.zfill",
+    "signature": "text.zfill(width)",
+    "module": "str",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Pads a numeric string with leading zeros on the left to reach the target width, keeping any sign first.",
+    "params": [
+      {
+        "name": "width",
+        "type": "int",
+        "optional": false,
+        "description": "Minimum total character length of the returned string."
+      }
+    ],
+    "returns": "A new string padded with '0' on the left (after any '+' or '-' sign).",
+    "example": {
+      "lang": "python",
+      "code": "# Start with a positive and a negative number string.\ninvoice = \"42\".zfill(5)\nneg = \"-42\".zfill(5)\n# Print both zero-padded strings.\nprint(invoice, neg)",
+      "output": "00042 -0042"
+    },
+    "gotcha": "A leading '+' or '-' stays at the very front, with zeros inserted after the sign.",
+    "related": [
+      "str-rjust",
+      "str-ljust"
+    ],
+    "keywords": [
+      "zfill",
+      "zero pad",
+      "leading zeros",
+      "format"
+    ],
+    "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.zfill"
+  }
+]

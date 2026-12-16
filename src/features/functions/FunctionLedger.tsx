@@ -24,8 +24,10 @@ const functionProgressKey = (langId: string, fnId: string) => `fn:${langId}:${fn
 export function FunctionLedger({ reference }: { reference: LanguageFunctionReference }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<'all' | FunctionCategory>('all')
+  const [moduleFilter, setModuleFilter] = useState<string>('all')
   const [level, setLevel] = useState<'all' | FunctionLevel>('all')
   const [onlyUnlearned, setOnlyUnlearned] = useState(false)
+  const [visibleLimit, setVisibleLimit] = useState(60)
   const [flashId, setFlashId] = useState<string | null>(null)
 
   const done = useProgress((s) => s.done)
@@ -47,13 +49,28 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
     return FUNCTION_CATEGORIES.map((cat) => ({ ...cat, count: counts.get(cat.id) ?? 0 })).filter((c) => c.count > 0)
   }, [reference.functions])
 
+  const moduleCounts = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const fn of reference.functions) {
+      if (!fn.module) continue
+      counts.set(fn.module, (counts.get(fn.module) ?? 0) + 1)
+    }
+    return Array.from(counts.entries())
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+  }, [reference.functions])
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return reference.functions.filter((fn) => {
       if (category !== 'all' && fn.category !== category) return false
+      if (moduleFilter !== 'all' && (fn.module ?? '') !== moduleFilter) return false
       if (level !== 'all' && fn.level !== level) return false
       if (onlyUnlearned && functionProgressKey(reference.langId, fn.id) in done) return false
       if (!q) return true
+      const paramText = (fn.params ?? [])
+        .map((p) => `${p.name} ${p.type ?? ''} ${p.default ?? ''} ${p.description}`)
+        .join(' ')
       const haystack = [
         fn.name,
         fn.signature,
@@ -61,29 +78,38 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
         fn.summary,
         fn.returns,
         fn.gotcha ?? '',
+        paramText,
         ...(fn.keywords ?? []),
       ]
         .join(' ')
         .toLowerCase()
       return haystack.includes(q)
     })
-  }, [category, done, level, onlyUnlearned, query, reference.functions, reference.langId])
+  }, [category, done, level, moduleFilter, onlyUnlearned, query, reference.functions, reference.langId])
+
+  const hasActiveFilter = Boolean(query.trim()) || category !== 'all' || moduleFilter !== 'all' || level !== 'all' || onlyUnlearned
+  const shownList = useMemo(
+    () => (hasActiveFilter ? filtered : filtered.slice(0, visibleLimit)),
+    [filtered, hasActiveFilter, visibleLimit],
+  )
 
   const grouped = useMemo(() => {
     const map = new Map<FunctionCategory, LanguageFunction[]>()
-    for (const fn of filtered) {
+    for (const fn of shownList) {
       const list = map.get(fn.category) ?? []
       list.push(fn)
       map.set(fn.category, list)
     }
     return FUNCTION_CATEGORIES.map((cat) => ({ ...cat, items: map.get(cat.id) ?? [] })).filter((g) => g.items.length > 0)
-  }, [filtered])
+  }, [shownList])
 
   const jumpToFunction = useCallback((fnId: string) => {
     setQuery('')
     setCategory('all')
+    setModuleFilter('all')
     setLevel('all')
     setOnlyUnlearned(false)
+    setVisibleLimit(reference.functions.length)
     requestAnimationFrame(() => {
       const el = document.getElementById(`fn-${fnId}`)
       if (el) {
@@ -92,7 +118,7 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
         window.setTimeout(() => setFlashId((cur) => (cur === fnId ? null : cur)), 1800)
       }
     })
-  }, [])
+  }, [reference.functions.length])
 
   // Support #fn-<id> deep-link landing on initial mount
   useEffect(() => {
@@ -216,7 +242,7 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search e.g. "trim", "split"`}
+              placeholder={`Search fn, param (e.g. "sep", "split")`}
               className="min-h-[44px] w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent py-2 pl-9 pr-2 text-[15px] placeholder:text-silk-dim/70 focus:border-copper focus:outline-none"
             />
           </label>
@@ -262,6 +288,43 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
             </ul>
           </div>
 
+          {/* Module / Header filter (for rich stdlib docs) */}
+          {moduleCounts.length > 1 && (
+            <div className="mb-5 border-t border-line pt-4">
+              <div className="mb-2 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-silk-dim">
+                <span>Modules & headers</span>
+                {moduleFilter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setModuleFilter('all')}
+                    className="text-copper hover:text-copper-bright"
+                  >
+                    All
+                  </button>
+                )}
+              </div>
+              <div className="flex max-h-56 flex-wrap gap-x-3 gap-y-1 overflow-y-auto pr-1">
+                {moduleCounts.map((mod) => (
+                  <button
+                    key={mod.name}
+                    type="button"
+                    onClick={() => setModuleFilter((cur) => (cur === mod.name ? 'all' : mod.name))}
+                    aria-pressed={moduleFilter === mod.name}
+                    className={cn(
+                      'inline-flex min-h-[30px] items-baseline gap-1.5 border-b py-0.5 font-mono text-[12px] transition-colors',
+                      moduleFilter === mod.name
+                        ? 'border-copper text-copper-bright'
+                        : 'border-transparent text-silk-dim hover:text-silk',
+                    )}
+                  >
+                    <span>{mod.name}</span>
+                    <span className="tnum text-[10.5px] opacity-70">{mod.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Level selector */}
           <div className="mb-5 border-t border-line pt-4">
             <div className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-silk-dim">Difficulty</div>
@@ -282,6 +345,29 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
                   {lv.label}
                 </button>
               ))}
+              {!hasActiveFilter && filtered.length > shownList.length && (
+                <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-5">
+                  <span className="tnum font-mono text-[13px] text-silk-dim">
+                    Showing {shownList.length} of {filtered.length} {reference.langName} functions
+                  </span>
+                  <div className="flex items-center gap-5 font-mono text-[13px]">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit((n) => n + 60)}
+                      className="min-h-[40px] border-b border-copper px-1 text-copper hover:text-copper-bright"
+                    >
+                      Load 60 more
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit(filtered.length)}
+                      className="min-h-[40px] border-b border-line-strong px-1 text-silk-dim hover:border-copper hover:text-silk"
+                    >
+                      Show all {filtered.length}
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -319,6 +405,7 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
                 onClick={() => {
                   setQuery('')
                   setCategory('all')
+                  setModuleFilter('all')
                   setLevel('all')
                   setOnlyUnlearned(false)
                 }}
@@ -451,6 +538,11 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
                                           {param.type && (
                                             <span className="text-[12px] text-tin-hi">{param.type}</span>
                                           )}
+                                          {param.default !== undefined && (
+                                            <span className="text-[12px] text-copper">
+                                              = {param.default}
+                                            </span>
+                                          )}
                                           {param.optional && (
                                             <span className="text-[11px] text-silk-dim">(optional)</span>
                                           )}
@@ -514,6 +606,29 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
                   </div>
                 </section>
               ))}
+              {!hasActiveFilter && filtered.length > shownList.length && (
+                <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-5">
+                  <span className="tnum font-mono text-[13px] text-silk-dim">
+                    Showing {shownList.length} of {filtered.length} {reference.langName} functions
+                  </span>
+                  <div className="flex items-center gap-5 font-mono text-[13px]">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit((n) => n + 60)}
+                      className="min-h-[40px] border-b border-copper px-1 text-copper hover:text-copper-bright"
+                    >
+                      Load 60 more
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit(filtered.length)}
+                      className="min-h-[40px] border-b border-line-strong px-1 text-silk-dim hover:border-copper hover:text-silk"
+                    >
+                      Show all {filtered.length}
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
           <DatumRule accentWidth="26%" className="mt-10" />

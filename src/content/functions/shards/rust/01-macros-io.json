@@ -1,0 +1,869 @@
+[
+  {
+    "id": "macro-println",
+    "name": "println!",
+    "signature": "macro_rules! println",
+    "module": "macros",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard output followed by a newline, making it the standard way to display program output.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Format string literal and optional arguments to print; if omitted, prints an empty line."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Store a player's name and score.\n    let name = \"Ada\";\n    let score = 42;\n    // Print both values with a trailing newline.\n    println!(\"{name} scored {score}\");\n}",
+      "output": "Ada scored 42",
+      "caption": "Printing formatted values with println!"
+    },
+    "gotcha": "println! panics if writing to stdout fails, and it always appends a newline; use print! if you want to stay on the same line.",
+    "related": ["macro-print", "macro-eprintln", "macro-format"],
+    "keywords": ["print", "stdout", "newline", "format", "output"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.println.html"
+  },
+  {
+    "id": "macro-print",
+    "name": "print!",
+    "signature": "macro_rules! print",
+    "module": "macros",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard output without appending a newline, useful for prompts and progress indicators.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "description": "Format string literal and any arguments to interpolate."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{self, Write};\nfn main() {\n    // Print two parts on the same line.\n    print!(\"Loading\");\n    print!(\"...\");\n    // Flush stdout and finish with a newline.\n    io::stdout().flush().unwrap();\n    println!(\" done!\");\n}",
+      "output": "Loading... done!",
+      "caption": "Printing without a trailing newline"
+    },
+    "gotcha": "Standard output is often line-buffered, so call io::stdout().flush() if a prompt needs to appear immediately before reading input.",
+    "related": ["macro-println", "write-flush"],
+    "keywords": ["print", "stdout", "prompt", "no newline"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.print.html"
+  },
+  {
+    "id": "macro-eprintln",
+    "name": "eprintln!",
+    "signature": "macro_rules! eprintln",
+    "module": "macros",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard error (stderr) followed by a newline, keeping errors and diagnostics separate from normal output.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Format string literal and optional arguments to print to stderr."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Print normal program output to stdout.\n    println!(\"result: 100\");\n    // Send a warning message to standard error instead.\n    let file = \"config.toml\";\n    eprintln!(\"warning: {file} not found, using defaults\");\n}",
+      "output": "result: 100\nwarning: config.toml not found, using defaults",
+      "caption": "Separating diagnostic messages onto stderr"
+    },
+    "gotcha": "Use eprintln! rather than println! for errors in CLI tools so redirected stdout pipelines stay clean.",
+    "related": ["macro-eprint", "macro-println"],
+    "keywords": ["stderr", "error", "logging", "diagnostic"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.eprintln.html"
+  },
+  {
+    "id": "macro-eprint",
+    "name": "eprint!",
+    "signature": "macro_rules! eprint",
+    "module": "macros",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints formatted text to standard error (stderr) without appending a newline, ideal for inline error prefixes or status updates.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "description": "Format string literal and arguments to print to stderr."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Write an error prefix to stderr without a newline.\n    eprint!(\"error: \");\n    // Complete the error message on the same line.\n    eprintln!(\"invalid port number\");\n}",
+      "output": "error: invalid port number",
+      "caption": "Building a single-line stderr message"
+    },
+    "gotcha": "Like print!, eprint! does not add a newline and panics if writing to stderr fails.",
+    "related": ["macro-eprintln", "macro-print"],
+    "keywords": ["stderr", "error", "no newline"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.eprint.html"
+  },
+  {
+    "id": "macro-format",
+    "name": "format!",
+    "signature": "macro_rules! format",
+    "module": "macros",
+    "category": "strings",
+    "level": "beginner",
+    "summary": "Creates a new owned String by interpolating values into a format string without printing anything to the console.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "description": "Format string literal and arguments to format into a String."
+      }
+    ],
+    "returns": "String",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Format a floating-point price to two decimal places.\n    let item = \"Coffee\";\n    let price = 4.5;\n    let label = format!(\"{item}: ${price:.2}\");\n    // Print the resulting owned String.\n    println!(\"{label}\");\n}",
+      "output": "Coffee: $4.50",
+      "caption": "Building a formatted String"
+    },
+    "gotcha": "format! always allocates a new String on the heap; inside loops or when writing to a buffer, write! avoids extra allocations.",
+    "related": ["macro-println", "macro-write"],
+    "keywords": ["format", "interpolate", "string", "build"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.format.html"
+  },
+  {
+    "id": "macro-write",
+    "name": "write!",
+    "signature": "macro_rules! write",
+    "module": "macros",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Writes formatted text into a writer such as a String, Vec<u8>, or file without allocating an intermediate String.",
+    "params": [
+      {
+        "name": "dst",
+        "type": "&mut W",
+        "description": "Mutable reference to any type implementing fmt::Write or io::Write."
+      },
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "description": "Format string literal and arguments to write."
+      }
+    ],
+    "returns": "Result<(), Error>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fmt::Write;\nfn main() {\n    // Create an empty String buffer.\n    let mut buf = String::new();\n    // Append formatted text directly into the buffer.\n    write!(&mut buf, \"x={}, y={}\", 3, 7).unwrap();\n    // Print the accumulated string.\n    println!(\"{buf}\");\n}",
+      "output": "x=3, y=7",
+      "caption": "Writing formatted output into a String buffer"
+    },
+    "gotcha": "You must import std::fmt::Write (for String) or std::io::Write (for files/bytes) in scope, and handle the returned Result.",
+    "related": ["macro-writeln", "macro-format"],
+    "keywords": ["write", "buffer", "fmt", "io", "no alloc"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.write.html"
+  },
+  {
+    "id": "macro-writeln",
+    "name": "writeln!",
+    "signature": "macro_rules! writeln",
+    "module": "macros",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Writes formatted text followed by a newline into a writer such as a String, file, or byte buffer.",
+    "params": [
+      {
+        "name": "dst",
+        "type": "&mut W",
+        "description": "Mutable reference to any type implementing fmt::Write or io::Write."
+      },
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Format string literal and optional arguments; if omitted, writes only a newline."
+      }
+    ],
+    "returns": "Result<(), Error>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::fmt::Write;\nfn main() {\n    // Start with an empty String buffer.\n    let mut log = String::new();\n    // Write two lines into the buffer.\n    writeln!(&mut log, \"step 1: init\").unwrap();\n    writeln!(&mut log, \"step 2: ready\").unwrap();\n    print!(\"{log}\");\n}",
+      "output": "step 1: init\nstep 2: ready",
+      "caption": "Appending lines to a buffer with writeln!"
+    },
+    "gotcha": "writeln! returns a Result that triggers an unused_must_use warning if you ignore it.",
+    "related": ["macro-write", "macro-println"],
+    "keywords": ["writeln", "newline", "buffer", "writer"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.writeln.html"
+  },
+  {
+    "id": "macro-vec",
+    "name": "vec!",
+    "signature": "macro_rules! vec",
+    "module": "macros",
+    "category": "collections",
+    "level": "beginner",
+    "summary": "Creates a Vec<T> from a list of elements or by repeating a single value a specified number of times.",
+    "params": [
+      {
+        "name": "elem",
+        "type": "T",
+        "optional": true,
+        "description": "Comma-separated elements, or a value and count separated by a semicolon (elem; n)."
+      }
+    ],
+    "returns": "Vec<T>",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Create a vector from explicit elements.\n    let nums = vec![10, 20, 30];\n    // Create a vector with four copies of 0.\n    let zeros = vec![0; 4];\n    // Print both vectors.\n    println!(\"{nums:?} {zeros:?}\");\n}",
+      "output": "[10, 20, 30] [0, 0, 0, 0]",
+      "caption": "Creating vectors with vec!"
+    },
+    "gotcha": "The vec![val; n] form requires val's type to implement Clone because it duplicates the value n times.",
+    "related": ["vec-new", "vec-with-capacity"],
+    "keywords": ["vec", "vector", "array", "list", "repeat"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.vec.html"
+  },
+  {
+    "id": "macro-dbg",
+    "name": "dbg!",
+    "signature": "macro_rules! dbg",
+    "module": "macros",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Prints the file, line number, expression source, and Debug value to stderr, then returns ownership of the expression's value.",
+    "params": [
+      {
+        "name": "val",
+        "type": "expr",
+        "optional": true,
+        "description": "One or more expressions implementing Debug; with no arguments, prints just file and line."
+      }
+    ],
+    "returns": "T",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Wrap an expression in dbg! without breaking assignment.\n    let a = 2;\n    let b = dbg!(a * 2) + 1;\n    // Use the returned value as normal.\n    println!(\"b = {b}\");\n}",
+      "output": "[src/main.rs:4:13] a * 2 = 4\nb = 5",
+      "caption": "Inspecting intermediate expressions with dbg!"
+    },
+    "gotcha": "dbg! takes ownership of non-Copy values and returns them; pass &val if you only want to inspect without moving.",
+    "related": ["macro-eprintln", "macro-println"],
+    "keywords": ["debug", "inspect", "stderr", "trace"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.dbg.html"
+  },
+  {
+    "id": "macro-assert",
+    "name": "assert!",
+    "signature": "macro_rules! assert",
+    "module": "macros",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Checks that a boolean expression evaluates to true at runtime and panics with an optional message if it is false.",
+    "params": [
+      {
+        "name": "cond",
+        "type": "bool",
+        "description": "Boolean condition that must be true."
+      },
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional custom panic message format string and arguments."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Verify a condition that must hold.\n    let speed = 55;\n    assert!(speed > 0, \"speed must be positive, got {speed}\");\n    // Execution continues when the assertion passes.\n    println!(\"speed ok: {speed}\");\n}",
+      "output": "speed ok: 55",
+      "caption": "Asserting a runtime invariant"
+    },
+    "gotcha": "assert! stays active in release builds; use debug_assert! for expensive checks you only want during development.",
+    "related": ["macro-assert-eq", "macro-debug-assert", "macro-panic"],
+    "keywords": ["assert", "test", "check", "invariant", "panic"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.assert.html"
+  },
+  {
+    "id": "macro-assert-eq",
+    "name": "assert_eq!",
+    "signature": "macro_rules! assert_eq",
+    "module": "macros",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Asserts that two expressions are equal using == and panics while printing both values if they differ.",
+    "params": [
+      {
+        "name": "left",
+        "type": "T",
+        "description": "First expression to compare (must implement PartialEq and Debug)."
+      },
+      {
+        "name": "right",
+        "type": "U",
+        "description": "Second expression to compare against left."
+      },
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional custom panic message format string and arguments."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Compute a sum and verify it matches the expected value.\n    let sum = 2 + 3;\n    assert_eq!(sum, 5);\n    // Print confirmation after the check passes.\n    println!(\"verified sum = {sum}\");\n}",
+      "output": "verified sum = 5",
+      "caption": "Checking equality with assert_eq!"
+    },
+    "gotcha": "Both types must implement PartialEq and Debug so Rust can compare them and print their values on failure.",
+    "related": ["macro-assert-ne", "macro-assert"],
+    "keywords": ["assert_eq", "test", "equal", "unit test"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.assert_eq.html"
+  },
+  {
+    "id": "macro-assert-ne",
+    "name": "assert_ne!",
+    "signature": "macro_rules! assert_ne",
+    "module": "macros",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Asserts that two expressions are not equal using != and panics while printing both values if they are equal.",
+    "params": [
+      {
+        "name": "left",
+        "type": "T",
+        "description": "First expression to compare (must implement PartialEq and Debug)."
+      },
+      {
+        "name": "right",
+        "type": "U",
+        "description": "Second expression that must differ from left."
+      },
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional custom panic message format string and arguments."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Ensure two IDs are distinct.\n    let id_a = 101;\n    let id_b = 102;\n    assert_ne!(id_a, id_b);\n    println!(\"ids are distinct\");\n}",
+      "output": "ids are distinct",
+      "caption": "Checking inequality with assert_ne!"
+    },
+    "gotcha": "Like assert_eq!, both operands must implement PartialEq and Debug.",
+    "related": ["macro-assert-eq", "macro-assert"],
+    "keywords": ["assert_ne", "not equal", "test"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.assert_ne.html"
+  },
+  {
+    "id": "macro-debug-assert",
+    "name": "debug_assert!",
+    "signature": "macro_rules! debug_assert",
+    "module": "macros",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Asserts a boolean condition only when debug assertions are enabled, compiling away to nothing in release builds.",
+    "params": [
+      {
+        "name": "cond",
+        "type": "bool",
+        "description": "Boolean condition checked when debug_assertions are enabled."
+      },
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional custom panic message format string and arguments."
+      }
+    ],
+    "returns": "()",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check a sorted invariant only in debug builds.\n    let items = [1, 2, 3, 4];\n    debug_assert!(items.windows(2).all(|w| w[0] <= w[1]));\n    // Continue without runtime overhead in release mode.\n    println!(\"count = {}\", items.len());\n}",
+      "output": "count = 4",
+      "caption": "Zero-cost release invariant with debug_assert!"
+    },
+    "gotcha": "Never put side effects inside debug_assert! because the entire expression is skipped in release builds.",
+    "related": ["macro-assert"],
+    "keywords": ["debug", "assert", "invariant", "release"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.debug_assert.html"
+  },
+  {
+    "id": "macro-panic",
+    "name": "panic!",
+    "signature": "macro_rules! panic",
+    "module": "macros",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Immediately aborts the current thread with a formatted error message, unwinding the stack or terminating the process.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional format string literal and arguments describing why the panic occurred."
+      }
+    ],
+    "returns": "!",
+    "example": {
+      "lang": "rust",
+      "code": "fn divide(a: i32, b: i32) -> i32 {\n    // Abort if the caller passes a zero divisor.\n    if b == 0 { panic!(\"cannot divide {a} by zero\"); }\n    a / b\n}\nfn main() {\n    println!(\"{}\", divide(10, 2));\n}",
+      "output": "5",
+      "caption": "Failing fast on unrecoverable errors with panic!"
+    },
+    "gotcha": "Use panic! only for bugs or unrecoverable states; for expected runtime errors, return Result or Option instead.",
+    "related": ["macro-unreachable", "macro-todo", "macro-assert"],
+    "keywords": ["panic", "abort", "crash", "fatal"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.panic.html"
+  },
+  {
+    "id": "macro-todo",
+    "name": "todo!",
+    "signature": "macro_rules! todo",
+    "module": "macros",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Marks unfinished code with a placeholder that type-checks as any type and panics with 'not yet implemented' if executed.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional note describing what remains to be implemented."
+      }
+    ],
+    "returns": "!",
+    "example": {
+      "lang": "rust",
+      "code": "fn parse_header(_raw: &str) -> u32 {\n    // Leave a compiling stub while working on other parts.\n    todo!(\"implement header parsing\")\n}\nfn main() {\n    // Print a message without calling the stub yet.\n    println!(\"app compiled successfully\");\n}",
+      "output": "app compiled successfully",
+      "caption": "Stubbing out unfinished functions with todo!"
+    },
+    "gotcha": "todo! compiles cleanly in any return position because it returns the never type !, so remember to replace it before shipping.",
+    "related": ["macro-unimplemented", "macro-panic"],
+    "keywords": ["todo", "stub", "placeholder", "wip"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.todo.html"
+  },
+  {
+    "id": "macro-unimplemented",
+    "name": "unimplemented!",
+    "signature": "macro_rules! unimplemented",
+    "module": "macros",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Indicates a branch or trait method that is not implemented, panicking at runtime if reached while still satisfying the type checker.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional message explaining why this path is unimplemented."
+      }
+    ],
+    "returns": "!",
+    "example": {
+      "lang": "rust",
+      "code": "fn format_value(kind: &str) -> String {\n    // Handle the supported case and mark the rest unimplemented.\n    match kind {\n        \"text\" => String::from(\"ok\"),\n        _ => unimplemented!(\"unsupported kind: {kind}\"),\n    }\n}\nfn main() {\n    println!(\"{}\", format_value(\"text\"));\n}",
+      "output": "ok",
+      "caption": "Marking unsupported code paths with unimplemented!"
+    },
+    "gotcha": "Prefer todo! for work you plan to finish soon and unimplemented! for paths that intentionally remain unimplemented.",
+    "related": ["macro-todo", "macro-unreachable"],
+    "keywords": ["unimplemented", "stub", "panic"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.unimplemented.html"
+  },
+  {
+    "id": "macro-unreachable",
+    "name": "unreachable!",
+    "signature": "macro_rules! unreachable",
+    "module": "macros",
+    "category": "control",
+    "level": "intermediate",
+    "summary": "Documents a code path that should be logically impossible to reach and panics if execution ever arrives there.",
+    "params": [
+      {
+        "name": "fmt",
+        "type": "format_args",
+        "optional": true,
+        "description": "Optional message explaining why this branch should be unreachable."
+      }
+    ],
+    "returns": "!",
+    "example": {
+      "lang": "rust",
+      "code": "fn parity_label(n: u32) -> &'static str {\n    // Remainder modulo 2 can only be 0 or 1.\n    match n % 2 {\n        0 => \"even\",\n        1 => \"odd\",\n        _ => unreachable!(\"n % 2 is always 0 or 1\"),\n    }\n}\nfn main() {\n    println!(\"{}\", parity_label(7));\n}",
+      "output": "odd",
+      "caption": "Satisfying exhaustiveness for impossible branches"
+    },
+    "gotcha": "unreachable! still emits a panic check; it is safe, unlike std::hint::unreachable_unchecked which is unsafe.",
+    "related": ["macro-panic", "macro-unimplemented"],
+    "keywords": ["unreachable", "impossible", "match", "exhaustive"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.unreachable.html"
+  },
+  {
+    "id": "macro-matches",
+    "name": "matches!",
+    "signature": "macro_rules! matches",
+    "module": "macros",
+    "category": "control",
+    "level": "beginner",
+    "summary": "Tests whether an expression matches a given pattern and optional if-guard, returning true or false.",
+    "params": [
+      {
+        "name": "expression",
+        "type": "expr",
+        "description": "The value to test against the pattern."
+      },
+      {
+        "name": "pattern",
+        "type": "pat",
+        "description": "Pattern (and optional `if` guard) to match."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check if an Option holds an even number.\n    let val = Some(4);\n    let is_even = matches!(val, Some(n) if n % 2 == 0);\n    // Print the boolean result.\n    println!(\"{is_even}\");\n}",
+      "output": "true",
+      "caption": "Testing patterns concisely with matches!"
+    },
+    "gotcha": "matches! does not bind pattern variables outside the macro; use if let or let else when you need to extract inner values.",
+    "related": ["macro-assert"],
+    "keywords": ["matches", "pattern", "enum", "guard", "bool"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.matches.html"
+  },
+  {
+    "id": "macro-include-str",
+    "name": "include_str!",
+    "signature": "macro_rules! include_str",
+    "module": "macros",
+    "category": "files",
+    "level": "intermediate",
+    "summary": "Reads a UTF-8 text file at compile time and embeds its contents directly into the binary as a &'static str.",
+    "params": [
+      {
+        "name": "file",
+        "type": "&str",
+        "description": "String literal path to the UTF-8 file, relative to the current source file."
+      }
+    ],
+    "returns": "&'static str",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Embed Cargo.toml at compile time (relative to this file).\n    let manifest = include_str!(\"../Cargo.toml\");\n    // Print the first line of the embedded file.\n    let first_line = manifest.lines().next().unwrap_or(\"\");\n    println!(\"{first_line}\");\n}",
+      "output": "[package]",
+      "caption": "Embedding a text file at compile time"
+    },
+    "gotcha": "The path must be a string literal known at compile time, and the file must be valid UTF-8 (use include_bytes! for binary files).",
+    "related": ["macro-env"],
+    "keywords": ["embed", "compile time", "static", "file", "str"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.include_str.html"
+  },
+  {
+    "id": "macro-env",
+    "name": "env!",
+    "signature": "macro_rules! env",
+    "module": "macros",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Reads an environment variable at compile time and expands to its value as a &'static str, failing compilation if unset.",
+    "params": [
+      {
+        "name": "name",
+        "type": "&str",
+        "description": "String literal name of the compile-time environment variable."
+      },
+      {
+        "name": "msg",
+        "type": "&str",
+        "optional": true,
+        "description": "Optional custom compile-time error message if the variable is not set."
+      }
+    ],
+    "returns": "&'static str",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Read the package version set by Cargo at compile time.\n    let version = env!(\"CARGO_PKG_VERSION\");\n    // Print the embedded version string.\n    println!(\"v{version}\");\n}",
+      "output": "v0.1.0",
+      "caption": "Reading Cargo metadata at compile time"
+    },
+    "gotcha": "env! runs at compile time, not runtime; use std::env::var to read environment variables when the program runs.",
+    "related": ["macro-include-str", "macro-cfg"],
+    "keywords": ["env", "compile time", "cargo", "version"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.env.html"
+  },
+  {
+    "id": "macro-cfg",
+    "name": "cfg!",
+    "signature": "macro_rules! cfg",
+    "module": "macros",
+    "category": "core",
+    "level": "intermediate",
+    "summary": "Evaluates a compile-time configuration predicate (such as target OS or debug_assertions) to a boolean literal.",
+    "params": [
+      {
+        "name": "configuration",
+        "type": "meta",
+        "description": "Configuration predicate such as target_os = \"linux\" or debug_assertions."
+      }
+    ],
+    "returns": "bool",
+    "example": {
+      "lang": "rust",
+      "code": "fn main() {\n    // Check the target operating system at compile time.\n    let is_linux = cfg!(target_os = \"linux\");\n    // Print whether we are running on Linux.\n    println!(\"linux: {is_linux}\");\n}",
+      "output": "linux: true",
+      "caption": "Branching on platform configuration with cfg!"
+    },
+    "gotcha": "Unlike #[cfg(...)], cfg! still compiles both branches of an if statement; use #[cfg(...)] when code uses platform-only APIs.",
+    "related": ["macro-env", "macro-debug-assert"],
+    "keywords": ["cfg", "platform", "os", "conditional", "compile time"],
+    "docUrl": "https://doc.rust-lang.org/std/macro.cfg.html"
+  },
+  {
+    "id": "io-stdin-read-line",
+    "name": "stdin::read_line",
+    "signature": "pub fn read_line(&self, buf: &mut String) -> io::Result<usize>",
+    "module": "std::io",
+    "category": "io",
+    "level": "beginner",
+    "summary": "Reads a line of text from standard input and appends it to the provided String, returning the number of bytes read.",
+    "params": [
+      {
+        "name": "buf",
+        "type": "&mut String",
+        "description": "Mutable String buffer to which the input line (including newline) is appended."
+      }
+    ],
+    "returns": "io::Result<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io;\nfn main() {\n    // Allocate a String to hold the user's input.\n    let mut input = String::new();\n    // Read one line from stdin and trim the trailing newline.\n    io::stdin().read_line(&mut input).unwrap();\n    println!(\"You typed: {}\", input.trim());\n}",
+      "output": "You typed: hello",
+      "caption": "Reading a line from standard input"
+    },
+    "gotcha": "read_line appends to buf rather than replacing it, and keeps the trailing '\\n'; call buf.clear() in loops and .trim() before parsing.",
+    "related": ["bufread-lines", "str-trim", "str-parse"],
+    "keywords": ["stdin", "read_line", "input", "console"],
+    "docUrl": "https://doc.rust-lang.org/std/io/struct.Stdin.html#method.read_line"
+  },
+  {
+    "id": "io-bufread-lines",
+    "name": "BufRead::lines",
+    "signature": "fn lines(self) -> Lines<Self>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Consumes a buffered reader and returns an iterator over its lines as io::Result<String> values with line endings stripped.",
+    "params": [],
+    "returns": "Lines<Self>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{self, BufRead, Cursor};\nfn main() {\n    // Wrap an in-memory string in a Cursor (which implements BufRead).\n    let reader = Cursor::new(\"alpha\\nbeta\\ngamma\");\n    // Iterate over each line with trailing newlines removed.\n    for line in reader.lines() {\n        println!(\"{}\", line.unwrap());\n    }\n}",
+      "output": "alpha\nbeta\ngamma",
+      "caption": "Iterating line by line over a BufRead source"
+    },
+    "gotcha": "Unlike read_line, BufRead::lines strips '\\n' and '\\r\\n' and allocates a new String per line.",
+    "related": ["io-bufreader-new", "io-stdin-read-line"],
+    "keywords": ["lines", "bufread", "stream", "file", "iterator"],
+    "docUrl": "https://doc.rust-lang.org/std/io/trait.BufRead.html#method.lines"
+  },
+  {
+    "id": "io-read-to-string",
+    "name": "Read::read_to_string",
+    "signature": "fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Reads all bytes from a source until EOF, validates they are UTF-8, and appends them to a String buffer.",
+    "params": [
+      {
+        "name": "buf",
+        "type": "&mut String",
+        "description": "Mutable String buffer to append the decoded UTF-8 text into."
+      }
+    ],
+    "returns": "io::Result<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{Cursor, Read};\nfn main() {\n    // Create a reader over UTF-8 bytes.\n    let mut reader = Cursor::new(b\"hello rust\");\n    let mut text = String::new();\n    // Read all bytes into the String.\n    let bytes = reader.read_to_string(&mut text).unwrap();\n    println!(\"{bytes} bytes: {text}\");\n}",
+      "output": "10 bytes: hello rust",
+      "caption": "Reading an entire stream into a String"
+    },
+    "gotcha": "If the stream contains invalid UTF-8, read_to_string returns an InvalidData error and leaves buf unchanged.",
+    "related": ["io-read-to-end", "io-bufread-lines"],
+    "keywords": ["read_to_string", "utf8", "reader", "eof"],
+    "docUrl": "https://doc.rust-lang.org/std/io/trait.Read.html#method.read_to_string"
+  },
+  {
+    "id": "io-read-to-end",
+    "name": "Read::read_to_end",
+    "signature": "fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Reads all remaining bytes from a reader until EOF and appends them to a Vec<u8> byte buffer.",
+    "params": [
+      {
+        "name": "buf",
+        "type": "&mut Vec<u8>",
+        "description": "Mutable byte vector to append the read bytes into."
+      }
+    ],
+    "returns": "io::Result<usize>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{Cursor, Read};\nfn main() {\n    // Create a reader over raw binary bytes.\n    let mut reader = Cursor::new([10u8, 20, 30]);\n    let mut bytes = Vec::new();\n    // Read all bytes until EOF.\n    reader.read_to_end(&mut bytes).unwrap();\n    println!(\"{bytes:?}\");\n}",
+      "output": "[10, 20, 30]",
+      "caption": "Reading raw bytes until EOF"
+    },
+    "gotcha": "read_to_end loads the entire stream into memory at once, so avoid using it on unbounded streams.",
+    "related": ["io-read-to-string", "io-copy"],
+    "keywords": ["read_to_end", "bytes", "binary", "vec", "eof"],
+    "docUrl": "https://doc.rust-lang.org/std/io/trait.Read.html#method.read_to_end"
+  },
+  {
+    "id": "io-write-all",
+    "name": "Write::write_all",
+    "signature": "fn write_all(&mut self, buf: &[u8]) -> io::Result<()>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Repeatedly writes from a byte slice until the entire slice is written or an I/O error occurs.",
+    "params": [
+      {
+        "name": "buf",
+        "type": "&[u8]",
+        "description": "Byte slice containing all data to write."
+      }
+    ],
+    "returns": "io::Result<()>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::Write;\nfn main() {\n    // Use a Vec<u8> as an in-memory writer.\n    let mut out: Vec<u8> = Vec::new();\n    // Write every byte of the slice.\n    out.write_all(b\"hello\").unwrap();\n    println!(\"{}\", String::from_utf8_lossy(&out));\n}",
+      "output": "hello",
+      "caption": "Writing an entire byte slice reliably"
+    },
+    "gotcha": "Prefer write_all over Write::write, because write() is allowed to write only part of the buffer.",
+    "related": ["io-write-flush", "io-bufwriter-new"],
+    "keywords": ["write_all", "write", "bytes", "io"],
+    "docUrl": "https://doc.rust-lang.org/std/io/trait.Write.html#method.write_all"
+  },
+  {
+    "id": "io-write-flush",
+    "name": "Write::flush",
+    "signature": "fn flush(&mut self) -> io::Result<()>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Forces any buffered output bytes in a writer to be sent immediately to their underlying destination.",
+    "params": [],
+    "returns": "io::Result<()>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{BufWriter, Write};\nfn main() {\n    // Wrap a Vec<u8> in a BufWriter.\n    let mut writer = BufWriter::new(Vec::new());\n    writer.write_all(b\"flushed\").unwrap();\n    // Ensure buffered bytes are pushed to the inner Vec.\n    writer.flush().unwrap();\n    println!(\"{}\", writer.get_ref().len());\n}",
+      "output": "7",
+      "caption": "Flushing a buffered writer"
+    },
+    "gotcha": "BufWriter flushes on drop, but any error during drop is silently ignored; call flush() explicitly to catch write errors.",
+    "related": ["io-write-all", "io-bufwriter-new", "macro-print"],
+    "keywords": ["flush", "buffer", "stdout", "writer"],
+    "docUrl": "https://doc.rust-lang.org/std/io/trait.Write.html#method.flush"
+  },
+  {
+    "id": "io-bufreader-new",
+    "name": "BufReader::new",
+    "signature": "pub fn new(inner: R) -> BufReader<R>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Wraps a reader in an in-memory buffer to reduce system calls when performing many small reads.",
+    "params": [
+      {
+        "name": "inner",
+        "type": "R",
+        "description": "Underlying reader implementing Read to wrap with buffering."
+      }
+    ],
+    "returns": "BufReader<R>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{BufRead, BufReader, Cursor};\nfn main() {\n    // Wrap a byte source in a BufReader.\n    let reader = BufReader::new(Cursor::new(b\"one\\ntwo\"));\n    // Count lines using BufRead::lines.\n    let count = reader.lines().count();\n    println!(\"lines: {count}\");\n}",
+      "output": "lines: 2",
+      "caption": "Wrapping a reader with BufReader::new"
+    },
+    "gotcha": "BufReader is unnecessary around types that are already in memory like Cursor<&[u8]>, but essential around File or TcpStream.",
+    "related": ["io-bufread-lines", "io-bufwriter-new"],
+    "keywords": ["bufreader", "buffer", "file", "performance"],
+    "docUrl": "https://doc.rust-lang.org/std/io/struct.BufReader.html#method.new"
+  },
+  {
+    "id": "io-bufwriter-new",
+    "name": "BufWriter::new",
+    "signature": "pub fn new(inner: W) -> BufWriter<W>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Wraps a writer in an in-memory buffer so many small writes are batched into fewer, larger system calls.",
+    "params": [
+      {
+        "name": "inner",
+        "type": "W",
+        "description": "Underlying writer implementing Write to wrap with buffering."
+      }
+    ],
+    "returns": "BufWriter<W>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{BufWriter, Write};\nfn main() {\n    // Wrap a Vec<u8> in a BufWriter.\n    let mut writer = BufWriter::new(Vec::new());\n    // Batch multiple small writes.\n    writer.write_all(b\"hi \").unwrap();\n    writer.write_all(b\"there\").unwrap();\n    writer.flush().unwrap();\n    println!(\"{}\", String::from_utf8_lossy(writer.get_ref()));\n}",
+      "output": "hi there",
+      "caption": "Batching writes with BufWriter::new"
+    },
+    "gotcha": "Always call flush() or into_inner() before finishing so write errors are not lost when BufWriter drops.",
+    "related": ["io-write-flush", "io-bufreader-new"],
+    "keywords": ["bufwriter", "buffer", "write", "performance"],
+    "docUrl": "https://doc.rust-lang.org/std/io/struct.BufWriter.html#method.new"
+  },
+  {
+    "id": "io-copy",
+    "name": "io::copy",
+    "signature": "pub fn copy<R: Read + ?Sized, W: Write + ?Sized>(reader: &mut R, writer: &mut W) -> io::Result<u64>",
+    "module": "std::io",
+    "category": "io",
+    "level": "intermediate",
+    "summary": "Streams all bytes from a reader into a writer using an internal buffer, returning the total number of bytes copied.",
+    "params": [
+      {
+        "name": "reader",
+        "type": "&mut R",
+        "description": "Source implementing Read to copy bytes from."
+      },
+      {
+        "name": "writer",
+        "type": "&mut W",
+        "description": "Destination implementing Write to copy bytes into."
+      }
+    ],
+    "returns": "io::Result<u64>",
+    "example": {
+      "lang": "rust",
+      "code": "use std::io::{self, Cursor};\nfn main() {\n    // Prepare a source reader and a destination Vec<u8>.\n    let mut src = Cursor::new(b\"stream data\");\n    let mut dst = Vec::new();\n    // Copy all bytes from src to dst.\n    let n = io::copy(&mut src, &mut dst).unwrap();\n    println!(\"copied {n} bytes\");\n}",
+      "output": "copied 11 bytes",
+      "caption": "Streaming bytes from reader to writer with io::copy"
+    },
+    "gotcha": "io::copy does not flush the writer when finished, so flush a BufWriter manually afterward if needed.",
+    "related": ["io-read-to-end", "io-write-all"],
+    "keywords": ["copy", "stream", "pipe", "reader", "writer"],
+    "docUrl": "https://doc.rust-lang.org/std/io/fn.copy.html"
+  }
+]

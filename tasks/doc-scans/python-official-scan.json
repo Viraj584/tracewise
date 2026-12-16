@@ -1,0 +1,1759 @@
+{
+  "python_version": "3.14.10",
+  "builtins_count": 71,
+  "type_methods_counts": {
+    "str": 47,
+    "list": 11,
+    "dict": 11,
+    "set": 17,
+    "tuple": 2,
+    "bytes": 42,
+    "int": 7,
+    "float": 6
+  },
+  "stdlib_count": 204,
+  "builtins": {
+    "abs": {
+      "sig": "(x, /)",
+      "doc": "Return the absolute value of the argument."
+    },
+    "aiter": {
+      "sig": "(async_iterable, /)",
+      "doc": "Return an AsyncIterator for an AsyncIterable object."
+    },
+    "all": {
+      "sig": "(iterable, /)",
+      "doc": "Return True if bool(x) is True for all values x in the iterable."
+    },
+    "anext": {
+      "sig": "(...)",
+      "doc": "Return the next item from the async iterator."
+    },
+    "any": {
+      "sig": "(iterable, /)",
+      "doc": "Return True if bool(x) is True for any x in the iterable."
+    },
+    "ascii": {
+      "sig": "(obj, /)",
+      "doc": "Return an ASCII-only representation of an object."
+    },
+    "bin": {
+      "sig": "(number, /)",
+      "doc": "Return the binary representation of an integer."
+    },
+    "bool": {
+      "sig": "(object=False, /)",
+      "doc": "Returns True when the argument is true, False otherwise."
+    },
+    "breakpoint": {
+      "sig": "(*args, **kws)",
+      "doc": "Call sys.breakpointhook(*args, **kws).  sys.breakpointhook() must accept"
+    },
+    "bytearray": {
+      "sig": "(...)",
+      "doc": "bytearray(iterable_of_ints) -> bytearray"
+    },
+    "bytes": {
+      "sig": "(...)",
+      "doc": "bytes(iterable_of_ints) -> bytes"
+    },
+    "callable": {
+      "sig": "(obj, /)",
+      "doc": "Return whether the object is callable (i.e., some kind of function)."
+    },
+    "chr": {
+      "sig": "(i, /)",
+      "doc": "Return a Unicode string of one character with ordinal i; 0 <= i <= 0x10ffff."
+    },
+    "classmethod": {
+      "sig": "(function, /)",
+      "doc": "Convert a function to be a class method."
+    },
+    "compile": {
+      "sig": "(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, _feature_version=-1)",
+      "doc": "Compile source into a code object that can be executed by exec() or eval()."
+    },
+    "complex": {
+      "sig": "(real=0, imag=0)",
+      "doc": "Create a complex number from a string or numbers."
+    },
+    "delattr": {
+      "sig": "(obj, name, /)",
+      "doc": "Deletes the named attribute from the given object."
+    },
+    "dict": {
+      "sig": "(...)",
+      "doc": "dict() -> new empty dictionary"
+    },
+    "dir": {
+      "sig": "(...)",
+      "doc": "dir([object]) -> list of strings"
+    },
+    "divmod": {
+      "sig": "(x, y, /)",
+      "doc": "Return the tuple (x//y, x%y).  Invariant: div*y + mod == x."
+    },
+    "enumerate": {
+      "sig": "(iterable, start=0)",
+      "doc": "Return an enumerate object."
+    },
+    "eval": {
+      "sig": "(source, /, globals=None, locals=None)",
+      "doc": "Evaluate the given source in the context of globals and locals."
+    },
+    "exec": {
+      "sig": "(source, /, globals=None, locals=None, *, closure=None)",
+      "doc": "Execute the given source in the context of globals and locals."
+    },
+    "exit": {
+      "sig": "(code=None)",
+      "doc": ""
+    },
+    "filter": {
+      "sig": "(function, iterable, /)",
+      "doc": "Return an iterator yielding those items of iterable for which"
+    },
+    "float": {
+      "sig": "(x=0, /)",
+      "doc": "Convert a string or number to a floating-point number, if possible."
+    },
+    "format": {
+      "sig": "(value, format_spec='', /)",
+      "doc": "Return type(value).__format__(value, format_spec)"
+    },
+    "frozenset": {
+      "sig": "(iterable=(), /)",
+      "doc": "Build an immutable unordered collection of unique elements."
+    },
+    "getattr": {
+      "sig": "(...)",
+      "doc": "getattr(object, name[, default]) -> value"
+    },
+    "globals": {
+      "sig": "()",
+      "doc": "Return the dictionary containing the current scope's global variables."
+    },
+    "hasattr": {
+      "sig": "(obj, name, /)",
+      "doc": "Return whether the object has an attribute with the given name."
+    },
+    "hash": {
+      "sig": "(obj, /)",
+      "doc": "Return the integer hash value for the given object."
+    },
+    "help": {
+      "sig": "(*args, **kwds)",
+      "doc": "Define the builtin 'help'."
+    },
+    "hex": {
+      "sig": "(number, /)",
+      "doc": "Return the hexadecimal representation of an integer."
+    },
+    "id": {
+      "sig": "(obj, /)",
+      "doc": "Return the identity of an object."
+    },
+    "input": {
+      "sig": "(prompt='', /)",
+      "doc": "Read a string from standard input.  The trailing newline is stripped."
+    },
+    "int": {
+      "sig": "(...)",
+      "doc": "int([x]) -> integer"
+    },
+    "isinstance": {
+      "sig": "(obj, class_or_tuple, /)",
+      "doc": "Return whether an object is an instance of a class or of a subclass thereof."
+    },
+    "issubclass": {
+      "sig": "(cls, class_or_tuple, /)",
+      "doc": "Return whether 'cls' is derived from another class or is the same class."
+    },
+    "iter": {
+      "sig": "(...)",
+      "doc": "iter(iterable) -> iterator"
+    },
+    "len": {
+      "sig": "(obj, /)",
+      "doc": "Return the number of items in a container."
+    },
+    "list": {
+      "sig": "(iterable=(), /)",
+      "doc": "Built-in mutable sequence."
+    },
+    "locals": {
+      "sig": "()",
+      "doc": "Return a dictionary containing the current scope's local variables."
+    },
+    "map": {
+      "sig": "(function, iterable, /, *iterables, strict=False)",
+      "doc": "Make an iterator that computes the function using arguments from"
+    },
+    "max": {
+      "sig": "(...)",
+      "doc": "max(iterable, *[, default=obj, key=func]) -> value"
+    },
+    "memoryview": {
+      "sig": "(object)",
+      "doc": "Create a new memoryview object which references the given object."
+    },
+    "min": {
+      "sig": "(...)",
+      "doc": "min(iterable, *[, default=obj, key=func]) -> value"
+    },
+    "next": {
+      "sig": "(...)",
+      "doc": "next(iterator[, default])"
+    },
+    "object": {
+      "sig": "()",
+      "doc": "The base class of the class hierarchy."
+    },
+    "oct": {
+      "sig": "(number, /)",
+      "doc": "Return the octal representation of an integer."
+    },
+    "open": {
+      "sig": "(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)",
+      "doc": "Open file and return a stream.  Raise OSError upon failure."
+    },
+    "ord": {
+      "sig": "(character, /)",
+      "doc": "Return the ordinal value of a character."
+    },
+    "pow": {
+      "sig": "(base, exp, mod=None)",
+      "doc": "Equivalent to base**exp with 2 arguments or base**exp % mod with 3 arguments"
+    },
+    "print": {
+      "sig": "(*args, sep=' ', end='\\n', file=None, flush=False)",
+      "doc": "Prints the values to a stream, or to sys.stdout by default."
+    },
+    "property": {
+      "sig": "(fget=None, fset=None, fdel=None, doc=None)",
+      "doc": "Property attribute."
+    },
+    "range": {
+      "sig": "(...)",
+      "doc": "range(stop) -> range object"
+    },
+    "repr": {
+      "sig": "(obj, /)",
+      "doc": "Return the canonical string representation of the object."
+    },
+    "reversed": {
+      "sig": "(sequence, /)",
+      "doc": "Return a reverse iterator over the values of the given sequence."
+    },
+    "round": {
+      "sig": "(number, ndigits=None)",
+      "doc": "Round a number to a given precision in decimal digits."
+    },
+    "set": {
+      "sig": "(iterable=(), /)",
+      "doc": "Build an unordered collection of unique elements."
+    },
+    "setattr": {
+      "sig": "(obj, name, value, /)",
+      "doc": "Sets the named attribute on the given object to the specified value."
+    },
+    "slice": {
+      "sig": "(...)",
+      "doc": "slice(stop)"
+    },
+    "sorted": {
+      "sig": "(iterable, /, *, key=None, reverse=False)",
+      "doc": "Return a new list containing all items from the iterable in ascending order."
+    },
+    "staticmethod": {
+      "sig": "(function, /)",
+      "doc": "Convert a function to be a static method."
+    },
+    "str": {
+      "sig": "(...)",
+      "doc": "str(object='') -> str"
+    },
+    "sum": {
+      "sig": "(iterable, /, start=0)",
+      "doc": "Return the sum of a 'start' value (default: 0) plus an iterable of numbers"
+    },
+    "super": {
+      "sig": "(...)",
+      "doc": "super() -> same as super(__class__, <first argument>)"
+    },
+    "tuple": {
+      "sig": "(iterable=(), /)",
+      "doc": "Built-in immutable sequence."
+    },
+    "type": {
+      "sig": "(...)",
+      "doc": "type(object) -> the object's type"
+    },
+    "vars": {
+      "sig": "(...)",
+      "doc": "vars([object]) -> dictionary"
+    },
+    "zip": {
+      "sig": "(*iterables, strict=False)",
+      "doc": "The zip object yields n-length tuples, where n is the number of"
+    }
+  },
+  "type_methods": {
+    "str": {
+      "capitalize": {
+        "sig": "(self, /)",
+        "doc": "Return a capitalized version of the string."
+      },
+      "casefold": {
+        "sig": "(self, /)",
+        "doc": "Return a version of the string suitable for caseless comparisons."
+      },
+      "center": {
+        "sig": "(self, width, fillchar=' ', /)",
+        "doc": "Return a centered string of length width."
+      },
+      "count": {
+        "sig": "(...)",
+        "doc": "Return the number of non-overlapping occurrences of substring sub in string S[start:end]."
+      },
+      "encode": {
+        "sig": "(self, /, encoding='utf-8', errors='strict')",
+        "doc": "Encode the string using the codec registered for encoding."
+      },
+      "endswith": {
+        "sig": "(...)",
+        "doc": "Return True if the string ends with the specified suffix, False otherwise."
+      },
+      "expandtabs": {
+        "sig": "(self, /, tabsize=8)",
+        "doc": "Return a copy where all tab characters are expanded using spaces."
+      },
+      "find": {
+        "sig": "(...)",
+        "doc": "Return the lowest index in S where substring sub is found, such that sub is contained within S[start:end]."
+      },
+      "format": {
+        "sig": "(self, /, *args, **kwargs)",
+        "doc": "Return a formatted version of the string, using substitutions from args and kwargs."
+      },
+      "format_map": {
+        "sig": "(self, mapping, /)",
+        "doc": "Return a formatted version of the string, using substitutions from mapping."
+      },
+      "index": {
+        "sig": "(...)",
+        "doc": "Return the lowest index in S where substring sub is found, such that sub is contained within S[start:end]."
+      },
+      "isalnum": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is an alpha-numeric string, False otherwise."
+      },
+      "isalpha": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is an alphabetic string, False otherwise."
+      },
+      "isascii": {
+        "sig": "(self, /)",
+        "doc": "Return True if all characters in the string are ASCII, False otherwise."
+      },
+      "isdecimal": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a decimal string, False otherwise."
+      },
+      "isdigit": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a digit string, False otherwise."
+      },
+      "isidentifier": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a valid Python identifier, False otherwise."
+      },
+      "islower": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a lowercase string, False otherwise."
+      },
+      "isnumeric": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a numeric string, False otherwise."
+      },
+      "isprintable": {
+        "sig": "(self, /)",
+        "doc": "Return True if all characters in the string are printable, False otherwise."
+      },
+      "isspace": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a whitespace string, False otherwise."
+      },
+      "istitle": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is a title-cased string, False otherwise."
+      },
+      "isupper": {
+        "sig": "(self, /)",
+        "doc": "Return True if the string is an uppercase string, False otherwise."
+      },
+      "join": {
+        "sig": "(self, iterable, /)",
+        "doc": "Concatenate any number of strings."
+      },
+      "ljust": {
+        "sig": "(self, width, fillchar=' ', /)",
+        "doc": "Return a left-justified string of length width."
+      },
+      "lower": {
+        "sig": "(self, /)",
+        "doc": "Return a copy of the string converted to lowercase."
+      },
+      "lstrip": {
+        "sig": "(self, chars=None, /)",
+        "doc": "Return a copy of the string with leading whitespace removed."
+      },
+      "maketrans": {
+        "sig": "(...)",
+        "doc": "Return a translation table usable for str.translate()."
+      },
+      "partition": {
+        "sig": "(self, sep, /)",
+        "doc": "Partition the string into three parts using the given separator."
+      },
+      "removeprefix": {
+        "sig": "(self, prefix, /)",
+        "doc": "Return a str with the given prefix string removed if present."
+      },
+      "removesuffix": {
+        "sig": "(self, suffix, /)",
+        "doc": "Return a str with the given suffix string removed if present."
+      },
+      "replace": {
+        "sig": "(self, old, new, /, count=-1)",
+        "doc": "Return a copy with all occurrences of substring old replaced by new."
+      },
+      "rfind": {
+        "sig": "(...)",
+        "doc": "Return the highest index in S where substring sub is found, such that sub is contained within S[start:end]."
+      },
+      "rindex": {
+        "sig": "(...)",
+        "doc": "Return the highest index in S where substring sub is found, such that sub is contained within S[start:end]."
+      },
+      "rjust": {
+        "sig": "(self, width, fillchar=' ', /)",
+        "doc": "Return a right-justified string of length width."
+      },
+      "rpartition": {
+        "sig": "(self, sep, /)",
+        "doc": "Partition the string into three parts using the given separator."
+      },
+      "rsplit": {
+        "sig": "(self, /, sep=None, maxsplit=-1)",
+        "doc": "Return a list of the substrings in the string, using sep as the separator string."
+      },
+      "rstrip": {
+        "sig": "(self, chars=None, /)",
+        "doc": "Return a copy of the string with trailing whitespace removed."
+      },
+      "split": {
+        "sig": "(self, /, sep=None, maxsplit=-1)",
+        "doc": "Return a list of the substrings in the string, using sep as the separator string."
+      },
+      "splitlines": {
+        "sig": "(self, /, keepends=False)",
+        "doc": "Return a list of the lines in the string, breaking at line boundaries."
+      },
+      "startswith": {
+        "sig": "(...)",
+        "doc": "Return True if the string starts with the specified prefix, False otherwise."
+      },
+      "strip": {
+        "sig": "(self, chars=None, /)",
+        "doc": "Return a copy of the string with leading and trailing whitespace removed."
+      },
+      "swapcase": {
+        "sig": "(self, /)",
+        "doc": "Convert uppercase characters to lowercase and lowercase characters to uppercase."
+      },
+      "title": {
+        "sig": "(self, /)",
+        "doc": "Return a version of the string where each word is titlecased."
+      },
+      "translate": {
+        "sig": "(self, table, /)",
+        "doc": "Replace each character in the string using the given translation table."
+      },
+      "upper": {
+        "sig": "(self, /)",
+        "doc": "Return a copy of the string converted to uppercase."
+      },
+      "zfill": {
+        "sig": "(self, width, /)",
+        "doc": "Pad a numeric string with zeros on the left, to fill a field of the given width."
+      }
+    },
+    "list": {
+      "append": {
+        "sig": "(self, object, /)",
+        "doc": "Append object to the end of the list."
+      },
+      "clear": {
+        "sig": "(self, /)",
+        "doc": "Remove all items from list."
+      },
+      "copy": {
+        "sig": "(self, /)",
+        "doc": "Return a shallow copy of the list."
+      },
+      "count": {
+        "sig": "(self, value, /)",
+        "doc": "Return number of occurrences of value."
+      },
+      "extend": {
+        "sig": "(self, iterable, /)",
+        "doc": "Extend list by appending elements from the iterable."
+      },
+      "index": {
+        "sig": "(self, value, start=0, stop=9223372036854775807, /)",
+        "doc": "Return first index of value."
+      },
+      "insert": {
+        "sig": "(self, index, object, /)",
+        "doc": "Insert object before index."
+      },
+      "pop": {
+        "sig": "(self, index=-1, /)",
+        "doc": "Remove and return item at index (default last)."
+      },
+      "remove": {
+        "sig": "(self, value, /)",
+        "doc": "Remove first occurrence of value."
+      },
+      "reverse": {
+        "sig": "(self, /)",
+        "doc": "Reverse *IN PLACE*."
+      },
+      "sort": {
+        "sig": "(self, /, *, key=None, reverse=False)",
+        "doc": "Sort the list in ascending order and return None."
+      }
+    },
+    "dict": {
+      "clear": {
+        "sig": "(self, /)",
+        "doc": "Remove all items from the dict."
+      },
+      "copy": {
+        "sig": "(self, /)",
+        "doc": "Return a shallow copy of the dict."
+      },
+      "fromkeys": {
+        "sig": "(iterable, value=None, /)",
+        "doc": "Create a new dictionary with keys from iterable and values set to value."
+      },
+      "get": {
+        "sig": "(self, key, default=None, /)",
+        "doc": "Return the value for key if key is in the dictionary, else default."
+      },
+      "items": {
+        "sig": "(self, /)",
+        "doc": "Return a set-like object providing a view on the dict's items."
+      },
+      "keys": {
+        "sig": "(self, /)",
+        "doc": "Return a set-like object providing a view on the dict's keys."
+      },
+      "pop": {
+        "sig": "(...)",
+        "doc": "D.pop(k[,d]) -> v, remove specified key and return the corresponding value."
+      },
+      "popitem": {
+        "sig": "(self, /)",
+        "doc": "Remove and return a (key, value) pair as a 2-tuple."
+      },
+      "setdefault": {
+        "sig": "(self, key, default=None, /)",
+        "doc": "Insert key with a value of default if key is not in the dictionary."
+      },
+      "update": {
+        "sig": "(...)",
+        "doc": "D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F."
+      },
+      "values": {
+        "sig": "(self, /)",
+        "doc": "Return an object providing a view on the dict's values."
+      }
+    },
+    "set": {
+      "add": {
+        "sig": "(self, object, /)",
+        "doc": "Add an element to a set."
+      },
+      "clear": {
+        "sig": "(self, /)",
+        "doc": "Remove all elements from this set."
+      },
+      "copy": {
+        "sig": "(self, /)",
+        "doc": "Return a shallow copy of a set."
+      },
+      "difference": {
+        "sig": "(self, /, *others)",
+        "doc": "Return a new set with elements in the set that are not in the others."
+      },
+      "difference_update": {
+        "sig": "(self, /, *others)",
+        "doc": "Update the set, removing elements found in others."
+      },
+      "discard": {
+        "sig": "(self, object, /)",
+        "doc": "Remove an element from a set if it is a member."
+      },
+      "intersection": {
+        "sig": "(self, /, *others)",
+        "doc": "Return a new set with elements common to the set and all others."
+      },
+      "intersection_update": {
+        "sig": "(self, /, *others)",
+        "doc": "Update the set, keeping only elements found in it and all others."
+      },
+      "isdisjoint": {
+        "sig": "(self, other, /)",
+        "doc": "Return True if two sets have a null intersection."
+      },
+      "issubset": {
+        "sig": "(self, other, /)",
+        "doc": "Report whether another set contains this set."
+      },
+      "issuperset": {
+        "sig": "(self, other, /)",
+        "doc": "Report whether this set contains another set."
+      },
+      "pop": {
+        "sig": "(self, /)",
+        "doc": "Remove and return an arbitrary set element."
+      },
+      "remove": {
+        "sig": "(self, object, /)",
+        "doc": "Remove an element from a set; it must be a member."
+      },
+      "symmetric_difference": {
+        "sig": "(self, other, /)",
+        "doc": "Return a new set with elements in either the set or other but not both."
+      },
+      "symmetric_difference_update": {
+        "sig": "(self, other, /)",
+        "doc": "Update the set, keeping only elements found in either set, but not in both."
+      },
+      "union": {
+        "sig": "(self, /, *others)",
+        "doc": "Return a new set with elements from the set and all others."
+      },
+      "update": {
+        "sig": "(self, /, *others)",
+        "doc": "Update the set, adding elements from all others."
+      }
+    },
+    "tuple": {
+      "count": {
+        "sig": "(self, value, /)",
+        "doc": "Return number of occurrences of value."
+      },
+      "index": {
+        "sig": "(self, value, start=0, stop=9223372036854775807, /)",
+        "doc": "Return first index of value."
+      }
+    },
+    "bytes": {
+      "capitalize": {
+        "sig": "(self, /)",
+        "doc": "B.capitalize() -> copy of B"
+      },
+      "center": {
+        "sig": "(self, width, fillchar=b' ', /)",
+        "doc": "Return a centered string of length width."
+      },
+      "count": {
+        "sig": "(...)",
+        "doc": "Return the number of non-overlapping occurrences of subsection 'sub' in bytes B[start:end]."
+      },
+      "decode": {
+        "sig": "(self, /, encoding='utf-8', errors='strict')",
+        "doc": "Decode the bytes using the codec registered for encoding."
+      },
+      "endswith": {
+        "sig": "(...)",
+        "doc": "Return True if the bytes ends with the specified suffix, False otherwise."
+      },
+      "expandtabs": {
+        "sig": "(self, /, tabsize=8)",
+        "doc": "Return a copy where all tab characters are expanded using spaces."
+      },
+      "find": {
+        "sig": "(...)",
+        "doc": "Return the lowest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end]."
+      },
+      "fromhex": {
+        "sig": "(string, /)",
+        "doc": "Create a bytes object from a string of hexadecimal numbers."
+      },
+      "hex": {
+        "sig": "(...)",
+        "doc": "Create a string of hexadecimal numbers from a bytes object."
+      },
+      "index": {
+        "sig": "(...)",
+        "doc": "Return the lowest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end]."
+      },
+      "isalnum": {
+        "sig": "(self, /)",
+        "doc": "B.isalnum() -> bool"
+      },
+      "isalpha": {
+        "sig": "(self, /)",
+        "doc": "B.isalpha() -> bool"
+      },
+      "isascii": {
+        "sig": "(self, /)",
+        "doc": "B.isascii() -> bool"
+      },
+      "isdigit": {
+        "sig": "(self, /)",
+        "doc": "B.isdigit() -> bool"
+      },
+      "islower": {
+        "sig": "(self, /)",
+        "doc": "B.islower() -> bool"
+      },
+      "isspace": {
+        "sig": "(self, /)",
+        "doc": "B.isspace() -> bool"
+      },
+      "istitle": {
+        "sig": "(self, /)",
+        "doc": "B.istitle() -> bool"
+      },
+      "isupper": {
+        "sig": "(self, /)",
+        "doc": "B.isupper() -> bool"
+      },
+      "join": {
+        "sig": "(self, iterable_of_bytes, /)",
+        "doc": "Concatenate any number of bytes objects."
+      },
+      "ljust": {
+        "sig": "(self, width, fillchar=b' ', /)",
+        "doc": "Return a left-justified string of length width."
+      },
+      "lower": {
+        "sig": "(self, /)",
+        "doc": "B.lower() -> copy of B"
+      },
+      "lstrip": {
+        "sig": "(self, bytes=None, /)",
+        "doc": "Strip leading bytes contained in the argument."
+      },
+      "maketrans": {
+        "sig": "(frm, to, /)",
+        "doc": "Return a translation table usable for the bytes or bytearray translate method."
+      },
+      "partition": {
+        "sig": "(self, sep, /)",
+        "doc": "Partition the bytes into three parts using the given separator."
+      },
+      "removeprefix": {
+        "sig": "(self, prefix, /)",
+        "doc": "Return a bytes object with the given prefix string removed if present."
+      },
+      "removesuffix": {
+        "sig": "(self, suffix, /)",
+        "doc": "Return a bytes object with the given suffix string removed if present."
+      },
+      "replace": {
+        "sig": "(self, old, new, count=-1, /)",
+        "doc": "Return a copy with all occurrences of substring old replaced by new."
+      },
+      "rfind": {
+        "sig": "(...)",
+        "doc": "Return the highest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end]."
+      },
+      "rindex": {
+        "sig": "(...)",
+        "doc": "Return the highest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end]."
+      },
+      "rjust": {
+        "sig": "(self, width, fillchar=b' ', /)",
+        "doc": "Return a right-justified string of length width."
+      },
+      "rpartition": {
+        "sig": "(self, sep, /)",
+        "doc": "Partition the bytes into three parts using the given separator."
+      },
+      "rsplit": {
+        "sig": "(self, /, sep=None, maxsplit=-1)",
+        "doc": "Return a list of the sections in the bytes, using sep as the delimiter."
+      },
+      "rstrip": {
+        "sig": "(self, bytes=None, /)",
+        "doc": "Strip trailing bytes contained in the argument."
+      },
+      "split": {
+        "sig": "(self, /, sep=None, maxsplit=-1)",
+        "doc": "Return a list of the sections in the bytes, using sep as the delimiter."
+      },
+      "splitlines": {
+        "sig": "(self, /, keepends=False)",
+        "doc": "Return a list of the lines in the bytes, breaking at line boundaries."
+      },
+      "startswith": {
+        "sig": "(...)",
+        "doc": "Return True if the bytes starts with the specified prefix, False otherwise."
+      },
+      "strip": {
+        "sig": "(self, bytes=None, /)",
+        "doc": "Strip leading and trailing bytes contained in the argument."
+      },
+      "swapcase": {
+        "sig": "(self, /)",
+        "doc": "B.swapcase() -> copy of B"
+      },
+      "title": {
+        "sig": "(self, /)",
+        "doc": "B.title() -> copy of B"
+      },
+      "translate": {
+        "sig": "(self, table, /, delete=b'')",
+        "doc": "Return a copy with each character mapped by the given translation table."
+      },
+      "upper": {
+        "sig": "(self, /)",
+        "doc": "B.upper() -> copy of B"
+      },
+      "zfill": {
+        "sig": "(self, width, /)",
+        "doc": "Pad a numeric string with zeros on the left, to fill a field of the given width."
+      }
+    },
+    "int": {
+      "as_integer_ratio": {
+        "sig": "(self, /)",
+        "doc": "Return a pair of integers, whose ratio is equal to the original int."
+      },
+      "bit_count": {
+        "sig": "(self, /)",
+        "doc": "Number of ones in the binary representation of the absolute value of self."
+      },
+      "bit_length": {
+        "sig": "(self, /)",
+        "doc": "Number of bits necessary to represent self in binary."
+      },
+      "conjugate": {
+        "sig": "(self, /)",
+        "doc": "Returns self, the complex conjugate of any int."
+      },
+      "from_bytes": {
+        "sig": "(bytes, byteorder='big', *, signed=False)",
+        "doc": "Return the integer represented by the given array of bytes."
+      },
+      "is_integer": {
+        "sig": "(self, /)",
+        "doc": "Returns True. Exists for duck type compatibility with float.is_integer."
+      },
+      "to_bytes": {
+        "sig": "(self, /, length=1, byteorder='big', *, signed=False)",
+        "doc": "Return an array of bytes representing an integer."
+      }
+    },
+    "float": {
+      "as_integer_ratio": {
+        "sig": "(self, /)",
+        "doc": "Return a pair of integers, whose ratio is exactly equal to the original float."
+      },
+      "conjugate": {
+        "sig": "(self, /)",
+        "doc": "Return self, the complex conjugate of any float."
+      },
+      "from_number": {
+        "sig": "(number, /)",
+        "doc": "Convert real number to a floating-point number."
+      },
+      "fromhex": {
+        "sig": "(string, /)",
+        "doc": "Create a floating-point number from a hexadecimal string."
+      },
+      "hex": {
+        "sig": "(self, /)",
+        "doc": "Return a hexadecimal representation of a floating-point number."
+      },
+      "is_integer": {
+        "sig": "(self, /)",
+        "doc": "Return True if the float is an integer."
+      }
+    }
+  },
+  "stdlib": {
+    "math": {
+      "sqrt": {
+        "sig": "(x, /)",
+        "doc": "Return the square root of x."
+      },
+      "pow": {
+        "sig": "(x, y, /)",
+        "doc": "Return x**y (x to the power of y)."
+      },
+      "fabs": {
+        "sig": "(x, /)",
+        "doc": "Return the absolute value of the float x."
+      },
+      "floor": {
+        "sig": "(x, /)",
+        "doc": "Return the floor of x as an Integral."
+      },
+      "ceil": {
+        "sig": "(x, /)",
+        "doc": "Return the ceiling of x as an Integral."
+      },
+      "trunc": {
+        "sig": "(x, /)",
+        "doc": "Truncates the Real x to the nearest Integral toward 0."
+      },
+      "isclose": {
+        "sig": "(a, b, *, rel_tol=1e-09, abs_tol=0.0)",
+        "doc": "Determine whether two floating-point numbers are close in value."
+      },
+      "gcd": {
+        "sig": "(*integers)",
+        "doc": "Greatest Common Divisor."
+      },
+      "lcm": {
+        "sig": "(*integers)",
+        "doc": "Least Common Multiple."
+      },
+      "factorial": {
+        "sig": "(n, /)",
+        "doc": "Find n!."
+      },
+      "comb": {
+        "sig": "(n, k, /)",
+        "doc": "Number of ways to choose k items from n items without repetition and without order."
+      },
+      "perm": {
+        "sig": "(n, k=None, /)",
+        "doc": "Number of ways to choose k items from n items without repetition and with order."
+      },
+      "log": {
+        "sig": "(...)",
+        "doc": "log(x, [base=math.e])"
+      },
+      "log2": {
+        "sig": "(x, /)",
+        "doc": "Return the base 2 logarithm of x."
+      },
+      "log10": {
+        "sig": "(x, /)",
+        "doc": "Return the base 10 logarithm of x."
+      },
+      "exp": {
+        "sig": "(x, /)",
+        "doc": "Return e raised to the power of x."
+      },
+      "sin": {
+        "sig": "(x, /)",
+        "doc": "Return the sine of x (measured in radians)."
+      },
+      "cos": {
+        "sig": "(x, /)",
+        "doc": "Return the cosine of x (measured in radians)."
+      },
+      "tan": {
+        "sig": "(x, /)",
+        "doc": "Return the tangent of x (measured in radians)."
+      },
+      "radians": {
+        "sig": "(x, /)",
+        "doc": "Convert angle x from degrees to radians."
+      },
+      "degrees": {
+        "sig": "(x, /)",
+        "doc": "Convert angle x from radians to degrees."
+      },
+      "hypot": {
+        "sig": "(*coordinates)",
+        "doc": "Multidimensional Euclidean distance from the origin to a point."
+      },
+      "dist": {
+        "sig": "(p, q, /)",
+        "doc": "Return the Euclidean distance between two points p and q."
+      },
+      "fsum": {
+        "sig": "(seq, /)",
+        "doc": "Return an accurate floating-point sum of values in the iterable seq."
+      },
+      "prod": {
+        "sig": "(iterable, /, *, start=1)",
+        "doc": "Calculate the product of all the elements in the input iterable."
+      },
+      "isnan": {
+        "sig": "(x, /)",
+        "doc": "Return True if x is a NaN (not a number), and False otherwise."
+      },
+      "isinf": {
+        "sig": "(x, /)",
+        "doc": "Return True if x is a positive or negative infinity, and False otherwise."
+      },
+      "isfinite": {
+        "sig": "(x, /)",
+        "doc": "Return True if x is neither an infinity nor a NaN, and False otherwise."
+      }
+    },
+    "random": {
+      "random": {
+        "sig": "()",
+        "doc": "random() -> x in the interval [0, 1)."
+      },
+      "randint": {
+        "sig": "(a, b)",
+        "doc": "Return random integer in range [a, b], including both end points."
+      },
+      "randrange": {
+        "sig": "(start, stop=None, step=1)",
+        "doc": "Choose a random item from range(stop) or range(start, stop[, step])."
+      },
+      "uniform": {
+        "sig": "(a, b)",
+        "doc": "Get a random number in the range [a, b) or [a, b] depending on rounding."
+      },
+      "choice": {
+        "sig": "(seq)",
+        "doc": "Choose a random element from a non-empty sequence."
+      },
+      "choices": {
+        "sig": "(population, weights=None, *, cum_weights=None, k=1)",
+        "doc": "Return a k sized list of population elements chosen with replacement."
+      },
+      "sample": {
+        "sig": "(population, k, *, counts=None)",
+        "doc": "Chooses k unique random elements from a population sequence."
+      },
+      "shuffle": {
+        "sig": "(x)",
+        "doc": "Shuffle list x in place, and return None."
+      },
+      "seed": {
+        "sig": "(a=None, version=2)",
+        "doc": "Initialize internal state from a seed."
+      },
+      "gauss": {
+        "sig": "(mu=0.0, sigma=1.0)",
+        "doc": "Gaussian distribution."
+      }
+    },
+    "os": {
+      "getcwd": {
+        "sig": "()",
+        "doc": "Return a unicode string representing the current working directory."
+      },
+      "chdir": {
+        "sig": "(path)",
+        "doc": "Change the current working directory to the specified path."
+      },
+      "listdir": {
+        "sig": "(path=None)",
+        "doc": "Return a list containing the names of the files in the directory."
+      },
+      "mkdir": {
+        "sig": "(path, mode=511, *, dir_fd=None)",
+        "doc": "Create a directory."
+      },
+      "makedirs": {
+        "sig": "(name, mode=511, exist_ok=False)",
+        "doc": "makedirs(name [, mode=0o777][, exist_ok=False])"
+      },
+      "remove": {
+        "sig": "(path, *, dir_fd=None)",
+        "doc": "Remove a file (same as unlink())."
+      },
+      "rmdir": {
+        "sig": "(path, *, dir_fd=None)",
+        "doc": "Remove a directory."
+      },
+      "rename": {
+        "sig": "(src, dst, *, src_dir_fd=None, dst_dir_fd=None)",
+        "doc": "Rename a file or directory."
+      },
+      "getenv": {
+        "sig": "(key, default=None)",
+        "doc": "Get an environment variable, return None if it doesn't exist."
+      },
+      "environ": {
+        "sig": "(...)",
+        "doc": ""
+      },
+      "walk": {
+        "sig": "(top, topdown=True, onerror=None, followlinks=False)",
+        "doc": "Directory tree generator."
+      },
+      "scandir": {
+        "sig": "(path=None)",
+        "doc": "Return an iterator of DirEntry objects for given path."
+      },
+      "system": {
+        "sig": "(command)",
+        "doc": "Execute the command in a subshell."
+      },
+      "cpu_count": {
+        "sig": "()",
+        "doc": "Return the number of logical CPUs in the system."
+      }
+    },
+    "os.path": {
+      "join": {
+        "sig": "(a, *p)",
+        "doc": "Join two or more pathname components, inserting '/' as needed."
+      },
+      "exists": {
+        "sig": "(path)",
+        "doc": "Test whether a path exists.  Returns False for broken symbolic links"
+      },
+      "isfile": {
+        "sig": "(path)",
+        "doc": "Test whether a path is a regular file"
+      },
+      "isdir": {
+        "sig": "(s)",
+        "doc": "Return true if the pathname refers to an existing directory."
+      },
+      "basename": {
+        "sig": "(p)",
+        "doc": "Returns the final component of a pathname"
+      },
+      "dirname": {
+        "sig": "(p)",
+        "doc": "Returns the directory component of a pathname"
+      },
+      "split": {
+        "sig": "(p)",
+        "doc": "Split a pathname.  Returns tuple \"(head, tail)\" where \"tail\" is"
+      },
+      "splitext": {
+        "sig": "(p)",
+        "doc": "Split the extension from a pathname."
+      },
+      "abspath": {
+        "sig": "(path)",
+        "doc": "Return an absolute path."
+      },
+      "realpath": {
+        "sig": "(filename, *, strict=False)",
+        "doc": "Return the canonical path of the specified filename, eliminating any"
+      },
+      "getsize": {
+        "sig": "(filename)",
+        "doc": "Return the size of a file, reported by os.stat()."
+      }
+    },
+    "pathlib.Path": {
+      "cwd": {
+        "sig": "()",
+        "doc": "Return a new path pointing to the current working directory."
+      },
+      "home": {
+        "sig": "()",
+        "doc": "Return a new path pointing to expanduser('~')."
+      },
+      "exists": {
+        "sig": "(self, *, follow_symlinks=True)",
+        "doc": "Whether this path exists."
+      },
+      "is_file": {
+        "sig": "(self, *, follow_symlinks=True)",
+        "doc": "Whether this path is a regular file (also True for symlinks pointing"
+      },
+      "is_dir": {
+        "sig": "(self, *, follow_symlinks=True)",
+        "doc": "Whether this path is a directory."
+      },
+      "read_text": {
+        "sig": "(self, encoding=None, errors=None, newline=None)",
+        "doc": "Open the file in text mode, read it, and close the file."
+      },
+      "write_text": {
+        "sig": "(self, data, encoding=None, errors=None, newline=None)",
+        "doc": "Open the file in text mode, write to it, and close the file."
+      },
+      "read_bytes": {
+        "sig": "(self)",
+        "doc": "Open the file in bytes mode, read it, and close the file."
+      },
+      "write_bytes": {
+        "sig": "(self, data)",
+        "doc": "Open the file in bytes mode, write to it, and close the file."
+      },
+      "mkdir": {
+        "sig": "(self, mode=511, parents=False, exist_ok=False)",
+        "doc": "Create a new directory at this given path."
+      },
+      "unlink": {
+        "sig": "(self, missing_ok=False)",
+        "doc": "Remove this file or link."
+      },
+      "rename": {
+        "sig": "(self, target)",
+        "doc": "Rename this path to the target path."
+      },
+      "glob": {
+        "sig": "(self, pattern, *, case_sensitive=None, recurse_symlinks=False)",
+        "doc": "Iterate over this subtree and yield all existing files (of any"
+      },
+      "rglob": {
+        "sig": "(self, pattern, *, case_sensitive=None, recurse_symlinks=False)",
+        "doc": "Recursively yield all existing files (of any kind, including"
+      },
+      "iterdir": {
+        "sig": "(self)",
+        "doc": "Yield path objects of the directory contents."
+      },
+      "resolve": {
+        "sig": "(self, strict=False)",
+        "doc": "Make the path absolute, resolving all symlinks on the way and also"
+      },
+      "with_suffix": {
+        "sig": "(self, suffix)",
+        "doc": "Return a new path with the file suffix changed.  If the path"
+      },
+      "with_name": {
+        "sig": "(self, name)",
+        "doc": "Return a new path with the file name changed."
+      }
+    },
+    "json": {
+      "loads": {
+        "sig": "(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+        "doc": "Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance"
+      },
+      "dumps": {
+        "sig": "(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+        "doc": "Serialize ``obj`` to a JSON formatted ``str``."
+      },
+      "load": {
+        "sig": "(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)",
+        "doc": "Deserialize ``fp`` (a ``.read()``-supporting file-like object containing"
+      },
+      "dump": {
+        "sig": "(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)",
+        "doc": "Serialize ``obj`` as a JSON formatted stream to ``fp`` (a"
+      }
+    },
+    "re": {
+      "search": {
+        "sig": "(pattern, string, flags=0)",
+        "doc": "Scan through string looking for a match to the pattern, returning"
+      },
+      "match": {
+        "sig": "(pattern, string, flags=0)",
+        "doc": "Try to apply the pattern at the start of the string, returning"
+      },
+      "fullmatch": {
+        "sig": "(pattern, string, flags=0)",
+        "doc": "Try to apply the pattern to all of the string, returning"
+      },
+      "findall": {
+        "sig": "(pattern, string, flags=0)",
+        "doc": "Return a list of all non-overlapping matches in the string."
+      },
+      "finditer": {
+        "sig": "(pattern, string, flags=0)",
+        "doc": "Return an iterator over all non-overlapping matches in the"
+      },
+      "sub": {
+        "sig": "(pattern, repl, string, count=0, flags=0)",
+        "doc": "Return the string obtained by replacing the leftmost"
+      },
+      "subn": {
+        "sig": "(pattern, repl, string, count=0, flags=0)",
+        "doc": "Return a 2-tuple containing (new_string, number)."
+      },
+      "split": {
+        "sig": "(pattern, string, maxsplit=0, flags=0)",
+        "doc": "Split the source string by the occurrences of the pattern,"
+      },
+      "compile": {
+        "sig": "(pattern, flags=0)",
+        "doc": "Compile a regular expression pattern, returning a Pattern object."
+      },
+      "escape": {
+        "sig": "(pattern)",
+        "doc": "Escape special characters in a string."
+      }
+    },
+    "collections": {
+      "Counter": {
+        "sig": "(iterable=None, /, **kwds)",
+        "doc": "Dict subclass for counting hashable items.  Sometimes called a bag"
+      },
+      "defaultdict": {
+        "sig": "(...)",
+        "doc": "defaultdict(default_factory=None, /, [...]) --> dict with default factory"
+      },
+      "deque": {
+        "sig": "(...)",
+        "doc": "A list-like sequence optimized for data accesses near its endpoints."
+      },
+      "namedtuple": {
+        "sig": "(typename, field_names, *, rename=False, defaults=None, module=None)",
+        "doc": "Returns a new subclass of tuple with named fields."
+      },
+      "OrderedDict": {
+        "sig": "(...)",
+        "doc": "Dictionary that remembers insertion order"
+      },
+      "ChainMap": {
+        "sig": "(*maps)",
+        "doc": "A ChainMap groups multiple dicts (or other mappings) together"
+      }
+    },
+    "itertools": {
+      "chain": {
+        "sig": "(*iterables)",
+        "doc": "Return a chain object whose .__next__() method returns elements from the"
+      },
+      "islice": {
+        "sig": "(...)",
+        "doc": "islice(iterable, stop) --> islice object"
+      },
+      "cycle": {
+        "sig": "(iterable, /)",
+        "doc": "Return elements from the iterable until it is exhausted. Then repeat the sequence indefinitely."
+      },
+      "repeat": {
+        "sig": "(...)",
+        "doc": "repeat(object [,times]) -> create an iterator which returns the object"
+      },
+      "count": {
+        "sig": "(start=0, step=1)",
+        "doc": "Return a count object whose .__next__() method returns consecutive values."
+      },
+      "accumulate": {
+        "sig": "(iterable, func=None, *, initial=None)",
+        "doc": "Return series of accumulated sums (or other binary function results)."
+      },
+      "groupby": {
+        "sig": "(iterable, key=None)",
+        "doc": "make an iterator that returns consecutive keys and groups from the iterable"
+      },
+      "product": {
+        "sig": "(*iterables, repeat=1)",
+        "doc": "Cartesian product of input iterables.  Equivalent to nested for-loops."
+      },
+      "permutations": {
+        "sig": "(iterable, r=None)",
+        "doc": "Return successive r-length permutations of elements in the iterable."
+      },
+      "combinations": {
+        "sig": "(iterable, r)",
+        "doc": "Return successive r-length combinations of elements in the iterable."
+      },
+      "combinations_with_replacement": {
+        "sig": "(iterable, r)",
+        "doc": "Return successive r-length combinations of elements in the iterable allowing individual elements to have successive repeats."
+      },
+      "zip_longest": {
+        "sig": "(*iterables, fillvalue=None)",
+        "doc": "Return a zip_longest object whose .__next__() method returns a tuple where"
+      },
+      "batched": {
+        "sig": "(iterable, n, *, strict=False)",
+        "doc": "Batch data into tuples of length n. The last batch may be shorter than n."
+      },
+      "pairwise": {
+        "sig": "(iterable, /)",
+        "doc": "Return an iterator of overlapping pairs taken from the input iterator."
+      },
+      "compress": {
+        "sig": "(data, selectors)",
+        "doc": "Return data elements corresponding to true selector elements."
+      },
+      "dropwhile": {
+        "sig": "(predicate, iterable, /)",
+        "doc": "Drop items from the iterable while predicate(item) is true."
+      },
+      "takewhile": {
+        "sig": "(predicate, iterable, /)",
+        "doc": "Return successive entries from an iterable as long as the predicate evaluates to true for each entry."
+      },
+      "filterfalse": {
+        "sig": "(function, iterable, /)",
+        "doc": "Return those items of iterable for which function(item) is false."
+      },
+      "starmap": {
+        "sig": "(function, iterable, /)",
+        "doc": "Return an iterator whose values are returned from the function evaluated with an argument tuple taken from the given sequence."
+      }
+    },
+    "functools": {
+      "reduce": {
+        "sig": "(...)",
+        "doc": "Apply a function of two arguments cumulatively to the items of an iterable, from left to right."
+      },
+      "partial": {
+        "sig": "(func, /, *args, **keywords)",
+        "doc": "Create a new function with partial application of the given arguments"
+      },
+      "lru_cache": {
+        "sig": "(maxsize=128, typed=False)",
+        "doc": "Least-recently-used cache decorator."
+      },
+      "cache": {
+        "sig": "(user_function, /)",
+        "doc": "Simple lightweight unbounded cache.  Sometimes called \"memoize\"."
+      },
+      "wraps": {
+        "sig": "(wrapped, assigned=('__module__', '__name__', '__qualname__', '__doc__', '__annotate__', '__type_params__'), updated=('__dict__',))",
+        "doc": "Decorator factory to apply update_wrapper() to a wrapper function"
+      },
+      "cmp_to_key": {
+        "sig": "(mycmp)",
+        "doc": "Convert a cmp= function into a key= function."
+      },
+      "singledispatch": {
+        "sig": "(func)",
+        "doc": "Single-dispatch generic function decorator."
+      },
+      "total_ordering": {
+        "sig": "(cls)",
+        "doc": "Class decorator that fills in missing ordering methods"
+      }
+    },
+    "datetime": {
+      "now": {
+        "sig": "(tz=None)",
+        "doc": "Returns new datetime object representing current time local to tz."
+      },
+      "utcnow": {
+        "sig": "()",
+        "doc": "Return a new datetime representing UTC day and time."
+      },
+      "today": {
+        "sig": "()",
+        "doc": "Current date or datetime:  same as self.__class__.fromtimestamp(time.time())."
+      },
+      "fromtimestamp": {
+        "sig": "(...)",
+        "doc": "timestamp[, tz] -> tz's local time from POSIX timestamp."
+      },
+      "strptime": {
+        "sig": "(...)",
+        "doc": "string, format -> new datetime parsed from a string (like time.strptime())."
+      },
+      "strftime": {
+        "sig": "(...)",
+        "doc": "format -> strftime() style string."
+      },
+      "isoformat": {
+        "sig": "(...)",
+        "doc": "[sep] -> string in ISO 8601 format, YYYY-MM-DDT[HH[:MM[:SS[.mmm[uuu]]]]][+HH:MM]."
+      },
+      "fromisoformat": {
+        "sig": "(object, /)",
+        "doc": "string -> datetime from a string in most ISO 8601 formats"
+      },
+      "replace": {
+        "sig": "(...)",
+        "doc": "Return datetime with new specified fields."
+      }
+    },
+    "time": {
+      "time": {
+        "sig": "()",
+        "doc": "time() -> floating-point number"
+      },
+      "perf_counter": {
+        "sig": "()",
+        "doc": "perf_counter() -> float"
+      },
+      "monotonic": {
+        "sig": "()",
+        "doc": "monotonic() -> float"
+      },
+      "sleep": {
+        "sig": "(object, /)",
+        "doc": "sleep(seconds)"
+      },
+      "strftime": {
+        "sig": "(...)",
+        "doc": "strftime(format[, time_tuple]) -> string"
+      },
+      "localtime": {
+        "sig": "(...)",
+        "doc": "localtime([seconds]) -> (tm_year,tm_mon,tm_mday,tm_hour,tm_min,"
+      },
+      "gmtime": {
+        "sig": "(...)",
+        "doc": "gmtime([seconds]) -> (tm_year, tm_mon, tm_mday, tm_hour, tm_min,"
+      }
+    },
+    "statistics": {
+      "mean": {
+        "sig": "(data)",
+        "doc": "Return the sample arithmetic mean of data."
+      },
+      "median": {
+        "sig": "(data)",
+        "doc": "Return the median (middle value) of numeric data."
+      },
+      "mode": {
+        "sig": "(data)",
+        "doc": "Return the most common data point from discrete or nominal data."
+      },
+      "multimode": {
+        "sig": "(data)",
+        "doc": "Return a list of the most frequently occurring values."
+      },
+      "stdev": {
+        "sig": "(data, xbar=None)",
+        "doc": "Return the square root of the sample variance."
+      },
+      "pstdev": {
+        "sig": "(data, mu=None)",
+        "doc": "Return the square root of the population variance."
+      },
+      "variance": {
+        "sig": "(data, xbar=None)",
+        "doc": "Return the sample variance of data."
+      },
+      "quantiles": {
+        "sig": "(data, *, n=4, method='exclusive')",
+        "doc": "Divide *data* into *n* continuous intervals with equal probability."
+      }
+    },
+    "heapq": {
+      "heappush": {
+        "sig": "(heap, item, /)",
+        "doc": "Push item onto heap, maintaining the heap invariant."
+      },
+      "heappop": {
+        "sig": "(heap, /)",
+        "doc": "Pop the smallest item off the heap, maintaining the heap invariant."
+      },
+      "heapify": {
+        "sig": "(heap, /)",
+        "doc": "Transform list into a heap, in-place, in O(len(heap)) time."
+      },
+      "heappushpop": {
+        "sig": "(heap, item, /)",
+        "doc": "Push item on the heap, then pop and return the smallest item from the heap."
+      },
+      "heapreplace": {
+        "sig": "(heap, item, /)",
+        "doc": "Pop and return the current smallest value, and add the new item."
+      },
+      "nlargest": {
+        "sig": "(n, iterable, key=None)",
+        "doc": "Find the n largest elements in a dataset."
+      },
+      "nsmallest": {
+        "sig": "(n, iterable, key=None)",
+        "doc": "Find the n smallest elements in a dataset."
+      },
+      "merge": {
+        "sig": "(*iterables, key=None, reverse=False)",
+        "doc": "Merge multiple sorted inputs into a single sorted output."
+      }
+    },
+    "bisect": {
+      "bisect_left": {
+        "sig": "(a, x, lo=0, hi=None, *, key=None)",
+        "doc": "Return the index where to insert item x in list a, assuming a is sorted."
+      },
+      "bisect_right": {
+        "sig": "(a, x, lo=0, hi=None, *, key=None)",
+        "doc": "Return the index where to insert item x in list a, assuming a is sorted."
+      },
+      "insort_left": {
+        "sig": "(a, x, lo=0, hi=None, *, key=None)",
+        "doc": "Insert item x in list a, and keep it sorted assuming a is sorted."
+      },
+      "insort_right": {
+        "sig": "(a, x, lo=0, hi=None, *, key=None)",
+        "doc": "Insert item x in list a, and keep it sorted assuming a is sorted."
+      }
+    },
+    "copy": {
+      "copy": {
+        "sig": "(x)",
+        "doc": "Shallow copy operation on arbitrary Python objects."
+      },
+      "deepcopy": {
+        "sig": "(x, memo=None, _nil=[])",
+        "doc": "Deep copy operation on arbitrary Python objects."
+      }
+    },
+    "csv": {
+      "reader": {
+        "sig": "(iterable, /, dialect='excel', **fmtparams)",
+        "doc": "Return a reader object that will process lines from the given iterable."
+      },
+      "writer": {
+        "sig": "(fileobj, /, dialect='excel', **fmtparams)",
+        "doc": "Return a writer object that will write user data on the given file object."
+      },
+      "DictReader": {
+        "sig": "(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)",
+        "doc": ""
+      },
+      "DictWriter": {
+        "sig": "(f, fieldnames, restval='', extrasaction='raise', dialect='excel', *args, **kwds)",
+        "doc": ""
+      }
+    },
+    "subprocess": {
+      "run": {
+        "sig": "(*popenargs, input=None, capture_output=False, timeout=None, check=False, **kwargs)",
+        "doc": "Run command with arguments and return a CompletedProcess instance."
+      },
+      "Popen": {
+        "sig": "(args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, user=None, group=None, extra_groups=None, encoding=None, errors=None, text=None, umask=-1, pipesize=-1, process_group=None)",
+        "doc": "Execute a child program in a new process."
+      },
+      "check_output": {
+        "sig": "(*popenargs, timeout=None, **kwargs)",
+        "doc": "Run command with arguments and return its output."
+      }
+    },
+    "shutil": {
+      "copy2": {
+        "sig": "(src, dst, *, follow_symlinks=True)",
+        "doc": "Copy data and metadata. Return the file's destination."
+      },
+      "copytree": {
+        "sig": "(src, dst, symlinks=False, ignore=None, copy_function=<function copy2 at 0x7f9ff97d47d0>, ignore_dangling_symlinks=False, dirs_exist_ok=False)",
+        "doc": "Recursively copy a directory tree and return the destination directory."
+      },
+      "move": {
+        "sig": "(src, dst, copy_function=<function copy2 at 0x7f9ff97d47d0>)",
+        "doc": "Recursively move a file or directory to another location. This is"
+      },
+      "rmtree": {
+        "sig": "(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None, _onexc_kwargs=False)",
+        "doc": "Recursively delete a directory tree."
+      },
+      "which": {
+        "sig": "(cmd, mode=1, path=None)",
+        "doc": "Given a command, mode, and a PATH string, return the path which"
+      },
+      "make_archive": {
+        "sig": "(base_name, format, root_dir=None, base_dir=None, verbose=0, dry_run=0, owner=None, group=None, logger=None)",
+        "doc": "Create an archive file (eg. zip or tar)."
+      }
+    },
+    "glob": {
+      "glob": {
+        "sig": "(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)",
+        "doc": "Return a list of paths matching a `pathname` pattern."
+      },
+      "iglob": {
+        "sig": "(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)",
+        "doc": "Return an iterator which yields the paths matching a `pathname` pattern."
+      }
+    },
+    "hashlib": {
+      "sha256": {
+        "sig": "(data=b'', *, usedforsecurity=True, string=None)",
+        "doc": "Returns a sha256 hash object; optionally initialized with a string"
+      },
+      "md5": {
+        "sig": "(data=b'', *, usedforsecurity=True, string=None)",
+        "doc": "Returns a md5 hash object; optionally initialized with a string"
+      },
+      "sha512": {
+        "sig": "(data=b'', *, usedforsecurity=True, string=None)",
+        "doc": "Returns a sha512 hash object; optionally initialized with a string"
+      },
+      "pbkdf2_hmac": {
+        "sig": "(hash_name, password, salt, iterations, dklen=None)",
+        "doc": "Password based key derivation function 2 (PKCS #5 v2.0) with HMAC as pseudorandom function."
+      }
+    },
+    "urllib.parse": {
+      "urlparse": {
+        "sig": "(url, scheme='', allow_fragments=True)",
+        "doc": "Parse a URL into 6 components:"
+      },
+      "urljoin": {
+        "sig": "(base, url, allow_fragments=True)",
+        "doc": "Join a base URL and a possibly relative URL to form an absolute"
+      },
+      "urlencode": {
+        "sig": "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=<function quote_plus at 0x7f9ff8c49a60>)",
+        "doc": "Encode a dict or sequence of two-element tuples into a URL query string."
+      },
+      "parse_qs": {
+        "sig": "(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&')",
+        "doc": "Parse a query given as a string argument."
+      },
+      "quote": {
+        "sig": "(string, safe='/', encoding=None, errors=None)",
+        "doc": "quote('abc def') -> 'abc%20def'"
+      },
+      "unquote": {
+        "sig": "(string, encoding='utf-8', errors='replace')",
+        "doc": "Replace %xx escapes by their single-character equivalent. The optional"
+      }
+    },
+    "asyncio": {
+      "run": {
+        "sig": "(main, *, debug=None, loop_factory=None)",
+        "doc": "Execute the coroutine and return the result."
+      },
+      "gather": {
+        "sig": "(*coros_or_futures, return_exceptions=False)",
+        "doc": "Return a future aggregating results from the given coroutines/futures."
+      },
+      "create_task": {
+        "sig": "(coro, **kwargs)",
+        "doc": "Schedule the execution of a coroutine object in a spawn task."
+      },
+      "sleep": {
+        "sig": "(delay, result=None)",
+        "doc": "Coroutine that completes after a given time (in seconds)."
+      },
+      "wait_for": {
+        "sig": "(fut, timeout)",
+        "doc": "Wait for the single Future or coroutine to complete, with timeout."
+      },
+      "to_thread": {
+        "sig": "(func, /, *args, **kwargs)",
+        "doc": "Asynchronously run function *func* in a separate thread."
+      }
+    },
+    "dataclasses": {
+      "dataclass": {
+        "sig": "(cls=None, /, *, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)",
+        "doc": "Add dunder methods based on the fields defined in the class."
+      },
+      "field": {
+        "sig": "(*, default=<dataclasses._MISSING_TYPE object at 0x7f9ff8c6e3c0>, default_factory=<dataclasses._MISSING_TYPE object at 0x7f9ff8c6e3c0>, init=True, repr=True, hash=None, compare=True, metadata=None, kw_only=<dataclasses._MISSING_TYPE object at 0x7f9ff8c6e3c0>, doc=None)",
+        "doc": "Return an object to identify dataclass fields."
+      },
+      "asdict": {
+        "sig": "(obj, *, dict_factory=<class 'dict'>)",
+        "doc": "Return the fields of a dataclass instance as a new dictionary mapping"
+      },
+      "astuple": {
+        "sig": "(obj, *, tuple_factory=<class 'tuple'>)",
+        "doc": "Return the fields of a dataclass instance as a new tuple of field values."
+      },
+      "replace": {
+        "sig": "(obj, /, **changes)",
+        "doc": "Return a new object replacing specified fields with new values."
+      }
+    },
+    "sys": {
+      "exit": {
+        "sig": "(status=None, /)",
+        "doc": "Exit the interpreter by raising SystemExit(status)."
+      },
+      "getsizeof": {
+        "sig": "(...)",
+        "doc": "getsizeof(object [, default]) -> int"
+      }
+    }
+  }
+}

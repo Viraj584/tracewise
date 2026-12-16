@@ -1,0 +1,336 @@
+{
+  "langId": "nim",
+  "langName": "Nim",
+  "shikiLang": "nim",
+  "officialDocsName": "Nim Standard Library",
+  "officialDocsUrl": "https://nim-lang.org/docs/lib.html",
+  "beginnerNote": "Save an example as demo.nim and run nim c -r demo.nim. let gives a value a name, while var lets you change it later. Calling label.strip() passes label as the first argument to strip.",
+  "walkthrough": {
+    "title": "Total a row of readings",
+    "subtitle": "Split a line wherever a comma appears, then turn each field into a number before adding it to the total.",
+    "code": "import std/strutils\n\n# The instrument exports one row with spaces around some fields.\nlet row = \"12, 7, 4\"\nvar total = 0\n# Trim each field before reading its decimal value.\nfor field in row.split(','):\n  total += parseInt(field.strip())\n# Print the sum with a label.\necho \"Total: \", total",
+    "output": "Total: 23",
+    "fnIds": [
+      "split",
+      "strip",
+      "parse-int",
+      "echo"
+    ]
+  },
+  "functions": [
+    {
+      "id": "echo",
+      "name": "echo",
+      "signature": "echo(x1, x2, ...)",
+      "module": "system",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes its arguments together on a line and advances to the next line.",
+      "returns": "No value (writes one line of output).",
+      "example": {
+        "lang": "nim",
+        "code": "# Keep the count as an integer.\nlet pages = 3\n# Include a space in the label to separate it from the count.\necho \"Pages: \", pages",
+        "output": "Pages: 3"
+      },
+      "gotcha": "echo adds a newline but leaves spacing between arguments up to you.",
+      "related": [
+        "len"
+      ],
+      "docUrl": "https://nim-lang.org/docs/system.html"
+    },
+    {
+      "id": "strip",
+      "name": "strip",
+      "signature": "strip(s)",
+      "module": "std/strutils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from the two ends of a string while preserving spaces inside it.",
+      "returns": "A string with the selected padding removed.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/strutils\n\n# Keep the space between the two words.\nlet label = \"  spare wire  \"\n# Brackets reveal where the trimmed label begins and ends.\necho \"[\", label.strip(), \"]\"",
+        "output": "[spare wire]"
+      },
+      "related": [
+        "split",
+        "replace"
+      ],
+      "docUrl": "https://nim-lang.org/docs/strutils.html"
+    },
+    {
+      "id": "split",
+      "name": "split",
+      "signature": "split(s, sep)",
+      "module": "std/strutils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Breaks text into fields each time it encounters the chosen separator.",
+      "params": [
+        {
+          "name": "sep",
+          "description": "The separator character, such as '/' or ','."
+        }
+      ],
+      "returns": "A seq[string] when collected, or individual strings in a for loop.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/strutils\n\n# A slash separates the shelf from the bin.\nlet parts = \"north/blue\".split('/')\n# Select the second field using its zero-based index.\necho parts[1]",
+        "output": "blue"
+      },
+      "related": [
+        "join",
+        "strip"
+      ],
+      "docUrl": "https://nim-lang.org/docs/strutils.html"
+    },
+    {
+      "id": "join",
+      "name": "join",
+      "signature": "join(a, sep)",
+      "module": "std/strutils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Builds a single string by placing the same separator between adjacent pieces.",
+      "returns": "A new string containing all the pieces in order.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/strutils\n\n# Store the three parts of a label in order.\nlet parts = @[\"A\", \"12\", \"blue\"]\n# Insert a dash only between neighboring parts.\necho parts.join(\"-\")",
+        "output": "A-12-blue"
+      },
+      "related": [
+        "split"
+      ],
+      "docUrl": "https://nim-lang.org/docs/strutils.html"
+    },
+    {
+      "id": "to-lower-ascii",
+      "name": "toLowerAscii",
+      "signature": "toLowerAscii(s)",
+      "module": "std/strutils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts uppercase ASCII letters in text to their lowercase forms.",
+      "returns": "A string with ASCII capitals converted to lowercase.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/strutils\n\n# Use a label with letters, punctuation and a digit.\nlet label = \"PORT-A2\"\n# Normalize the letters for a text lookup.\necho label.toLowerAscii()",
+        "output": "port-a2"
+      },
+      "gotcha": "Characters outside ASCII retain their original spelling.",
+      "related": [
+        "replace"
+      ],
+      "docUrl": "https://nim-lang.org/docs/strutils.html"
+    },
+    {
+      "id": "replace",
+      "name": "replace",
+      "signature": "replace(s, sub, by)",
+      "module": "std/strutils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Builds a copy of the text with each occurrence of a substring replaced.",
+      "returns": "A string containing the substitutions.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/strutils\n\n# A part label uses spaces between words.\nlet label = \"red test lead\"\n# Replace each space with a dash for a file name.\necho label.replace(\" \", \"-\")",
+        "output": "red-test-lead"
+      },
+      "related": [
+        "join",
+        "to-lower-ascii"
+      ],
+      "docUrl": "https://nim-lang.org/docs/strutils.html"
+    },
+    {
+      "id": "parse-int",
+      "name": "parseInt",
+      "signature": "parseInt(s)",
+      "module": "std/strutils",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reads a signed decimal integer from text so it can participate in arithmetic.",
+      "returns": "An int, or a ValueError if the text cannot be read as an int.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/strutils\n\n# Read the quantity from a text label.\nlet quantity = parseInt(\"24\")\n# Reserve four pieces and show the remaining count.\necho quantity - 4",
+        "output": "20"
+      },
+      "gotcha": "Strip surrounding whitespace before parsing a padded field.",
+      "related": [
+        "strip",
+        "echo"
+      ],
+      "docUrl": "https://nim-lang.org/docs/strutils.html"
+    },
+    {
+      "id": "len",
+      "name": "len",
+      "signature": "len(x)",
+      "module": "system",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts the elements in a sequence, or the bytes in a Nim string.",
+      "returns": "An integer length, including zero for an empty sequence.",
+      "example": {
+        "lang": "nim",
+        "code": "# Collect the readings in measurement order.\nlet readings = @[14, 16, 13]\n# Count the readings without looking at their values.\necho readings.len",
+        "output": "3"
+      },
+      "related": [
+        "add",
+        "pop"
+      ],
+      "docUrl": "https://nim-lang.org/docs/system.html"
+    },
+    {
+      "id": "add",
+      "name": "add",
+      "signature": "add(x, y)",
+      "module": "system",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends an element to a mutable sequence and grows its length by one.",
+      "returns": "No value (updates the sequence in place).",
+      "example": {
+        "lang": "nim",
+        "code": "# Use var so another reading can be added.\nvar readings = @[10, 12]\n# Append the newest reading, then display the last element.\nreadings.add(15)\necho readings[^1]",
+        "output": "15"
+      },
+      "gotcha": "In a sequence subscript, ^1 means the last position.",
+      "related": [
+        "pop",
+        "len"
+      ],
+      "docUrl": "https://nim-lang.org/docs/system.html"
+    },
+    {
+      "id": "pop",
+      "name": "pop",
+      "signature": "pop(s)",
+      "module": "system",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes the last element of a mutable sequence and hands it back to the caller.",
+      "returns": "The element removed from the end of the sequence.",
+      "example": {
+        "lang": "nim",
+        "code": "# The last item packed will be the first unpacked.\nvar kit = @[\"base\", \"cover\"]\n# Keep the removed item so it can be reported.\nlet removed = kit.pop()\necho \"Removed \", removed, \", left \", kit.len",
+        "output": "Removed cover, left 1"
+      },
+      "gotcha": "Check that the sequence has an item before popping.",
+      "related": [
+        "add",
+        "len"
+      ],
+      "docUrl": "https://nim-lang.org/docs/system.html"
+    },
+    {
+      "id": "clamp",
+      "name": "clamp",
+      "signature": "clamp(x, a, b)",
+      "module": "system",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Keeps a value between two inclusive limits by returning the nearest limit if needed.",
+      "params": [
+        {
+          "name": "a",
+          "description": "Lower limit."
+        },
+        {
+          "name": "b",
+          "description": "Upper limit, at least as large as a."
+        }
+      ],
+      "returns": "The original value or the lower or upper limit.",
+      "example": {
+        "lang": "nim",
+        "code": "# The knob permits settings from zero through ten.\nlet requested = 14\n# Display the closest allowed setting.\necho clamp(requested, 0, 10)",
+        "output": "10"
+      },
+      "related": [
+        "abs"
+      ],
+      "docUrl": "https://nim-lang.org/docs/system.html"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "abs(x)",
+      "module": "system",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds the magnitude of a signed number when only the distance from zero matters.",
+      "returns": "The nonnegative magnitude when it fits the result type.",
+      "example": {
+        "lang": "nim",
+        "code": "# A negative change means the temperature fell.\nlet change = -7\n# Report the size of the change without its direction.\necho abs(change)",
+        "output": "7"
+      },
+      "related": [
+        "clamp"
+      ],
+      "docUrl": "https://nim-lang.org/docs/system.html"
+    },
+    {
+      "id": "map-it",
+      "name": "mapIt",
+      "signature": "mapIt(s, expression)",
+      "module": "std/sequtils",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Evaluates an expression once for each item and collects the results in order.",
+      "returns": "A new sequence of transformed values.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/sequtils\n\n# Each number is a count of pairs.\nlet pairs = @[1, 4, 2]\n# Inside mapIt, it names the current count.\nlet pieces = pairs.mapIt(it * 2)\necho pieces",
+        "output": "@[2, 8, 4]"
+      },
+      "related": [
+        "filter-it"
+      ],
+      "docUrl": "https://nim-lang.org/docs/sequtils.html"
+    },
+    {
+      "id": "filter-it",
+      "name": "filterIt",
+      "signature": "filterIt(s, predicate)",
+      "module": "std/sequtils",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps the items for which an expression is true, preserving their original order.",
+      "returns": "A new sequence of matching elements.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/sequtils\n\n# Positive counts mark bins with stock available.\nlet counts = @[0, 5, 0, 2]\n# Test each count using the template's local name it.\necho counts.filterIt(it > 0)",
+        "output": "@[5, 2]"
+      },
+      "related": [
+        "map-it",
+        "len"
+      ],
+      "docUrl": "https://nim-lang.org/docs/sequtils.html"
+    },
+    {
+      "id": "sorted",
+      "name": "sorted",
+      "signature": "sorted(a)",
+      "module": "std/algorithm",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Copies items into a sequence and arranges them in ascending order by default.",
+      "returns": "A new sorted sequence, leaving the input order available.",
+      "example": {
+        "lang": "nim",
+        "code": "import std/algorithm\n\n# Record arrivals in the order they came in.\nlet arrivals = @[9, 3, 6]\n# Compare the first arrival with the smallest value.\nlet ordered = sorted(arrivals)\necho arrivals[0], \" then \", ordered[0]",
+        "output": "9 then 3"
+      },
+      "related": [
+        "filter-it"
+      ],
+      "docUrl": "https://nim-lang.org/docs/algorithm.html"
+    }
+  ]
+}

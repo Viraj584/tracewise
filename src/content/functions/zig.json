@@ -1,0 +1,333 @@
+{
+  "langId": "zig",
+  "langName": "Zig",
+  "shikiLang": "zig",
+  "officialDocsName": "Zig Standard Library",
+  "officialDocsUrl": "https://ziglang.org/documentation/master/std/",
+  "beginnerNote": "These examples use Zig 0.15.2. Save one as main.zig and run zig run main.zig. std.debug.print writes the displayed line to standard error. A name starting with @ is built into the language.",
+  "walkthrough": {
+    "title": "Read a batch size from a label",
+    "subtitle": "Follow a slice of bytes from a padded label to a number of trays. Each tray holds four parts.",
+    "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Keep just the digits between the padding spaces.\n    const digits = std.mem.trim(u8, \"  18  \", \" \");\n    // Read a base-ten number. Stop if the label is invalid.\n    const parts = std.fmt.parseInt(u16, digits, 10) catch return;\n    // Count full trays and the loose parts left over.\n    const trays = @divTrunc(parts, 4);\n    const loose = @rem(parts, 4);\n    std.debug.print(\"{d} trays, {d} loose\\n\", .{ trays, loose });\n}",
+    "output": "4 trays, 2 loose",
+    "fnIds": [
+      "trim",
+      "parse-int",
+      "div-trunc",
+      "rem",
+      "print"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "std.debug.print",
+      "signature": "std.debug.print(format, args)",
+      "module": "std.debug",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a formatted message to standard error so you can see a value while a program runs.",
+      "returns": "void (writes the formatted text).",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Keep the bin number separate from the message.\n    const bin: u8 = 6;\n    // Fill the decimal placeholder and finish the line.\n    std.debug.print(\"Bin {d}\\n\", .{bin});\n}",
+        "output": "Bin 6"
+      },
+      "gotcha": "Pass the arguments as a tuple, even when there is only one value.",
+      "related": [
+        "parse-int"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.debug.print"
+    },
+    {
+      "id": "trim",
+      "name": "std.mem.trim",
+      "signature": "std.mem.trim(T, slice, values)",
+      "module": "std.mem",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Skips elements from a specified set at either end and returns a slice of the original data.",
+      "params": [
+        {
+          "name": "values",
+          "description": "Every element in this slice counts as padding."
+        }
+      ],
+      "returns": "A read-only slice covering the remaining elements.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Both space and period are padding on this label.\n    const label = std.mem.trim(u8, \". red pen ..\", \". \");\n    // Brackets make the trimmed edges visible.\n    std.debug.print(\"[{s}]\\n\", .{label});\n}",
+        "output": "[red pen]"
+      },
+      "related": [
+        "eql",
+        "split-scalar"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.mem.trim"
+    },
+    {
+      "id": "eql",
+      "name": "std.mem.eql",
+      "signature": "std.mem.eql(T, a, b)",
+      "module": "std.mem",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Compares two slices element by element and checks that their lengths also match.",
+      "returns": "A bool indicating whether the contents match.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // A slice can cover only part of a longer label.\n    const tag = \"input\"[0..2];\n    // Compare the two bytes in that slice.\n    std.debug.print(\"{}\\n\", .{std.mem.eql(u8, tag, \"in\")});\n}",
+        "output": "true"
+      },
+      "related": [
+        "starts-with"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.mem.eql"
+    },
+    {
+      "id": "starts-with",
+      "name": "std.mem.startsWith",
+      "signature": "std.mem.startsWith(T, slice, prefix)",
+      "module": "std.mem",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Checks whether a slice begins with a given sequence of elements in the same order.",
+      "returns": "A bool indicating whether the prefix matches.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Only headers that begin with this prefix count.\n    const header = \"pin-12\";\n    // Use u8 because the text is stored as bytes.\n    std.debug.print(\"{}\\n\", .{std.mem.startsWith(u8, header, \"pin-\")});\n}",
+        "output": "true"
+      },
+      "related": [
+        "ends-with",
+        "eql"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.mem.startsWith"
+    },
+    {
+      "id": "ends-with",
+      "name": "std.mem.endsWith",
+      "signature": "std.mem.endsWith(T, slice, suffix)",
+      "module": "std.mem",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Checks the elements at the end of a slice against a supplied suffix.",
+      "returns": "A bool indicating whether the suffix matches.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Check the file name before choosing a reader.\n    const filename = \"notes.txt\";\n    // Include the dot in the suffix check.\n    std.debug.print(\"{}\\n\", .{std.mem.endsWith(u8, filename, \".txt\")});\n}",
+        "output": "true"
+      },
+      "related": [
+        "starts-with"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.mem.endsWith"
+    },
+    {
+      "id": "index-of",
+      "name": "std.mem.indexOf",
+      "signature": "std.mem.indexOf(T, haystack, needle)",
+      "module": "std.mem",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Locates the first occurrence of a sequence and gives its starting position in the slice.",
+      "returns": "An optional usize index, or null when the sequence is absent.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Search the label for its separator.\n    const found = std.mem.indexOf(u8, \"R12:blue\", \":\");\n    // Unwrap the optional index only when the search succeeds.\n    if (found) |i| std.debug.print(\"{d}\\n\", .{i});\n}",
+        "output": "3"
+      },
+      "gotcha": "For u8 text the index counts bytes from zero.",
+      "related": [
+        "split-scalar"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.mem.indexOf"
+    },
+    {
+      "id": "split-scalar",
+      "name": "std.mem.splitScalar",
+      "signature": "std.mem.splitScalar(T, buffer, delimiter)",
+      "module": "std.mem",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Creates an iterator that yields the slices between occurrences of one separator element.",
+      "returns": "A split iterator whose next() method yields an optional slice.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Make a cursor over the two fields without copying them.\n    var fields = std.mem.splitScalar(u8, \"left,right\", ',');\n    // Ask for the next field until the iterator returns null.\n    while (fields.next()) |field| std.debug.print(\"{s}\\n\", .{field});\n}",
+        "output": "left\nright"
+      },
+      "gotcha": "Adjacent delimiters produce an empty field.",
+      "related": [
+        "index-of",
+        "trim"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.mem.splitScalar"
+    },
+    {
+      "id": "parse-int",
+      "name": "std.fmt.parseInt",
+      "signature": "std.fmt.parseInt(T, buf, base)",
+      "module": "std.fmt",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Reads digits in a chosen base into an integer of the requested type.",
+      "params": [
+        {
+          "name": "T",
+          "description": "Destination integer type, which limits the range."
+        },
+        {
+          "name": "base",
+          "description": "Digit base, such as 10 for decimal or 16 for hexadecimal."
+        }
+      ],
+      "returns": "An integer of type T, or an error for invalid text or overflow.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Interpret the label as a hexadecimal byte.\n    const byte = std.fmt.parseInt(u8, \"2a\", 16) catch return;\n    // Display that same value in decimal.\n    std.debug.print(\"{d}\\n\", .{byte});\n}",
+        "output": "42"
+      },
+      "related": [
+        "trim",
+        "print"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/std/#std.fmt.parseInt"
+    },
+    {
+      "id": "min",
+      "name": "@min",
+      "signature": "@min(a, b)",
+      "module": "Builtin",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Chooses the smaller number, useful for keeping a request under a limit.",
+      "returns": "The smallest of the supplied values.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // The display has room for eight rows.\n    const requested = 12;\n    // Show how many rows will fit.\n    std.debug.print(\"{d}\\n\", .{@min(requested, 8)});\n}",
+        "output": "8"
+      },
+      "related": [
+        "max"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#min"
+    },
+    {
+      "id": "max",
+      "name": "@max",
+      "signature": "@max(a, b)",
+      "module": "Builtin",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Chooses the larger number, useful for enforcing a minimum size.",
+      "returns": "The largest of the supplied values.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // An empty job still needs one page for its title.\n    const data_pages = 0;\n    // Apply a lower bound to the page count.\n    std.debug.print(\"{d}\\n\", .{@max(data_pages, 1)});\n}",
+        "output": "1"
+      },
+      "related": [
+        "min"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#max"
+    },
+    {
+      "id": "div-trunc",
+      "name": "@divTrunc",
+      "signature": "@divTrunc(numerator, denominator)",
+      "module": "Builtin",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Divides two numbers and discards the fractional part toward zero.",
+      "returns": "The quotient rounded toward zero.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Each shelf has room for six books.\n    const books: i32 = 20;\n    // Count only shelves that will be completely full.\n    std.debug.print(\"{d}\\n\", .{@divTrunc(books, 6)});\n}",
+        "output": "3"
+      },
+      "gotcha": "The denominator must be nonzero.",
+      "related": [
+        "rem"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#divTrunc"
+    },
+    {
+      "id": "rem",
+      "name": "@rem",
+      "signature": "@rem(numerator, denominator)",
+      "module": "Builtin",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds the remainder after division with the quotient rounded toward zero.",
+      "returns": "The part left over, with the numerator's sign when nonzero.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Group seventeen labels into strips of five.\n    const labels: u16 = 17;\n    // Count the spare labels after filling three strips.\n    std.debug.print(\"{d}\\n\", .{@rem(labels, 5)});\n}",
+        "output": "2"
+      },
+      "related": [
+        "div-trunc"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#rem"
+    },
+    {
+      "id": "int-from-bool",
+      "name": "@intFromBool",
+      "signature": "@intFromBool(value)",
+      "module": "Builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts the result of a condition into a single unsigned bit.",
+      "returns": "A u1 value, 1 for true and 0 for false.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Decide whether the last sample crossed the limit.\n    const alarm = 75 > 70;\n    // Encode that decision as a numeric flag.\n    std.debug.print(\"{d}\\n\", .{@intFromBool(alarm)});\n}",
+        "output": "1"
+      },
+      "related": [
+        "pop-count"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#intFromBool"
+    },
+    {
+      "id": "pop-count",
+      "name": "@popCount",
+      "signature": "@popCount(value)",
+      "module": "Builtin",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Counts how many bits in an integer are set to one, useful for reading a set of flags.",
+      "returns": "An unsigned count of the set bits.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Each set bit represents one enabled channel.\n    const enabled: u8 = 0b00101101;\n    // Count channels without testing the bits separately.\n    std.debug.print(\"{d}\\n\", .{@popCount(enabled)});\n}",
+        "output": "4"
+      },
+      "related": [
+        "int-from-bool"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#popCount"
+    },
+    {
+      "id": "size-of",
+      "name": "@sizeOf",
+      "signature": "@sizeOf(T)",
+      "module": "Builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reports how many bytes a value of the given type occupies in memory.",
+      "returns": "A compile-time integer size in bytes.",
+      "example": {
+        "lang": "zig",
+        "code": "const std = @import(\"std\");\n\npub fn main() void {\n    // Describe a buffer of three two-byte readings.\n    const Readings = [3]u16;\n    // Ask for the storage needed by the whole array.\n    std.debug.print(\"{d} bytes\\n\", .{@sizeOf(Readings)});\n}",
+        "output": "6 bytes"
+      },
+      "gotcha": "A slice has its own representation. Use its len field to count the elements it refers to.",
+      "related": [
+        "pop-count"
+      ],
+      "docUrl": "https://ziglang.org/documentation/0.15.2/#sizeOf"
+    }
+  ]
+}

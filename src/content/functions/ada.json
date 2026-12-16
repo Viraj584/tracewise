@@ -1,0 +1,346 @@
+{
+  "langId": "ada",
+  "langName": "Ada",
+  "shikiLang": "ada",
+  "officialDocsName": "AdaCore Introduction to Ada",
+  "officialDocsUrl": "https://learn.adacore.com/courses/intro-to-ada/index.html",
+  "beginnerNote": "Save one example as demo.adb. With GNAT installed, run gnatmake demo.adb and then ./demo. Declarations above begin name the data. The statements after begin execute in order.",
+  "walkthrough": {
+    "title": "Read a padded quantity",
+    "subtitle": "Clean up a stock label, read its quantity, and print the remaining stock after filling an order.",
+    "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Fixed; use Ada.Strings.Fixed;\n\nprocedure Demo is\n   -- The label includes spaces from a fixed-width form.\n   Label_Text : constant String := \"  24  \";\n   Clean      : constant String := Trim (Label_Text, Ada.Strings.Both);\n   Remaining  : Integer;\nbegin\n   -- Subtract the four parts that went into the order.\n   Remaining := Integer'Value (Clean) - 4;\n   -- Integer'Image supplies a leading space for a positive number.\n   Put_Line (\"Left:\" & Integer'Image (Remaining));\nend Demo;",
+    "output": "Left: 20",
+    "fnIds": [
+      "trim",
+      "integer-value",
+      "integer-image",
+      "put-line"
+    ]
+  },
+  "functions": [
+    {
+      "id": "put-line",
+      "name": "Put_Line",
+      "signature": "Put_Line (Item : String)",
+      "module": "Ada.Text_IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes the characters of a string on the current output and finishes the line.",
+      "returns": "No value (a procedure that writes a line).",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Demo is\n   Shelf : constant String := \"C4\";\nbegin\n   -- Join the label and its value with the string operator &.\n   Put_Line (\"Shelf \" & Shelf);\n   -- The next message starts on a fresh line.\n   Put_Line (\"Ready\");\nend Demo;",
+        "output": "Shelf C4\nReady"
+      },
+      "related": [
+        "put",
+        "new-line"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-10-7.html"
+    },
+    {
+      "id": "put",
+      "name": "Put",
+      "signature": "Put (Item : String)",
+      "module": "Ada.Text_IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a string at the current output position and keeps the cursor on the same line.",
+      "returns": "No value (a procedure that writes characters).",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Demo is\nbegin\n   -- Start the label and keep its line open.\n   Put (\"Batch \");\n   -- Finish the same line with the identifier.\n   Put_Line (\"B7\");\nend Demo;",
+        "output": "Batch B7"
+      },
+      "related": [
+        "put-line",
+        "new-line"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-10-7.html"
+    },
+    {
+      "id": "new-line",
+      "name": "New_Line",
+      "signature": "New_Line (Spacing : Positive_Count := 1)",
+      "module": "Ada.Text_IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Ends the current output line and can advance several lines to separate sections.",
+      "returns": "No value (a procedure that advances the output position).",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Demo is\nbegin\n   -- Leave the cursor after the title.\n   Put (\"Checklist\");\n   -- Two line breaks leave one blank line before the first item.\n   New_Line (2);\n   Put_Line (\"Check bolts\");\nend Demo;",
+        "output": "Checklist\n\nCheck bolts"
+      },
+      "related": [
+        "put",
+        "put-line"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-10-5.html"
+    },
+    {
+      "id": "integer-put",
+      "name": "Ada.Integer_Text_IO.Put",
+      "signature": "Ada.Integer_Text_IO.Put (Item, Width => 0)",
+      "module": "Ada.Integer_Text_IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Formats an Integer as text with a chosen field width on the current output.",
+      "params": [
+        {
+          "name": "Width",
+          "description": "Minimum field width. Zero suppresses extra padding."
+        }
+      ],
+      "returns": "No value (a procedure that writes the number).",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Integer_Text_IO; use Ada.Integer_Text_IO;\n\nprocedure Demo is\nbegin\n   -- Put the count directly after the opening bracket.\n   Put (\"[\");\n   Ada.Integer_Text_IO.Put (17, Width => 0);\n   -- Close the field on the same line.\n   Put_Line (\"]\");\nend Demo;",
+        "output": "[17]"
+      },
+      "related": [
+        "integer-image",
+        "put"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-10-8.html"
+    },
+    {
+      "id": "trim",
+      "name": "Trim",
+      "signature": "Trim (Source, Side) return String",
+      "module": "Ada.Strings.Fixed",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Drops space characters from the left end, the right end, or both ends of a fixed string.",
+      "returns": "A String containing the characters left after trimming.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Fixed; use Ada.Strings.Fixed;\n\nprocedure Demo is\nbegin\n   -- Ask to remove padding from both ends of the field.\n   Put (\"[\");\n   Put (Trim (\"  red pen  \", Ada.Strings.Both));\n   -- The space between the words stays inside the brackets.\n   Put_Line (\"]\");\nend Demo;",
+        "output": "[red pen]"
+      },
+      "gotcha": "The Side overload trims ordinary space characters. A tab requires a different trimming set.",
+      "related": [
+        "index",
+        "integer-value"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-3.html"
+    },
+    {
+      "id": "count",
+      "name": "Count",
+      "signature": "Count (Source, Pattern) return Natural",
+      "module": "Ada.Strings.Fixed",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Counts the nonoverlapping occurrences of a nonempty search pattern in a string.",
+      "returns": "A Natural count, including zero when there are no matches.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Fixed; use Ada.Strings.Fixed;\n\nprocedure Demo is\n   Pairs : Natural;\nbegin\n   -- Move past each whole pair once it has been counted.\n   Pairs := Count (\"aaaaa\", \"aa\");\n   -- The final unpaired letter does not contribute.\n   Put_Line (\"Pairs:\" & Natural'Image (Pairs));\nend Demo;",
+        "output": "Pairs: 2"
+      },
+      "related": [
+        "index",
+        "integer-image"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-3.html"
+    },
+    {
+      "id": "index",
+      "name": "Index",
+      "signature": "Index (Source, Pattern) return Natural",
+      "module": "Ada.Strings.Fixed",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Locates the first occurrence of a nonempty pattern when searching forward through a string.",
+      "returns": "The position in Source where the match starts, or zero if absent.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Fixed; use Ada.Strings.Fixed;\n\nprocedure Demo is\n   Separator : Natural;\nbegin\n   -- Find where the bin number ends on this label.\n   Separator := Index (\"B12:blue\", \":\");\n   -- The first position in this string literal is one.\n   Put_Line (\"Colon at\" & Natural'Image (Separator));\nend Demo;",
+        "output": "Colon at 4"
+      },
+      "gotcha": "String slices can have a lower bound other than one. The result uses the source's indices.",
+      "related": [
+        "count"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-3.html"
+    },
+    {
+      "id": "to-upper",
+      "name": "To_Upper",
+      "signature": "To_Upper (Item : String) return String",
+      "module": "Ada.Characters.Handling",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts letters in a Character string to their uppercase forms where available.",
+      "returns": "A String with the uppercase conversion applied.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Characters.Handling; use Ada.Characters.Handling;\n\nprocedure Demo is\n   Part : constant String := \"Fuse 2\";\nbegin\n   -- Keep the original spelling in Part.\n   Put_Line (Part);\n   -- Use uppercase for a separate printed label.\n   Put_Line (To_Upper (Part));\nend Demo;",
+        "output": "Fuse 2\nFUSE 2"
+      },
+      "related": [
+        "to-lower"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-3-2.html"
+    },
+    {
+      "id": "to-lower",
+      "name": "To_Lower",
+      "signature": "To_Lower (Item : String) return String",
+      "module": "Ada.Characters.Handling",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts the uppercase letters in a string of Ada Character values to lowercase.",
+      "returns": "A String with the lowercase conversion applied.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Characters.Handling; use Ada.Characters.Handling;\n\nprocedure Demo is\nbegin\n   -- Normalize the shelf label before comparing it.\n   if To_Lower (\"WEST\") = \"west\" then\n      -- Report the route shared by both spellings.\n      Put_Line (\"Use west aisle\");\n   end if;\nend Demo;",
+        "output": "Use west aisle"
+      },
+      "related": [
+        "to-upper"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-3-2.html"
+    },
+    {
+      "id": "to-unbounded",
+      "name": "To_Unbounded_String",
+      "signature": "To_Unbounded_String (Source : String) return Unbounded_String",
+      "module": "Ada.Strings.Unbounded",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Builds a string value that can grow or shrink as text is assigned or appended to it.",
+      "returns": "An Unbounded_String initially containing Source.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Unbounded; use Ada.Strings.Unbounded;\n\nprocedure Demo is\n   Label_Text : Unbounded_String;\nbegin\n   -- Give the growable buffer its first word.\n   Label_Text := To_Unbounded_String (\"kit\");\n   -- Convert it back to an ordinary String for printing.\n   Put_Line (To_String (Label_Text));\nend Demo;",
+        "output": "kit"
+      },
+      "related": [
+        "append",
+        "to-string"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-5.html"
+    },
+    {
+      "id": "append",
+      "name": "Append",
+      "signature": "Append (Source : in out Unbounded_String, New_Item : String)",
+      "module": "Ada.Strings.Unbounded",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Adds text to the end of an unbounded string and updates that same variable.",
+      "returns": "No value (a procedure that changes Source in place).",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Unbounded; use Ada.Strings.Unbounded;\n\nprocedure Demo is\n   Name : Unbounded_String := To_Unbounded_String (\"rack\");\nbegin\n   -- Keep the extra characters in the same growable buffer.\n   Append (Name, \"-02\");\n   -- Print the updated name.\n   Put_Line (To_String (Name));\nend Demo;",
+        "output": "rack-02"
+      },
+      "related": [
+        "to-unbounded",
+        "to-string"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-5.html"
+    },
+    {
+      "id": "to-string",
+      "name": "To_String",
+      "signature": "To_String (Source : Unbounded_String) return String",
+      "module": "Ada.Strings.Unbounded",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Retrieves the contents of an unbounded string as an ordinary Ada String.",
+      "returns": "A String containing the current text.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Unbounded; use Ada.Strings.Unbounded;\n\nprocedure Demo is\n   Name : constant Unbounded_String := To_Unbounded_String (\"amber\");\nbegin\n   -- Convert the stored name for use with string concatenation.\n   Put (\"Bin \");\n   -- Put_Line accepts the ordinary String result.\n   Put_Line (To_String (Name));\nend Demo;",
+        "output": "Bin amber"
+      },
+      "related": [
+        "to-unbounded",
+        "append"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-5.html"
+    },
+    {
+      "id": "length",
+      "name": "Length",
+      "signature": "Length (Source : Unbounded_String) return Natural",
+      "module": "Ada.Strings.Unbounded",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Counts the Character elements currently held in an unbounded string.",
+      "returns": "A Natural count, with zero for an empty string.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Strings.Unbounded; use Ada.Strings.Unbounded;\n\nprocedure Demo is\n   Tag : Unbounded_String;\nbegin\n   -- Add two characters to an initially empty buffer.\n   Append (Tag, \"R2\");\n   -- Print the number currently stored.\n   Put_Line (\"Length:\" & Natural'Image (Length (Tag)));\nend Demo;",
+        "output": "Length: 2"
+      },
+      "related": [
+        "append",
+        "integer-image"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-A-4-5.html"
+    },
+    {
+      "id": "integer-image",
+      "name": "Integer'Image",
+      "signature": "Integer'Image (Arg)",
+      "module": "Standard",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Formats an Integer as decimal text using a leading space for nonnegative values.",
+      "returns": "A String representing the integer.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Demo is\nbegin\n   -- Bracket each image so the sign position stays visible.\n   Put_Line (\"[\" & Integer'Image (8) & \"]\");\n   -- A negative value uses that position for a minus sign.\n   Put_Line (\"[\" & Integer'Image (-8) & \"]\");\nend Demo;",
+        "output": "[ 8]\n[-8]"
+      },
+      "related": [
+        "integer-value",
+        "integer-put"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-3-5.html"
+    },
+    {
+      "id": "integer-value",
+      "name": "Integer'Value",
+      "signature": "Integer'Value (Arg)",
+      "module": "Standard",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reads a string as an Ada integer value so the program can calculate with it.",
+      "returns": "An Integer, or Constraint_Error for invalid text or a value outside the base range.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Demo is\n   Stock : Integer;\nbegin\n   -- Read the stock count before doing arithmetic.\n   Stock := Integer'Value (\"12\");\n   -- Show how many pieces remain after one is used.\n   Put_Line (\"Remaining:\" & Integer'Image (Stock - 1));\nend Demo;",
+        "output": "Remaining: 11"
+      },
+      "related": [
+        "integer-image",
+        "trim"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-3-5.html"
+    },
+    {
+      "id": "integer-min",
+      "name": "Integer'Min",
+      "signature": "Integer'Min (Left, Right)",
+      "module": "Standard",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Chooses the smaller of two Integer values, for example when stock limits an order.",
+      "returns": "The smaller Integer value.",
+      "example": {
+        "lang": "ada",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Demo is\n   To_Ship : Integer;\nbegin\n   -- The order is larger than the available stock.\n   To_Ship := Integer'Min (12, 7);\n   -- Only promise the amount the shelf can supply.\n   Put_Line (\"Ship:\" & Integer'Image (To_Ship));\nend Demo;",
+        "output": "Ship: 7"
+      },
+      "related": [
+        "integer-image"
+      ],
+      "docUrl": "https://www.adaic.org/resources/add_content/standards/12rm/html/RM-3-5.html"
+    }
+  ]
+}

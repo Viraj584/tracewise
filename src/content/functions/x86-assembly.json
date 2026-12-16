@@ -1,0 +1,618 @@
+{
+  "langId": "x86-assembly",
+  "langName": "x86 assembly",
+  "shikiLang": "asm",
+  "officialDocsName": "x86 and amd64 Instruction Reference",
+  "officialDocsUrl": "https://www.felixcloutier.com/x86/",
+  "beginnerNote": "These examples use 64-bit Intel syntax for NASM on Linux, where the destination operand comes first and the source comes second. Registers like rax are 64 bits wide, and writing to a 32-bit half like eax automatically clears the upper 32 bits. Assemble with nasm -f elf64 and step through instructions in GDB.",
+  "walkthrough": {
+    "title": "Sum three prices in an array",
+    "subtitle": "Point a register at three 64-bit integers in read-only memory, walk the elements with a scaled index, and exit with their total.",
+    "code": "section .rodata\nprices: dq 4, 7, 9\n\nsection .text\nglobal _start\n_start:\n    ; Load the RIP-relative address of the prices array into rsi.\n    lea rsi, [rel prices]\n    ; Clear rdi for the running total and rcx for the element index.\n    xor edi, edi\n    xor ecx, ecx\n.loop:\n    ; Add the 8-byte integer at prices[rcx] into the running total.\n    add rdi, [rsi + rcx*8]\n    ; Advance the element index by 1.\n    add rcx, 1\n    ; Compare the index against the array length (3).\n    cmp rcx, 3\n    ; Jump back to .loop while rcx is less than 3.\n    jl .loop\n    ; Invoke Linux x86-64 sys_exit (60) with rdi = 20 as the exit status.\n    mov eax, 60\n    syscall",
+    "output": "Exit status: 20 (rdi = 20)",
+    "fnIds": [
+      "lea",
+      "xor",
+      "add",
+      "cmp",
+      "jcc",
+      "mov",
+      "syscall"
+    ]
+  },
+  "functions": [
+    {
+      "id": "mov",
+      "name": "MOV",
+      "signature": "mov dest, src",
+      "module": "x86-64 Core",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Copies a value from a register, immediate constant, or memory address into a destination register or memory location.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register | memory",
+          "description": "Destination register or memory operand receiving the copied bytes."
+        },
+        {
+          "name": "src",
+          "type": "register | memory | immediate",
+          "description": "Source value to copy (dest and src cannot both be memory)."
+        }
+      ],
+      "returns": "Writes src into dest without modifying any RFLAGS bits.",
+      "example": {
+        "lang": "asm",
+        "code": "; Load 42 into eax, which also clears the upper 32 bits of rax.\nmov eax, 42\n; Copy the full 64-bit rax value into rbx.\nmov rbx, rax",
+        "output": "rax = 42, rbx = 42"
+      },
+      "gotcha": "Writing a 32-bit register like eax zeroes the top half of rax, whereas writing 8-bit al or 16-bit ax leaves the upper bits untouched.",
+      "related": [
+        "movzx",
+        "lea",
+        "xor"
+      ],
+      "keywords": [
+        "copy",
+        "assign",
+        "load",
+        "store",
+        "register"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/mov"
+    },
+    {
+      "id": "movzx",
+      "name": "MOVZX",
+      "signature": "movzx dest, src",
+      "module": "x86-64 Core",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Copies an unsigned 8-bit or 16-bit value into a wider register and fills all upper bits with zeros so characters read cleanly.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register",
+          "description": "Wider 16-, 32-, or 64-bit destination register."
+        },
+        {
+          "name": "src",
+          "type": "register | memory",
+          "description": "Narrow 8-bit or 16-bit unsigned source value."
+        }
+      ],
+      "returns": "Stores the zero-extended value in dest without affecting RFLAGS.",
+      "example": {
+        "lang": "asm",
+        "code": "; Assume rdi points to the ASCII string \"AB\".\n; Read the first unsigned byte ('A' = 65) and zero-extend into eax (and rax).\nmovzx eax, byte [rdi]\n; Read the second byte ('B' = 66) into ecx.\nmovzx ecx, byte [rdi + 1]",
+        "output": "rax = 65 ('A'), rcx = 66 ('B')"
+      },
+      "gotcha": "Use movsx or movsxd for signed integers; movzx always treats the narrow source as unsigned.",
+      "related": [
+        "mov",
+        "lea",
+        "cmp"
+      ],
+      "keywords": [
+        "zero extend",
+        "byte",
+        "char",
+        "ascii",
+        "unsigned"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/movzx"
+    },
+    {
+      "id": "lea",
+      "name": "LEA",
+      "signature": "lea dest, [base + index*scale + disp]",
+      "module": "x86-64 Core",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Computes a memory address expression and stores that address in a register without reading memory or changing condition flags.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register",
+          "description": "Destination register receiving the calculated address or arithmetic result."
+        },
+        {
+          "name": "address",
+          "type": "memory expression",
+          "description": "Effective address formula with scale 1, 2, 4, or 8, or a RIP-relative label like [rel msg]."
+        }
+      ],
+      "returns": "Writes the computed address value directly into dest without touching RAM or RFLAGS.",
+      "example": {
+        "lang": "asm",
+        "code": "; Start with x = 6 in rdi.\nmov edi, 6\n; Compute rax = rdi * 5 + 3 in a single instruction without reading memory.\nlea rax, [rdi + rdi*4 + 3]",
+        "output": "rax = 33"
+      },
+      "gotcha": "Despite the square brackets, lea never dereferences memory; it evaluates the bracketed formula as pure address arithmetic.",
+      "related": [
+        "mov",
+        "add",
+        "imul"
+      ],
+      "keywords": [
+        "address",
+        "pointer",
+        "offset",
+        "scale",
+        "rip-relative"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/lea"
+    },
+    {
+      "id": "add",
+      "name": "ADD",
+      "signature": "add dest, src",
+      "module": "x86-64 ALU",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds a source value into a destination register or memory operand in place and updates the RFLAGS status bits.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register | memory",
+          "description": "Target operand that holds the first number and receives the sum."
+        },
+        {
+          "name": "src",
+          "type": "register | memory | immediate",
+          "description": "Value to add into dest."
+        }
+      ],
+      "returns": "Replaces dest with dest + src and updates CF, OF, SF, ZF, AF, and PF.",
+      "example": {
+        "lang": "asm",
+        "code": "; Place two numbers in eax and ebx.\nmov eax, 18\nmov ebx, 7\n; Add ebx into eax in place (eax = 25).\nadd eax, ebx\n; Add a literal 5 into eax (eax = 30).\nadd eax, 5",
+        "output": "rax = 30, rbx = 7"
+      },
+      "gotcha": "Unlike Arm's three-operand add, x86 add overwrites its first operand; copy it first or use lea if you need to preserve the original value.",
+      "related": [
+        "sub",
+        "imul",
+        "lea"
+      ],
+      "keywords": [
+        "plus",
+        "sum",
+        "arithmetic",
+        "increment",
+        "flags"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/add"
+    },
+    {
+      "id": "sub",
+      "name": "SUB",
+      "signature": "sub dest, src",
+      "module": "x86-64 ALU",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Subtracts a source operand from a destination register or memory location and updates RFLAGS to reflect borrow, zero, and sign.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register | memory",
+          "description": "Operand to subtract from and overwrite with the difference."
+        },
+        {
+          "name": "src",
+          "type": "register | memory | immediate",
+          "description": "Amount to subtract from dest."
+        }
+      ],
+      "returns": "Replaces dest with dest - src and sets CF=1 on unsigned borrow, ZF=1 when the result is zero.",
+      "example": {
+        "lang": "asm",
+        "code": "; Start with 40 items in eax and remove 15.\nmov eax, 40\nsub eax, 15\n; Reserve 16 bytes on the stack by moving rsp downward.\nsub rsp, 16",
+        "output": "rax = 25 (rsp lowered by 16 bytes)"
+      },
+      "gotcha": "On x86, sub sets CF=1 when an unsigned borrow occurs (dest < src), which is inverted compared to Arm's subs.",
+      "related": [
+        "add",
+        "cmp",
+        "jcc"
+      ],
+      "keywords": [
+        "minus",
+        "subtract",
+        "difference",
+        "decrement",
+        "stack"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/sub"
+    },
+    {
+      "id": "imul",
+      "name": "IMUL",
+      "signature": "imul dest, src{, imm}",
+      "module": "x86-64 ALU",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Multiplies signed integers and stores the lower product in any general-purpose register, optionally multiplying by an immediate constant.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register",
+          "description": "Destination register that receives the truncated product."
+        },
+        {
+          "name": "src",
+          "type": "register | memory",
+          "description": "First factor (or second factor in the two-operand form)."
+        },
+        {
+          "name": "imm",
+          "type": "immediate",
+          "optional": true,
+          "description": "Optional immediate multiplier in the three-operand form."
+        }
+      ],
+      "returns": "Writes the product into dest and sets CF=OF=1 if the result did not fit in dest.",
+      "example": {
+        "lang": "asm",
+        "code": "; Put -6 in eax and 7 in ebx.\nmov eax, -6\nmov ebx, 7\n; Multiply eax by ebx in place (eax = -42).\nimul eax, ebx\n; Three-operand form: compute ecx = ebx * 10 without changing ebx.\nimul ecx, ebx, 10",
+        "output": "eax = -42, ecx = 70"
+      },
+      "gotcha": "The two- and three-operand forms only keep the low bits; for a full 128-bit product in rdx:rax, use the one-operand imul src form.",
+      "related": [
+        "idiv",
+        "add",
+        "lea"
+      ],
+      "keywords": [
+        "multiply",
+        "product",
+        "signed",
+        "arithmetic"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/imul"
+    },
+    {
+      "id": "idiv",
+      "name": "IDIV",
+      "signature": "idiv divisor",
+      "module": "x86-64 ALU",
+      "category": "numbers",
+      "level": "advanced",
+      "summary": "Divides the signed 128-bit integer pair rdx:rax by a 64-bit divisor, placing the quotient in rax and the remainder in rdx.",
+      "params": [
+        {
+          "name": "divisor",
+          "type": "register | memory",
+          "description": "Non-zero signed divisor (cannot be an immediate constant)."
+        }
+      ],
+      "returns": "Writes quotient into rax and remainder (matching the dividend's sign) into rdx.",
+      "example": {
+        "lang": "asm",
+        "code": "; Load the signed dividend -17 into rax and sign-extend it into rdx.\nmov rax, -17\ncqo\n; Divide rdx:rax by 5 in rcx.\nmov rcx, 5\nidiv rcx",
+        "output": "rax = -3 (quotient), rdx = -2 (remainder)"
+      },
+      "gotcha": "Always run cqo before 64-bit idiv (or cdq before 32-bit idiv); leftover garbage in rdx or a zero divisor crashes with SIGFPE.",
+      "related": [
+        "imul",
+        "sub"
+      ],
+      "keywords": [
+        "divide",
+        "quotient",
+        "remainder",
+        "modulo",
+        "cqo"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/idiv"
+    },
+    {
+      "id": "xor",
+      "name": "XOR",
+      "signature": "xor dest, src",
+      "module": "x86-64 ALU",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Applies a bitwise exclusive OR between two operands; xor-ing a 32-bit register with itself is the fastest idiom to set a 64-bit register to zero.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register | memory",
+          "description": "Destination operand updated with dest ^ src."
+        },
+        {
+          "name": "src",
+          "type": "register | memory | immediate",
+          "description": "Bitmask or register to XOR with dest."
+        }
+      ],
+      "returns": "Writes dest ^ src into dest, clears CF and OF, and updates ZF and SF.",
+      "example": {
+        "lang": "asm",
+        "code": "; Fast 2-byte idiom to zero the entire 64-bit rax register.\nxor eax, eax\n; Toggle bit 0 of ebx (from 0b1010 = 10 to 0b1011 = 11).\nmov ebx, 10\nxor ebx, 1",
+        "output": "rax = 0, rbx = 11"
+      },
+      "gotcha": "Remember that xor modifies RFLAGS, so do not place xor eax, eax between cmp and a conditional jump.",
+      "related": [
+        "mov",
+        "test",
+        "cmp"
+      ],
+      "keywords": [
+        "zero",
+        "clear",
+        "bitwise",
+        "toggle",
+        "idiom"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/xor"
+    },
+    {
+      "id": "cmp",
+      "name": "CMP",
+      "signature": "cmp left, right",
+      "module": "x86-64 Control",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Compares two operands by computing left minus right solely to update RFLAGS, leaving both operands completely unchanged.",
+      "params": [
+        {
+          "name": "left",
+          "type": "register | memory",
+          "description": "Left-hand value being tested."
+        },
+        {
+          "name": "right",
+          "type": "register | memory | immediate",
+          "description": "Right-hand value to compare against."
+        }
+      ],
+      "returns": "Updates ZF, SF, CF, and OF in RFLAGS for an immediately following conditional jump.",
+      "example": {
+        "lang": "asm",
+        "code": "; Compare score in eax (15) against passing threshold 10.\nmov eax, 15\ncmp eax, 10\n; Jump to passed because 15 is greater than or equal to 10.\njge passed",
+        "output": "ZF = 0, SF = 0, OF = 0 (jumps to passed)"
+      },
+      "gotcha": "In Intel syntax, cmp a, b followed by jl jumps when a < b; in AT&T syntax the operand order is reversed.",
+      "related": [
+        "jcc",
+        "test",
+        "sub"
+      ],
+      "keywords": [
+        "compare",
+        "rflags",
+        "equals",
+        "condition",
+        "branch"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/cmp"
+    },
+    {
+      "id": "test",
+      "name": "TEST",
+      "signature": "test left, right",
+      "module": "x86-64 Control",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Computes a bitwise AND of two operands and discards the result, setting RFLAGS so you can check for zero or inspect flag bits.",
+      "params": [
+        {
+          "name": "left",
+          "type": "register | memory",
+          "description": "Value whose bits are being inspected."
+        },
+        {
+          "name": "right",
+          "type": "register | memory | immediate",
+          "description": "Bitmask or same register (test rax, rax checks whether rax is zero)."
+        }
+      ],
+      "returns": "Updates ZF, SF, and PF while clearing CF and OF; neither operand changes.",
+      "example": {
+        "lang": "asm",
+        "code": "; Check whether bit 0 of eax (value 6 = 0b110) is set to see if it is odd.\nmov eax, 6\ntest eax, 1\n; Jump to is_even because (6 & 1) == 0 sets ZF = 1.\njz is_even",
+        "output": "ZF = 1 (jumps to is_even)"
+      },
+      "gotcha": "Compilers prefer test rax, rax over cmp rax, 0 because it encodes in fewer bytes and tests for zero or negative in one step.",
+      "related": [
+        "cmp",
+        "jcc",
+        "xor"
+      ],
+      "keywords": [
+        "bitmask",
+        "zero check",
+        "and",
+        "flags",
+        "parity"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/test"
+    },
+    {
+      "id": "jcc",
+      "name": "Jcc",
+      "signature": "j<cond> label",
+      "module": "x86-64 Control",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Conditionally jumps to a target label when the current RFLAGS match a condition such as je (equal), jne (not equal), jl (signed less), or jb (unsigned below).",
+      "params": [
+        {
+          "name": "cond",
+          "type": "condition code",
+          "description": "Suffix like e/z, ne/nz, l/le/g/ge (signed), or b/be/a/ae (unsigned)."
+        },
+        {
+          "name": "label",
+          "type": "symbol",
+          "description": "Code label to jump to if the condition is true."
+        }
+      ],
+      "returns": "Updates rip to label when the condition holds; otherwise falls through to the next instruction.",
+      "example": {
+        "lang": "asm",
+        "code": "; Count down from 3 to 0 using a conditional loop.\nmov ecx, 3\n.again:\n    sub ecx, 1\n    ; Keep looping while the subtraction result is not zero.\n    jnz .again",
+        "output": "ecx = 0 after 3 iterations"
+      },
+      "gotcha": "Never mix signed jumps (jl/jg) with unsigned comparisons (jb/ja); use jb/ja for array lengths, sizes, and memory pointers.",
+      "related": [
+        "cmp",
+        "test",
+        "call"
+      ],
+      "keywords": [
+        "jump",
+        "branch",
+        "je",
+        "jne",
+        "loop"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/jcc"
+    },
+    {
+      "id": "push",
+      "name": "PUSH",
+      "signature": "push src",
+      "module": "x86-64 Stack",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Decrements the stack pointer rsp by 8 bytes and stores a 64-bit register or value at the new top of the stack.",
+      "params": [
+        {
+          "name": "src",
+          "type": "register | memory | immediate",
+          "description": "64-bit value (or sign-extended 32-bit immediate) to save on the stack."
+        }
+      ],
+      "returns": "Subtracts 8 from rsp and writes src to [rsp]; does not modify RFLAGS.",
+      "example": {
+        "lang": "asm",
+        "code": "; Save callee-saved register rbx before using it inside a helper.\nmov rbx, 99\npush rbx\n; Overwrite rbx temporarily, then restore it later with pop.\nmov rbx, 0",
+        "output": "[rsp] = 99, rsp decreased by 8"
+      },
+      "gotcha": "On Linux x86-64 (System V ABI), rsp must be 16-byte aligned immediately before a call instruction; an odd number of pushes inside a function aligns it.",
+      "related": [
+        "pop",
+        "call",
+        "sub"
+      ],
+      "keywords": [
+        "stack",
+        "save",
+        "rsp",
+        "prologue",
+        "frame"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/push"
+    },
+    {
+      "id": "pop",
+      "name": "POP",
+      "signature": "pop dest",
+      "module": "x86-64 Stack",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Reads the 64-bit value currently at the top of the stack into a register or memory operand and increments rsp by 8 bytes.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "register | memory",
+          "description": "Destination receiving the 64-bit value popped from [rsp]."
+        }
+      ],
+      "returns": "Loads [rsp] into dest and adds 8 to rsp without changing RFLAGS.",
+      "example": {
+        "lang": "asm",
+        "code": "; Push two values onto the stack (last in, first out).\npush 10\npush 20\n; Pop the top value (20) into rax, then 10 into rbx.\npop rax\npop rbx",
+        "output": "rax = 20, rbx = 10"
+      },
+      "gotcha": "Every push inside a function must be balanced by a matching pop before ret, or ret will jump to your saved data instead of the return address.",
+      "related": [
+        "push",
+        "call"
+      ],
+      "keywords": [
+        "stack",
+        "restore",
+        "lifo",
+        "rsp",
+        "epilogue"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/pop"
+    },
+    {
+      "id": "call",
+      "name": "CALL",
+      "signature": "call target",
+      "module": "x86-64 Control",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Invokes a procedure by pushing the next instruction's address onto the stack and jumping to the target function label.",
+      "params": [
+        {
+          "name": "target",
+          "type": "symbol | register",
+          "description": "Function label or register holding the entry address to call."
+        }
+      ],
+      "returns": "Pushes return rip onto the stack and transfers control; System V ABI returns results in rax.",
+      "example": {
+        "lang": "asm",
+        "code": "; Pass first argument (12) in rdi and call add_five.\nmov edi, 12\ncall add_five\n; Execution returns here with rax = 17.\n\nadd_five:\n    ; Compute rdi + 5 into rax and pop the return address with ret.\n    lea rax, [rdi + 5]\n    ret",
+        "output": "rax = 17"
+      },
+      "gotcha": "Under the System V AMD64 ABI, arguments go in rdi, rsi, rdx, rcx, r8, r9, and callers must assume rax, rcx, rdx, rsi, rdi, and r8–r11 may be overwritten.",
+      "related": [
+        "push",
+        "pop",
+        "jcc"
+      ],
+      "keywords": [
+        "function",
+        "procedure",
+        "subroutine",
+        "ret",
+        "abi"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/call"
+    },
+    {
+      "id": "syscall",
+      "name": "SYSCALL",
+      "signature": "syscall",
+      "module": "x86-64 System",
+      "category": "io",
+      "level": "advanced",
+      "summary": "Switches into the Linux kernel to run a system call identified by rax, passing up to six arguments in rdi, rsi, rdx, r10, r8, and r9.",
+      "params": [
+        {
+          "name": "rax",
+          "type": "register",
+          "description": "Linux x86-64 syscall number (for example 0 = read, 1 = write, 60 = exit)."
+        }
+      ],
+      "returns": "Returns the syscall result in rax (or a negated -errno value between -4095 and -1 on error).",
+      "example": {
+        "lang": "asm",
+        "code": "; Write 3 bytes (\"HI\\n\") to stdout (fd 1) via Linux sys_write (1).\nmov eax, 1\nmov edi, 1\nlea rsi, [rel hi_msg]\nmov edx, 3\nsyscall",
+        "output": "HI"
+      },
+      "gotcha": "The CPU overwrites rcx and r11 during syscall, so never keep a live loop counter in rcx across a syscall instruction.",
+      "related": [
+        "mov",
+        "lea",
+        "xor"
+      ],
+      "keywords": [
+        "kernel",
+        "linux",
+        "write",
+        "exit",
+        "os"
+      ],
+      "docUrl": "https://www.felixcloutier.com/x86/syscall"
+    }
+  ]
+}

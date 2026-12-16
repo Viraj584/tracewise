@@ -1,0 +1,609 @@
+{
+  "langId": "cuda",
+  "langName": "CUDA",
+  "shikiLang": "cpp",
+  "officialDocsName": "NVIDIA CUDA Runtime API",
+  "officialDocsUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/index.html",
+  "beginnerNote": "Save an example as demo.cu and compile with nvcc -O3 demo.cu -o demo on a machine with an NVIDIA GPU. Kernels marked __global__ run in parallel across GPU threads via <<<blocks, threads>>> syntax, while cuda* Runtime API functions run on the CPU and return a cudaError_t status code.",
+  "walkthrough": {
+    "title": "Double four numbers on the GPU",
+    "subtitle": "Allocate a small buffer in GPU memory, copy four integers from CPU RAM, launch four GPU threads to double them in parallel, and copy the results back.",
+    "code": "#include <cstdio>\n\n__global__ void doubleValues(int* data, int n) {\n    // Compute this thread's global index inside the 1D launch grid.\n    int idx = blockIdx.x * blockDim.x + threadIdx.x;\n    // Guard against extra threads past the array length.\n    if (idx < n) data[idx] *= 2;\n}\n\nint main() {\n    int host[4] = {3, 5, 8, 11};\n    int* dev = nullptr;\n    // Allocate space on the GPU and copy input numbers from CPU to GPU.\n    cudaMalloc(&dev, 4 * sizeof(int));\n    cudaMemcpy(dev, host, 4 * sizeof(int), cudaMemcpyHostToDevice);\n    // Launch 1 block of 4 threads and wait for the GPU to finish.\n    doubleValues<<<1, 4>>>(dev, 4);\n    cudaDeviceSynchronize();\n    // Copy doubled results back to CPU RAM, print them, and free GPU memory.\n    cudaMemcpy(host, dev, 4 * sizeof(int), cudaMemcpyDeviceToHost);\n    printf(\"%d %d %d %d\\n\", host[0], host[1], host[2], host[3]);\n    cudaFree(dev);\n}",
+    "output": "6 10 16 22",
+    "fnIds": [
+      "thread-idx",
+      "cuda-malloc",
+      "cuda-memcpy",
+      "cuda-device-synchronize",
+      "cuda-free"
+    ]
+  },
+  "functions": [
+    {
+      "id": "cuda-malloc",
+      "name": "cudaMalloc",
+      "signature": "cudaError_t cudaMalloc(void** devPtr, size_t size)",
+      "module": "CUDA Runtime Memory",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Allocates a contiguous block of uninitialized linear memory in the GPU's global VRAM and writes its device pointer to devPtr.",
+      "params": [
+        {
+          "name": "devPtr",
+          "type": "void**",
+          "description": "Address of the pointer variable that will receive the GPU memory address."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Number of bytes to allocate on the device."
+        }
+      ],
+      "returns": "cudaSuccess on success, or an error code such as cudaErrorMemoryAllocation.",
+      "example": {
+        "lang": "cpp",
+        "code": "// Allocate room for 64 floats in GPU global memory.\nfloat* d_values = nullptr;\ncudaError_t err = cudaMalloc(&d_values, 64 * sizeof(float));\n// Confirm the allocation succeeded and release it before exiting.\nprintf(\"%s\\n\", cudaGetErrorString(err));\ncudaFree(d_values);",
+        "output": "no error"
+      },
+      "gotcha": "Never dereference a cudaMalloc pointer directly on the CPU; doing so causes a segmentation fault because it points to GPU VRAM.",
+      "related": [
+        "cuda-memcpy",
+        "cuda-free",
+        "cuda-malloc-managed"
+      ],
+      "keywords": [
+        "allocate",
+        "vram",
+        "memory",
+        "device",
+        "buffer"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html"
+    },
+    {
+      "id": "cuda-memcpy",
+      "name": "cudaMemcpy",
+      "signature": "cudaError_t cudaMemcpy(void* dst, const void* src, size_t count, cudaMemcpyKind kind)",
+      "module": "CUDA Runtime Memory",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Copies a fixed number of bytes synchronously between CPU host memory and GPU device memory in the direction specified by kind.",
+      "params": [
+        {
+          "name": "dst",
+          "type": "void*",
+          "description": "Destination memory pointer."
+        },
+        {
+          "name": "src",
+          "type": "const void*",
+          "description": "Source memory pointer."
+        },
+        {
+          "name": "count",
+          "type": "size_t",
+          "description": "Total number of bytes to copy."
+        },
+        {
+          "name": "kind",
+          "type": "cudaMemcpyKind",
+          "description": "Transfer direction, such as cudaMemcpyHostToDevice or cudaMemcpyDeviceToHost."
+        }
+      ],
+      "returns": "cudaSuccess after the transfer completes, or a cudaError_t status code.",
+      "example": {
+        "lang": "cpp",
+        "code": "int src[2] = {10, 20}, dst[2] = {0, 0}, *d_buf = nullptr;\ncudaMalloc(&d_buf, 2 * sizeof(int));\n// Copy from CPU to GPU, then copy back from GPU to a second CPU array.\ncudaMemcpy(d_buf, src, 2 * sizeof(int), cudaMemcpyHostToDevice);\ncudaMemcpy(dst, d_buf, 2 * sizeof(int), cudaMemcpyDeviceToHost);\nprintf(\"%d %d\\n\", dst[0], dst[1]);\ncudaFree(d_buf);",
+        "output": "10 20"
+      },
+      "gotcha": "Mixing up cudaMemcpyHostToDevice and cudaMemcpyDeviceToHost returns cudaErrorInvalidValue or silently copies garbage.",
+      "related": [
+        "cuda-malloc",
+        "cuda-free",
+        "cuda-memset"
+      ],
+      "keywords": [
+        "copy",
+        "transfer",
+        "pcie",
+        "host",
+        "device"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html"
+    },
+    {
+      "id": "cuda-free",
+      "name": "cudaFree",
+      "signature": "cudaError_t cudaFree(void* devPtr)",
+      "module": "CUDA Runtime Memory",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Releases a GPU memory allocation previously created by cudaMalloc or cudaMallocManaged so other kernels can reuse that VRAM.",
+      "params": [
+        {
+          "name": "devPtr",
+          "type": "void*",
+          "description": "Device pointer to free (passing nullptr is a safe no-op)."
+        }
+      ],
+      "returns": "cudaSuccess when freed cleanly, or an error code if the pointer is invalid.",
+      "example": {
+        "lang": "cpp",
+        "code": "// Allocate a temporary GPU array and free it as soon as work completes.\nint* d_temp = nullptr;\ncudaMalloc(&d_temp, 1024 * sizeof(int));\n// Free the GPU buffer and clear the pointer to avoid accidental reuse.\ncudaError_t err = cudaFree(d_temp);\nd_temp = nullptr;\nprintf(\"%s\\n\", cudaGetErrorString(err));",
+        "output": "no error"
+      },
+      "gotcha": "Calling standard C free() or C++ delete on a cudaMalloc pointer crashes the host process; always match cudaMalloc with cudaFree.",
+      "related": [
+        "cuda-malloc",
+        "cuda-malloc-managed"
+      ],
+      "keywords": [
+        "deallocate",
+        "release",
+        "memory",
+        "vram",
+        "cleanup"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html"
+    },
+    {
+      "id": "cuda-memset",
+      "name": "cudaMemset",
+      "signature": "cudaError_t cudaMemset(void* devPtr, int value, size_t count)",
+      "module": "CUDA Runtime Memory",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Initializes every byte in a GPU memory region to a single byte value, commonly used to zero-initialize counters and output buffers.",
+      "params": [
+        {
+          "name": "devPtr",
+          "type": "void*",
+          "description": "Starting device pointer in GPU memory."
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "description": "Byte pattern (lowest 8 bits) written to every byte in the region."
+        },
+        {
+          "name": "count",
+          "type": "size_t",
+          "description": "Number of bytes to fill."
+        }
+      ],
+      "returns": "cudaSuccess on success, or an error code if the pointer or size is invalid.",
+      "example": {
+        "lang": "cpp",
+        "code": "int* d_total = nullptr;\nint host_total = 99;\ncudaMalloc(&d_total, sizeof(int));\n// Zero all 4 bytes of d_total directly on the GPU.\ncudaMemset(d_total, 0, sizeof(int));\n// Copy the zeroed integer back to verify.\ncudaMemcpy(&host_total, d_total, sizeof(int), cudaMemcpyDeviceToHost);\nprintf(\"%d\\n\", host_total);\ncudaFree(d_total);",
+        "output": "0"
+      },
+      "gotcha": "cudaMemset fills byte-by-byte, so passing 1 for an int array writes 0x01010101 (16843009) into each element instead of 1.",
+      "related": [
+        "cuda-malloc",
+        "cuda-memcpy",
+        "atomic-add"
+      ],
+      "keywords": [
+        "zero",
+        "fill",
+        "initialize",
+        "clear",
+        "buffer"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html"
+    },
+    {
+      "id": "cuda-malloc-managed",
+      "name": "cudaMallocManaged",
+      "signature": "cudaError_t cudaMallocManaged(void** devPtr, size_t size)",
+      "module": "CUDA Unified Memory",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Allocates Unified Memory accessible through a single pointer from both CPU code and GPU kernels, migrating memory pages automatically.",
+      "params": [
+        {
+          "name": "devPtr",
+          "type": "void**",
+          "description": "Address of the pointer that receives the shared host/device allocation."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Number of bytes to allocate in Unified Memory."
+        }
+      ],
+      "returns": "cudaSuccess on success, or a cudaError_t code on allocation failure.",
+      "example": {
+        "lang": "cpp",
+        "code": "// Allocate 2 ints accessible from both CPU and GPU without cudaMemcpy.\nint* shared = nullptr;\ncudaMallocManaged(&shared, 2 * sizeof(int));\n// Initialize directly from host code.\nshared[0] = 4; shared[1] = 9;\n// Synchronize after any GPU kernel before reading on the CPU.\ncudaDeviceSynchronize();\nprintf(\"%d %d\\n\", shared[0], shared[1]);\ncudaFree(shared);",
+        "output": "4 9"
+      },
+      "gotcha": "Always call cudaDeviceSynchronize() after a kernel before reading managed memory on the CPU to avoid race conditions or page faults.",
+      "related": [
+        "cuda-malloc",
+        "cuda-device-synchronize",
+        "cuda-free"
+      ],
+      "keywords": [
+        "unified memory",
+        "managed",
+        "allocate",
+        "shared pointer"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html"
+    },
+    {
+      "id": "cuda-device-synchronize",
+      "name": "cudaDeviceSynchronize",
+      "signature": "cudaError_t cudaDeviceSynchronize(void)",
+      "module": "CUDA Device Management",
+      "category": "async",
+      "level": "beginner",
+      "summary": "Pauses the host CPU thread until every previously queued GPU kernel, memory operation, and device printf call has finished.",
+      "params": [],
+      "returns": "cudaSuccess if all GPU work completed cleanly, or the first asynchronous runtime error encountered.",
+      "example": {
+        "lang": "cpp",
+        "code": "// Launch a kernel asynchronously on the GPU.\nhelloKernel<<<1, 2>>>();\n// Wait for the GPU to finish and flush its printf buffer before exiting.\ncudaError_t err = cudaDeviceSynchronize();\nprintf(\"Status: %s\\n\", cudaGetErrorString(err));",
+        "output": "Status: no error"
+      },
+      "gotcha": "Because kernel launches return to the CPU immediately, omitting cudaDeviceSynchronize() lets main() exit before device output appears or benchmarks finish.",
+      "related": [
+        "cuda-get-last-error",
+        "cuda-stream-create",
+        "printf-device"
+      ],
+      "keywords": [
+        "wait",
+        "sync",
+        "barrier",
+        "flush",
+        "async"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__DEVICE.html"
+    },
+    {
+      "id": "cuda-get-last-error",
+      "name": "cudaGetLastError",
+      "signature": "cudaError_t cudaGetLastError(void)",
+      "module": "CUDA Error Handling",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Returns the most recent CUDA runtime error from the current host thread and resets the stored error state back to cudaSuccess.",
+      "params": [],
+      "returns": "The last recorded cudaError_t value (cudaSuccess if no error occurred).",
+      "example": {
+        "lang": "cpp",
+        "code": "// Passing 0 threads per block is an invalid launch configuration.\nmyKernel<<<1, 0>>>();\n// Capture the launch error immediately after the <<<...>>> call.\ncudaError_t err = cudaGetLastError();\nprintf(\"%s\\n\", cudaGetErrorString(err));",
+        "output": "invalid configuration argument"
+      },
+      "gotcha": "Kernel launches do not return a value, so check cudaGetLastError() right after launch and cudaDeviceSynchronize() for execution-time memory errors.",
+      "related": [
+        "cuda-get-error-string",
+        "cuda-device-synchronize"
+      ],
+      "keywords": [
+        "error",
+        "debug",
+        "launch",
+        "check",
+        "status"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__ERROR.html"
+    },
+    {
+      "id": "cuda-get-error-string",
+      "name": "cudaGetErrorString",
+      "signature": "const char* cudaGetErrorString(cudaError_t error)",
+      "module": "CUDA Error Handling",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Translates a numeric cudaError_t return code into a human-readable C string explaining why a CUDA call or kernel failed.",
+      "params": [
+        {
+          "name": "error",
+          "type": "cudaError_t",
+          "description": "Error code returned by any CUDA Runtime API function or cudaGetLastError()."
+        }
+      ],
+      "returns": "Pointer to a null-terminated static message string such as \"no error\" or \"out of memory\".",
+      "example": {
+        "lang": "cpp",
+        "code": "// Convert a CUDA error code into readable diagnostic text.\ncudaError_t ok = cudaSuccess;\ncudaError_t oom = cudaErrorMemoryAllocation;\nprintf(\"%s | %s\\n\", cudaGetErrorString(ok), cudaGetErrorString(oom));",
+        "output": "no error | out of memory"
+      },
+      "gotcha": "The returned string lives in static CUDA runtime memory, so never modify or pass it to free().",
+      "related": [
+        "cuda-get-last-error",
+        "cuda-malloc"
+      ],
+      "keywords": [
+        "error",
+        "message",
+        "string",
+        "diagnostic",
+        "debug"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__ERROR.html"
+    },
+    {
+      "id": "thread-idx",
+      "name": "threadIdx / blockIdx",
+      "signature": "int idx = blockIdx.x * blockDim.x + threadIdx.x",
+      "module": "CUDA Built-in Variables",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Provides each GPU thread with its own 3D coordinates inside its block and grid so thousands of threads can process distinct array elements.",
+      "params": [
+        {
+          "name": "blockIdx",
+          "type": "uint3",
+          "description": "Zero-based index of the current thread block inside the grid (.x, .y, .z)."
+        },
+        {
+          "name": "blockDim",
+          "type": "dim3",
+          "description": "Number of threads per block along each axis (.x, .y, .z)."
+        },
+        {
+          "name": "threadIdx",
+          "type": "uint3",
+          "description": "Zero-based index of this thread within its block (.x, .y, .z)."
+        }
+      ],
+      "returns": "Read-only built-in structs available inside __global__ and __device__ functions.",
+      "example": {
+        "lang": "cpp",
+        "code": "__global__ void labelThreads(int* out, int n) {\n    // Map each (block, thread) pair to a unique 1D array position.\n    int i = blockIdx.x * blockDim.x + threadIdx.x;\n    // Only write when i falls within the array bounds.\n    if (i < n) out[i] = i;\n}\n// Launched with <<<2, 2>>> for n = 4 writes indices 0, 1, 2, 3.",
+        "output": "out = [0, 1, 2, 3]"
+      },
+      "gotcha": "When launching grids rounded up to a multiple of blockDim.x, always guard memory writes with if (i < n) to prevent out-of-bounds corruption.",
+      "related": [
+        "syncthreads",
+        "printf-device",
+        "atomic-add"
+      ],
+      "keywords": [
+        "index",
+        "grid",
+        "block",
+        "thread",
+        "coordinates"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#built-in-variables"
+    },
+    {
+      "id": "syncthreads",
+      "name": "__syncthreads",
+      "signature": "void __syncthreads(void)",
+      "module": "CUDA Device Intrinsics",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Creates a block-level execution barrier so every thread in the same block finishes writing to __shared__ memory before any thread reads it.",
+      "params": [],
+      "returns": "void (resumes execution only after all threads in the block arrive and shared/global writes are visible).",
+      "example": {
+        "lang": "cpp",
+        "code": "__global__ void reverseBlock(int* data) {\n    __shared__ int tile[4];\n    int t = threadIdx.x;\n    // Every thread loads one value into fast on-chip shared memory.\n    tile[t] = data[t];\n    // Wait until all 4 threads have finished populating tile[].\n    __syncthreads();\n    // Now safely read from the opposite end of tile[].\n    data[t] = tile[3 - t];\n}",
+        "output": "[1, 2, 3, 4] -> [4, 3, 2, 1]"
+      },
+      "gotcha": "Never place __syncthreads() inside a conditional branch that only some threads in the block take, or the GPU kernel will deadlock forever.",
+      "related": [
+        "thread-idx",
+        "shfl-down-sync",
+        "atomic-add"
+      ],
+      "keywords": [
+        "barrier",
+        "shared memory",
+        "sync",
+        "race condition",
+        "block"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#synchronization-functions"
+    },
+    {
+      "id": "atomic-add",
+      "name": "atomicAdd",
+      "signature": "T atomicAdd(T* address, T val)",
+      "module": "CUDA Atomic Functions",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Performs a thread-safe read-modify-write addition at a shared or global memory address so concurrent GPU threads never lose updates.",
+      "params": [
+        {
+          "name": "address",
+          "type": "T*",
+          "description": "Pointer to an int, unsigned int, unsigned long long, or float in global or shared memory."
+        },
+        {
+          "name": "val",
+          "type": "T",
+          "description": "Amount to add atomically to *address."
+        }
+      ],
+      "returns": "Returns the old value stored at *address immediately before the addition.",
+      "example": {
+        "lang": "cpp",
+        "code": "__global__ void countHits(int* total) {\n    // Safely add 1 from every thread in the launch grid without races.\n    atomicAdd(total, 1);\n}\n// Launching countHits<<<2, 32>>> on a zeroed counter yields 64.",
+        "output": "*total = 64"
+      },
+      "gotcha": "Having thousands of threads hammer one global address with atomicAdd serializes them; reduce inside each block or warp first, then do one atomicAdd per block.",
+      "related": [
+        "cuda-memset",
+        "syncthreads",
+        "shfl-down-sync"
+      ],
+      "keywords": [
+        "atomic",
+        "race",
+        "histogram",
+        "counter",
+        "sum"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#atomic-functions"
+    },
+    {
+      "id": "printf-device",
+      "name": "printf (device)",
+      "signature": "int printf(const char* format, ...)",
+      "module": "CUDA Device I/O",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints formatted text directly from inside a GPU kernel so you can inspect thread indices and intermediate values while debugging.",
+      "params": [
+        {
+          "name": "format",
+          "type": "const char*",
+          "description": "Standard C printf format string such as \"t=%d val=%.2f\\n\"."
+        }
+      ],
+      "returns": "Number of arguments formatted; text is buffered on the GPU until host synchronization.",
+      "example": {
+        "lang": "cpp",
+        "code": "__global__ void greet() {\n    // Print each thread's local ID from inside the GPU kernel.\n    printf(\"Thread %d ready\\n\", threadIdx.x);\n}\n// Launch 2 threads and synchronize so the GPU flushes its output buffer.\n// greet<<<1, 2>>>(); cudaDeviceSynchronize();",
+        "output": "Thread 0 ready\nThread 1 ready"
+      },
+      "gotcha": "Device printf uses a fixed-size circular buffer and threads print in arbitrary order; always call cudaDeviceSynchronize() to see the output.",
+      "related": [
+        "thread-idx",
+        "cuda-device-synchronize"
+      ],
+      "keywords": [
+        "print",
+        "debug",
+        "stdout",
+        "kernel",
+        "log"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#formatted-output"
+    },
+    {
+      "id": "cuda-stream-create",
+      "name": "cudaStreamCreate",
+      "signature": "cudaError_t cudaStreamCreate(cudaStream_t* pStream)",
+      "module": "CUDA Stream Management",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Creates an independent asynchronous GPU command queue so multiple kernels and pinned memory transfers can execute concurrently.",
+      "params": [
+        {
+          "name": "pStream",
+          "type": "cudaStream_t*",
+          "description": "Output pointer receiving the newly created stream handle."
+        }
+      ],
+      "returns": "cudaSuccess on success, or an error code if stream creation fails.",
+      "example": {
+        "lang": "cpp",
+        "code": "// Create a dedicated non-default stream for asynchronous work.\ncudaStream_t stream;\ncudaStreamCreate(&stream);\n// Launch a kernel on that stream, wait only for that stream, then destroy it.\nworkKernel<<<1, 64, 0, stream>>>(d_data);\ncudaStreamSynchronize(stream);\ncudaStreamDestroy(stream);",
+        "output": "Stream completed workKernel cleanly"
+      },
+      "gotcha": "Asynchronous cudaMemcpyAsync transfers only overlap with kernels when the host buffer is page-locked (allocated with cudaMallocHost).",
+      "related": [
+        "cuda-event-record",
+        "cuda-device-synchronize"
+      ],
+      "keywords": [
+        "stream",
+        "overlap",
+        "pipeline",
+        "concurrency",
+        "queue"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__STREAM.html"
+    },
+    {
+      "id": "cuda-event-record",
+      "name": "cudaEventRecord",
+      "signature": "cudaError_t cudaEventRecord(cudaEvent_t event, cudaStream_t stream = 0)",
+      "module": "CUDA Event Management",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Inserts a hardware timestamp marker into a GPU stream so you can time kernel execution accurately without host clock skew.",
+      "params": [
+        {
+          "name": "event",
+          "type": "cudaEvent_t",
+          "description": "Event handle created with cudaEventCreate."
+        },
+        {
+          "name": "stream",
+          "type": "cudaStream_t",
+          "optional": true,
+          "description": "Target stream where the marker is recorded (defaults to stream 0)."
+        }
+      ],
+      "returns": "cudaSuccess when queued; pair with cudaEventSynchronize and cudaEventElapsedTime to read milliseconds.",
+      "example": {
+        "lang": "cpp",
+        "code": "cudaEvent_t start, stop;\ncudaEventCreate(&start); cudaEventCreate(&stop);\n// Record GPU timestamps immediately before and after the kernel.\ncudaEventRecord(start);\nworkKernel<<<4, 256>>>(d_data);\ncudaEventRecord(stop);\n// Wait for stop to complete and compute elapsed milliseconds.\ncudaEventSynchronize(stop);\nfloat ms = 0.0f;\ncudaEventElapsedTime(&ms, start, stop);\nprintf(\"Elapsed: %.3f ms\\n\", ms);",
+        "output": "Elapsed: 0.042 ms"
+      },
+      "gotcha": "Run at least one warmup kernel before recording start so first-call GPU context setup does not skew your timing measurement.",
+      "related": [
+        "cuda-stream-create",
+        "cuda-device-synchronize"
+      ],
+      "keywords": [
+        "timer",
+        "benchmark",
+        "profile",
+        "latency",
+        "milliseconds"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EVENT.html"
+    },
+    {
+      "id": "shfl-down-sync",
+      "name": "__shfl_down_sync",
+      "signature": "T __shfl_down_sync(unsigned mask, T var, unsigned delta, int width = 32)",
+      "module": "CUDA Warp Shuffle",
+      "category": "numbers",
+      "level": "advanced",
+      "summary": "Exchanges a register value directly with a thread delta lanes higher in the same 32-thread warp without touching shared memory.",
+      "params": [
+        {
+          "name": "mask",
+          "type": "unsigned",
+          "description": "32-bit bitmask of participating warp lanes (0xffffffff for all 32 lanes)."
+        },
+        {
+          "name": "var",
+          "type": "T",
+          "description": "Local register value held by each thread."
+        },
+        {
+          "name": "delta",
+          "type": "unsigned",
+          "description": "Lane offset to read from (lane i reads from lane i + delta)."
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "optional": true,
+          "description": "Logical warp partition size (power of two up to 32, default 32)."
+        }
+      ],
+      "returns": "The value of var from lane (laneId + delta), or the caller's own var if out of range.",
+      "example": {
+        "lang": "cpp",
+        "code": "__device__ int warpSum(int val) {\n    // Fold 32 warp lanes into lane 0 in 5 register-to-register steps.\n    for (int offset = 16; offset > 0; offset /= 2) {\n        val += __shfl_down_sync(0xffffffff, val, offset);\n    }\n    return val;\n}\n// If every lane holds 1, lane 0 receives 32.",
+        "output": "lane 0 returns 32"
+      },
+      "gotcha": "Every lane set in mask must execute the __shfl_down_sync instruction together; use __activemask() only when you know which lanes are converged.",
+      "related": [
+        "syncthreads",
+        "atomic-add"
+      ],
+      "keywords": [
+        "warp",
+        "reduction",
+        "shuffle",
+        "simd",
+        "register"
+      ],
+      "docUrl": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#warp-shuffle-functions"
+    }
+  ]
+}

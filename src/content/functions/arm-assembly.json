@@ -1,0 +1,675 @@
+{
+  "langId": "arm-assembly",
+  "langName": "Arm assembly",
+  "shikiLang": "asm",
+  "officialDocsName": "Arm A64 Instruction Set Architecture",
+  "officialDocsUrl": "https://developer.arm.com/documentation/ddi0602/latest/",
+  "beginnerNote": "These examples use 64-bit Arm (AArch64) GNU assembler syntax on Linux. Registers x0 through x30 hold 64-bit integers, w0 through w30 access their lower 32 bits, and xzr always reads as zero. Assemble with aarch64-linux-gnu-as, link with aarch64-linux-gnu-ld, and run or trace under qemu-aarch64 and gdb-multiarch.",
+  "walkthrough": {
+    "title": "Sum three readings in memory",
+    "subtitle": "Point a register at three 64-bit integers in read-only memory, loop over each item to add it up, and return the sum as the Linux exit status.",
+    "code": ".section .rodata\n.balign 8\ncounts: .quad 6, 9, 5\n\n.text\n.global _start\n_start:\n    // Load the PC-relative address of the counts array into x1.\n    adr x1, counts\n    // Initialize the running total in x0 to 0 and remaining items in x2 to 3.\n    mov x0, #0\n    mov x2, #3\nloop:\n    // Load one 64-bit integer from [x1] into x3, then advance x1 by 8 bytes.\n    ldr x3, [x1], #8\n    // Add the loaded integer into the running total.\n    add x0, x0, x3\n    // Decrement the remaining item counter by 1.\n    sub x2, x2, #1\n    // Compare the remaining counter against 0 to update the NZCV flags.\n    cmp x2, #0\n    // Jump back to loop while x2 is not equal to 0.\n    b.ne loop\n    // Invoke Linux AArch64 sys_exit (93) with x0 = 20 as the exit status.\n    mov x8, #93\n    svc #0",
+    "output": "Exit status: 20 (x0 = 20)",
+    "fnIds": [
+      "adr",
+      "mov",
+      "ldr",
+      "add",
+      "sub",
+      "cmp",
+      "b-cond",
+      "svc"
+    ]
+  },
+  "functions": [
+    {
+      "id": "mov",
+      "name": "MOV",
+      "signature": "mov xd, xn_or_imm",
+      "module": "A64 Base",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Copies a value from another register or a small constant immediate directly into a destination register.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination 64-bit (x0–x30) or 32-bit (w0–w30) register."
+        },
+        {
+          "name": "xn_or_imm",
+          "type": "register | immediate",
+          "description": "Source register or an immediate constant that fits the A64 encoding."
+        }
+      ],
+      "returns": "Writes the copied value into the destination register without changing NZCV flags.",
+      "example": {
+        "lang": "asm",
+        "code": "// Put the integer 42 into register x0.\nmov x0, #42\n// Copy the value of x0 into x1.\nmov x1, x0\n// Zero x2 using the hardware zero register xzr.\nmov x2, xzr",
+        "output": "x0 = 42, x1 = 42, x2 = 0"
+      },
+      "gotcha": "Writing to a 32-bit w register like mov w0, #7 automatically clears the upper 32 bits of x0.",
+      "related": [
+        "movz",
+        "add",
+        "adr"
+      ],
+      "keywords": [
+        "assign",
+        "copy",
+        "register",
+        "immediate",
+        "zero"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "movz",
+      "name": "MOVZ",
+      "signature": "movz xd, #imm16{, lsl #shift}",
+      "module": "A64 Base",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Loads a 16-bit immediate constant at a chosen 16-bit bit position and sets all other bits in the register to zero.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination 64-bit or 32-bit register."
+        },
+        {
+          "name": "imm16",
+          "type": "immediate",
+          "description": "Unsigned 16-bit constant (0x0000 to 0xFFFF)."
+        },
+        {
+          "name": "shift",
+          "type": "immediate",
+          "optional": true,
+          "description": "Optional left shift amount: 0, 16, 32, or 48 bits."
+        }
+      ],
+      "returns": "Writes the shifted 16-bit value into xd with all remaining bit positions cleared to 0.",
+      "example": {
+        "lang": "asm",
+        "code": "// Load the lower 16 bits (0x3456) and clear the upper 48 bits of x0.\nmovz x0, #0x3456\n// Insert 0x1200 into bits 16..31 while keeping the lower 16 bits.\nmovk x0, #0x1200, lsl #16",
+        "output": "x0 = 0x0000000012003456"
+      },
+      "gotcha": "Every A64 instruction is 32 bits wide, so arbitrary 64-bit constants require movz followed by up to three movk instructions.",
+      "related": [
+        "mov",
+        "lsl"
+      ],
+      "keywords": [
+        "constant",
+        "64-bit",
+        "immediate",
+        "movk",
+        "wide"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "add",
+      "name": "ADD",
+      "signature": "add xd, xn, xm_or_imm",
+      "module": "A64 Base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds two register values, or a register and a 12-bit immediate, and stores the sum in a third destination register.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination register that receives the sum."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "First input register."
+        },
+        {
+          "name": "xm_or_imm",
+          "type": "register | immediate",
+          "description": "Second input register (optionally shifted) or a 12-bit unsigned immediate."
+        }
+      ],
+      "returns": "Writes xn + operand into xd. Use adds if you also need to update the NZCV condition flags.",
+      "example": {
+        "lang": "asm",
+        "code": "// Load two starting values into x1 and x2.\nmov x1, #14\nmov x2, #9\n// Compute x0 = x1 + x2 without overwriting x1 or x2.\nadd x0, x1, x2\n// Add a small constant directly to x0.\nadd x0, x0, #5",
+        "output": "x0 = 28, x1 = 14, x2 = 9"
+      },
+      "gotcha": "Plain add never updates the NZCV condition flags; use adds when checking for carry or overflow.",
+      "related": [
+        "sub",
+        "mul",
+        "lsl"
+      ],
+      "keywords": [
+        "plus",
+        "sum",
+        "arithmetic",
+        "increment",
+        "adds"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "sub",
+      "name": "SUB",
+      "signature": "sub xd, xn, xm_or_imm",
+      "module": "A64 Base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Subtracts a register or immediate constant from a source register and writes the difference to a destination register.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination register that receives the difference."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Minuend register (the value subtracted from)."
+        },
+        {
+          "name": "xm_or_imm",
+          "type": "register | immediate",
+          "description": "Subtrahend register or 12-bit unsigned immediate."
+        }
+      ],
+      "returns": "Writes xn - operand into xd. Use subs to update the NZCV condition flags.",
+      "example": {
+        "lang": "asm",
+        "code": "// Start with 50 items in x1 and remove 12 in x2.\nmov x1, #50\nmov x2, #12\n// Store the remaining count in x0.\nsub x0, x1, x2\n// Subtract 1 more using an immediate constant.\nsub x0, x0, #1",
+        "output": "x0 = 37"
+      },
+      "gotcha": "When using subs for conditional loops, Arm sets the carry flag C=1 when there is no borrow (xn >= xm), which is the opposite of x86.",
+      "related": [
+        "add",
+        "cmp",
+        "b-cond"
+      ],
+      "keywords": [
+        "minus",
+        "subtract",
+        "decrement",
+        "difference",
+        "subs"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "mul",
+      "name": "MUL",
+      "signature": "mul xd, xn, xm",
+      "module": "A64 Base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Multiplies two integer registers and writes the lower 64 bits (or 32 bits for w registers) of the product into the destination.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination register for the product."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "First multiplicand register."
+        },
+        {
+          "name": "xm",
+          "type": "register",
+          "description": "Second multiplicand register."
+        }
+      ],
+      "returns": "Writes (xn * xm) truncated to register width into xd without updating flags.",
+      "example": {
+        "lang": "asm",
+        "code": "// Load crate count (7) and items per crate (12) into registers.\nmov x1, #7\nmov x2, #12\n// Multiply both registers and store the result in x0.\nmul x0, x1, x2",
+        "output": "x0 = 84"
+      },
+      "gotcha": "mul does not accept immediate operands; load constants into a register first or use lsl for powers of two.",
+      "related": [
+        "udiv",
+        "add",
+        "lsl"
+      ],
+      "keywords": [
+        "multiply",
+        "product",
+        "math",
+        "madd"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "udiv",
+      "name": "UDIV",
+      "signature": "udiv xd, xn, xm",
+      "module": "A64 Base",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Divides one unsigned integer register by another and writes the truncated integer quotient into the destination register.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination register for the unsigned quotient."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Unsigned dividend register."
+        },
+        {
+          "name": "xm",
+          "type": "register",
+          "description": "Unsigned divisor register."
+        }
+      ],
+      "returns": "Writes floor(xn / xm) into xd, or 0 if xm is zero.",
+      "example": {
+        "lang": "asm",
+        "code": "// Divide 25 total parts into groups of 4.\nmov x1, #25\nmov x2, #4\n// Compute the whole number of full groups in x0.\nudiv x0, x1, x2\n// Compute the remainder with msub: x3 = x1 - (x0 * x2).\nmsub x3, x0, x2, x1",
+        "output": "x0 = 6, x3 = 1"
+      },
+      "gotcha": "Unlike x86, AArch64 udiv and sdiv never raise a hardware exception on division by zero; they silently return 0.",
+      "related": [
+        "mul",
+        "sub"
+      ],
+      "keywords": [
+        "divide",
+        "quotient",
+        "unsigned",
+        "sdiv",
+        "remainder"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "lsl",
+      "name": "LSL",
+      "signature": "lsl xd, xn, #shift",
+      "module": "A64 Base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Shifts all bits of a register to the left by a given number of positions, filling vacated low bits with zeros.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination register for the shifted value."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Source register to shift."
+        },
+        {
+          "name": "shift",
+          "type": "immediate | register",
+          "description": "Number of bit positions to shift left (0–63 for x registers)."
+        }
+      ],
+      "returns": "Writes xn << shift into xd, effectively multiplying unsigned values by 2^shift.",
+      "example": {
+        "lang": "asm",
+        "code": "// Start with array index 5 in x1.\nmov x1, #5\n// Shift left by 3 bits (multiply by 8) to compute a 64-bit byte offset.\nlsl x0, x1, #3",
+        "output": "x0 = 40"
+      },
+      "gotcha": "Bits shifted past the top of the register are discarded without setting an overflow flag.",
+      "related": [
+        "mul",
+        "add",
+        "ldr"
+      ],
+      "keywords": [
+        "shift",
+        "bitwise",
+        "power of two",
+        "scale",
+        "offset"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "ldr",
+      "name": "LDR",
+      "signature": "ldr xd, [xn{, #offset}]",
+      "module": "A64 Load/Store",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Reads a 64-bit (x register) or 32-bit (w register) integer from memory at a base pointer plus an optional offset.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination register that receives the loaded word."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Base register holding the memory address."
+        },
+        {
+          "name": "offset",
+          "type": "immediate | register",
+          "optional": true,
+          "description": "Optional byte offset or scaled index added to the base address."
+        }
+      ],
+      "returns": "Copies the value from memory into xd; post-indexed [xn], #8 also advances xn.",
+      "example": {
+        "lang": "asm",
+        "code": "// Assume x1 points to a .quad array containing {10, 20, 30}.\n// Load the first 64-bit element at offset 0 into x0.\nldr x0, [x1]\n// Load the second 64-bit element at byte offset 8 into x2.\nldr x2, [x1, #8]",
+        "output": "x0 = 10, x2 = 20"
+      },
+      "gotcha": "Writing ldr x0, [x1] reads memory at x1, whereas adr x0, label computes the address itself without reading memory.",
+      "related": [
+        "str",
+        "ldrb",
+        "adr"
+      ],
+      "keywords": [
+        "load",
+        "memory",
+        "array",
+        "read",
+        "pointer"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "ldrb",
+      "name": "LDRB",
+      "signature": "ldrb wd, [xn{, #offset}]",
+      "module": "A64 Load/Store",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Loads a single unsigned byte from memory into a 32-bit register and zero-extends the remaining upper bits.",
+      "params": [
+        {
+          "name": "wd",
+          "type": "register",
+          "description": "Destination 32-bit w register (upper 32 bits of x are also zeroed)."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Base address register pointing into a byte buffer or string."
+        },
+        {
+          "name": "offset",
+          "type": "immediate",
+          "optional": true,
+          "description": "Optional byte offset or post-index increment such as [x1], #1."
+        }
+      ],
+      "returns": "Stores the loaded unsigned byte (0–255) in wd and zeroes bits 8 through 63.",
+      "example": {
+        "lang": "asm",
+        "code": "// Assume x1 points to the ASCII string \"Hi\".\n// Load 'H' (0x48 = 72) into w0 and advance x1 to the next character.\nldrb w0, [x1], #1\n// Load 'i' (0x69 = 105) into w2.\nldrb w2, [x1]",
+        "output": "w0 = 72 ('H'), w2 = 105 ('i')"
+      },
+      "gotcha": "Use ldrsb instead of ldrb when reading signed int8_t bytes, because ldrb treats 0xFF as +255 rather than -1.",
+      "related": [
+        "ldr",
+        "str",
+        "cmp"
+      ],
+      "keywords": [
+        "byte",
+        "char",
+        "ascii",
+        "string",
+        "load"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "str",
+      "name": "STR",
+      "signature": "str xt, [xn{, #offset}]",
+      "module": "A64 Load/Store",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Writes a 64-bit (x register) or 32-bit (w register) value from a register into RAM at the target memory address.",
+      "params": [
+        {
+          "name": "xt",
+          "type": "register",
+          "description": "Source register whose value will be written to memory."
+        },
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Base register holding the destination memory address."
+        },
+        {
+          "name": "offset",
+          "type": "immediate",
+          "optional": true,
+          "description": "Optional byte offset, pre-index ([xn, #-16]!), or post-index ([xn], #8)."
+        }
+      ],
+      "returns": "Writes the register contents to memory; leaves xt unchanged.",
+      "example": {
+        "lang": "asm",
+        "code": "// Prepare two values to store in a writable buffer pointed to by x1.\nmov x0, #100\nmov x2, #250\n// Store 100 at [x1 + 0] and 250 at [x1 + 8].\nstr x0, [x1]\nstr x2, [x1, #8]",
+        "output": "*(uint64_t*)x1 = 100, *(uint64_t*)(x1 + 8) = 250"
+      },
+      "gotcha": "Unlike most A64 instructions where the first operand is the destination, str places the source register first and the memory destination second.",
+      "related": [
+        "ldr",
+        "ldrb",
+        "adr"
+      ],
+      "keywords": [
+        "store",
+        "write",
+        "memory",
+        "array",
+        "stack"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "adr",
+      "name": "ADR",
+      "signature": "adr xd, label",
+      "module": "A64 Base",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Computes the exact memory address of a nearby label relative to the current program counter without accessing memory.",
+      "params": [
+        {
+          "name": "xd",
+          "type": "register",
+          "description": "Destination 64-bit register that receives the computed pointer."
+        },
+        {
+          "name": "label",
+          "type": "symbol",
+          "description": "Target label located within plus or minus 1 MB of the instruction."
+        }
+      ],
+      "returns": "Writes the 64-bit address of label into xd.",
+      "example": {
+        "lang": "asm",
+        "code": "// Form a pointer to the read-only label 'msg' in x1.\nadr x1, msg\n// Load the first byte at that address into w0.\nldrb w0, [x1]",
+        "output": "x1 = address of msg, w0 = first byte of msg"
+      },
+      "gotcha": "adr reaches only plus or minus 1 MB; for symbols further away across ELF sections, use adrp followed by add with :lo12:label.",
+      "related": [
+        "ldr",
+        "ldrb",
+        "svc"
+      ],
+      "keywords": [
+        "address",
+        "pointer",
+        "label",
+        "pc-relative",
+        "adrp"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "cmp",
+      "name": "CMP",
+      "signature": "cmp xn, xm_or_imm",
+      "module": "A64 Base",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Compares two values by subtracting the second from the first and updating the NZCV condition flags while discarding the numeric result.",
+      "params": [
+        {
+          "name": "xn",
+          "type": "register",
+          "description": "Left-hand register being compared."
+        },
+        {
+          "name": "xm_or_imm",
+          "type": "register | immediate",
+          "description": "Right-hand register or 12-bit immediate to compare against."
+        }
+      ],
+      "returns": "Updates the N (negative), Z (zero), C (no borrow), and V (overflow) flags without altering xn.",
+      "example": {
+        "lang": "asm",
+        "code": "// Compare x0 (10) against the threshold 10.\nmov x0, #10\ncmp x0, #10\n// Because 10 - 10 == 0, the Zero flag Z is set to 1.\nb.eq matched",
+        "output": "Z = 1, N = 0, C = 1, V = 0 (branches to matched)"
+      },
+      "gotcha": "cmp is an alias for subs xzr, xn, xm_or_imm; compare two registers of matching width (both x or both w).",
+      "related": [
+        "b-cond",
+        "sub"
+      ],
+      "keywords": [
+        "compare",
+        "flags",
+        "nzcv",
+        "condition",
+        "equals"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "b-cond",
+      "name": "B.<cond>",
+      "signature": "b.<cond> label",
+      "module": "A64 Branches",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Conditionally jumps execution to a target label when the current NZCV flags satisfy a condition code such as eq, ne, lt, or ge.",
+      "params": [
+        {
+          "name": "cond",
+          "type": "condition code",
+          "description": "Condition suffix: eq, ne, lt/gt/le/ge (signed), or lo/hi/ls/hs (unsigned)."
+        },
+        {
+          "name": "label",
+          "type": "symbol",
+          "description": "Destination code label within plus or minus 1 MB."
+        }
+      ],
+      "returns": "Transfers control to label if the condition holds; otherwise continues to the next instruction.",
+      "example": {
+        "lang": "asm",
+        "code": "// Clamp x0 to a minimum of 0.\nmov x0, #-5\ncmp x0, #0\n// Skip resetting x0 if it is already greater than or equal to 0.\nb.ge done\nmov x0, #0\ndone:",
+        "output": "x0 = 0 (branch not taken because -5 < 0)"
+      },
+      "gotcha": "Use lt/le/gt/ge for signed integers and lo/ls/hi/hs for unsigned integers or memory addresses.",
+      "related": [
+        "cmp",
+        "bl",
+        "sub"
+      ],
+      "keywords": [
+        "branch",
+        "jump",
+        "if",
+        "loop",
+        "conditional"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "bl",
+      "name": "BL",
+      "signature": "bl label",
+      "module": "A64 Branches",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Calls a subroutine by storing the address of the following instruction in the link register x30 and jumping to the target label.",
+      "params": [
+        {
+          "name": "label",
+          "type": "symbol",
+          "description": "Entry label of the function to call."
+        }
+      ],
+      "returns": "Sets x30 (LR) to the return address and transfers control to label; return values follow AAPCS64 in x0.",
+      "example": {
+        "lang": "asm",
+        "code": "// Pass 9 in x0 and call the double_it subroutine.\nmov x0, #9\nbl double_it\n// Execution resumes here with x0 = 18.\n\ndouble_it:\n    // Double x0 and return to the address saved in x30.\n    add x0, x0, x0\n    ret",
+        "output": "x0 = 18"
+      },
+      "gotcha": "A non-leaf function that executes another bl overwrites x30, so it must save x30 on the stack before calling anything else.",
+      "related": [
+        "b-cond",
+        "str",
+        "ldr"
+      ],
+      "keywords": [
+        "call",
+        "function",
+        "subroutine",
+        "link register",
+        "ret"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    },
+    {
+      "id": "svc",
+      "name": "SVC",
+      "signature": "svc #imm16",
+      "module": "A64 System",
+      "category": "io",
+      "level": "advanced",
+      "summary": "Triggers a supervisor call exception to ask the operating system kernel to perform a system call such as writing text or exiting.",
+      "params": [
+        {
+          "name": "imm16",
+          "type": "immediate",
+          "description": "16-bit immediate passed to the exception handler (always #0 on Linux AArch64)."
+        }
+      ],
+      "returns": "Kernel returns the syscall result (or negative -errno on failure) in register x0.",
+      "example": {
+        "lang": "asm",
+        "code": "// Write 3 bytes (\"OK\\n\") to stdout (fd 1) using Linux AArch64 sys_write (64).\nmov x0, #1\nadr x1, ok_msg\nmov x2, #3\nmov x8, #64\nsvc #0",
+        "output": "OK"
+      },
+      "gotcha": "Linux AArch64 uses the generic syscall table (read=63, write=64, exit=93), which differs completely from Linux x86-64 numbers.",
+      "related": [
+        "adr",
+        "mov"
+      ],
+      "keywords": [
+        "syscall",
+        "kernel",
+        "linux",
+        "write",
+        "exit"
+      ],
+      "docUrl": "https://developer.arm.com/documentation/ddi0602/latest/Base-Instructions"
+    }
+  ]
+}

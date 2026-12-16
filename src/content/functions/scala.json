@@ -1,0 +1,332 @@
+{
+  "langId": "scala",
+  "langName": "Scala",
+  "shikiLang": "scala",
+  "officialDocsName": "Scala standard library API",
+  "officialDocsUrl": "https://www.scala-lang.org/api/current/",
+  "beginnerNote": "Save one example in a .sc file and run it with scala filename.sc. A val gives a value a name. Read chained method calls from left to right, starting with the value before the first dot.",
+  "walkthrough": {
+    "title": "Add the valid readings",
+    "subtitle": "A sensor log has a gap marked with a dash. Turn each field into an optional number, keep the readings that parsed and total them.",
+    "code": "// The dash marks a missing reading between two samples.\nval fields = List(\"12\", \"-\", \"7\")\n// Each valid field contributes one integer. The dash contributes none.\nval readings = fields.flatMap(field => field.toIntOption)\n// Start at zero and add each reading to the running total.\nval total = readings.foldLeft(0)((sum, n) => sum + n)\nprintln(total)",
+    "output": "19",
+    "fnIds": [
+      "to-int-option",
+      "flat-map",
+      "fold-left",
+      "println"
+    ]
+  },
+  "functions": [
+    {
+      "id": "println",
+      "name": "println",
+      "signature": "println(x: Any): Unit",
+      "module": "scala.Predef",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a value on its own line so you can see what a calculation produced.",
+      "returns": "Unit. The visible effect is a line of text.",
+      "example": {
+        "lang": "scala",
+        "code": "// Give the selected input a label.\nval port = \"USB\"\n// Insert the label into a message and print it.\nprintln(s\"Input: $port\")",
+        "output": "Input: USB"
+      },
+      "related": [
+        "mk-string"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/Predef$.html"
+    },
+    {
+      "id": "to-int-option",
+      "name": "toIntOption",
+      "signature": "text.toIntOption: Option[Int]",
+      "module": "scala.collection.StringOps",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Reads a signed decimal integer from text and represents a failed conversion with None.",
+      "returns": "Some(n) for an integer in Int range, or None.",
+      "example": {
+        "lang": "scala",
+        "code": "// Read a signed offset from a label.\nval offset = \"-3\".toIntOption\n// Print both outcomes, including a label with a unit attached.\nprintln(offset)\nprintln(\"3mm\".toIntOption)",
+        "output": "Some(-3)\nNone"
+      },
+      "gotcha": "Spaces around a number also prevent this conversion. Trim the input first if spaces are allowed.",
+      "related": [
+        "get-or-else",
+        "flat-map"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/StringOps.html"
+    },
+    {
+      "id": "strip-prefix",
+      "name": "stripPrefix",
+      "signature": "text.stripPrefix(prefix: String): String",
+      "module": "scala.collection.StringOps",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes one matching prefix from the start of a string, which is handy for reading a tagged value.",
+      "returns": "The remaining text, or the original text when the prefix is absent.",
+      "example": {
+        "lang": "scala",
+        "code": "// Only the first pin label is a prefix.\nval label = \"pin-pin-4\"\n// Keep the second label as part of the name.\nprintln(label.stripPrefix(\"pin-\"))",
+        "output": "pin-4"
+      },
+      "related": [
+        "to-int-option"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/StringOps.html"
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "signature": "list.map[B](f: A => B): List[B]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Transforms each list item and puts its replacement in the same position in a new list.",
+      "returns": "A list with one transformed value for every input item.",
+      "example": {
+        "lang": "scala",
+        "code": "// Each distance is measured in centimetres.\nval cm = List(3, 8, 12)\n// Multiply each distance by ten to get millimetres.\nprintln(cm.map(n => n * 10))",
+        "output": "List(30, 80, 120)"
+      },
+      "related": [
+        "filter",
+        "flat-map"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "filter",
+      "name": "filter",
+      "signature": "list.filter(p: A => Boolean): List[A]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Keeps the items that pass a yes-or-no test while preserving their order and any duplicates.",
+      "returns": "A list of the passing items. It can be empty.",
+      "example": {
+        "lang": "scala",
+        "code": "// Two rooms happen to have the same temperature.\nval rooms = List(16, 22, 18, 22)\n// Keep one reading for each room warmer than 20 degrees.\nprintln(rooms.filter(t => t > 20))",
+        "output": "List(22, 22)"
+      },
+      "related": [
+        "find",
+        "count"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "find",
+      "name": "find",
+      "signature": "list.find(p: A => Boolean): Option[A]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Searches from the front and stops when it finds the first item that passes your test.",
+      "returns": "Some(item) for the first match, or None when there is no match.",
+      "example": {
+        "lang": "scala",
+        "code": "// Requests arrive in this order.\nval sizes = List(2, 9, 7)\n// Find the earliest request that needs more than five slots.\nprintln(sizes.find(n => n > 5))",
+        "output": "Some(9)"
+      },
+      "related": [
+        "filter",
+        "head-option"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "head-option",
+      "name": "headOption",
+      "signature": "list.headOption: Option[A]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Looks at the first item of a list and makes an empty list safe to handle.",
+      "returns": "Some(first) when the list has an item, otherwise None.",
+      "example": {
+        "lang": "scala",
+        "code": "// A queue can be empty before anyone joins it.\nval queue = List.empty[String]\n// Ask for its first name without indexing the list.\nprintln(queue.headOption)",
+        "output": "None"
+      },
+      "related": [
+        "get-or-else",
+        "find"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "get-or-else",
+      "name": "getOrElse",
+      "signature": "option.getOrElse[B >: A](default: => B): B",
+      "module": "scala.Option",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Opens a Some to get the value inside or supplies a fallback when the option is None.",
+      "returns": "The stored value or the result of evaluating default.",
+      "example": {
+        "lang": "scala",
+        "code": "// No desk has been assigned yet.\nval desk: Option[String] = None\n// Supply a readable label for the empty option.\nprintln(desk.getOrElse(\"Unassigned\"))",
+        "output": "Unassigned"
+      },
+      "gotcha": "Scala evaluates the fallback expression only when the option is None.",
+      "related": [
+        "head-option",
+        "to-int-option"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/Option.html"
+    },
+    {
+      "id": "take",
+      "name": "take",
+      "signature": "list.take(n: Int): List[A]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Copies up to the first n items in order, which lets a short list serve as its own preview.",
+      "returns": "A list containing at most n items. Nonpositive counts give an empty list.",
+      "example": {
+        "lang": "scala",
+        "code": "// Only two departures are scheduled.\nval times = List(\"09:10\", \"09:40\")\n// A three-item preview still fits both departures.\nprintln(times.take(3))",
+        "output": "List(09:10, 09:40)"
+      },
+      "related": [
+        "head-option",
+        "filter"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "distinct",
+      "name": "distinct",
+      "signature": "list.distinct: List[A]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Keeps the first occurrence of each different value as it walks through a list.",
+      "returns": "A list of unique values in their original encounter order.",
+      "example": {
+        "lang": "scala",
+        "code": "// A scanner recorded repeat visits.\nval rooms = List(\"B\", \"A\", \"B\", \"C\")\n// Show the order in which rooms were first visited.\nprintln(rooms.distinct)",
+        "output": "List(B, A, C)"
+      },
+      "related": [
+        "filter",
+        "count"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "count",
+      "name": "count",
+      "signature": "list.count(p: A => Boolean): Int",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts how many list elements satisfy a test, including repeated matches.",
+      "returns": "An Int giving the number of matches, starting from zero.",
+      "example": {
+        "lang": "scala",
+        "code": "// A zero marks a missed pulse.\nval pulses = List(1, 0, 1, 0, 0)\n// Count the missed pulses.\nprintln(pulses.count(n => n == 0))",
+        "output": "3"
+      },
+      "related": [
+        "filter",
+        "fold-left"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "mk-string",
+      "name": "mkString",
+      "signature": "list.mkString(sep: String): String",
+      "module": "scala.collection.immutable.List",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins the printed forms of list elements into one string with a separator between neighbors.",
+      "returns": "One String, empty for an empty list in this overload.",
+      "example": {
+        "lang": "scala",
+        "code": "// Store the stops in travel order.\nval stops = List(\"Dock\", \"Mill\", \"Park\")\n// Use a separator to draw the route on one line.\nprintln(stops.mkString(\" -> \"))",
+        "output": "Dock -> Mill -> Park"
+      },
+      "related": [
+        "map",
+        "println"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "flat-map",
+      "name": "flatMap",
+      "signature": "list.flatMap[B](f: A => IterableOnce[B]): List[B]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Lets each item contribute zero or more values, then gathers all contributions into a single list.",
+      "returns": "A list of the contributed values in traversal order.",
+      "example": {
+        "lang": "scala",
+        "code": "// A middle tray is empty, but the others hold labels.\nval trays = List(List(\"A\", \"B\"), List.empty[String], List(\"C\"))\n// Read all the trays as a single stream of labels.\nprintln(trays.flatMap(tray => tray))",
+        "output": "List(A, B, C)"
+      },
+      "related": [
+        "map",
+        "to-int-option"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "fold-left",
+      "name": "foldLeft",
+      "signature": "list.foldLeft[B](z: B)(op: (B, A) => B): B",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Carries a running value from left to right, updating it once for each item in the list.",
+      "params": [
+        {
+          "name": "z",
+          "description": "The starting balance or other initial value."
+        },
+        {
+          "name": "op",
+          "description": "Receives the current accumulated value first and the next list item second."
+        }
+      ],
+      "returns": "The final running value, or the starting value z for an empty list.",
+      "example": {
+        "lang": "scala",
+        "code": "// Begin with 20 credits and visit the prices in order.\nval prices = List(3, 5)\n// Each step receives the remaining balance and the next price.\nprintln(prices.foldLeft(20)((balance, price) => balance - price))",
+        "output": "12"
+      },
+      "related": [
+        "count",
+        "map"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    },
+    {
+      "id": "zip",
+      "name": "zip",
+      "signature": "list.zip[B](other: IterableOnce[B]): List[(A, B)]",
+      "module": "scala.collection.immutable.List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Pairs items at matching positions in two collections and stops when either side runs out.",
+      "returns": "A list of pairs as long as the shorter input.",
+      "example": {
+        "lang": "scala",
+        "code": "// The last name has no recorded score.\nval names = List(\"Ada\", \"Mo\", \"Li\")\nval scores = List(8, 6)\n// Pair each available score with its owner.\nprintln(names.zip(scores))",
+        "output": "List((Ada,8), (Mo,6))"
+      },
+      "related": [
+        "map",
+        "take"
+      ],
+      "docUrl": "https://www.scala-lang.org/api/current/scala/collection/immutable/List.html"
+    }
+  ]
+}

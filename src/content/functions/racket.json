@@ -1,0 +1,339 @@
+{
+  "langId": "racket",
+  "langName": "Racket",
+  "shikiLang": "racket",
+  "officialDocsName": "The Racket Reference",
+  "officialDocsUrl": "https://docs.racket-lang.org/reference/index.html",
+  "beginnerNote": "Open a new file in DrRacket, paste one complete example and click Run. In a call such as (length names), the procedure comes first and the arguments follow it. A leading quote makes a list like '(2 4) literal data.",
+  "walkthrough": {
+    "title": "Make one badge per visitor",
+    "subtitle": "The signup line has extra spaces and a repeat visitor. Clean the names and keep their first appearances to print a badge list.",
+    "code": "#lang racket\n\n;; The clipboard contains three signups in arrival order.\n(define signups (string-split \" Jo , Mei, Jo \" \",\"))\n;; Clean each name before comparing it with earlier signups.\n(define names (map string-trim signups))\n(define guests (remove-duplicates names))\n;; Join the two distinct names on one output line.\n(displayln (string-join guests \" / \"))",
+    "output": "Jo / Mei",
+    "fnIds": [
+      "string-split",
+      "map",
+      "string-trim",
+      "remove-duplicates",
+      "string-join",
+      "displayln"
+    ]
+  },
+  "functions": [
+    {
+      "id": "displayln",
+      "name": "displayln",
+      "signature": "(displayln value [out])",
+      "module": "racket/base",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a value in display form to the chosen output port and follows it with a newline.",
+      "returns": "A void value after writing the line.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Store a label as text.\n(define label \"Rack 2\")\n;; Display the text without quotation marks.\n(displayln label)",
+        "output": "Rack 2"
+      },
+      "related": [
+        "format",
+        "string-join"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/Writing.html"
+    },
+    {
+      "id": "format",
+      "name": "format",
+      "signature": "(format form value ...)",
+      "module": "racket/base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Fills a format string with values to build a message that you can save or print later.",
+      "returns": "A string containing the formatted message.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Use ~a for each value to be displayed.\n(define tag (format \"Bay ~a, shelf ~a\" 2 5))\n;; Writing the string is a separate step.\n(displayln tag)",
+        "output": "Bay 2, shelf 5"
+      },
+      "related": [
+        "displayln",
+        "string-join"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/Writing.html"
+    },
+    {
+      "id": "string-split",
+      "name": "string-split",
+      "signature": "(string-split text [separator])",
+      "module": "racket/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Separates text into a list of fields so each part can be examined or transformed on its own.",
+      "returns": "A list of strings in reading order. The default separator matches whitespace.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; A tab and a run of spaces both divide words.\n(define stops (string-split \"Dock\\tMill   Park\"))\n;; Count the words after splitting on whitespace.\n(displayln (length stops))",
+        "output": "3"
+      },
+      "related": [
+        "string-join",
+        "length"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/strings.html"
+    },
+    {
+      "id": "string-join",
+      "name": "string-join",
+      "signature": "(string-join strings [separator])",
+      "module": "racket/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Places a separator between neighboring strings and builds one line from the resulting pieces.",
+      "returns": "A string containing the joined pieces.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Each label is already a string.\n(define bins (list \"A2\" \"B4\" \"C1\"))\n;; Put a comma and one space between labels.\n(displayln (string-join bins \", \"))",
+        "output": "A2, B4, C1"
+      },
+      "related": [
+        "string-split",
+        "format"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/strings.html"
+    },
+    {
+      "id": "string-trim",
+      "name": "string-trim",
+      "signature": "(string-trim text [separator])",
+      "module": "racket/string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes matching separators from the edges of text, using whitespace as the default separator.",
+      "returns": "A string with the requested edge text removed.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; A pasted label has spaces around it.\n(define label \"  top shelf  \")\n;; Brackets reveal the edges after trimming.\n(displayln (format \"[~a]\" (string-trim label)))",
+        "output": "[top shelf]"
+      },
+      "related": [
+        "string-split",
+        "format"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/strings.html"
+    },
+    {
+      "id": "list",
+      "name": "list",
+      "signature": "(list value ...)",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Collects its argument values in a new list in the order in which they appear.",
+      "returns": "A proper list. Calling it with no arguments produces the empty list.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Give the first bin a computed number.\n(define start (+ 2 3))\n;; list evaluates its arguments before collecting their values.\n(displayln (list start (+ start 1) (+ start 2)))",
+        "output": "(5 6 7)"
+      },
+      "related": [
+        "cons",
+        "length"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "cons",
+      "name": "cons",
+      "signature": "(cons first rest)",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Constructs a pair. Passing a list as the second argument adds one new item to its front.",
+      "returns": "A pair whose first and second parts are the two arguments.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; This queue already has two item numbers.\n(define queue '(12 15))\n;; Put the urgent item at the front.\n(displayln (cons 8 queue))",
+        "output": "(8 12 15)"
+      },
+      "gotcha": "A second argument such as 5 gives a dotted pair, as in (cons 2 5).",
+      "related": [
+        "list",
+        "length"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "length",
+      "name": "length",
+      "signature": "(length lst)",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Walks through a proper list and counts the elements at its top level.",
+      "returns": "An exact nonnegative integer, with zero for an empty list.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; One tray holds a nested list of two parts.\n(define trays '((4 5) (2) ()))\n;; Count trays, including the empty one.\n(displayln (length trays))",
+        "output": "3"
+      },
+      "related": [
+        "list",
+        "filter"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "signature": "(map procedure lst ...)",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Calls a procedure on corresponding items of one or more lists and collects the answers in order.",
+      "returns": "A list of results with one result per input position.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Each row holds the count for one delivery round.\n(define morning '(3 1 4))\n(define evening '(2 5 1))\n;; Add the counts at each matching position.\n(displayln (map + morning evening))",
+        "output": "(5 6 5)"
+      },
+      "gotcha": "If you pass multiple lists to map, they must all have the same length.",
+      "related": [
+        "filter",
+        "foldl"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "filter",
+      "name": "filter",
+      "signature": "(filter predicate lst)",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Selects the list elements for which the predicate produces a true value and keeps their relative order.",
+      "returns": "A list of selected items. Only #f counts as false in Racket.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; A sensor marks idle intervals with zero.\n(define intervals '(0 3 0 5))\n;; Keep the intervals with positive duration.\n(displayln (filter positive? intervals))",
+        "output": "(3 5)"
+      },
+      "related": [
+        "map",
+        "remove-duplicates"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "foldl",
+      "name": "foldl",
+      "signature": "(foldl procedure initial lst ...)",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines each list element with a running value, visiting elements from the start of the list.",
+      "params": [
+        {
+          "name": "procedure",
+          "description": "Takes one item per input list, followed by the accumulator."
+        },
+        {
+          "name": "initial",
+          "description": "Starting accumulator."
+        },
+        {
+          "name": "lst",
+          "description": "A list to traverse. Additional lists must have the same length."
+        }
+      ],
+      "returns": "The accumulator after the last step, or initial for an empty list.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Each order spends some of a twenty-credit budget.\n(define costs '(3 5 2))\n;; The callback receives the item first and the current balance last.\n(displayln (foldl (lambda (cost balance) (- balance cost)) 20 costs))",
+        "output": "10"
+      },
+      "related": [
+        "map",
+        "length"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "remove-duplicates",
+      "name": "remove-duplicates",
+      "signature": "(remove-duplicates lst [same?])",
+      "module": "racket/list",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Keeps the first appearance of each distinct item, using equal? by default to compare values.",
+      "returns": "A list of distinct items in the order they were first encountered.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Two scans recorded pin 4.\n(define scans '(4 2 4 9))\n;; Keep one entry per pin, starting with the earliest scan.\n(displayln (remove-duplicates scans))",
+        "output": "(4 2 9)"
+      },
+      "related": [
+        "filter",
+        "length"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/pairs.html"
+    },
+    {
+      "id": "quotient",
+      "name": "quotient",
+      "signature": "(quotient dividend divisor)",
+      "module": "racket/base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Divides two integers and truncates the result toward zero, which can count complete groups.",
+      "returns": "The integer quotient. With exact integer inputs the result is exact.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Seventeen screws are packed four per bag.\n(define screws 17)\n;; Count the full bags.\n(displayln (quotient screws 4))",
+        "output": "4"
+      },
+      "related": [
+        "remainder"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/generic-numbers.html"
+    },
+    {
+      "id": "remainder",
+      "name": "remainder",
+      "signature": "(remainder dividend divisor)",
+      "module": "racket/base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds the amount left over after integer division using a quotient truncated toward zero.",
+      "returns": "The integer remainder. A nonzero remainder has the sign of the dividend.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; A kit needs four screws and the drawer holds seventeen.\n(define screws 17)\n;; Count the screws left after filling every complete kit.\n(displayln (remainder screws 4))",
+        "output": "1"
+      },
+      "related": [
+        "quotient"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/generic-numbers.html"
+    },
+    {
+      "id": "hash-ref",
+      "name": "hash-ref",
+      "signature": "(hash-ref table key [failure-result])",
+      "module": "racket/base",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Looks up a key in a hash table and can use a fallback when the key is missing.",
+      "returns": "The value stored for the key, or the supplied fallback value or thunk’s result.",
+      "example": {
+        "lang": "racket",
+        "code": "#lang racket\n\n;; Only the blue drawer has a recorded count.\n(define counts (hash \"blue\" 4))\n;; Compute a default of zero for the missing red drawer.\n(displayln (hash-ref counts \"red\" (lambda () 0)))",
+        "output": "0"
+      },
+      "gotcha": "Without a fallback, a missing key raises an exception.",
+      "related": [
+        "list",
+        "foldl"
+      ],
+      "docUrl": "https://docs.racket-lang.org/reference/hashtables.html"
+    }
+  ]
+}

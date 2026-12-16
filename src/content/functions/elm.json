@@ -1,0 +1,337 @@
+{
+  "langId": "elm",
+  "langName": "Elm",
+  "shikiLang": "elm",
+  "officialDocsName": "Elm core package reference",
+  "officialDocsUrl": "https://package.elm-lang.org/packages/elm/core/latest/",
+  "beginnerNote": "Each snippet is an Elm expression. Use it as the right-hand side of a definition in an Elm module. Output shows the resulting value in Elm notation. The |> operator sends the value on its left to the last argument of the function on its right.",
+  "walkthrough": {
+    "title": "Total the readings on a label",
+    "subtitle": "A label contains comma-separated counts and one smudged field. Split the text, keep the fields that parse as integers and add them.",
+    "code": "let\n    -- A question mark stands for a field that cannot be read.\n    label = \"8,?,0,3\"\n\n    -- Split at each comma, then keep the numbers inside successful Just values.\n    counts = String.split \",\" label |> List.filterMap String.toInt\nin\n-- Zero is a valid reading. The smudged field has already dropped out.\nList.sum counts",
+    "output": "11",
+    "fnIds": [
+      "string-split",
+      "string-to-int",
+      "list-filter-map",
+      "list-sum"
+    ]
+  },
+  "functions": [
+    {
+      "id": "string-trim",
+      "name": "String.trim",
+      "signature": "String.trim : String -> String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace at both ends of a string while leaving the text between them intact.",
+      "returns": "The cleaned String.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- The name came from a form with extra padding.\n    name = \"  Green Room  \"\nin\n-- Keep the space between the two words.\nString.trim name",
+        "output": "\"Green Room\""
+      },
+      "related": [
+        "string-split",
+        "string-to-int"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/String#trim"
+    },
+    {
+      "id": "string-split",
+      "name": "String.split",
+      "signature": "String.split : String -> String -> List String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Divides a string wherever a separator occurs and puts the pieces into a list in reading order.",
+      "returns": "A list of string fragments. Adjacent separators can produce an empty fragment.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- Two slashes leave a blank compartment.\n    label = \"A//C\"\nin\n-- Keep one entry for each compartment.\nString.split \"/\" label",
+        "output": "[\"A\",\"\",\"C\"]"
+      },
+      "related": [
+        "string-join",
+        "list-filter"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/String#split"
+    },
+    {
+      "id": "string-join",
+      "name": "String.join",
+      "signature": "String.join : String -> List String -> String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Connects a list of strings with a separator between neighbors so you can display them on one line.",
+      "returns": "One String. Joining an empty list gives an empty string.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- The breadcrumb has three levels.\n    path = [ \"Boards\", \"Lab\", \"Pins\" ]\nin\n-- Place a divider between levels.\nString.join \" > \" path",
+        "output": "\"Boards > Lab > Pins\""
+      },
+      "related": [
+        "string-split",
+        "list-map"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/String#join"
+    },
+    {
+      "id": "string-to-int",
+      "name": "String.toInt",
+      "signature": "String.toInt : String -> Maybe Int",
+      "module": "String",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Attempts to turn decimal text into an integer and represents a failed conversion explicitly.",
+      "returns": "Just an integer if parsing succeeds, or Nothing.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- This reading includes a unit.\n    reading = \"24V\"\nin\n-- Try to parse the entire field as an integer.\nString.toInt reading",
+        "output": "Nothing"
+      },
+      "related": [
+        "maybe-with-default",
+        "list-filter-map"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/String#toInt"
+    },
+    {
+      "id": "string-from-int",
+      "name": "String.fromInt",
+      "signature": "String.fromInt : Int -> String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts an integer to decimal text that can be placed in a label or joined to another string.",
+      "returns": "A String containing the integer’s digits and its sign when negative.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- This label belongs to the fifth drawer.\n    drawer = 5\nin\n-- Append the number as text.\n\"Drawer \" ++ String.fromInt drawer",
+        "output": "\"Drawer 5\""
+      },
+      "related": [
+        "string-to-int",
+        "string-join"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/String#fromInt"
+    },
+    {
+      "id": "list-map",
+      "name": "List.map",
+      "signature": "List.map : (a -> b) -> List a -> List b",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Applies a function to every item and collects one result for each item in the same order.",
+      "returns": "A list of transformed values, one per original item.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- These numbers identify free pins.\n    pins = [ 2, 4, 7 ]\nin\n-- Make each number a string for a label.\nList.map String.fromInt pins",
+        "output": "[\"2\",\"4\",\"7\"]"
+      },
+      "related": [
+        "string-from-int",
+        "list-filter-map"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#map"
+    },
+    {
+      "id": "list-filter",
+      "name": "List.filter",
+      "signature": "List.filter : (a -> Bool) -> List a -> List a",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Keeps only the list items that make the supplied test return True, preserving their order.",
+      "returns": "A list of all passing items, possibly empty.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- The cutoff for an alert is ten.\n    levels = [ 3, 10, 7, 14 ]\nin\n-- Keep readings at or above the cutoff.\nList.filter (\\level -> level >= 10) levels",
+        "output": "[10,14]"
+      },
+      "related": [
+        "list-filter-map",
+        "list-head"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#filter"
+    },
+    {
+      "id": "list-filter-map",
+      "name": "List.filterMap",
+      "signature": "List.filterMap : (a -> Maybe b) -> List a -> List b",
+      "module": "List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Maps each item to a Maybe, then collects the values inside Just and skips each Nothing.",
+      "returns": "A list of successful values in input order.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- A missing age was recorded as a dash.\n    ages = [ \"17\", \"-\", \"20\" ]\nin\n-- Only the two valid ages become integers.\nList.filterMap String.toInt ages",
+        "output": "[17,20]"
+      },
+      "related": [
+        "list-map",
+        "string-to-int"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#filterMap"
+    },
+    {
+      "id": "list-head",
+      "name": "List.head",
+      "signature": "List.head : List a -> Maybe a",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Asks for the first item without assuming the list has at least one element.",
+      "returns": "Just the first item when present, otherwise Nothing.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- No one has joined this queue yet.\n    queue = []\nin\n-- Check for a first item.\nList.head queue",
+        "output": "Nothing"
+      },
+      "related": [
+        "maybe-with-default",
+        "list-filter"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#head"
+    },
+    {
+      "id": "list-sum",
+      "name": "List.sum",
+      "signature": "List.sum : List number -> number",
+      "module": "List",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds numeric list items together to combine counts, weights or other quantities of the same type.",
+      "returns": "A number equal to the total, with zero for an empty list.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- Three baskets hold different numbers of clips.\n    baskets = [ 9, 0, 5 ]\nin\n-- Count all clips across the baskets.\nList.sum baskets",
+        "output": "14"
+      },
+      "related": [
+        "list-foldl",
+        "list-filter-map"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#sum"
+    },
+    {
+      "id": "list-foldl",
+      "name": "List.foldl",
+      "signature": "List.foldl : (a -> b -> b) -> b -> List a -> b",
+      "module": "List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Visits the list from the left, passing the next item and the running value into your update function.",
+      "returns": "The last running value, or the initial value for an empty list.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- Three jobs use minutes from a shared budget.\n    jobs = [ 4, 3, 5 ]\nin\n-- Start with twenty minutes and subtract each job.\nList.foldl (\\minutes remaining -> remaining - minutes) 20 jobs",
+        "output": "8"
+      },
+      "gotcha": "The callback takes the item first and the accumulator second.",
+      "related": [
+        "list-sum",
+        "list-map"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#foldl"
+    },
+    {
+      "id": "maybe-with-default",
+      "name": "Maybe.withDefault",
+      "signature": "Maybe.withDefault : a -> Maybe a -> a",
+      "module": "Maybe",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Picks the value inside Just when one exists and supplies a fallback for Nothing.",
+      "returns": "A value of the same type as the fallback.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- A queue with no names has no first customer.\n    customer = List.head []\nin\n-- Show the fallback name while the queue is empty.\nMaybe.withDefault \"No customer\" customer",
+        "output": "\"No customer\""
+      },
+      "related": [
+        "list-head",
+        "maybe-map"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/Maybe#withDefault"
+    },
+    {
+      "id": "maybe-map",
+      "name": "Maybe.map",
+      "signature": "Maybe.map : (a -> b) -> Maybe a -> Maybe b",
+      "module": "Maybe",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Runs a transformation on a value inside Just while allowing Nothing to pass through untouched.",
+      "returns": "Just containing the transformed value, or Nothing.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- Try to read a number of minutes.\n    minutes = String.toInt \"4\"\nin\n-- Convert the successful count to seconds.\nMaybe.map (\\n -> n * 60) minutes",
+        "output": "Just 240"
+      },
+      "related": [
+        "string-to-int",
+        "maybe-with-default"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/Maybe#map"
+    },
+    {
+      "id": "clamp",
+      "name": "clamp",
+      "signature": "clamp : number -> number -> number -> number",
+      "module": "Basics",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Limits a number to a closed interval, which can keep a position inside the edges of a track.",
+      "params": [
+        {
+          "name": "low",
+          "description": "Lower endpoint of the interval."
+        },
+        {
+          "name": "high",
+          "description": "Upper endpoint, at least as large as low."
+        },
+        {
+          "name": "value",
+          "description": "Number whose position in the interval is checked."
+        }
+      ],
+      "returns": "The input if it lies in range, or the nearest endpoint otherwise.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- The requested position runs beyond the track.\n    position = 13\nin\n-- The track has positions zero through ten.\nclamp 0 10 position",
+        "output": "10"
+      },
+      "related": [
+        "list-map",
+        "list-filter"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/Basics#clamp"
+    },
+    {
+      "id": "list-range",
+      "name": "List.range",
+      "signature": "List.range : Int -> Int -> List Int",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Builds consecutive integers from a lower endpoint through an upper endpoint, including both ends.",
+      "returns": "A list of integers in ascending order, empty if the first endpoint exceeds the second.",
+      "example": {
+        "lang": "elm",
+        "code": "let\n    -- The first open locker has number seven.\n    firstLocker = 7\nin\n-- List the three open locker numbers.\nList.range firstLocker (firstLocker + 2)",
+        "output": "[7,8,9]"
+      },
+      "related": [
+        "list-map",
+        "list-sum"
+      ],
+      "docUrl": "https://package.elm-lang.org/packages/elm/core/latest/List#range"
+    }
+  ]
+}

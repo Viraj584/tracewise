@@ -1,0 +1,533 @@
+{
+  "langId": "smalltalk",
+  "langName": "Smalltalk",
+  "shikiLang": "smalltalk",
+  "officialDocsName": "Pharo Documentation",
+  "officialDocsUrl": "https://pharo.org/documentation",
+  "beginnerNote": "Open a Playground in Pharo, paste one example, and press Cmd+D (or Ctrl+D) to run it with Do It. Open Tools > Transcript to watch Transcript output. Strings use single quotes ('text'), comments use double quotes (\"note\"), assignment is :=, and periods separate statements.",
+  "walkthrough": {
+    "title": "Clean and print badge names",
+    "subtitle": "A raw signup string has uneven spaces and a short tag. Split the entries, trim whitespace, keep full names, and print them in uppercase.",
+    "code": "\"Split the comma-separated signup line into individual strings.\"\n| raw cleaned longNames |\nraw := ' jo , mei , alex ' splitOn: ','.\n\"Remove leading and trailing spaces from every name.\"\ncleaned := raw collect: [ :name | name trimBoth ].\n\"Keep only names with more than two characters.\"\nlongNames := cleaned select: [ :name | name size > 2 ].\n\"Convert each kept name to uppercase and write it to the Transcript.\"\nlongNames do: [ :name | Transcript show: name asUppercase; cr ].",
+    "output": "MEI\nALEX",
+    "fnIds": [
+      "split-on",
+      "collect",
+      "trim-both",
+      "select",
+      "as-uppercase",
+      "transcript-show"
+    ]
+  },
+  "functions": [
+    {
+      "id": "transcript-show",
+      "name": "Transcript show:",
+      "signature": "Transcript show: aString",
+      "module": "Transcript",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes text to the Transcript output window so you can trace values and inspect program progress while learning.",
+      "params": [
+        {
+          "name": "aString",
+          "type": "String",
+          "description": "Text to append to the Transcript window."
+        }
+      ],
+      "returns": "The Transcript instance after appending the text.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Store a status label in a temporary variable.\"\n| label |\nlabel := 'Rack 2 ready'.\n\"Write the label to Transcript and cascade cr to end the line.\"\nTranscript show: label; cr.",
+        "output": "Rack 2 ready"
+      },
+      "gotcha": "show: does not add a newline by itself; chain ; cr to start the next output on a new line.",
+      "related": [
+        "print-string",
+        "comma-concat"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "log",
+        "console",
+        "transcript"
+      ],
+      "docUrl": "https://pharo.org/documentation"
+    },
+    {
+      "id": "print-string",
+      "name": "printString",
+      "signature": "anObject printString",
+      "module": "Object",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts any Smalltalk object into a readable string representation suitable for logging, debugging, or display.",
+      "returns": "A String describing the receiver object.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Compute an integer count in a local variable.\"\n| count message |\ncount := 7 * 6.\n\"Turn the integer into text before joining it with a label.\"\nmessage := 'Total items: ' , count printString.\n\"Display the assembled line in the Transcript.\"\nTranscript show: message; cr.",
+        "output": "Total items: 42"
+      },
+      "gotcha": "Sending printString to a String wraps it in single quotes ('hi' becomes '''hi'''); use asString when you want plain text.",
+      "related": [
+        "transcript-show",
+        "comma-concat"
+      ],
+      "keywords": [
+        "string",
+        "convert",
+        "format",
+        "tostring",
+        "debug"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "as-uppercase",
+      "name": "asUppercase",
+      "signature": "aString asUppercase",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string with every lowercase letter converted to its uppercase equivalent while leaving the original unchanged.",
+      "returns": "A new String with all alphabetic characters capitalized.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Start with a lowercase room code.\"\n| code loud |\ncode := 'bay-4b'.\n\"Create an uppercase copy for the printed badge.\"\nloud := code asUppercase.\n\"Print the uppercase code to the Transcript.\"\nTranscript show: loud; cr.",
+        "output": "BAY-4B"
+      },
+      "related": [
+        "trim-both",
+        "comma-concat"
+      ],
+      "keywords": [
+        "upper",
+        "uppercase",
+        "capitalize",
+        "case",
+        "text"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "split-on",
+      "name": "splitOn:",
+      "signature": "aString splitOn: aDelimiter",
+      "module": "SequenceableCollection",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Breaks a string into an OrderedCollection of pieces wherever the given delimiter character or substring appears.",
+      "params": [
+        {
+          "name": "aDelimiter",
+          "type": "String | Character",
+          "description": "Separator marking where to cut the string."
+        }
+      ],
+      "returns": "An OrderedCollection containing each separated substring.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Split a colon-separated route into individual stops.\"\n| stops |\nstops := 'Dock:Mill:Park' splitOn: ':'.\n\"Print how many stops were found.\"\nTranscript show: stops size printString; cr.\n\"Print the second stop using Smalltalk's 1-based indexing.\"\nTranscript show: (stops at: 2); cr.",
+        "output": "3\nMill"
+      },
+      "gotcha": "Smalltalk collections are 1-indexed, so the first element is at: 1 rather than index 0.",
+      "related": [
+        "trim-both",
+        "collect",
+        "at-put"
+      ],
+      "keywords": [
+        "split",
+        "tokenize",
+        "parse",
+        "csv",
+        "delimiter"
+      ],
+      "docUrl": "https://pharo.org/documentation"
+    },
+    {
+      "id": "trim-both",
+      "name": "trimBoth",
+      "signature": "aString trimBoth",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace characters such as spaces, tabs, and newlines from both the start and the end of a string.",
+      "returns": "A new String with leading and trailing whitespace removed.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Simulate a label pasted with extra spaces on both ends.\"\n| raw clean |\nraw := '  top shelf  '.\n\"Strip leading and trailing spaces without touching the middle space.\"\nclean := raw trimBoth.\n\"Wrap the result in brackets so the trimmed edges are visible.\"\nTranscript show: '[' , clean , ']'; cr.",
+        "output": "[top shelf]"
+      },
+      "related": [
+        "split-on",
+        "as-uppercase",
+        "comma-concat"
+      ],
+      "keywords": [
+        "trim",
+        "strip",
+        "whitespace",
+        "spaces",
+        "clean"
+      ],
+      "docUrl": "https://pharo.org/documentation"
+    },
+    {
+      "id": "comma-concat",
+      "name": ",",
+      "signature": "aCollection , anotherCollection",
+      "module": "SequenceableCollection",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Concatenates two strings or sequenceable collections into a fresh combined copy without mutating either input.",
+      "params": [
+        {
+          "name": "anotherCollection",
+          "type": "SequenceableCollection",
+          "description": "String or sequence to append to the receiver."
+        }
+      ],
+      "returns": "A new String or collection containing the elements of both operands in order.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Hold a prefix and a bin identifier in separate strings.\"\n| prefix bin full |\nprefix := 'Bin-'.\nbin := 'A7'.\n\"Join the two strings with the binary comma message.\"\nfull := prefix , bin.\n\"Show the combined label.\"\nTranscript show: full; cr.",
+        "output": "Bin-A7"
+      },
+      "gotcha": "Repeated comma concatenation inside a large loop copies the string each time; use String streamContents: for heavy building.",
+      "related": [
+        "print-string",
+        "transcript-show"
+      ],
+      "keywords": [
+        "concat",
+        "concatenate",
+        "join",
+        "append",
+        "combine"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "select",
+      "name": "select:",
+      "signature": "aCollection select: aBlock",
+      "module": "Collection",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Filters a collection by running a condition block on every item and keeping only the elements where the block returns true.",
+      "params": [
+        {
+          "name": "aBlock",
+          "type": "BlockClosure",
+          "description": "One-argument block returning true for elements to keep."
+        }
+      ],
+      "returns": "A new collection of the same species holding only the matching elements.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Start with four sensor readings.\"\n| readings high |\nreadings := #(3 8 2 9).\n\"Keep only readings strictly greater than 5.\"\nhigh := readings select: [ :n | n > 5 ].\n\"Print the filtered array.\"\nTranscript show: high printString; cr.",
+        "output": "#(8 9)"
+      },
+      "related": [
+        "collect",
+        "detect-if-none",
+        "inject-into"
+      ],
+      "keywords": [
+        "filter",
+        "keep",
+        "predicate",
+        "subset",
+        "where"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "collect",
+      "name": "collect:",
+      "signature": "aCollection collect: aBlock",
+      "module": "Collection",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Transforms every item in a collection with a block and gathers the transformed results into a new collection.",
+      "params": [
+        {
+          "name": "aBlock",
+          "type": "BlockClosure",
+          "description": "One-argument block computing the new value for each item."
+        }
+      ],
+      "returns": "A new collection containing the block result for each element in order.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Define three base prices in whole units.\"\n| prices doubled |\nprices := #(2 4 6).\n\"Multiply every price by 10 to produce a new array.\"\ndoubled := prices collect: [ :n | n * 10 ].\n\"Print the transformed array.\"\nTranscript show: doubled printString; cr.",
+        "output": "#(20 40 60)"
+      },
+      "related": [
+        "select",
+        "inject-into",
+        "detect-if-none"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "projection",
+        "iterate",
+        "each"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "inject-into",
+      "name": "inject:into:",
+      "signature": "aCollection inject: initialValue into: binaryBlock",
+      "module": "Collection",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Folds all items of a collection into one summary value by passing a running accumulator and each element into a block.",
+      "params": [
+        {
+          "name": "initialValue",
+          "type": "Object",
+          "description": "Starting accumulator value before the first element is processed."
+        },
+        {
+          "name": "binaryBlock",
+          "type": "BlockClosure",
+          "description": "Two-argument block receiving the running total and the current item."
+        }
+      ],
+      "returns": "The final accumulated value after visiting every element.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"List the box weights in kilograms.\"\n| weights total |\nweights := #(4 5 6).\n\"Start from 0 and add each box weight into the running sum.\"\ntotal := weights inject: 0 into: [ :sum :w | sum + w ].\n\"Print the final sum.\"\nTranscript show: total printString; cr.",
+        "output": "15"
+      },
+      "related": [
+        "collect",
+        "select",
+        "rounded"
+      ],
+      "keywords": [
+        "reduce",
+        "fold",
+        "sum",
+        "accumulate",
+        "aggregate"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "detect-if-none",
+      "name": "detect:ifNone:",
+      "signature": "aCollection detect: aBlock ifNone: exceptionBlock",
+      "module": "Collection",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Finds and returns the first element matching a condition block, or evaluates a fallback block if no element matches.",
+      "params": [
+        {
+          "name": "aBlock",
+          "type": "BlockClosure",
+          "description": "Predicate block tested against elements in order."
+        },
+        {
+          "name": "exceptionBlock",
+          "type": "BlockClosure",
+          "description": "Zero-argument block evaluated when no item satisfies the predicate."
+        }
+      ],
+      "returns": "The first matching element, or the value returned by exceptionBlock.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Hold three queue wait times in minutes.\"\n| waits firstLong |\nwaits := #(4 9 12).\n\"Find the first wait time over 10 minutes, defaulting to 0 if none.\"\nfirstLong := waits detect: [ :m | m > 10 ] ifNone: [ 0 ].\n\"Print the detected value.\"\nTranscript show: firstLong printString; cr.",
+        "output": "12"
+      },
+      "gotcha": "Using plain detect: without ifNone: raises a NotFound error when no item matches.",
+      "related": [
+        "select",
+        "if-true-if-false"
+      ],
+      "keywords": [
+        "find",
+        "first",
+        "search",
+        "lookup",
+        "default"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "at-put",
+      "name": "at:put:",
+      "signature": "aCollection at: keyOrIndex put: value",
+      "module": "Collection",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Stores a value at a specific key in a Dictionary or replaces the slot at a 1-based index in an Array or OrderedCollection.",
+      "params": [
+        {
+          "name": "keyOrIndex",
+          "type": "Object",
+          "description": "Dictionary key or 1-based integer index."
+        },
+        {
+          "name": "value",
+          "type": "Object",
+          "description": "Value to store at that key or position."
+        }
+      ],
+      "returns": "The value that was stored (not the collection itself).",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Create an empty Dictionary to map names to scores.\"\n| scores |\nscores := Dictionary new.\n\"Store two entries using at:put:.\"\nscores at: 'Ada' put: 95.\nscores at: 'Lin' put: 88.\n\"Read Ada's score back with at: and print it.\"\nTranscript show: (scores at: 'Ada') printString; cr.",
+        "output": "95"
+      },
+      "gotcha": "at:put: returns the stored value, not the dictionary. Add ; yourself at the end of a cascade if you want the dictionary back.",
+      "related": [
+        "split-on",
+        "print-string"
+      ],
+      "keywords": [
+        "dictionary",
+        "map",
+        "set",
+        "index",
+        "store"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "if-true-if-false",
+      "name": "ifTrue:ifFalse:",
+      "signature": "aBoolean ifTrue: trueBlock ifFalse: falseBlock",
+      "module": "Boolean",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses between two code blocks by sending a message to a Boolean object, demonstrating how control flow works via message passing.",
+      "params": [
+        {
+          "name": "trueBlock",
+          "type": "BlockClosure",
+          "description": "Block evaluated when the receiver is true."
+        },
+        {
+          "name": "falseBlock",
+          "type": "BlockClosure",
+          "description": "Block evaluated when the receiver is false."
+        }
+      ],
+      "returns": "The result of whichever block was evaluated.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Compare a score against the passing threshold.\"\n| score status |\nscore := 74.\n\"Send ifTrue:ifFalse: directly to the Boolean result of the comparison.\"\nstatus := (score >= 70) ifTrue: [ 'Pass' ] ifFalse: [ 'Retry' ].\n\"Print the chosen status message.\"\nTranscript show: status; cr.",
+        "output": "Pass"
+      },
+      "gotcha": "Both arguments must be blocks in square brackets [ ... ], otherwise both branches evaluate eagerly before the message is sent.",
+      "related": [
+        "times-repeat",
+        "detect-if-none"
+      ],
+      "keywords": [
+        "if",
+        "else",
+        "branch",
+        "conditional",
+        "boolean"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "times-repeat",
+      "name": "timesRepeat:",
+      "signature": "anInteger timesRepeat: aBlock",
+      "module": "Integer",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Evaluates a zero-argument block a fixed number of times by sending the loop message directly to an integer receiver.",
+      "params": [
+        {
+          "name": "aBlock",
+          "type": "BlockClosure",
+          "description": "Block to execute on every iteration."
+        }
+      ],
+      "returns": "The receiver integer after completing all repetitions.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Initialize a step counter at zero.\"\n| total |\ntotal := 0.\n\"Repeat the block four times, adding 5 each time.\"\n4 timesRepeat: [ total := total + 5 ].\n\"Print the final counter value.\"\nTranscript show: total printString; cr.",
+        "output": "20"
+      },
+      "related": [
+        "if-true-if-false",
+        "inject-into"
+      ],
+      "keywords": [
+        "loop",
+        "repeat",
+        "iterate",
+        "count",
+        "for"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "rounded",
+      "name": "rounded",
+      "signature": "aNumber rounded",
+      "module": "Number",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds a floating-point number or fraction to its nearest integer, returning an exact Smalltalk Integer.",
+      "returns": "The nearest Integer to the receiver.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Compute an average with a fractional part.\"\n| average whole |\naverage := 7.6.\n\"Round the float to the nearest whole integer.\"\nwhole := average rounded.\n\"Display the rounded integer in the Transcript.\"\nTranscript show: whole printString; cr.",
+        "output": "8"
+      },
+      "gotcha": "Smalltalk also supports exact fractions like (5 / 2); sending rounded to (5 / 2) returns 3 without floating-point inaccuracy.",
+      "related": [
+        "inject-into",
+        "print-string"
+      ],
+      "keywords": [
+        "round",
+        "integer",
+        "math",
+        "number",
+        "float"
+      ],
+      "docUrl": "https://books.pharo.org/updated-pharo-by-example/"
+    },
+    {
+      "id": "file-reference-contents",
+      "name": "asFileReference contents",
+      "signature": "aPathString asFileReference contents",
+      "module": "FileSystem",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Turns a path string into a Pharo FileReference so you can write text safely with a stream block and read the entire file back as a string.",
+      "returns": "A String containing all characters stored in the file.",
+      "example": {
+        "lang": "smalltalk",
+        "code": "\"Point to a file in the working directory.\"\n| file |\nfile := 'note.txt' asFileReference.\n\"Write a short line and ensure the file stream closes automatically.\"\nfile writeStreamDo: [ :stream | stream nextPutAll: 'Shift ready' ].\n\"Read the entire file back as a String and print it.\"\nTranscript show: file contents; cr.",
+        "output": "Shift ready"
+      },
+      "gotcha": "Use writeStreamDo: rather than opening a raw stream manually so Pharo always closes the file even if an error occurs.",
+      "related": [
+        "transcript-show",
+        "trim-both"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "write",
+        "path",
+        "filesystem"
+      ],
+      "docUrl": "https://pharo.org/documentation"
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "langId": "common-lisp",
+  "langName": "Common Lisp",
+  "shikiLang": "common-lisp",
+  "officialDocsName": "Common Lisp HyperSpec",
+  "officialDocsUrl": "https://www.lispworks.com/documentation/HyperSpec/Front/X_Master.htm",
+  "beginnerNote": "Start SBCL in your terminal (sbcl) or run a file with sbcl --script demo.lisp. Every expression sits in parentheses with the function name first, like (+ 2 3). A leading single quote prevents evaluation so '(1 2 3) stays literal data, and NIL is the only false value.",
+  "walkthrough": {
+    "title": "Total bulk order quantities",
+    "subtitle": "Raw order counts arrive as padded strings. Trim spaces, parse each integer, keep orders of 10 or more, add them up, and print the total.",
+    "code": ";; Raw quantity strings arrive with extra spaces on both sides.\n(let* ((raw (list \"  12 \" \"  5 \" \" 18 \"))\n       ;; Strip spaces from both ends of every string.\n       (cleaned (mapcar (lambda (s) (string-trim \" \" s)) raw))\n       ;; Convert each cleaned string into an integer.\n       (counts (mapcar #'parse-integer cleaned))\n       ;; Keep only bulk orders of 10 units or more.\n       (bulk (remove-if-not (lambda (n) (>= n 10)) counts))\n       ;; Sum the remaining quantities starting from 0.\n       (total (reduce #'+ bulk :initial-value 0)))\n  ;; Print the formatted summary line.\n  (format t \"Bulk total: ~d units~%\" total))",
+    "output": "Bulk total: 30 units",
+    "fnIds": [
+      "list",
+      "mapcar",
+      "string-trim",
+      "parse-integer",
+      "remove-if-not",
+      "reduce",
+      "format"
+    ]
+  },
+  "functions": [
+    {
+      "id": "format",
+      "name": "format",
+      "signature": "(format destination control-string &rest args)",
+      "module": "COMMON-LISP",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Builds formatted text using tilde directives (~a, ~d, ~%) and either prints it to standard output (destination t) or returns it as a string (destination nil).",
+      "params": [
+        {
+          "name": "destination",
+          "description": "Pass t to print to standard output, nil to return a string, or a stream."
+        },
+        {
+          "name": "control-string",
+          "description": "Template string containing tilde directives."
+        },
+        {
+          "name": "args",
+          "optional": true,
+          "description": "Values substituted into the control-string directives."
+        }
+      ],
+      "returns": "NIL when printing to t or a stream; a newly allocated string when destination is nil.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Build a reusable string first by passing nil as destination.\n(let ((tag (format nil \"Bay ~a, shelf ~d\" \"East\" 4)))\n  ;; Print the formatted string with a trailing newline (~%).\n  (format t \"~a~%\" tag))",
+        "output": "Bay East, shelf 4"
+      },
+      "gotcha": "Remember the first argument: (format t ...) prints and returns NIL, while (format nil ...) returns the formatted string without printing.",
+      "related": [
+        "concatenate",
+        "string-upcase"
+      ],
+      "keywords": [
+        "print",
+        "printf",
+        "output",
+        "interpolate",
+        "string"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_format.htm"
+    },
+    {
+      "id": "string-trim",
+      "name": "string-trim",
+      "signature": "(string-trim character-bag string)",
+      "module": "COMMON-LISP",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes every character listed in character-bag from both the beginning and the end of a string.",
+      "params": [
+        {
+          "name": "character-bag",
+          "description": "Sequence of characters to strip from both ends, such as \" \\t\\n\"."
+        },
+        {
+          "name": "string",
+          "description": "Input string to trim."
+        }
+      ],
+      "returns": "A string with matching edge characters removed.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Hold a pasted label with extra spaces on both ends.\n(let ((clean (string-trim \" \" \"  top shelf  \")))\n  ;; Print with brackets so the trimmed boundaries are clear.\n  (format t \"[~a]~%\" clean))",
+        "output": "[top shelf]"
+      },
+      "related": [
+        "string-upcase",
+        "subseq",
+        "parse-integer"
+      ],
+      "keywords": [
+        "trim",
+        "strip",
+        "whitespace",
+        "spaces",
+        "clean"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_stg_tr.htm"
+    },
+    {
+      "id": "string-upcase",
+      "name": "string-upcase",
+      "signature": "(string-upcase string &key start end)",
+      "module": "COMMON-LISP",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a fresh copy of a string with lowercase letters converted to uppercase while leaving the original string untouched.",
+      "params": [
+        {
+          "name": "string",
+          "description": "Input string or symbol name to uppercase."
+        },
+        {
+          "name": "start",
+          "optional": true,
+          "description": "Zero-based starting index for conversion."
+        },
+        {
+          "name": "end",
+          "optional": true,
+          "description": "Exclusive ending index for conversion."
+        }
+      ],
+      "returns": "A new string with alphabetic characters in the chosen range capitalized.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Convert a lowercase bin code into uppercase.\n(let ((code (string-upcase \"bin-4b\")))\n  ;; Print the resulting uppercase string.\n  (format t \"~a~%\" code))",
+        "output": "BIN-4B"
+      },
+      "related": [
+        "string-trim",
+        "concatenate",
+        "format"
+      ],
+      "keywords": [
+        "uppercase",
+        "upper",
+        "capitalize",
+        "case",
+        "text"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_stg_up.htm"
+    },
+    {
+      "id": "concatenate",
+      "name": "concatenate",
+      "signature": "(concatenate result-type &rest sequences)",
+      "module": "COMMON-LISP",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Combines any number of sequences into a single new sequence of the requested result type, such as 'string or 'list.",
+      "params": [
+        {
+          "name": "result-type",
+          "description": "Target sequence type specifier, most commonly 'string or 'list."
+        },
+        {
+          "name": "sequences",
+          "description": "Zero or more sequences whose elements are joined in order."
+        }
+      ],
+      "returns": "A freshly allocated sequence of result-type containing all elements.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Join three pieces into one new string.\n(let ((path (concatenate 'string \"rack-\" \"04\" \"-east\")))\n  ;; Display the combined string.\n  (format t \"~a~%\" path))",
+        "output": "rack-04-east"
+      },
+      "gotcha": "Remember to quote the result type ('string, not string), otherwise Lisp tries to evaluate string as a variable name.",
+      "related": [
+        "format",
+        "subseq"
+      ],
+      "keywords": [
+        "concat",
+        "join",
+        "combine",
+        "append",
+        "string"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_concat.htm"
+    },
+    {
+      "id": "subseq",
+      "name": "subseq",
+      "signature": "(subseq sequence start &optional end)",
+      "module": "COMMON-LISP",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Extracts a fresh slice from any string, vector, or list starting at a zero-based index up to an optional exclusive end index.",
+      "params": [
+        {
+          "name": "sequence",
+          "description": "String, list, or vector to slice."
+        },
+        {
+          "name": "start",
+          "description": "Zero-based inclusive starting position."
+        },
+        {
+          "name": "end",
+          "optional": true,
+          "description": "Exclusive ending index; omit to slice to the end."
+        }
+      ],
+      "returns": "A fresh copy of the requested subsequence.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Take the first three characters of a serial tag.\n(let ((prefix (subseq \"TRW-9042\" 0 3)))\n  ;; Print the extracted prefix.\n  (format t \"~a~%\" prefix))",
+        "output": "TRW"
+      },
+      "related": [
+        "concatenate",
+        "string-trim"
+      ],
+      "keywords": [
+        "slice",
+        "substring",
+        "range",
+        "sequence",
+        "extract"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_subseq.htm"
+    },
+    {
+      "id": "list",
+      "name": "list",
+      "signature": "(list &rest objects)",
+      "module": "COMMON-LISP",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Evaluates all of its arguments and returns them collected into a brand-new proper list in order.",
+      "params": [
+        {
+          "name": "objects",
+          "optional": true,
+          "description": "Expressions evaluated and stored as elements of the new list."
+        }
+      ],
+      "returns": "A newly allocated proper list, or NIL if called with no arguments.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Unlike a quoted literal, list evaluates expressions like (+ base 1).\n(let* ((base 10)\n       (nums (list base (+ base 1) (+ base 2))))\n  ;; Print the evaluated three-item list.\n  (format t \"~a~%\" nums))",
+        "output": "(10 11 12)"
+      },
+      "gotcha": "Use (list ...) instead of '(...) whenever you plan to build lists with computed values or mutate the list later.",
+      "related": [
+        "cons",
+        "mapcar",
+        "reduce"
+      ],
+      "keywords": [
+        "list",
+        "create",
+        "sequence",
+        "collection",
+        "allocate"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_list_.htm"
+    },
+    {
+      "id": "cons",
+      "name": "cons",
+      "signature": "(cons object-1 object-2)",
+      "module": "COMMON-LISP",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Allocates a two-slot cons cell; passing a list as the second argument prepends a new element to the front in constant time.",
+      "params": [
+        {
+          "name": "object-1",
+          "description": "Value stored in the first (car) slot."
+        },
+        {
+          "name": "object-2",
+          "description": "Tail list (or atom for a dotted pair) stored in the rest (cdr) slot."
+        }
+      ],
+      "returns": "A new cons cell whose car is object-1 and cdr is object-2.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Start with an existing queue of job IDs.\n(let* ((queue '(12 15))\n       ;; Prepend urgent job 8 to the front without altering queue.\n       (updated (cons 8 queue)))\n  ;; Print the updated list.\n  (format t \"~a~%\" updated))",
+        "output": "(8 12 15)"
+      },
+      "gotcha": "If the second argument is not a list or NIL, cons creates a dotted pair like (8 . 12) instead of a proper list.",
+      "related": [
+        "list",
+        "mapcar"
+      ],
+      "keywords": [
+        "prepend",
+        "pair",
+        "cell",
+        "car",
+        "cdr"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_cons.htm"
+    },
+    {
+      "id": "mapcar",
+      "name": "mapcar",
+      "signature": "(mapcar function &rest lists)",
+      "module": "COMMON-LISP",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Applies a function to each element of one or more lists in lockstep and returns a new list of the results.",
+      "params": [
+        {
+          "name": "function",
+          "description": "Function object (such as #'1+ or a lambda) applied to each item."
+        },
+        {
+          "name": "lists",
+          "description": "One or more input lists traversed element by element."
+        }
+      ],
+      "returns": "A fresh list containing the return values of every function call.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Multiply every number in the list by 10.\n(let ((scaled (mapcar (lambda (n) (* n 10)) '(2 4 6))))\n  ;; Print the resulting list.\n  (format t \"~a~%\" scaled))",
+        "output": "(20 40 60)"
+      },
+      "gotcha": "Common Lisp is a Lisp-2: pass named functions with #'name (for example #'string-upcase), not bare name.",
+      "related": [
+        "remove-if-not",
+        "reduce",
+        "list"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "iterate",
+        "list",
+        "functional"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_mapc_.htm"
+    },
+    {
+      "id": "remove-if-not",
+      "name": "remove-if-not",
+      "signature": "(remove-if-not predicate sequence &key from-end start end count key)",
+      "module": "COMMON-LISP",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Filters a list, vector, or string non-destructively, returning a sequence containing only elements where predicate returns true.",
+      "params": [
+        {
+          "name": "predicate",
+          "description": "One-argument test function returning non-NIL for elements to keep."
+        },
+        {
+          "name": "sequence",
+          "description": "List, vector, or string to filter."
+        }
+      ],
+      "returns": "A sequence of the same type containing only matching elements.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Keep only even numbers from the input list.\n(let ((evens (remove-if-not #'evenp '(3 8 5 12 7))))\n  ;; Print the filtered list.\n  (format t \"~a~%\" evens))",
+        "output": "(8 12)"
+      },
+      "related": [
+        "mapcar",
+        "reduce"
+      ],
+      "keywords": [
+        "filter",
+        "select",
+        "keep",
+        "predicate",
+        "sequence"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_rm_rm.htm"
+    },
+    {
+      "id": "reduce",
+      "name": "reduce",
+      "signature": "(reduce function sequence &key initial-value from-end key)",
+      "module": "COMMON-LISP",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all elements of a sequence into one summary value by repeatedly applying a two-argument binary function.",
+      "params": [
+        {
+          "name": "function",
+          "description": "Binary function combining the accumulator with the next item."
+        },
+        {
+          "name": "sequence",
+          "description": "List or vector of items to fold."
+        },
+        {
+          "name": "initial-value",
+          "optional": true,
+          "description": "Starting accumulator value, especially helpful for empty sequences."
+        }
+      ],
+      "returns": "The single accumulated result.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Sum a list of crate weights using the addition function #'+.\n(let ((total (reduce #'+ '(4 5 6) :initial-value 0)))\n  ;; Print the final total.\n  (format t \"~d~%\" total))",
+        "output": "15"
+      },
+      "related": [
+        "mapcar",
+        "remove-if-not"
+      ],
+      "keywords": [
+        "fold",
+        "accumulate",
+        "sum",
+        "aggregate",
+        "reduce"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_reduce.htm"
+    },
+    {
+      "id": "gethash",
+      "name": "gethash",
+      "signature": "(gethash key hash-table &optional default)",
+      "module": "COMMON-LISP",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Looks up a key in a hash table and returns two values: the stored value (or default) and a boolean indicating whether the key existed.",
+      "params": [
+        {
+          "name": "key",
+          "description": "Key to look up in the hash table."
+        },
+        {
+          "name": "hash-table",
+          "description": "Hash table created with make-hash-table."
+        },
+        {
+          "name": "default",
+          "optional": true,
+          "description": "Fallback value returned when key is absent (defaults to NIL)."
+        }
+      ],
+      "returns": "Two values: the associated value (or default) and T if present or NIL if absent.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Create a hash table that compares string keys by content (:test #'equal).\n(let ((ports (make-hash-table :test #'equal)))\n  ;; Store a key-value pair using setf with gethash.\n  (setf (gethash \"https\" ports) 443)\n  ;; Read the value back and print it.\n  (format t \"Port: ~d~%\" (gethash \"https\" ports)))",
+        "output": "Port: 443"
+      },
+      "gotcha": "make-hash-table defaults to :test #'eql, which compares strings by object identity. Always pass :test #'equal for string keys.",
+      "related": [
+        "cond",
+        "format"
+      ],
+      "keywords": [
+        "hash",
+        "table",
+        "map",
+        "dictionary",
+        "lookup"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_gethas.htm"
+    },
+    {
+      "id": "parse-integer",
+      "name": "parse-integer",
+      "signature": "(parse-integer string &key start end radix junk-allowed)",
+      "module": "COMMON-LISP",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Parses an integer from a string, skipping surrounding whitespace and returning both the integer and the stop index.",
+      "params": [
+        {
+          "name": "string",
+          "description": "Text representing an integer."
+        },
+        {
+          "name": "radix",
+          "optional": true,
+          "description": "Numeric base from 2 to 36 (defaults to 10)."
+        },
+        {
+          "name": "junk-allowed",
+          "optional": true,
+          "description": "If true, returns NIL instead of signaling an error on non-digits."
+        }
+      ],
+      "returns": "Two values: the parsed integer (or NIL if junk-allowed and unparseable) and the ending index.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Parse a string into an integer and add 5 to verify it is numeric.\n(let ((qty (parse-integer \"42\")))\n  ;; Print the resulting sum.\n  (format t \"~d~%\" (+ qty 5)))",
+        "output": "47"
+      },
+      "related": [
+        "floor",
+        "string-trim"
+      ],
+      "keywords": [
+        "parse",
+        "int",
+        "integer",
+        "number",
+        "convert"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_par_in.htm"
+    },
+    {
+      "id": "floor",
+      "name": "floor",
+      "signature": "(floor number &optional divisor)",
+      "module": "COMMON-LISP",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Divides a number by an optional divisor, rounding toward negative infinity and returning both the integer quotient and the remainder.",
+      "params": [
+        {
+          "name": "number",
+          "description": "Real number to round or divide."
+        },
+        {
+          "name": "divisor",
+          "optional": true,
+          "description": "Divisor to divide by (defaults to 1)."
+        }
+      ],
+      "returns": "Two values: the floored integer quotient and the remainder.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Split 17 items into boxes of 5 using multiple-value-bind.\n(multiple-value-bind (boxes leftover) (floor 17 5)\n  ;; Print both the full boxes and the remaining items.\n  (format t \"~d boxes, ~d left~%\" boxes leftover))",
+        "output": "3 boxes, 2 left"
+      },
+      "gotcha": "Regular division (/ 17 5) produces the exact ratio 17/5 in Common Lisp; use floor or truncate when you want integer division.",
+      "related": [
+        "parse-integer",
+        "reduce"
+      ],
+      "keywords": [
+        "divide",
+        "quotient",
+        "remainder",
+        "round",
+        "math"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/f_floorc.htm"
+    },
+    {
+      "id": "cond",
+      "name": "cond",
+      "signature": "(cond (test-1 form-1 ...) ... (t fallback-form))",
+      "module": "COMMON-LISP",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Evaluates a sequence of condition-body clauses in order and runs only the body of the first clause whose test returns non-NIL.",
+      "params": [
+        {
+          "name": "clauses",
+          "description": "Pairs of (test body...) checked top to bottom; use (t ...) for the final default."
+        }
+      ],
+      "returns": "The value of the last form in the matching clause, or NIL if no clause matched.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Classify a temperature reading into a readable band.\n(let* ((temp 24)\n       (band (cond ((< temp 10) \"Cold\")\n                   ((< temp 26) \"Mild\")\n                   (t \"Hot\"))))\n  ;; Print the chosen band.\n  (format t \"~a~%\" band))",
+        "output": "Mild"
+      },
+      "related": [
+        "gethash",
+        "format"
+      ],
+      "keywords": [
+        "if",
+        "else",
+        "switch",
+        "branch",
+        "conditional"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/m_cond.htm"
+    },
+    {
+      "id": "with-open-file",
+      "name": "with-open-file",
+      "signature": "(with-open-file (stream filespec &rest options) &body forms)",
+      "module": "COMMON-LISP",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Opens a file stream for reading or writing, executes the body forms, and guarantees the stream is closed even if an error is signaled.",
+      "params": [
+        {
+          "name": "stream",
+          "description": "Variable name bound to the open file stream inside the body."
+        },
+        {
+          "name": "filespec",
+          "description": "Pathname or string naming the file."
+        },
+        {
+          "name": "options",
+          "optional": true,
+          "description": "Keyword options such as :direction :output and :if-exists :supersede."
+        }
+      ],
+      "returns": "The values returned by the last form in the body.",
+      "example": {
+        "lang": "common-lisp",
+        "code": ";; Write one line to a file, automatically closing the stream afterward.\n(with-open-file (out \"note.txt\" :direction :output :if-exists :supersede)\n  (write-line \"Shift ready\" out))\n;; Reopen the file for reading and print the line back.\n(with-open-file (in \"note.txt\" :direction :input)\n  (format t \"~a~%\" (read-line in)))",
+        "output": "Shift ready"
+      },
+      "gotcha": "When writing a file that may already exist, pass :if-exists :supersede so Common Lisp replaces it instead of signaling a file-exists error.",
+      "related": [
+        "format",
+        "string-trim"
+      ],
+      "keywords": [
+        "file",
+        "io",
+        "stream",
+        "read",
+        "write"
+      ],
+      "docUrl": "https://www.lispworks.com/documentation/HyperSpec/Body/m_w_open.htm"
+    }
+  ]
+}

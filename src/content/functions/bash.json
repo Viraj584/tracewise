@@ -1,0 +1,463 @@
+{
+  "langId": "bash",
+  "langName": "Bash",
+  "officialDocsName": "GNU Bash Reference Manual",
+  "officialDocsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+  "beginnerNote": "Paste one example at a time into Bash on a GNU/Linux system. Use an empty practice directory for the file examples. A pipe (|) sends one command’s output to the next command as input.",
+  "walkthrough": {
+    "title": "Count votes for a snack",
+    "subtitle": "Give every vote its own line. Group matching votes together, then print each snack beside its count.",
+    "output": "apple 1\npear 2",
+    "fnIds": [
+      "printf",
+      "sort",
+      "uniq",
+      "awk"
+    ],
+    "code": "# Keep one snack name per line in a shell variable.\nvotes=$(printf '%s\\n' pear apple pear)\n# Send the votes to sort so identical snacks become neighbors.\nprintf '%s\\n' \"$votes\" | LC_ALL=C sort |\n  # Count each run of neighboring names.\n  uniq -c |\n  # Print the snack name first and its count second.\n  awk '{print $2, $1}'"
+  },
+  "shikiLang": "bash",
+  "functions": [
+    {
+      "id": "echo",
+      "name": "echo",
+      "signature": "echo [text ...]",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes its arguments to standard output, with spaces between arguments and normally a newline at the end.",
+      "returns": "Prints a line of text. A zero exit status means success.",
+      "example": {
+        "lang": "bash",
+        "code": "# Give the platform a short label.\nplatform=\"Gate B\"\n# Print a message containing that label.\necho \"Board at $platform\"",
+        "output": "Board at Gate B"
+      },
+      "gotcha": "Use printf with a fixed format for text that might begin with an option such as -n.",
+      "related": [
+        "printf",
+        "read"
+      ],
+      "docUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html"
+    },
+    {
+      "id": "printf",
+      "name": "printf",
+      "signature": "printf format [argument ...]",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Formats values using a pattern so you can control spacing, line breaks, and how numbers appear.",
+      "returns": "Writes formatted text to standard output by default.",
+      "example": {
+        "lang": "bash",
+        "code": "# Store the current shelf number.\nshelf=4\n# Use two digits for the shelf and finish with a newline.\nprintf 'Shelf %02d\\n' \"$shelf\"",
+        "output": "Shelf 04"
+      },
+      "gotcha": "Pass variable text as an argument to a fixed format such as %s.",
+      "related": [
+        "echo",
+        "read"
+      ],
+      "docUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+      "params": [
+        {
+          "name": "format",
+          "description": "The formatting instructions. %s inserts text and %d inserts a decimal integer."
+        },
+        {
+          "name": "argument",
+          "description": "A value for a placeholder in the format.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "name": "read",
+      "signature": "IFS= read -r variable",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input into a shell variable so the next command can use it.",
+      "returns": "Sets the named variable and returns an exit status.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply a line as input and preserve its spaces and backslashes.\nIFS= read -r stop <<< \"Hill Road\"\n# Print the line stored in the variable.\nprintf 'Next stop: %s\\n' \"$stop\"",
+        "output": "Next stop: Hill Road"
+      },
+      "related": [
+        "printf",
+        "export"
+      ],
+      "docUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html"
+    },
+    {
+      "id": "grep",
+      "name": "grep",
+      "signature": "grep [options] pattern [file ...]",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Shows the input lines that match a pattern so you can pick out records of interest.",
+      "returns": "Matching lines on standard output by default.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply three lines of sample text.\nprintf '%s\\n' 'tea ready' 'water cold' 'tea sold' |\n  # Keep only lines starting with tea.\n  grep '^tea'",
+        "output": "tea ready\ntea sold"
+      },
+      "gotcha": "An exit status of 1 means there were no matching lines.",
+      "related": [
+        "sed",
+        "awk"
+      ],
+      "docUrl": "https://www.gnu.org/software/grep/manual/grep.html",
+      "params": [
+        {
+          "name": "pattern",
+          "description": "A regular expression to search for. Use -F for a literal string."
+        },
+        {
+          "name": "file",
+          "description": "An input file. Omit it to read from a pipe or standard input.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "sed",
+      "name": "sed",
+      "signature": "sed script [file ...]",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Applies editing instructions to a stream of text and writes the edited lines to standard output.",
+      "returns": "The edited text stream by default.",
+      "example": {
+        "lang": "bash",
+        "code": "# Provide a label whose words use slashes.\nprintf '%s\\n' 'Hill/Lake/Park' |\n  # Use a vertical bar as the delimiter and replace every slash.\n  sed 's|/| - |g'",
+        "output": "Hill - Lake - Park"
+      },
+      "related": [
+        "tr",
+        "grep"
+      ],
+      "docUrl": "https://www.gnu.org/software/sed/manual/sed.html"
+    },
+    {
+      "id": "awk",
+      "name": "awk",
+      "signature": "awk program [file ...]",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Reads input one record at a time and lets you select fields, calculate with them, and print results.",
+      "returns": "The output produced by the program’s print or printf statements.",
+      "example": {
+        "lang": "bash",
+        "code": "# Provide an item name, a quantity, and a unit price.\nprintf '%s\\n' 'pens 3 2' |\n  # Print the first field and the product of the two numeric fields.\n  awk '{print $1, $2 * $3}'",
+        "output": "pens 6"
+      },
+      "related": [
+        "cut",
+        "printf"
+      ],
+      "docUrl": "https://www.gnu.org/software/gawk/manual/gawk.html"
+    },
+    {
+      "id": "cut",
+      "name": "cut",
+      "signature": "cut -d delimiter -f fields [file ...]",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Extracts numbered fields from each input line when the fields have a consistent single-character separator.",
+      "returns": "The selected fields, one line per input record.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply one colon-separated record per room.\nprintf '%s\\n' 'A:tea' 'B:rice' |\n  # Read field two using the colon as the boundary.\n  cut -d ':' -f 2",
+        "output": "tea\nrice"
+      },
+      "related": [
+        "awk",
+        "tr"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/cut-invocation.html",
+      "params": [
+        {
+          "name": "-d",
+          "description": "The character that separates fields."
+        },
+        {
+          "name": "-f",
+          "description": "The field number or list to print, counting from one."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "signature": "sort [options] [file ...]",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Orders input lines for display or as preparation for another command that needs sorted input.",
+      "returns": "The sorted lines on standard output by default.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply quantities out of order.\nprintf '%s\\n' 12 3 10 |\n  # Compare as numbers to put the smallest quantity first.\n  sort -n",
+        "output": "3\n10\n12"
+      },
+      "related": [
+        "uniq",
+        "head"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html"
+    },
+    {
+      "id": "uniq",
+      "name": "uniq",
+      "signature": "uniq [-c] [input]",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Collapses neighboring identical lines and can also tell you how many copies were in each run.",
+      "returns": "One line per consecutive run, optionally preceded by its count.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply two neighboring pears and a later pear.\nprintf '%s\\n' pear pear apple pear |\n  # Collapse only the consecutive duplicates.\n  uniq",
+        "output": "pear\napple\npear"
+      },
+      "gotcha": "Sort first when matches anywhere in the input should form a single group.",
+      "related": [
+        "sort",
+        "wc"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/uniq-invocation.html"
+    },
+    {
+      "id": "wc",
+      "name": "wc",
+      "signature": "wc -l [file ...]",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Counts newlines, words, or bytes in input depending on the option you choose.",
+      "returns": "The requested counts on standard output.",
+      "example": {
+        "lang": "bash",
+        "code": "# Write two records and finish both with a newline.\nprintf '%s\\n' 'Gate A' 'Gate B' |\n  # Count the newline characters.\n  wc -l",
+        "output": "2"
+      },
+      "gotcha": "A final line without a newline adds nothing to the count from wc -l.",
+      "related": [
+        "uniq",
+        "head"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html"
+    },
+    {
+      "id": "find",
+      "name": "find",
+      "signature": "find starting_point expression",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Walks through directories and selects paths by properties such as their names or file types.",
+      "returns": "Matching paths when the expression uses -print.",
+      "example": {
+        "lang": "bash",
+        "code": "# Create a sample directory in the practice folder.\nmkdir -p atlas-notes\n# Create an empty note file.\ntouch atlas-notes/tea.txt\n# Print regular files whose names end in .txt.\nfind atlas-notes -type f -name '*.txt' -print",
+        "output": "atlas-notes/tea.txt"
+      },
+      "gotcha": "Quote a wildcard pattern so find receives it before the shell expands it.",
+      "related": [
+        "xargs",
+        "mkdir"
+      ],
+      "docUrl": "https://www.gnu.org/software/findutils/manual/html_mono/find.html",
+      "params": [
+        {
+          "name": "starting_point",
+          "description": "Where the directory search begins."
+        },
+        {
+          "name": "expression",
+          "description": "Tests and actions evaluated for each path, such as -type f and -print."
+        }
+      ]
+    },
+    {
+      "id": "xargs",
+      "name": "xargs",
+      "signature": "xargs -0 command [argument ...]",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Builds command arguments from input items and runs the chosen command with those arguments.",
+      "returns": "Runs the command and passes its output through.",
+      "example": {
+        "lang": "bash",
+        "code": "# Separate two room names with zero bytes so the space inside each name survives.\nprintf '%s\\0' 'Blue Room' 'Red Room' |\n  # Read each name as one argument and print it in brackets.\n  xargs -0 printf '[%s]\\n'",
+        "output": "[Blue Room]\n[Red Room]"
+      },
+      "related": [
+        "find",
+        "printf"
+      ],
+      "docUrl": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+    },
+    {
+      "id": "head",
+      "name": "head",
+      "signature": "head -n count [file ...]",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Shows the first part of an input stream, which lets you inspect a few lines from the top.",
+      "returns": "The first count lines, or all available lines if there are fewer.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply a short queue in arrival order.\nprintf '%s\\n' Jo Sam Eli |\n  # Print the first two names.\n  head -n 2",
+        "output": "Jo\nSam"
+      },
+      "related": [
+        "tail",
+        "sort"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/head-invocation.html"
+    },
+    {
+      "id": "tail",
+      "name": "tail",
+      "signature": "tail -n count [file ...]",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Shows the last part of an input stream, which is handy when the newest entry comes last.",
+      "returns": "The final count lines by default with -n count.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply three delivery updates in order.\nprintf '%s\\n' packed shipped delivered |\n  # Show only the most recent update.\n  tail -n 1",
+        "output": "delivered"
+      },
+      "related": [
+        "head",
+        "grep"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html"
+    },
+    {
+      "id": "tr",
+      "name": "tr",
+      "signature": "tr set1 set2",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Translates individual characters from one set to another as it copies standard input to standard output.",
+      "returns": "A stream of characters with the requested translations.",
+      "example": {
+        "lang": "bash",
+        "code": "# Supply a route with slash separators.\nprintf '%s\\n' 'Hill/Lake/Park' |\n  # Change each slash to a dash.\n  tr '/' '-'",
+        "output": "Hill-Lake-Park"
+      },
+      "gotcha": "tr works on individual characters. Use sed for a whole word or phrase.",
+      "related": [
+        "sed",
+        "cut"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/tr-invocation.html"
+    },
+    {
+      "id": "mkdir",
+      "name": "mkdir",
+      "signature": "mkdir -p directory",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Creates a directory and can create any missing parent directories along the way.",
+      "returns": "A successful creation normally prints nothing and returns status zero.",
+      "example": {
+        "lang": "bash",
+        "code": "# Create both levels of a practice note directory.\nmkdir -p atlas-drafts/week-one\n# Confirm that the nested directory exists before printing its label.\n[[ -d atlas-drafts/week-one ]] && printf '%s\\n' 'Draft folder ready'",
+        "output": "Draft folder ready"
+      },
+      "related": [
+        "test",
+        "find"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html"
+    },
+    {
+      "id": "chmod",
+      "name": "chmod",
+      "signature": "chmod mode file",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Changes a file’s permission bits to control which users can read, write, or execute it.",
+      "returns": "A successful change normally prints nothing and returns status zero.",
+      "example": {
+        "lang": "bash",
+        "code": "# Create a practice file whose permissions you can change.\ntouch atlas-private.txt\n# Give only the owner permission to read and write the file.\nchmod 600 atlas-private.txt\n# Show the resulting numeric mode using GNU stat.\nstat -c '%a' atlas-private.txt",
+        "output": "600"
+      },
+      "gotcha": "In 600, the first digit grants the owner read and write access. The two zeros clear group and other access.",
+      "related": [
+        "test",
+        "mkdir"
+      ],
+      "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html",
+      "params": [
+        {
+          "name": "mode",
+          "description": "The new permissions, such as 600, or a change such as u+x."
+        },
+        {
+          "name": "file",
+          "description": "The path whose permissions should change."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "export",
+      "signature": "export name=value",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Marks a shell variable for inclusion in the environment of programs the shell starts afterward.",
+      "returns": "Updates the shell environment and returns an exit status.",
+      "example": {
+        "lang": "bash",
+        "code": "# Make the route label available to child processes.\nexport ATLAS_ROUTE=\"Hill Road\"\n# Start a child shell and let it read the inherited label.\nbash -c 'printf \"%s\\n\" \"$ATLAS_ROUTE\"'",
+        "output": "Hill Road"
+      },
+      "related": [
+        "read",
+        "printf"
+      ],
+      "docUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+      "id": "test",
+      "name": "test / [[ ]]",
+      "signature": "[[ expression ]]",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Evaluates a condition so the shell can decide whether to run another command.",
+      "returns": "An exit status of zero for true and one for false in a valid test.",
+      "example": {
+        "lang": "bash",
+        "code": "# Keep the preferred stop as text.\nstop=\"Hill\"\n# Print a confirmation only if the value is nonempty.\n[[ -n \"$stop\" ]] && printf '%s\\n' 'Stop selected'",
+        "output": "Stop selected"
+      },
+      "gotcha": "Leave spaces around the expression inside [[ and ]].",
+      "related": [
+        "mkdir",
+        "grep"
+      ],
+      "docUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html"
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "signature": "curl [options] URL",
+      "category": "io",
+      "level": "intermediate",
+      "summary": "Reads data from a URL and writes the response body to standard output unless you choose a file.",
+      "returns": "The retrieved body by default, with a separate exit status for the transfer.",
+      "example": {
+        "lang": "bash",
+        "code": "# Create a temporary file with a URL-friendly path.\nnote=$(mktemp /tmp/atlas-note.XXXXXXXX)\n# Give the file a known body and a final newline.\nprintf '%s\\n' 'Meet at noon' > \"$note\"\n# Use a local file URL to read the body without internet access.\ncurl --disable --silent --show-error \"file://$note\"\n# Remove this example's temporary file.\nrm -- \"$note\"",
+        "output": "Meet at noon"
+      },
+      "related": [
+        "printf",
+        "read"
+      ],
+      "docUrl": "https://curl.se/docs/manpage.html"
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "langId": "python",
+  "langName": "Python",
+  "officialDocsName": "Python Standard Library",
+  "officialDocsUrl": "https://docs.python.org/3/library/functions.html",
+  "beginnerNote": "Run each example on its own in Python 3. A name before a dot tells you which value a method works on. When an example asks you to type, the output shows the terminal conversation.",
+  "walkthrough": {
+    "title": "Greet someone by name",
+    "subtitle": "Type aDa at the prompt. Follow the same name from keyboard input to the finished greeting.",
+    "code": "# Ask user for their name\nname = input(\"What's your name? \")\n\n# Remove whitespace from str\nname = name.strip()\n\n# Capitalize user's name\nname = name.capitalize()\n\n# Say hello to user\nprint(f\"hello, {name}\")",
+    "output": "What's your name? aDa\nhello, Ada",
+    "fnIds": [
+      "input",
+      "str-strip",
+      "str-capitalize",
+      "print"
+    ]
+  },
+  "shikiLang": "python",
+  "functions": [
+    {
+      "id": "input",
+      "name": "input",
+      "signature": "input(prompt)",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Displays a prompt and waits for someone to type a line and press Enter.",
+      "returns": "The typed text with the final newline removed.",
+      "example": {
+        "lang": "python",
+        "code": "# Type mint and press Enter when the question appears.\nflavor = input(\"Flavor? \")\n# Show which flavor was chosen.\nprint(\"One scoop of\", flavor)",
+        "output": "Flavor? mint\nOne scoop of mint"
+      },
+      "related": [
+        "print",
+        "int"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#input",
+      "params": [
+        {
+          "name": "prompt",
+          "description": "Text to display before reading the line.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "str-strip",
+      "name": "str.strip",
+      "signature": "text.strip(chars=None)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from both ends of a string while keeping the spaces between words.",
+      "returns": "A string with the ends trimmed.",
+      "example": {
+        "lang": "python",
+        "code": "# Copy a label that includes extra spaces.\nlabel = \"  mint tea  \"\n# Put brackets around the result so its edges are visible.\nprint(\"[\" + label.strip() + \"]\")",
+        "output": "[mint tea]"
+      },
+      "gotcha": "Passing characters removes any of those characters repeatedly from either end.",
+      "related": [
+        "str-replace",
+        "str-split"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.strip",
+      "params": [
+        {
+          "name": "chars",
+          "description": "The set of characters to trim. Omitting it trims whitespace.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "str-capitalize",
+      "name": "str.capitalize",
+      "signature": "text.capitalize()",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Capitalizes the first character and makes the remaining letters lowercase.",
+      "returns": "A new string with sentence-style capitalization.",
+      "example": {
+        "lang": "python",
+        "code": "# Start with a name in mixed case.\nname = \"aDA LOVELACE\"\n# Print the name with only its first letter capitalized.\nprint(name.capitalize())",
+        "output": "Ada lovelace"
+      },
+      "related": [
+        "str-title",
+        "str-strip"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.capitalize"
+    },
+    {
+      "id": "str-title",
+      "name": "str.title",
+      "signature": "text.title()",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Capitalizes the beginning of each word and lowercases the other letters.",
+      "returns": "A new title-cased string.",
+      "example": {
+        "lang": "python",
+        "code": "# Keep a book title in lowercase.\nheading = \"the secret garden\"\n# Display the words with initial capitals.\nprint(heading.title())",
+        "output": "The Secret Garden"
+      },
+      "gotcha": "An apostrophe can start a new word for title(), so check names and contractions.",
+      "related": [
+        "str-capitalize"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.title"
+    },
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print(*objects, sep=' ', end='\\n')",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes values to the screen with a separator between them and a newline at the end by default.",
+      "returns": "None. The visible text goes to the output stream.",
+      "example": {
+        "lang": "python",
+        "code": "# Store the shelf number as an integer.\nshelf = 4\n# Separate the label and number with a colon and a space.\nprint(\"Shelf\", shelf, sep=\": \")",
+        "output": "Shelf: 4"
+      },
+      "related": [
+        "input",
+        "str-join"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#print"
+    },
+    {
+      "id": "str-split",
+      "name": "str.split",
+      "signature": "text.split(sep=None, maxsplit=-1)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Breaks text into a list of pieces wherever the chosen separator occurs.",
+      "returns": "A list of strings in their original order.",
+      "example": {
+        "lang": "python",
+        "code": "# Start with one comma-separated line.\nline = \"tea,coffee,cocoa\"\n# Print the three pieces as a list.\nprint(line.split(\",\"))",
+        "output": "['tea', 'coffee', 'cocoa']"
+      },
+      "gotcha": "With no separator, runs of whitespace count as one break.",
+      "related": [
+        "str-join",
+        "str-strip"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.split",
+      "params": [
+        {
+          "name": "sep",
+          "description": "The text between pieces. Omit it to split on runs of whitespace.",
+          "optional": true
+        },
+        {
+          "name": "maxsplit",
+          "description": "The largest number of cuts to make. The last piece holds the rest.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "str-join",
+      "name": "str.join",
+      "signature": "separator.join(strings)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Connects strings in order, inserting the same separator between neighboring pieces.",
+      "returns": "One string containing all the pieces.",
+      "example": {
+        "lang": "python",
+        "code": "# Keep each stop as a separate string.\nstops = [\"Hill\", \"Lake\", \"Park\"]\n# Show the route as one line.\nprint(\" to \".join(stops))",
+        "output": "Hill to Lake to Park"
+      },
+      "related": [
+        "str-split",
+        "print"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.join"
+    },
+    {
+      "id": "str-replace",
+      "name": "str.replace",
+      "signature": "text.replace(old, new, count=-1)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Makes a copy of some text with matching pieces replaced by the new text.",
+      "returns": "A new string containing the substitutions.",
+      "example": {
+        "lang": "python",
+        "code": "# Start with two identical placeholders.\nlabel = \"DAY / DAY\"\n# Replace just the first placeholder.\nprint(label.replace(\"DAY\", \"Mon\", 1))",
+        "output": "Mon / DAY"
+      },
+      "related": [
+        "str-strip"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#str.replace",
+      "params": [
+        {
+          "name": "old",
+          "description": "The text to find."
+        },
+        {
+          "name": "new",
+          "description": "The text to insert at each match."
+        },
+        {
+          "name": "count",
+          "description": "The maximum number of matches to replace, starting on the left.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "len",
+      "name": "len",
+      "signature": "len(collection)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts how many items belong to a collection such as a list, string, or dictionary.",
+      "returns": "An integer count, including zero for an empty collection.",
+      "example": {
+        "lang": "python",
+        "code": "# Put the errands in a list.\nerrands = [\"mail\", \"milk\", \"keys\"]\n# Print the number of errands.\nprint(len(errands))",
+        "output": "3"
+      },
+      "related": [
+        "range",
+        "list-append"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#len"
+    },
+    {
+      "id": "range",
+      "name": "range",
+      "signature": "range(start, stop, step=1)",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Describes a sequence of integers that can be visited one at a time in a loop.",
+      "returns": "A range object that generates its numbers as needed.",
+      "example": {
+        "lang": "python",
+        "code": "# Start at two and advance by two each time.\neven = range(2, 8, 2)\n# Collect the numbers to see where the sequence ends.\nprint(list(even))",
+        "output": "[2, 4, 6]"
+      },
+      "gotcha": "The stop value is excluded. With one argument, counting starts at zero.",
+      "related": [
+        "enumerate",
+        "len"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#range",
+      "params": [
+        {
+          "name": "start",
+          "description": "The first integer, or zero in the one-argument form.",
+          "optional": true
+        },
+        {
+          "name": "stop",
+          "description": "The boundary where counting ends, which the range excludes."
+        },
+        {
+          "name": "step",
+          "description": "The amount to add each time. Use a negative integer to count downward.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "enumerate",
+      "name": "enumerate",
+      "signature": "enumerate(iterable, start=0)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Pairs each item with a running number so a loop can use its position and value together.",
+      "returns": "An iterator of (number, item) pairs.",
+      "example": {
+        "lang": "python",
+        "code": "# Number two speakers starting at one.\nagenda = enumerate([\"Noor\", \"Eli\"], start=1)\n# Take the number and the name from each pair.\nfor slot, speaker in agenda:\n    # Print one agenda entry per line.\n    print(slot, speaker)",
+        "output": "1 Noor\n2 Eli"
+      },
+      "related": [
+        "range",
+        "zip"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#enumerate"
+    },
+    {
+      "id": "zip",
+      "name": "zip",
+      "signature": "zip(*iterables, strict=False)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Groups items in matching positions so the first items form one tuple, the second items another.",
+      "returns": "An iterator of tuples, one per group.",
+      "example": {
+        "lang": "python",
+        "code": "# Pair each drawer label with its item count.\ndrawers = zip([\"A\", \"B\"], [4, 2])\n# Display each label alongside its count.\nprint(list(drawers))",
+        "output": "[('A', 4), ('B', 2)]"
+      },
+      "gotcha": "By default zip stops when the shortest input runs out.",
+      "related": [
+        "enumerate",
+        "map"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#zip"
+    },
+    {
+      "id": "sorted",
+      "name": "sorted",
+      "signature": "sorted(iterable, *, key=None, reverse=False)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Collects the items in a new list and arranges them from smallest to largest by default.",
+      "returns": "A new sorted list.",
+      "example": {
+        "lang": "python",
+        "code": "# Record finishing times in arrival order.\ntimes = [17, 12, 15]\n# Show the fastest time first.\nprint(sorted(times))",
+        "output": "[12, 15, 17]"
+      },
+      "related": [
+        "list-append",
+        "len"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#sorted",
+      "params": [
+        {
+          "name": "iterable",
+          "description": "The values to arrange."
+        },
+        {
+          "name": "key",
+          "description": "A function that produces the value to compare for each item.",
+          "optional": true
+        },
+        {
+          "name": "reverse",
+          "description": "Set to True to put the largest value first.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "list-append",
+      "name": "list.append",
+      "signature": "items.append(value)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds one item at the end of an existing list so later code sees the longer list.",
+      "returns": "None. The existing list gains one item.",
+      "example": {
+        "lang": "python",
+        "code": "# Start a queue with one person.\nqueue = [\"Mia\"]\n# Add the next person at the back.\nqueue.append(\"Jo\")\n# Display the updated queue.\nprint(queue)",
+        "output": "['Mia', 'Jo']"
+      },
+      "related": [
+        "len",
+        "sorted"
+      ],
+      "docUrl": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"
+    },
+    {
+      "id": "dict-get",
+      "name": "dict.get",
+      "signature": "mapping.get(key, default=None)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Looks for a key in a dictionary and supplies a fallback value when that key is missing.",
+      "returns": "The stored value, or the fallback for a missing key.",
+      "example": {
+        "lang": "python",
+        "code": "# List the supplies already counted.\nstock = {\"pens\": 8}\n# Treat an unlisted supply as zero.\nprint(stock.get(\"pads\", 0))",
+        "output": "0"
+      },
+      "related": [
+        "json-loads",
+        "len"
+      ],
+      "docUrl": "https://docs.python.org/3/library/stdtypes.html#dict.get"
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "signature": "map(function, iterable, *iterables)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to each item as you take results from the returned iterator.",
+      "returns": "An iterator that yields the transformed values.",
+      "example": {
+        "lang": "python",
+        "code": "# Store the numbers as they might arrive in a text file.\nfields = [\"4\", \"7\"]\n# Convert each field to an integer and show the results.\nprint(list(map(int, fields)))",
+        "output": "[4, 7]"
+      },
+      "related": [
+        "int",
+        "filter"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#map"
+    },
+    {
+      "id": "filter",
+      "name": "filter",
+      "signature": "filter(function, iterable)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps the items for which a test gives a true result as you read through the collection.",
+      "returns": "An iterator that yields the matching original items.",
+      "example": {
+        "lang": "python",
+        "code": "# Include a blank entry between two labels.\nlabels = [\"red\", \"\", \"blue\"]\n# Use bool to keep only nonempty strings.\nprint(list(filter(bool, labels)))",
+        "output": "['red', 'blue']"
+      },
+      "related": [
+        "map",
+        "len"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#filter"
+    },
+    {
+      "id": "sum",
+      "name": "sum",
+      "signature": "sum(iterable, start=0)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds a sequence of numeric values together, starting from zero unless you choose another total.",
+      "returns": "The numeric total.",
+      "example": {
+        "lang": "python",
+        "code": "# Record coins collected on three days.\ncoins = [2, 5, 1]\n# Add the three counts.\nprint(sum(coins))",
+        "output": "8"
+      },
+      "related": [
+        "len",
+        "round"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#sum"
+    },
+    {
+      "id": "round",
+      "name": "round",
+      "signature": "round(number, ndigits=None)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds a number to the nearest whole number or to a chosen number of decimal places.",
+      "returns": "For a float, an integer when ndigits is omitted or None, and a float when ndigits is an integer.",
+      "example": {
+        "lang": "python",
+        "code": "# Store a distance measured in kilometers.\ndistance = 6.375\n# Round to two decimal places for the sign.\nprint(round(distance, 2))",
+        "output": "6.38"
+      },
+      "gotcha": "Exact halfway cases round to the even choice. Decimal fractions stored as floats can be slightly inexact.",
+      "related": [
+        "int",
+        "sum"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#round",
+      "params": [
+        {
+          "name": "number",
+          "description": "The value to round."
+        },
+        {
+          "name": "ndigits",
+          "description": "Decimal places to keep. A negative value rounds to tens, hundreds, and so on.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "int",
+      "name": "int",
+      "signature": "int(text, base=10)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Reads a string of digits as a whole number so you can use it in arithmetic.",
+      "returns": "An integer in the chosen number base.",
+      "example": {
+        "lang": "python",
+        "code": "# Take a ticket count written as text.\ncount = \"12\"\n# Convert it before adding one more ticket.\nprint(int(count) + 1)",
+        "output": "13"
+      },
+      "related": [
+        "input",
+        "map"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#int"
+    },
+    {
+      "id": "open",
+      "name": "open",
+      "signature": "open(file, mode='r', encoding=None)",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Opens a file for reading or writing and gives you a handle for working with its contents.",
+      "returns": "A file object. A with block closes it when the block ends.",
+      "example": {
+        "lang": "python",
+        "code": "# Use a temporary folder for this example.\nfrom tempfile import TemporaryDirectory\n# Keep the file inside a folder that cleans itself up.\nwith TemporaryDirectory() as folder:\n    # Open a new text file for reading and writing.\n    with open(folder + \"/note.txt\", \"w+\", encoding=\"utf-8\") as note:\n        # Save a short message.\n        note.write(\"Meet at noon\")\n        # Move back to the beginning to read the message.\n        note.seek(0)\n        # Display what was saved.\n        print(note.read())",
+        "output": "Meet at noon"
+      },
+      "gotcha": "Opening an existing file with w or w+ immediately clears its contents.",
+      "related": [
+        "print",
+        "json-loads"
+      ],
+      "docUrl": "https://docs.python.org/3/library/functions.html#open",
+      "params": [
+        {
+          "name": "file",
+          "description": "The path of the file to open."
+        },
+        {
+          "name": "mode",
+          "description": "Use r to read, w to start a new file or clear an existing one, or a to append.",
+          "optional": true
+        },
+        {
+          "name": "encoding",
+          "description": "The character encoding to use in text mode, such as utf-8.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "json-loads",
+      "name": "json.loads",
+      "signature": "json.loads(s)",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Reads a JSON document from a string and builds the corresponding Python values.",
+      "returns": "A Python value such as a dictionary, list, number, or string.",
+      "example": {
+        "lang": "python",
+        "code": "# Load the standard library JSON reader.\nimport json\n# Read the object and keep its fields in a dictionary.\nnote = json.loads('{\"pages\": 12}')\n# Look up the numeric field by name.\nprint(note[\"pages\"])",
+        "output": "12"
+      },
+      "related": [
+        "dict-get",
+        "open"
+      ],
+      "docUrl": "https://docs.python.org/3/library/json.html#json.loads"
+    }
+  ]
+}

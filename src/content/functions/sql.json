@@ -1,0 +1,503 @@
+{
+  "langId": "sql",
+  "langName": "SQL",
+  "officialDocsName": "PostgreSQL Documentation",
+  "officialDocsUrl": "https://www.postgresql.org/docs/current/functions.html",
+  "beginnerNote": "Run each query independently in PostgreSQL. VALUES supplies a small table inside the query. Output shows the returned values, one row per line, with columns separated by a vertical bar.",
+  "walkthrough": {
+    "title": "Find the tables that ordered three cups",
+    "subtitle": "Use one row per order, then add up the cups for each café table. Keep tables with at least three cups in total.",
+    "output": "1 | 3\n3 | 4",
+    "fnIds": [
+      "select-where",
+      "sum",
+      "group-by-having"
+    ],
+    "code": "-- Give the sample orders column names.\nWITH orders(table_no, cups) AS (\n  -- Enter two orders for table one and one each for tables two and three.\n  VALUES (1, 2), (1, 1), (2, 1), (3, 4)\n-- Finish defining the temporary set of orders.\n)\n-- Show each qualifying table beside its total.\nSELECT table_no, SUM(cups)\n-- Read the orders defined above.\nFROM orders\n-- Put orders for the same table together.\nGROUP BY table_no\n-- Keep groups with three or more cups.\nHAVING SUM(cups) >= 3\n-- List the results by table number.\nORDER BY table_no;"
+  },
+  "shikiLang": "sql",
+  "functions": [
+    {
+      "id": "select-where",
+      "name": "SELECT / WHERE",
+      "signature": "SELECT column FROM source WHERE condition",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses which columns to return and keeps just the rows where your condition is true.",
+      "returns": "A result table containing the chosen fields from the matching rows.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Return the label of each matching bin.\nSELECT label\n-- Give two sample bins a label and an item count.\nFROM (VALUES ('pens', 0), ('pads', 3)) AS bins(label, qty)\n-- Keep bins with stock available.\nWHERE qty > 0;",
+        "output": "pads"
+      },
+      "related": [
+        "group-by-having",
+        "case"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/sql-select.html"
+    },
+    {
+      "id": "count",
+      "name": "COUNT",
+      "signature": "COUNT(*) or COUNT(expression)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Counts the rows in a group, or the known values in a column when you pass a column name.",
+      "returns": "A bigint count, including zero when there are no matches.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Count all visits, then count just the visits with a recorded score.\nSELECT COUNT(*), COUNT(score)\n-- Supply two scores and one missing score.\nFROM (VALUES (5), (NULL), (4)) AS visits(score);",
+        "output": "3 | 2"
+      },
+      "related": [
+        "sum",
+        "group-by-having"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "sum",
+      "name": "SUM",
+      "signature": "SUM(expression)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds the known values in a column so you can turn several rows into a single total.",
+      "returns": "A numeric total for numeric inputs, or NULL if there are no non-NULL inputs.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Add up the quantities across delivery rows.\nSELECT SUM(qty)\n-- Supply the sizes of three deliveries.\nFROM (VALUES (2), (5), (1)) AS loads(qty);",
+        "output": "8"
+      },
+      "related": [
+        "avg",
+        "coalesce"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "avg",
+      "name": "AVG",
+      "signature": "AVG(expression)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Computes the arithmetic mean of the known values, leaving missing measurements out of the divisor.",
+      "returns": "The mean, or NULL when there are no non-NULL inputs.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Round the average to one decimal place for display.\nSELECT ROUND(AVG(minutes), 1)\n-- Supply two measured waits and one unknown wait.\nFROM (VALUES (4), (7), (NULL)) AS waits(minutes);",
+        "output": "5.5"
+      },
+      "related": [
+        "sum",
+        "count"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "min",
+      "name": "MIN",
+      "signature": "MIN(expression)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds the smallest known value in a group, such as the earliest date or the shortest wait.",
+      "returns": "The least non-NULL value, or NULL when no known value exists.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Find the shortest recorded wait.\nSELECT MIN(minutes)\n-- Supply three waits in minutes.\nFROM (VALUES (6), (2), (8)) AS waits(minutes);",
+        "output": "2"
+      },
+      "related": [
+        "max",
+        "avg"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "max",
+      "name": "MAX",
+      "signature": "MAX(expression)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds the largest known value in a group so you can report the highest measurement.",
+      "returns": "The greatest non-NULL value, or NULL when no known value exists.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Find the most pages in any one chapter.\nSELECT MAX(pages)\n-- Supply one page count per chapter.\nFROM (VALUES (9), (15), (12)) AS chapters(pages);",
+        "output": "15"
+      },
+      "related": [
+        "min",
+        "rank"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "coalesce",
+      "name": "COALESCE",
+      "signature": "COALESCE(value, fallback, ...)",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Checks its arguments from left to right and uses the first value that is present.",
+      "returns": "The first non-NULL argument, or NULL if all are NULL.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Use the nickname when available and otherwise use the given name.\nSELECT COALESCE(nickname, given_name)\n-- Give the guest a name and leave the nickname missing.\nFROM (VALUES (NULL::text, 'Mina')) AS guest(nickname, given_name);",
+        "output": "Mina"
+      },
+      "gotcha": "An empty string is a present value. Use NULLIF if a blank should count as missing.",
+      "related": [
+        "nullif",
+        "case"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-conditional.html"
+    },
+    {
+      "id": "nullif",
+      "name": "NULLIF",
+      "signature": "NULLIF(value, other)",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Turns a particular value into a missing value when the two arguments compare equal.",
+      "returns": "NULL for an equal pair, otherwise the first value.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Check whether the blank nickname becomes a missing value.\nSELECT NULLIF(nickname, '') IS NULL\n-- Supply one guest with a blank nickname.\nFROM (VALUES ('')) AS guest(nickname);",
+        "output": "t"
+      },
+      "gotcha": "PostgreSQL’s psql client shows true as t and false as f.",
+      "related": [
+        "coalesce",
+        "case"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-conditional.html",
+      "params": [
+        {
+          "name": "value",
+          "description": "The value to keep when the comparison is false."
+        },
+        {
+          "name": "other",
+          "description": "The value to treat as missing when it matches."
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "name": "TRIM",
+      "signature": "TRIM(characters FROM text)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes spaces or a chosen set of characters from the ends of a piece of text.",
+      "returns": "The cleaned text.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Put brackets around the cleaned label so its edges are visible.\nSELECT CONCAT('[', TRIM(label), ']')\n-- Supply a label padded with spaces.\nFROM (VALUES ('  mint tea  ')) AS bin(label);",
+        "output": "[mint tea]"
+      },
+      "related": [
+        "concat",
+        "replace"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-string.html"
+    },
+    {
+      "id": "lower",
+      "name": "LOWER",
+      "signature": "LOWER(text)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts letters to lowercase so labels with different capitalization can be compared consistently.",
+      "returns": "Lowercase text according to the applicable locale.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Convert the supplied color name to lowercase.\nSELECT LOWER(label)\n-- Provide a label written in mixed case.\nFROM (VALUES ('GrEeN')) AS paint(label);",
+        "output": "green"
+      },
+      "related": [
+        "upper",
+        "trim"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-string.html"
+    },
+    {
+      "id": "upper",
+      "name": "UPPER",
+      "signature": "UPPER(text)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts letters to uppercase for display while keeping spaces and punctuation in place.",
+      "returns": "Uppercase text according to the applicable locale.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Capitalize all the letters on a platform sign.\nSELECT UPPER(label)\n-- Supply the station label as stored.\nFROM (VALUES ('gate b')) AS station(label);",
+        "output": "GATE B"
+      },
+      "related": [
+        "lower",
+        "concat"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-string.html"
+    },
+    {
+      "id": "concat",
+      "name": "CONCAT",
+      "signature": "CONCAT(value, ...)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins values into one piece of text, converting each value to text and skipping NULL arguments.",
+      "returns": "One text value.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Build a shelf label by combining a word, a dash, and a number.\nSELECT CONCAT('Shelf-', shelf_no)\n-- Provide the shelf number.\nFROM (VALUES (4)) AS shelf(shelf_no);",
+        "output": "Shelf-4"
+      },
+      "related": [
+        "string-agg",
+        "trim"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-string.html"
+    },
+    {
+      "id": "substring",
+      "name": "SUBSTRING",
+      "signature": "SUBSTRING(text FROM start FOR count)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Copies part of a string, beginning at the chosen character and taking the requested number of characters.",
+      "returns": "A piece of the original text.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Take two characters starting at position three.\nSELECT SUBSTRING(code FROM 3 FOR 2)\n-- Supply a code with two leading letters.\nFROM (VALUES ('AB47Z')) AS parcel(code);",
+        "output": "47"
+      },
+      "gotcha": "The first character is at position one.",
+      "related": [
+        "replace",
+        "trim"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-string.html",
+      "params": [
+        {
+          "name": "text",
+          "description": "The string to take characters from."
+        },
+        {
+          "name": "start",
+          "description": "The position of the first character to take, counting from one."
+        },
+        {
+          "name": "count",
+          "description": "How many characters to take from that position."
+        }
+      ]
+    },
+    {
+      "id": "replace",
+      "name": "REPLACE",
+      "signature": "REPLACE(text, old, new)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Copies a string and replaces every occurrence of the given piece of text with the replacement text.",
+      "returns": "A string containing the substitutions.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Change every slash in the route label to a dash.\nSELECT REPLACE(label, '/', '-')\n-- Supply a route label with two slashes.\nFROM (VALUES ('A/B/C')) AS route(label);",
+        "output": "A-B-C"
+      },
+      "related": [
+        "substring",
+        "concat"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-string.html"
+    },
+    {
+      "id": "cast",
+      "name": "CAST",
+      "signature": "CAST(value AS type)",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a value to a chosen SQL type so you can use operations that require that type.",
+      "returns": "A value of the requested type if the conversion succeeds.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Read the quantity as an integer before adding one.\nSELECT CAST(label AS integer) + 1\n-- Provide the quantity as a string.\nFROM (VALUES ('12')) AS box(label);",
+        "output": "13"
+      },
+      "gotcha": "Converting text such as twelve to an integer raises an error.",
+      "related": [
+        "sum",
+        "nullif"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/sql-expressions.html"
+    },
+    {
+      "id": "case",
+      "name": "CASE",
+      "signature": "CASE WHEN condition THEN result ELSE fallback END",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses a result for each row by checking conditions in order until one of them is true.",
+      "returns": "The selected branch value, or NULL without a match or ELSE.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Choose a shelf label according to how much stock is left.\nSELECT CASE WHEN qty = 0 THEN 'empty' ELSE 'available' END\n-- Supply the current shelf count.\nFROM (VALUES (0)) AS shelf(qty);",
+        "output": "empty"
+      },
+      "related": [
+        "select-where",
+        "coalesce"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-conditional.html"
+    },
+    {
+      "id": "group-by-having",
+      "name": "GROUP BY / HAVING",
+      "signature": "GROUP BY key HAVING aggregate_condition",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Collects rows with the same key into groups and keeps groups whose combined values pass a condition.",
+      "returns": "One result row for each qualifying group in this grouped query.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Return the route and its trip count.\nSELECT route, COUNT(*)\n-- Supply one route label per trip.\nFROM (VALUES ('A'), ('B'), ('A')) AS trips(route)\n-- Collect trips for the same route together.\nGROUP BY route\n-- Keep only routes with repeat trips.\nHAVING COUNT(*) > 1;",
+        "output": "A | 2"
+      },
+      "related": [
+        "select-where",
+        "count"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    },
+    {
+      "id": "row-number",
+      "name": "ROW_NUMBER",
+      "signature": "ROW_NUMBER() OVER (ORDER BY key)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Numbers the rows in a chosen order, giving every row its own position starting at one.",
+      "returns": "A bigint position for each row within its window partition.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Number departures from earliest to latest.\nSELECT hour, ROW_NUMBER() OVER (ORDER BY hour)\n-- Supply two distinct departure hours.\nFROM (VALUES (11), (8)) AS trips(hour)\n-- Display the early departure first.\nORDER BY hour;",
+        "output": "8 | 1\n11 | 2"
+      },
+      "gotcha": "Add a unique tie-breaker to the window ordering when tied rows need predictable positions.",
+      "related": [
+        "rank",
+        "min"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-window.html"
+    },
+    {
+      "id": "rank",
+      "name": "RANK",
+      "signature": "RANK() OVER (ORDER BY key)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Gives tied rows the same place and leaves a gap before the next place in the ranking.",
+      "returns": "A bigint rank for each row within its window partition.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Rank higher scores first, allowing ties.\nSELECT score, RANK() OVER (ORDER BY score DESC)\n-- Supply two tied leaders and one lower score.\nFROM (VALUES (9), (7), (9)) AS quiz(score)\n-- Show the leaders at the top.\nORDER BY score DESC;",
+        "output": "9 | 1\n9 | 1\n7 | 3"
+      },
+      "related": [
+        "row-number",
+        "max"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-window.html"
+    },
+    {
+      "id": "date-trunc",
+      "name": "DATE_TRUNC",
+      "signature": "DATE_TRUNC(unit, timestamp)",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Moves a timestamp back to the beginning of a unit such as its day, month, or year.",
+      "returns": "A timestamp at the specified boundary for a timestamp input.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Find the start of the month and display only its date.\nSELECT CAST(DATE_TRUNC('month', booked) AS date)\n-- Supply a booking made partway through April.\nFROM (VALUES (TIMESTAMP '2030-04-12 14:35:00')) AS trip(booked);",
+        "output": "2030-04-01"
+      },
+      "related": [
+        "cast",
+        "group-by-having"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "params": [
+        {
+          "name": "unit",
+          "description": "The boundary to use, such as day or month."
+        },
+        {
+          "name": "timestamp",
+          "description": "The date and time whose smaller units should be reset."
+        }
+      ]
+    },
+    {
+      "id": "string-agg",
+      "name": "STRING_AGG",
+      "signature": "STRING_AGG(value, delimiter ORDER BY sort_key)",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Collects text from several rows into a single string, with a separator between successive known values.",
+      "returns": "One joined text value, or NULL if there are no non-NULL values.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Join stops with commas in route order.\nSELECT STRING_AGG(stop, ', ' ORDER BY position)\n-- Give each stop its position even though the rows arrive out of order.\nFROM (VALUES (2, 'Lake'), (1, 'Hill')) AS route(position, stop);",
+        "output": "Hill, Lake"
+      },
+      "gotcha": "Put ORDER BY inside the aggregate when the sequence of pieces matters.",
+      "related": [
+        "concat",
+        "group-by-having"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "params": [
+        {
+          "name": "value",
+          "description": "The text to collect from each row."
+        },
+        {
+          "name": "delimiter",
+          "description": "The separator between successive values."
+        },
+        {
+          "name": "sort_key",
+          "description": "The value used here to place rows in a predictable sequence."
+        }
+      ]
+    },
+    {
+      "id": "jsonb-extract-path-text",
+      "name": "JSONB_EXTRACT_PATH_TEXT",
+      "signature": "JSONB_EXTRACT_PATH_TEXT(document, key, ...)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Follows a sequence of keys in a JSONB document and reads the value at that path as SQL text.",
+      "returns": "The selected value as text, or NULL when the path is missing.",
+      "example": {
+        "lang": "sql",
+        "code": "-- Open the address object and read its city field.\nSELECT JSONB_EXTRACT_PATH_TEXT(card, 'address', 'city')\n-- Supply a contact with a nested address.\nFROM (VALUES ('{\"address\":{\"city\":\"Pune\"}}'::jsonb)) AS contact(card);",
+        "output": "Pune"
+      },
+      "related": [
+        "coalesce",
+        "cast"
+      ],
+      "docUrl": "https://www.postgresql.org/docs/current/functions-json.html",
+      "params": [
+        {
+          "name": "document",
+          "description": "The JSONB value to search."
+        },
+        {
+          "name": "key",
+          "description": "One path component per argument, from the outside of the document inward."
+        }
+      ]
+    }
+  ]
+}

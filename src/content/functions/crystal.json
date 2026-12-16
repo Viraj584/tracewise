@@ -1,0 +1,328 @@
+{
+  "langId": "crystal",
+  "langName": "Crystal",
+  "shikiLang": "crystal",
+  "officialDocsName": "Crystal API Reference",
+  "officialDocsUrl": "https://crystal-lang.org/api/latest/",
+  "beginnerNote": "Run an example with crystal run demo.cr. The value before a dot receives the method call. A block such as { |n| n * 2 } names its input between the bars and computes a result for that input.",
+  "walkthrough": {
+    "title": "Turn a parts list into shelf labels",
+    "subtitle": "Clean each comma-separated field, keep the nonempty names and print one line ready for the shelf.",
+    "code": "# The empty field came from an extra comma in the list.\nfields = \" reed, , relay \".split(',')\n# Remove the spaces around each name.\nnames = fields.map { |field| field.strip }\n# Keep the names that still contain text.\nlabels = names.select { |name| name.size > 0 }\nputs labels.join(\" / \")",
+    "output": "reed / relay",
+    "fnIds": [
+      "split",
+      "map",
+      "strip",
+      "select",
+      "size",
+      "join",
+      "puts"
+    ]
+  },
+  "functions": [
+    {
+      "id": "puts",
+      "name": "puts",
+      "signature": "puts(value)",
+      "module": "Top level",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a value to standard output and ends the line so the next message starts below it.",
+      "returns": "Nil (writes to standard output).",
+      "example": {
+        "lang": "crystal",
+        "code": "# Keep the location separate so it can appear in a message.\nshelf = \"C4\"\n# Interpolate the shelf name between braces.\nputs \"Return to shelf #{shelf}\"",
+        "output": "Return to shelf C4"
+      },
+      "related": [
+        "join",
+        "each"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/toplevel.html"
+    },
+    {
+      "id": "strip",
+      "name": "String#strip",
+      "signature": "text.strip",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from the ends of a string and keeps any spacing between words.",
+      "returns": "A String containing the trimmed text.",
+      "example": {
+        "lang": "crystal",
+        "code": "# The label includes padding on each side.\nlabel = \"  red lead  \"\n# Add brackets to show exactly where the text ends.\nputs \"[#{label.strip}]\"",
+        "output": "[red lead]"
+      },
+      "related": [
+        "split",
+        "upcase"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/String.html"
+    },
+    {
+      "id": "split",
+      "name": "String#split",
+      "signature": "text.split(separator)",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Breaks a string into ordered fields wherever the separator occurs.",
+      "params": [
+        {
+          "name": "separator",
+          "description": "The character or string marking a field boundary."
+        }
+      ],
+      "returns": "An Array(String) containing the fields.",
+      "example": {
+        "lang": "crystal",
+        "code": "# The first field is a shelf and the second is a bin.\nlocation = \"south:green\"\n# Array indices start at zero, so index one is the bin.\nputs location.split(':')[1]",
+        "output": "green"
+      },
+      "related": [
+        "join",
+        "strip"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/String.html"
+    },
+    {
+      "id": "upcase",
+      "name": "String#upcase",
+      "signature": "text.upcase",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Makes an uppercase version of the text for a heading or a display label.",
+      "returns": "A String with uppercase letters.",
+      "example": {
+        "lang": "crystal",
+        "code": "# Keep the original spelling for the inventory.\npart = \"Relay 2\"\n# Use the uppercase version for the shelf sign.\nputs part.upcase",
+        "output": "RELAY 2"
+      },
+      "related": [
+        "strip"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/String.html"
+    },
+    {
+      "id": "to-i",
+      "name": "String#to_i?",
+      "signature": "text.to_i?",
+      "module": "String",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Tries to read an integer and gives you nil when the text cannot be converted.",
+      "returns": "An Int32 on success or nil on failure with the default options.",
+      "example": {
+        "lang": "crystal",
+        "code": "# An unfinished entry has no numeric count.\nentry = \"pending\"\n# Choose a readable message when conversion yields nil.\nputs(entry.to_i? || \"count unknown\")",
+        "output": "count unknown"
+      },
+      "gotcha": "A trailing question mark is part of this method's name.",
+      "related": [
+        "strip",
+        "abs"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/String.html"
+    },
+    {
+      "id": "size",
+      "name": "String#size",
+      "signature": "text.size",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Counts Unicode code points in a string, which can take different numbers of UTF-8 bytes.",
+      "returns": "An Int32 character count.",
+      "example": {
+        "lang": "crystal",
+        "code": "# The precomposed é uses more than one byte.\nword = \"café\"\n# Count characters to find the number of letters here.\nputs word.size",
+        "output": "4"
+      },
+      "gotcha": "A visible symbol made of multiple code points contributes more than one to size.",
+      "related": [
+        "split"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/String.html"
+    },
+    {
+      "id": "map",
+      "name": "Enumerable#map",
+      "signature": "items.map { |item| expression }",
+      "module": "Enumerable",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Runs the block for every element and collects one result per element in the same order.",
+      "returns": "An array of the values produced by the block.",
+      "example": {
+        "lang": "crystal",
+        "code": "# The lengths are recorded in centimetres.\nlengths = [2, 5, 8]\n# Multiply each reading by ten to get millimetres.\nputs lengths.map { |cm| cm * 10 }.join(\", \")",
+        "output": "20, 50, 80"
+      },
+      "related": [
+        "select",
+        "join"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Enumerable.html"
+    },
+    {
+      "id": "select",
+      "name": "Enumerable#select",
+      "signature": "items.select { |item| condition }",
+      "module": "Enumerable",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps the elements whose block result is truthy and preserves the order they came in.",
+      "returns": "An array of the retained elements.",
+      "example": {
+        "lang": "crystal",
+        "code": "# A zero marks a bin with no stock.\ncounts = [3, 0, 2, 0]\n# Report just the counts from occupied bins.\nputs counts.select { |n| n > 0 }.join(\", \")",
+        "output": "3, 2"
+      },
+      "related": [
+        "map",
+        "each"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Enumerable.html"
+    },
+    {
+      "id": "join",
+      "name": "Enumerable#join",
+      "signature": "items.join(separator)",
+      "module": "Enumerable",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts each element to text and places a separator between neighboring elements.",
+      "returns": "One String containing the combined elements.",
+      "example": {
+        "lang": "crystal",
+        "code": "# Keep each step as a separate short instruction.\nsteps = [\"open\", \"fit\", \"close\"]\n# Show the assembly order on one line.\nputs steps.join(\" -> \")",
+        "output": "open -> fit -> close"
+      },
+      "related": [
+        "split",
+        "map"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Enumerable.html"
+    },
+    {
+      "id": "push",
+      "name": "Array#push",
+      "signature": "array.push(value)",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds a value to the end of a growable array, after all its existing items.",
+      "returns": "The same array, now containing the appended item.",
+      "example": {
+        "lang": "crystal",
+        "code": "# A new job arrives after the current two.\njobs = [\"test\", \"pack\"]\n# Append it and display the updated order.\njobs.push(\"ship\")\nputs jobs.join(\", \")",
+        "output": "test, pack, ship"
+      },
+      "related": [
+        "pop",
+        "each"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Array.html"
+    },
+    {
+      "id": "pop",
+      "name": "Array#pop?",
+      "signature": "array.pop?",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes the last element from an array, with an empty result represented by nil.",
+      "returns": "The removed element, or nil if the array was empty.",
+      "example": {
+        "lang": "crystal",
+        "code": "# The tray starts with a single spare fuse.\ntray = [\"fuse\"]\n# Try twice so the second attempt reaches the empty tray.\nputs(tray.pop? || \"empty\")\nputs(tray.pop? || \"empty\")",
+        "output": "fuse\nempty"
+      },
+      "related": [
+        "push"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Array.html"
+    },
+    {
+      "id": "sort",
+      "name": "Array#sort",
+      "signature": "array.sort",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Copies the array and orders its elements from smallest to largest by default.",
+      "returns": "A new sorted array.",
+      "example": {
+        "lang": "crystal",
+        "code": "# The jobs arrived in a different order from their numbers.\njobs = [30, 10, 20]\n# Compare the first arrival to the lowest numbered job.\nputs \"#{jobs.first} arrived first, #{jobs.sort.first} is lowest\"",
+        "output": "30 arrived first, 10 is lowest"
+      },
+      "related": [
+        "map",
+        "select"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Array.html"
+    },
+    {
+      "id": "each",
+      "name": "Array#each",
+      "signature": "array.each { |item| action }",
+      "module": "Array",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Visits the array in order and yields each element to the block so it can perform an action.",
+      "returns": "Nil when iteration completes normally.",
+      "example": {
+        "lang": "crystal",
+        "code": "# Each station needs a line of its own.\nstations = [\"cut\", \"bend\"]\n# The block runs once for each station.\nstations.each { |station| puts \"Next: #{station}\" }",
+        "output": "Next: cut\nNext: bend"
+      },
+      "related": [
+        "map",
+        "puts"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Array.html"
+    },
+    {
+      "id": "abs",
+      "name": "Int#abs",
+      "signature": "number.abs",
+      "module": "Int",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds how far an integer is from zero, which is useful when direction is irrelevant.",
+      "returns": "The nonnegative magnitude as an integer of the receiver's type when representable.",
+      "example": {
+        "lang": "crystal",
+        "code": "# A negative offset lies to the left of the centre line.\noffset = -6\n# Print just the distance from the centre.\nputs \"#{offset.abs} mm\"",
+        "output": "6 mm"
+      },
+      "related": [
+        "to-i"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/Int.html"
+    },
+    {
+      "id": "extname",
+      "name": "File.extname",
+      "signature": "File.extname(path)",
+      "module": "File",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Extracts the final extension from a path so code can inspect a file name without opening it.",
+      "returns": "A String including the final dot, or an empty string when there is no extension.",
+      "example": {
+        "lang": "crystal",
+        "code": "# This archive name contains two dots.\narchive = \"build/parts.tar.gz\"\n# Ask for the extension on the outermost file.\nputs File.extname(archive)",
+        "output": ".gz"
+      },
+      "related": [
+        "split"
+      ],
+      "docUrl": "https://crystal-lang.org/api/latest/File.html"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "langId": "mojo",
+  "langName": "Mojo",
+  "shikiLang": "mojo",
+  "officialDocsName": "Mojo Standard Library",
+  "officialDocsUrl": "https://docs.modular.com/mojo/stdlib/",
+  "beginnerNote": "Save one program as demo.mojo and run mojo demo.mojo. Execution begins inside def main(). List[Int] holds a growable sequence of integers. Each example uses var to name a local value.",
+  "walkthrough": {
+    "title": "Log the occupied slots",
+    "subtitle": "A zero marks an empty slot. Scan three positions and keep the indices where a part was detected.",
+    "code": "def main():\n    # The readings are listed in physical slot order.\n    var readings: List[Int] = [5, 0, 8]\n    var occupied = List[Int]()\n    # Visit indices 0 through 2 and keep the occupied ones.\n    for slot in range(len(readings)):\n        if readings[slot] > 0:\n            occupied.append(slot)\n    # Show the count and the last occupied position.\n    print(\"Occupied:\", len(occupied))\n    print(\"Last slot:\", occupied.pop())",
+    "output": "Occupied: 2\nLast slot: 2",
+    "fnIds": [
+      "range",
+      "len",
+      "append",
+      "print",
+      "pop"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print(*values, sep=\" \", end=\"\\n\")",
+      "module": "builtins",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes one or more values to standard output with a separator between them.",
+      "returns": "None (writes text to the output stream).",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Build a part label from a name and a number.\n    var slot = 4\n    # Choose a dash in place of the usual space.\n    print(\"BIN\", slot, sep=\"-\")",
+        "output": "BIN-4"
+      },
+      "related": [
+        "len"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/io/io/print/"
+    },
+    {
+      "id": "range",
+      "name": "range",
+      "signature": "range(start, end, step)",
+      "module": "builtins",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Describes a sequence of integer positions that stops before the end bound.",
+      "params": [
+        {
+          "name": "start",
+          "description": "First integer to visit in this three-argument form."
+        },
+        {
+          "name": "end",
+          "description": "Exclusive stopping bound."
+        },
+        {
+          "name": "step",
+          "description": "Amount added between positions."
+        }
+      ],
+      "returns": "An iterable range of integers.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Begin at contact two and advance two positions each time.\n    for contact in range(2, 7, 2):\n        # Each selected contact gets its own line.\n        print(contact)",
+        "output": "2\n4\n6"
+      },
+      "related": [
+        "reversed",
+        "len"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/builtin/range/range/"
+    },
+    {
+      "id": "len",
+      "name": "len",
+      "signature": "len(value)",
+      "module": "builtins",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Asks a sized value for its length, such as the number of elements in a list.",
+      "returns": "An Int element count for a List.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # A zero is still one recorded sample.\n    var samples: List[Int] = [8, 0, 9]\n    # Count entries regardless of their values.\n    print(len(samples))",
+        "output": "3"
+      },
+      "related": [
+        "clear",
+        "range"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/builtin/len/len/"
+    },
+    {
+      "id": "reversed",
+      "name": "reversed",
+      "signature": "reversed(value)",
+      "module": "builtins",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Visits a reversible range in the opposite order, starting with its final element.",
+      "returns": "A value that iterates over the elements in reverse order.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # The forward range contains the three indices 0, 1 and 2.\n    for slot in reversed(range(3)):\n        # Show the indices starting with the last one.\n        print(slot)",
+        "output": "2\n1\n0"
+      },
+      "related": [
+        "range",
+        "reverse"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/builtin/reversed/reversed/"
+    },
+    {
+      "id": "append",
+      "name": "List.append",
+      "signature": "items.append(value)",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds one element at the end of a list and increases its length by one.",
+      "returns": "None (extends the list in place).",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Start a log with room to grow.\n    var log = List[Int]()\n    # Save one reading and retrieve it from index zero.\n    log.append(19)\n    print(log[0])",
+        "output": "19"
+      },
+      "related": [
+        "pop",
+        "len"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/list/List/#append"
+    },
+    {
+      "id": "pop",
+      "name": "List.pop",
+      "signature": "items.pop()",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes the final element from a list and returns it for immediate use.",
+      "returns": "The element removed, with the list's element type.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # The last tool stored is the first one needed.\n    var tools: List[Int] = [12, 17]\n    # Read the removed tool and inspect the shorter list.\n    print(\"Tool\", tools.pop())\n    print(\"Left\", len(tools))",
+        "output": "Tool 17\nLeft 1"
+      },
+      "gotcha": "Use the no-argument form only on a nonempty list.",
+      "related": [
+        "append",
+        "len"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/list/List/#pop"
+    },
+    {
+      "id": "clear",
+      "name": "List.clear",
+      "signature": "items.clear()",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes all list elements so the same list can collect a fresh batch.",
+      "returns": "None (empties the list in place).",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Keep a batch of readings until the shift ends.\n    var batch: List[Int] = [21, 22]\n    # Reset for the next shift and check the new length.\n    batch.clear()\n    print(len(batch))",
+        "output": "0"
+      },
+      "related": [
+        "len",
+        "append"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/list/List/#clear"
+    },
+    {
+      "id": "count",
+      "name": "List.count",
+      "signature": "items.count(value)",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts entries equal to a given value, including matches at separate positions.",
+      "returns": "An Int giving the number of matches.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # A zero marks an empty bin.\n    var bins: List[Int] = [0, 3, 0, 1]\n    # Count empty bins without changing their order.\n    print(bins.count(0))",
+        "output": "2"
+      },
+      "related": [
+        "len"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/list/List/#count"
+    },
+    {
+      "id": "reverse",
+      "name": "List.reverse",
+      "signature": "items.reverse()",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Reorders the elements of a list in place so the last one becomes the first.",
+      "returns": "None (reverses the list in place).",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Store the outbound stop numbers.\n    var stops: List[Int] = [3, 5, 9]\n    # Reverse the list for the return trip and show its first stop.\n    stops.reverse()\n    print(stops[0])",
+        "output": "9"
+      },
+      "related": [
+        "reversed",
+        "pop"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/list/List/#reverse"
+    },
+    {
+      "id": "byte-length",
+      "name": "String.byte_length",
+      "signature": "text.byte_length()",
+      "module": "String",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Counts the UTF-8 bytes occupied by the text, useful when sizing a byte buffer.",
+      "returns": "An Int giving the number of encoded bytes.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # The Greek letter uses two UTF-8 bytes and B uses one.\n    var label = String(\"ΩB\")\n    # Count the bytes needed to hold both letters.\n    print(label.byte_length())",
+        "output": "3"
+      },
+      "related": [
+        "count-codepoints"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/string/string/String/#byte_length"
+    },
+    {
+      "id": "count-codepoints",
+      "name": "String.count_codepoints",
+      "signature": "text.count_codepoints()",
+      "module": "String",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Counts Unicode code points in UTF-8 text, including any separate combining marks.",
+      "returns": "An Int giving the code point count.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # The first symbol here is a single Greek letter.\n    var label = String(\"ΩB\")\n    # Count the two code points independently of their byte widths.\n    print(label.count_codepoints())",
+        "output": "2"
+      },
+      "related": [
+        "byte-length"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/string/string/String/#count_codepoints"
+    },
+    {
+      "id": "strip",
+      "name": "String.strip",
+      "signature": "text.strip()",
+      "module": "String",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Finds the part of a string remaining after ASCII whitespace at either edge is skipped.",
+      "returns": "A StringSpan that views the trimmed part of the original String.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # The name field is padded on both sides.\n    var field = String(\"  spare lead  \")\n    # Print the view while its source string is still alive.\n    print(field.strip())",
+        "output": "spare lead"
+      },
+      "gotcha": "The returned span borrows the source. Use String(field.strip()) when you need an owning copy.",
+      "related": [
+        "replace",
+        "upper"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/string/string/String/#strip"
+    },
+    {
+      "id": "upper",
+      "name": "String.upper",
+      "signature": "text.upper()",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Builds an uppercase version of a string for a label or heading.",
+      "returns": "A new String with cased characters converted to uppercase.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Keep the original label for the parts list.\n    var label = String(\"pin 4\")\n    # Print the capitalized shelf version.\n    print(label.upper())",
+        "output": "PIN 4"
+      },
+      "related": [
+        "replace",
+        "strip"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/string/string/String/#upper"
+    },
+    {
+      "id": "replace",
+      "name": "String.replace",
+      "signature": "text.replace(old, new)",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Copies the text and substitutes a new substring at each matching occurrence.",
+      "returns": "A String containing the replacements.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Spaces are convenient on the printed label.\n    var label = String(\"front test pin\")\n    # Use underscores in the version for a file name.\n    print(label.replace(\" \", \"_\"))",
+        "output": "front_test_pin"
+      },
+      "related": [
+        "strip",
+        "upper"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/string/string/String/#replace"
+    },
+    {
+      "id": "starts-with",
+      "name": "String.startswith",
+      "signature": "text.startswith(prefix)",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Checks whether the beginning of a string matches the supplied prefix.",
+      "returns": "A Bool indicating whether the prefix matches.",
+      "example": {
+        "lang": "mojo",
+        "code": "def main():\n    # Sensor labels share a prefix before the serial number.\n    var label = String(\"sensor-14\")\n    # Print a human-readable route if that prefix matches.\n    if label.startswith(\"sensor-\"):\n        print(\"Sensor shelf\")",
+        "output": "Sensor shelf"
+      },
+      "related": [
+        "replace"
+      ],
+      "docUrl": "https://mojolang.org/docs/std/collections/string/string/String/#startswith"
+    }
+  ]
+}

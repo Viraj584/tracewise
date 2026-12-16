@@ -1,0 +1,499 @@
+{
+  "langId": "javascript",
+  "langName": "JavaScript",
+  "officialDocsName": "MDN JavaScript Reference",
+  "officialDocsUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference",
+  "beginnerNote": "Try one snippet at a time in a modern browser console. Read the lines printed by console.log. The console may also show the value of the last expression you entered.",
+  "walkthrough": {
+    "title": "Make a guest list from one line",
+    "subtitle": "A comma marks each new guest. Clean up the individual names before printing the list.",
+    "output": "Jo, Ada, Eli",
+    "fnIds": [
+      "split",
+      "map",
+      "trim",
+      "join",
+      "console-log"
+    ],
+    "code": "// Start with the names as someone typed them.\nconst signup = \" Jo,  Ada , Eli \";\n// Cut the line into separate names at the commas.\nconst fields = signup.split(\",\");\n// Trim the ends of each name individually.\nconst guests = fields.map(name => name.trim());\n// Join the cleaned names into one readable line.\nconsole.log(guests.join(\", \"));"
+  },
+  "shikiLang": "javascript",
+  "functions": [
+    {
+      "id": "console-log",
+      "name": "console.log",
+      "signature": "console.log(...values)",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a message to the developer console so you can inspect a value while a program runs.",
+      "returns": "undefined. The message appears in the console.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Count the cups set out for lunch.\nconst cups = 3;\n// Print a label alongside the count.\nconsole.log(\"Cups:\", cups);",
+        "output": "Cups: 3"
+      },
+      "related": [
+        "join",
+        "json-stringify"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static"
+    },
+    {
+      "id": "trim",
+      "name": "String.prototype.trim",
+      "signature": "text.trim()",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of text with the whitespace at the beginning and end removed.",
+      "returns": "A trimmed string.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Copy a label with an extra space at either end.\nconst label = \"  green tea  \";\n// Wrap the trimmed label in brackets to show its edges.\nconsole.log(\"[\" + label.trim() + \"]\");",
+        "output": "[green tea]"
+      },
+      "related": [
+        "split",
+        "replace"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim"
+    },
+    {
+      "id": "split",
+      "name": "String.prototype.split",
+      "signature": "text.split(separator, limit?)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Cuts a string into smaller strings at each separator and preserves the order of the pieces.",
+      "returns": "An array of strings.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Read the route as one string.\nconst route = \"Hill/Lake/Park\";\n// Print the second stop from the array of stops.\nconsole.log(route.split(\"/\")[1]);",
+        "output": "Lake"
+      },
+      "related": [
+        "join",
+        "trim"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split"
+    },
+    {
+      "id": "replace",
+      "name": "String.prototype.replace",
+      "signature": "text.replace(pattern, replacement)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Copies a string and substitutes new text where the supplied search pattern matches.",
+      "returns": "A string containing the replacement.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Keep the original two-part label.\nconst label = \"box-box\";\n// Replace the first literal match.\nconsole.log(label.replace(\"box\", \"bag\"));",
+        "output": "bag-box"
+      },
+      "gotcha": "A string search pattern replaces only its first match. Use replaceAll for every occurrence.",
+      "related": [
+        "includes",
+        "trim"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace"
+    },
+    {
+      "id": "includes",
+      "name": "String.prototype.includes",
+      "signature": "text.includes(searchString, position?)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Checks whether a particular sequence of characters appears anywhere in a string.",
+      "returns": "true when the text contains that sequence, otherwise false.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Store the line printed on a ticket.\nconst ticket = \"Gate B opens at noon\";\n// Check whether it mentions noon.\nconsole.log(ticket.includes(\"noon\"));",
+        "output": "true"
+      },
+      "gotcha": "Capitalization matters when matching the search text.",
+      "related": [
+        "find",
+        "replace"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes"
+    },
+    {
+      "id": "map",
+      "name": "Array.prototype.map",
+      "signature": "items.map(callback)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Builds a new array by running a function once for each item and collecting its result.",
+      "returns": "An array of transformed items.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Record prices in whole dollars.\nconst dollars = [2, 5];\n// Convert each price to cents.\nconst cents = dollars.map(price => price * 100);\n// Show the converted prices together.\nconsole.log(cents.join(\", \"));",
+        "output": "200, 500"
+      },
+      "related": [
+        "filter",
+        "join"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+    },
+    {
+      "id": "filter",
+      "name": "Array.prototype.filter",
+      "signature": "items.filter(test)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Builds a new array containing the original items that pass the test you supply.",
+      "returns": "An array of matching items, possibly empty.",
+      "example": {
+        "lang": "javascript",
+        "code": "// List the available seat counts.\nconst seats = [1, 4, 2];\n// Keep rooms with space for at least two people.\nconst rooms = seats.filter(count => count >= 2);\n// Display the remaining counts.\nconsole.log(rooms.join(\", \"));",
+        "output": "4, 2"
+      },
+      "related": [
+        "find",
+        "map"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+    },
+    {
+      "id": "reduce",
+      "name": "Array.prototype.reduce",
+      "signature": "items.reduce(combine, initialValue)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Carries a running result from one item to the next until the array has been processed.",
+      "returns": "The final accumulated value.",
+      "example": {
+        "lang": "javascript",
+        "code": "// List the number of pages in three chapters.\nconst chapters = [8, 12, 5];\n// Start at zero and add each chapter to the running count.\nconst pages = chapters.reduce((total, count) => total + count, 0);\n// Show the book length.\nconsole.log(pages);",
+        "output": "25"
+      },
+      "gotcha": "Supplying an initial value also gives an empty array a defined result.",
+      "related": [
+        "map",
+        "filter"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "params": [
+        {
+          "name": "combine",
+          "description": "A function that receives the running result and the next item, then returns the new result."
+        },
+        {
+          "name": "initialValue",
+          "description": "The starting result before the first item is processed.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "name": "Array.prototype.find",
+      "signature": "items.find(test)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the first item that passes your test, which is handy when you need just one match.",
+      "returns": "The first matching item, or undefined.",
+      "example": {
+        "lang": "javascript",
+        "code": "// List bus departures in order.\nconst hours = [7, 9, 11];\n// Find the first departure after eight.\nconsole.log(hours.find(hour => hour > 8));",
+        "output": "9"
+      },
+      "related": [
+        "filter",
+        "includes"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find"
+    },
+    {
+      "id": "sort",
+      "name": "Array.prototype.sort",
+      "signature": "items.sort(compareFn?)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Reorders an array in place, using a comparison function when you need a particular order.",
+      "returns": "The same array with its items reordered.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Record waiting times in minutes.\nconst times = [20, 3, 12];\n// Subtract to put smaller numbers first.\ntimes.sort((a, b) => a - b);\n// Show the shortest wait first.\nconsole.log(times.join(\", \"));",
+        "output": "3, 12, 20"
+      },
+      "gotcha": "Without a comparator, sort compares the string forms of the values.",
+      "related": [
+        "map",
+        "join"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "params": [
+        {
+          "name": "compareFn",
+          "description": "Return a negative number to put the first item earlier, a positive number to put it later, or zero for a tie.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "name": "Array.prototype.push",
+      "signature": "items.push(...values)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds one or more items at the end of an array and reports its new length.",
+      "returns": "The new number of items in the array.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Start the queue with one name.\nconst queue = [\"Kim\"];\n// Add Jo and report how many people are now waiting.\nconsole.log(queue.push(\"Jo\"));",
+        "output": "2"
+      },
+      "related": [
+        "join",
+        "sort"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push"
+    },
+    {
+      "id": "join",
+      "name": "Array.prototype.join",
+      "signature": "items.join(separator?)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Builds one string from the items in an array by placing a separator between them.",
+      "returns": "A string containing the joined items.",
+      "example": {
+        "lang": "javascript",
+        "code": "// List the pieces of a date in order.\nconst parts = [\"2030\", \"04\", \"12\"];\n// Put a dash between each pair of pieces.\nconsole.log(parts.join(\"-\"));",
+        "output": "2030-04-12"
+      },
+      "related": [
+        "split",
+        "map"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join"
+    },
+    {
+      "id": "object-entries",
+      "name": "Object.entries",
+      "signature": "Object.entries(object)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Lists an object’s own enumerable string keys alongside the values stored under them.",
+      "returns": "An array of [key, value] pairs.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Store the item counts by shelf label.\nconst shelves = { top: 3, bottom: 7 };\n// Take each label and count from its pair.\nfor (const [shelf, count] of Object.entries(shelves))\n  // Print one shelf per line.\n  console.log(shelf, count);",
+        "output": "top 3\nbottom 7"
+      },
+      "related": [
+        "object-keys",
+        "map"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries"
+    },
+    {
+      "id": "object-keys",
+      "name": "Object.keys",
+      "signature": "Object.keys(object)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Collects an object’s own enumerable string keys so you can list its field names.",
+      "returns": "An array of strings.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Store two settings in an object.\nconst settings = { sound: true, hints: false };\n// Print the setting names in a single line.\nconsole.log(Object.keys(settings).join(\", \"));",
+        "output": "sound, hints"
+      },
+      "related": [
+        "object-entries",
+        "join"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys"
+    },
+    {
+      "id": "json-parse",
+      "name": "JSON.parse",
+      "signature": "JSON.parse(text, reviver?)",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reads a string written in JSON format and builds the value that the text describes.",
+      "returns": "The parsed JavaScript value.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Read a short JSON message.\nconst message = '{\"stop\":\"Park\"}';\n// Parse it before looking up the stop name.\nconsole.log(JSON.parse(message).stop);",
+        "output": "Park"
+      },
+      "gotcha": "Invalid JSON throws a SyntaxError. JSON property names must be in double quotes.",
+      "related": [
+        "json-stringify",
+        "fetch"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+    },
+    {
+      "id": "json-stringify",
+      "name": "JSON.stringify",
+      "signature": "JSON.stringify(value, replacer?, space?)",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Turns a JavaScript value into JSON text that you can store or send to another program.",
+      "returns": "A JSON string for representable values, or undefined for some inputs.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Collect the counts in a plain object.\nconst stock = { pens: 4, pads: 2 };\n// Show the compact text representation.\nconsole.log(JSON.stringify(stock));",
+        "output": "{\"pens\":4,\"pads\":2}"
+      },
+      "related": [
+        "json-parse",
+        "object-entries"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+    },
+    {
+      "id": "parse-int",
+      "name": "parseInt",
+      "signature": "parseInt(string, radix)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Reads the integer at the beginning of a string using the number base you specify.",
+      "returns": "An integer, or NaN if no valid initial digit is found.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Take the leading number from a size label.\nconst size = \"24px\";\n// Use base ten for decimal digits.\nconsole.log(parseInt(size, 10));",
+        "output": "24"
+      },
+      "gotcha": "It can return a number even when the rest of the string contains letters.",
+      "related": [
+        "math-round",
+        "number-is-finite"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt",
+      "params": [
+        {
+          "name": "string",
+          "description": "The text to read."
+        },
+        {
+          "name": "radix",
+          "description": "The base of the digits. Use 10 for decimal or 16 for hexadecimal.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "math-round",
+      "name": "Math.round",
+      "signature": "Math.round(number)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds to the nearest whole number, choosing the higher integer when a value is exactly halfway.",
+      "returns": "The rounded number.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Take a distance displayed to half a mile.\nconst miles = 4.5;\n// Round the reading for a whole-mile sign.\nconsole.log(Math.round(miles));",
+        "output": "5"
+      },
+      "related": [
+        "parse-int",
+        "number-is-finite"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round"
+    },
+    {
+      "id": "promise-all",
+      "name": "Promise.all",
+      "signature": "Promise.all(iterable)",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Waits for all the supplied promises and collects their results in the order you supplied them.",
+      "returns": "A promise for the array of results. It rejects if an input rejects.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Create two tasks with known results.\nconst tasks = [Promise.resolve(\"red\"), Promise.resolve(\"blue\")];\n// Wait for both colors before printing them.\nPromise.all(tasks).then(colors => console.log(colors.join(\" + \")));",
+        "output": "red + blue"
+      },
+      "related": [
+        "fetch",
+        "set-timeout"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+    },
+    {
+      "id": "fetch",
+      "name": "fetch",
+      "signature": "fetch(resource, options?)",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Requests a resource by URL and gives you a response whose body you can read separately.",
+      "returns": "A promise for a Response object.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Use a URL that contains its own text so the example works offline.\nconst url = \"data:text/plain,Gate%20B\";\n// Request the resource and read the response body as text.\nconst body = fetch(url).then(response => response.text());\n// Print the text when it is ready.\nbody.then(text => console.log(text));",
+        "output": "Gate B"
+      },
+      "gotcha": "An HTTP error status still gives you a Response. Check response.ok before using a server response.",
+      "related": [
+        "promise-all",
+        "json-parse"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+      "params": [
+        {
+          "name": "resource",
+          "description": "The URL or Request to fetch."
+        },
+        {
+          "name": "options",
+          "description": "An object with settings such as the HTTP method and headers.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "set-timeout",
+      "name": "setTimeout",
+      "signature": "setTimeout(callback, delay)",
+      "category": "async",
+      "level": "beginner",
+      "summary": "Schedules a function to run once after the requested delay when the event loop can run it.",
+      "returns": "A timer ID in browsers that can be passed to clearTimeout.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Schedule a message with zero milliseconds of requested delay.\nsetTimeout(() => console.log(\"Later\"), 0);\n// Print immediately while the current code is running.\nconsole.log(\"Now\");",
+        "output": "Now\nLater"
+      },
+      "related": [
+        "promise-all",
+        "console-log"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
+      "params": [
+        {
+          "name": "callback",
+          "description": "The function to call once the timer is ready."
+        },
+        {
+          "name": "delay",
+          "description": "The requested wait in milliseconds. A thousand milliseconds is one second.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "number-is-finite",
+      "name": "Number.isFinite",
+      "signature": "Number.isFinite(value)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Checks whether a value is a number with a finite value without converting strings to numbers.",
+      "returns": "A boolean indicating whether the value is a finite number.",
+      "example": {
+        "lang": "javascript",
+        "code": "// Divide a length into zero pieces to see an infinite result.\nconst width = 10 / 0;\n// Check whether it can be used as a finite width.\nconsole.log(Number.isFinite(width));",
+        "output": "false"
+      },
+      "related": [
+        "parse-int",
+        "math-round"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite"
+    }
+  ]
+}

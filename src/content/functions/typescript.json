@@ -1,0 +1,457 @@
+{
+  "langId": "typescript",
+  "langName": "TypeScript",
+  "officialDocsName": "TypeScript Handbook",
+  "officialDocsUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+  "beginnerNote": "Run each snippet separately with strict type checking enabled. Type annotations help the compiler check your code. The output comes from the JavaScript values printed by console.log.",
+  "walkthrough": {
+    "title": "Print the labels on a mixed shelf",
+    "subtitle": "A shelf holds both text labels and numeric codes. Select the labels, then turn them into signs.",
+    "output": "TEA, RICE",
+    "fnIds": [
+      "typeof-guard",
+      "array-filter",
+      "array-map"
+    ],
+    "code": "// Describe a shelf that holds either strings or numbers.\nconst shelf: (string | number)[] = [\"tea\", 42, \"rice\"];\n// Check each item and tell TypeScript which type passes.\nconst labels = shelf.filter((item): item is string => typeof item === \"string\");\n// Uppercase each label now that its type is known.\nconst signs = labels.map(label => label.toUpperCase());\n// Print the two signs on one line.\nconsole.log(signs.join(\", \"));"
+  },
+  "shikiLang": "typescript",
+  "functions": [
+    {
+      "id": "partial",
+      "name": "Partial",
+      "signature": "Partial<T>",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Makes every top-level property optional so you can describe an update that supplies only some fields.",
+      "returns": "An object type whose properties can be omitted.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Describe a complete reading preference.\ntype Settings = { font: string; size: number };\n// Specify just the setting that changed.\nconst update: Partial<Settings> = { size: 18 };\n// Display the size included in the update.\nconsole.log(update.size);",
+        "output": "18"
+      },
+      "related": [
+        "required",
+        "pick"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype"
+    },
+    {
+      "id": "required",
+      "name": "Required",
+      "signature": "Required<T>",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Makes each top-level property required so a value must include even fields that used to be optional.",
+      "returns": "An object type with all properties required.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Describe a form that allows a missing room number.\ntype Form = { guest: string; room?: number };\n// Require every field for the final booking.\nconst booking: Required<Form> = { guest: \"Jo\", room: 4 };\n// Show the assigned room.\nconsole.log(booking.room);",
+        "output": "4"
+      },
+      "related": [
+        "partial",
+        "non-nullable"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#requiredtype"
+    },
+    {
+      "id": "pick",
+      "name": "Pick",
+      "signature": "Pick<T, Keys>",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Builds a type from the named properties of another type, keeping the original types of those fields.",
+      "returns": "An object type containing the selected properties.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Describe a full library record.\ntype Book = { title: string; shelf: number };\n// Describe the short label using just the title field.\nconst label: Pick<Book, \"title\"> = { title: \"Tides\" };\n// Print the title from the label.\nconsole.log(label.title);",
+        "output": "Tides"
+      },
+      "related": [
+        "omit",
+        "partial"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys",
+      "params": [
+        {
+          "name": "T",
+          "description": "The object type to take fields from."
+        },
+        {
+          "name": "Keys",
+          "description": "One property name or a union of names already present in T."
+        }
+      ]
+    },
+    {
+      "id": "omit",
+      "name": "Omit",
+      "signature": "Omit<T, Keys>",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Describes the fields left over after you leave selected property names out of an object type.",
+      "returns": "An object type containing the remaining properties.",
+      "example": {
+        "lang": "typescript",
+        "code": "// A stored note includes its database ID.\ntype Note = { id: number; text: string };\n// Write a draft before an ID has been assigned.\nconst draft: Omit<Note, \"id\"> = { text: \"Bring tape\" };\n// Display the draft text.\nconsole.log(draft.text);",
+        "output": "Bring tape"
+      },
+      "gotcha": "Omit changes a type. Removing fields from an existing object requires runtime code.",
+      "related": [
+        "pick",
+        "exclude"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys",
+      "params": [
+        {
+          "name": "T",
+          "description": "The starting object type."
+        },
+        {
+          "name": "Keys",
+          "description": "The property names to leave out of the resulting type."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "name": "Record",
+      "signature": "Record<Keys, Value>",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Describes a lookup table where each listed key must have a value of the same chosen type.",
+      "returns": "An object type mapping the keys to the value type.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Limit shelf names to two spellings.\ntype Shelf = \"top\" | \"bottom\";\n// Provide an item count for both shelves.\nconst stock: Record<Shelf, number> = { top: 4, bottom: 7 };\n// Read the bottom shelf count.\nconsole.log(stock.bottom);",
+        "output": "7"
+      },
+      "related": [
+        "satisfies",
+        "object-entries"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type",
+      "params": [
+        {
+          "name": "Keys",
+          "description": "The allowed keys, such as a union of known shelf names."
+        },
+        {
+          "name": "Value",
+          "description": "The type of the value at each key."
+        }
+      ]
+    },
+    {
+      "id": "readonly",
+      "name": "Readonly",
+      "signature": "Readonly<T>",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Marks an object type’s top-level properties as read-only so the compiler catches reassignment.",
+      "returns": "An object type with read-only properties.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Describe a printed ticket with a fixed seat.\ntype Ticket = Readonly<{ seat: string }>;\n// Assign the seat when creating the ticket.\nconst ticket: Ticket = { seat: \"B4\" };\n// Read the seat for the usher.\nconsole.log(ticket.seat);",
+        "output": "B4"
+      },
+      "gotcha": "This type is shallow. It does not freeze the object at runtime.",
+      "related": [
+        "required",
+        "pick"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype"
+    },
+    {
+      "id": "return-type",
+      "name": "ReturnType",
+      "signature": "ReturnType<typeof fn>",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Derives a type from the value a function returns so another declaration can follow that function.",
+      "returns": "The function’s return type.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Create a function that returns a receipt object.\nconst receipt = (count: number) => ({ items: count });\n// Use the function's return type for the saved receipt.\nconst saved: ReturnType<typeof receipt> = receipt(3);\n// Display the saved count.\nconsole.log(saved.items);",
+        "output": "3"
+      },
+      "related": [
+        "awaited",
+        "typeof-guard"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#returntypetype"
+    },
+    {
+      "id": "awaited",
+      "name": "Awaited",
+      "signature": "Awaited<T>",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Finds the type a value would have after awaiting it, looking through nested promises when needed.",
+      "returns": "The resolved value type.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Describe the promise returned by a delivery check.\ntype Delivery = Promise<\"ready\" | \"waiting\">;\n// Give the resolved status the corresponding plain value type.\nconst statusText: Awaited<Delivery> = \"ready\";\n// Display the status.\nconsole.log(statusText);",
+        "output": "ready"
+      },
+      "gotcha": "Awaited describes a type. Use await or then to read an actual promise.",
+      "related": [
+        "return-type",
+        "promise-all"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#awaitedtype"
+    },
+    {
+      "id": "non-nullable",
+      "name": "NonNullable",
+      "signature": "NonNullable<T>",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Removes null and undefined from a type when a later step needs a value that is present.",
+      "returns": "A type containing the original non-nullish alternatives.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Allow a search to have no match.\ntype Match = string | null | undefined;\n// Require an actual label for the display.\nconst label: NonNullable<Match> = \"Shelf A\";\n// Print the label in uppercase.\nconsole.log(label.toUpperCase());",
+        "output": "SHELF A"
+      },
+      "gotcha": "Use a runtime check when data arriving in the program might be missing.",
+      "related": [
+        "exclude",
+        "asserts-guard"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#nonnullabletype"
+    },
+    {
+      "id": "exclude",
+      "name": "Exclude",
+      "signature": "Exclude<Union, Members>",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Removes alternatives from a union type when those alternatives fit the type you want to leave out.",
+      "returns": "A union of the remaining alternatives.",
+      "example": {
+        "lang": "typescript",
+        "code": "// List every state a task can have.\ntype State = \"queued\" | \"running\" | \"done\";\n// Allow only states for unfinished work.\nconst active: Exclude<State, \"done\"> = \"queued\";\n// Display the current state.\nconsole.log(active);",
+        "output": "queued"
+      },
+      "related": [
+        "extract",
+        "omit"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#excludeuniontype-excludedmembers",
+      "params": [
+        {
+          "name": "Union",
+          "description": "The alternatives to start from."
+        },
+        {
+          "name": "Members",
+          "description": "Remove alternatives assignable to this type."
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "name": "Extract",
+      "signature": "Extract<Union, Members>",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Keeps only the members of a union that fit another type so you can describe a smaller set of choices.",
+      "returns": "A union of the matching alternatives.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Allow both text codes and numeric codes.\ntype Code = \"open\" | \"closed\" | number;\n// Keep only the available text alternatives.\nconst label: Extract<Code, string> = \"closed\";\n// Print the chosen text code.\nconsole.log(label);",
+        "output": "closed"
+      },
+      "related": [
+        "exclude",
+        "pick"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/utility-types.html#extracttype-union",
+      "params": [
+        {
+          "name": "Union",
+          "description": "The alternatives to choose from."
+        },
+        {
+          "name": "Members",
+          "description": "Keep alternatives assignable to this type."
+        }
+      ]
+    },
+    {
+      "id": "typeof-guard",
+      "name": "typeof guard",
+      "signature": "typeof value === \"string\"",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Checks a value’s kind at runtime so the compiler knows which operations are safe inside the branch.",
+      "returns": "A boolean comparison that narrows the type in the matching branch.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Treat an incoming label as unknown.\nconst incoming: unknown = \"tea\";\n// Use a string method only if the value is text.\nif (typeof incoming === \"string\") console.log(incoming.toUpperCase());",
+        "output": "TEA"
+      },
+      "related": [
+        "array-filter",
+        "instanceof-guard"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards"
+    },
+    {
+      "id": "instanceof-guard",
+      "name": "instanceof guard",
+      "signature": "value instanceof Constructor",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Checks a value against a constructor so you can use methods from that class in the matching branch.",
+      "returns": "A boolean that narrows the value to an instance inside the branch.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Accept a delivery date as an unknown value.\nconst arrival: unknown = new Date(\"2030-04-12T12:00:00Z\");\n// Read the UTC year only after recognizing a Date.\nif (arrival instanceof Date) console.log(arrival.getUTCFullYear());",
+        "output": "2030"
+      },
+      "related": [
+        "typeof-guard",
+        "asserts-guard"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#instanceof-narrowing"
+    },
+    {
+      "id": "satisfies",
+      "name": "satisfies",
+      "signature": "expression satisfies Type",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Checks whether an expression fits a type while letting the compiler keep more specific information about it.",
+      "returns": "The original value with its inferred type.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Permit text labels and numeric seat counts in a directory.\ntype Directory = Record<string, string | number>;\n// Check both entries while retaining the type of each field.\nconst room = { label: \"east\", seats: 8 } satisfies Directory;\n// Use a string method directly on the label.\nconsole.log(room.label.toUpperCase());",
+        "output": "EAST"
+      },
+      "related": [
+        "record",
+        "readonly"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator"
+    },
+    {
+      "id": "array-map",
+      "name": "Array.map",
+      "signature": "items.map((item: T) => result)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Transforms each item and lets TypeScript infer the new array’s item type from the callback result.",
+      "returns": "An array whose items have the callback’s return type.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Store two row numbers.\nconst rows: number[] = [3, 4];\n// Build text labels from the numbers.\nconst tags = rows.map(row => \"R\" + row);\n// Print the inferred array of strings as a line.\nconsole.log(tags.join(\", \"));",
+        "output": "R3, R4"
+      },
+      "related": [
+        "array-filter",
+        "return-type"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+    },
+    {
+      "id": "array-filter",
+      "name": "Array.filter with a type predicate",
+      "signature": "items.filter((item): item is S => test)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps items that pass a check and tells TypeScript the more specific type shared by the survivors.",
+      "returns": "An array of the item type named by the predicate.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Include a missing label among two real ones.\nconst labels: (string | null)[] = [\"tea\", null, \"rice\"];\n// Keep strings and declare the type that passes the test.\nconst present = labels.filter((label): label is string => label !== null);\n// Format the surviving labels.\nconsole.log(present.join(\", \"));",
+        "output": "tea, rice"
+      },
+      "gotcha": "The check you write must justify the type named after is.",
+      "related": [
+        "typeof-guard",
+        "array-map"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates"
+    },
+    {
+      "id": "promise-all",
+      "name": "Promise.all",
+      "signature": "Promise.all([first, second] as const)",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Combines promises into one result and keeps track of the value type at each position in a tuple.",
+      "returns": "A promise for a tuple of the resolved values when passed a tuple.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Pair a promised label with a promised count.\nconst jobs = [Promise.resolve(\"tea\"), Promise.resolve(4)] as const;\n// Use the string and number in their original positions.\nPromise.all(jobs).then(([label, count]) => console.log(label.toUpperCase(), count + 1));",
+        "output": "TEA 5"
+      },
+      "related": [
+        "awaited",
+        "array-map"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+    },
+    {
+      "id": "json-parse",
+      "name": "JSON.parse",
+      "signature": "const value: unknown = JSON.parse(text)",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reads JSON text into a runtime value that you can check before treating it as a particular type.",
+      "returns": "The decoded value. Assigning it to unknown requires you to narrow it before use.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Decode a JSON string and keep its type unknown.\nconst value: unknown = JSON.parse('\"platform two\"');\n// Check for text before calling a string method.\nif (typeof value === \"string\") console.log(value.toUpperCase());",
+        "output": "PLATFORM TWO"
+      },
+      "gotcha": "A type assertion cannot check the contents of JSON at runtime.",
+      "related": [
+        "typeof-guard",
+        "asserts-guard"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+    },
+    {
+      "id": "object-entries",
+      "name": "Object.entries",
+      "signature": "Object.entries(object)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Reads an object’s own enumerable string keys and their values together, ready for a typed loop.",
+      "returns": "An array of key and value pairs. Keys are strings.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Keep a numeric count for each shelf name.\nconst stock: Record<string, number> = { east: 2, west: 4 };\n// Read one key and numeric value at a time.\nfor (const [shelf, count] of Object.entries(stock))\n  // Print how many items that shelf needs to reach five.\n  console.log(shelf, 5 - count);",
+        "output": "east 3\nwest 1"
+      },
+      "related": [
+        "record",
+        "array-map"
+      ],
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries"
+    },
+    {
+      "id": "asserts-guard",
+      "name": "Assertion function",
+      "signature": "function check(x: unknown): asserts x is string",
+      "category": "control",
+      "level": "advanced",
+      "summary": "Describes a check that throws on bad input and lets the compiler narrow a value after the check returns.",
+      "returns": "void on success. The assertion signature narrows the caller’s value.",
+      "example": {
+        "lang": "typescript",
+        "code": "// Declare what a successful check establishes.\nfunction check(x: unknown): asserts x is string {\n  // Stop the caller if the value is unsuitable.\n  if (typeof x !== \"string\") throw new Error(\"Expected text\");\n// Finish the check after all failing cases have been handled.\n}\n// Accept an unknown input and check it.\nconst label: unknown = \"mint\";\n// Run the check before using the value as text.\ncheck(label);\n// Display the now-checked label.\nconsole.log(label.toUpperCase());",
+        "output": "MINT"
+      },
+      "related": [
+        "typeof-guard",
+        "non-nullable"
+      ],
+      "docUrl": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions"
+    }
+  ]
+}

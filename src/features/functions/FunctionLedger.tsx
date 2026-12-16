@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowUpRight, Check, CheckCircle2, Circle, Compass, Search, Sparkles } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, Check, CheckCircle2, Circle, Compass, Link2, Search, Sparkles } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   FUNCTION_CATEGORIES,
@@ -29,6 +29,21 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
   const [onlyUnlearned, setOnlyUnlearned] = useState(false)
   const [visibleLimit, setVisibleLimit] = useState(60)
   const [flashId, setFlashId] = useState<string | null>(null)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
+
+  const copyShareLink = useCallback(
+    (fnId: string) => {
+      const origin =
+        typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+          ? window.location.origin
+          : 'https://tracewise.cv'
+      const url = `${origin}/functions/${reference.langId}#fn-${fnId}`
+      navigator.clipboard?.writeText(url)
+      setCopiedId(fnId)
+      window.setTimeout(() => setCopiedId((cur) => (cur === fnId ? null : cur)), 1800)
+    },
+    [reference.langId],
+  )
 
   const done = useProgress((s) => s.done)
   const toggle = useProgress((s) => s.toggle)
@@ -475,7 +490,22 @@ export function FunctionLedger({ reference }: { reference: LanguageFunctionRefer
                               </div>
                             </div>
 
-                            <div className="flex shrink-0 items-center gap-4">
+                            <div className="flex shrink-0 flex-wrap items-center gap-4">
+                              <button
+                                type="button"
+                                onClick={() => copyShareLink(fn.id)}
+                                className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-[12px] text-silk-dim transition-colors hover:text-copper-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper"
+                                title={`Copy direct link to ${fn.name}`}
+                              >
+                                {copiedId === fn.id ? (
+                                  <Check className="size-3.5 text-ok" aria-hidden />
+                                ) : (
+                                  <Link2 className="size-3.5" aria-hidden />
+                                )}
+                                <span className={copiedId === fn.id ? 'text-ok' : undefined}>
+                                  {copiedId === fn.id ? 'Link copied' : 'Share'}
+                                </span>
+                              </button>
                               <a
                                 href={fn.docUrl}
                                 target="_blank"

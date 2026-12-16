@@ -1,7 +1,7 @@
 import Fuse from 'fuse.js'
-import { ArrowLeft, ArrowLeftRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Search } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, Link2, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { PageHeader } from '@/components/ui/page'
 import { languageCatalog, type LanguageMeta } from '@/content'
 import { functionCatalog, functionSearchIndex } from '@/content/functions-catalog'
@@ -132,18 +132,51 @@ function LanguageFunctionDetailView({ langId }: { langId: string }) {
 }
 
 function FunctionsAtlasHub() {
-  const [query, setQuery] = useState('')
-  const [selectedLang, setSelectedLang] = useState<string>('all')
-  const [selectedCategory, setSelectedCategory] = useState<'all' | FunctionCategory>('all')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const validLangIds = useMemo(() => new Set(functionCatalog.map((c) => c.langId)), [])
+  const validCats = useMemo(() => new Set(FUNCTION_CATEGORIES.map((c) => c.id)), [])
+
+  const initCompare = searchParams.get('compare')?.split(',').map((s) => s.trim().toLowerCase()) ?? []
+  const initCatParam = searchParams.get('cat')?.trim().toLowerCase() ?? ''
+  const initLangParam = searchParams.get('lang')?.trim().toLowerCase() ?? ''
+
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '')
+  const [selectedLang, setSelectedLang] = useState<string>(() =>
+    validLangIds.has(initLangParam) ? initLangParam : 'all',
+  )
+  const [selectedCategory, setSelectedCategory] = useState<'all' | FunctionCategory>(() =>
+    !initCompare.length && validCats.has(initCatParam as FunctionCategory)
+      ? (initCatParam as FunctionCategory)
+      : 'all',
+  )
   const [expandedKey, setExpandedKey] = useState<string | null>(null)
   const [previewFn, setPreviewFn] = useState<LanguageFunction | null>(null)
   const [previewLoading, setPreviewLoading] = useState(false)
 
-  // Side-by-side comparator state
-  const [compareOpen, setCompareOpen] = useState(false)
-  const [leftLang, setLeftLang] = useState('python')
-  const [rightLang, setRightLang] = useState('javascript')
-  const [compareCat, setCompareCat] = useState<FunctionCategory>('strings')
+  // Side-by-side comparator state (supports ?compare=python,rust&cat=strings)
+  const [compareOpen, setCompareOpen] = useState(() => initCompare.length === 2)
+  const [leftLang, setLeftLang] = useState(() => (validLangIds.has(initCompare[0] ?? '') ? initCompare[0] : 'python'))
+  const [rightLang, setRightLang] = useState(() =>
+    validLangIds.has(initCompare[1] ?? '') ? initCompare[1] : 'javascript',
+  )
+  const [compareCat, setCompareCat] = useState<FunctionCategory>(() =>
+    validCats.has(initCatParam as FunctionCategory) ? (initCatParam as FunctionCategory) : 'strings',
+  )
+
+  useEffect(() => {
+    const next = new URLSearchParams()
+    if (query.trim()) next.set('q', query.trim())
+    if (selectedLang !== 'all') next.set('lang', selectedLang)
+    if (compareOpen) {
+      next.set('compare', `${leftLang},${rightLang}`)
+      next.set('cat', compareCat)
+    } else if (selectedCategory !== 'all') {
+      next.set('cat', selectedCategory)
+    }
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true })
+    }
+  }, [compareCat, compareOpen, leftLang, query, rightLang, searchParams, selectedCategory, selectedLang, setSearchParams])
 
   const done = useProgress((s) => s.done)
 
@@ -534,6 +567,18 @@ function SideBySideComparator({
 }) {
   const leftRef = useLanguageFunctions(leftLang)
   const rightRef = useLanguageFunctions(rightLang)
+  const [copiedCompare, setCopiedCompare] = useState(false)
+
+  const copyCompareUrl = () => {
+    const origin =
+      typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+        ? window.location.origin
+        : 'https://tracewise.cv'
+    const url = `${origin}/functions?compare=${encodeURIComponent(leftLang)},${encodeURIComponent(rightLang)}&cat=${encodeURIComponent(category)}`
+    navigator.clipboard?.writeText(url)
+    setCopiedCompare(true)
+    window.setTimeout(() => setCopiedCompare(false), 1800)
+  }
 
   useEffect(() => {
     void loadLanguageFunctions(leftLang)
@@ -596,6 +641,16 @@ function SideBySideComparator({
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            onClick={copyCompareUrl}
+            className="inline-flex min-h-[40px] items-center gap-1.5 border-b border-line-strong px-1 font-mono text-[12px] text-silk-dim transition-colors hover:border-copper hover:text-copper-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper"
+          >
+            {copiedCompare ? <Check className="size-3.5 text-ok" aria-hidden /> : <Link2 className="size-3.5" aria-hidden />}
+            <span className={copiedCompare ? 'text-ok' : undefined}>
+              {copiedCompare ? 'Link copied' : 'Share comparison'}
+            </span>
+          </button>
         </div>
       </div>
 

@@ -3,9 +3,23 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/og-card.png",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
+    },
+    {
+      "source": "/(robots\\.txt|sitemap\\.xml)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!assets/|sw\\.js$|manifest\\.webmanifest$|favicon\\.svg$).*)",
+      "source": "/((?!assets/|sw\\.js$|manifest\\.webmanifest$|favicon\\.svg$|og-card\\.png$|og-card\\.svg$|robots\\.txt$|sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
   ]

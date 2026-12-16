@@ -186,8 +186,18 @@ export function Shell() {
     }
     const [title, desc] = routeMeta()
     document.title = title
-    const metaDesc = document.querySelector('meta[name="description"]')
-    if (metaDesc) metaDesc.setAttribute('content', desc)
+    const canonicalUrl = `https://tracewise.cv${location.pathname === '/' ? '/' : location.pathname}`
+    const setMeta = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector)
+      if (el) el.setAttribute(attr, value)
+    }
+    setMeta('meta[name="description"]', 'content', desc)
+    setMeta('link[rel="canonical"]', 'href', canonicalUrl)
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl)
+    setMeta('meta[property="og:title"]', 'content', title)
+    setMeta('meta[property="og:description"]', 'content', desc)
+    setMeta('meta[name="twitter:title"]', 'content', title)
+    setMeta('meta[name="twitter:description"]', 'content', desc)
   }, [location.pathname])
 
   useEffect(() => {

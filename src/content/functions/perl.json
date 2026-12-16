@@ -1,0 +1,798 @@
+{
+  "langId": "perl",
+  "langName": "Perl",
+  "shikiLang": "perl",
+  "officialDocsName": "Perl Functions documentation",
+  "officialDocsUrl": "https://perldoc.perl.org/perlfunc",
+  "beginnerNote": "Perl uses # for comments. Variables start with $, @ for arrays, % for hashes. Built-in functions like print and chomp handle common tasks.",
+  "walkthrough": {
+    "title": "Count the words in a typed sentence",
+    "subtitle": "Read input, clean whitespace, split into words, and count the result.",
+    "code": "# Ask the user to type a sentence.\nprint \"Sentence: \";\n# Read one line from standard input.\nmy $answer = <STDIN>;\n# Remove trailing newline from input.\nchomp $answer;\n# Remove spaces at the ends of the answer.\n$answer =~ s/^\\s+|\\s+$//g;\n# Split the sentence into separate words.\nmy @words = split /\\s+/, $answer;\n# Count the words and show the result.\nprint \"That sentence has \" . scalar(@words) . \" words.\\n\";",
+    "output": "Sentence: That sentence has 4 words.",
+    "fnIds": [
+      "print",
+      "readline",
+      "chomp",
+      "split"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print EXPR or print",
+      "module": "Core",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Outputs a value to standard output and returns true on success, useful for displaying text to the user.",
+      "params": [
+        {
+          "name": "EXPR",
+          "type": "expression",
+          "description": "The value to print. If omitted, prints the default input record separator.",
+          "optional": true
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "perl",
+        "code": "# Create the message to display.\nmy $message = \"Hello, Tracewise!\";\n# Print the text followed by a newline.\nprint $message . \"\\n\";",
+        "output": "Hello, Tracewise!",
+        "caption": "print in everyday use"
+      },
+      "gotcha": "print does not automatically add a newline; you must include \\n in the string or use say for automatic newlines.",
+      "related": [
+        "say",
+        "readline"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "display"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/print"
+    },
+    {
+      "id": "say",
+      "name": "say",
+      "signature": "say EXPR or say",
+      "module": "Feature::Say (or Core in 5.012+)",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Outputs a value to standard output with an automatic newline appended, making it convenient for one-liner scripts.",
+      "params": [
+        {
+          "name": "EXPR",
+          "type": "expression",
+          "description": "The value to print."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "perl",
+        "code": "# Create the message to display.\nmy $message = \"Hello, Tracewise!\";\n# Print with automatic newline.\nsay $message;",
+        "output": "Hello, Tracewise!",
+        "caption": "say in everyday use"
+      },
+      "gotcha": "say requires either feature say enabled or Perl 5.012 or later; use print with explicit \\n for broader compatibility.",
+      "related": [
+        "print"
+      ],
+      "keywords": [
+        "say",
+        "print",
+        "output"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/say"
+    },
+    {
+      "id": "readline",
+      "name": "<> or readline",
+      "signature": "<> (operator) or readline()",
+      "module": "Core",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input or a file handle, returning the line with a trailing newline unless it is the end of file.",
+      "params": [],
+      "returns": "string|undef",
+      "example": {
+        "lang": "perl",
+        "code": "# Display a question for the user.\nprint \"What is your name? \";\n# Read one line typed by the user.\nmy $name = <STDIN>;\n# Remove the trailing newline.\nchomp $name;\n# Greet the person by name.\nsay \"Hello, $name!\";",
+        "output": "What is your name? Hello, Ada!",
+        "caption": "readline in everyday use"
+      },
+      "gotcha": "<> returns undef at end of file; check defined before using the result string in logic.",
+      "related": [
+        "print",
+        "chomp"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/readline"
+    },
+    {
+      "id": "chomp",
+      "name": "chomp",
+      "signature": "chomp VARIABLE, chomp EXPR, chomp or chomp LIST",
+      "module": "Core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes the input record separator from the end of a string or each element of a list, which is typically the trailing newline from input.",
+      "params": [
+        {
+          "name": "VARIABLE",
+          "type": "string|array",
+          "description": "The variable to modify in place.",
+          "optional": true
+        }
+      ],
+      "returns": "number",
+      "example": {
+        "lang": "perl",
+        "code": "# Read a line from user input.\nmy $raw = <STDIN>;\n# Check the newline is still there.\nsay \"Before chomp: \" . ord(substr($raw, -1));\n# Remove the trailing newline.\nmy $lines = chomp $raw;\n# Check the newline is gone.\nsay \"After chomp: \" . ($raw ? \"has newline\" : \"no newline\");",
+        "output": "Before chomp: 10\nAfter chomp: no newline",
+        "caption": "chomp in everyday use"
+      },
+      "gotcha": "chomp returns the number of characters removed and modifies the variable in place if passed by reference.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "chomp",
+        "trim",
+        "newline"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/chomp"
+    },
+    {
+      "id": "split",
+      "name": "split",
+      "signature": "split /PATTERN/, STRING, LIMIT, FLIPS",
+      "module": "Core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into a list of substrings using a pattern as the delimiter, returning an array with all matching pieces.",
+      "params": [
+        {
+          "name": "PATTERN",
+          "type": "regex",
+          "description": "The regular expression to use as the split point. Use a space for whitespace splitting."
+        }
+      ],
+      "returns": "array",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a comma-separated list.\nmy $text = \"red,green,blue\";\n# Split the text at every comma.\nmy @colors = split /,/, $text;\n# Display the number of pieces.\nsay \"Found \" . scalar(@colors) . \" colors\";",
+        "output": "Found 3 colors",
+        "caption": "split in everyday use"
+      },
+      "gotcha": "Split on whitespace with a space pattern (split / /) and trim empty elements, or use split to safely handle edge cases.",
+      "related": [
+        "join"
+      ],
+      "keywords": [
+        "split",
+        "explode",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/split"
+    },
+    {
+      "id": "join",
+      "name": "join",
+      "signature": "join EXPR, LIST",
+      "module": "Core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins together the elements of a list with a string separator and returns the combined string.",
+      "params": [
+        {
+          "name": "EXPR",
+          "type": "string",
+          "description": "The string to place between each element of the list."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "perl",
+        "code": "# Create three words to combine.\nmy @words = (\"learn\", \"build\", \"ship\");\n# Join the words with a comma and a space.\nmy $text = join \", \", @words;\n# Display the joined text.\nsay $text;",
+        "output": "learn, build, ship",
+        "caption": "join in everyday use"
+      },
+      "gotcha": "The first argument is the separator; if the list is empty, join returns an empty string.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/join"
+    },
+    {
+      "id": "substr",
+      "name": "substr",
+      "signature": "substr EXPR, OFFSET, LENGTH, REPLACEMENT",
+      "module": "Core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Extracts a substring from EXPR starting at OFFSET for LENGTH characters, or replaces a section of a string in scalar context.",
+      "params": [
+        {
+          "name": "EXPR",
+          "type": "string",
+          "description": "The string from which to extract a substring."
+        },
+        {
+          "name": "OFFSET",
+          "type": "integer",
+          "description": "The starting position. Negative values count from the end of the string."
+        },
+        {
+          "name": "LENGTH",
+          "type": "integer",
+          "description": "The number of characters to extract. If omitted, extracts to the end of the string.",
+          "optional": true
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a word to measure.\nmy $word = \"Tracewise\";\n# Get the first 4 characters.\nmy $partial = substr($word, 0, 4);\n# Display the substring.\nsay \"Partial: \" . $partial;",
+        "output": "Partial: Trace",
+        "caption": "substr in everyday use"
+      },
+      "gotcha": "substr uses character positions, not byte positions; negative offsets count from the end of the string.",
+      "related": [
+        "length"
+      ],
+      "keywords": [
+        "substr",
+        "substring",
+        "slice"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/substr"
+    },
+    {
+      "id": "length",
+      "name": "length",
+      "signature": "length EXPR",
+      "module": "Core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the length of a string in characters, counting Unicode characters correctly in 5.8 and later.",
+      "params": [
+        {
+          "name": "EXPR",
+          "type": "string",
+          "description": "The string whose length should be measured."
+        }
+      ],
+      "returns": "integer",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a word to measure.\nmy $word = \"Tracewise\";\n# Store its length.\nmy $len = length($word);\n# Display the measured length.\nsay \"Length: \" . $len;",
+        "output": "Length: 8",
+        "caption": "length in everyday use"
+      },
+      "gotcha": "length counts characters, not bytes; for byte-based operations, use bytes::length or unpack.",
+      "related": [
+        "substr"
+      ],
+      "keywords": [
+        "length",
+        "strlen",
+        "characters"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/length"
+    },
+    {
+      "id": "push",
+      "name": "push",
+      "signature": "push ARRAY, LIST",
+      "module": "Core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends the values from LIST to the end of ARRAY and returns the new number of elements in the array.",
+      "params": [
+        {
+          "name": "ARRAY",
+          "type": "array",
+          "description": "The array to modify by adding elements to the end."
+        },
+        {
+          "name": "LIST",
+          "type": "list",
+          "description": "The values to append to the array."
+        }
+      ],
+      "returns": "integer",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a list of tasks.\nmy @tasks = (\"read\");\n# Append a second task to the list.\nmy $count = push @tasks, \"write\";\n# Display the updated count.\nsay \"Total tasks: \" . $count;",
+        "output": "Total tasks: 2",
+        "caption": "push in everyday use"
+      },
+      "gotcha": "push modifies the array in place and returns the new count, not the modified array reference.",
+      "related": [
+        "unshift"
+      ],
+      "keywords": [
+        "push",
+        "append",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/push"
+    },
+    {
+      "id": "pop-array",
+      "name": "pop",
+      "signature": "pop ARRAY",
+      "module": "Core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes and returns the last element of an array, or undef if the array is empty.",
+      "params": [
+        {
+          "name": "ARRAY",
+          "type": "array",
+          "description": "The array to remove the last element from."
+        }
+      ],
+      "returns": "any",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a stack of items.\nmy @stack = (\"top\", \"middle\", \"bottom\");\n# Pop one item from the stack.\nmy $item = pop @stack;\n# Display the popped item.\nsay \"Popped: \" . $item;\n# Display what remains.\nsay \"Stack size: \" . scalar(@stack);",
+        "output": "Popped: bottom\nStack size: 2",
+        "caption": "pop in everyday use"
+      },
+      "gotcha": "pop returns undef for an empty array; check the result before treating it as a value.",
+      "related": [
+        "push"
+      ],
+      "keywords": [
+        "pop",
+        "stack",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/pop"
+    },
+    {
+      "id": "shift-array",
+      "name": "shift",
+      "signature": "shift ARRAY",
+      "module": "Core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes and returns the first element of an array, or undef if the array is empty.",
+      "params": [
+        {
+          "name": "ARRAY",
+          "type": "array",
+          "description": "The array to take the first element from."
+        }
+      ],
+      "returns": "any",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a queue of items.\nmy @queue = (\"first\", \"second\", \"third\");\n# Shift one item from the queue.\nmy $item = shift @queue;\n# Display the shifted item.\nsay \"Shifted: \" . $item;\n# Display what remains.\nsay \"Queue: \" . join(\", \", @queue);",
+        "output": "Shifted: first\nQueue: second, third",
+        "caption": "shift in everyday use"
+      },
+      "gotcha": "shift returns undef for an empty array; use a conditional to handle the empty case.",
+      "related": [
+        "unshift"
+      ],
+      "keywords": [
+        "shift",
+        "queue",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/shift"
+    },
+    {
+      "id": "unshift",
+      "name": "unshift",
+      "signature": "unshift ARRAY, LIST",
+      "module": "Core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Prepends values to the beginning of an array and returns the new number of elements in the array.",
+      "params": [
+        {
+          "name": "ARRAY",
+          "type": "array",
+          "description": "The array to add elements to the front of."
+        },
+        {
+          "name": "LIST",
+          "type": "list",
+          "description": "The values to prepend to the array."
+        }
+      ],
+      "returns": "integer",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a list starting with the newest item.\nmy @items = (\"oldest\");\n# Unshift to add a new first item.\nmy $count = unshift @items, \"newest\";\n# Display the new count.\nsay \"Total items: \" . $count;\n# Display the order.\nsay \"Order: \" . join(\", \", @items);",
+        "output": "Total items: 2\nOrder: newest, oldest",
+        "caption": "unshift in everyday use"
+      },
+      "gotcha": "unshift shifts existing elements to higher indices; this is less efficient for large arrays than push to the end.",
+      "related": [
+        "push"
+      ],
+      "keywords": [
+        "unshift",
+        "prepend",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/unshift"
+    },
+    {
+      "id": "sort-array",
+      "name": "sort",
+      "signature": "sort SUBNAME LIST or sort { CODE } LIST",
+      "module": "Core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a list consisting of the elements of LIST in sorted order, using default string comparison or a custom subroutine.",
+      "params": [
+        {
+          "name": "SUBNAME",
+          "type": "subroutine",
+          "description": "Optional subroutine name defining the sort order. If omitted, sorts in lexicographic order.",
+          "optional": true
+        }
+      ],
+      "returns": "array",
+      "example": {
+        "lang": "perl",
+        "code": "# Create values in a random order.\nmy @values = (30, 10, 20);\n# Sort the values from low to high.\nmy @sorted = sort { $a <=> $b } @values;\n# Display the sorted values.\nsay \"Sorted: \" . join(\", \", @sorted);",
+        "output": "Sorted: 10, 20, 30",
+        "caption": "sort in everyday use"
+      },
+      "gotcha": "sort defaults to string comparison; use the spaceship operator <=> for numeric sorting or cmp for case-sensitive string sorting.",
+      "related": [],
+      "keywords": [
+        "sort",
+        "order",
+        "array"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/sort"
+    },
+    {
+      "id": "scalar",
+      "name": "scalar",
+      "signature": "scalar EXPR",
+      "module": "Core",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Forces the evaluation of an expression in scalar context, returning the value of the first element in list context expressions.",
+      "params": [
+        {
+          "name": "EXPR",
+          "type": "expression",
+          "description": "The expression to evaluate in scalar context."
+        }
+      ],
+      "returns": "any",
+      "example": {
+        "lang": "perl",
+        "code": "# Create an array of numbers.\nmy @nums = (1, 2, 3, 4, 5);\n# Get the count in scalar context.\nmy $count = scalar(@nums);\n# Display the count.\nsay \"Array has \" . $count . \" elements\";",
+        "output": "Array has 5 elements",
+        "caption": "scalar in everyday use"
+      },
+      "gotcha": "Without scalar, @array in list context returns all elements; scalar makes it return the size instead.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "scalar",
+        "context",
+        "count"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/scalar"
+    },
+    {
+      "id": "regex-match",
+      "name": "=~ /pattern/",
+      "signature": "EXPR =~ /PATTERN/ or /PATTERN/ =~ EXPR",
+      "module": "Core",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Applies a regular expression match to a string, setting variables like $1, $2 for captured groups and returning the result of the match.",
+      "params": [],
+      "returns": "boolean",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a sentence to search.\nmy $text = \"Hello, Tracewise!\";\n# Check if a word appears.\nif ($text =~ /Tracewise/) {\n  say \"Found the word!\";\n}\n# Extract the name portion.\nmy ($name) = $text =~ /Hello, (\\w+ )!/;\n# Display the extracted name.\nsay \"Name: \" . $name;",
+        "output": "Found the word!\nName: Tracewise",
+        "caption": "regex-match in everyday use"
+      },
+      "gotcha": "The =~ operator binds to the variable immediately on its left; parentheses in the regex capture groups into $1, $2, etc.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "match",
+        "regex",
+        "pattern"
+      ],
+      "docUrl": "https://perldoc.perl.org/perlre"
+    },
+    {
+      "id": "file-read",
+      "name": "read or slurp",
+      "signature": "open my $fh, '<', $file or read from <STDIN>",
+      "module": "Core",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Opens a file for reading or reads lines from standard input, returning the content as a string or list of lines.",
+      "params": [],
+      "returns": "string|array",
+      "example": {
+        "lang": "perl",
+        "code": "# Read an entire file into a string.\nopen(my $fh, '<', 'notes.txt') or die $!;\nmy $content = do { local $/; <$fh> };\nclose($fh);\n# Display the file contents.\nsay \"Content: \" . $content;",
+        "output": "Content: hello world",
+        "caption": "file read in everyday use"
+      },
+      "gotcha": "File handles must be closed after use; use the three-argument form of open for safer file operations.",
+      "related": [
+        "file-write"
+      ],
+      "keywords": [
+        "file",
+        "open",
+        "read",
+        "slurp"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/open"
+    },
+    {
+      "id": "file-write",
+      "name": "print with file handle",
+      "signature": "open(my $fh, '>', $file) then print $fh $data",
+      "module": "Core",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Creates or truncates a file for writing and writes data through a file handle, returning true on success.",
+      "params": [],
+      "returns": "bool",
+      "example": {
+        "lang": "perl",
+        "code": "# Create or overwrite a file.\nopen(my $fh, '>', 'notes.txt') or die $!;\n# Write text to the file.\nprint $fh \"saved safely\\n\";\n# Close the file handle.\nclose($fh);\n# Display confirmation.\nsay \"File written.\";",
+        "output": "File written.",
+        "caption": "file write in everyday use"
+      },
+      "gotcha": "The '>' mode truncates the file; use '>>' for append mode. Always close handles to flush buffers.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "file",
+        "write",
+        "print"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/print"
+    },
+    {
+      "id": "open",
+      "name": "open",
+      "signature": "open FILEHANDLE, EXPR or open FILEHANDLE, '<&Expression'",
+      "module": "Core",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Opens a file for reading, writing, appending, or pipe access and returns true on success, setting up the filehandle for subsequent operations.",
+      "params": [
+        {
+          "name": "FILEHANDLE",
+          "type": "symbol",
+          "description": "A filehandles variable name (usually lexical in modern Perl)."
+        },
+        {
+          "name": "EXPR",
+          "type": "string",
+          "description": "A string containing the mode (r, w, a) and filename, or a pipe command."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "perl",
+        "code": "# Open a file for appending.\nopen(my $fh, '>>', 'log.txt') or die \"Cannot open: $!\";\n# Append a line to the file.\nprint $fh \"New entry\\n\";\n# Close the handle.\nclose($fh);",
+        "output": "(file created or appended)",
+        "caption": "open in everyday use"
+      },
+      "gotcha": "The or die $! pattern ensures failure is reported; without it, open failures may silently continue.",
+      "related": [
+        "file-read",
+        "file-write"
+      ],
+      "keywords": [
+        "open",
+        "file",
+        "handle"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/open"
+    },
+    {
+      "id": "json-encode",
+      "name": "JSON::encode_json or to JSON",
+      "signature": "use JSON::XS; encode_json(\\%data)",
+      "module": "JSON::XS or Cpanel::JSON:: XS",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Serializes a Perl data structure into a JSON string for APIs, files, or browser communication.",
+      "params": [
+        {
+          "name": "data",
+          "type": "hash|array",
+          "description": "The Perl data to convert to JSON."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "perl",
+        "code": "# Load the JSON module.\nuse JSON::XS;\n# Create a hash to encode.\nmy %data = (name => \"Ada\", active => 1);\n# Convert to JSON text.\nmy $json = encode_json(\\%data);\n# Display the JSON text.\nsay $json;",
+        "output": "{\"name\":\"Ada\",\"active\":true}",
+        "caption": "json encode in everyday use"
+      },
+      "gotcha": "Reference the hash with a backslash % in encode_json; use to_json for Cpanel::JSON::XS if available.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "serialize"
+      ],
+      "docUrl": "https://metacpan.org/pod/JSON::XS#encode_json"
+    },
+    {
+      "id": "json-decode",
+      "name": "JSON::decode_json",
+      "signature": "decode_json($json)",
+      "module": "JSON::XS or Cpanel::JSON::XS",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON text into a Perl hash reference or array reference, enabling work with decoded data structures.",
+      "params": [
+        {
+          "name": "json",
+          "type": "string",
+          "description": "The JSON text to parse into a Perl data structure."
+        }
+      ],
+      "returns": "hash|array",
+      "example": {
+        "lang": "perl",
+        "code": "# Load the JSON module.\nuse JSON::XS;\n# Create JSON text.\nmy $json = '{\"name\":\"Ada\",\"age\":36}';\n# Decode into a Perl structure.\nmy $data = decode_json($json);\n# Read one value from the hash.\nmy $name = $data->{name};\n# Display the decoded value.\nsay $name;",
+        "output": "Ada",
+        "caption": "json decode in everyday use"
+      },
+      "gotcha": "decode_json throws on malformed JSON; wrap in eval or use decode_json with proper error handling.",
+      "related": [
+        "json-encode"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse"
+      ],
+      "docUrl": "https://metacpan.org/pod/JSON::XS#decode_json"
+    },
+    {
+      "id": "while-loop",
+      "name": "while",
+      "signature": "while (CONDITION) { ... }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Repeatedly executes a block of code while the condition evaluates to true, checking at the start of each iteration.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "perl",
+        "code": "# Count down from 5 using a while loop.\nmy $count = 5;\nwhile ($count > 0) {\n  say \"Countdown: $count\";\n  $count--;\n}\nsay \"Blast off!\";",
+        "output": "Countdown: 5\nCountdown: 4\nCountdown: 3\nCountdown: 2\nCountdown: 1\nBlast off!",
+        "caption": "while loop in everyday use"
+      },
+      "gotcha": "Ensure the loop variable changes inside the block; otherwise you will create an infinite loop.",
+      "related": [
+        "for-loop"
+      ],
+      "keywords": [
+        "while",
+        "loop",
+        "condition"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/while"
+    },
+    {
+      "id": "for-loop",
+      "name": "for",
+      "signature": "for (INIT; CONDITION; UPDATE) { ... }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Creates a C-style for loop with initialization, condition, and increment expressions for counted loops.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "perl",
+        "code": "# Count from 1 to 5 using a for loop.\nfor (my $i = 1; $i <= 5; $i++) {\n  say \"Step $i\";\n}",
+        "output": "Step 1\nStep 2\nStep 3\nStep 4\nStep 5",
+        "caption": "for loop in everyday use"
+      },
+      "gotcha": "The loop variable is scoped to the block if declared with my; check scope before reuse.",
+      "related": [
+        "while-loop"
+      ],
+      "keywords": [
+        "for",
+        "loop",
+        "iterate"
+      ],
+      "docUrl": "https://perldoc.perl.org/commands/for"
+    },
+    {
+      "id": "if-else",
+      "name": "if/elsif/else",
+      "signature": "if (CONDITION) { ... } elsif (CONDITION) { ... } else { ... }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses which block of code to execute based on conditional tests, running exactly one branch.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a number to test.\nmy $score = 85;\n# Check the grade level.\nif ($score >= 90) {\n  say \"Excellent\";\n} elsif ($score >= 60) {\n  say \"Pass\";\n} else {\n  say \"Fail\";\n}",
+        "output": "Pass",
+        "caption": "if-else in everyday use"
+      },
+      "gotcha": "Perl only considers undef and the empty string as false; any other value including 0 is true.",
+      "related": [
+        "for-loop",
+        "while-loop"
+      ],
+      "keywords": [
+        "if",
+        "else",
+        "condition"
+      ],
+      "docUrl": "https://perldoc.perl.org/functions/if"
+    },
+    {
+      "id": "hash-access",
+      "name": "hash access",
+      "signature": "$hash{key} or $hash-at{key}",
+      "module": "Core",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Accesses a value from a hash by its string key, returning the value or undef if the key does not exist.",
+      "params": [],
+      "returns": "any",
+      "example": {
+        "lang": "perl",
+        "code": "# Create a hash with key-value pairs.\nmy %person = (name => \"Ada\", level => 5);\n# Access a value by key.\nmy $name = $person{name};\n# Display the value.\nsay \"Name: $name\";",
+        "output": "Name: Ada",
+        "caption": "hash access in everyday use"
+      },
+      "gotcha": "Hash access returns undef for missing keys; use exists() and hashto verify key presence before access.",
+      "related": [
+        "push"
+      ],
+      "keywords": [
+        "hash",
+        "dictionary",
+        "hash-access"
+      ],
+      "docUrl": "https://perldoc.perl.org/hashes"
+    }
+  ]
+}

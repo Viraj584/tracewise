@@ -1,0 +1,702 @@
+{
+  "langId": "ruby",
+  "langName": "Ruby",
+  "shikiLang": "ruby",
+  "officialDocsName": "Ruby Core Documentation",
+  "officialDocsUrl": "https://docs.ruby-lang.org/en/master/",
+  "beginnerNote": "Ruby values often have many built-in methods. A dot introduces a method call, such as text.strip, and methods ending in ? or ! are part of Ruby naming conventions.",
+  "walkthrough": {
+    "title": "Count the words in a typed sentence",
+    "subtitle": "Combine keyboard input, whitespace cleanup, splitting, and collection size.",
+    "code": "# Ask the user to type a sentence.\nprint \"Sentence: \"\n# Read one line from standard input.\nanswer = gets\n# Remove spaces at the ends of the answer.\nclean = answer.strip\n# Split the sentence into separate words.\nwords = clean.split(\" \")\n# Count the words and show the result.\nputs \"That sentence has #{words.length} words.\"",
+    "output": "Sentence: That sentence has 4 words.",
+    "fnIds": [
+      "gets",
+      "strip",
+      "split",
+      "size"
+    ]
+  },
+  "functions": [
+    {
+      "id": "puts",
+      "name": "puts",
+      "signature": "puts(*objects, separator: $/)",
+      "module": "Kernel",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints one or more values to standard output and automatically adds a newline after the final value.",
+      "params": [
+        {
+          "name": "objects",
+          "type": "Object",
+          "description": "The values to display; nil is printed as an empty line."
+        }
+      ],
+      "returns": "nil",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create the message to display.\nmessage = \"Hello, Tracewise!\"\n# Add a friendly prefix to the message.\noutput = \">> #{message}\"\n# Print the text followed by a newline.\nputs output",
+        "output": ">> Hello, Tracewise!",
+        "caption": "puts in everyday use"
+      },
+      "gotcha": "puts writes to standard output and returns nil; use p when you also want to inspect the value and its type.",
+      "related": [
+        "print",
+        "gets"
+      ],
+      "keywords": [
+        "puts",
+        "output",
+        "print"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-puts"
+    },
+    {
+      "id": "gets",
+      "name": "gets",
+      "signature": "gets(sep = $/)",
+      "module": "IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input, which lets a Ruby program ask the terminal user for information.",
+      "params": [
+        {
+          "name": "sep",
+          "type": "String",
+          "description": "The record separator; the default newline reads one line.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Display a question without adding a newline.\nprint \"Name: \"\n# Read one line typed by the user.\nname = gets\n# Remove the newline and any surrounding spaces.\nclean_name = name.strip\n# Greet the person by name.\nputs \"Hello, #{clean_name}!\"",
+        "output": "Name: Hello, Ada!",
+        "caption": "gets in everyday use"
+      },
+      "gotcha": "At end of input gets can return nil, so check the result before calling string methods on it.",
+      "related": [
+        "puts",
+        "strip"
+      ],
+      "keywords": [
+        "gets",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/IO.html#method-i-gets"
+    },
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print(*objects, separator: $/)",
+      "module": "Kernel",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints values without automatically adding a newline, making it useful for prompts and continuous output.",
+      "params": [
+        {
+          "name": "objects",
+          "type": "Object",
+          "description": "The values to display."
+        }
+      ],
+      "returns": "nil",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a short status message.\nmessage = \"Working...\"\n# Print the message without a newline.\nprint message\n# Print a space to separate the next value.\nprint \" \"\n# Finish the line with a newline.\nputs \"done\"",
+        "output": "Working... done",
+        "caption": "print in everyday use"
+      },
+      "gotcha": "Because print does not add a newline, prompts can run into later output unless you manage spacing explicitly.",
+      "related": [
+        "puts"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "no-newline"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-print"
+    },
+    {
+      "id": "strip",
+      "name": "String#strip",
+      "signature": "str.strip -> new_str",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of a string with leading and trailing whitespace removed while preserving inner spaces.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create text with unwanted edge spaces.\ntext = \"  hello  \"\n# Remove whitespace from both ends.\nclean = text.strip\n# Show brackets so the result is easy to see.\nputs \"[#{clean}]\"",
+        "output": "[hello]",
+        "caption": "String#strip in everyday use"
+      },
+      "gotcha": "strip removes edge whitespace only; use squeeze for repeated inner spaces or gsub for broader cleanup.",
+      "related": [
+        "upcase",
+        "gsub"
+      ],
+      "keywords": [
+        "strip",
+        "trim",
+        "whitespace"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/String.html#method-i-strip"
+    },
+    {
+      "id": "upcase",
+      "name": "String#upcase",
+      "signature": "str.upcase -> new_str",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of the string with all lowercase letters converted to uppercase.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create mixed-case text.\ntext = \"Tracewise\"\n# Convert every letter to uppercase.\nloud = text.upcase\n# Display the converted text.\nputs loud",
+        "output": "TRACEWISE",
+        "caption": "String#upcase in everyday use"
+      },
+      "gotcha": "upcase can be Unicode-aware, but it does not remove surrounding whitespace; combine it with strip when needed.",
+      "related": [
+        "strip"
+      ],
+      "keywords": [
+        "uppercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/String.html#method-i-upcase"
+    },
+    {
+      "id": "split",
+      "name": "String#split",
+      "signature": "str.split(pattern = nil, limit = nil) -> new_str",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into an array of substrings using a separator pattern or whitespace by default.",
+      "params": [
+        {
+          "name": "pattern",
+          "type": "String|Regexp",
+          "description": "The delimiter used to split the text.",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "Integer",
+          "description": "The maximum number of fields to create.",
+          "optional": true
+        }
+      ],
+      "returns": "Array",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a comma-separated list.\ntext = \"red,green,blue\"\n# Split the text at every comma.\ncolors = text.split(\",\")\n# Display the number of pieces.\nputs colors.length",
+        "output": "3",
+        "caption": "String#split in everyday use"
+      },
+      "gotcha": "A trailing separator can create an empty final element, and consecutive separators can create empty fields.",
+      "related": [
+        "join"
+      ],
+      "keywords": [
+        "split",
+        "array",
+        "separator"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/String.html#method-i-split"
+    },
+    {
+      "id": "join",
+      "name": "Array#join",
+      "signature": "ary.join([sep]) -> new_str",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Combines array elements into one string with an optional separator between each value.",
+      "params": [
+        {
+          "name": "sep",
+          "type": "String",
+          "description": "The text placed between values.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create three words to combine.\nwords = [\"learn\", \"build\", \"ship\"]\n# Join the words with a comma and a space.\ntext = words.join(\", \")\n# Display the joined text.\nputs text",
+        "output": "learn, build, ship",
+        "caption": "Array#join in everyday use"
+      },
+      "gotcha": "Nil elements become empty strings during joining, and a nil separator requests the default empty separator.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "array"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-join"
+    },
+    {
+      "id": "gsub",
+      "name": "String#gsub",
+      "signature": "str.gsub(pattern, replacement) -> new_str",
+      "module": "String",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Replaces every match of a pattern in a string with replacement text and returns a new string.",
+      "params": [
+        {
+          "name": "pattern",
+          "type": "String|Regexp",
+          "description": "The text or regular expression to find."
+        },
+        {
+          "name": "replacement",
+          "type": "String|Hash",
+          "description": "The replacement text or a mapping used for matches."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a sentence containing two words.\ntext = \"cat and cat\"\n# Replace every match of the word.\nupdated = text.gsub(\"cat\", \"dog\")\n# Display the updated sentence.\nputs updated",
+        "output": "dog and dog",
+        "caption": "String#gsub in everyday use"
+      },
+      "gotcha": "The replacement string can reference groups such as \\1, and gsub does not change the original string.",
+      "related": [
+        "strip"
+      ],
+      "keywords": [
+        "gsub",
+        "replace",
+        "regexp"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/String.html#method-i-gsub"
+    },
+    {
+      "id": "include",
+      "name": "String#include?",
+      "signature": "str.include?(substr) -> true or false",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Checks whether a string contains a substring and returns true or false.",
+      "params": [
+        {
+          "name": "substr",
+          "type": "String",
+          "description": "The text to search for."
+        }
+      ],
+      "returns": "Boolean",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a searchable sentence.\ntext = \"Welcome to Ruby\"\n# Check whether a word occurs in the sentence.\nfound = text.include?(\"Ruby\")\n# Display the Boolean answer.\nputs found",
+        "output": "true",
+        "caption": "String#include? in everyday use"
+      },
+      "gotcha": "The comparison is case-sensitive; convert both strings to the same case first if that matches your needs.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "include",
+        "contains",
+        "search"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/String.html#method-i-include-3F"
+    },
+    {
+      "id": "push",
+      "name": "Array#push",
+      "signature": "ary.push(obj, ...) -> ary",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends one or more objects to the end of an array and returns the same array.",
+      "params": [
+        {
+          "name": "obj",
+          "type": "Object",
+          "description": "One or more values to append."
+        }
+      ],
+      "returns": "Array",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a list of tasks.\ntasks = [\"read\"]\n# Append a second task to the list.\nresult = tasks.push(\"write\")\n# Display the updated task count.\nputs tasks.length",
+        "output": "2",
+        "caption": "Array#push in everyday use"
+      },
+      "gotcha": "push modifies the original array in place; use the non-mutating plus operator when preserving the old array is important.",
+      "related": [
+        "size",
+        "map"
+      ],
+      "keywords": [
+        "push",
+        "append",
+        "array"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-push"
+    },
+    {
+      "id": "size",
+      "name": "Array#size",
+      "signature": "ary.size -> integer",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements stored in an array and is equivalent to using its length method.",
+      "params": [],
+      "returns": "Integer",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a list of three topics.\ntopics = [\"git\", \"bash\", \"sql\"]\n# Measure how many topics the list holds.\ncount = topics.size\n# Display the measured count.\nputs count",
+        "output": "3",
+        "caption": "Array#size in everyday use"
+      },
+      "gotcha": "size counts array elements, not the bytes or characters used to store them.",
+      "related": [
+        "push",
+        "map"
+      ],
+      "keywords": [
+        "size",
+        "length",
+        "count"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-size"
+    },
+    {
+      "id": "map",
+      "name": "Array#map",
+      "signature": "ary.map { |item| block } -> new_ary",
+      "module": "Array",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Transforms every element with a block and returns a new array of the transformed values.",
+      "params": [],
+      "returns": "Array",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a list of prices.\nprices = [10, 20, 30]\n# Double each price and collect the results.\ntotals = prices.map { |price| price * 2 }\n# Print each transformed value.\nputs totals",
+        "output": "[20, 40, 60]",
+        "caption": "Array#map in everyday use"
+      },
+      "gotcha": "map always returns a new array; use map! only when you deliberately want to replace the original elements.",
+      "related": [
+        "select",
+        "inject"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "block"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-map"
+    },
+    {
+      "id": "select",
+      "name": "Array#select",
+      "signature": "ary.select { |item| block } -> new_ary",
+      "module": "Array",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a new array containing only the elements for which the block returns a true value.",
+      "params": [],
+      "returns": "Array",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a mixed list of numbers.\nnumbers = [3, 8, 5, 12]\n# Keep only values greater than five.\nlarge = numbers.select { |number| number > 5 }\n# Print the selected values.\nputs large",
+        "output": "[8, 12]",
+        "caption": "Array#select in everyday use"
+      },
+      "gotcha": "select returns an array even when only one element matches; use find when you need the first matching object itself.",
+      "related": [
+        "map"
+      ],
+      "keywords": [
+        "select",
+        "filter",
+        "where"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-select"
+    },
+    {
+      "id": "sort",
+      "name": "Array#sort",
+      "signature": "ary.sort -> new_ary",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a new array with the elements placed in ascending order.",
+      "params": [],
+      "returns": "Array",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create values in a random order.\nvalues = [30, 10, 20]\n# Sort the values from low to high.\nsorted = values.sort\n# Print the sorted array.\nputs sorted",
+        "output": "[10, 20, 30]",
+        "caption": "Array#sort in everyday use"
+      },
+      "gotcha": "sort compares elements and raises an error if they cannot be compared; sort_by is often better for custom keys.",
+      "related": [
+        "select"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "array"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-sort"
+    },
+    {
+      "id": "inject",
+      "name": "Array#inject",
+      "signature": "ary.inject(initial) { |memo, item| block } -> object",
+      "module": "Array",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Reduces a collection to one value by repeatedly combining an accumulator with each element.",
+      "params": [
+        {
+          "name": "initial",
+          "type": "Object",
+          "description": "The starting accumulator value.",
+          "optional": true
+        }
+      ],
+      "returns": "Object",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create prices to add together.\nprices = [12, 8, 5]\n# Start at zero and combine every price.\ntotal = prices.inject(0) { |sum, price| sum + price }\n# Display the combined total.\nputs total",
+        "output": "25",
+        "caption": "Array#inject in everyday use"
+      },
+      "gotcha": "The block receives the accumulator before the current item, so swapping the block parameters changes the result.",
+      "related": [
+        "map"
+      ],
+      "keywords": [
+        "inject",
+        "reduce",
+        "fold"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/Array.html#method-i-inject"
+    },
+    {
+      "id": "to-i",
+      "name": "String#to_i",
+      "signature": "str.to_i -> integer",
+      "module": "String",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts the leading numeric part of a string into an integer and returns zero when no digits are found.",
+      "params": [],
+      "returns": "Integer",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create numeric text from user input.\ntext = \"42\"\n# Convert the text into a whole number.\nnumber = text.to_i\n# Add one using integer arithmetic.\nresult = number + 1\n# Display the result.\nputs result",
+        "output": "43",
+        "caption": "String#to_i in everyday use"
+      },
+      "gotcha": "to_i does not raise for ordinary nonnumeric text; it returns zero, so strict validation may require Integer(str) instead.",
+      "related": [
+        "inject"
+      ],
+      "keywords": [
+        "to-i",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/String.html#method-i-to_i"
+    },
+    {
+      "id": "file-read",
+      "name": "File.read",
+      "signature": "File.read(name, [length [, offset]], [opt]) -> string",
+      "module": "File",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads the entire contents of a file and returns them as one string.",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "description": "The path of the file to read."
+        },
+        {
+          "name": "length",
+          "type": "Integer",
+          "description": "Maximum bytes to read.",
+          "optional": true
+        },
+        {
+          "name": "offset",
+          "type": "Integer",
+          "description": "Byte position where reading begins.",
+          "optional": true
+        },
+        {
+          "name": "opt",
+          "type": "Hash",
+          "description": "Optional file-reading options.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create a small file to read.\nFile.write(\"notes.txt\", \"hello\")\n# Read the entire file into a string.\ntext = File.read(\"notes.txt\")\n# Display the file contents.\nputs text",
+        "output": "hello",
+        "caption": "File.read in everyday use"
+      },
+      "gotcha": "File.read raises an error when the file is missing or unreadable, so handle failures when paths come from users.",
+      "related": [
+        "file-write"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "filesystem"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/File.html#method-c-read"
+    },
+    {
+      "id": "json-generate",
+      "name": "JSON.generate",
+      "signature": "JSON.generate(obj) -> string",
+      "module": "JSON",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts Ruby hashes, arrays, and compatible objects into JSON text.",
+      "params": [
+        {
+          "name": "obj",
+          "type": "Object",
+          "description": "The Ruby value to represent as JSON."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "ruby",
+        "code": "# Load Ruby's standard JSON library.\nrequire \"json\"\n# Create a hash to represent as JSON.\ndata = {\"name\" => \"Ada\", \"active\" => true}\n# Convert the hash into JSON text.\njson = JSON.generate(data)\n# Display the JSON text.\nputs json",
+        "output": "{\"name\":\"Ada\",\"active\":true}",
+        "caption": "JSON.generate in everyday use"
+      },
+      "gotcha": "Only JSON-compatible values can be represented, and unsupported objects cause JSON::GeneratorError.",
+      "related": [
+        "json-parse"
+      ],
+      "keywords": [
+        "json",
+        "generate",
+        "encode"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/JSON.html#method-JSON-generate"
+    },
+    {
+      "id": "json-parse",
+      "name": "JSON.parse",
+      "signature": "JSON.parse(source, opts = {}) -> object",
+      "module": "JSON",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON text into Ruby hashes, arrays, strings, numbers, booleans, and nil.",
+      "params": [
+        {
+          "name": "source",
+          "type": "String",
+          "description": "The JSON text to parse."
+        },
+        {
+          "name": "opts",
+          "type": "Hash",
+          "description": "Optional parser settings.",
+          "optional": true
+        }
+      ],
+      "returns": "Object",
+      "example": {
+        "lang": "ruby",
+        "code": "# Load Ruby's standard JSON library.\nrequire \"json\"\n# Create JSON text received from another program.\njson = '{\"name\":\"Ada\",\"age\":36}'\n# Parse the text into a Ruby hash.\ndata = JSON.parse(json)\n# Display one parsed value.\nputs data[\"name\"]",
+        "output": "Ada",
+        "caption": "JSON.parse in everyday use"
+      },
+      "gotcha": "Malformed JSON raises JSON::ParserError, so rescue the error or use the permissive parse option when appropriate.",
+      "related": [
+        "json-generate"
+      ],
+      "keywords": [
+        "json",
+        "parse",
+        "decode"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/JSON.html#method-JSON-parse"
+    },
+    {
+      "id": "file-write",
+      "name": "File.write",
+      "signature": "File.write(name, string, [offset], [opt]) -> integer",
+      "module": "File",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Writes a string to a file and returns the number of bytes written.",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "description": "The path of the file to write."
+        },
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The text to save."
+        },
+        {
+          "name": "offset",
+          "type": "Integer",
+          "description": "The byte position at which writing begins.",
+          "optional": true
+        },
+        {
+          "name": "opt",
+          "type": "Hash",
+          "description": "Optional file-writing options.",
+          "optional": true
+        }
+      ],
+      "returns": "Integer",
+      "example": {
+        "lang": "ruby",
+        "code": "# Create the text to save.\ncontent = \"saved safely\"\n# Write the text to a local file.\nbytes = File.write(\"notes.txt\", content)\n# Display how many bytes were written.\nputs bytes",
+        "output": "11",
+        "caption": "File.write in everyday use"
+      },
+      "gotcha": "Writing replaces the file contents unless an offset is supplied, and parent directories must already exist.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "file",
+        "write",
+        "save"
+      ],
+      "docUrl": "https://docs.ruby-lang.org/en/master/File.html#method-c-write"
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "langId": "systemverilog",
+  "langName": "SystemVerilog",
+  "shikiLang": "system-verilog",
+  "officialDocsName": "Verilator User Guide",
+  "officialDocsUrl": "https://verilator.org/guide/latest/",
+  "beginnerNote": "SystemVerilog upgrades Verilog with intent-checked blocks like always_comb and always_ff, plus logic, enums, packed structs, interfaces, and packages. Save examples as .sv files and simulate them with Verilator or Icarus Verilog in -g2012 mode.",
+  "walkthrough": {
+    "title": "Your first SystemVerilog module and testbench",
+    "subtitle": "Build a clocked blinker module, instantiate it in a testbench, and view the console output.",
+    "code": "module blinker (\n  input  logic clk,\n  output logic led\n);\n  // Toggle led on every rising clock edge\n  always_ff @(posedge clk) led <= ~led;\nendmodule\n\nmodule tb_blinker;\n  logic clk = 0;\n  logic led;\n  // Instantiate the device under test\n  blinker dut (.clk(clk), .led(led));\n  // Create a toggling clock every 5 time units\n  always #5 clk = ~clk;\n  initial begin\n    // Wait for a few edges then show led state\n    #26 $display(\"led = %b\", led);\n    // Stop the simulator cleanly\n    $finish;\n  end\nendmodule",
+    "output": "led = 1",
+    "fnIds": [
+      "module",
+      "logic",
+      "always-comb",
+      "always-ff",
+      "posedge",
+      "display",
+      "finish"
+    ]
+  },
+  "functions": [
+    {
+      "id": "module",
+      "name": "module ... endmodule",
+      "signature": "module name (ports); ... endmodule",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Defines a SystemVerilog module with typed ports, the basic building block of every synthesizable design.",
+      "returns": "A module instance with typed ports that can be placed inside a larger design.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module hello;\n  // Print a greeting when simulation starts\n  initial begin\n    // Display a message on the simulator console\n    $display(\"Hello from SystemVerilog!\");\n    // End the simulation run cleanly\n    $finish;\n  end\nendmodule",
+        "output": "Hello from SystemVerilog!"
+      },
+      "related": [
+        "logic",
+        "always-ff"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "logic",
+      "name": "logic",
+      "signature": "logic [width-1:0] name;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Declares a logic signal, a single-driver 4-state type that replaces Verilog's confusing wire/reg split.",
+      "returns": "A single-driver signal that can be driven by assign or inside an always block.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module logic_demo;\n  logic a, b, y;\n  // Declare 4-state logic signals instead of wire/reg\n  assign a = 1'b1;\n  assign b = 1'b0;\n  // Continuously drive y as the AND of a and b\n  assign y = a & b;\n  initial begin\n    // Show the logic result on the console\n    $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 0"
+      },
+      "related": [
+        "always-comb",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "always-comb",
+      "name": "always_comb",
+      "signature": "always_comb ...",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Creates a combinational block that recomputes outputs whenever inputs change and flags accidental latches.",
+      "returns": "No return value; recomputes the outputs assigned inside the block when inputs change.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module comb_demo;\n  logic a, b;\n  logic y;\n  // Recompute y whenever a or b changes\n  always_comb begin\n    y = a & b;\n  end\n  initial begin\n    // Set both inputs true then show output\n    a = 1'b1; b = 1'b1;\n    #1 $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 1"
+      },
+      "related": [
+        "always-ff",
+        "logic"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "always-ff",
+      "name": "always_ff @(posedge clk)",
+      "signature": "always_ff @(posedge clk) ...",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Creates a clocked block that enforces flip-flop semantics and updates on the clock edge.",
+      "returns": "No return value; updates the registers assigned inside the block on each clock edge.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module counter_demo;\n  logic clk = 0;\n  logic [3:0] count = 0;\n  // Create a toggling clock for simulation\n  always #5 clk = ~clk;\n  // Increment count on every rising clock edge\n  always_ff @(posedge clk) count <= count + 1;\n  initial begin\n    // Show count after several clock cycles\n    #26 $display(\"count = %0d\", count);\n    $finish;\n  end\nendmodule",
+        "output": "count = 3"
+      },
+      "related": [
+        "posedge",
+        "logic"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "typedef-enum",
+      "name": "typedef enum",
+      "signature": "typedef enum logic [1:0] { IDLE, RUN, DONE } state_t;",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Defines a named enumeration type so state machines use readable symbols instead of magic numbers.",
+      "returns": "A typed enumeration whose members are numbered starting from zero.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module enum_demo;\n  typedef enum logic [1:0] { IDLE, RUN, DONE } state_t;\n  state_t state = IDLE;\n  // Declare a typed enumeration for readable states\n  initial begin\n    // Show the numeric value of the RUN state\n    $display(\"RUN = %0d\", RUN);\n    $finish;\n  end\nendmodule",
+        "output": "RUN = 1"
+      },
+      "related": [
+        "package",
+        "struct"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "display",
+      "name": "$display",
+      "signature": "$display(format, args);",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints formatted text and signal values to the simulator console during a SystemVerilog simulation.",
+      "returns": "No return value; writes formatted text to the simulator standard output.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module display_demo;\n  initial begin\n    // Print a formatted message with a decimal value\n    $display(\"The value is %0d\", 42);\n    // End simulation after printing\n    $finish;\n  end\nendmodule",
+        "output": "The value is 42"
+      },
+      "related": [
+        "finish",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "finish",
+      "name": "$finish",
+      "signature": "$finish;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Ends the simulation cleanly after printing final results, typically the last statement in a testbench.",
+      "returns": "No return value; halts the simulator and ends the run.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module finish_demo;\n  initial begin\n    // Print a message before ending simulation\n    $display(\"Done, finishing now\");\n    // Stop the simulator cleanly\n    $finish;\n  end\nendmodule",
+        "output": "Done, finishing now"
+      },
+      "related": [
+        "display",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "interface",
+      "name": "interface ... endinterface",
+      "signature": "interface name (ports); ... endinterface",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Bundles related bus signals into one reusable interface with directional modport views.",
+      "returns": "A named interface object carrying bundled signals and modport declarations.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "interface axis_if #(parameter int W = 8) (input logic clk, input logic rst_n);\n  logic [W-1:0] tdata;\n  logic         tvalid, tready, tlast;\n  // Directional view for a master driving the stream\n  modport master (output tdata, tvalid, tlast, input tready);\n  // Directional view for a slave consuming the stream\n  modport slave  (input  tdata, tvalid, tlast, output tready);\nendinterface\n\nmodule interface_demo;\n  logic clk = 0, rst_n = 1;\n  axis_if #(.W(8)) stream (.clk(clk), .rst_n(rst_n));\n  initial begin\n    // Confirm the interface bundle is connected\n    $display(\"Interface stream connected\");\n    $finish;\n  end\nendmodule",
+        "output": "Interface stream connected"
+      },
+      "related": [
+        "modport",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "modport",
+      "name": "modport",
+      "signature": "modport name (direction ...);",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Declares a directional view inside an interface so master and slave roles are checked at compile time.",
+      "returns": "A compile-time direction map that constrains which signals each side may drive.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "interface axis_if #(parameter int W = 8) (input logic clk, input logic rst_n);\n  logic [W-1:0] tdata;\n  logic         tvalid, tready, tlast;\n  modport master (output tdata, tvalid, tlast, input tready);\n  modport slave  (input  tdata, tvalid, tlast, output tready);\nendinterface\n\nmodule modport_demo;\n  logic clk = 0, rst_n = 1;\n  axis_if #(.W(8)) stream (.clk(clk), .rst_n(rst_n));\n  initial begin\n    // Confirm modport direction checks compile cleanly\n    $display(\"Modport direction verified\");\n    $finish;\n  end\nendmodule",
+        "output": "Modport direction verified"
+      },
+      "related": [
+        "interface",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "package",
+      "name": "package ... endpackage",
+      "signature": "package name; ... endpackage",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Groups shared types, constants, and tasks into a package that modules can import.",
+      "returns": "A compilation unit whose members are visible after import name::*;",
+      "example": {
+        "lang": "system-verilog",
+        "code": "package demo_pkg;\n  typedef enum logic [1:0] { ADD, SUB } op_t;\nendpackage\n\nmodule package_demo;\n  import demo_pkg::*;\n  op_t operation = ADD;\n  initial begin\n    // Show the imported opcode value\n    $display(\"operation = %0d\", operation);\n    $finish;\n  end\nendmodule",
+        "output": "operation = 0"
+      },
+      "related": [
+        "typedef-enum",
+        "struct"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "assert",
+      "name": "assert",
+      "signature": "assert (condition) else $error(\"msg\");",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Checks a boolean condition during simulation and reports an error when it fails.",
+      "returns": "No return value; prints an error and continues when the condition is false.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module assert_demo;\n  logic enable = 1;\n  logic ready = 1;\n  initial begin\n    // Assert that enable and ready are both high\n    assert (enable && ready)\n      else $error(\"Handshake condition failed!\");\n    // Report that the assertion passed\n    $display(\"Assertion passed\");\n    $finish;\n  end\nendmodule",
+        "output": "Assertion passed"
+      },
+      "related": [
+        "display",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "generate",
+      "name": "generate ... endgenerate",
+      "signature": "generate for (i = 0; i < N; i++) ... endgenerate",
+      "category": "control",
+      "level": "advanced",
+      "summary": "Elaborates repeated hardware structures from a loop, producing multiple module instances.",
+      "returns": "No return value; elaborates the repeated module instances into the design.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module generate_demo;\n  logic [3:0] y;\n  genvar i;\n  // Generate four constant-driven bits in a loop\n  generate\n    for (i = 0; i < 4; i++) begin : gen_loop\n      assign y[i] = 1'b1;\n    end\n  endgenerate\n  initial begin\n    // Show the generated bus value\n    $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 1111"
+      },
+      "related": [
+        "logic",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "parameter",
+      "name": "parameter",
+      "signature": "parameter int WIDTH = 8;",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Defines a typed compile-time constant for reusable, width-parameterized hardware modules.",
+      "returns": "A constant value substituted wherever the parameter name is used in the module.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module parameter_demo #(\n  parameter int WIDTH = 8\n) (\n  output logic [WIDTH-1:0] value\n);\n  // Use the parameter to drive an all-ones output\n  assign value = '1;\n  initial begin\n    // Display the width-driven decimal value\n    $display(\"value = %0d\", value);\n    $finish;\n  end\nendmodule",
+        "output": "value = 255"
+      },
+      "related": [
+        "module",
+        "logic"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "posedge",
+      "name": "posedge",
+      "signature": "always_ff @(posedge signal) ...",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Detects the rising edge of a clock signal so sequential logic updates at the right moment.",
+      "returns": "No return value; triggers the enclosing always block on a 0-to-1 clock transition.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module posedge_demo;\n  logic clk = 0, trigger = 0;\n  // Set trigger whenever a rising clock edge occurs\n  always_ff @(posedge clk) trigger <= 1'b1;\n  initial begin\n    // Start clock low, then raise it to trigger posedge\n    clk = 0; #5 clk = 1;\n    #1 $display(\"trigger = %b\", trigger);\n    $finish;\n  end\nendmodule",
+        "output": "trigger = 1"
+      },
+      "related": [
+        "always-ff",
+        "logic"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "struct",
+      "name": "typedef struct packed",
+      "signature": "typedef struct packed { ... } name;",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Packs related signals into one contiguous bit vector so bundles can be assigned as a unit.",
+      "returns": "A packed struct type whose fields map to contiguous bits of a vector.",
+      "example": {
+        "lang": "system-verilog",
+        "code": "module struct_demo;\n  typedef struct packed {\n    logic        valid;\n    logic [7:0]  data;\n  } beat_t;\n  beat_t beat;\n  // Declare a packed struct that maps to contiguous bits\n  initial begin\n    beat.valid = 1'b1;\n    beat.data  = 8'h42;\n    // Show the packed struct data field\n    $display(\"data = %h\", beat.data);\n    $finish;\n  end\nendmodule",
+        "output": "data = 42"
+      },
+      "related": [
+        "package",
+        "typedef-enum"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    }
+  ]
+}

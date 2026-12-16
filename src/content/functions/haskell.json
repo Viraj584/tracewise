@@ -1,0 +1,611 @@
+{
+  "langId": "haskell",
+  "langName": "Haskell",
+  "shikiLang": "haskell",
+  "officialDocsName": "Haskell Prelude Reference",
+  "officialDocsUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html",
+  "beginnerNote": "Haskell code is built from expressions and values. Functions are applied without parentheses, lists use square brackets, and a line comment starts with two dashes.",
+  "walkthrough": {
+    "title": "Count words in a typed sentence",
+    "subtitle": "Read a line, split it into words, count them, and rebuild the sentence.",
+    "code": "-- Read one sentence from standard input.\nanswer <- getLine\n-- Split the sentence into its separate words.\nfoundWords = words answer\n-- Count how many words were found.\nwordCount = length foundWords\n-- Join the words back together and show the count.\nputStrLn (unwords foundWords ++ \" has \" ++ show wordCount ++ \" words.\")",
+    "output": "learn haskell today has 3 words.",
+    "fnIds": [
+      "getline",
+      "words",
+      "length",
+      "unwords",
+      "show"
+    ]
+  },
+  "functions": [
+    {
+      "id": "putstrln",
+      "name": "putStrLn",
+      "signature": "putStrLn :: String -> IO ()",
+      "module": "Prelude",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a string to standard output and then adds a newline for the next line of text.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The text to display on standard output."
+        }
+      ],
+      "returns": "IO ()",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create the greeting text to display.\nmessage = \"Hello, Tracewise!\"\n-- Print the message followed by a newline.\nputStrLn message",
+        "output": "Hello, Tracewise!",
+        "caption": "putStrLn in everyday use"
+      },
+      "gotcha": "Use putStr when the next output must continue on the same line instead of starting a new one.",
+      "related": [
+        "getline",
+        "show"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "newline"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:putStrLn"
+    },
+    {
+      "id": "getline",
+      "name": "getLine",
+      "signature": "getLine :: IO String",
+      "module": "Prelude",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one complete line from standard input and returns its text without the newline.",
+      "params": [],
+      "returns": "IO String",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Read one line typed by the user.\nanswer <- getLine\n-- Display what the program received.\nputStrLn answer",
+        "output": "Ada",
+        "caption": "getLine in everyday use"
+      },
+      "gotcha": "getLine reads the entire line but does not remove other surrounding spaces, so trim the result when needed.",
+      "related": [
+        "putstrln",
+        "words"
+      ],
+      "keywords": [
+        "input",
+        "read",
+        "stdin"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:getLine"
+    },
+    {
+      "id": "words",
+      "name": "words",
+      "signature": "words :: String -> [String]",
+      "module": "Prelude",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into a list of words using whitespace as the separator.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The text to split into separate words."
+        }
+      ],
+      "returns": "[String]",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a sentence with three words.\nsentence = \"learn haskell today\"\n-- Split the sentence at whitespace.\nfoundWords = words sentence\n-- Display the resulting list.\nprint foundWords",
+        "output": "[\"learn\",\"haskell\",\"today\"]",
+        "caption": "words in everyday use"
+      },
+      "gotcha": "Consecutive whitespace does not create empty words because words skips runs of whitespace.",
+      "related": [
+        "unwords",
+        "length"
+      ],
+      "keywords": [
+        "split",
+        "words",
+        "text"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:words"
+    },
+    {
+      "id": "unwords",
+      "name": "unwords",
+      "signature": "unwords :: [String] -> String",
+      "module": "Prelude",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins a list of words into one string with a single space between neighboring words.",
+      "params": [
+        {
+          "name": "words",
+          "type": "[String]",
+          "description": "The list of words to combine."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create three separate words.\nparts = [\"learn\", \"haskell\", \"today\"]\n-- Join the words with spaces between them.\nmessage = unwords parts\n-- Display the joined sentence.\nputStrLn message",
+        "output": "learn haskell today",
+        "caption": "unwords in everyday use"
+      },
+      "gotcha": "The function always inserts one space between items, even if an item already ends or begins with a space.",
+      "related": [
+        "words",
+        "putstrln"
+      ],
+      "keywords": [
+        "join",
+        "words",
+        "text"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:unwords"
+    },
+    {
+      "id": "length",
+      "name": "length",
+      "signature": "length :: [a] -> Int",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a list and does not require knowing the element type.",
+      "params": [
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list whose elements should be counted."
+        }
+      ],
+      "returns": "Int",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list of four study topics.\ntopics = [\"git\", \"bash\", \"sql\", \"haskell\"]\n-- Count the elements in the list.\ncount = length topics\n-- Display the measured count.\nprint count",
+        "output": "4",
+        "caption": "length in everyday use"
+      },
+      "gotcha": "length is convenient for lists, but it is O(n); keeping a count alongside a growing collection is more efficient.",
+      "related": [
+        "words",
+        "map",
+        "filter"
+      ],
+      "keywords": [
+        "count",
+        "size",
+        "list"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:length"
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "signature": "map :: (a -> b) -> [a] -> [b]",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every list element and returns a new list of the transformed results.",
+      "params": [
+        {
+          "name": "function",
+          "type": "a -> b",
+          "description": "The transformation applied to each element."
+        },
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list whose elements are transformed."
+        }
+      ],
+      "returns": "[b]",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list of prices to transform.\nprices = [10, 20, 30]\n-- Double every price with a function.\ndoubled = map (* 2) prices\n-- Display the transformed list.\nprint doubled",
+        "output": "[20,40,60]",
+        "caption": "map in everyday use"
+      },
+      "gotcha": "The original list stays unchanged, and the function passed to map must accept every element type in the list.",
+      "related": [
+        "filter",
+        "foldr",
+        "length"
+      ],
+      "keywords": [
+        "transform",
+        "apply",
+        "list"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:map"
+    },
+    {
+      "id": "filter",
+      "name": "filter",
+      "signature": "filter :: (a -> Bool) -> [a] -> [a]",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps only the list elements that satisfy a predicate and returns them in their original order.",
+      "params": [
+        {
+          "name": "predicate",
+          "type": "a -> Bool",
+          "description": "The test that decides whether each element is kept."
+        },
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list whose elements are tested."
+        }
+      ],
+      "returns": "[a]",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list containing even and odd numbers.\nnumbers = [1, 2, 3, 4, 5, 6]\n-- Keep only values divisible by two.\nevenNumbers = filter even numbers\n-- Display the selected values.\nprint evenNumbers",
+        "output": "[2,4,6]",
+        "caption": "filter in everyday use"
+      },
+      "gotcha": "filter preserves input order and returns an empty list when the predicate never succeeds.",
+      "related": [
+        "map",
+        "length",
+        "foldr"
+      ],
+      "keywords": [
+        "filter",
+        "select",
+        "predicate"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:filter"
+    },
+    {
+      "id": "foldr",
+      "name": "foldr",
+      "signature": "foldr :: (a -> b -> b) -> b -> [a] -> b",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "advanced",
+      "summary": "Combines every list element with an accumulator to produce one final result value.",
+      "params": [
+        {
+          "name": "function",
+          "type": "a -> b -> b",
+          "description": "The function that combines the current element and accumulator."
+        },
+        {
+          "name": "initial",
+          "type": "b",
+          "description": "The starting accumulator value."
+        },
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list of values to combine."
+        }
+      ],
+      "returns": "b",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list of values to add together.\nnumbers = [1, 2, 3]\n-- Combine each element with the running total.\ntotal = foldr (+) 0 numbers\n-- Display the final combined value.\nprint total",
+        "output": "6",
+        "caption": "foldr in everyday use"
+      },
+      "gotcha": "The first argument receives the element and accumulator in that order, which differs from some other languages.",
+      "related": [
+        "map",
+        "filter",
+        "sum"
+      ],
+      "keywords": [
+        "reduce",
+        "fold",
+        "accumulator"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:foldr"
+    },
+    {
+      "id": "sum",
+      "name": "sum",
+      "signature": "sum :: (Num a) => [a] -> a",
+      "module": "Prelude",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds all numeric elements in a list and returns the total, with zero for an empty list.",
+      "params": [
+        {
+          "name": "numbers",
+          "type": "[Num a]",
+          "description": "The numeric values to add together."
+        }
+      ],
+      "returns": "Num a",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create three numbers that need adding.\nprices = [12, 8, 5]\n-- Add every number in the list.\ntotal = sum prices\n-- Display the total amount.\nprint total",
+        "output": "25",
+        "caption": "sum in everyday use"
+      },
+      "gotcha": "The result uses the same numeric type as the list, so a list of fractional values also produces a fractional total.",
+      "related": [
+        "foldr",
+        "map"
+      ],
+      "keywords": [
+        "sum",
+        "total",
+        "numbers"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:sum"
+    },
+    {
+      "id": "read",
+      "name": "read",
+      "signature": "read :: Read a => String -> a",
+      "module": "Prelude",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts text into a value of a requested type by evaluating the text as a Haskell expression.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The Haskell expression text to convert into a value."
+        }
+      ],
+      "returns": "a",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create text containing a whole number.\ntext = \"42\"\n-- Read the text as an Int value.\nanswer = read text :: Int\n-- Add one to the converted number.\nresult = answer + 1\n-- Display the calculated result.\nprint result",
+        "output": "43",
+        "caption": "read in everyday use"
+      },
+      "gotcha": "read is partial for invalid text and can throw an exception, so use readMaybe for untrusted input.",
+      "related": [
+        "show",
+        "getline"
+      ],
+      "keywords": [
+        "parse",
+        "convert",
+        "input"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:read"
+    },
+    {
+      "id": "show",
+      "name": "show",
+      "signature": "show :: Show a => a -> String",
+      "module": "Prelude",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a value into readable text that can be displayed or stored in a string.",
+      "params": [
+        {
+          "name": "value",
+          "type": "Show a",
+          "description": "The value to convert into its text representation."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a simple numeric value.\nanswer = 42\n-- Convert the value into readable text.\ntext = show answer\n-- Display the text representation.\nputStrLn text",
+        "output": "42",
+        "caption": "show in everyday use"
+      },
+      "gotcha": "show adds quotes when the result represents a string because the output is meant to be valid Haskell text.",
+      "related": [
+        "read",
+        "putstrln"
+      ],
+      "keywords": [
+        "show",
+        "convert",
+        "display"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:show"
+    },
+    {
+      "id": "reverse",
+      "name": "reverse",
+      "signature": "reverse :: [a] -> [a]",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a new list with the same elements arranged in the opposite order.",
+      "params": [
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list whose element order should be reversed."
+        }
+      ],
+      "returns": "[a]",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list in its original order.\nnumbers = [1, 2, 3]\n-- Reverse the order of its elements.\nreversed = reverse numbers\n-- Display the reversed list.\nprint reversed",
+        "output": "[3,2,1]",
+        "caption": "reverse in everyday use"
+      },
+      "gotcha": "reverse creates a new list and does not change the original list because Haskell values are immutable.",
+      "related": [
+        "map",
+        "take",
+        "drop"
+      ],
+      "keywords": [
+        "reverse",
+        "order",
+        "list"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:reverse"
+    },
+    {
+      "id": "take",
+      "name": "take",
+      "signature": "take :: Int -> [a] -> [a]",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the first requested number of list elements without changing the original list.",
+      "params": [
+        {
+          "name": "count",
+          "type": "Int",
+          "description": "The maximum number of leading elements to return."
+        },
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list from which elements are selected."
+        }
+      ],
+      "returns": "[a]",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list with four values.\nnumbers = [1, 2, 3, 4]\n-- Select only the first two values.\nfirstTwo = take 2 numbers\n-- Display the selected prefix.\nprint firstTwo",
+        "output": "[1,2]",
+        "caption": "take in everyday use"
+      },
+      "gotcha": "Taking more elements than the list contains simply returns the whole list rather than raising an error.",
+      "related": [
+        "drop",
+        "length"
+      ],
+      "keywords": [
+        "take",
+        "prefix",
+        "limit"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:take"
+    },
+    {
+      "id": "drop",
+      "name": "drop",
+      "signature": "drop :: Int -> [a] -> [a]",
+      "module": "Prelude",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes the requested number of leading elements and returns the remaining suffix of a list.",
+      "params": [
+        {
+          "name": "count",
+          "type": "Int",
+          "description": "The number of leading elements to remove."
+        },
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list from which elements are removed."
+        }
+      ],
+      "returns": "[a]",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list with four values.\nnumbers = [1, 2, 3, 4]\n-- Remove the first two values from the result.\nlastTwo = drop 2 numbers\n-- Display the remaining suffix.\nprint lastTwo",
+        "output": "[3,4]",
+        "caption": "drop in everyday use"
+      },
+      "gotcha": "Dropping more elements than the list contains returns an empty list without raising an error.",
+      "related": [
+        "take",
+        "length"
+      ],
+      "keywords": [
+        "drop",
+        "suffix",
+        "remove"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:drop"
+    },
+    {
+      "id": "elem",
+      "name": "elem",
+      "signature": "elem :: (Eq a) => a -> [a] -> Bool",
+      "module": "Prelude",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Checks whether a value occurs anywhere in a list and returns a Boolean answer.",
+      "params": [
+        {
+          "name": "value",
+          "type": "Eq a",
+          "description": "The value to search for in the list."
+        },
+        {
+          "name": "list",
+          "type": "[a]",
+          "description": "The list to search through."
+        }
+      ],
+      "returns": "Bool",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create a list of programming languages.\nlanguages = [\"haskell\", \"elixir\", \"erlang\"]\n-- Check whether a language appears in the list.\nfound = elem \"elixir\" languages\n-- Display the Boolean result.\nprint found",
+        "output": "True",
+        "caption": "elem in everyday use"
+      },
+      "gotcha": "The comparison uses equality, so case matters for text unless the values are normalized first.",
+      "related": [
+        "filter",
+        "map"
+      ],
+      "keywords": [
+        "contains",
+        "membership",
+        "boolean"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:elem"
+    },
+    {
+      "id": "maybe",
+      "name": "maybe",
+      "signature": "maybe :: b -> (a -> b) -> Maybe a -> b",
+      "module": "Prelude",
+      "category": "core",
+      "level": "advanced",
+      "summary": "Handles an optional value by choosing a fallback for Nothing or applying a function to Just.",
+      "params": [
+        {
+          "name": "nothingValue",
+          "type": "b",
+          "description": "The result to use when the optional value is Nothing."
+        },
+        {
+          "name": "justFunction",
+          "type": "a -> b",
+          "description": "The function applied to the value inside Just."
+        },
+        {
+          "name": "optional",
+          "type": "Maybe a",
+          "description": "The optional value to handle."
+        }
+      ],
+      "returns": "b",
+      "example": {
+        "lang": "haskell",
+        "code": "-- Create an optional value that contains a number.\noptionalValue = Just 7\n-- Use zero when absent or double the number when present.\nresult = maybe 0 (* 2) optionalValue\n-- Display the handled result.\nprint result",
+        "output": "14",
+        "caption": "maybe in everyday use"
+      },
+      "gotcha": "The Nothing result and the Just result must have the same type, so both branches need compatible values.",
+      "related": [
+        "elem",
+        "show"
+      ],
+      "keywords": [
+        "optional",
+        "maybe",
+        "nothing"
+      ],
+      "docUrl": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:maybe"
+    }
+  ]
+}

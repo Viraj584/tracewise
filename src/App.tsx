@@ -6,6 +6,7 @@ import NotFound from './features/pages/NotFound'
 
 const LanguagesPage = lazy(() => import('./features/pages/LanguagesPage'))
 const LanguagePage = lazy(() => import('./features/pages/LanguagePage'))
+const FunctionsAtlasPage = lazy(() => import('./features/functions/FunctionsAtlasPage'))
 const TrackPage = lazy(() => import('./features/pages/TrackPage'))
 const DistroPage = lazy(() => import('./features/pages/DistroPage'))
 const RoadmapsPage = lazy(() => import('./features/pages/RoadmapsPage'))
@@ -44,6 +45,8 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'languages', element: page(<LanguagesPage />) },
       { path: 'languages/:id', element: page(<LanguagePage />) },
+      { path: 'functions', element: page(<FunctionsAtlasPage />) },
+      { path: 'functions/:langId', element: page(<FunctionsAtlasPage />) },
       { path: 'linux', element: page(<TrackPage id="linux" />) },
       { path: 'linux/:id', element: page(<DistroPage />) },
       { path: 'git', element: page(<TrackPage id="git" />) },

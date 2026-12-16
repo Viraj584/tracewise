@@ -1,0 +1,626 @@
+{
+  "langId": "fortran",
+  "langName": "Fortran",
+  "shikiLang": "fortran-free-form",
+  "officialDocsName": "GNU Fortran Intrinsic Procedures",
+  "officialDocsUrl": "https://gcc.gnu.org/onlinedocs/gfortran/Intrinsic-Procedures.html",
+  "beginnerNote": "Save one example as demo.f90, compile with gfortran -Wall demo.f90 -o demo, and run ./demo. Always write implicit none at the top so typos fail at compile time. Arrays start at index 1 by default, and ! starts a comment.",
+  "walkthrough": {
+    "title": "Analyze clean batch temperatures",
+    "subtitle": "Clean a padded sensor tag, count readings at or above a threshold, and compute their exact average.",
+    "code": "program batch_report\n  use iso_fortran_env, only: wp => real64\n  implicit none\n  ! Fixed-length strings often carry extra spaces on both ends.\n  character(len=20) :: raw_tag = \"  Bay-4  \"\n  real(wp) :: temps(4) = [18.0_wp, 24.0_wp, 26.0_wp, 28.0_wp]\n  integer :: hot_count\n  real(wp) :: avg_hot\n\n  ! Count how many readings are at least 24.0 degrees.\n  hot_count = count(temps >= 24.0_wp)\n  ! Sum only the matching elements and divide by the real count.\n  avg_hot = sum(temps, mask = temps >= 24.0_wp) / real(hot_count, wp)\n  ! Print the trimmed tag, count, and one-decimal average.\n  print \"(A,I0,A,F0.1)\", trim(adjustl(raw_tag)) // \": \", hot_count, \" hot, avg \", avg_hot\nend program batch_report",
+    "output": "Bay-4: 3 hot, avg 26.0",
+    "fnIds": [
+      "adjustl",
+      "trim",
+      "count",
+      "sum",
+      "real",
+      "print"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print format, item1, item2, ...",
+      "module": "Fortran statement",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes text and numeric values to standard output using either a format string or list-directed (*) formatting, followed by a newline.",
+      "params": [
+        {
+          "name": "format",
+          "type": "character | *",
+          "description": "Edit descriptor string such as \"(A,I0)\" for exact layout, or * for default spacing."
+        },
+        {
+          "name": "items",
+          "type": "any",
+          "optional": true,
+          "description": "Comma-separated values to display on the output line."
+        }
+      ],
+      "returns": "No value (a statement that writes one line to standard output).",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Declare an integer batch identifier.\n  integer :: batch = 7\n  ! Use A for text and I0 for an integer with no extra padding.\n  print \"(A,I0)\", \"Batch #\", batch\nend program demo",
+        "output": "Batch #7",
+        "caption": "Explicit format descriptors like (A,I0) avoid compiler-dependent spacing."
+      },
+      "gotcha": "Using print * adds extra spaces around numbers; switch to explicit descriptors like (I0) or (F0.2) when exact alignment matters.",
+      "related": [
+        "trim",
+        "open"
+      ],
+      "keywords": [
+        "output",
+        "stdout",
+        "format",
+        "console"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/Intrinsic-Procedures.html"
+    },
+    {
+      "id": "trim",
+      "name": "trim",
+      "signature": "trim(string)",
+      "module": "Intrinsic",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a character string with all trailing blank spaces removed, which is essential for fixed-length Fortran strings.",
+      "params": [
+        {
+          "name": "string",
+          "type": "character",
+          "description": "The fixed-length or deferred-length string to strip on the right."
+        }
+      ],
+      "returns": "A character string without trailing spaces.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! A 12-character variable pads the right side with spaces.\n  character(len=12) :: city = \"Oslo\"\n  ! Trim removes those trailing spaces before joining text.\n  print \"(A)\", \"[\" // trim(city) // \"]\"\nend program demo",
+        "output": "[Oslo]",
+        "caption": "Fixed-length character variables are always space-padded on the right until trimmed."
+      },
+      "gotcha": "trim only removes trailing spaces; combine it with adjustl as trim(adjustl(s)) to strip both ends.",
+      "related": [
+        "adjustl",
+        "len-trim"
+      ],
+      "keywords": [
+        "strip",
+        "spaces",
+        "whitespace",
+        "character"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/TRIM.html"
+    },
+    {
+      "id": "adjustl",
+      "name": "adjustl",
+      "signature": "adjustl(string)",
+      "module": "Intrinsic",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Shifts a character string left by moving any leading spaces to the right end while keeping the total string length unchanged.",
+      "params": [
+        {
+          "name": "string",
+          "type": "character",
+          "description": "Input string that may start with leading blank spaces."
+        }
+      ],
+      "returns": "A character string of the same length with leading blanks moved to the end.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Store a label with spaces on both sides.\n  character(len=16) :: label = \"   Valve A  \"\n  ! Shift leading spaces right, then trim all trailing spaces.\n  print \"(A)\", \"[\" // trim(adjustl(label)) // \"]\"\nend program demo",
+        "output": "[Valve A]",
+        "caption": "trim(adjustl(s)) is the standard Fortran idiom for trimming both ends."
+      },
+      "related": [
+        "trim",
+        "len-trim"
+      ],
+      "keywords": [
+        "left-align",
+        "trim",
+        "leading",
+        "spaces"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/ADJUSTL.html"
+    },
+    {
+      "id": "len-trim",
+      "name": "len_trim",
+      "signature": "len_trim(string)",
+      "module": "Intrinsic",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Counts the number of characters in a string up to the last non-space character without allocating a trimmed copy.",
+      "params": [
+        {
+          "name": "string",
+          "type": "character",
+          "description": "The string whose meaningful length you want to measure."
+        }
+      ],
+      "returns": "An integer giving the length excluding trailing spaces (0 if the string is all spaces).",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Allocate a 20-character buffer holding a 5-letter word.\n  character(len=20) :: word = \"radar\"\n  ! Compare declared length (len) against meaningful length (len_trim).\n  print \"(I0,A,I0)\", len(word), \" vs \", len_trim(word)\nend program demo",
+        "output": "20 vs 5",
+        "caption": "len reports buffer capacity, whereas len_trim reports the actual content length."
+      },
+      "related": [
+        "trim",
+        "index"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "string",
+        "size"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/Intrinsic-Procedures.html"
+    },
+    {
+      "id": "index",
+      "name": "index",
+      "signature": "index(string, substring, back)",
+      "module": "Intrinsic",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Searches a string for a substring and returns the 1-based position where the match begins, or zero when no match exists.",
+      "params": [
+        {
+          "name": "string",
+          "type": "character",
+          "description": "The text to search through."
+        },
+        {
+          "name": "substring",
+          "type": "character",
+          "description": "The pattern to look for."
+        },
+        {
+          "name": "back",
+          "type": "logical",
+          "optional": true,
+          "description": "Set to .true. to search backward from the end of string."
+        }
+      ],
+      "returns": "An integer giving the 1-based starting index of the match, or 0 if not found.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Search for the colon separator in a key-value pair.\n  character(len=*), parameter :: entry = \"host:8080\"\n  integer :: sep\n  ! Store the 1-based index of the colon and print it.\n  sep = index(entry, \":\")\n  print \"(A,I0)\", \"Colon at \", sep\nend program demo",
+        "output": "Colon at 5",
+        "caption": "Returning 0 means the substring did not appear."
+      },
+      "related": [
+        "len-trim",
+        "trim"
+      ],
+      "keywords": [
+        "find",
+        "search",
+        "substring",
+        "position"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/INDEX.html"
+    },
+    {
+      "id": "size",
+      "name": "size",
+      "signature": "size(array, dim)",
+      "module": "Intrinsic",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the total element count of an array, or the extent along one specific dimension when dim is supplied.",
+      "params": [
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Any 1-D or multidimensional Fortran array."
+        },
+        {
+          "name": "dim",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional dimension number (1 for rows, 2 for columns)."
+        }
+      ],
+      "returns": "An integer giving the total number of elements or the length of dimension dim.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Declare a 2-by-3 integer matrix.\n  integer :: grid(2, 3) = 0\n  ! Print total elements, row count, and column count.\n  print \"(I0,1X,I0,1X,I0)\", size(grid), size(grid, 1), size(grid, 2)\nend program demo",
+        "output": "6 2 3",
+        "caption": "Pass dim=1 or dim=2 to query rows and columns separately."
+      },
+      "related": [
+        "reshape",
+        "count"
+      ],
+      "keywords": [
+        "length",
+        "shape",
+        "extent",
+        "dimensions"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/SIZE.html"
+    },
+    {
+      "id": "reshape",
+      "name": "reshape",
+      "signature": "reshape(source, shape)",
+      "module": "Intrinsic",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Constructs a multidimensional array with a specified shape from a flat source array, filling columns in column-major order.",
+      "params": [
+        {
+          "name": "source",
+          "type": "array",
+          "description": "Array providing the elements to place into the new shape."
+        },
+        {
+          "name": "shape",
+          "type": "integer(:)",
+          "description": "1-D integer array specifying the target extent of each dimension."
+        }
+      ],
+      "returns": "A new array with the given shape and the same element type as source.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Reshape 1..6 into 2 rows and 3 columns (column-major order).\n  integer :: m(2, 3)\n  m = reshape([1, 2, 3, 4, 5, 6], [2, 3])\n  ! Row 1 receives the first element of each column: 1, 3, 5.\n  print \"(I0,1X,I0,1X,I0)\", m(1, 1), m(1, 2), m(1, 3)\nend program demo",
+        "output": "1 3 5",
+        "caption": "Fortran fills down the first column before moving to the second column."
+      },
+      "gotcha": "Remember column-major layout: if you want row-major filling from source, pass the optional order=[2, 1] argument.",
+      "related": [
+        "size",
+        "sum"
+      ],
+      "keywords": [
+        "matrix",
+        "shape",
+        "column-major",
+        "array"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/RESHAPE.html"
+    },
+    {
+      "id": "sum",
+      "name": "sum",
+      "signature": "sum(array, dim, mask)",
+      "module": "Intrinsic",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds all elements of a numeric array, or adds only elements matching an optional logical mask or along a chosen dimension.",
+      "params": [
+        {
+          "name": "array",
+          "type": "integer | real | complex",
+          "description": "Numeric array to sum."
+        },
+        {
+          "name": "dim",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional dimension along which to sum."
+        },
+        {
+          "name": "mask",
+          "type": "logical",
+          "optional": true,
+          "description": "Optional logical condition selecting which elements to include."
+        }
+      ],
+      "returns": "The summed scalar (or lower-rank array when dim is provided).",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Mix positive and negative adjustments in one array.\n  integer :: deltas(4) = [10, -3, 15, -2]\n  ! Sum only the positive adjustments using the mask keyword.\n  print \"(I0)\", sum(deltas, mask = deltas > 0)\nend program demo",
+        "output": "25",
+        "caption": "Using mask= filters elements directly without writing a manual loop."
+      },
+      "related": [
+        "count",
+        "maxval",
+        "real"
+      ],
+      "keywords": [
+        "total",
+        "add",
+        "reduce",
+        "mask"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/SUM.html"
+    },
+    {
+      "id": "maxval",
+      "name": "maxval",
+      "signature": "maxval(array, dim, mask)",
+      "module": "Intrinsic",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Finds the maximum element across a numeric array, with optional dimension reduction and logical masking.",
+      "params": [
+        {
+          "name": "array",
+          "type": "integer | real",
+          "description": "Array of numbers to inspect."
+        },
+        {
+          "name": "mask",
+          "type": "logical",
+          "optional": true,
+          "description": "Optional logical mask restricting which elements compete."
+        }
+      ],
+      "returns": "The largest matching value in array.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Store five wind speed measurements in km/h.\n  integer :: gusts(5) = [14, 38, 22, 45, 29]\n  ! Find and print the peak gust across the entire array.\n  print \"(A,I0)\", \"Peak: \", maxval(gusts)\nend program demo",
+        "output": "Peak: 45",
+        "caption": "maxval scans whole arrays in a single expression."
+      },
+      "related": [
+        "sum",
+        "abs",
+        "any"
+      ],
+      "keywords": [
+        "maximum",
+        "peak",
+        "largest",
+        "array"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/MAXVAL.html"
+    },
+    {
+      "id": "count",
+      "name": "count",
+      "signature": "count(mask, dim)",
+      "module": "Intrinsic",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts how many elements in a logical array or comparison expression evaluate to .true.",
+      "params": [
+        {
+          "name": "mask",
+          "type": "logical",
+          "description": "A logical array, commonly built from an array comparison like x > 0."
+        },
+        {
+          "name": "dim",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional dimension along which to tally true entries."
+        }
+      ],
+      "returns": "An integer count of .true. entries in mask.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Store six student exam scores.\n  integer :: scores(6) = [55, 72, 88, 49, 91, 60]\n  ! Count how many scores meet or exceed 60.\n  print \"(I0,A)\", count(scores >= 60), \" passed\"\nend program demo",
+        "output": "4 passed",
+        "caption": "Array comparisons build a logical mask that count tallies directly."
+      },
+      "related": [
+        "any",
+        "sum",
+        "size"
+      ],
+      "keywords": [
+        "tally",
+        "filter",
+        "mask",
+        "boolean"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/COUNT.html"
+    },
+    {
+      "id": "any",
+      "name": "any",
+      "signature": "any(mask, dim)",
+      "module": "Intrinsic",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Tests whether at least one element in a logical array or elementwise comparison is .true., returning a single logical result.",
+      "params": [
+        {
+          "name": "mask",
+          "type": "logical",
+          "description": "Logical array or comparison expression to test."
+        },
+        {
+          "name": "dim",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional dimension along which to test."
+        }
+      ],
+      "returns": ".true. if one or more elements of mask are .true., otherwise .false.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Check four pressure readings against a safety limit of 100.\n  integer :: psi(4) = [82, 95, 108, 91]\n  ! Use any(...) inside an if condition to trigger an alert.\n  if (any(psi > 100)) print \"(A)\", \"Overpressure detected\"\nend program demo",
+        "output": "Overpressure detected",
+        "caption": "any collapses an array comparison into one scalar logical for an if statement."
+      },
+      "gotcha": "Fortran if statements require a scalar logical; writing if (psi > 100) without any or all will not compile.",
+      "related": [
+        "count",
+        "maxval"
+      ],
+      "keywords": [
+        "exists",
+        "some",
+        "logical",
+        "condition"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/ANY.html"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "abs(a)",
+      "module": "Intrinsic",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Computes the non-negative magnitude of an integer, real, or complex number, and applies elementwise across whole arrays.",
+      "params": [
+        {
+          "name": "a",
+          "type": "integer | real | complex",
+          "description": "Scalar or array of numeric values."
+        }
+      ],
+      "returns": "The absolute value with the same shape as the input (real for complex inputs).",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Store signed measurement errors across three sensors.\n  integer :: errs(3) = [-4, 2, -7]\n  ! Apply abs elementwise and find the largest absolute error.\n  print \"(A,I0)\", \"Max error: \", maxval(abs(errs))\nend program demo",
+        "output": "Max error: 7",
+        "caption": "Elemental intrinsics like abs work seamlessly on arrays and scalars alike."
+      },
+      "related": [
+        "maxval",
+        "mod"
+      ],
+      "keywords": [
+        "magnitude",
+        "absolute",
+        "distance",
+        "elemental"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/ABS.html"
+    },
+    {
+      "id": "mod",
+      "name": "mod",
+      "signature": "mod(a, p)",
+      "module": "Intrinsic",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Computes the remainder of dividing a by p, keeping the same sign as the dividend a.",
+      "params": [
+        {
+          "name": "a",
+          "type": "integer | real",
+          "description": "Dividend value."
+        },
+        {
+          "name": "p",
+          "type": "integer | real",
+          "description": "Nonzero divisor of the same type and kind as a."
+        }
+      ],
+      "returns": "The remainder a - int(a / p) * p.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  ! Convert 135 minutes into whole hours and leftover minutes.\n  integer :: mins = 135\n  ! Integer division gives hours, and mod gives the remainder.\n  print \"(I0,A,I0,A)\", mins / 60, \"h \", mod(mins, 60), \"m\"\nend program demo",
+        "output": "2h 15m",
+        "caption": "Combine integer division with mod to split quantities into groups and remainders."
+      },
+      "gotcha": "For negative inputs, mod(-1, 4) returns -1; use modulo(-1, 4) when you want a non-negative wrap-around result like 3.",
+      "related": [
+        "abs",
+        "real"
+      ],
+      "keywords": [
+        "remainder",
+        "modulo",
+        "divisible",
+        "math"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/MOD.html"
+    },
+    {
+      "id": "real",
+      "name": "real",
+      "signature": "real(a, kind)",
+      "module": "Intrinsic",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts an integer or numeric value into a floating-point real number using an explicit precision kind such as real64.",
+      "params": [
+        {
+          "name": "a",
+          "type": "integer | real | complex",
+          "description": "Value to convert to floating point."
+        },
+        {
+          "name": "kind",
+          "type": "integer",
+          "optional": true,
+          "description": "Target real kind from iso_fortran_env (for example real64)."
+        }
+      ],
+      "returns": "A floating-point value of the requested kind.",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  use iso_fortran_env, only: real64\n  implicit none\n  ! Integer division 5 / 2 truncates to 2 unless converted first.\n  integer :: total = 5, items = 2\n  real(real64) :: ratio\n  ! Convert to real64 before dividing to preserve the decimal part.\n  ratio = real(total, real64) / real(items, real64)\n  print \"(F0.1)\", ratio\nend program demo",
+        "output": "2.5",
+        "caption": "Passing real64 as the second argument guarantees 64-bit IEEE precision."
+      },
+      "gotcha": "Always pass the kind parameter (real(n, real64)); omitting it converts to single precision before any assignment to a real64 variable.",
+      "related": [
+        "sum",
+        "mod"
+      ],
+      "keywords": [
+        "cast",
+        "float",
+        "double",
+        "convert",
+        "precision"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/REAL.html"
+    },
+    {
+      "id": "open",
+      "name": "open",
+      "signature": "open(newunit=u, file=path, status=st, action=act, iostat=ios)",
+      "module": "Fortran statement",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Connects a file on disk to an automatically allocated unit number using newunit= so libraries never collide on hard-coded unit IDs.",
+      "params": [
+        {
+          "name": "newunit",
+          "type": "integer",
+          "description": "Output variable receiving a guaranteed-unused unit number."
+        },
+        {
+          "name": "file",
+          "type": "character",
+          "description": "Path to the file to open or create."
+        },
+        {
+          "name": "iostat",
+          "type": "integer",
+          "optional": true,
+          "description": "Receives 0 on success or a nonzero error code on failure."
+        }
+      ],
+      "returns": "No value (binds the unit variable and sets iostat).",
+      "example": {
+        "lang": "fortran-free-form",
+        "code": "program demo\n  implicit none\n  integer :: u, ios\n  character(len=32) :: line\n  ! Create a file with a safe auto-assigned unit and write one line.\n  open(newunit=u, file=\"note.txt\", status=\"replace\", action=\"write\", iostat=ios)\n  write(u, \"(A)\") \"Status OK\"\n  close(u)\n  ! Reopen for reading and display the trimmed line.\n  open(newunit=u, file=\"note.txt\", status=\"old\", action=\"read\", iostat=ios)\n  read(u, \"(A)\") line\n  close(u)\n  print \"(A)\", trim(line)\nend program demo",
+        "output": "Status OK",
+        "caption": "Modern Fortran 2008 replaces magic unit numbers with newunit=."
+      },
+      "gotcha": "Always close the unit with close(u) and check iostat /= 0 in real programs so missing files produce a clear error message.",
+      "related": [
+        "print",
+        "trim"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "write",
+        "newunit",
+        "iostat"
+      ],
+      "docUrl": "https://gcc.gnu.org/onlinedocs/gfortran/Intrinsic-Procedures.html"
+    }
+  ]
+}

@@ -1,0 +1,807 @@
+{
+  "langId": "php",
+  "langName": "PHP",
+  "shikiLang": "php",
+  "officialDocsName": "PHP Manual Function Reference",
+  "officialDocsUrl": "https://www.php.net/manual/en/funcref.php",
+  "beginnerNote": "PHP uses $ before variable names and functions are called with parentheses. Single quotes are literal text, while double quotes can include variables inside a string.",
+  "walkthrough": {
+    "title": "Turn one typed phrase into a tidy list",
+    "subtitle": "Read input, clean it, split it into words, and count the result.",
+    "code": "<?php\n// Ask the user for a few comma-separated interests.\n$answer = readline(\"Interests: \");\n// Remove spaces around the complete answer.\n$clean = trim($answer);\n// Split the answer at every comma.\n$parts = explode(\",\", $clean);\n// Count the resulting items.\n$count = count($parts);\n// Display the number of interests.\necho \"You listed {$count} interests.\\n\";",
+    "output": "Interests: You listed 3 interests.",
+    "fnIds": [
+      "readline",
+      "trim",
+      "explode",
+      "count"
+    ]
+  },
+  "functions": [
+    {
+      "id": "echo",
+      "name": "echo",
+      "signature": "echo(string $value)",
+      "module": "Output",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Sends one or more values to the web page or command-line output without returning a value.",
+      "params": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The text or expression to display."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create the text to display.\n$message = \"Hello, Tracewise!\";\n// Send the message to the output stream.\necho $message;\n// End the output with a newline.\necho \"\\n\";",
+        "output": "Hello, Tracewise!",
+        "caption": "echo in everyday use"
+      },
+      "gotcha": "echo accepts multiple arguments while print returns a value of 1; use htmlspecialchars when placing untrusted text in HTML.",
+      "related": [
+        "print-r"
+      ],
+      "keywords": [
+        "echo",
+        "output",
+        "print"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.echo.php"
+    },
+    {
+      "id": "print-r",
+      "name": "print_r",
+      "signature": "print_r(mixed $value, bool $return = false)",
+      "module": "Variables",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Prints an array or object in a readable structure, making it a useful first way to inspect grouped data.",
+      "params": [
+        {
+          "name": "value",
+          "type": "mixed",
+          "description": "The array or object to inspect."
+        },
+        {
+          "name": "return",
+          "type": "bool",
+          "description": "When true, returns the text instead of printing it.",
+          "optional": true
+        }
+      ],
+      "returns": "string|true",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a small array to inspect.\n$items = [\"book\", \"pen\"];\n// Print the array with readable keys and values.\nprint_r($items);\n// Add a blank line after the structure.\necho \"\\n\";",
+        "output": "Array\n(\n    [0] => book\n    [1] => pen\n)\n\n",
+        "caption": "print_r in everyday use"
+      },
+      "gotcha": "The return parameter changes print_r into a string-producing operation, and nested values are shown but not truncated like var_dump.",
+      "related": [
+        "var-dump"
+      ],
+      "keywords": [
+        "print-r",
+        "array",
+        "debug"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.print-r.php"
+    },
+    {
+      "id": "var-dump",
+      "name": "var_dump",
+      "signature": "var_dump(mixed $value, mixed ...$values)",
+      "module": "Variables",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Displays detailed type and value information for variables, which is especially helpful while debugging PHP programs.",
+      "params": [
+        {
+          "name": "value",
+          "type": "mixed",
+          "description": "The value whose type and contents should be shown."
+        },
+        {
+          "name": "values",
+          "type": "mixed",
+          "description": "Additional values to inspect."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create an integer and a text value.\n$count = 3;\n$label = \"tasks\";\n// Print both values with their types.\nvar_dump($count, $label);\n// Add a newline after the diagnostic output.\necho \"\\n\";",
+        "output": "int(3)\nstring(5) \"tasks\"\n\n",
+        "caption": "var_dump in everyday use"
+      },
+      "gotcha": "var_dump is for diagnosis rather than user-facing output because it prints internal types and quoted strings.",
+      "related": [
+        "print-r"
+      ],
+      "keywords": [
+        "var-dump",
+        "debug",
+        "type"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.var-dump.php"
+    },
+    {
+      "id": "readline",
+      "name": "readline",
+      "signature": "readline(?string $prompt = null)",
+      "module": "Input/Output",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input and can show a prompt first, making it useful in command-line programs.",
+      "params": [
+        {
+          "name": "prompt",
+          "type": "string?",
+          "description": "Optional text displayed before the user types."
+        }
+      ],
+      "returns": "string|false",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Display a question for the user.\necho \"What is your name? \";\n// Read one line typed by the user.\n$name = readline();\n// Greet the person by name.\necho \"Hello, {$name}!\\n\";",
+        "output": "What is your name? Hello, Ada!",
+        "caption": "readline in everyday use"
+      },
+      "gotcha": "readline returns false when standard input is unavailable, so check the result before using it as a string.",
+      "related": [
+        "echo"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.readline.php"
+    },
+    {
+      "id": "strlen",
+      "name": "strlen",
+      "signature": "strlen(string $string)",
+      "module": "Strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the byte length of a string, which is useful for simple size checks.",
+      "params": [
+        {
+          "name": "string",
+          "type": "string",
+          "description": "The text whose length should be measured."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a word to measure.\n$word = \"Tracewise\";\n// Store its byte length.\n$length = strlen($word);\n// Display the measured length.\necho $length;",
+        "output": "8",
+        "caption": "strlen in everyday use"
+      },
+      "gotcha": "strlen counts bytes rather than characters, so multibyte UTF-8 text can report a larger value than expected; use mb_strlen for characters.",
+      "related": [
+        "trim"
+      ],
+      "keywords": [
+        "strlen",
+        "length",
+        "characters"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.strlen.php"
+    },
+    {
+      "id": "trim",
+      "name": "trim",
+      "signature": "trim(string $string, string $characters = \" \\n\\r\\t\\x0B\\x00\")",
+      "module": "Strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from both ends of a string while preserving spaces and words inside it.",
+      "params": [
+        {
+          "name": "string",
+          "type": "string",
+          "description": "The text to clean."
+        },
+        {
+          "name": "characters",
+          "type": "string",
+          "description": "Optional set of characters to remove from the edges."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create text with spaces around it.\n$text = \"  hello  \";\n// Remove whitespace from both ends.\n$clean = trim($text);\n// Show brackets to make the cleanup visible.\necho \"[{$clean}]\";",
+        "output": "[hello]",
+        "caption": "trim in everyday use"
+      },
+      "gotcha": "trim changes only the outer edges; use preg_replace or other tools when whitespace inside the string must also be changed.",
+      "related": [
+        "str-replace"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.trim.php"
+    },
+    {
+      "id": "strtolower",
+      "name": "strtolower",
+      "signature": "strtolower(string $string)",
+      "module": "Strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts every ASCII letter in a string to lowercase for consistent display or comparison.",
+      "params": [
+        {
+          "name": "string",
+          "type": "string",
+          "description": "The text to convert."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create mixed-case text.\n$text = \"TRACEWISE\";\n// Convert its letters to lowercase.\n$lower = strtolower($text);\n// Display the converted text.\necho $lower;",
+        "output": "tracewise",
+        "caption": "strtolower in everyday use"
+      },
+      "gotcha": "This function is ASCII-only; use mb_strtolower when the text may contain non-Latin characters.",
+      "related": [],
+      "keywords": [
+        "lowercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.strtolower.php"
+    },
+    {
+      "id": "explode",
+      "name": "explode",
+      "signature": "explode(string $separator, string $string, int $limit = PHP_INT_MAX)",
+      "module": "Strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into an array of pieces at every occurrence of the chosen separator.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "string",
+          "description": "The delimiter between pieces."
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "description": "The text to split."
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "description": "Maximum number of pieces, with the remainder kept in the last piece.",
+          "optional": true
+        }
+      ],
+      "returns": "array",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a comma-separated list.\n$text = \"red,green,blue\";\n// Split the text at every comma.\n$colors = explode(\",\", $text);\n// Count the pieces that were created.\necho count($colors);",
+        "output": "3",
+        "caption": "explode in everyday use"
+      },
+      "gotcha": "The separator cannot be an empty string, and a limit above one places the remaining text in the final array element.",
+      "related": [
+        "implode"
+      ],
+      "keywords": [
+        "explode",
+        "split",
+        "array"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.explode.php"
+    },
+    {
+      "id": "implode",
+      "name": "implode",
+      "signature": "implode(string $separator, array $array)",
+      "module": "Strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins array elements into one string with a separator placed between each value.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "string",
+          "description": "The text placed between values."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "The values to join."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create several words to join.\n$words = [\"learn\", \"build\", \"ship\"];\n// Combine them with a comma and a space.\n$text = implode(\", \", $words);\n// Display the joined text.\necho $text;",
+        "output": "learn, build, ship",
+        "caption": "implode in everyday use"
+      },
+      "gotcha": "Array keys are discarded by this form, so use the array-first form when preserving keys matters.",
+      "related": [
+        "explode"
+      ],
+      "keywords": [
+        "implode",
+        "join",
+        "array"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.implode.php"
+    },
+    {
+      "id": "str-replace",
+      "name": "str_replace",
+      "signature": "str_replace(array|string $search, array|string $replace, array|string $subject, int &$count = null)",
+      "module": "Strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Replaces every matching occurrence in a subject string with replacement text.",
+      "params": [
+        {
+          "name": "search",
+          "type": "array|string",
+          "description": "The text or texts to find."
+        },
+        {
+          "name": "replace",
+          "type": "array|string",
+          "description": "The replacement text or texts."
+        },
+        {
+          "name": "subject",
+          "type": "array|string",
+          "description": "The original text to transform."
+        }
+      ],
+      "returns": "string|array",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a sentence with the word to replace.\n$text = \"I like cats and cats.\";\n// Replace both occurrences with another word.\n$updated = str_replace(\"cats\", \"dogs\", $text);\n// Display the updated sentence.\necho $updated;",
+        "output": "I like dogs and dogs.",
+        "caption": "str_replace in everyday use"
+      },
+      "gotcha": "Replacements are case-sensitive and happen in array order, so overlapping search values can affect later matches.",
+      "related": [
+        "trim"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.str-replace.php"
+    },
+    {
+      "id": "array-push",
+      "name": "array_push",
+      "signature": "array_push(array &$array, mixed ...$values)",
+      "module": "Arrays",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends one or more values to the end of an array and returns the new item count.",
+      "params": [
+        {
+          "name": "array",
+          "type": "array",
+          "description": "The array to modify."
+        },
+        {
+          "name": "values",
+          "type": "mixed",
+          "description": "The values to append."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create an array that can grow.\n$tasks = [\"read\"];\n// Append a second task to the array.\n$newCount = array_push($tasks, \"write\");\n// Display the updated count.\necho $newCount;",
+        "output": "2",
+        "caption": "array_push in everyday use"
+      },
+      "gotcha": "array_push changes the array in place and only works on actual array variables, not arbitrary expressions.",
+      "related": [
+        "count"
+      ],
+      "keywords": [
+        "array",
+        "push",
+        "append"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.array-push.php"
+    },
+    {
+      "id": "count",
+      "name": "count",
+      "signature": "count(Countable|array $value, int $mode = COUNT_NORMAL)",
+      "module": "Arrays",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts the elements in an array or the entries exposed by a Countable object.",
+      "params": [
+        {
+          "name": "value",
+          "type": "Countable|array",
+          "description": "The collection to count."
+        },
+        {
+          "name": "mode",
+          "type": "int",
+          "description": "Optional counting mode for nested arrays."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a list of three topics.\n$topics = [\"git\", \"bash\", \"sql\"];\n// Count the list entries.\n$total = count($topics);\n// Display the count.\necho $total;",
+        "output": "3",
+        "caption": "count in everyday use"
+      },
+      "gotcha": "For nested arrays, the default mode counts the outer level only; use the recursive mode when every nested item should count.",
+      "related": [
+        "array-push"
+      ],
+      "keywords": [
+        "count",
+        "size",
+        "length"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.count.php"
+    },
+    {
+      "id": "array-map",
+      "name": "array_map",
+      "signature": "array_map(callable $callback, array $array, array ...$arrays)",
+      "module": "Arrays",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a callback to every array element and returns a new array of transformed values.",
+      "params": [
+        {
+          "name": "callback",
+          "type": "callable",
+          "description": "The function applied to each element."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "The array whose values are transformed."
+        }
+      ],
+      "returns": "array",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a list of prices.\n$prices = [10, 20, 30];\n// Double every price with a callback.\n$totals = array_map(fn($price) => $price * 2, $prices);\n// Print each transformed value.\nforeach ($totals as $total) {\n    echo \"{$total}\\n\";\n}",
+        "output": "20\n40\n60",
+        "caption": "array_map in everyday use"
+      },
+      "gotcha": "The callback receives the value first and its numeric key second, which matters when more than one array is supplied.",
+      "related": [
+        "array-filter"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "callback"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.array-map.php"
+    },
+    {
+      "id": "array-filter",
+      "name": "array_filter",
+      "signature": "array_filter(array $array, callable $callback)",
+      "module": "Arrays",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps the array elements for which a callback returns true, making it a common filter operation.",
+      "params": [
+        {
+          "name": "array",
+          "type": "array",
+          "description": "The array to filter."
+        },
+        {
+          "name": "callback",
+          "type": "callable",
+          "description": "A test that returns true for elements to keep."
+        }
+      ],
+      "returns": "array",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a mixed list of numbers.\n$numbers = [3, 8, 5, 12];\n// Keep only values greater than five.\n$large = array_filter($numbers, fn($number) => $number > 5);\n// Print each matching value.\nforeach ($large as $number) {\n    echo \"{$number}\\n\";\n}",
+        "output": "8\n12",
+        "caption": "array_filter in everyday use"
+      },
+      "gotcha": "array_filter preserves the original array keys, so JSON output may contain gaps such as 1 and 3 instead of 0 and 1.",
+      "related": [
+        "array-map"
+      ],
+      "keywords": [
+        "filter",
+        "where",
+        "callback"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.array-filter.php"
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "signature": "sort(array &$array)",
+      "module": "Arrays",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Sorts an array in place from the lowest value to the highest and returns a success flag.",
+      "params": [
+        {
+          "name": "array",
+          "type": "array",
+          "description": "The array to reorder."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create values in a random order.\n$values = [30, 10, 20];\n// Sort the array from low to high.\nsort($values);\n// Print the sorted values.\nforeach ($values as $value) {\n    echo \"{$value}\\n\";\n}",
+        "output": "10\n20\n30",
+        "caption": "sort in everyday use"
+      },
+      "gotcha": "sort changes the original array and its keys; use asort when you need to keep each value paired with its key.",
+      "related": [
+        "array-map"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "array"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.sort.php"
+    },
+    {
+      "id": "array-reduce",
+      "name": "array_reduce",
+      "signature": "array_reduce(array $array, callable $callback, mixed $initial = null)",
+      "module": "Arrays",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all array elements into one result by repeatedly passing an accumulator to a callback.",
+      "params": [
+        {
+          "name": "array",
+          "type": "array",
+          "description": "The values to combine."
+        },
+        {
+          "name": "callback",
+          "type": "callable",
+          "description": "A function receiving the accumulator and next value."
+        },
+        {
+          "name": "initial",
+          "type": "mixed",
+          "description": "The starting accumulator value.",
+          "optional": true
+        }
+      ],
+      "returns": "mixed",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create prices to add together.\n$prices = [12, 8, 5];\n// Start at zero and add each price.\n$total = array_reduce($prices, fn($sum, $price) => $sum + $price, 0);\n// Display the combined total.\necho $total;",
+        "output": "25",
+        "caption": "array_reduce in everyday use"
+      },
+      "gotcha": "The callback receives the accumulator before the current item, so swapping those parameters changes the operation.",
+      "related": [
+        "array-map",
+        "array-filter"
+      ],
+      "keywords": [
+        "reduce",
+        "aggregate",
+        "fold"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.array-reduce.php"
+    },
+    {
+      "id": "intval",
+      "name": "intval",
+      "signature": "intval(mixed $value, int $base = 10)",
+      "module": "Variable handling",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a value to an integer and can interpret a string using a chosen numeric base.",
+      "params": [
+        {
+          "name": "value",
+          "type": "mixed",
+          "description": "The value to convert."
+        },
+        {
+          "name": "base",
+          "type": "int",
+          "description": "The numeric base used for string conversion.",
+          "optional": true
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create numeric text from user input.\n$text = \"42\";\n// Convert the text into a whole number.\n$number = intval($text);\n// Add one using integer arithmetic.\n$result = $number + 1;\n// Display the result.\necho $result;",
+        "output": "43",
+        "caption": "intval in everyday use"
+      },
+      "gotcha": "intval returns zero for many nonnumeric strings instead of throwing, so use intval carefully when invalid input matters.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "intval",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.intval.php"
+    },
+    {
+      "id": "file-get-contents",
+      "name": "file_get_contents",
+      "signature": "file_get_contents(string $filename, bool $use_include_path = false, mixed $context = null, int $offset = 0, ?int $length = null)",
+      "module": "Filesystem",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads a local file and returns its contents as one string.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "The path of the file to read."
+        },
+        {
+          "name": "use_include_path",
+          "type": "bool",
+          "description": "Whether to search configured include directories.",
+          "optional": true
+        },
+        {
+          "name": "context",
+          "type": "mixed",
+          "description": "Optional stream context for advanced I/O.",
+          "optional": true
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "description": "The byte position at which reading begins.",
+          "optional": true
+        },
+        {
+          "name": "length",
+          "type": "int?",
+          "description": "The maximum number of bytes to read.",
+          "optional": true
+        }
+      ],
+      "returns": "string|false",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create a small file to read.\nfile_put_contents(\"notes.txt\", \"hello\");\n// Read the entire file into a string.\n$text = file_get_contents(\"notes.txt\");\n// Display the file contents.\necho trim($text);",
+        "output": "hello",
+        "caption": "file_get_contents in everyday use"
+      },
+      "gotcha": "The function returns false and emits a warning when the file cannot be opened, so production code should check for failure.",
+      "related": [],
+      "keywords": [
+        "file",
+        "read",
+        "filesystem"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.file-get-contents.php"
+    },
+    {
+      "id": "json-encode",
+      "name": "json_encode",
+      "signature": "json_encode(mixed $value, int $flags = 0, int $depth = 512)",
+      "module": "JSON",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts PHP values and arrays into JSON text for APIs, files, and browser communication.",
+      "params": [
+        {
+          "name": "value",
+          "type": "mixed",
+          "description": "The value to encode."
+        },
+        {
+          "name": "flags",
+          "type": "int",
+          "description": "Optional formatting and escaping flags."
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "description": "Maximum nesting depth allowed."
+        }
+      ],
+      "returns": "string|false",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create data to represent in JSON.\n$data = [\"name\" => \"Ada\", \"active\" => true];\n// Convert the data into JSON text.\n$json = json_encode($data);\n// Display the JSON text.\necho $json;",
+        "output": "{\"name\":\"Ada\",\"active\":true}",
+        "caption": "json_encode in everyday use"
+      },
+      "gotcha": "Invalid UTF-8 or unsupported values can make encoding fail and return false instead of producing JSON.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "serialize"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.json-encode.php"
+    },
+    {
+      "id": "json-decode",
+      "name": "json_decode",
+      "signature": "json_decode(string $json, ?bool $associative = null, int $depth = 512, int $flags = 0)",
+      "module": "JSON",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON text into PHP arrays or objects so an application can work with received data.",
+      "params": [
+        {
+          "name": "json",
+          "type": "string",
+          "description": "The JSON text to parse."
+        },
+        {
+          "name": "associative",
+          "type": "bool?",
+          "description": "When true, JSON objects become associative arrays."
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "description": "Maximum nesting depth allowed."
+        },
+        {
+          "name": "flags",
+          "type": "int",
+          "description": "Optional JSON decoding flags."
+        }
+      ],
+      "returns": "mixed",
+      "example": {
+        "lang": "php",
+        "code": "<?php\n// Create JSON text received from another program.\n$json = '{\"name\":\"Ada\",\"age\":36}';\n// Decode the text into an associative array.\n$data = json_decode($json, true);\n// Read one decoded value.\n$name = $data[\"name\"];\n// Display the decoded value.\necho $name;",
+        "output": "Ada",
+        "caption": "json_decode in everyday use"
+      },
+      "gotcha": "Malformed JSON returns null and sets a JSON error; check json_last_error or use the JSON_THROW_ON_ERROR flag.",
+      "related": [
+        "json-encode"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse"
+      ],
+      "docUrl": "https://www.php.net/manual/en/function.json-decode.php"
+    }
+  ]
+}

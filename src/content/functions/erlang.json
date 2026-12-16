@@ -1,0 +1,609 @@
+{
+  "langId": "erlang",
+  "langName": "Erlang",
+  "shikiLang": "erlang",
+  "officialDocsName": "Erlang/OTP Standard Library",
+  "officialDocsUrl": "https://www.erlang.org/doc/apps/stdlib/index.html",
+  "beginnerNote": "Erlang functions use module:name arguments, lists are written in square brackets, and a line comment begins with a percent sign.",
+  "walkthrough": {
+    "title": "Count words in a typed sentence",
+    "subtitle": "Read a line, clean its edges, split it into words, and count the result.",
+    "code": "% Ask the user to type a sentence.\nAnswer = io:get_line(\"Sentence: \"),\n% Remove the newline and any accidental edge spaces.\nClean = string:trim(Answer),\n% Split the sentence into separate words.\nWords = string:lexemes(Clean, \" \"),\n% Count the words and show the result.\nio:format(\"~p words~n\", [length(Words)]).",
+    "output": "Sentence: 3 words",
+    "fnIds": [
+      "get-line",
+      "trim",
+      "lexemes",
+      "length"
+    ]
+  },
+  "functions": [
+    {
+      "id": "format",
+      "name": "io:format",
+      "signature": "io:format(Format, Args) -> ok",
+      "module": "io",
+      "category": "io",
+      "level": "intermediate",
+      "summary": "Formats values according to a control string and writes the result to standard output.",
+      "params": [
+        {
+          "name": "Format",
+          "type": "io:format()",
+          "description": "A control string containing placeholders such as ~s, ~p, and ~n."
+        },
+        {
+          "name": "Args",
+          "type": "list()",
+          "description": "The list of values inserted into the format placeholders."
+        }
+      ],
+      "returns": "ok",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create the greeting text to display.\nMessage = \"Hello, Tracewise!\",\n% Format the message and print it with a newline.\nio:format(\"~s~n\", [Message]).",
+        "output": "Hello, Tracewise!",
+        "caption": "io:format in everyday use"
+      },
+      "gotcha": "Use ~p for readable Erlang terms and ~s for text, since the two format controls escape values differently.",
+      "related": [
+        "get-line"
+      ],
+      "keywords": [
+        "format",
+        "print",
+        "output"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/erlang.html#io:format/1"
+    },
+    {
+      "id": "get-line",
+      "name": "io:get_line",
+      "signature": "io:get_line(Prompt) -> string() | eof",
+      "module": "io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Shows a prompt and reads one complete line from standard input as an Erlang string.",
+      "params": [
+        {
+          "name": "Prompt",
+          "type": "io:prompt()",
+          "description": "The prompt shown before the user types."
+        }
+      ],
+      "returns": "string() | eof",
+      "example": {
+        "lang": "erlang",
+        "code": "% Show a prompt and read one line from the user.\nName = io:get_line(\"Name: \"),\n% Remove the line ending before displaying the greeting.\nio:format(\"Hello, ~s!~n\", [string:trim(Name)]).",
+        "output": "Name: Hello, Ada!",
+        "caption": "io:get_line in everyday use"
+      },
+      "gotcha": "The returned string still contains its newline, and end of input is reported separately as eof.",
+      "related": [
+        "format",
+        "trim"
+      ],
+      "keywords": [
+        "input",
+        "read",
+        "prompt"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/erlang.html#io:get_line/1"
+    },
+    {
+      "id": "trim",
+      "name": "string:trim",
+      "signature": "string:trim(String) -> string()",
+      "module": "string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from the beginning and end of a string without changing its middle.",
+      "params": [
+        {
+          "name": "String",
+          "type": "string()",
+          "description": "The text whose edge whitespace should be removed."
+        }
+      ],
+      "returns": "string()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create text with unwanted spaces around it.\nText = \"  hello  \",\n% Remove whitespace from both edges of the text.\nClean = string:trim(Text),\n% Display the cleaned text.\nio:format(\"~s~n\", [Clean]).",
+        "output": "hello",
+        "caption": "string:trim in everyday use"
+      },
+      "gotcha": "This function removes only standard whitespace and does not change letters inside the string.",
+      "related": [
+        "get-line",
+        "uppercase"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/string.html#trim/1"
+    },
+    {
+      "id": "uppercase",
+      "name": "string:uppercase",
+      "signature": "string:uppercase(String) -> string()",
+      "module": "string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts every lowercase letter in a string to uppercase and returns the changed string.",
+      "params": [
+        {
+          "name": "String",
+          "type": "string()",
+          "description": "The text whose letter case should be changed."
+        }
+      ],
+      "returns": "string()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create text with mixed letter case.\nText = \"Tracewise\",\n% Convert all letters to uppercase.\nLoud = string:uppercase(Text),\n% Display the converted text.\nio:format(\"~s~n\", [Loud]).",
+        "output": "TRACEWISE",
+        "caption": "string:uppercase in everyday use"
+      },
+      "gotcha": "Erlang strings are lists of character codes, so they behave differently from binary strings in many APIs.",
+      "related": [
+        "trim",
+        "lexemes"
+      ],
+      "keywords": [
+        "uppercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/string.html#uppercase/1"
+    },
+    {
+      "id": "lexemes",
+      "name": "string:lexemes",
+      "signature": "string:lexemes(String, Separator) -> [string()]",
+      "module": "string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into non-empty pieces at a separator while ignoring repeated separators.",
+      "params": [
+        {
+          "name": "String",
+          "type": "string()",
+          "description": "The text to split into separate pieces."
+        },
+        {
+          "name": "Separator",
+          "type": "string()",
+          "description": "The separator on which the text should be split."
+        }
+      ],
+      "returns": "[string()]",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create a comma-separated list of colors.\nText = \"red,green,blue\",\n% Split the text at every comma.\nColors = string:lexemes(Text, \",\"),\n% Display the list of separate colors.\nio:format(\"~p~n\", [Colors]).",
+        "output": "[\"red\",\"green\",\"blue\"]",
+        "caption": "string:lexemes in everyday use"
+      },
+      "gotcha": "Repeated separators do not create empty pieces, which differs from string:split with the all option.",
+      "related": [
+        "trim",
+        "length",
+        "map"
+      ],
+      "keywords": [
+        "split",
+        "words",
+        "separator"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/string.html#lexemes/2"
+    },
+    {
+      "id": "map",
+      "name": "lists:map",
+      "signature": "lists:map(Fun, List) -> list()",
+      "module": "lists",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every list element and returns a new list of transformed results.",
+      "params": [
+        {
+          "name": "Fun",
+          "type": "fun((term() -> term()))",
+          "description": "The function applied to each list element."
+        },
+        {
+          "name": "List",
+          "type": "list()",
+          "description": "The list whose elements should be transformed."
+        }
+      ],
+      "returns": "list()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create a list of prices to transform.\nPrices = [10, 20, 30],\n% Double every price and collect the results.\nTotals = lists:map(fun(X) -> X * 2 end, Prices),\n% Display the transformed list.\nio:format(\"~p~n\", [Totals]).",
+        "output": "[20,40,60]",
+        "caption": "lists:map in everyday use"
+      },
+      "gotcha": "The anonymous function must return the same type for every element in the input list.",
+      "related": [
+        "filter",
+        "foldl",
+        "length"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "list"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#map/2"
+    },
+    {
+      "id": "filter",
+      "name": "lists:filter",
+      "signature": "lists:filter(Fun, List) -> list()",
+      "module": "lists",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps only the list elements for which a function returns true and preserves their order.",
+      "params": [
+        {
+          "name": "Fun",
+          "type": "fun((term() -> boolean()))",
+          "description": "The test that decides whether each element is kept."
+        },
+        {
+          "name": "List",
+          "type": "list()",
+          "description": "The list whose elements should be tested."
+        }
+      ],
+      "returns": "list()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create a list containing even and odd numbers.\nNumbers = [3, 8, 5, 12],\n% Keep only values greater than five.\nLarge = lists:filter(fun(X) -> X > 5 end, Numbers),\n% Display the matching values.\nio:format(\"~p~n\", [Large]).",
+        "output": "[8,12]",
+        "caption": "lists:filter in everyday use"
+      },
+      "gotcha": "Unlike many languages, Erlang expects the test to return the atoms true or false rather than an arbitrary truthy value.",
+      "related": [
+        "map",
+        "sort",
+        "length"
+      ],
+      "keywords": [
+        "filter",
+        "select",
+        "predicate"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#filter/2"
+    },
+    {
+      "id": "foldl",
+      "name": "lists:foldl",
+      "signature": "lists:foldl(Fun, Acc0, List) -> term()",
+      "module": "lists",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines list elements from left to right into one final accumulator value.",
+      "params": [
+        {
+          "name": "Fun",
+          "type": "fun((term(), term() -> term()))",
+          "description": "The function that combines the accumulator and current element."
+        },
+        {
+          "name": "Acc0",
+          "type": "term()",
+          "description": "The initial accumulator value."
+        },
+        {
+          "name": "List",
+          "type": "list()",
+          "description": "The list of values to combine."
+        }
+      ],
+      "returns": "term()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create a list of numbers to add together.\nNumbers = [12, 8, 5],\n% Combine each number with the running total.\nTotal = lists:foldl(fun(X, Sum) -> X + Sum end, 0, Numbers),\n% Display the final combined total.\nio:format(\"~p~n\", [Total]).",
+        "output": "25",
+        "caption": "lists:foldl in everyday use"
+      },
+      "gotcha": "The callback receives the accumulator first and the current element second, unlike some fold conventions.",
+      "related": [
+        "map",
+        "filter",
+        "sum"
+      ],
+      "keywords": [
+        "fold",
+        "reduce",
+        "accumulator"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#foldl/3"
+    },
+    {
+      "id": "sort",
+      "name": "lists:sort",
+      "signature": "lists:sort(List) -> list()",
+      "module": "lists",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a list with its elements arranged in ascending term order without changing the original.",
+      "params": [
+        {
+          "name": "List",
+          "type": "list()",
+          "description": "The list whose elements should be ordered."
+        }
+      ],
+      "returns": "list()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create numbers in a mixed order.\nValues = [30, 10, 20],\n% Sort the numbers from smallest to largest.\nSorted = lists:sort(Values),\n% Display the ordered list.\nio:format(\"~p~n\", [Sorted]).",
+        "output": "[10,20,30]",
+        "caption": "lists:sort in everyday use"
+      },
+      "gotcha": "Erlang term ordering compares numbers before atoms and compares lists element by element, which may surprise beginners.",
+      "related": [
+        "filter",
+        "map",
+        "append"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "ascending"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#sort/1"
+    },
+    {
+      "id": "append",
+      "name": "lists:append",
+      "signature": "lists:append(ListOfLists) -> list()",
+      "module": "lists",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Combines several lists into one list while preserving the order of every input list.",
+      "params": [
+        {
+          "name": "ListOfLists",
+          "type": "list(list())",
+          "description": "The lists that should be joined together."
+        }
+      ],
+      "returns": "list()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create two separate lists of numbers.\nFirst = [1, 2],\nSecond = [3, 4],\n% Combine both lists into one sequence.\nCombined = lists:append([First, Second]),\n% Display the combined list.\nio:format(\"~p~n\", [Combined]).",
+        "output": "[1,2,3,4]",
+        "caption": "lists:append in everyday use"
+      },
+      "gotcha": "The argument is a list of lists, so use the two-argument form when you want to append one known list to another.",
+      "related": [
+        "sort",
+        "map",
+        "length"
+      ],
+      "keywords": [
+        "append",
+        "combine",
+        "list"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#append/1"
+    },
+    {
+      "id": "length",
+      "name": "lists:length",
+      "signature": "lists:length(List) -> non_neg_integer()",
+      "module": "lists",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a list and works without knowing the element type.",
+      "params": [
+        {
+          "name": "List",
+          "type": "list()",
+          "description": "The list whose elements should be counted."
+        }
+      ],
+      "returns": "non_neg_integer()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create a list of four study topics.\nTopics = [\"git\", \"bash\", \"sql\", \"haskell\"],\n% Count the elements in the list.\nCount = lists:length(Topics),\n% Display the measured count.\nio:format(\"~p~n\", [Count]).",
+        "output": "4",
+        "caption": "lists:length in everyday use"
+      },
+      "gotcha": "Counting a long list walks the entire list, so cached lengths can be useful in performance-sensitive code.",
+      "related": [
+        "lexemes",
+        "map",
+        "filter"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "size"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#length/1"
+    },
+    {
+      "id": "sum",
+      "name": "lists:sum",
+      "signature": "lists:sum(List) -> number()",
+      "module": "lists",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds all numeric elements in a list and returns the total, with zero for an empty list.",
+      "params": [
+        {
+          "name": "List",
+          "type": "list(number())",
+          "description": "The numeric values to add together."
+        }
+      ],
+      "returns": "number()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create three numbers that need adding.\nPrices = [12, 8, 5],\n% Add every number in the list.\nTotal = lists:sum(Prices),\n% Display the total amount.\nio:format(\"~p~n\", [Total]).",
+        "output": "25",
+        "caption": "lists:sum in everyday use"
+      },
+      "gotcha": "The function expects a proper list of numbers and raises an error if the list structure is invalid.",
+      "related": [
+        "foldl",
+        "map"
+      ],
+      "keywords": [
+        "sum",
+        "total",
+        "numbers"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/lists.html#sum/1"
+    },
+    {
+      "id": "map-get",
+      "name": "maps:get",
+      "signature": "maps:get(Key, Map) -> value()",
+      "module": "maps",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Returns the value stored under a key in a map and raises an error when the key is missing.",
+      "params": [
+        {
+          "name": "Key",
+          "type": "term()",
+          "description": "The key to look up in the map."
+        },
+        {
+          "name": "Map",
+          "type": "map()",
+          "description": "The map containing the requested key and value."
+        }
+      ],
+      "returns": "value()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create a map that stores one answer.\nData = #{answer => 42},\n% Look up the answer using its key.\nValue = maps:get(answer, Data),\n% Display the stored value.\nio:format(\"~p~n\", [Value]).",
+        "output": "42",
+        "caption": "maps:get in everyday use"
+      },
+      "gotcha": "maps:get crashes when the key is absent; use maps:find or maps:get with a default for uncertain keys.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "map",
+        "lookup",
+        "key"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/maps.html#get/2"
+    },
+    {
+      "id": "file-read",
+      "name": "file:read_file",
+      "signature": "file:read_file(Filename) -> {ok, binary()} | {error, posix()}",
+      "module": "file",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads a complete file as a binary and returns a success tuple or a detailed error tuple.",
+      "params": [
+        {
+          "name": "Filename",
+          "type": "file:name_all()",
+          "description": "The path of the file to read."
+        }
+      ],
+      "returns": "{ok, binary()} | {error, posix()}",
+      "example": {
+        "lang": "erlang",
+        "code": "% Write a small local file to read.\n_ = file:write_file(\"notes.txt\", <<\"saved\">>),\n% Read the entire file into a binary value.\nResult = file:read_file(\"notes.txt\"),\n% Display the success or error result.\nio:format(\"~p~n\", [Result]).",
+        "output": "{ok,<<\"saved\">>}",
+        "caption": "file:read_file in everyday use"
+      },
+      "gotcha": "The returned data is a binary rather than an Erlang string, so decode it first when text operations are needed.",
+      "related": [
+        "file-write",
+        "map-get"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "binary"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/file.html#read_file/1"
+    },
+    {
+      "id": "file-write",
+      "name": "file:write_file",
+      "signature": "file:write_file(Filename, Data) -> ok | {error, posix()}",
+      "module": "file",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Writes binary data to a file and returns either the atom ok or an error tuple.",
+      "params": [
+        {
+          "name": "Filename",
+          "type": "file:name_all()",
+          "description": "The path of the file to write."
+        },
+        {
+          "name": "Data",
+          "type": "binary() | iodata()",
+          "description": "The file contents to store."
+        }
+      ],
+      "returns": "ok | {error, posix()}",
+      "example": {
+        "lang": "erlang",
+        "code": "% Create the text that should be saved.\nContents = <<\"saved\">>,\n% Write the binary contents to a local file.\nResult = file:write_file(\"notes.txt\", Contents),\n% Display whether the write succeeded.\nio:format(\"~p~n\", [Result]).",
+        "output": "ok",
+        "caption": "file:write_file in everyday use"
+      },
+      "gotcha": "Writing replaces the file contents, and the parent directory must exist for the operation to succeed.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "file",
+        "write",
+        "save"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/file.html#write_file/2"
+    },
+    {
+      "id": "spawn",
+      "name": "erlang:spawn",
+      "signature": "erlang:spawn(Fun) -> pid()",
+      "module": "erlang",
+      "category": "async",
+      "level": "advanced",
+      "summary": "Starts a function in a separate lightweight process and immediately returns its process identifier.",
+      "params": [
+        {
+          "name": "Fun",
+          "type": "fun()",
+          "description": "The zero-argument function to run in the new process."
+        }
+      ],
+      "returns": "pid()",
+      "example": {
+        "lang": "erlang",
+        "code": "% Start a function in a separate lightweight process.\nPid = spawn(fun() -> io:format(\"Task started~n\") end),\n% Check that the result identifies a process.\nio:format(\"~p~n\", [is_pid(Pid)]).",
+        "output": "Task started\ntrue",
+        "caption": "erlang:spawn in everyday use"
+      },
+      "gotcha": "A spawned process is not linked to its caller and its result is not returned automatically, so messages are used for communication.",
+      "related": [
+        "format"
+      ],
+      "keywords": [
+        "spawn",
+        "process",
+        "async"
+      ],
+      "docUrl": "https://www.erlang.org/doc/apps/stdlib/erlang.html#spawn/1"
+    }
+  ]
+}

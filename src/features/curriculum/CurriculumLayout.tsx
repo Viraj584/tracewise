@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ProjectIdea, Resource, Stage, VisualId } from '@/content/schema'
 import { Instrument } from './Instrument'
@@ -40,21 +41,46 @@ export function CurriculumLayout({
   const media = mediaFor(scope).length
   const guide = useGuide(scope)
   const docsUrl = resources.find((r) => r.kind === 'docs' && r.url)?.url
+  const location = useLocation()
+  const validTabIds = useMemo(() => {
+    const ids = new Set(['curriculum', 'projects'])
+    if (guide) ids.add('path')
+    if (media > 0) ids.add('media')
+    if (resources.length > 0) ids.add('resources')
+    for (const t of extraTabs) ids.add(t.id)
+    return ids
+  }, [extraTabs, guide, media, resources.length])
+
+  const requestedTab = useMemo(() => {
+    const qTab = new URLSearchParams(location.search).get('tab')
+    if (qTab && validTabIds.has(qTab)) return qTab
+    if (location.hash.startsWith('#fn-') && validTabIds.has('functions')) return 'functions'
+    return null
+  }, [location.hash, location.search, validTabIds])
+
+  const requestKey = `${location.search}${location.hash}`
   // Panels mount the first time their tab is opened and then stay mounted (hidden), so switching back is free.
-  const [tab, setTab] = useState('curriculum')
-  const [opened, setOpened] = useState(() => new Set(['curriculum']))
+  const [userPick, setUserPick] = useState<{ key: string; value: string } | null>(null)
+  const tab = (userPick?.key === requestKey ? userPick.value : null) ?? requestedTab ?? 'curriculum'
+  const [opened, setOpened] = useState(() => new Set(['curriculum', ...(requestedTab ? [requestedTab] : [])]))
   const [activeStage, setActiveStage] = useState(0)
-  const onTab = useCallback((v: string) => {
-    setTab(v)
-    setOpened((o) => (o.has(v) ? o : new Set(o).add(v)))
-  }, [])
-  const jumpToStage = useCallback((stageIdx: number) => {
-    setTab('curriculum')
-    setOpened((o) => (o.has('curriculum') ? o : new Set(o).add('curriculum')))
-    requestAnimationFrame(() => {
-      document.getElementById(`stage-${stageIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-  }, [])
+  const onTab = useCallback(
+    (v: string) => {
+      setUserPick({ key: requestKey, value: v })
+      setOpened((o) => (o.has(v) ? o : new Set(o).add(v)))
+    },
+    [requestKey],
+  )
+  const jumpToStage = useCallback(
+    (stageIdx: number) => {
+      setUserPick({ key: requestKey, value: 'curriculum' })
+      setOpened((o) => (o.has('curriculum') ? o : new Set(o).add('curriculum')))
+      requestAnimationFrame(() => {
+        document.getElementById(`stage-${stageIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    },
+    [requestKey],
+  )
   // Follow the stage the reader is actually in, so the animation explains the current topic.
   useEffect(() => {
     if (tab !== 'curriculum' || typeof IntersectionObserver === 'undefined') return
@@ -76,7 +102,7 @@ export function CurriculumLayout({
   }, [tab, stages.length])
   const activeVisual = stages[activeStage] ? visualForStage(visual, stages[activeStage]) : visual
   const activeTitle = visualTitle ?? (stages[activeStage] ? `Stage ${activeStage + 1} · ${stages[activeStage].title}` : undefined)
-  const keep = (v: string) => (opened.has(v) ? ({ forceMount: true } as const) : {})
+  const keep = (v: string) => (opened.has(v) || tab === v ? ({ forceMount: true } as const) : {})
   const ctx = useMemo(() => ({ scope, name, docsUrl, guide, resources }), [scope, name, docsUrl, guide, resources])
   // Stable panel elements: switching tabs re-renders only the tab bar, not every mounted panel.
   const panels = useMemo(

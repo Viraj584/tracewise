@@ -1,0 +1,652 @@
+{
+  "langId": "julia",
+  "langName": "Julia",
+  "shikiLang": "julia",
+  "officialDocsName": "Julia Base Documentation",
+  "officialDocsUrl": "https://docs.julialang.org/en/v1/base/base/",
+  "beginnerNote": "Julia uses # for comments. Functions return their last expression, and a trailing ! in a name such as push! signals that the function changes its first argument.",
+  "walkthrough": {
+    "title": "Calculate an average score",
+    "subtitle": "Store scores in a vector, calculate their mean, round the result, and print it.",
+    "code": "# Load mean from Julia's Statistics standard library.\nusing Statistics\n# Store three scores in a vector.\nscores = [72, 84, 90]\n# Calculate the mean of all scores.\naverage = mean(scores)\n# Round the result to the nearest integer.\nrounded = round(Int, average)\n# Print a label followed by the rounded average.\nprintln(\"Average score: \", rounded)",
+    "output": "Average score: 82",
+    "fnIds": [
+      "mean",
+      "round",
+      "println"
+    ]
+  },
+  "functions": [
+    {
+      "id": "println",
+      "name": "println",
+      "signature": "println(xs...)",
+      "module": "Base",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints one or more values to standard output and finishes the line with a newline character.",
+      "params": [
+        {
+          "name": "xs",
+          "type": "Any",
+          "description": "The values to print, converted with their standard text representation."
+        }
+      ],
+      "returns": "nothing",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a message to display.\nmessage = \"Hello, Tracewise!\"\n# Print the message followed by a newline.\nprintln(message)",
+        "output": "Hello, Tracewise!",
+        "caption": "Print a message"
+      },
+      "gotcha": "println accepts several arguments and inserts no spaces between them, so include any required punctuation in the strings yourself.",
+      "related": [
+        "readline"
+      ],
+      "keywords": [
+        "println",
+        "print",
+        "output"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.println"
+    },
+    {
+      "id": "readline",
+      "name": "readline",
+      "signature": "readline([io::IO = stdin])",
+      "module": "Base",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from an input stream and returns it as a string with its trailing newline removed.",
+      "params": [
+        {
+          "name": "io",
+          "type": "IO",
+          "description": "The input stream to read; standard input is used by default.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "julia",
+        "code": "# Display a prompt without advancing to the next line.\nprint(\"Name: \")\n# Read the text entered by the user.\nname = readline()\n# Print a greeting containing that name.\nprintln(\"Hello, \", name, \"!\")",
+        "output": "Name: Ada\nHello, Ada!",
+        "caption": "Read a name from the terminal"
+      },
+      "gotcha": "readline removes the line ending but keeps other text exactly as entered; convert it explicitly when a numeric value is required.",
+      "related": [
+        "println",
+        "strip"
+      ],
+      "keywords": [
+        "readline",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.readline"
+    },
+    {
+      "id": "strip",
+      "name": "strip",
+      "signature": "strip([s::AbstractString]; chars=nothing)",
+      "module": "Base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with leading and trailing whitespace removed while preserving the text inside it.",
+      "params": [
+        {
+          "name": "s",
+          "type": "AbstractString",
+          "description": "The string to clean."
+        },
+        {
+          "name": "chars",
+          "type": "Union{Nothing, AbstractString}",
+          "description": "Characters to remove instead of the default whitespace set.",
+          "optional": true
+        }
+      ],
+      "returns": "SubString",
+      "example": {
+        "lang": "julia",
+        "code": "# Create text with unwanted spaces at both ends.\ntext = \"  hello  \"\n# Remove whitespace from the two edges.\nclean = strip(text)\n# Display brackets to make the cleanup visible.\nprintln(\"[\", clean, \"]\")",
+        "output": "[hello]",
+        "caption": "Clean the edges of text"
+      },
+      "gotcha": "strip removes edge whitespace only; it does not collapse repeated spaces within the string.",
+      "related": [
+        "split",
+        "join"
+      ],
+      "keywords": [
+        "strip",
+        "trim",
+        "whitespace"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.strip"
+    },
+    {
+      "id": "uppercase",
+      "name": "uppercase",
+      "signature": "uppercase(s::AbstractString)",
+      "module": "Base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string with every lowercase Unicode letter converted to its uppercase form.",
+      "params": [
+        {
+          "name": "s",
+          "type": "AbstractString",
+          "description": "The string to convert."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a lowercase product label.\nlabel = \"tracewise\"\n# Convert the label to uppercase.\nupper_label = uppercase(label)\n# Display the converted label.\nprintln(upper_label)",
+        "output": "TRACEWISE",
+        "caption": "Convert text to uppercase"
+      },
+      "gotcha": "Unicode capitalization rules can expand some characters, so the result is not guaranteed to have the same character count as the input.",
+      "related": [
+        "strip",
+        "split"
+      ],
+      "keywords": [
+        "uppercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.uppercase"
+    },
+    {
+      "id": "split",
+      "name": "split",
+      "signature": "split(str::AbstractString, dlm; limit=0, keepempty=false)",
+      "module": "Base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string around a delimiter and returns a vector of the resulting string pieces.",
+      "params": [
+        {
+          "name": "str",
+          "type": "AbstractString",
+          "description": "The string to split."
+        },
+        {
+          "name": "dlm",
+          "type": "Union{AbstractString, Char, Regex}",
+          "description": "The delimiter or pattern between pieces."
+        },
+        {
+          "name": "keepempty",
+          "type": "Bool",
+          "description": "Whether empty pieces should remain in the result.",
+          "optional": true
+        }
+      ],
+      "returns": "Vector{SubString{String}}",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a comma-separated list of colors.\ntext = \"red,green,blue\"\n# Split the text at every comma.\ncolors = split(text, \",\")\n# Count the resulting pieces.\nprintln(length(colors))",
+        "output": "3",
+        "caption": "Split a list into pieces"
+      },
+      "gotcha": "Empty fields are discarded by default; pass keepempty = true when their positions must be preserved.",
+      "related": [
+        "join",
+        "strip"
+      ],
+      "keywords": [
+        "split",
+        "delimiter",
+        "vector"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.split"
+    },
+    {
+      "id": "join",
+      "name": "join",
+      "signature": "join(io::IO, iterator, delim=\"\")",
+      "module": "Base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Concatenates the printable values in an iterable with a delimiter between neighboring items.",
+      "params": [
+        {
+          "name": "iterator",
+          "type": "Any",
+          "description": "The values to combine."
+        },
+        {
+          "name": "delim",
+          "type": "AbstractString",
+          "description": "The text placed between values; it is empty by default."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "julia",
+        "code": "# Create three words to combine.\nwords = [\"learn\", \"build\", \"ship\"]\n# Join the words with a comma and a space.\ntext = join(words, \", \")\n# Display the combined text.\nprintln(text)",
+        "output": "learn, build, ship",
+        "caption": "Combine a vector into text"
+      },
+      "gotcha": "The default delimiter is empty, so values are joined directly together unless a separator is supplied.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "string"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.join"
+    },
+    {
+      "id": "length",
+      "name": "length",
+      "signature": "length(a)",
+      "module": "Base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a collection, sequence, string, or other object with a defined length.",
+      "params": [
+        {
+          "name": "a",
+          "type": "Any",
+          "description": "The object whose length should be measured."
+        }
+      ],
+      "returns": "Int",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a vector with three observations.\nvalues = [3, 5, 7]\n# Measure the number of elements.\ncount = length(values)\n# Display the measured count.\nprintln(count)",
+        "output": "3",
+        "caption": "Count vector elements"
+      },
+      "gotcha": "length counts collection elements rather than bytes; use ncodeunits when encoded byte size matters.",
+      "related": [
+        "push",
+        "map"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "collection"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.length"
+    },
+    {
+      "id": "push",
+      "name": "push!",
+      "signature": "push!(collection, items...)",
+      "module": "Base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds one or more items to the end of a mutable collection and returns that same collection.",
+      "params": [
+        {
+          "name": "collection",
+          "type": "AbstractVector",
+          "description": "The mutable collection to change."
+        },
+        {
+          "name": "items",
+          "type": "Any",
+          "description": "One or more values to append."
+        }
+      ],
+      "returns": "Vector",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a list containing one task.\ntasks = [\"read\"]\n# Append a second task to the same list.\npush!(tasks, \"write\")\n# Display the updated task count.\nprintln(length(tasks))",
+        "output": "2",
+        "caption": "Append a value to a vector"
+      },
+      "gotcha": "The trailing ! marks an in-place mutation; immutable collections do not provide push! because they cannot be changed.",
+      "related": [
+        "length",
+        "map"
+      ],
+      "keywords": [
+        "push",
+        "append",
+        "vector"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.push!"
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "signature": "map(f, collection)",
+      "module": "Base",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every element of a collection and returns a collection containing the transformed values.",
+      "params": [
+        {
+          "name": "f",
+          "type": "Function",
+          "description": "The function applied to each element."
+        },
+        {
+          "name": "collection",
+          "type": "Any",
+          "description": "The values to transform."
+        }
+      ],
+      "returns": "Vector",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a vector of three numbers.\nnumbers = [1, 2, 3]\n# Square every element with an anonymous function.\nsquares = map(x -> x^2, numbers)\n# Display the transformed values.\nprintln(join(squares, \", \"))",
+        "output": "1, 4, 9",
+        "caption": "Transform every element with map"
+      },
+      "gotcha": "map returns a new collection and does not modify the input; use a broadcast or an in-place function when mutation is intended.",
+      "related": [
+        "filter",
+        "push"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "collection"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.map"
+    },
+    {
+      "id": "filter",
+      "name": "filter",
+      "signature": "filter(f, collection)",
+      "module": "Base",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps only the elements of a collection for which a predicate function returns true.",
+      "params": [
+        {
+          "name": "f",
+          "type": "Function",
+          "description": "The predicate tested for each element."
+        },
+        {
+          "name": "collection",
+          "type": "Any",
+          "description": "The values to test and collect."
+        }
+      ],
+      "returns": "Vector",
+      "example": {
+        "lang": "julia",
+        "code": "# Create the integers one through six.\nnumbers = 1:6\n# Keep only the even values.\nevens = filter(iseven, numbers)\n# Display the matching values.\nprintln(join(evens, \", \"))",
+        "output": "2, 4, 6",
+        "caption": "Keep values that pass a test"
+      },
+      "gotcha": "The predicate must return a Bool; a numeric or other non-Boolean result causes an error.",
+      "related": [
+        "map",
+        "sort"
+      ],
+      "keywords": [
+        "filter",
+        "select",
+        "predicate"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.filter"
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "signature": "sort(v; alg=MergeSort, lt=isless, by=identity, rev=false)",
+      "module": "Base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a new collection whose elements are arranged according to the chosen ordering rule.",
+      "params": [
+        {
+          "name": "v",
+          "type": "Any",
+          "description": "The collection to sort."
+        },
+        {
+          "name": "by",
+          "type": "Function",
+          "description": "The function applied to each element to obtain its sorting key.",
+          "optional": true
+        },
+        {
+          "name": "rev",
+          "type": "Bool",
+          "description": "Whether to reverse the resulting order.",
+          "optional": true
+        }
+      ],
+      "returns": "Vector",
+      "example": {
+        "lang": "julia",
+        "code": "# Create three values in an unsorted order.\nvalues = [3, 1, 2]\n# Sort the values from smallest to largest.\nordered_values = sort(values)\n# Display the sorted values.\nprintln(join(ordered_values, \", \"))",
+        "output": "1, 2, 3",
+        "caption": "Sort numeric values"
+      },
+      "gotcha": "sort returns a new collection and leaves the original unchanged; custom key functions should preserve a consistent ordering.",
+      "related": [
+        "filter",
+        "map"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "vector"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.sort"
+    },
+    {
+      "id": "sum",
+      "name": "sum",
+      "signature": "sum(f, itr; init)",
+      "module": "Base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds the numeric values in a collection and returns the total, with an optional initial value.",
+      "params": [
+        {
+          "name": "itr",
+          "type": "Any",
+          "description": "The collection whose numeric values should be added."
+        },
+        {
+          "name": "init",
+          "type": "Number",
+          "description": "The starting total used for the reduction.",
+          "optional": true
+        }
+      ],
+      "returns": "Number",
+      "example": {
+        "lang": "julia",
+        "code": "# Create three values to add.\nvalues = [10, 20, 30]\n# Calculate their total.\ntotal = sum(values)\n# Display the result.\nprintln(total)",
+        "output": "60",
+        "caption": "Add numeric values"
+      },
+      "gotcha": "An empty collection sums to zero, so a zero result can mean either a legitimate total or no input data.",
+      "related": [
+        "mean",
+        "length"
+      ],
+      "keywords": [
+        "sum",
+        "total",
+        "numeric"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.sum"
+    },
+    {
+      "id": "mean",
+      "name": "mean",
+      "signature": "mean(A; dims=:, skipmissing=false)",
+      "module": "Statistics",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Calculates the arithmetic mean of a collection or array of numeric values in the Statistics standard library.",
+      "params": [
+        {
+          "name": "A",
+          "type": "Union{AbstractArray, Number}",
+          "description": "The numeric values to average."
+        },
+        {
+          "name": "dims",
+          "type": "Int|Tuple",
+          "description": "The dimensions along which to compute means.",
+          "optional": true
+        }
+      ],
+      "returns": "Float64",
+      "example": {
+        "lang": "julia",
+        "code": "# Load mean from the Statistics standard library.\nusing Statistics\n# Create three scores whose mean is 82.\nscores = [72, 84, 90]\n# Calculate their arithmetic mean.\naverage = mean(scores)\n# Display the result.\nprintln(average)",
+        "output": "82.0",
+        "caption": "Calculate an average"
+      },
+      "gotcha": "mean is not part of Base alone; load Statistics with using Statistics before calling it.",
+      "related": [
+        "sum",
+        "round"
+      ],
+      "keywords": [
+        "mean",
+        "average",
+        "statistics"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/stdlib/Statistics/#Statistics.mean"
+    },
+    {
+      "id": "round",
+      "name": "round",
+      "signature": "round([T,] x, r::RoundingMode=RoundNearest; digits=0)",
+      "module": "Base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds a number to the requested number of decimal places or to a selected integer type.",
+      "params": [
+        {
+          "name": "T",
+          "type": "Type",
+          "description": "The integer type used for the rounded result."
+        },
+        {
+          "name": "x",
+          "type": "Real",
+          "description": "The number to round."
+        },
+        {
+          "name": "digits",
+          "type": "Integer",
+          "description": "The number of decimal places to retain.",
+          "optional": true
+        }
+      ],
+      "returns": "Number",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a decimal value to round.\nvalue = 3.6\n# Round it to the nearest integer.\nrounded = round(Int, value)\n# Display the integer result.\nprintln(rounded)",
+        "output": "4",
+        "caption": "Round a number"
+      },
+      "gotcha": "round(Int, x) selects the result type as well as rounding it; round(x) keeps the numeric type and rounds to an integer value.",
+      "related": [
+        "mean",
+        "sum"
+      ],
+      "keywords": [
+        "round",
+        "integer",
+        "number"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.round"
+    },
+    {
+      "id": "ifelse",
+      "name": "ifelse",
+      "signature": "ifelse(condition, x, y)",
+      "module": "Base",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses between two values according to a Boolean condition, and broadcasts over array inputs when called with a dot.",
+      "params": [
+        {
+          "name": "condition",
+          "type": "Bool",
+          "description": "The condition that selects between the two values."
+        },
+        {
+          "name": "x",
+          "type": "Any",
+          "description": "The value used when the condition is true."
+        },
+        {
+          "name": "y",
+          "type": "Any",
+          "description": "The value used when the condition is false."
+        }
+      ],
+      "returns": "Any",
+      "example": {
+        "lang": "julia",
+        "code": "# Create three scores to classify.\nscores = [72, 84, 90]\n# Broadcast the condition and choose a label for each score.\nlabels = ifelse.(scores .>= 85, \"high\", \"needs review\")\n# Display the three labels.\nprintln(join(labels, \" | \"))",
+        "output": "needs review | needs review | high",
+        "caption": "Classify values with ifelse"
+      },
+      "gotcha": "The scalar form expects one Bool; use the dotted broadcast form to apply the choice across a vector of conditions.",
+      "related": [
+        "map",
+        "filter"
+      ],
+      "keywords": [
+        "ifelse",
+        "condition",
+        "broadcast"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.ifelse"
+    },
+    {
+      "id": "readlines",
+      "name": "readlines",
+      "signature": "readlines(filename::AbstractString; keep=false)",
+      "module": "Base",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads every line from a text file and returns the lines as a vector of strings.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "AbstractString",
+          "description": "The path of the file to read."
+        },
+        {
+          "name": "keep",
+          "type": "Bool",
+          "description": "Whether line-ending characters should remain in the returned strings.",
+          "optional": true
+        }
+      ],
+      "returns": "Vector{String}",
+      "example": {
+        "lang": "julia",
+        "code": "# Create a temporary file with two lines of text.\npath = tempname()\nwrite(path, \"alpha\\nbeta\\n\")\n# Read every line from the file.\nlines = readlines(path)\n# Remove the temporary file and display the line count.\nrm(path)\nprintln(length(lines))",
+        "output": "2",
+        "caption": "Read every line from a text file"
+      },
+      "gotcha": "readlines loads the whole file into memory; use eachline with an open do block for very large files.",
+      "related": [
+        "println",
+        "readline"
+      ],
+      "keywords": [
+        "readlines",
+        "file",
+        "read"
+      ],
+      "docUrl": "https://docs.julialang.org/en/v1/base/base/#Base.readlines"
+    }
+  ]
+}

@@ -128,6 +128,13 @@ export function resolveProgressKey(k: string): { label: string; category: string
   if (parts[0] === 'coa' && parts.length >= 3) {
     return { category: 'COA', label: clean(parts.slice(2).join(':')), href: `/coa/${parts[1]}/${parts.slice(2).join(':')}` }
   }
+  if (parts[0] === 'fn' && parts.length >= 3) {
+    return {
+      category: `${clean(parts[1])} function`,
+      label: clean(parts.slice(2).join(':')),
+      href: `/functions/${parts[1]}#fn-${parts.slice(2).join(':')}`,
+    }
+  }
   if (parts[0] === 'algo' && parts.length >= 2) {
     return { category: 'Algorithm', label: clean(parts[1]), href: `/dsa/algorithms/${parts[1]}` }
   }

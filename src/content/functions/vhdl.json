@@ -1,0 +1,310 @@
+{
+  "langId": "vhdl",
+  "langName": "VHDL",
+  "shikiLang": "vhdl",
+  "officialDocsName": "GHDL User Guide",
+  "officialDocsUrl": "https://ghdl.github.io/ghdl/using/Index.html",
+  "beginnerNote": "VHDL is a strongly typed hardware description language where every signal, type, and conversion is explicit. It separates a module's interface (entity) from its implementation (architecture) and catches width and sign bugs at compile time. Save examples as .vhd files and simulate them with GHDL using --std=08.",
+  "walkthrough": {
+    "title": "Your first VHDL entity and testbench",
+    "subtitle": "Declare a blinker entity, implement it in an architecture, and verify the output in simulation.",
+    "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\n-- Declare the external pins of a simple module\nentity blinker is\n  port (clk : in  std_logic;\n        led : out std_logic);\nend entity blinker;\n\n-- Provide the circuit implementation inside an architecture\narchitecture rtl of blinker is\nbegin\n  -- Toggle led on every rising clock edge\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      led <= not led;\n    end if;\n  end process;\nend architecture rtl;\n\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity tb_blinker is\nend entity tb_blinker;\n\narchitecture sim of tb_blinker is\n  signal clk : std_logic := '0';\n  signal led : std_logic;\nbegin\n  -- Instantiate the device under test\n  dut: entity work.blinker(rtl)\n    port map (clk => clk, led => led);\n  -- Generate a finite six-cycle clock\n  clk_gen: process\n  begin\n    for i in 1 to 6 loop\n      clk <= '0'; wait for 5 ns;\n      clk <= '1'; wait for 5 ns;\n    end loop;\n    wait;\n  end process;\n  -- Wait for a few edges then show led state\n  tb: process\n  begin\n    wait for 26 ns;\n    report \"led = \" & std_logic'image(led);\n    wait;\n  end process;\nend architecture sim;",
+    "output": "led = 1",
+    "fnIds": [
+      "entity",
+      "architecture",
+      "signal",
+      "process",
+      "rising-edge",
+      "report",
+      "wait"
+    ]
+  },
+  "functions": [
+    {
+      "id": "entity",
+      "name": "entity ... is ... end entity",
+      "signature": "entity name is port (...); end entity name;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Declares the external pins and interface of a VHDL module, separating it from its internal implementation.",
+      "returns": "An entity interface with named ports that architectures can implement.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\n-- Declare the external pins of a simple module\nentity hello is\nend entity hello;\n\narchitecture sim of hello is\nbegin\n  process\n  begin\n    report \"Hello from VHDL!\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "Hello from VHDL!"
+      },
+      "related": [
+        "architecture",
+        "signal"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "architecture",
+      "name": "architecture ... is ... begin ... end architecture",
+      "signature": "architecture name of entity is begin ... end architecture name;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Provides the circuit implementation inside an architecture body matched to a previously declared entity.",
+      "returns": "A circuit implementation bound to an entity, describing its internal behavior.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity arch_demo is\nend entity arch_demo;\n\n-- Provide the circuit implementation inside an architecture\narchitecture rtl of arch_demo is\nbegin\n  process\n  begin\n    report \"Architecture body running\";\n    wait;\n  end process;\nend architecture rtl;",
+        "output": "Architecture body running"
+      },
+      "related": [
+        "entity",
+        "process"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "signal",
+      "name": "signal",
+      "signature": "signal name : std_logic := '0';",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Declares a signal whose updates are scheduled for the next delta cycle, matching real hardware wires.",
+      "returns": "A scheduled signal whose new value takes effect after the current delta cycle.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity signal_demo is\nend entity signal_demo;\n\narchitecture rtl of signal_demo is\n  -- Declare a signal that holds a logic value across the architecture\n  signal led : std_logic := '0';\nbegin\n  process\n  begin\n    -- Drive the signal to a known value\n    led <= '1';\n    report \"led = \" & std_logic'image(led);\n    wait;\n  end process;\nend architecture rtl;",
+        "output": "led = 1"
+      },
+      "related": [
+        "entity",
+        "process"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "process",
+      "name": "process",
+      "signature": "process (sensitivity) begin ... end process;",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Groups sequential statements that run when the process is activated or its sensitivity list changes.",
+      "returns": "A sequential statement block that executes when activated or on sensitivity events.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity process_demo is\nend entity process_demo;\n\narchitecture rtl of process_demo is\nbegin\n  -- A process runs its statements sequentially when activated\n  process\n  begin\n    report \"Inside the process\";\n    wait;\n  end process;\nend architecture rtl;",
+        "output": "Inside the process"
+      },
+      "related": [
+        "rising-edge",
+        "signal"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "rising-edge",
+      "name": "rising_edge",
+      "signature": "rising_edge(clk)",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Detects a 0-to-1 transition on the clock so flip-flops update only at the correct sampling moment.",
+      "returns": "A boolean that is true on the clock's rising edge and false otherwise.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity rising_edge_demo is\nend entity rising_edge_demo;\n\narchitecture sim of rising_edge_demo is\n  signal clk : std_logic := '0';\n  signal q   : std_logic := '0';\nbegin\n  -- Update q on every rising edge of clk\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      q <= not q;\n    end if;\n  end process;\n  clk <= not clk after 5 ns;\n  process\n  begin\n    wait for 26 ns;\n    report \"q = \" & std_logic'image(q);\n    wait;\n  end process;\nend architecture sim;",
+        "output": "q = 1"
+      },
+      "related": [
+        "process",
+        "if-else"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "if-else",
+      "name": "if ... then ... else ... end if",
+      "signature": "if condition then ... else ... end if;",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses between two branches based on a boolean condition inside a sequential process.",
+      "returns": "The branch whose statements execute based on the boolean condition.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity if_else_demo is\nend entity if_else_demo;\n\narchitecture sim of if_else_demo is\n  signal result : std_logic := '0';\nbegin\n  process\n  begin\n    -- Choose the output based on a condition\n    if 1 = 1 then\n      result <= '1';\n    else\n      result <= '0';\n    end if;\n    report \"result = \" & std_logic'image(result);\n    wait;\n  end process;\nend architecture sim;",
+        "output": "result = 1"
+      },
+      "related": [
+        "case",
+        "process"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "case",
+      "name": "case ... is ... when ... end case",
+      "signature": "case expr is when value => ... when others => ... end case;",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Selects one branch to execute based on the value of a discrete expression, such as a select vector.",
+      "returns": "The branch matching the case expression's value, or the others branch.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity case_demo is\nend entity case_demo;\n\narchitecture sim of case_demo is\n  signal sel : std_logic_vector(1 downto 0) := \"10\";\nbegin\n  process (sel)\n  begin\n    -- Route a value based on the two-bit select signal\n    case sel is\n      when \"00\"  => report \"Route zero\";\n      when \"01\"  => report \"Route one\";\n      when \"10\"  => report \"Route two\";\n      when others => report \"Route default\";\n    end case;\n    wait;\n  end process;\nend architecture sim;",
+        "output": "Route two"
+      },
+      "related": [
+        "if-else",
+        "process"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "report",
+      "name": "report",
+      "signature": "report \"message\";",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a message to the simulator console during a VHDL simulation run.",
+      "returns": "No return value; writes a message to the simulator console.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity report_demo is\nend entity report_demo;\n\narchitecture sim of report_demo is\nbegin\n  process\n  begin\n    -- Print a message to the simulator console\n    report \"Hello from VHDL!\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "Hello from VHDL!"
+      },
+      "related": [
+        "assert",
+        "process"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "wait",
+      "name": "wait",
+      "signature": "wait for time;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Pauses a process for a set time or until a condition becomes true.",
+      "returns": "No return value; suspends the process until its condition is met.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity wait_demo is\nend entity wait_demo;\n\narchitecture sim of wait_demo is\nbegin\n  process\n  begin\n    -- Pause simulation for 10 nanoseconds\n    wait for 10 ns;\n    report \"Wait complete\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "Wait complete"
+      },
+      "related": [
+        "process",
+        "report"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "library-use",
+      "name": "library ... use ... all;",
+      "signature": "library ieee;\nuse ieee.std_logic_1164.all;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Loads an IEEE library such as std_logic_1164 so its types and operations become available.",
+      "returns": "No return value; makes the library's types and subprograms visible.",
+      "example": {
+        "lang": "vhdl",
+        "code": "-- Load the IEEE standard logic library for 9-value std_logic\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity library_use_demo is\nend entity library_use_demo;\n\narchitecture sim of library_use_demo is\nbegin\n  process\n  begin\n    report \"std_logic_1164 library loaded\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "std_logic_1164 library loaded"
+      },
+      "related": [
+        "entity",
+        "std-logic-vector"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "variable",
+      "name": "variable",
+      "signature": "variable name : integer := 0;",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Declares a variable updated immediately inside a process, useful for intermediate calculations.",
+      "returns": "An immediately updated value usable only inside the declaring process.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity variable_demo is\nend entity variable_demo;\n\narchitecture sim of variable_demo is\nbegin\n  process\n    -- Declare a variable updated immediately inside the process\n    variable count : integer := 0;\n  begin\n    count := count + 1;\n    report \"count = \" & integer'image(count);\n    wait;\n  end process;\nend architecture sim;",
+        "output": "count = 1"
+      },
+      "related": [
+        "process",
+        "if-else"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "generic",
+      "name": "generic",
+      "signature": "generic (WIDTH : positive := 8);",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Defines a compile-time constant parameter so a module can be reused at different widths.",
+      "returns": "A constant value substituted throughout the module at elaboration time.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\n-- Parameterize the width of a module with a generic constant\nentity generic_demo #(\n  generic (WIDTH : positive := 8)\n) is\nend entity generic_demo;\n\narchitecture sim of generic_demo is\n  signal value : std_logic_vector(WIDTH - 1 downto 0);\nbegin\n  value <= (others => '1');\n  process\n  begin\n    report \"WIDTH = \" & integer'image(WIDTH);\n    wait;\n  end process;\nend architecture sim;",
+        "output": "WIDTH = 8"
+      },
+      "related": [
+        "entity",
+        "std-logic-vector"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "generate",
+      "name": "generate ... end generate",
+      "signature": "gen_label: for i in range generate ... end generate gen_label;",
+      "category": "control",
+      "level": "advanced",
+      "summary": "Stamps out repeated hardware structures using a loop during elaboration.",
+      "returns": "No return value; elaborates the repeated hardware into the architecture.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity generate_demo is\nend entity generate_demo;\n\narchitecture sim of generate_demo is\n  signal y : std_logic_vector(3 downto 0);\nbegin\n  -- Generate four identical driver assignments in a loop\n  gen_loop: for i in 0 to 3 generate\n    y(i) <= '1';\n  end generate gen_loop;\n  process\n  begin\n    report \"Generate loop created four drivers\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "Generate loop created four drivers"
+      },
+      "related": [
+        "std-logic-vector",
+        "signal"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "assert",
+      "name": "assert",
+      "signature": "assert condition report \"msg\" severity error;",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Checks a boolean condition and reports an error message when it fails.",
+      "returns": "No return value; reports a severity-level message when the condition is false.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity assert_demo is\nend entity assert_demo;\n\narchitecture sim of assert_demo is\nbegin\n  process\n  begin\n    -- Assert that a condition holds, reporting on failure\n    assert 1 = 1 report \"Assertion failed!\" severity error;\n    report \"Assertion passed\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "Assertion passed"
+      },
+      "related": [
+        "report",
+        "process"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    },
+    {
+      "id": "std-logic-vector",
+      "name": "std_logic_vector",
+      "signature": "signal name : std_logic_vector(width - 1 downto 0);",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Declares a vector of std_logic bits to represent a multi-bit bus or data path.",
+      "returns": "A multi-bit vector of std_logic elements indexed from high downto low.",
+      "example": {
+        "lang": "vhdl",
+        "code": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity std_logic_vector_demo is\nend entity std_logic_vector_demo;\n\narchitecture sim of std_logic_vector_demo is\n  -- Declare an 8-bit vector of std_logic bits\n  signal bus : std_logic_vector(7 downto 0);\nbegin\n  bus <= \"10100001\";\n  process\n  begin\n    report \"8-bit vector loaded\";\n    wait;\n  end process;\nend architecture sim;",
+        "output": "8-bit vector loaded"
+      },
+      "related": [
+        "generic",
+        "signal"
+      ],
+      "docUrl": "https://ghdl.github.io/ghdl/using/Index.html"
+    }
+  ]
+}

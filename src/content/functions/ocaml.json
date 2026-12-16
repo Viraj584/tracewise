@@ -1,0 +1,609 @@
+{
+  "langId": "ocaml",
+  "langName": "OCaml",
+  "shikiLang": "ocaml",
+  "officialDocsName": "OCaml Standard Library",
+  "officialDocsUrl": "https://ocaml.org/manual/latest/api/Stdlib.html",
+  "beginnerNote": "OCaml separates values, types, and expressions with clear syntax. Immutable lists use square brackets, and a comment begins and ends with an opening and closing parenthesis.",
+  "walkthrough": {
+    "title": "Count words in a typed sentence",
+    "subtitle": "Read a line, clean its edges, split it into words, and count the result.",
+    "code": "(* Ask the user to type a sentence. *)\nprint_endline \"Sentence:\";\n(* Read one line from standard input. *)\nlet answer = read_line () in\n(* Remove accidental spaces around the complete sentence. *)\nlet clean = String.trim answer in\n(* Split the sentence into separate words. *)\nlet words = String.split_on_char ' ' clean in\n(* Count the words and show the result. *)\nprint_endline (string_of_int (List.length words) ^ \" words\");",
+    "output": "Sentence:\n3 words",
+    "fnIds": [
+      "read-line",
+      "trim",
+      "split-on-char",
+      "length"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print-endline",
+      "name": "print_endline",
+      "signature": "val print_endline : string -> unit",
+      "module": "Stdlib",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a string to standard output and automatically finishes the displayed line with a newline.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The text to display on standard output."
+        }
+      ],
+      "returns": "unit",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create the greeting text to display. *)\nlet message = \"Hello, Tracewise!\" in\n(* Print the message followed by a newline. *)\nprint_endline message;",
+        "output": "Hello, Tracewise!",
+        "caption": "print_endline in everyday use"
+      },
+      "gotcha": "Use print_string when the next output must continue on the same line instead of receiving a newline.",
+      "related": [
+        "read-line"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "newline"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.print_endline.html"
+    },
+    {
+      "id": "read-line",
+      "name": "read_line",
+      "signature": "val read_line : unit -> string",
+      "module": "Stdlib",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one complete line from standard input and returns its text without the newline ending.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Show a prompt before reading the answer. *)\nprint_endline \"Name:\";\n(* Read one line typed by the user. *)\nlet name = read_line () in\n(* Display a greeting that uses the entered name. *)\nprint_endline (\"Hello, \" ^ name ^ \"!\");",
+        "output": "Name:\nHello, Ada!",
+        "caption": "read_line in everyday use"
+      },
+      "gotcha": "read_line raises an exception when standard input reaches its end, so check the input source when automating a program.",
+      "related": [
+        "print-endline",
+        "trim"
+      ],
+      "keywords": [
+        "input",
+        "read",
+        "stdin"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.read_line.html"
+    },
+    {
+      "id": "trim",
+      "name": "String.trim",
+      "signature": "val trim : string -> string",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with whitespace removed from its beginning and end while preserving its middle.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The text whose edge whitespace should be removed."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create text with unwanted spaces around it. *)\nlet text = \"  hello  \" in\n(* Remove whitespace from both edges of the text. *)\nlet clean = String.trim text in\n(* Display the cleaned text. *)\nprint_endline clean;",
+        "output": "hello",
+        "caption": "String.trim in everyday use"
+      },
+      "gotcha": "String.trim removes only spaces, tabs, newlines, and related whitespace at the two ends of the string.",
+      "related": [
+        "read-line",
+        "uppercase-ascii"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.String.html#val-trim"
+    },
+    {
+      "id": "uppercase-ascii",
+      "name": "String.uppercase_ascii",
+      "signature": "val uppercase_ascii : string -> string",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts the ASCII letters in a string to uppercase and returns the changed string.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The text whose ASCII letter case should be changed."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create text with mixed letter case. *)\nlet text = \"Tracewise\" in\n(* Convert all ASCII letters to uppercase. *)\nlet loud = String.uppercase_ascii text in\n(* Display the converted text. *)\nprint_endline loud;",
+        "output": "TRACEWISE",
+        "caption": "String.uppercase_ascii in everyday use"
+      },
+      "gotcha": "This function intentionally handles ASCII only; Unicode-aware case conversion requires another library.",
+      "related": [
+        "trim",
+        "split-on-char"
+      ],
+      "keywords": [
+        "uppercase",
+        "ascii",
+        "case"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.String.html#val-uppercase_ascii"
+    },
+    {
+      "id": "split-on-char",
+      "name": "String.split_on_char",
+      "signature": "val split_on_char : char -> string -> string list",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into a list of pieces at every occurrence of the chosen separator character.",
+      "params": [
+        {
+          "name": "sep",
+          "type": "char",
+          "description": "The character on which the text should be split."
+        },
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The text to split into separate pieces."
+        }
+      ],
+      "returns": "string list",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a comma-separated list of colors. *)\nlet text = \"red,green,blue\" in\n(* Split the text at every comma. *)\nlet colors = String.split_on_char ',' text in\n(* Join the pieces for a compact display. *)\nprint_endline (String.concat \",\" colors);",
+        "output": "red,green,blue",
+        "caption": "String.split_on_char in everyday use"
+      },
+      "gotcha": "Consecutive separators create empty pieces, and a separator at either end can also create an empty piece.",
+      "related": [
+        "trim",
+        "length",
+        "map"
+      ],
+      "keywords": [
+        "split",
+        "separator",
+        "words"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.String.html#val-split_on_char"
+    },
+    {
+      "id": "map",
+      "name": "List.map",
+      "signature": "val map : ('a -> 'b) -> 'a list -> 'b list",
+      "module": "List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every list element and returns a new list of transformed results.",
+      "params": [
+        {
+          "name": "f",
+          "type": "'a -> 'b",
+          "description": "The transformation applied to each list element."
+        },
+        {
+          "name": "l",
+          "type": "'a list",
+          "description": "The list whose elements should be transformed."
+        }
+      ],
+      "returns": "'b list",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a list of prices to transform. *)\nlet prices = [10; 20; 30] in\n(* Double every price and collect the results. *)\nlet totals = List.map (fun price -> price * 2) prices in\n(* Join the numbers for a compact display. *)\nprint_endline (String.concat \";\" (List.map string_of_int totals));",
+        "output": "2;4;6",
+        "caption": "List.map in everyday use"
+      },
+      "gotcha": "OCaml lists are immutable, so List.map builds a new list and never changes the original list.",
+      "related": [
+        "filter",
+        "fold-left",
+        "length"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "list"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-map"
+    },
+    {
+      "id": "filter",
+      "name": "List.filter",
+      "signature": "val filter : ('a -> bool) -> 'a list -> 'a list",
+      "module": "List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns only the list elements that satisfy a predicate while preserving their original order.",
+      "params": [
+        {
+          "name": "f",
+          "type": "'a -> bool",
+          "description": "The test that decides whether each element is kept."
+        },
+        {
+          "name": "l",
+          "type": "'a list",
+          "description": "The list whose elements should be tested."
+        }
+      ],
+      "returns": "'a list",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a list containing even and odd numbers. *)\nlet numbers = [3; 8; 5; 12] in\n(* Keep only values greater than five. *)\nlet large = List.filter (fun number -> number > 5) numbers in\n(* Join the matching numbers for a compact display. *)\nprint_endline (String.concat \";\" (List.map string_of_int large));",
+        "output": "8;12",
+        "caption": "List.filter in everyday use"
+      },
+      "gotcha": "List.filter returns an empty list when the predicate never succeeds and keeps the first matching elements in order.",
+      "related": [
+        "map",
+        "sort",
+        "length"
+      ],
+      "keywords": [
+        "filter",
+        "select",
+        "predicate"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-filter"
+    },
+    {
+      "id": "fold-left",
+      "name": "List.fold_left",
+      "signature": "val fold_left : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a",
+      "module": "List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines list elements from left to right into one final accumulator value.",
+      "params": [
+        {
+          "name": "f",
+          "type": "'a -> 'b -> 'a",
+          "description": "The function that combines the accumulator and current element."
+        },
+        {
+          "name": "init",
+          "type": "'a",
+          "description": "The initial accumulator value."
+        },
+        {
+          "name": "l",
+          "type": "'b list",
+          "description": "The list of values to combine."
+        }
+      ],
+      "returns": "'a",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a list of numbers to add together. *)\nlet numbers = [12; 8; 5] in\n(* Combine each number with the running total. *)\nlet total = List.fold_left (fun sum number -> sum + number) 0 numbers in\n(* Display the final combined total. *)\nprint_endline (string_of_int total);",
+        "output": "25",
+        "caption": "List.fold_left in everyday use"
+      },
+      "gotcha": "The callback receives the accumulator first and the current element second, so their order must match the operation.",
+      "related": [
+        "map",
+        "filter",
+        "length"
+      ],
+      "keywords": [
+        "fold",
+        "reduce",
+        "accumulator"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-fold_left"
+    },
+    {
+      "id": "length",
+      "name": "List.length",
+      "signature": "val length : 'a list -> int",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a list and does not require knowing the element type.",
+      "params": [
+        {
+          "name": "l",
+          "type": "'a list",
+          "description": "The list whose elements should be counted."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a list of four study topics. *)\nlet topics = [\"git\"; \"bash\"; \"sql\"; \"haskell\"] in\n(* Count the elements in the list. *)\nlet count = List.length topics in\n(* Display the measured count. *)\nprint_endline (string_of_int count);",
+        "output": "4",
+        "caption": "List.length in everyday use"
+      },
+      "gotcha": "The standard library traverses the entire list to count it, while a custom length function can keep a count as items are added.",
+      "related": [
+        "split-on-char",
+        "map",
+        "filter"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "size"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-length"
+    },
+    {
+      "id": "sort",
+      "name": "List.sort",
+      "signature": "val sort : ('a -> 'a -> int) -> 'a list -> 'a list",
+      "module": "List",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a list ordered by a comparison function without changing the original list.",
+      "params": [
+        {
+          "name": "cmp",
+          "type": "'a -> 'a -> int",
+          "description": "The comparison that returns a negative, zero, or positive result."
+        },
+        {
+          "name": "l",
+          "type": "'a list",
+          "description": "The list whose elements should be ordered."
+        }
+      ],
+      "returns": "'a list",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create numbers in a mixed order. *)\nlet values = [30; 10; 20] in\n(* Sort the numbers from smallest to largest. *)\nlet sorted = List.sort compare values in\n(* Join the ordered numbers for a compact display. *)\nprint_endline (String.concat \";\" (List.map string_of_int sorted));",
+        "output": "10;20;30",
+        "caption": "List.sort in everyday use"
+      },
+      "gotcha": "The comparison must return a negative number, zero, or a positive number rather than a Boolean result.",
+      "related": [
+        "filter",
+        "rev",
+        "append"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "compare"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-sort"
+    },
+    {
+      "id": "rev",
+      "name": "List.rev",
+      "signature": "val rev : 'a list -> 'a list",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a new list with the same elements arranged in the opposite order.",
+      "params": [
+        {
+          "name": "l",
+          "type": "'a list",
+          "description": "The list whose element order should be reversed."
+        }
+      ],
+      "returns": "'a list",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a list in its original order. *)\nlet numbers = [1; 2; 3] in\n(* Reverse the order of its elements. *)\nlet reversed = List.rev numbers in\n(* Join the reversed numbers for a compact display. *)\nprint_endline (String.concat \";\" (List.map string_of_int reversed));",
+        "output": "3;2;1",
+        "caption": "List.rev in everyday use"
+      },
+      "gotcha": "List.rev returns a new list and leaves the original list unchanged because lists are immutable values.",
+      "related": [
+        "sort",
+        "append",
+        "length"
+      ],
+      "keywords": [
+        "reverse",
+        "order",
+        "list"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-rev"
+    },
+    {
+      "id": "append",
+      "name": "List.append",
+      "signature": "val append : 'a list -> 'a list -> 'a list",
+      "module": "List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Combines two lists into one list and preserves the order of both original lists.",
+      "params": [
+        {
+          "name": "l1",
+          "type": "'a list",
+          "description": "The first list, whose elements appear first in the result."
+        },
+        {
+          "name": "l2",
+          "type": "'a list",
+          "description": "The second list, whose elements appear after the first list."
+        }
+      ],
+      "returns": "'a list",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create two separate lists of numbers. *)\nlet first = [1; 2] in\nlet second = [3; 4] in\n(* Combine both lists into one sequence. *)\nlet combined = List.append first second in\n(* Join the combined numbers for a compact display. *)\nprint_endline (String.concat \";\" (List.map string_of_int combined));",
+        "output": "1;2;3;4",
+        "caption": "List.append in everyday use"
+      },
+      "gotcha": "Appending walks the first list, so repeatedly appending one item at a time can become less efficient than building in the other direction.",
+      "related": [
+        "sort",
+        "rev",
+        "length"
+      ],
+      "keywords": [
+        "append",
+        "combine",
+        "list"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.List.html#val-append"
+    },
+    {
+      "id": "int-of-string",
+      "name": "int_of_string",
+      "signature": "val int_of_string : string -> int",
+      "module": "Stdlib",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts text into an integer and raises Failure when the text is not a valid whole number.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The text to convert into an integer."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create text containing a whole number. *)\nlet text = \"42\" in\n(* Convert the text into an integer value. *)\nlet answer = int_of_string text in\n(* Add one using integer arithmetic. *)\nlet result = answer + 1 in\n(* Display the calculated result. *)\nprint_endline (string_of_int result);",
+        "output": "43",
+        "caption": "int_of_string in everyday use"
+      },
+      "gotcha": "Invalid input raises a Failure exception, so user-controlled text should be validated or parsed safely.",
+      "related": [
+        "read-line",
+        "trim"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.int_of_string.html"
+    },
+    {
+      "id": "hashtbl-find",
+      "name": "Hashtbl.find",
+      "signature": "val find : ('a, 'b) t -> 'a -> 'b",
+      "module": "Hashtbl",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Returns the value stored under a key in a hash table and raises Not_found when it is absent.",
+      "params": [
+        {
+          "name": "tbl",
+          "type": "('a, 'b) Hashtbl.t",
+          "description": "The hash table containing the requested key and value."
+        },
+        {
+          "name": "key",
+          "type": "'a",
+          "description": "The key to look up in the hash table."
+        }
+      ],
+      "returns": "'b",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Create a hash table with room for one entry. *)\nlet data = Hashtbl.create 1 in\n(* Add an answer under a string key. *)\nHashtbl.add data \"answer\" 42;\n(* Look up the answer using its key. *)\nlet value = Hashtbl.find data \"answer\" in\n(* Display the stored value. *)\nprint_endline (string_of_int value);",
+        "output": "42",
+        "caption": "Hashtbl.find in everyday use"
+      },
+      "gotcha": "Hashtbl.find raises Not_found for a missing key; use Hashtbl.find_opt when absence is an expected case.",
+      "related": [
+        "int-of-string"
+      ],
+      "keywords": [
+        "hash",
+        "table",
+        "lookup"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.Hashtbl.html#val-find"
+    },
+    {
+      "id": "open-out",
+      "name": "open_out",
+      "signature": "val open_out : string -> out_channel",
+      "module": "Stdlib",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Opens a file for writing and returns an output channel that must be closed when finished.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The path of the file to open for writing."
+        }
+      ],
+      "returns": "out_channel",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Open a local text file for writing. *)\nlet channel = open_out \"notes.txt\" in\n(* Write a short line into the file. *)\noutput_string channel \"saved\";\n(* Close the file so its contents are safely stored. *)\nclose_out channel;\n(* Confirm that the write finished. *)\nprint_endline \"saved\";",
+        "output": "saved",
+        "caption": "open_out in everyday use"
+      },
+      "gotcha": "Always close the returned channel, and remember that opening a file for writing can replace its previous contents.",
+      "related": [
+        "print-endline"
+      ],
+      "keywords": [
+        "file",
+        "write",
+        "channel"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Stdlib.open_out.html"
+    },
+    {
+      "id": "thread-create",
+      "name": "Thread.create",
+      "signature": "val create : ('a -> unit) -> 'a -> Thread.t",
+      "module": "Threads",
+      "category": "async",
+      "level": "advanced",
+      "summary": "Starts a function in a separate system thread and returns a handle used to manage that thread.",
+      "params": [
+        {
+          "name": "f",
+          "type": "'a -> unit",
+          "description": "The function executed by the new thread."
+        },
+        {
+          "name": "x",
+          "type": "'a",
+          "description": "The single value passed to the thread function."
+        }
+      ],
+      "returns": "Thread.t",
+      "example": {
+        "lang": "ocaml",
+        "code": "(* Start a function in a separate system thread. *)\nlet worker = Thread.create (fun () -> print_endline \"Task started\") () in\n(* Wait for the worker thread to finish its work. *)\nThread.join worker;\n(* Display the final status after the thread completes. *)\nprint_endline \"done\";",
+        "output": "Task started\ndone",
+        "caption": "Thread.create in everyday use"
+      },
+      "gotcha": "Concurrent threads share mutable state and need synchronization, and the threads library must be linked when building the program.",
+      "related": [
+        "open-out"
+      ],
+      "keywords": [
+        "thread",
+        "concurrent",
+        "async"
+      ],
+      "docUrl": "https://ocaml.org/manual/latest/api/Threads.html#val-create"
+    }
+  ]
+}

@@ -31,6 +31,7 @@ const ROUTE_COORDS: readonly { prefix: string; label: string }[] = [
   { prefix: '/dsa/practice', label: 'DSA HUB' },
   { prefix: '/dsa', label: 'DSA' },
   { prefix: '/stacks', label: 'STACK ATLAS' },
+  { prefix: '/functions', label: 'FUNCTION ATLAS' },
   { prefix: '/languages', label: 'LANGUAGES' },
   { prefix: '/coa/lab', label: 'HARDWARE LAB' },
   { prefix: '/coa', label: 'ARCHITECTURE' },
@@ -57,6 +58,7 @@ const CHORD_ROUTES: Record<string, string> = {
   n: '/notes',
   p: '/portfolio',
   d: '/drills',
+  f: '/functions',
 }
 
 function getRouteCoord(pathname: string): string {
@@ -143,6 +145,11 @@ export function Shell() {
               ? `${nice(segs[1])} Roadmap · Tracewise`
               : 'Career Roadmaps · Tracewise',
           '27 interactive engineering roadmaps with prerequisite DAGs, official resources, and step-by-step study pages.',
+        ]
+      if (segs[0] === 'functions')
+        return [
+          segs[1] ? `${nice(segs[1])} Functions · Function Atlas · Tracewise` : '56-Language Function Atlas · Tracewise',
+          'Beginner-friendly plain-English function explanations and commented examples distilled from official docs across all 56 programming languages.',
         ]
       if (segs[0] === 'languages')
         return [

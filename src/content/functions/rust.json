@@ -1,0 +1,743 @@
+{
+  "langId": "rust",
+  "langName": "Rust",
+  "shikiLang": "rust",
+  "officialDocsName": "Rust standard library documentation",
+  "officialDocsUrl": "https://doc.rust-lang.org/std/index.html",
+  "beginnerNote": "Rust guarantees memory safety without a garbage collector through ownership and borrowing, so prefer borrowing over cloning.",
+  "walkthrough": {
+    "title": "Read a number and print it doubled",
+    "subtitle": "Combine reading input, trimming whitespace, and parsing an integer.",
+    "code": "use std::io;\nfn main() {\n    // Ask the person to type a number.\n    print!(\"Number: \");\n    // Read one line from standard input.\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    // Remove whitespace around the input.\n    let text = line.trim();\n    // Convert the text into an integer.\n    let number: i32 = text.parse().unwrap();\n    // Print the number doubled.\n    println!(\"{}\", number * 2);\n}",
+    "output": "Number: 21\n42",
+    "fnIds": [
+      "println-io",
+      "str-trim",
+      "str-parse"
+    ]
+  },
+  "functions": [
+    {
+      "id": "println-io",
+      "name": "println!",
+      "signature": "macro_rules! println",
+      "module": "std",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints formatted text to standard output followed by a newline, making it the usual way to show results.",
+      "params": [
+        {
+          "name": "args",
+          "type": "...",
+          "description": "Format string and values to print."
+        }
+      ],
+      "returns": "()",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Store a whole number in a variable.\n    let score = 42;\n    // Print the score followed by a newline.\n    println!(\"score = {score}\");\n}",
+        "output": "score = 42",
+        "caption": "println! in everyday use"
+      },
+      "gotcha": "println! always appends a newline; use print! when the next output should stay on the same line.",
+      "related": [
+        "format-io",
+        "dbg-macro"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "stdout"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/macro.println.html"
+    },
+    {
+      "id": "format-io",
+      "name": "format!",
+      "signature": "macro_rules! format",
+      "module": "std",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Builds a formatted string from a format string and arguments without printing it.",
+      "params": [
+        {
+          "name": "args",
+          "type": "...",
+          "description": "Format string and values to interpolate."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Store a measurement value.\n    let temperature = 23.5;\n    // Build a formatted string.\n    let message = format!(\"temp = {temperature:.1}\");\n    // Print the formatted string.\n    println!(\"{message}\");\n}",
+        "output": "temp = 23.5",
+        "caption": "format! in everyday use"
+      },
+      "gotcha": "format! returns the result rather than printing it, so you must print or store it yourself.",
+      "related": [
+        "println-io"
+      ],
+      "keywords": [
+        "format",
+        "string",
+        "text"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/macro.format.html"
+    },
+    {
+      "id": "stdin-read-line",
+      "name": "stdin().read_line",
+      "signature": "fn read_line(&mut self, buf: &mut String) -> io::Result<usize>",
+      "module": "std::io::Stdin",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads bytes from standard input into a string until a newline or EOF is reached, including the newline.",
+      "params": [
+        {
+          "name": "buf",
+          "type": "&mut String",
+          "description": "The string that receives the line of text."
+        }
+      ],
+      "returns": "io::Result<usize>",
+      "example": {
+        "lang": "rust",
+        "code": "use std::io;\nfn main() {\n    // Ask the person to type a line.\n    print!(\"Line: \");\n    // Read one line from standard input.\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    // Print the line that was read.\n    println!(\"{line}\");\n}",
+        "output": "Line: hello\nhello",
+        "caption": "stdin().read_line in everyday use"
+      },
+      "gotcha": "read_line appends to the string and keeps the newline, so callers often trim it with str::trim.",
+      "related": [
+        "str-trim",
+        "println-io"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "line",
+        "stdin"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/io/struct.Stdin.html#method.read_line"
+    },
+    {
+      "id": "str-trim",
+      "name": "str::trim",
+      "signature": "pub fn trim(&self) -> &str",
+      "module": "str",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string slice with leading and trailing whitespace removed.",
+      "params": [],
+      "returns": "&str",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create text with unwanted edge spaces.\n    let messy = \"  hello  \";\n    // Remove whitespace from both ends.\n    let clean = messy.trim();\n    // Show brackets to make cleanup visible.\n    println!(\"[{clean}]\");\n}",
+        "output": "[hello]",
+        "caption": "str::trim in everyday use"
+      },
+      "gotcha": "trim borrows from the original string and only removes whitespace at the edges.",
+      "related": [
+        "str-split",
+        "str-replace"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.trim"
+    },
+    {
+      "id": "str-split",
+      "name": "str::split",
+      "signature": "pub fn split<'a, P>(&'a self, pat: P) -> Split<'a, P>",
+      "module": "str",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns an iterator over substrings separated by a pattern, such as a comma.",
+      "params": [
+        {
+          "name": "pat",
+          "type": "P",
+          "description": "The pattern to split on, such as a char or string."
+        }
+      ],
+      "returns": "Split",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a comma separated list.\n    let text = \"red,green,blue\";\n    // Split the text at every comma and collect the pieces.\n    let colors: Vec<&str> = text.split(',').collect();\n    // Print the number of pieces.\n    println!(\"{}\", colors.len());\n}",
+        "output": "3",
+        "caption": "str::split in everyday use"
+      },
+      "gotcha": "split returns a lazy iterator, so collect it into a vector when you need to index the pieces.",
+      "related": [
+        "str-trim",
+        "iter-collect"
+      ],
+      "keywords": [
+        "split",
+        "separator",
+        "string"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.split"
+    },
+    {
+      "id": "str-replace",
+      "name": "str::replace",
+      "signature": "pub fn replace<'a>(&'a self, from: &str, to: &str) -> String",
+      "module": "str",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string with all occurrences of a substring replaced by another.",
+      "params": [
+        {
+          "name": "from",
+          "type": "&str",
+          "description": "The substring to replace."
+        },
+        {
+          "name": "to",
+          "type": "&str",
+          "description": "The replacement substring."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a sentence containing the old word.\n    let sentence = \"I like cats.\";\n    // Replace every matching word with a new one.\n    let updated = sentence.replace(\"cats\", \"dogs\");\n    // Print the changed sentence.\n    println!(\"{updated}\");\n}",
+        "output": "I like dogs.",
+        "caption": "str::replace in everyday use"
+      },
+      "gotcha": "replace replaces every occurrence and allocates a new String rather than modifying in place.",
+      "related": [
+        "str-trim",
+        "str-split"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.replace"
+    },
+    {
+      "id": "str-parse",
+      "name": "str::parse",
+      "signature": "pub fn parse<F>(&self) -> Result<F, F::Err>",
+      "module": "str",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Parses a string into another type, such as an integer, and returns a Result.",
+      "params": [],
+      "returns": "Result<F, F::Err>",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create numeric text from user input.\n    let text = \"42\";\n    // Convert the text into a whole number.\n    let number: i32 = text.parse().unwrap();\n    // Add one using integer arithmetic.\n    let result = number + 1;\n    // Print the calculated result.\n    println!(\"{result}\");\n}",
+        "output": "43",
+        "caption": "str::parse in everyday use"
+      },
+      "gotcha": "parse fails with an error for invalid input, so handle the Result instead of assuming success.",
+      "related": [
+        "stdin-read-line"
+      ],
+      "keywords": [
+        "parse",
+        "convert",
+        "integer"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/primitive.str.html#method.parse"
+    },
+    {
+      "id": "vec-push",
+      "name": "Vec::push",
+      "signature": "pub fn push(&mut self, value: T)",
+      "module": "std::vec::Vec",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds an element to the end of a vector, growing its capacity as needed.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "description": "The element to append."
+        }
+      ],
+      "returns": "() (unit — appends the element to the end of the Vec in place)",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a vector that can grow.\n    let mut scores = Vec::new();\n    // Add values to the end.\n    scores.push(10);\n    scores.push(20);\n    // Print the number of values.\n    println!(\"{}\", scores.len());\n}",
+        "output": "2",
+        "caption": "Vec::push in everyday use"
+      },
+      "gotcha": "push requires a mutable vector because it may reallocate and change the vector's length.",
+      "related": [
+        "vec-new",
+        "iter-map"
+      ],
+      "keywords": [
+        "push",
+        "append",
+        "vector"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/vec/struct.Vec.html#method.push"
+    },
+    {
+      "id": "vec-new",
+      "name": "Vec::new",
+      "signature": "pub fn new() -> Vec<T>",
+      "module": "std::vec::Vec",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Constructs a new, empty vector of the given element type.",
+      "params": [],
+      "returns": "Vec<T>",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create an empty vector of integers.\n    let mut nums: Vec<i32> = Vec::new();\n    // Add a value to the vector.\n    nums.push(7);\n    // Print the first value.\n    println!(\"{}\", nums[0]);\n}",
+        "output": "7",
+        "caption": "Vec::new in everyday use"
+      },
+      "gotcha": "An empty vector starts with no allocated capacity until elements are pushed into it.",
+      "related": [
+        "vec-push"
+      ],
+      "keywords": [
+        "vector",
+        "construct",
+        "empty"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/vec/struct.Vec.html#method.new"
+    },
+    {
+      "id": "iter-map",
+      "name": "Iterator::map",
+      "signature": "pub fn map<B, F>(self, f: F) -> Map<Self, F>",
+      "module": "std::iter::Iterator",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Transforms every element with a closure and returns a lazy iterator of transformed values.",
+      "params": [
+        {
+          "name": "f",
+          "type": "F",
+          "description": "A closure that converts one input element into one output element."
+        }
+      ],
+      "returns": "Map",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a list of prices.\n    let prices = [10, 20, 30];\n    // Double every price and collect into a vector.\n    let totals: Vec<i32> = prices.iter().map(|p| p * 2).collect();\n    // Print the first transformed value.\n    println!(\"{}\", totals[0]);\n}",
+        "output": "20",
+        "caption": "Iterator::map in everyday use"
+      },
+      "gotcha": "map is lazy and does nothing until a consumer such as collect drives the iterator.",
+      "related": [
+        "iter-filter",
+        "iter-collect"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "iterator"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.map"
+    },
+    {
+      "id": "iter-filter",
+      "name": "Iterator::filter",
+      "signature": "pub fn filter<P>(self, predicate: P) -> Filter<Self, P>",
+      "module": "std::iter::Iterator",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns an iterator over elements for which the supplied predicate returns true.",
+      "params": [
+        {
+          "name": "predicate",
+          "type": "P",
+          "description": "A closure that decides whether each element is kept."
+        }
+      ],
+      "returns": "Filter",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a mixed list of numbers.\n    let numbers = [3, 8, 5, 12];\n    // Keep only values greater than five.\n    let large: Vec<i32> = numbers.iter().filter(|n| *n > 5).copied().collect();\n    // Print the first matching value.\n    println!(\"{}\", large[0]);\n}",
+        "output": "8",
+        "caption": "Iterator::filter in everyday use"
+      },
+      "gotcha": "filter borrows elements, so use copied or clobbered conversions to work with owned values.",
+      "related": [
+        "iter-map",
+        "iter-collect"
+      ],
+      "keywords": [
+        "filter",
+        "keep",
+        "iterator"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.filter"
+    },
+    {
+      "id": "iter-collect",
+      "name": "Iterator::collect",
+      "signature": "pub fn collect<B>(self) -> B",
+      "module": "std::iter::Iterator",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Transforms an iterator into a collection such as a vector or string.",
+      "params": [],
+      "returns": "B",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a list of values.\n    let numbers = [1, 2, 3];\n    // Collect the iterator into a vector.\n    let copy: Vec<i32> = numbers.iter().copied().collect();\n    // Print the size of the collected vector.\n    println!(\"{}\", copy.len());\n}",
+        "output": "3",
+        "caption": "Iterator::collect in everyday use"
+      },
+      "gotcha": "collect needs a type hint or target type so the compiler knows what to build.",
+      "related": [
+        "iter-map",
+        "str-split"
+      ],
+      "keywords": [
+        "collect",
+        "convert",
+        "iterator"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.collect"
+    },
+    {
+      "id": "iter-fold",
+      "name": "Iterator::fold",
+      "signature": "pub fn fold<B, F>(self, init: B, f: F) -> B",
+      "module": "std::iter::Iterator",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all elements into one result by repeatedly applying a function to an accumulator.",
+      "params": [
+        {
+          "name": "init",
+          "type": "B",
+          "description": "Starting value of the accumulator."
+        },
+        {
+          "name": "f",
+          "type": "F",
+          "description": "Closure combining the accumulator and next element."
+        }
+      ],
+      "returns": "B",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create prices to add together.\n    let prices = [12, 8, 5];\n    // Start at zero and combine every price.\n    let total = prices.iter().fold(0, |sum, p| sum + p);\n    // Print the combined total.\n    println!(\"{total}\");\n}",
+        "output": "25",
+        "caption": "Iterator::fold in everyday use"
+      },
+      "gotcha": "fold consumes the iterator, so it cannot be used again after folding.",
+      "related": [
+        "iter-map",
+        "slice-sort"
+      ],
+      "keywords": [
+        "fold",
+        "reduce",
+        "aggregate"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fold"
+    },
+    {
+      "id": "slice-sort",
+      "name": "slice::sort",
+      "signature": "pub fn sort(&mut self)",
+      "module": "[T]",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts a slice in place using a stable sorting algorithm.",
+      "params": [],
+      "returns": "() (unit — sorts the slice elements in ascending order in place)",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create values in a random order.\n    let mut values = [30, 10, 20];\n    // Sort the values from low to high.\n    values.sort();\n    // Print the first sorted value.\n    println!(\"{}\", values[0]);\n}",
+        "output": "10",
+        "caption": "slice::sort in everyday use"
+      },
+      "gotcha": "sort reorders the original slice in place, so make a copy first when the original order must be preserved.",
+      "related": [
+        "vec-push",
+        "iter-fold"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "slice"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/primitive.slice.html#method.sort"
+    },
+    {
+      "id": "option-unwrap-or",
+      "name": "Option::unwrap_or",
+      "signature": "pub fn unwrap_or(self, default: T) -> T",
+      "module": "std::option::Option",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Returns the contained Some value or a default when the option is None.",
+      "params": [
+        {
+          "name": "default",
+          "type": "T",
+          "description": "The default value to return when absent."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create an optional value that is absent.\n    let name: Option<&str> = None;\n    // Provide a friendly default when absent.\n    let greeting = name.unwrap_or(\"guest\");\n    // Print the resolved name.\n    println!(\"{greeting}\");\n}",
+        "output": "guest",
+        "caption": "Option::unwrap_or in everyday use"
+      },
+      "gotcha": "unwrap_or always evaluates the default argument, even when a value is present.",
+      "related": [
+        "result-map-err"
+      ],
+      "keywords": [
+        "optional",
+        "default",
+        "absent"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or"
+    },
+    {
+      "id": "result-map-err",
+      "name": "Result::map_err",
+      "signature": "pub fn map_err<F, O>(self, op: F) -> Result<T, O>",
+      "module": "std::result::Result",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts a Result error into a different error type using a closure, leaving success values untouched.",
+      "params": [
+        {
+          "name": "op",
+          "type": "F",
+          "description": "A closure that transforms the error value."
+        }
+      ],
+      "returns": "Result<T, O>",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Try to parse invalid numeric text.\n    let result: Result<i32, _> = \"not a number\".parse::<i32>();\n    // Convert the error into a custom message.\n    let fixed = result.map_err(|_| \"could not parse\").unwrap_err();\n    // Print the error message.\n    println!(\"{fixed}\");\n}",
+        "output": "could not parse",
+        "caption": "Result::map_err in everyday use"
+      },
+      "gotcha": "map_err only transforms the error variant; Ok values pass through unchanged.",
+      "related": [
+        "option-unwrap-or"
+      ],
+      "keywords": [
+        "error",
+        "map",
+        "result"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err"
+    },
+    {
+      "id": "hashmap-entry",
+      "name": "HashMap::entry",
+      "signature": "pub fn entry(&mut self, key: K) -> Entry<'a, K, V>",
+      "module": "std::collections::HashMap",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Gets the entry for a key so it can be inserted or updated with a single lookup.",
+      "params": [
+        {
+          "name": "key",
+          "type": "K",
+          "description": "The key to look up or insert."
+        }
+      ],
+      "returns": "Entry",
+      "example": {
+        "lang": "rust",
+        "code": "use std::collections::HashMap;\nfn main() {\n    // Create a map of counts keyed by word.\n    let mut counts = HashMap::new();\n    // Insert or update the count for a word using entry.\n    *counts.entry(\"copper\").or_insert(0) += 1;\n    // Print the count for copper.\n    println!(\"{}\", counts[\"copper\"]);\n}",
+        "output": "1",
+        "caption": "HashMap::entry in everyday use"
+      },
+      "gotcha": "entry borrows the map mutably, so avoid reading from the map while holding an entry.",
+      "related": [
+        "iter-map"
+      ],
+      "keywords": [
+        "map",
+        "entry",
+        "lookup"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/collections/struct.HashMap.html#method.entry"
+    },
+    {
+      "id": "fs-read-to-string",
+      "name": "fs::read_to_string",
+      "signature": "pub fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String>",
+      "module": "std::fs",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads the entire contents of a file into a string using UTF-8 decoding.",
+      "params": [
+        {
+          "name": "path",
+          "type": "P",
+          "description": "The path to the file to read."
+        }
+      ],
+      "returns": "io::Result<String>",
+      "example": {
+        "lang": "rust",
+        "code": "use std::fs;\nfn main() {\n    // Read the entire file into a string.\n    let text = fs::read_to_string(\"notes.txt\").unwrap();\n    // Print the file contents.\n    print!(\"{text}\");\n}",
+        "output": "hello",
+        "caption": "fs::read_to_string in everyday use"
+      },
+      "gotcha": "read_to_string loads the whole file into memory, so avoid it for very large files.",
+      "related": [
+        "stdin-read-line"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "string"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/fs/fn.read_to_string.html"
+    },
+    {
+      "id": "dbg-macro",
+      "name": "dbg!",
+      "signature": "macro_rules! dbg",
+      "module": "std",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Prints the value of an expression along with its source location to standard error for quick debugging.",
+      "params": [
+        {
+          "name": "args",
+          "type": "...",
+          "description": "Expressions to print and return."
+        }
+      ],
+      "returns": "The original value of the expression after printing its file, line, and Debug representation to stderr",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a value to inspect.\n    let score = 42;\n    // Print the value with its source location.\n    dbg!(score);\n}",
+        "output": "score = 42",
+        "caption": "dbg! in everyday use"
+      },
+      "gotcha": "dbg! prints to standard error and includes file and line information, so remove it before shipping code.",
+      "related": [
+        "println-io"
+      ],
+      "keywords": [
+        "debug",
+        "print",
+        "inspect"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/macro.dbg.html"
+    },
+    {
+      "id": "clone-clone",
+      "name": "Clone::clone",
+      "signature": "fn clone(&self) -> Self",
+      "module": "std::clone::Clone",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Creates a duplicate of a value, allocating a fresh heap copy when needed.",
+      "params": [],
+      "returns": "Self",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create a source string.\n    let source = String::from(\"copper\");\n    // Clone the string into a new value.\n    let target = source.clone();\n    // Print the cloned value.\n    println!(\"{target}\");\n}",
+        "output": "copper",
+        "caption": "Clone::clone in everyday use"
+      },
+      "gotcha": "clone allocates a heap copy, so prefer borrowing with & when ownership is not needed.",
+      "related": [
+        "dbg-macro"
+      ],
+      "keywords": [
+        "clone",
+        "copy",
+        "duplicate"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/clone/trait.Clone.html#tymethod.clone"
+    },
+    {
+      "id": "mem-swap",
+      "name": "mem::swap",
+      "signature": "pub fn swap<T>(x: &mut T, y: &mut T)",
+      "module": "std::mem",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Swaps the values at two mutable locations in place without allocating.",
+      "params": [
+        {
+          "name": "x",
+          "type": "&mut T",
+          "description": "The first location to swap."
+        },
+        {
+          "name": "y",
+          "type": "&mut T",
+          "description": "The second location to swap."
+        }
+      ],
+      "returns": "() (unit — exchanges the values at both mutable references in place)",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Create two values to swap.\n    let mut a = 1;\n    let mut b = 2;\n    // Swap the values in place.\n    std::mem::swap(&mut a, &mut b);\n    // Print the swapped first value.\n    println!(\"{}\", a);\n}",
+        "output": "2",
+        "caption": "mem::swap in everyday use"
+      },
+      "gotcha": "swap requires mutable references to both locations, so the values must be declared with mut.",
+      "related": [
+        "clone-clone"
+      ],
+      "keywords": [
+        "swap",
+        "exchange",
+        "memory"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/mem/fn.swap.html"
+    },
+    {
+      "id": "cmp-min",
+      "name": "cmp::min",
+      "signature": "pub fn min<T: Ord>(v1: T, v2: T) -> T",
+      "module": "std::cmp",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the smaller of two comparable values.",
+      "params": [
+        {
+          "name": "v1",
+          "type": "T",
+          "description": "First value to compare."
+        },
+        {
+          "name": "v2",
+          "type": "T",
+          "description": "Second value to compare."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "rust",
+        "code": "fn main() {\n    // Find the smaller of two scores.\n    let lower = std::cmp::min(7, 12);\n    // Print the smaller value.\n    println!(\"{lower}\");\n}",
+        "output": "7",
+        "caption": "cmp::min in everyday use"
+      },
+      "gotcha": "min requires both arguments to have the same type, so mixed numeric types need an explicit cast.",
+      "related": [
+        "mem-swap"
+      ],
+      "keywords": [
+        "min",
+        "smaller",
+        "compare"
+      ],
+      "docUrl": "https://doc.rust-lang.org/std/cmp/fn.min.html"
+    }
+  ]
+}

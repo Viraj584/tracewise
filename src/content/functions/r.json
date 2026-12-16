@@ -1,0 +1,654 @@
+{
+  "langId": "r",
+  "langName": "R",
+  "shikiLang": "r",
+  "officialDocsName": "R Base Package Reference Manual",
+  "officialDocsUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/00Index.html",
+  "beginnerNote": "R uses # for comments. Most values are vectors, and functions such as mean, sum, and gsub apply across a whole vector at once.",
+  "walkthrough": {
+    "title": "Calculate an average score",
+    "subtitle": "Build a vector, compute its mean, combine the result with text, and print it.",
+    "code": "# Create a vector of three scores.\nscores <- c(72, 84, 90)\n# Calculate the mean of all scores.\naverage <- mean(scores)\n# Combine a label and the numeric result into one string.\nmessage <- paste0(\"Average score: \", average)\n# Print the final message.\nprint(message)",
+    "output": "[1] \"Average score: 82\"",
+    "fnIds": [
+      "c",
+      "mean",
+      "paste0",
+      "print"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print(x, ...)",
+      "module": "base",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints an R object to the console, showing its values together with useful type and display information.",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "description": "The object to display."
+        }
+      ],
+      "returns": "The supplied object x, invisibly",
+      "example": {
+        "lang": "r",
+        "code": "# Create a vector of measurements.\nvalues <- c(10, 20, 30)\n# Print the complete vector to the console.\nprint(values)",
+        "output": "[1] 10 20 30",
+        "caption": "Print a numeric vector"
+      },
+      "gotcha": "At the console, entering an object usually prints it automatically; print is still useful inside scripts and functions.",
+      "related": [
+        "readline",
+        "paste0"
+      ],
+      "keywords": [
+        "print",
+        "console",
+        "display"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html"
+    },
+    {
+      "id": "readline",
+      "name": "readline",
+      "signature": "readline(prompt = \"\")",
+      "module": "base",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line typed at the console and returns it as a character value for later use in a script.",
+      "params": [
+        {
+          "name": "prompt",
+          "type": "character",
+          "description": "The message displayed before the input cursor.",
+          "optional": true
+        }
+      ],
+      "returns": "character",
+      "example": {
+        "lang": "r",
+        "code": "# Display a prompt and read one line from the console.\nanswer <- readline(prompt = \"Age: \")\n# Print the text value that was entered.\nprint(answer)",
+        "output": "Age: 36\n[1] \"36\"",
+        "caption": "Read text from the console"
+      },
+      "gotcha": "readline always returns character data; convert it explicitly with as.numeric() when the input should be a number.",
+      "related": [
+        "print"
+      ],
+      "keywords": [
+        "readline",
+        "input",
+        "console"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/readline.html"
+    },
+    {
+      "id": "trimws",
+      "name": "trimws",
+      "signature": "trimws(x, which = c(\"both\", \"left\", \"right\"), whitespace = \"[ \\t\\r\\n]\")",
+      "module": "base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from the left, right, or both ends of a character vector without changing inner spaces.",
+      "params": [
+        {
+          "name": "x",
+          "type": "character",
+          "description": "The text values to clean."
+        },
+        {
+          "name": "which",
+          "type": "character",
+          "description": "The side or sides from which whitespace should be removed.",
+          "optional": true
+        }
+      ],
+      "returns": "character",
+      "example": {
+        "lang": "r",
+        "code": "# Create text with unwanted spaces at both ends.\ntext <- \"  hello  \"\n# Remove whitespace from both edges.\nclean <- trimws(text)\n# Display brackets to make the cleanup visible.\ncat(\"[\", clean, \"]\\n\", sep = \"\")",
+        "output": "[hello]",
+        "caption": "Trim whitespace from text"
+      },
+      "gotcha": "trimws only handles outer whitespace; it does not collapse repeated spaces inside a string.",
+      "related": [
+        "strsplit",
+        "gsub"
+      ],
+      "keywords": [
+        "trimws",
+        "whitespace",
+        "string"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/trimws.html"
+    },
+    {
+      "id": "strsplit",
+      "name": "strsplit",
+      "signature": "strsplit(x, split, fixed = FALSE, perl = FALSE)",
+      "module": "base",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Splits each string into character pieces at a delimiter and returns a list containing the pieces.",
+      "params": [
+        {
+          "name": "x",
+          "type": "character",
+          "description": "The strings to split."
+        },
+        {
+          "name": "split",
+          "type": "character",
+          "description": "The delimiter or regular-expression pattern between pieces."
+        },
+        {
+          "name": "fixed",
+          "type": "logical",
+          "description": "Treats the delimiter as literal text instead of a regular expression.",
+          "optional": true
+        }
+      ],
+      "returns": "list",
+      "example": {
+        "lang": "r",
+        "code": "# Split one comma-separated string into pieces.\nparts <- strsplit(\"red,green,blue\", \",\", fixed = TRUE)[[1]]\n# Display the three pieces separated by vertical bars.\ncat(parts[[1]], \"|\", parts[[2]], \"|\", parts[[3]], \"\\n\", sep = \"\")",
+        "output": "red|green|blue",
+        "caption": "Split a comma-separated string"
+      },
+      "gotcha": "strsplit returns a list because each input string can produce a different number of pieces; use [[1]] to select the first result.",
+      "related": [
+        "paste0",
+        "trimws"
+      ],
+      "keywords": [
+        "strsplit",
+        "split",
+        "delimiter"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/strsplit.html"
+    },
+    {
+      "id": "paste0",
+      "name": "paste0",
+      "signature": "paste0(..., sep = \"\")",
+      "module": "base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Combines text and other values into character strings without adding a separator between the arguments.",
+      "params": [
+        {
+          "name": "...",
+          "type": "any",
+          "description": "The values to convert to text and combine."
+        },
+        {
+          "name": "sep",
+          "type": "character",
+          "description": "A separator inserted between arguments; it is empty by default.",
+          "optional": true
+        }
+      ],
+      "returns": "character",
+      "example": {
+        "lang": "r",
+        "code": "# Create separate first- and last-name values.\nfirst <- \"Ada\"\nlast <- \"Lovelace\"\n# Combine the values with one space and no trailing separator.\nfull_name <- paste0(first, \" \", last)\n# Display the completed name.\ncat(full_name, \"\\n\")",
+        "output": "Ada Lovelace",
+        "caption": "Join text without a default separator"
+      },
+      "gotcha": "Numbers are converted with their default printed representation, so control rounding before building a numeric label.",
+      "related": [
+        "print",
+        "strsplit"
+      ],
+      "keywords": [
+        "paste0",
+        "concatenate",
+        "string"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/paste0.html"
+    },
+    {
+      "id": "toupper",
+      "name": "toupper",
+      "signature": "toupper(x)",
+      "module": "base",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts every lowercase letter in a character vector to uppercase and leaves other characters unchanged.",
+      "params": [
+        {
+          "name": "x",
+          "type": "character",
+          "description": "The text values to convert."
+        }
+      ],
+      "returns": "character",
+      "example": {
+        "lang": "r",
+        "code": "# Create a mixed-case product label.\nlabel <- \"tracewise\"\n# Convert the label to uppercase.\nupper_label <- toupper(label)\n# Display the converted label.\ncat(upper_label, \"\\n\")",
+        "output": "TRACEWISE",
+        "caption": "Convert text to uppercase"
+      },
+      "gotcha": "The conversion is locale-aware; for language-independent identifiers, normalize with a package designed for that purpose.",
+      "related": [
+        "trimws",
+        "gsub"
+      ],
+      "keywords": [
+        "toupper",
+        "uppercase",
+        "string"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/toupper.html"
+    },
+    {
+      "id": "gsub",
+      "name": "gsub",
+      "signature": "gsub(pattern, replacement, x, ignore.case = FALSE, perl = FALSE)",
+      "module": "base",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Replaces every match of a regular-expression pattern in a character vector with replacement text.",
+      "params": [
+        {
+          "name": "pattern",
+          "type": "character",
+          "description": "The regular-expression pattern to find."
+        },
+        {
+          "name": "replacement",
+          "type": "character",
+          "description": "The text used to replace every match."
+        },
+        {
+          "name": "x",
+          "type": "character",
+          "description": "The strings to search and update."
+        }
+      ],
+      "returns": "character",
+      "example": {
+        "lang": "r",
+        "code": "# Create a phrase containing the color to replace.\ntext <- \"blue sky\"\n# Replace every match of the word blue.\nupdated <- gsub(\"blue\", \"cyan\", text)\n# Display the updated phrase.\ncat(updated, \"\\n\")",
+        "output": "cyan sky",
+        "caption": "Replace every matching word"
+      },
+      "gotcha": "The pattern is a regular expression; use fixed = TRUE when the text must be matched literally.",
+      "related": [
+        "trimws",
+        "toupper"
+      ],
+      "keywords": [
+        "gsub",
+        "replace",
+        "regexp"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/gsub.html"
+    },
+    {
+      "id": "c",
+      "name": "c",
+      "signature": "c(..., recursive = FALSE)",
+      "module": "base",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Combines its arguments into one vector, using R's type-coercion rules when the argument types differ.",
+      "params": [
+        {
+          "name": "...",
+          "type": "any",
+          "description": "The values or vectors to combine."
+        }
+      ],
+      "returns": "vector",
+      "example": {
+        "lang": "r",
+        "code": "# Combine three separate numeric values into one vector.\nvalues <- c(1, 2, 3)\n# Print the resulting vector.\nprint(values)",
+        "output": "[1] 1 2 3",
+        "caption": "Build a numeric vector"
+      },
+      "gotcha": "Combining numeric and character values promotes the entire result to character, which can silently break later arithmetic.",
+      "related": [
+        "length",
+        "vapply"
+      ],
+      "keywords": [
+        "c",
+        "vector",
+        "combine"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html"
+    },
+    {
+      "id": "length",
+      "name": "length",
+      "signature": "length(x)",
+      "module": "base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a vector, list, or other object with a defined length.",
+      "params": [
+        {
+          "name": "x",
+          "type": "any",
+          "description": "The object whose length should be measured."
+        }
+      ],
+      "returns": "integer",
+      "example": {
+        "lang": "r",
+        "code": "# Create a vector with three observations.\nvalues <- c(3, 5, 7)\n# Measure the number of elements.\ncount <- length(values)\n# Display the count without quotes.\ncat(count, \"\\n\", sep = \"\")",
+        "output": "3",
+        "caption": "Count vector elements"
+      },
+      "gotcha": "length returns the number of container elements, not the number of characters or bytes used to store them.",
+      "related": [
+        "c",
+        "vapply"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "vector"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/length.html"
+    },
+    {
+      "id": "lapply",
+      "name": "lapply",
+      "signature": "lapply(X, FUN, ..., simplify = TRUE, USE.NAMES = TRUE)",
+      "module": "base",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every element of a list or vector and returns the results as a list.",
+      "params": [
+        {
+          "name": "X",
+          "type": "list|vector",
+          "description": "The values to process."
+        },
+        {
+          "name": "FUN",
+          "type": "function",
+          "description": "The function applied to each element."
+        }
+      ],
+      "returns": "list",
+      "example": {
+        "lang": "r",
+        "code": "# Create a vector of three numbers.\nnumbers <- c(1, 2, 3)\n# Apply a squaring function to every element.\nsquares <- lapply(numbers, function(x) x^2)\n# Display the flattened results.\ncat(unlist(squares), \"\\n\")",
+        "output": "1 4 9",
+        "caption": "Transform every element with lapply"
+      },
+      "gotcha": "lapply always returns a list; use vapply when a predictable atomic result type matters.",
+      "related": [
+        "vapply",
+        "length"
+      ],
+      "keywords": [
+        "lapply",
+        "map",
+        "list"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html"
+    },
+    {
+      "id": "vapply",
+      "name": "vapply",
+      "signature": "vapply(X, FUN, FUN.VALUE, ..., USE.NAMES = TRUE)",
+      "module": "base",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every element and checks that each result matches the requested atomic type and length.",
+      "params": [
+        {
+          "name": "X",
+          "type": "list|vector",
+          "description": "The values to process."
+        },
+        {
+          "name": "FUN",
+          "type": "function",
+          "description": "The function applied to each element."
+        },
+        {
+          "name": "FUN.VALUE",
+          "type": "vector",
+          "description": "A zero-length prototype describing each result's required type and length."
+        }
+      ],
+      "returns": "vector",
+      "example": {
+        "lang": "r",
+        "code": "# Create a vector of three numbers.\nnumbers <- c(1, 2, 3)\n# Require one numeric result from each application.\ndoubles <- vapply(numbers, function(x) x * 2, numeric(1))\n# Display the typed result vector.\ncat(doubles, \"\\n\")",
+        "output": "2 4 6",
+        "caption": "Transform values with a typed result"
+      },
+      "gotcha": "If a function returns the wrong type or length for even one element, vapply reports an error instead of silently changing shape.",
+      "related": [
+        "lapply",
+        "c"
+      ],
+      "keywords": [
+        "vapply",
+        "map",
+        "type-safe"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/vapply.html"
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "signature": "sort(x, decreasing = FALSE, ...)",
+      "module": "base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a vector arranged in ascending order by default, optionally sorting in descending order.",
+      "params": [
+        {
+          "name": "x",
+          "type": "vector",
+          "description": "The values to sort."
+        },
+        {
+          "name": "decreasing",
+          "type": "logical",
+          "description": "Whether to place the largest values first.",
+          "optional": true
+        }
+      ],
+      "returns": "vector",
+      "example": {
+        "lang": "r",
+        "code": "# Create three values in an unsorted order.\nvalues <- c(3, 1, 2)\n# Sort the values from smallest to largest.\nordered_values <- sort(values)\n# Display the sorted values.\ncat(ordered_values, \"\\n\")",
+        "output": "1 2 3",
+        "caption": "Sort numeric values"
+      },
+      "gotcha": "The original vector is not modified; assign the returned value when you want to keep the sorted order.",
+      "related": [
+        "mean",
+        "length"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "vector"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/sort.html"
+    },
+    {
+      "id": "mean",
+      "name": "mean",
+      "signature": "mean(x, trim = 0, na.rm = FALSE, ...)",
+      "module": "base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Calculates the arithmetic mean of a numeric vector, optionally trimming values or removing missing observations.",
+      "params": [
+        {
+          "name": "x",
+          "type": "numeric",
+          "description": "The values whose mean should be calculated."
+        },
+        {
+          "name": "na.rm",
+          "type": "logical",
+          "description": "Whether missing values should be removed before calculation.",
+          "optional": true
+        }
+      ],
+      "returns": "numeric",
+      "example": {
+        "lang": "r",
+        "code": "# Create three scores whose mean is 82.\nscores <- c(72, 84, 90)\n# Calculate their arithmetic mean.\naverage <- mean(scores)\n# Display the result.\ncat(average, \"\\n\")",
+        "output": "82",
+        "caption": "Calculate an average"
+      },
+      "gotcha": "A vector containing NA normally produces an NA mean; use na.rm = TRUE while also reporting how many values were removed.",
+      "related": [
+        "sum",
+        "ifelse"
+      ],
+      "keywords": [
+        "mean",
+        "average",
+        "numeric"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+    },
+    {
+      "id": "sum",
+      "name": "sum",
+      "signature": "sum(..., na.rm = FALSE)",
+      "module": "base",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds the numeric values in a vector and returns their total as a numeric value.",
+      "params": [
+        {
+          "name": "...",
+          "type": "numeric",
+          "description": "The vectors or values to add."
+        },
+        {
+          "name": "na.rm",
+          "type": "logical",
+          "description": "Whether missing values should be removed before addition.",
+          "optional": true
+        }
+      ],
+      "returns": "numeric",
+      "example": {
+        "lang": "r",
+        "code": "# Create three values to add.\nvalues <- c(4, 7, 9)\n# Calculate their total.\ntotal <- sum(values)\n# Display the result.\ncat(total, \"\\n\")",
+        "output": "20",
+        "caption": "Add numeric values"
+      },
+      "gotcha": "sum on an empty vector returns zero, so check the input count when an empty result would indicate missing data.",
+      "related": [
+        "mean",
+        "length"
+      ],
+      "keywords": [
+        "sum",
+        "total",
+        "numeric"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/sum.html"
+    },
+    {
+      "id": "ifelse",
+      "name": "ifelse",
+      "signature": "ifelse(test, yes, no)",
+      "module": "base",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses between two values element by element according to a logical test vector and returns a vector result.",
+      "params": [
+        {
+          "name": "test",
+          "type": "logical",
+          "description": "A logical vector that determines which branch supplies each result."
+        },
+        {
+          "name": "yes",
+          "type": "any",
+          "description": "The value or values used where the test is TRUE."
+        },
+        {
+          "name": "no",
+          "type": "any",
+          "description": "The value or values used where the test is FALSE."
+        }
+      ],
+      "returns": "vector",
+      "example": {
+        "lang": "r",
+        "code": "# Create three scores to classify.\nscores <- c(72, 84, 90)\n# Produce one label for every score.\nlabels <- ifelse(scores >= 85, \"high\", \"needs review\")\n# Display the three labels.\ncat(labels[[1]], \" | \", labels[[2]], \" | \", labels[[3]], \"\\n\", sep = \"\")",
+        "output": "needs review | needs review | high",
+        "caption": "Classify values with ifelse"
+      },
+      "gotcha": "The test is evaluated element by element, but yes and no are not ordinary block branches; keep them simple when possible.",
+      "related": [
+        "mean",
+        "sum"
+      ],
+      "keywords": [
+        "ifelse",
+        "condition",
+        "vector"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html"
+    },
+    {
+      "id": "read-table",
+      "name": "read.table",
+      "signature": "read.table(file, header = FALSE, sep = \"\", stringsAsFactors = FALSE)",
+      "module": "base",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads a text file containing rows and columns and returns them as a data frame for analysis.",
+      "params": [
+        {
+          "name": "file",
+          "type": "character",
+          "description": "The path or connection from which to read."
+        },
+        {
+          "name": "header",
+          "type": "logical",
+          "description": "Whether the first row contains column names.",
+          "optional": true
+        },
+        {
+          "name": "sep",
+          "type": "character",
+          "description": "The field separator used in the file.",
+          "optional": true
+        }
+      ],
+      "returns": "data.frame",
+      "example": {
+        "lang": "r",
+        "code": "# Create a small numeric file to read.\nwrite.table(c(72, 84, 90), file = \"scores.txt\", row.names = FALSE, col.names = FALSE)\n# Read its rows into a data frame.\nscores <- read.table(\"scores.txt\")\n# Display the mean of the imported values.\ncat(mean(scores[[1]]), \"\\n\")",
+        "output": "82",
+        "caption": "Import values from a text file"
+      },
+      "gotcha": "read.table guesses column types and separators; inspect the result and specify those details for important data sources.",
+      "related": [
+        "print",
+        "mean"
+      ],
+      "keywords": [
+        "read-table",
+        "csv",
+        "import"
+      ],
+      "docUrl": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/read.table.html"
+    }
+  ]
+}

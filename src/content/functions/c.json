@@ -1,0 +1,928 @@
+{
+  "langId": "c",
+  "langName": "C",
+  "shikiLang": "c",
+  "officialDocsName": "C standard library reference",
+  "officialDocsUrl": "https://en.cppreference.com/w/c/header",
+  "beginnerNote": "C gives you direct control over memory, so always check return values, size buffers carefully, and free every heap allocation exactly once.",
+  "walkthrough": {
+    "title": "Read a line of text and report its length",
+    "subtitle": "Use fgets to read safely, then strlen to measure the result.",
+    "code": "// Ask the user to type something.\nprintf(\"Enter a line: \");\n// Read one line into a fixed-size buffer.\nchar line[100];\nfgets(line, sizeof line, stdin);\n// Report the measured length.\nsize_t len = strlen(line);\nprintf(\"length = %zu\\n\", len);",
+    "output": "Enter a line: hello\nlength = 5",
+    "fnIds": [
+      "printf",
+      "fgets",
+      "strlen"
+    ]
+  },
+  "functions": [
+    {
+      "id": "printf",
+      "name": "printf",
+      "signature": "int printf(const char *format, ...)",
+      "module": "stdio.h",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints formatted text to standard output, making it the usual way to show results to a person.",
+      "params": [
+        {
+          "name": "format",
+          "type": "const char *",
+          "description": "Format string with placeholders such as %d for integers."
+        },
+        {
+          "name": "...",
+          "type": "...",
+          "description": "Values to insert into the format placeholders."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "c",
+        "code": "// Include the standard input/output header.\n#include <stdio.h>\n// Every C program begins execution in main.\nint main(void) {\n    // Store a whole number in a variable.\n    int score = 42;\n    // Print the score followed by a newline to stdout.\n    printf(\"score = %d\\n\", score);\n    // Return zero to indicate success.\n    return 0;\n}",
+        "output": "score = 42",
+        "caption": "printf in everyday use"
+      },
+      "gotcha": "printf does not add a newline unless you include \\n in the format string, so output can run together on the next line.",
+      "related": [
+        "fputs",
+        "snprintf"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "stdout",
+        "format"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/io/fprintf"
+    },
+    {
+      "id": "fgets",
+      "name": "fgets",
+      "signature": "char *fgets(char *s, int n, FILE *stream)",
+      "module": "stdio.h",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads at most n minus one characters from a stream into a string, stopping at a newline or end of file.",
+      "params": [
+        {
+          "name": "s",
+          "type": "char *",
+          "description": "Buffer that receives the characters read."
+        },
+        {
+          "name": "n",
+          "type": "int",
+          "description": "Maximum number of characters to read, including the terminating null byte."
+        },
+        {
+          "name": "stream",
+          "type": "FILE *",
+          "description": "Input stream such as stdin or an opened file."
+        }
+      ],
+      "returns": "char *",
+      "example": {
+        "lang": "c",
+        "code": "// Open a text file for reading.\nFILE *fp = fopen(\"notes.txt\", \"r\");\n// Read up to 99 characters into a buffer.\nchar line[100];\nfgets(line, sizeof line, fp);\n// Display the line that was read.\nprintf(\"read: %s\", line);\n// Always close the file when finished.\nfclose(fp);",
+        "output": "read: hello world",
+        "caption": "fgets in everyday use"
+      },
+      "gotcha": "fgets keeps the trailing newline in the buffer when one fits, so remove it with strcspn when you do not want it.",
+      "related": [
+        "fopen",
+        "strlen"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "line",
+        "buffer"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/io/fgets"
+    },
+    {
+      "id": "snprintf",
+      "name": "snprintf",
+      "signature": "int snprintf(char *s, size_t n, const char *format, ...)",
+      "module": "stdio.h",
+      "category": "io",
+      "level": "intermediate",
+      "summary": "Writes formatted text into a bounded buffer and always null-terminates, preventing buffer overflows.",
+      "params": [
+        {
+          "name": "s",
+          "type": "char *",
+          "description": "Destination buffer receiving the formatted text."
+        },
+        {
+          "name": "n",
+          "type": "size_t",
+          "description": "Maximum number of bytes to write, including the null terminator."
+        },
+        {
+          "name": "format",
+          "type": "const char *",
+          "description": "Format string with placeholders."
+        },
+        {
+          "name": "...",
+          "type": "...",
+          "description": "Values to insert into the placeholders."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "c",
+        "code": "// Declare a small destination buffer.\nchar label[16];\n// Write a formatted label bounded by the buffer size.\nint n = snprintf(label, sizeof label, \"sensor-%03d\", 7);\n// Show the bounded result.\nprintf(\"wrote %d bytes: %s\\n\", n, label);",
+        "output": "wrote 12 bytes: sensor-007",
+        "caption": "snprintf in everyday use"
+      },
+      "gotcha": "snprintf returns the number of bytes it would have written, which can exceed n when truncation happens; check the return value to detect it.",
+      "related": [
+        "printf",
+        "strlen"
+      ],
+      "keywords": [
+        "format",
+        "buffer",
+        "safe",
+        "print"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/io/fprintf"
+    },
+    {
+      "id": "strlen",
+      "name": "strlen",
+      "signature": "size_t strlen(const char *s)",
+      "module": "string.h",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the number of characters before the terminating null byte in a string.",
+      "params": [
+        {
+          "name": "s",
+          "type": "const char *",
+          "description": "Null-terminated string to measure."
+        }
+      ],
+      "returns": "size_t",
+      "example": {
+        "lang": "c",
+        "code": "// Include the string handling header.\n#include <string.h>\n// Include stdio for printing.\n#include <stdio.h>\n// Create a short message.\nchar text[] = \"C traces\";\n// Measure how many characters it holds.\nsize_t len = strlen(text);\n// Print the measured length.\nprintf(\"length = %zu\\n\", len);",
+        "output": "length = 8",
+        "caption": "strlen in everyday use"
+      },
+      "gotcha": "strlen counts bytes up to the null terminator and does not include it, so a five-character string needs six bytes of storage.",
+      "related": [
+        "strcmp"
+      ],
+      "keywords": [
+        "length",
+        "string",
+        "size"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strlen"
+    },
+    {
+      "id": "strcmp",
+      "name": "strcmp",
+      "signature": "int strcmp(const char *s1, const char *s2)",
+      "module": "string.h",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Compares two strings lexicographically and returns zero when they are identical.",
+      "params": [
+        {
+          "name": "s1",
+          "type": "const char *",
+          "description": "First string to compare."
+        },
+        {
+          "name": "s2",
+          "type": "const char *",
+          "description": "Second string to compare."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create two identical words.\nchar a[] = \"trace\";\nchar b[] = \"trace\";\n// Compare the two words.\nint result = strcmp(a, b);\n// Print whether they match.\nprintf(\"match = %d\\n\", result);",
+        "output": "match = 0",
+        "caption": "strcmp in everyday use"
+      },
+      "gotcha": "strcmp returns negative, zero, or positive rather than just true or false, so check result == 0 for equality.",
+      "related": [
+        "strlen",
+        "strncpy"
+      ],
+      "keywords": [
+        "compare",
+        "string",
+        "equal"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strcmp"
+    },
+    {
+      "id": "strncpy",
+      "name": "strncpy",
+      "signature": "char *strncpy(char *dest, const char *src, size_t n)",
+      "module": "string.h",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Copies at most n characters from src into dest, padding with null bytes when src is shorter.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "char *",
+          "description": "Destination buffer receiving the copy."
+        },
+        {
+          "name": "src",
+          "type": "const char *",
+          "description": "Source string to copy from."
+        },
+        {
+          "name": "n",
+          "type": "size_t",
+          "description": "Maximum number of characters to copy."
+        }
+      ],
+      "returns": "char *",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create a destination buffer.\nchar dest[10] = {0};\n// Copy at most five characters into it.\nstrncpy(dest, \"hello\", 5);\n// Show the copied result.\nprintf(\"copied: %s\\n\", dest);",
+        "output": "copied: hello",
+        "caption": "strncpy in everyday use"
+      },
+      "gotcha": "strncpy does not null-terminate when src is longer than or equal to n, so manually set dest[n - 1] to '\\0' for safety.",
+      "related": [
+        "strlen"
+      ],
+      "keywords": [
+        "copy",
+        "string",
+        "bounded"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strcpy"
+    },
+    {
+      "id": "strchr",
+      "name": "strchr",
+      "signature": "char *strchr(const char *s, int c)",
+      "module": "string.h",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a pointer to the first occurrence of a character in a string, or null when absent.",
+      "params": [
+        {
+          "name": "s",
+          "type": "const char *",
+          "description": "String to search."
+        },
+        {
+          "name": "c",
+          "type": "int",
+          "description": "Character value to find, converted to char."
+        }
+      ],
+      "returns": "char *",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create a message containing an at sign.\nchar email[] = \"ada@example.com\";\n// Find the first at sign in the message.\nchar *at = strchr(email, '@');\n// Print the part starting at the at sign.\nprintf(\"domain: %s\\n\", at);",
+        "output": "domain: @example.com",
+        "caption": "strchr in everyday use"
+      },
+      "gotcha": "strchr searches for the character converted to char, so passing an int outside char range can behave unexpectedly.",
+      "related": [
+        "strlen",
+        "strtok"
+      ],
+      "keywords": [
+        "find",
+        "character",
+        "search"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strchr"
+    },
+    {
+      "id": "strtok",
+      "name": "strtok",
+      "signature": "char *strtok(char *s, const char *delim)",
+      "module": "string.h",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Splits a string into tokens using delimiter characters, returning one token per call.",
+      "params": [
+        {
+          "name": "s",
+          "type": "char *",
+          "description": "String to tokenize; pass null on subsequent calls."
+        },
+        {
+          "name": "delim",
+          "type": "const char *",
+          "description": "Set of delimiter characters separating tokens."
+        }
+      ],
+      "returns": "char *",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create a comma separated record.\nchar record[] = \"ada,36,copper\";\n// Extract the first token using commas as delimiters.\nchar *token = strtok(record, \",\");\n// Print the first extracted token.\nprintf(\"first: %s\\n\", token);",
+        "output": "first: ada",
+        "caption": "strtok in everyday use"
+      },
+      "gotcha": "strtok modifies the original string in place and is not thread-safe, so avoid it on string literals or in concurrent code.",
+      "related": [
+        "strchr",
+        "strlen"
+      ],
+      "keywords": [
+        "split",
+        "token",
+        "delimiter"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strtok"
+    },
+    {
+      "id": "malloc",
+      "name": "malloc",
+      "signature": "void *malloc(size_t size)",
+      "module": "stdlib.h",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Allocates uninitialized heap memory of the given size in bytes and returns a pointer to it.",
+      "params": [
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Number of bytes to allocate."
+        }
+      ],
+      "returns": "void *",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Allocate space for five integers.\nint *nums = malloc(5 * sizeof(int));\n// Check that allocation succeeded.\nif (nums == NULL) return 1;\n// Store the first value.\nnums[0] = 7;\n// Print the stored value.\nprintf(\"first = %d\\n\", nums[0]);\n// Release the memory when done.\nfree(nums);",
+        "output": "first = 7",
+        "caption": "malloc in everyday use"
+      },
+      "gotcha": "malloc returns uninitialized memory, so reading it before writing yields garbage values and NULL means allocation failed.",
+      "related": [
+        "calloc",
+        "realloc",
+        "free"
+      ],
+      "keywords": [
+        "allocate",
+        "heap",
+        "memory"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/memory/malloc"
+    },
+    {
+      "id": "calloc",
+      "name": "calloc",
+      "signature": "void *calloc(size_t count, size_t size)",
+      "module": "stdlib.h",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Allocates space for an array of count elements, each size bytes, and zero-initializes all of it.",
+      "params": [
+        {
+          "name": "count",
+          "type": "size_t",
+          "description": "Number of elements to allocate."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Size of each element in bytes."
+        }
+      ],
+      "returns": "void *",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Allocate and zero ten integers.\nint *nums = calloc(10, sizeof(int));\n// Check that allocation succeeded.\nif (nums == NULL) return 1;\n// Print the first zero-initialized value.\nprintf(\"first = %d\\n\", nums[0]);\n// Release the memory when done.\nfree(nums);",
+        "output": "first = 0",
+        "caption": "calloc in everyday use"
+      },
+      "gotcha": "calloc checks for multiplication overflow between count and size, unlike manually multiplying for malloc.",
+      "related": [
+        "malloc",
+        "realloc",
+        "free"
+      ],
+      "keywords": [
+        "allocate",
+        "zero",
+        "array"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/memory/calloc"
+    },
+    {
+      "id": "realloc",
+      "name": "realloc",
+      "signature": "void *realloc(void *ptr, size_t size)",
+      "module": "stdlib.h",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Resizes a previously allocated heap block, moving its contents when necessary and preserving existing data.",
+      "params": [
+        {
+          "name": "ptr",
+          "type": "void *",
+          "description": "Pointer to the block to resize, or NULL to behave like malloc."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "New size of the block in bytes."
+        }
+      ],
+      "returns": "void *",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Allocate space for two integers.\nint *nums = malloc(2 * sizeof(int));\nnums[0] = 1;\nnums[1] = 2;\n// Grow the block to hold five integers.\nint *grown = realloc(nums, 5 * sizeof(int));\nif (grown != NULL) nums = grown;\n// Print the preserved first value.\nprintf(\"first = %d\\n\", nums[0]);\nfree(nums);",
+        "output": "first = 1",
+        "caption": "realloc in everyday use"
+      },
+      "gotcha": "Never assign realloc directly back to the live pointer because failure returns NULL and loses the original block; use a temporary pointer instead.",
+      "related": [
+        "malloc",
+        "calloc",
+        "free"
+      ],
+      "keywords": [
+        "resize",
+        "reallocate",
+        "heap"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/memory/realloc"
+    },
+    {
+      "id": "free",
+      "name": "free",
+      "signature": "void free(void *ptr)",
+      "module": "stdlib.h",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Releases heap memory previously allocated by malloc, calloc, or realloc back to the allocator.",
+      "params": [
+        {
+          "name": "ptr",
+          "type": "void *",
+          "description": "Pointer returned by an allocation function, or NULL to do nothing."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Allocate a short-lived buffer.\nchar *buf = malloc(64);\n// Use the buffer for some work.\nprintf(\"allocated 64 bytes\\n\");\n// Return the memory to the allocator.\nfree(buf);",
+        "output": "allocated 64 bytes",
+        "caption": "free in everyday use"
+      },
+      "gotcha": "Calling free twice on the same pointer, or using memory after freeing it, causes undefined behavior and crashes.",
+      "related": [
+        "malloc",
+        "calloc",
+        "realloc"
+      ],
+      "keywords": [
+        "release",
+        "deallocate",
+        "memory"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/memory/free"
+    },
+    {
+      "id": "memcpy",
+      "name": "memcpy",
+      "signature": "void *memcpy(void *dest, const void *src, size_t n)",
+      "module": "string.h",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Copies exactly n bytes from one memory region to another, working on raw bytes rather than strings.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "void *",
+          "description": "Destination memory region receiving the copy."
+        },
+        {
+          "name": "src",
+          "type": "const void *",
+          "description": "Source memory region to copy from."
+        },
+        {
+          "name": "n",
+          "type": "size_t",
+          "description": "Number of bytes to copy."
+        }
+      ],
+      "returns": "void *",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create a source buffer of bytes.\nchar src[] = \"copper\";\n// Create an equally sized destination buffer.\nchar dest[7] = {0};\n// Copy six bytes from source to destination.\nmemcpy(dest, src, 6);\n// Print the copied destination.\nprintf(\"copied: %s\\n\", dest);",
+        "output": "copied: copper",
+        "caption": "memcpy in everyday use"
+      },
+      "gotcha": "memcpy has undefined behavior when the source and destination regions overlap; use memmove for overlapping regions.",
+      "related": [
+        "memset"
+      ],
+      "keywords": [
+        "copy",
+        "bytes",
+        "memory"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/memcpy"
+    },
+    {
+      "id": "memset",
+      "name": "memset",
+      "signature": "void *memset(void *s, int c, size_t n)",
+      "module": "string.h",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Fills the first n bytes of a memory region with a single byte value, useful for zeroing buffers.",
+      "params": [
+        {
+          "name": "s",
+          "type": "void *",
+          "description": "Memory region to fill."
+        },
+        {
+          "name": "c",
+          "type": "int",
+          "description": "Byte value to write into each position."
+        },
+        {
+          "name": "n",
+          "type": "size_t",
+          "description": "Number of bytes to fill."
+        }
+      ],
+      "returns": "void *",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create a buffer of ten bytes.\nchar buf[10];\n// Fill every byte with zero.\nmemset(buf, 0, sizeof buf);\n// Show the first byte as a number.\nprintf(\"first byte = %d\\n\", buf[0]);",
+        "output": "first byte = 0",
+        "caption": "memset in everyday use"
+      },
+      "gotcha": "Compilers may remove a memset used only to clear secrets right before a buffer goes out of scope; use memset_s for sensitive data.",
+      "related": [
+        "memcpy",
+        "calloc"
+      ],
+      "keywords": [
+        "fill",
+        "zero",
+        "buffer"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/memset"
+    },
+    {
+      "id": "qsort",
+      "name": "qsort",
+      "signature": "void qsort(void *base, size_t count, size_t size, int (*compar)(const void *, const void *))",
+      "module": "stdlib.h",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts an array of any element type in place using a caller-supplied comparison function.",
+      "params": [
+        {
+          "name": "base",
+          "type": "void *",
+          "description": "Pointer to the first element of the array."
+        },
+        {
+          "name": "count",
+          "type": "size_t",
+          "description": "Number of elements in the array."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Size of each element in bytes."
+        },
+        {
+          "name": "compar",
+          "type": "int (*)(const void *, const void *)",
+          "description": "Comparator returning negative, zero, or positive for ordering."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Compare two integers for ascending order.\nint cmp_ints(const void *a, const void *b) {\n    int x = *(const int *)a;\n    int y = *(const int *)b;\n    return (x > y) - (x < y);\n}\nint main(void) {\n    int values[] = {30, 10, 20};\n    // Sort the values from low to high.\n    qsort(values, 3, sizeof *values, cmp_ints);\n    printf(\"sorted: %d %d %d\\n\", values[0], values[1], values[2]);\n    return 0;\n}",
+        "output": "sorted: 10 20 30",
+        "caption": "qsort in everyday use"
+      },
+      "gotcha": "qsort rearranges the original array in place, so make a copy first when you need to keep the original order.",
+      "related": [
+        "bsearch",
+        "memcpy"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "array"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/algorithm/qsort"
+    },
+    {
+      "id": "bsearch",
+      "name": "bsearch",
+      "signature": "void *bsearch(const void *key, const void *base, size_t count, size_t size, int (*compar)(const void *, const void *))",
+      "module": "stdlib.h",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Searches a sorted array using binary search and returns a pointer to the matching element, or null when absent.",
+      "params": [
+        {
+          "name": "key",
+          "type": "const void *",
+          "description": "Value to search for."
+        },
+        {
+          "name": "base",
+          "type": "const void *",
+          "description": "Pointer to the first element of the sorted array."
+        },
+        {
+          "name": "count",
+          "type": "size_t",
+          "description": "Number of elements in the array."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Size of each element in bytes."
+        },
+        {
+          "name": "compar",
+          "type": "int (*)(const void *, const void *)",
+          "description": "Comparator matching the one used to sort the array."
+        }
+      ],
+      "returns": "void *",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Compare two integers for ordering.\nint cmp_ints(const void *a, const void *b) {\n    return (*(const int *)a > *(const int *)b) - (*(const int *)a < *(const int *)b);\n}\nint main(void) {\n    int values[] = {10, 20, 30};\n    int wanted = 20;\n    // Search the sorted array for the wanted value.\n    int *found = bsearch(&wanted, values, 3, sizeof *values, cmp_ints);\n    if (found != NULL) printf(\"found %d\\n\", *found);\n    return 0;\n}",
+        "output": "found 20",
+        "caption": "bsearch in everyday use"
+      },
+      "gotcha": "bsearch requires the array to already be sorted using the same comparator, otherwise results are meaningless.",
+      "related": [
+        "qsort",
+        "strcmp"
+      ],
+      "keywords": [
+        "search",
+        "binary",
+        "sorted"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/algorithm/bsearch"
+    },
+    {
+      "id": "fopen",
+      "name": "fopen",
+      "signature": "FILE *fopen(const char *path, const char *mode)",
+      "module": "stdio.h",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Opens a file at the given path and returns a FILE stream for reading or writing.",
+      "params": [
+        {
+          "name": "path",
+          "type": "const char *",
+          "description": "Path to the file to open."
+        },
+        {
+          "name": "mode",
+          "type": "const char *",
+          "description": "Access mode such as \"r\" for read, \"w\" for write, or \"a\" for append."
+        }
+      ],
+      "returns": "FILE *",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdio header.\n#include <stdio.h>\n// Open a file for reading.\nFILE *fp = fopen(\"notes.txt\", \"r\");\n// Check that the file opened successfully.\nif (fp == NULL) return 1;\n// Close the file once done.\nfclose(fp);",
+        "output": "(opens notes.txt silently and exits with status 0)",
+        "caption": "fopen in everyday use"
+      },
+      "gotcha": "fopen returns NULL when the file cannot be opened, so always check the result before using the stream.",
+      "related": [
+        "fread"
+      ],
+      "keywords": [
+        "open",
+        "file",
+        "stream"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/io/fopen"
+    },
+    {
+      "id": "fread",
+      "name": "fread",
+      "signature": "size_t fread(void *ptr, size_t size, size_t count, FILE *stream)",
+      "module": "stdio.h",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads count items of size bytes each from a stream into memory and returns the number of items read.",
+      "params": [
+        {
+          "name": "ptr",
+          "type": "void *",
+          "description": "Memory block receiving the bytes read."
+        },
+        {
+          "name": "size",
+          "type": "size_t",
+          "description": "Size of each item to read in bytes."
+        },
+        {
+          "name": "count",
+          "type": "size_t",
+          "description": "Maximum number of items to read."
+        },
+        {
+          "name": "stream",
+          "type": "FILE *",
+          "description": "Input stream to read from."
+        }
+      ],
+      "returns": "size_t",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdio header.\n#include <stdio.h>\n// Open a file in binary read mode.\nFILE *fp = fopen(\"data.bin\", \"rb\");\nif (fp == NULL) return 1;\n// Read one 32-byte record into a buffer.\nunsigned char record[32];\nsize_t got = fread(record, 1, 32, fp);\n// Report how many bytes were actually read.\nprintf(\"read %zu bytes\\n\", got);\nfclose(fp);",
+        "output": "read 32 bytes",
+        "caption": "fread in everyday use"
+      },
+      "gotcha": "fread may return fewer items than requested at end of file or on error, so compare the return value against count.",
+      "related": [
+        "fopen"
+      ],
+      "keywords": [
+        "read",
+        "bytes",
+        "binary"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/io/fread"
+    },
+    {
+      "id": "strtol",
+      "name": "strtol",
+      "signature": "long strtol(const char *str, char **endptr, int base)",
+      "module": "stdlib.h",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Converts the leading part of a string to a long integer using the given numeric base.",
+      "params": [
+        {
+          "name": "str",
+          "type": "const char *",
+          "description": "String containing the number text."
+        },
+        {
+          "name": "endptr",
+          "type": "char **",
+          "description": "Pointer receiving the address of the first unused character."
+        },
+        {
+          "name": "base",
+          "type": "int",
+          "description": "Numeric base, such as 10 for decimal or 16 for hexadecimal."
+        }
+      ],
+      "returns": "long",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Create numeric text from user input.\nchar text[] = \"42\";\n// Convert the text into a whole number.\nlong number = strtol(text, NULL, 10);\n// Add one using integer arithmetic.\nlong result = number + 1;\n// Print the calculated result.\nprintf(\"result = %ld\\n\", result);",
+        "output": "result = 43",
+        "caption": "strtol in everyday use"
+      },
+      "gotcha": "strtol returns LONG_MIN or LONG_MAX and sets errno on overflow, so check errno when validating user input.",
+      "related": [
+        "abs"
+      ],
+      "keywords": [
+        "parse",
+        "convert",
+        "integer"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strtol"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "int abs(int n)",
+      "module": "stdlib.h",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of an integer, removing its negative sign.",
+      "params": [
+        {
+          "name": "n",
+          "type": "int",
+          "description": "Integer whose distance from zero is needed."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdlib and stdio headers.\n#include <stdlib.h>\n#include <stdio.h>\n// Create a negative temperature reading.\nint temperature = -7;\n// Find the value without its negative sign.\nint distance = abs(temperature);\n// Print the positive magnitude.\nprintf(\"distance = %d\\n\", distance);",
+        "output": "distance = 7",
+        "caption": "abs in everyday use"
+      },
+      "gotcha": "abs works on int values; for long integers use labs, and for floating point use fabs from math.h.",
+      "related": [
+        "strtol"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "math"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/numeric/math/abs"
+    },
+    {
+      "id": "fputs",
+      "name": "fputs",
+      "signature": "int fputs(const char *s, FILE *stream)",
+      "module": "stdio.h",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a null-terminated string to a stream without adding a trailing newline.",
+      "params": [
+        {
+          "name": "s",
+          "type": "const char *",
+          "description": "String to write."
+        },
+        {
+          "name": "stream",
+          "type": "FILE *",
+          "description": "Output stream such as stdout or a file."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "c",
+        "code": "// Include stdio header.\n#include <stdio.h>\n// Write a message to standard output without a newline.\nfputs(\"hello \", stdout);\n// Continue on the same line.\nfputs(\"world\\n\", stdout);",
+        "output": "hello world",
+        "caption": "fputs in everyday use"
+      },
+      "gotcha": "Unlike puts, fputs does not append a newline, so add one explicitly when you want line breaks.",
+      "related": [
+        "printf"
+      ],
+      "keywords": [
+        "write",
+        "string",
+        "stream"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/io/fputs"
+    },
+    {
+      "id": "strcat",
+      "name": "strcat",
+      "signature": "char *strcat(char *dest, const char *src)",
+      "module": "string.h",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Appends a copy of the source string to the end of the destination string.",
+      "params": [
+        {
+          "name": "dest",
+          "type": "char *",
+          "description": "Destination string with enough space for the append."
+        },
+        {
+          "name": "src",
+          "type": "const char *",
+          "description": "Source string to append."
+        }
+      ],
+      "returns": "char *",
+      "example": {
+        "lang": "c",
+        "code": "// Include string and stdio headers.\n#include <string.h>\n#include <stdio.h>\n// Create a destination string with spare space.\nchar greeting[20] = \"hello \";\n// Append the name to the greeting.\nstrcat(greeting, \"Ada\");\n// Print the combined greeting.\nprintf(\"%s\\n\", greeting);",
+        "output": "hello Ada",
+        "caption": "strcat in everyday use"
+      },
+      "gotcha": "strcat does not check destination size, so writing past the buffer end causes a buffer overflow.",
+      "related": [
+        "strlen",
+        "strncpy"
+      ],
+      "keywords": [
+        "append",
+        "concatenate",
+        "string"
+      ],
+      "docUrl": "https://en.cppreference.com/w/c/string/byte/strcat"
+    }
+  ]
+}

@@ -1,0 +1,707 @@
+{
+  "langId": "kotlin",
+  "langName": "Kotlin",
+  "shikiLang": "kotlin",
+  "officialDocsName": "Kotlin Standard Library API Reference",
+  "officialDocsUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+  "beginnerNote": "Kotlin uses val for values that do not change and var for values that can. Functions often use named arguments, and collection operations work naturally on lists.",
+  "walkthrough": {
+    "title": "Count the words in a typed answer",
+    "subtitle": "Read input, clean it, split it into words, and count the collection.",
+    "code": "// Ask the person for a short phrase.\nprintln(\"Phrase: \")\n// Read one line from standard input.\nval answer = readln()\n// Remove whitespace around the complete phrase.\nval clean = answer.trim()\n// Split the phrase into individual words.\nval words = clean.split(\" \")\n// Print the number of words.\nprintln(\"That phrase has ${words.size} words.\")",
+    "output": "Phrase: That phrase has 4 words.",
+    "fnIds": [
+      "readln",
+      "trim",
+      "split",
+      "list-size"
+    ]
+  },
+  "functions": [
+    {
+      "id": "println",
+      "name": "println",
+      "signature": "fun println(message: Any?)",
+      "module": "kotlin.io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a value to standard output followed by a newline, making it the usual choice for program output.",
+      "params": [
+        {
+          "name": "message",
+          "type": "Any?",
+          "description": "The value or object to display; null is printed as null."
+        }
+      ],
+      "returns": "Unit",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a greeting value.\nval greeting = \"Hello, Tracewise!\"\n// Add the name of the person being greeted.\nval name = \"Ada\"\n// Combine the two pieces into one message.\nval message = \"$greeting $name\"\n// Print the completed message.\nprintln(message)",
+        "output": "Hello, Tracewise! Ada",
+        "caption": "println in everyday use"
+      },
+      "gotcha": "println always ends the line; use print when several values should remain on the same line.",
+      "related": [
+        "readln"
+      ],
+      "keywords": [
+        "println",
+        "output",
+        "print"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-println/"
+    },
+    {
+      "id": "readln",
+      "name": "readln",
+      "signature": "fun readln(): String",
+      "module": "kotlin.io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input and returns it as a string for use in command-line programs.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Display a question for the person using the program.\nprint(\"Name: \")\n// Read one line typed by the user.\nval name = readln()\n// Remove accidental spaces around the answer.\nval clean = name.trim()\n// Greet the person by name.\nprintln(\"Hello, $clean!\")",
+        "output": "Name: Hello, Ada!",
+        "caption": "readln in everyday use"
+      },
+      "gotcha": "readln is intended for standard input and can fail in environments where no console input is available.",
+      "related": [
+        "println",
+        "trim"
+      ],
+      "keywords": [
+        "readln",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-readln/"
+    },
+    {
+      "id": "trim",
+      "name": "String.trim",
+      "signature": "fun String.trim(): String",
+      "module": "kotlin.text",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with leading and trailing whitespace removed while preserving inner spaces.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create text with unwanted edge spaces.\nval messy = \"  hello  \"\n// Remove whitespace from both ends.\nval clean = messy.trim()\n// Show brackets to make the cleanup visible.\nprintln(\"[$clean]\")",
+        "output": "[hello]",
+        "caption": "String.trim in everyday use"
+      },
+      "gotcha": "trim changes only the outer edges; use replace or other transformations when inner whitespace must also change.",
+      "related": [
+        "replace",
+        "lowercase"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/trim.html"
+    },
+    {
+      "id": "lowercase",
+      "name": "String.lowercase",
+      "signature": "fun String.lowercase(): String",
+      "module": "kotlin.text",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of the string with its letters converted to lowercase using Unicode-aware rules.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create mixed-case text.\nval original = \"TRACEWISE\"\n// Convert the text to lowercase.\nval normalized = original.lowercase()\n// Display the normalized value.\nprintln(normalized)",
+        "output": "tracewise",
+        "caption": "String.lowercase in everyday use"
+      },
+      "gotcha": "The operation can change the number of characters in a few languages, so compare normalized values rather than assuming fixed length.",
+      "related": [
+        "trim"
+      ],
+      "keywords": [
+        "lowercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/lowercase.html"
+    },
+    {
+      "id": "split",
+      "name": "String.split",
+      "signature": "fun String.split(vararg delimiters: String, ignoreCase: Boolean = false, limit: Int = 0): List<String>",
+      "module": "kotlin.text",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into a list of pieces at occurrences of the chosen delimiter text.",
+      "params": [
+        {
+          "name": "delimiters",
+          "type": "String",
+          "description": "One or more delimiter strings."
+        },
+        {
+          "name": "ignoreCase",
+          "type": "Boolean",
+          "description": "Whether delimiter matching ignores letter case.",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "description": "The maximum number of pieces; zero means no limit.",
+          "optional": true
+        }
+      ],
+      "returns": "List<String>",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a comma-separated list.\nval text = \"red,green,blue\"\n// Split the text at every comma.\nval colors = text.split(\",\")\n// Count the resulting pieces.\nprintln(colors.size)",
+        "output": "3",
+        "caption": "String.split in everyday use"
+      },
+      "gotcha": "A trailing delimiter can create an empty final element, and the limit rules differ when the limit is zero.",
+      "related": [
+        "join-to-string"
+      ],
+      "keywords": [
+        "split",
+        "list",
+        "separator"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/split.html"
+    },
+    {
+      "id": "join-to-string",
+      "name": "Iterable.joinToString",
+      "signature": "fun <T> Iterable<T>.joinToString(separator: CharSequence = \", \", prefix: CharSequence = \"\", postfix: CharSequence = \"\", limit: Int = -1, truncated: CharSequence = \"...\", transform: ((T) -> CharSequence)? = null): String",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines collection elements into one string with optional separators, prefixes, suffixes, and custom formatting.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "CharSequence",
+          "description": "Text placed between values."
+        },
+        {
+          "name": "prefix",
+          "type": "CharSequence",
+          "description": "Text placed before the first value.",
+          "optional": true
+        },
+        {
+          "name": "postfix",
+          "type": "CharSequence",
+          "description": "Text placed after the last value.",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "Int",
+          "description": "Maximum number of items to include.",
+          "optional": true
+        },
+        {
+          "name": "truncated",
+          "type": "CharSequence",
+          "description": "Text shown when the limit is reached.",
+          "optional": true
+        },
+        {
+          "name": "transform",
+          "type": "((T) -> CharSequence)?",
+          "description": "A function that formats each item.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create three words to combine.\nval words = listOf(\"learn\", \"build\", \"ship\")\n// Join the words with a comma and a space.\nval text = words.joinToString(\", \")\n// Display the combined text.\nprintln(text)",
+        "output": "learn, build, ship",
+        "caption": "Iterable.joinToString in everyday use"
+      },
+      "gotcha": "A transform can format each item, but its returned text is inserted literally without extra escaping.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "join",
+        "string",
+        "separator"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-join-to-string.html"
+    },
+    {
+      "id": "replace",
+      "name": "String.replace",
+      "signature": "fun String.replace(oldValue: String, newValue: String, ignoreCase: Boolean = false): String",
+      "module": "kotlin.text",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string after replacing every occurrence of one exact piece of text with another.",
+      "params": [
+        {
+          "name": "oldValue",
+          "type": "String",
+          "description": "The exact text to find."
+        },
+        {
+          "name": "newValue",
+          "type": "String",
+          "description": "The replacement text."
+        },
+        {
+          "name": "ignoreCase",
+          "type": "Boolean",
+          "description": "Whether matching ignores letter case.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a sentence containing the old word.\nval sentence = \"I like cats.\"\n// Replace every matching word with a new one.\nval updated = sentence.replace(\"cats\", \"dogs\")\n// Display the changed sentence.\nprintln(updated)",
+        "output": "I like dogs.",
+        "caption": "String.replace in everyday use"
+      },
+      "gotcha": "Replacement is literal and case-sensitive by default; use the ignoreCase argument only when that behavior is wanted.",
+      "related": [
+        "trim"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/replace.html"
+    },
+    {
+      "id": "string-length",
+      "name": "String.length",
+      "signature": "val String.length: Int",
+      "module": "kotlin.text",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the number of UTF-16 code units in a Kotlin string for a quick size check.",
+      "params": [],
+      "returns": "Int",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a short sentence.\nval sentence = \"Kotlin rocks\"\n// Store the number of code units.\nval length = sentence.length\n// Display the measured length.\nprintln(length)",
+        "output": "12",
+        "caption": "String.length in everyday use"
+      },
+      "gotcha": "Length counts UTF-16 code units, so an emoji or other symbol outside the basic plane can count as two.",
+      "related": [
+        "list-size",
+        "trim"
+      ],
+      "keywords": [
+        "length",
+        "characters",
+        "size"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/length.html"
+    },
+    {
+      "id": "list-add",
+      "name": "MutableCollection.add",
+      "signature": "fun <T> MutableCollection<in T>.add(element: T): Boolean",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds an element to a mutable collection and returns whether the collection changed.",
+      "params": [
+        {
+          "name": "element",
+          "type": "T",
+          "description": "The value to insert into the collection."
+        }
+      ],
+      "returns": "Boolean",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a list that can grow.\nval tasks = mutableListOf(\"read\")\n// Add a second task to the list.\ntasks.add(\"write\")\n// Display the updated task count.\nprintln(tasks.size)",
+        "output": "2",
+        "caption": "MutableCollection.add in everyday use"
+      },
+      "gotcha": "The collection must be mutable, and add returns false for some fixed-capacity or duplicate-restricted collections.",
+      "related": [
+        "list-size",
+        "map"
+      ],
+      "keywords": [
+        "list",
+        "add",
+        "mutable"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-collection/add.html"
+    },
+    {
+      "id": "list-size",
+      "name": "Collection.size",
+      "signature": "val <T> Collection<T>.size: Int",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of items currently held by a collection such as a list or set.",
+      "params": [],
+      "returns": "Int",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a list of three topics.\nval topics = listOf(\"git\", \"bash\", \"sql\")\n// Measure how many topics the list holds.\nval count = topics.size\n// Display the measured count.\nprintln(count)",
+        "output": "3",
+        "caption": "Collection.size in everyday use"
+      },
+      "gotcha": "For a very large collection, repeatedly querying size may be costly; maintain a separate counter when appropriate.",
+      "related": [
+        "list-add",
+        "reduce"
+      ],
+      "keywords": [
+        "size",
+        "count",
+        "length"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-collection/size.html"
+    },
+    {
+      "id": "map",
+      "name": "Iterable.map",
+      "signature": "fun <T, R> Iterable<T>.map(transform: (T) -> R): List<R>",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a transformation to every item and returns a new list containing the transformed values.",
+      "params": [
+        {
+          "name": "transform",
+          "type": "(T) -> R",
+          "description": "A function that converts one input item into one output item."
+        }
+      ],
+      "returns": "List<R>",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a list of prices.\nval prices = listOf(10, 20, 30)\n// Double every price in the list.\nval totals = prices.map { price -> price * 2 }\n// Display the transformed values.\nprintln(totals)",
+        "output": "[20, 40, 60]",
+        "caption": "Iterable.map in everyday use"
+      },
+      "gotcha": "map returns a new list, and its lambda must have a return type compatible with every transformed element.",
+      "related": [
+        "filter",
+        "reduce"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "lambda"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map.html"
+    },
+    {
+      "id": "filter",
+      "name": "Iterable.filter",
+      "signature": "fun <T> Iterable<T>.filter(predicate: (T) -> Boolean): List<T>",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a new list containing only the items for which the supplied predicate returns true.",
+      "params": [
+        {
+          "name": "predicate",
+          "type": "(T) -> Boolean",
+          "description": "A test that decides whether each item is kept."
+        }
+      ],
+      "returns": "List<T>",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a mixed list of numbers.\nval numbers = listOf(3, 8, 5, 12)\n// Keep only values greater than five.\nval large = numbers.filter { number -> number > 5 }\n// Display the matching values.\nprintln(large)",
+        "output": "[8, 12]",
+        "caption": "Iterable.filter in everyday use"
+      },
+      "gotcha": "filter always returns a list; use firstOrNull when only the first matching item is needed.",
+      "related": [
+        "map",
+        "sorted"
+      ],
+      "keywords": [
+        "filter",
+        "where",
+        "predicate"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-filter.html"
+    },
+    {
+      "id": "sorted",
+      "name": "Iterable.sorted",
+      "signature": "fun <T : Comparable<T>> Iterable<T>.sorted(): List<T>",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a new list with the items placed in ascending order according to their natural comparison.",
+      "params": [],
+      "returns": "List<T>",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create values in a random order.\nval values = listOf(30, 10, 20)\n// Sort the values from low to high.\nval sorted = values.sorted()\n// Display the sorted list.\nprintln(sorted)",
+        "output": "[10, 20, 30]",
+        "caption": "Iterable.sorted in everyday use"
+      },
+      "gotcha": "Elements must implement Comparable; use sortedBy to sort by a different property or custom key.",
+      "related": [
+        "filter",
+        "map"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "sorted"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-sorted.html"
+    },
+    {
+      "id": "reduce",
+      "name": "Iterable.reduce",
+      "signature": "fun <S, T : S> Iterable<T>.reduce(initial: S, operation: (acc: S, T) -> S): S",
+      "module": "kotlin.collections",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all items into one result by repeatedly updating an accumulator with each element.",
+      "params": [
+        {
+          "name": "initial",
+          "type": "S",
+          "description": "The starting accumulator value."
+        },
+        {
+          "name": "operation",
+          "type": "(acc: S, T) -> S",
+          "description": "A function that combines the accumulator and next item."
+        }
+      ],
+      "returns": "S",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create prices to add together.\nval prices = listOf(12, 8, 5)\n// Start at zero and combine every price.\nval total = prices.reduce(0) { sum, price -> sum + price }\n// Display the combined total.\nprintln(total)",
+        "output": "25",
+        "caption": "Iterable.reduce in everyday use"
+      },
+      "gotcha": "The lambda receives the accumulator before the current item, so swapping the parameter names changes the operation.",
+      "related": [
+        "map"
+      ],
+      "keywords": [
+        "reduce",
+        "aggregate",
+        "fold"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-reduce.html"
+    },
+    {
+      "id": "to-int",
+      "name": "String.toInt",
+      "signature": "fun String.toInt(): Int",
+      "module": "kotlin.text",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a numeric string into an integer and throws an exception when the text is invalid.",
+      "params": [],
+      "returns": "Int",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create numeric text from user input.\nval text = \"42\"\n// Convert the text into a whole number.\nval number = text.toInt()\n// Add one using integer arithmetic.\nval result = number + 1\n// Display the result.\nprintln(result)",
+        "output": "43",
+        "caption": "String.toInt in everyday use"
+      },
+      "gotcha": "toInt throws NumberFormatException for invalid text; use toIntOrNull when the input might not contain a number.",
+      "related": [
+        "to-double"
+      ],
+      "keywords": [
+        "to-int",
+        "parse",
+        "convert"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/toint.html"
+    },
+    {
+      "id": "to-double",
+      "name": "String.toDouble",
+      "signature": "fun String.toDouble(): Double",
+      "module": "kotlin.text",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a numeric string into a double-precision floating-point value.",
+      "params": [],
+      "returns": "Double",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create decimal text from user input.\nval text = \"3.5\"\n// Convert the text into a floating-point value.\nval price = text.toDouble()\n// Multiply the value by two.\nval total = price * 2\n// Display the calculated amount.\nprintln(total)",
+        "output": "7.0",
+        "caption": "String.toDouble in everyday use"
+      },
+      "gotcha": "toDouble throws NumberFormatException for invalid text and floating-point arithmetic may be approximate for some fractions.",
+      "related": [
+        "to-int"
+      ],
+      "keywords": [
+        "to-double",
+        "parse",
+        "decimal"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/todouble.html"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "fun abs(x: Double): Double",
+      "module": "kotlin.math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number, removing its negative sign.",
+      "params": [
+        {
+          "name": "x",
+          "type": "Double",
+          "description": "The number whose distance from zero is needed."
+        }
+      ],
+      "returns": "Double",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a negative temperature reading.\nval temperature = -7.0\n// Find the value without its negative sign.\nval distance = abs(temperature)\n// Display the positive magnitude.\nprintln(distance)",
+        "output": "7.0",
+        "caption": "abs in everyday use"
+      },
+      "gotcha": "The kotlin.math package provides overloads for common numeric types, and the result type follows the input type.",
+      "related": [
+        "to-double"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "math"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.math/-abs.html"
+    },
+    {
+      "id": "file-read-text",
+      "name": "File.readText",
+      "signature": "fun File.readText(charset: Charset = Charsets.UTF_8): String",
+      "module": "kotlin.io",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads the entire contents of a file into a string using the requested character encoding.",
+      "params": [
+        {
+          "name": "charset",
+          "type": "Charset",
+          "description": "The character encoding used to decode the bytes.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create a small file to read.\nFile(\"notes.txt\").writeText(\"hello\")\n// Read the entire file into a string.\nval text = File(\"notes.txt\").readText()\n// Display the file contents.\nprintln(text)",
+        "output": "hello",
+        "caption": "File.readText in everyday use"
+      },
+      "gotcha": "The call throws if the file is missing or unreadable, so production code should handle file-system exceptions.",
+      "related": [
+        "file-write-text"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "filesystem"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/-file/readtext.html"
+    },
+    {
+      "id": "file-write-text",
+      "name": "File.writeText",
+      "signature": "fun File.writeText(text: String, charset: Charset = Charsets.UTF_8)",
+      "module": "kotlin.io",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Writes text to a file using the requested character encoding and replaces the previous contents.",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "description": "The text to save."
+        },
+        {
+          "name": "charset",
+          "type": "Charset",
+          "description": "The character encoding used for the bytes.",
+          "optional": true
+        }
+      ],
+      "returns": "Unit",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Create the text to save.\nval content = \"saved safely\"\n// Write the text to a local file.\nFile(\"notes.txt\").writeText(content)\n// Read the file back to confirm the save.\nval saved = File(\"notes.txt\").readText()\n// Display the saved text.\nprintln(saved)",
+        "output": "saved safely",
+        "caption": "File.writeText in everyday use"
+      },
+      "gotcha": "Writing replaces the file contents, and the parent directory must exist or the call throws an exception.",
+      "related": [
+        "file-read-text"
+      ],
+      "keywords": [
+        "file",
+        "write",
+        "save"
+      ],
+      "docUrl": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/-file/writetext.html"
+    },
+    {
+      "id": "delay",
+      "name": "delay",
+      "signature": "suspend fun delay(timeMillis: Long)",
+      "module": "kotlinx.coroutines",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Suspends the current coroutine for a given time without blocking its thread, allowing asynchronous work to continue.",
+      "params": [
+        {
+          "name": "timeMillis",
+          "type": "Long",
+          "description": "How long to wait in milliseconds."
+        }
+      ],
+      "returns": "Unit",
+      "example": {
+        "lang": "kotlin",
+        "code": "// Choose a short delay in milliseconds.\nval milliseconds = 50L\n// Pause this coroutine without blocking its thread.\ndelay(milliseconds)\n// Print a message after the delay finishes.\nprintln(\"Done waiting\")",
+        "output": "Done waiting",
+        "caption": "delay in everyday use"
+      },
+      "gotcha": "delay must be called from a coroutine, commonly inside runBlocking or another suspend function.",
+      "related": [
+        "println"
+      ],
+      "keywords": [
+        "async",
+        "delay",
+        "coroutine"
+      ],
+      "docUrl": "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/delay.html"
+    }
+  ]
+}

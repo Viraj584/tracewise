@@ -1,0 +1,860 @@
+{
+  "langId": "lua",
+  "langName": "Lua",
+  "shikiLang": "lua",
+  "officialDocsName": "Lua 5.4 Manual",
+  "officialDocsUrl": "https://www.lua.org/manual/5.4/manual.html#6",
+  "beginnerNote": "Lua uses -- for single-line comments and --[[ ]] for block comments. Tables are Lua's flexible data structure used for arrays, dictionaries, and objects.",
+  "walkthrough": {
+    "title": "Count the words in a typed sentence",
+    "subtitle": "Read input, clean whitespace, split into words, and count the result.",
+    "code": "-- Ask the user to type a sentence.\nio.write(\"Sentence: \")\n-- Read one line from standard input.\nlocal answer = io.read(\"*l\")\n-- Count spaces to estimate words.\nlocal words = 0\nfor word in answer:gmatch(\"%S+\") do\n  words = words + 1\nend\n-- Display the word count.\nprint(\"That sentence has \" .. words .. \" words.\")",
+    "output": "Sentence: That sentence has 4 words.",
+    "fnIds": [
+      "io-write",
+      "io-read",
+      "string-gmatch"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print(...) -> nil",
+      "module": "base",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints one or more values to standard output and automatically adds a newline after the final value.",
+      "params": [
+        {
+          "name": "values",
+          "type": "any",
+          "description": "The values to display; each is converted to a string."
+        }
+      ],
+      "returns": "nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create the message to display.\nlocal message = \"Hello, Tracewise!\"\n-- Print the text followed by a newline.\nprint(message)",
+        "output": "Hello, Tracewise!",
+        "caption": "print in everyday use"
+      },
+      "gotcha": "print writes to standard output and returns nil; for formatted output, use string.format with print.",
+      "related": [
+        "io-write"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "display"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-print"
+    },
+    {
+      "id": "io-write",
+      "name": "io.write",
+      "signature": "io.write(value, ...) -> nil",
+      "module": "io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes one or more values to standard output without automatically adding a newline.",
+      "params": [
+        {
+          "name": "value",
+          "type": "any",
+          "description": "The value to write to output."
+        }
+      ],
+      "returns": "nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a short status message.\nlocal message = \"Working...\"\n-- Write the message without a newline.\nio.write(message)\n-- Write a space to separate the next value.\nio.write(\" \")\n-- Finish the line with a newline.\nio.write(\"done\\n\")",
+        "output": "Working... done",
+        "caption": "io.write in everyday use"
+      },
+      "gotcha": "io.write does not add newlines or convert values to strings; handle formatting explicitly.",
+      "related": [
+        "io-read"
+      ],
+      "keywords": [
+        "io.write",
+        "output",
+        "no-newline"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-io.write"
+    },
+    {
+      "id": "io-read",
+      "name": "io.read",
+      "signature": "io.read(*format) -> string|number|nil",
+      "module": "io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads from standard input and returns one line, one number, or all input based on format specifier.",
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "description": "Optional format: *l for line, *n for number, *a for all input.",
+          "optional": true
+        }
+      ],
+      "returns": "string|number|nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Display a question for the user.\nio.write(\"What is your name? \")\n-- Read one line typed by the user.\nlocal name = io.read(\"*l\")\n-- Greet the person by name.\nprint(\"Hello, \" .. name .. \"!\")",
+        "output": "What is your name? Hello, Ada!",
+        "caption": "io.read in everyday use"
+      },
+      "gotcha": "io.read returns nil when end of input is reached, so check the result before using it as a string.",
+      "related": [
+        "io-write"
+      ],
+      "keywords": [
+        "input",
+        "stdin",
+        "read"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-io.read"
+    },
+    {
+      "id": "string-formatchar",
+      "name": "string.format",
+      "signature": "string.format(format, ...) -> string",
+      "module": "string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a formatted version of all arguments by substituting them into the format string.",
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "description": "The format string with placeholders."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create values to format together.\nlocal name = \"Ada\"\nlocal count = 3\n-- Combine the values into a message.\nlocal message = string.format(\"Hello, %s! You have %d tasks.\", name, count)\n-- Display the formatted message.\nprint(message)",
+        "output": "Hello, Ada! You have 3 tasks.",
+        "caption": "string.format in everyday use"
+      },
+      "gotcha": "Lua uses %s for strings and %d for integers; the format string must match the passed arguments.",
+      "related": [
+        "print"
+      ],
+      "keywords": [
+        "format",
+        "string",
+        "printf"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-string.format"
+    },
+    {
+      "id": "string-gmatch",
+      "name": "string.gmatch",
+      "signature": "string.gmatch(subject, pattern) -> iterator",
+      "module": "string",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Returns an iterator that returns each occurrence of a pattern in the subject string.",
+      "params": [
+        {
+          "name": "subject",
+          "type": "string",
+          "description": "The string to search in."
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "description": "The pattern to match, using Lua pattern syntax."
+        }
+      ],
+      "returns": "function",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a comma-separated list.\nlocal text = \"red,green,blue\"\n-- Count words in the text.\nlocal count = 0\nfor word in text:gmatch(\"%S+\") do\n  count = count + 1\nend\n-- Display the count.\nprint(count)",
+        "output": "3",
+        "caption": "string.gmatch in everyday use"
+      },
+      "gotcha": "Lua patterns differ from regular expressions; use %%* for literal * and %[% for literal [.",
+      "related": [
+        "string-match"
+      ],
+      "keywords": [
+        "gmatch",
+        "iterate",
+        "pattern"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-string.gmatch"
+    },
+    {
+      "id": "string-match",
+      "name": "string.match",
+      "signature": "string.match(subject, pattern) -> string|number|nil",
+      "module": "string",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Checks whether the pattern occurs in the string and returns the first match or captures.",
+      "params": [
+        {
+          "name": "subject",
+          "type": "string",
+          "description": "The string to search in."
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "description": "The pattern to match, using Lua pattern syntax."
+        }
+      ],
+      "returns": "string|number|nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a sentence to search.\nlocal text = \"Hello, Tracewise!\"\n-- Check if the word Tracewise appears.\nlocal found = text:match(\"Tracewise\")\n-- Display whether it was found.\nprint(found or \"not found\")",
+        "output": "Tracewise",
+        "caption": "string.match in everyday use"
+      },
+      "gotcha": "match returns nil when there is no match; use optional chaining or conditional logic to handle this.",
+      "related": [
+        "string-gmatch"
+      ],
+      "keywords": [
+        "match",
+        "search",
+        "pattern"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-string.match"
+    },
+    {
+      "id": "table-insert",
+      "name": "table.insert",
+      "signature": "table.insert(table, value) -> table",
+      "module": "table",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends a value to the end of a table or inserts it at a specified position.",
+      "params": [
+        {
+          "name": "table",
+          "type": "table",
+          "description": "The table to modify."
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "description": "The value to append to the table."
+        }
+      ],
+      "returns": "table",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create an empty list.\nlocal items = {}\n-- Append one element to the list.\ntable.insert(items, \"first\")\n-- Append another element.\ntable.insert(items, \"second\")\n-- Display the list size.\nprint(#items)",
+        "output": "2",
+        "caption": "table.insert in everyday use"
+      },
+      "gotcha": "table.insert modifies the original table; be aware when passing tables to functions.",
+      "related": [
+        "table-length",
+        "table-remove"
+      ],
+      "keywords": [
+        "insert",
+        "append",
+        "table"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-table.insert"
+    },
+    {
+      "id": "table-length",
+      "name": "#table (length)",
+      "signature": "#table -> number",
+      "module": "table",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a table sequence or the largest numerical index plus one.",
+      "params": [],
+      "returns": "number",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a list of three items.\nlocal items = { \"apple\", \"banana\", \"cherry\" }\n-- Get the number of items.\nlocal count = #items\n-- Display the count.\nprint(count)",
+        "output": "3",
+        "caption": "table length in everyday use"
+      },
+      "gotcha": "# works only for array-like tables; for dictionary tables, count manually with pairs.",
+      "related": [
+        "table-insert"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "size"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-length"
+    },
+    {
+      "id": "table-remove",
+      "name": "table.remove",
+      "signature": "table.remove(table, index) -> value",
+      "module": "table",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Removes from a table and returns the element at the given index, shifting subsequent elements down.",
+      "params": [
+        {
+          "name": "table",
+          "type": "table",
+          "description": "The table to modify."
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "description": "The position to remove; defaults to the last element.",
+          "optional": true
+        }
+      ],
+      "returns": "any",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a list of tasks.\nlocal tasks = { \"read\", \"write\", \"review\" }\n-- Remove the second task.\nlocal removed = table.remove(tasks, 2)\n-- Display the removed task.\nprint(\"Removed: \" .. removed)\n-- Display the new length.\nprint(\"Remaining: \" .. #tasks)",
+        "output": "Removed: write\nRemaining: 2",
+        "caption": "table.remove in everyday use"
+      },
+      "gotcha": "table.remove shifts elements, which can be slow for large tables; consider using a linked list for frequent removals.",
+      "related": [
+        "table-insert"
+      ],
+      "keywords": [
+        "remove",
+        "delete",
+        "table"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-table.remove"
+    },
+    {
+      "id": "table-sort",
+      "name": "table.sort",
+      "signature": "table.sort(table, function) -> table",
+      "module": "table",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts a table in place using the provided comparison function.",
+      "params": [
+        {
+          "name": "table",
+          "type": "table",
+          "description": "The table to sort."
+        },
+        {
+          "name": "function",
+          "type": "function",
+          "description": "A comparison function that returns true if a should come before b.",
+          "optional": true
+        }
+      ],
+      "returns": "table",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create values in a random order.\nlocal values = { 30, 10, 20 }\n-- Sort the values from low to high.\ntable.sort(values)\n-- Display the sorted values.\nfor i, v in ipairs(values) do\n  print(v)\nend",
+        "output": "10\n20\n30",
+        "caption": "table.sort in everyday use"
+      },
+      "gotcha": "table.sort modifies the original table; use a copy if preserving the order matters.",
+      "related": [
+        "table-filter"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "table"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-table.sort"
+    },
+    {
+      "id": "table-filter",
+      "name": "table.filter (custom)",
+      "signature": "for i, v in ipairs(tbl) do if pred(v) then res[#res+1] = v end end -> table",
+      "module": "table",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Lua does not have a built-in filter; this pattern iterates a table and keeps matching elements.",
+      "params": [],
+      "returns": "table",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a mixed list of numbers.\nlocal numbers = { 3, 8, 5, 12 }\n-- Filter to keep values greater than five.\nlocal large = {}\nfor _, number in ipairs(numbers) do\n  if number > 5 then\n    table.insert(large, number)\n  end\nend\n-- Display the filtered values.\nfor i, v in ipairs(large) do\n  print(i .. \": \" .. v)\nend",
+        "output": "1: 8\n2: 12",
+        "caption": "table filtering pattern in everyday use"
+      },
+      "gotcha": "This is a common pattern; consider using a utility function for repeated filtering operations.",
+      "related": [
+        "table-insert"
+      ],
+      "keywords": [
+        "filter",
+        "where",
+        "table"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#6.1"
+    },
+    {
+      "id": "table-map",
+      "name": "table.map (custom)",
+      "signature": "for i, v in ipairs(tbl) do res[i] = fn(v) end -> table",
+      "module": "table",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Lua does not have a built-in map; this pattern transforms each element into a new table.",
+      "params": [],
+      "returns": "table",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a list of prices.\nlocal prices = { 10, 20, 30 }\n-- Double each price and collect results.\nlocal totals = {}\nfor i, price in ipairs(prices) do\n  totals[i] = price * 2\nend\n-- Display the transformed values.\nfor i, v in ipairs(totals) do\n  print(v)\nend",
+        "output": "20\n40\n60",
+        "caption": "table mapping pattern in everyday use"
+      },
+      "gotcha": "This pattern preserves the original order; use pairs for unordered iteration.",
+      "related": [
+        "table-insert"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "table"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#6.1"
+    },
+    {
+      "id": "tonumber",
+      "name": "tonumber",
+      "signature": "tonumber(e, base) -> number|nil",
+      "module": "math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Converts the first argument to a number if possible, or returns nil if the conversion fails.",
+      "params": [
+        {
+          "name": "e",
+          "type": "any",
+          "description": "The value to convert to a number."
+        },
+        {
+          "name": "base",
+          "type": "number",
+          "description": "Optional base for numeral conversion (e.g., 16 for hexadecimal).",
+          "optional": true
+        }
+      ],
+      "returns": "number|nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create numeric text from user input.\nlocal text = \"42\"\n-- Convert the text into a whole number.\nlocal number = tonumber(text)\n-- Add one using integer arithmetic.\nlocal result = number + 1\n-- Display the result.\nprint(result)",
+        "output": "43",
+        "caption": "tonumber in everyday use"
+      },
+      "gotcha": "tonumber returns nil for non-numeric strings rather than throwing; check before using arithmetic operations.",
+      "related": [
+        "tostring"
+      ],
+      "keywords": [
+        "tonumber",
+        "parse",
+        "convert"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-tonumber"
+    },
+    {
+      "id": "tostring",
+      "name": "tostring",
+      "signature": "tostring(e) -> string",
+      "module": "base",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Returns a string representation of its argument for printing or concatenation.",
+      "params": [
+        {
+          "name": "e",
+          "type": "any",
+          "description": "The value to convert to a string."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a numeric value.\nlocal count = 42\n-- Convert to string for display.\nlocal text = tostring(count)\n-- Display with a label.\nprint(\"Count: \" .. text)",
+        "output": "Count: 42",
+        "caption": "tostring in everyday use"
+      },
+      "gotcha": "tables and functions have no meaningful string representation; tostring on these returns something like \"table: 0x...\".",
+      "related": [
+        "tonumber"
+      ],
+      "keywords": [
+        "tostring",
+        "convert",
+        "string"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-tostring"
+    },
+    {
+      "id": "math-random",
+      "name": "math.random",
+      "signature": "math.random([m, n]) -> number",
+      "module": "math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns a pseudo-random number between 1 and the maximum, or between m and n if both are given.",
+      "params": [
+        {
+          "name": "m",
+          "type": "number",
+          "description": "The inclusive lower bound, or the upper bound if n is not given.",
+          "optional": true
+        },
+        {
+          "name": "n",
+          "type": "number",
+          "description": "The inclusive upper bound.",
+          "optional": true
+        }
+      ],
+      "returns": "number",
+      "example": {
+        "lang": "lua",
+        "code": "-- Seed the random number generator once.\nmath.randomseed(os.time())\n-- Get a random integer from 1 to 100.\nlocal roll = math.random(1, 100)\n-- Display the random roll.\nprint(\"You rolled: \" .. roll)",
+        "output": "You rolled: 42",
+        "caption": "math.random in everyday use"
+      },
+      "gotcha": "Always seed with math.randomseed(os.time()) at program start for true randomness.",
+      "related": [
+        "math-abs"
+      ],
+      "keywords": [
+        "random",
+        "dice",
+        "number"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-math.random"
+    },
+    {
+      "id": "math-abs",
+      "name": "math.abs",
+      "signature": "math.abs(x) -> number",
+      "module": "math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number, removing its negative sign if present.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "description": "The number whose distance from zero is needed."
+        }
+      ],
+      "returns": "number",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a negative temperature.\nlocal temperature = -7.5\n-- Find the distance from zero.\nlocal distance = math.abs(temperature)\n-- Display the positive magnitude.\nprint(distance)",
+        "output": "7.5",
+        "caption": "math.abs in everyday use"
+      },
+      "gotcha": "math.abs does not work on strings; use tonumber first if needed.",
+      "related": [
+        "math-random"
+      ],
+      "keywords": [
+        "abs",
+        "absolute",
+        "magnitude"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-math.abs"
+    },
+    {
+      "id": "file-read",
+      "name": "io.open",
+      "signature": "io.open(filename, mode) -> file|nil",
+      "module": "io",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Opens a file and returns a file handle for reading, writing, or appending.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "The path of the file to open."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "The access mode: \"r\" for read, \"w\" for write, \"a\" for append.",
+          "optional": true
+        }
+      ],
+      "returns": "file|nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a small file to read.\nlocal file = io.open(\"notes.txt\", \"w\")\nfile:write(\"hello world\\n\")\nfile:close()\n-- Read the entire file into a string.\nlocal handle = io.open(\"notes.txt\", \"r\")\nlocal contents = handle:read(\"*a\")\n-- Display the file contents.\nprint(contents)",
+        "output": "hello world",
+        "caption": "io.open for file reading"
+      },
+      "gotcha": "io.open returns nil on failure; check the second return value for the error message.",
+      "related": [
+        "file-write"
+      ],
+      "keywords": [
+        "file",
+        "open",
+        "read",
+        "filesystem"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-io.open"
+    },
+    {
+      "id": "file-write",
+      "name": "file:write",
+      "signature": "file:write(value) -> file",
+      "module": "io",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Writes a string to an open file handle and returns the file handle for chaining.",
+      "params": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The text to write to the file."
+        }
+      ],
+      "returns": "file",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create or overwrite a file.\nlocal file = io.open(\"notes.txt\", \"w\")\n-- Write text to the file.\nfile:write(\"saved safely\\n\")\n-- Close the file handle.\nfile:close()\n-- Display confirmation.\nprint(\"File written.\")",
+        "output": "File written.",
+        "caption": "file:write for file writing"
+      },
+      "gotcha": "Always close the file handle with file:close() to ensure data is flushed to disk.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "write",
+        "save",
+        "file"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-file.write"
+    },
+    {
+      "id": "json-encode",
+      "name": "json.encode",
+      "signature": "cjson.encode(value) -> string",
+      "module": "cjson",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Serializes a Lua table into a JSON string for APIs, files, or browser communication.",
+      "params": [
+        {
+          "name": "value",
+          "type": "any",
+          "description": "The Lua value to convert to JSON."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "lua",
+        "code": "-- Load the cjson library.\nlocal cjson = require(\"cjson\")\n-- Create a table to encode.\nlocal data = { name = \"Ada\", active = true }\n-- Convert to JSON text.\nlocal json = cjson.encode(data)\n-- Display the JSON text.\nprint(json)",
+        "output": "{\"name\":\"Ada\",\"active\":true}",
+        "caption": "json.encode in everyday use"
+      },
+      "gotcha": "Only JSON-compatible types are supported: tables with string keys, arrays, strings, numbers, booleans, and null.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "serialize"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-string.format"
+    },
+    {
+      "id": "json-decode",
+      "name": "json.decode",
+      "signature": "cjson.decode(json) -> table",
+      "module": "cjson",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON text into a Lua table so an application can work with the decoded data.",
+      "params": [
+        {
+          "name": "json",
+          "type": "string",
+          "description": "The JSON text to parse."
+        }
+      ],
+      "returns": "table",
+      "example": {
+        "lang": "lua",
+        "code": "-- Load the cjson library.\nlocal cjson = require(\"cjson\")\n-- Create JSON text received from another program.\nlocal json = '{\"name\":\"Ada\",\"age\":36}'\n-- Decode into a Lua table.\nlocal data = cjson.decode(json)\n-- Read one decoded value.\nlocal name = data.name\n-- Display the decoded value.\nprint(name)",
+        "output": "Ada",
+        "caption": "json.decode in everyday use"
+      },
+      "gotcha": "Malformed JSON throws an error; wrap the call in pcall for safe handling of invalid input.",
+      "related": [
+        "json-encode"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-string.format"
+    },
+    {
+      "id": "for-loop",
+      "name": "for",
+      "signature": "for var = start, stop, step do ... end",
+      "module": "base",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Repeats a block of code while a numeric variable stays within a range, incrementing by a step each iteration.",
+      "params": [],
+      "returns": "nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Count from 1 to 5 using a for loop.\nfor i = 1, 5 do\n  print(\"Step \" .. i)\nend",
+        "output": "Step 1\nStep 2\nStep 3\nStep 4\nStep 5",
+        "caption": "for loop in everyday use"
+      },
+      "gotcha": "The loop variable is local to the loop; it is not accessible after the block ends in some Lua versions.",
+      "related": [
+        "while-loop"
+      ],
+      "keywords": [
+        "for",
+        "loop",
+        "iterate"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#3.3.5"
+    },
+    {
+      "id": "while-loop",
+      "name": "while",
+      "signature": "while exp do ... end",
+      "module": "base",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Repeats a block of code while a condition remains true, checking the condition at the start of each iteration.",
+      "params": [],
+      "returns": "nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Count down from 5 using a while loop.\nlocal count = 5\nwhile count > 0 do\n  print(\"Countdown: \" .. count)\n  count = count - 1\nend\nprint(\"Blast off!\")",
+        "output": "Countdown: 5\nCountdown: 4\nCountdown: 3\nCountdown: 2\nCountdown: 1\nBlast off!",
+        "caption": "while loop in everyday use"
+      },
+      "gotcha": "Make sure the loop condition changes inside the block; otherwise you will create an infinite loop.",
+      "related": [
+        "for-loop"
+      ],
+      "keywords": [
+        "while",
+        "loop",
+        "condition"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#3.3.5"
+    },
+    {
+      "id": "if-else",
+      "name": "if",
+      "signature": "if exp then ... elseif exp then ... else ... end",
+      "module": "base",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses which block of code to run based on conditional tests, executing only one branch.",
+      "params": [],
+      "returns": "nil",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a number to test.\nlocal score = 85\n-- Check the grade level.\nif score >= 90 then\n  print(\"Excellent\")\nelseif score >= 60 then\n  print(\"Pass\")\nelse\n  print(\"Fail\")\nend",
+        "output": "Pass",
+        "caption": "if-else in everyday use"
+      },
+      "gotcha": "Lua only considers nil and false as false; any other value including 0 is true.",
+      "related": [
+        "for-loop",
+        "while-loop"
+      ],
+      "keywords": [
+        "if",
+        "else",
+        "condition"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#3.3.4"
+    },
+    {
+      "id": "ipairs",
+      "name": "ipairs",
+      "signature": "ipairs(table) -> iterator",
+      "module": "base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns an iterator that traverses a table's array portion in order by numeric index.",
+      "params": [
+        {
+          "name": "table",
+          "type": "table",
+          "description": "The table to iterate over."
+        }
+      ],
+      "returns": "function",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a list of colors.\nlocal colors = { \"red\", \"green\", \"blue\" }\n-- Iterate over the list.\nfor index, color in ipairs(colors) do\n  print(index .. \": \" .. color)\nend",
+        "output": "1: red\n2: green\n3: blue",
+        "caption": "ipairs in everyday use"
+      },
+      "gotcha": "ipairs only iterates sequential numeric keys starting from 1; use pairs for string keys or non-sequential numbers.",
+      "related": [
+        "pairs"
+      ],
+      "keywords": [
+        "ipairs",
+        "iterate",
+        "table"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-ipairs"
+    },
+    {
+      "id": "pairs",
+      "name": "pairs",
+      "signature": "pairs(table) -> iterator",
+      "module": "base",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns an iterator that traverses all keys and values of a table in no particular order.",
+      "params": [
+        {
+          "name": "table",
+          "type": "table",
+          "description": "The table to iterate over."
+        }
+      ],
+      "returns": "function",
+      "example": {
+        "lang": "lua",
+        "code": "-- Create a dictionary.\nlocal person = { name = \"Ada\", level = 5 }\n-- Iterate over all entries.\nfor key, value in pairs(person) do\n  print(key .. \" = \" .. value)\nend",
+        "output": "name = Ada\nlevel = 5",
+        "caption": "pairs in everyday use"
+      },
+      "gotcha": "pairs iterates in undefined order; for consistent output, sort keys first or use a sequence table.",
+      "related": [
+        "ipairs"
+      ],
+      "keywords": [
+        "pairs",
+        "iterate",
+        "dictionary"
+      ],
+      "docUrl": "https://www.lua.org/manual/5.4/manual.html#pdf-pairs"
+    }
+  ]
+}

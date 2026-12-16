@@ -1,4 +1,4 @@
-import { books, certifications, distros, loadAllLanguages, loadAllRoadmaps, tracks } from '@/content'
+import { books, certifications, distros, functionCatalog, functionSearchIndex, loadAllLanguages, loadAllRoadmaps, tracks } from '@/content'
 import { domainResources } from '@/content/domain-resources'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
@@ -20,6 +20,12 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
   const items: SearchItem[] = [
     { title: 'Board', kind: 'Page', href: '/' },
     { title: 'Languages', kind: 'Page', href: '/languages' },
+    {
+      title: 'Function Atlas',
+      kind: 'Page',
+      href: '/functions',
+      hint: `${functionSearchIndex.length} explained functions across all ${functionCatalog.length} languages`,
+    },
     { title: 'Roadmaps', kind: 'Page', href: '/roadmaps', hint: 'Find my path, learning paths' },
     { title: 'Custom roadmap studio', kind: 'Page', href: '/roadmaps#custom-studio', hint: 'Build, clone, import, and export personal PCB roadmaps' },
     { title: 'Computing from scratch', kind: 'First exercise', href: '/roadmaps?path=basics', hint: 'Bit switches and binary numbers' },
@@ -123,5 +129,21 @@ export async function buildSearchIndex(extra: SearchItem[] = []): Promise<Search
       href: `/stacks?stack=${encodeURIComponent(s.id)}`,
       hint: s.pipeline,
     })
+  for (const fc of functionCatalog) {
+    items.push({
+      title: `${fc.langName} functions`,
+      kind: 'Function Atlas',
+      href: `/functions/${fc.langId}`,
+      hint: `${fc.functionCount} functions · ${fc.officialDocsName}`,
+    })
+  }
+  for (const fn of functionSearchIndex) {
+    items.push({
+      title: `${fn.langName}: ${fn.name}`,
+      kind: `${fn.langName} function`,
+      href: `/functions/${fn.langId}#fn-${fn.id}`,
+      hint: [fn.summary, ...fn.keywords].join(' · '),
+    })
+  }
   return [...items, ...extra]
 }

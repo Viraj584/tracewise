@@ -1,0 +1,871 @@
+{
+  "langId": "go",
+  "langName": "Go",
+  "shikiLang": "go",
+  "officialDocsName": "Go standard library documentation",
+  "officialDocsUrl": "https://pkg.go.dev/std",
+  "beginnerNote": "Go favors clarity and explicit errors, so check every error return and prefer the standard library over clever tricks.",
+  "walkthrough": {
+    "title": "Read a number and print it doubled",
+    "subtitle": "Combine scanning, trimming, and integer parsing in one program.",
+    "code": "// Package main makes this an executable program.\npackage main\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n    \"strconv\"\n    \"strings\"\n)\nfunc main() {\n    // Ask the person to type a number.\n    fmt.Print(\"Number: \")\n    // Scan one line from standard input.\n    scanner := bufio.NewScanner(os.Stdin)\n    scanner.Scan()\n    // Remove whitespace around the input.\n    text := strings.TrimSpace(scanner.Text())\n    // Convert the text into an integer.\n    number, _ := strconv.Atoi(text)\n    // Print the number doubled.\n    fmt.Println(number * 2)\n}",
+    "output": "Number: 21\n42",
+    "fnIds": [
+      "fmt-println",
+      "bufio-new-scanner",
+      "strings-trim-space",
+      "strconv-atoi"
+    ]
+  },
+  "functions": [
+    {
+      "id": "fmt-println",
+      "name": "fmt.Println",
+      "signature": "func Println(a ...any) (n int, err error)",
+      "module": "fmt",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints its operands to standard output separated by spaces and followed by a newline.",
+      "params": [
+        {
+          "name": "a",
+          "type": "...any",
+          "description": "The values to print."
+        }
+      ],
+      "returns": "(n int, err error)",
+      "example": {
+        "lang": "go",
+        "code": "// Package main makes this an executable program.\npackage main\n// Import the formatted output package.\nimport \"fmt\"\n// Every Go program starts in main.\nfunc main() {\n    // Store a whole number in a variable.\n    score := 42\n    // Print the score followed by a newline.\n    fmt.Println(\"score =\", score)\n}",
+        "output": "score = 42",
+        "caption": "fmt.Println in everyday use"
+      },
+      "gotcha": "Println adds spaces between operands and always ends with a newline.",
+      "related": [
+        "fmt-sprintf"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "stdout"
+      ],
+      "docUrl": "https://pkg.go.dev/fmt#Println"
+    },
+    {
+      "id": "fmt-sprintf",
+      "name": "fmt.Sprintf",
+      "signature": "func Sprintf(format string, a ...any) string",
+      "module": "fmt",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Builds a formatted string according to a format specifier and returns it instead of printing.",
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "description": "Format string with verbs such as %d and %s."
+        },
+        {
+          "name": "a",
+          "type": "...any",
+          "description": "Values to insert into the format verbs."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport \"fmt\"\nfunc main() {\n    // Store a measurement value.\n    temperature := 23.5\n    // Build a formatted string.\n    message := fmt.Sprintf(\"temp = %.1f\", temperature)\n    // Print the formatted string.\n    fmt.Println(message)\n}",
+        "output": "temp = 23.5",
+        "caption": "fmt.Sprintf in everyday use"
+      },
+      "gotcha": "Sprintf returns the result rather than printing it, so you must print or store it yourself.",
+      "related": [
+        "fmt-println"
+      ],
+      "keywords": [
+        "format",
+        "string",
+        "text"
+      ],
+      "docUrl": "https://pkg.go.dev/fmt#Sprintf"
+    },
+    {
+      "id": "fmt-fprintf",
+      "name": "fmt.Fprintf",
+      "signature": "func Fprintf(w io.Writer, format string, a ...any) (n int, err error)",
+      "module": "fmt",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes formatted text to any writer, such as a file or standard error.",
+      "params": [
+        {
+          "name": "w",
+          "type": "io.Writer",
+          "description": "The destination to write formatted text to."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "description": "Format string with verbs such as %d and %s."
+        },
+        {
+          "name": "a",
+          "type": "...any",
+          "description": "Values to insert into the format verbs."
+        }
+      ],
+      "returns": "(n int, err error)",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"os\"\n)\nfunc main() {\n    // Write a diagnostic message to standard error.\n    fmt.Fprintf(os.Stderr, \"warning: %s\\n\", \"low memory\")\n}",
+        "output": "warning: low memory",
+        "caption": "fmt.Fprintf in everyday use"
+      },
+      "gotcha": "Fprintf writes to the supplied writer, so it does not print to standard output unless you pass os.Stdout.",
+      "related": [
+        "fmt-println",
+        "fmt-sprintf"
+      ],
+      "keywords": [
+        "format",
+        "write",
+        "stream"
+      ],
+      "docUrl": "https://pkg.go.dev/fmt#Fprintf"
+    },
+    {
+      "id": "bufio-new-scanner",
+      "name": "bufio.NewScanner",
+      "signature": "func NewScanner(r io.Reader) *Scanner",
+      "module": "bufio",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Creates a scanner that reads input one line at a time from a reader.",
+      "params": [
+        {
+          "name": "r",
+          "type": "io.Reader",
+          "description": "The reader to scan, such as os.Stdin."
+        }
+      ],
+      "returns": "*Scanner",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create a reader over a short text.\n    reader := strings.NewReader(\"hello\\n\")\n    // Scan one line at a time.\n    scanner := bufio.NewScanner(reader)\n    scanner.Scan()\n    // Print the scanned line.\n    fmt.Println(scanner.Text())\n}",
+        "output": "hello",
+        "caption": "bufio.NewScanner in everyday use"
+      },
+      "gotcha": "Call Scan before reading Text, and check Err afterward to catch scanning failures.",
+      "related": [
+        "strings-trim-space",
+        "fmt-println"
+      ],
+      "keywords": [
+        "read",
+        "scan",
+        "input"
+      ],
+      "docUrl": "https://pkg.go.dev/bufio#NewScanner"
+    },
+    {
+      "id": "strings-trim-space",
+      "name": "strings.TrimSpace",
+      "signature": "func TrimSpace(s string) string",
+      "module": "strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a slice of the string with leading and trailing whitespace removed.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The string to trim."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create text with unwanted edge spaces.\n    messy := \"  hello  \"\n    // Remove whitespace from both ends.\n    clean := strings.TrimSpace(messy)\n    // Show brackets to make cleanup visible.\n    fmt.Println(\"[\" + clean + \"]\")\n}",
+        "output": "[hello]",
+        "caption": "strings.TrimSpace in everyday use"
+      },
+      "gotcha": "TrimSpace removes whitespace only at the edges; inner spaces are preserved.",
+      "related": [
+        "strings-split",
+        "strings-replace-all"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://pkg.go.dev/strings#TrimSpace"
+    },
+    {
+      "id": "strings-split",
+      "name": "strings.Split",
+      "signature": "func Split(s, sep string) []string",
+      "module": "strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into all substrings separated by a separator and returns them as a slice.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The string to split."
+        },
+        {
+          "name": "sep",
+          "type": "string",
+          "description": "The separator to split on."
+        }
+      ],
+      "returns": "[]string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create a comma separated list.\n    text := \"red,green,blue\"\n    // Split the text at every comma.\n    colors := strings.Split(text, \",\")\n    // Print the number of pieces.\n    fmt.Println(len(colors))\n}",
+        "output": "3",
+        "caption": "strings.Split in everyday use"
+      },
+      "gotcha": "Splitting an empty string returns a slice containing one empty string, not an empty slice.",
+      "related": [
+        "strings-join",
+        "strings-trim-space"
+      ],
+      "keywords": [
+        "split",
+        "separator",
+        "slice"
+      ],
+      "docUrl": "https://pkg.go.dev/strings#Split"
+    },
+    {
+      "id": "strings-join",
+      "name": "strings.Join",
+      "signature": "func Join(elems []string, sep string) string",
+      "module": "strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins a slice of strings into a single string with a separator between each element.",
+      "params": [
+        {
+          "name": "elems",
+          "type": "[]string",
+          "description": "The strings to join."
+        },
+        {
+          "name": "sep",
+          "type": "string",
+          "description": "The separator placed between elements."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create three words to combine.\n    words := []string{\"learn\", \"build\", \"ship\"}\n    // Join the words with a comma and space.\n    text := strings.Join(words, \", \")\n    // Print the combined text.\n    fmt.Println(text)\n}",
+        "output": "learn, build, ship",
+        "caption": "strings.Join in everyday use"
+      },
+      "gotcha": "Join places the separator only between elements, not before the first or after the last.",
+      "related": [
+        "strings-split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "slice"
+      ],
+      "docUrl": "https://pkg.go.dev/strings#Join"
+    },
+    {
+      "id": "strings-replace-all",
+      "name": "strings.ReplaceAll",
+      "signature": "func ReplaceAll(s, old, new string) string",
+      "module": "strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of the string with all occurrences of old replaced by new.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The original string."
+        },
+        {
+          "name": "old",
+          "type": "string",
+          "description": "The substring to replace."
+        },
+        {
+          "name": "new",
+          "type": "string",
+          "description": "The replacement substring."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create a sentence containing the old word.\n    sentence := \"I like cats.\"\n    // Replace every matching word with a new one.\n    updated := strings.ReplaceAll(sentence, \"cats\", \"dogs\")\n    // Print the changed sentence.\n    fmt.Println(updated)\n}",
+        "output": "I like dogs.",
+        "caption": "strings.ReplaceAll in everyday use"
+      },
+      "gotcha": "ReplaceAll replaces every occurrence, not just the first.",
+      "related": [
+        "strings-trim-space",
+        "strings-split"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://pkg.go.dev/strings#ReplaceAll"
+    },
+    {
+      "id": "strings-contains",
+      "name": "strings.Contains",
+      "signature": "func Contains(s, substr string) bool",
+      "module": "strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Reports whether a substring is present anywhere within a string.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The string to search."
+        },
+        {
+          "name": "substr",
+          "type": "string",
+          "description": "The substring to look for."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create a sentence.\n    text := \"tracewise copper\"\n    // Check whether it contains a word.\n    found := strings.Contains(text, \"copper\")\n    // Print the result.\n    fmt.Println(found)\n}",
+        "output": "true",
+        "caption": "strings.Contains in everyday use"
+      },
+      "gotcha": "Contains is case-sensitive, so checking for \"Copper\" would return false.",
+      "related": [
+        "strings-split"
+      ],
+      "keywords": [
+        "contains",
+        "search",
+        "string"
+      ],
+      "docUrl": "https://pkg.go.dev/strings#Contains"
+    },
+    {
+      "id": "strings-to-upper",
+      "name": "strings.ToUpper",
+      "signature": "func ToUpper(s string) string",
+      "module": "strings",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of the string with all letters converted to uppercase.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The string to convert."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strings\"\n)\nfunc main() {\n    // Create lowercase text.\n    text := \"copper\"\n    // Convert the text to uppercase.\n    upper := strings.ToUpper(text)\n    // Print the uppercase text.\n    fmt.Println(upper)\n}",
+        "output": "COPPER",
+        "caption": "strings.ToUpper in everyday use"
+      },
+      "gotcha": "ToUpper operates on Unicode letters and does not modify the original string.",
+      "related": [
+        "strings-trim-space"
+      ],
+      "keywords": [
+        "uppercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://pkg.go.dev/strings#ToUpper"
+    },
+    {
+      "id": "append",
+      "name": "append",
+      "signature": "func append(s []T, x ...T) []T",
+      "module": "builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Appends elements to a slice, growing the underlying array as needed and returning the updated slice.",
+      "params": [
+        {
+          "name": "s",
+          "type": "[]T",
+          "description": "The slice to append to."
+        },
+        {
+          "name": "x",
+          "type": "...T",
+          "description": "The elements to append."
+        }
+      ],
+      "returns": "[]T",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport \"fmt\"\nfunc main() {\n    // Create a slice that can grow.\n    var scores []int\n    // Add values to the end.\n    scores = append(scores, 10)\n    scores = append(scores, 20)\n    // Print the number of values.\n    fmt.Println(len(scores))\n}",
+        "output": "2",
+        "caption": "append in everyday use"
+      },
+      "gotcha": "append may return a new slice when the underlying array grows, so always use the returned slice.",
+      "related": [
+        "make",
+        "len"
+      ],
+      "keywords": [
+        "append",
+        "slice",
+        "add"
+      ],
+      "docUrl": "https://pkg.go.dev/builtin#append"
+    },
+    {
+      "id": "make",
+      "name": "make",
+      "signature": "func make(T, size ...intType) T",
+      "module": "builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Allocates and initializes a slice, map, or channel and returns the initialized value.",
+      "params": [
+        {
+          "name": "size",
+          "type": "int",
+          "description": "The length (and capacity for slices) to allocate."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport \"fmt\"\nfunc main() {\n    // Create a slice with room for three ints.\n    nums := make([]int, 3)\n    // Assign a value.\n    nums[0] = 7\n    // Print the assigned value.\n    fmt.Println(nums[0])\n}",
+        "output": "7",
+        "caption": "make in everyday use"
+      },
+      "gotcha": "make initializes slices and maps to non-nil ready-to-use values, unlike new which returns a pointer to zeroed storage.",
+      "related": [
+        "append",
+        "copy"
+      ],
+      "keywords": [
+        "allocate",
+        "slice",
+        "map"
+      ],
+      "docUrl": "https://pkg.go.dev/builtin#make"
+    },
+    {
+      "id": "len",
+      "name": "len",
+      "signature": "func len(x Type) int",
+      "module": "builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Returns the length of a string, array, slice, map, or channel.",
+      "params": [
+        {
+          "name": "x",
+          "type": "Type",
+          "description": "The value whose length is needed."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport \"fmt\"\nfunc main() {\n    // Create a slice of three values.\n    values := []int{1, 2, 3}\n    // Measure how many values it holds.\n    count := len(values)\n    // Print the count.\n    fmt.Println(count)\n}",
+        "output": "3",
+        "caption": "len in everyday use"
+      },
+      "gotcha": "len returns the number of elements, not the capacity, for slices.",
+      "related": [
+        "append",
+        "copy"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "size"
+      ],
+      "docUrl": "https://pkg.go.dev/builtin#len"
+    },
+    {
+      "id": "copy",
+      "name": "copy",
+      "signature": "func copy(dst, src []Type) int",
+      "module": "builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Copies elements from a source slice into a destination slice and returns the number copied.",
+      "params": [
+        {
+          "name": "dst",
+          "type": "[]Type",
+          "description": "The destination slice receiving the copy."
+        },
+        {
+          "name": "src",
+          "type": "[]Type",
+          "description": "The source slice to copy from."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport \"fmt\"\nfunc main() {\n    // Create a source slice.\n    src := []int{1, 2, 3}\n    // Create an equally sized destination slice.\n    dst := make([]int, len(src))\n    // Copy the source into the destination.\n    copy(dst, src)\n    // Print the first copied value.\n    fmt.Println(dst[0])\n}",
+        "output": "1",
+        "caption": "copy in everyday use"
+      },
+      "gotcha": "copy copies only up to the smaller of the two slice lengths.",
+      "related": [
+        "append",
+        "make"
+      ],
+      "keywords": [
+        "copy",
+        "slice",
+        "duplicate"
+      ],
+      "docUrl": "https://pkg.go.dev/builtin#copy"
+    },
+    {
+      "id": "delete",
+      "name": "delete",
+      "signature": "func delete(m map[Type]Type1, key Type)",
+      "module": "builtin",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Removes the element with the specified key from a map, doing nothing if the key is absent.",
+      "params": [
+        {
+          "name": "m",
+          "type": "map[Type]Type1",
+          "description": "The map to remove the entry from."
+        },
+        {
+          "name": "key",
+          "type": "Type",
+          "description": "The key of the entry to remove."
+        }
+      ],
+      "returns": "Nothing (removes the key from the map in place; safe no-op if missing)",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport \"fmt\"\nfunc main() {\n    // Create a map of names to scores.\n    scores := map[string]int{\"Ada\": 42}\n    // Remove the entry for Ada.\n    delete(scores, \"Ada\")\n    // Print the remaining number of entries.\n    fmt.Println(len(scores))\n}",
+        "output": "0",
+        "caption": "delete in everyday use"
+      },
+      "gotcha": "Deleting a key that does not exist is a no-op and does not return an error.",
+      "related": [
+        "make"
+      ],
+      "keywords": [
+        "delete",
+        "map",
+        "remove"
+      ],
+      "docUrl": "https://pkg.go.dev/builtin#delete"
+    },
+    {
+      "id": "slices-sort",
+      "name": "slices.Sort",
+      "signature": "func Sort[S ~[]E, E cmp.Ordered](x S)",
+      "module": "slices",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts a slice in ascending order using the less-than operator on its elements.",
+      "params": [
+        {
+          "name": "x",
+          "type": "[]E",
+          "description": "The slice to sort."
+        }
+      ],
+      "returns": "Nothing (sorts the slice elements in ascending order in place)",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"slices\"\n)\nfunc main() {\n    // Create values in a random order.\n    values := []int{30, 10, 20}\n    // Sort the values from low to high.\n    slices.Sort(values)\n    // Print the first sorted value.\n    fmt.Println(values[0])\n}",
+        "output": "10",
+        "caption": "slices.Sort in everyday use"
+      },
+      "gotcha": "Sort rearranges the original slice in place, so make a copy first when the original order must be preserved.",
+      "related": [
+        "slices-contains",
+        "append"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "slice"
+      ],
+      "docUrl": "https://pkg.go.dev/slices#Sort"
+    },
+    {
+      "id": "slices-contains",
+      "name": "slices.Contains",
+      "signature": "func Contains[S ~[]E, E comparable](x S, v E) bool",
+      "module": "slices",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Reports whether a value is present anywhere in a slice.",
+      "params": [
+        {
+          "name": "x",
+          "type": "[]E",
+          "description": "The slice to search."
+        },
+        {
+          "name": "v",
+          "type": "E",
+          "description": "The value to look for."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"slices\"\n)\nfunc main() {\n    // Create a list of values.\n    values := []int{5, 10, 15}\n    // Check whether 10 is present.\n    found := slices.Contains(values, 10)\n    // Print the result.\n    fmt.Println(found)\n}",
+        "output": "true",
+        "caption": "slices.Contains in everyday use"
+      },
+      "gotcha": "Contains requires the element type to be comparable, so it does not work directly on slices of slices.",
+      "related": [
+        "slices-sort"
+      ],
+      "keywords": [
+        "contains",
+        "search",
+        "slice"
+      ],
+      "docUrl": "https://pkg.go.dev/slices#Contains"
+    },
+    {
+      "id": "strconv-atoi",
+      "name": "strconv.Atoi",
+      "signature": "func Atoi(s string) (int, error)",
+      "module": "strconv",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Parses a string as a signed decimal integer and returns the number and an error.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string",
+          "description": "The string to parse as an integer."
+        }
+      ],
+      "returns": "(int, error)",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strconv\"\n)\nfunc main() {\n    // Create numeric text.\n    text := \"42\"\n    // Convert the text into a whole number.\n    number, err := strconv.Atoi(text)\n    if err != nil {\n        return\n    }\n    // Add one using integer arithmetic.\n    result := number + 1\n    // Print the calculated result.\n    fmt.Println(result)\n}",
+        "output": "43",
+        "caption": "strconv.Atoi in everyday use"
+      },
+      "gotcha": "Atoi returns an error for invalid input, so always check the error before using the number.",
+      "related": [
+        "strconv-itoa"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://pkg.go.dev/strconv#Atoi"
+    },
+    {
+      "id": "strconv-itoa",
+      "name": "strconv.Itoa",
+      "signature": "func Itoa(i int) string",
+      "module": "strconv",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Converts an integer into its decimal string representation.",
+      "params": [
+        {
+          "name": "i",
+          "type": "int",
+          "description": "The integer to convert."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"strconv\"\n)\nfunc main() {\n    // Convert an integer into text.\n    text := strconv.Itoa(42)\n    // Print the resulting string.\n    fmt.Println(text)\n}",
+        "output": "42",
+        "caption": "strconv.Itoa in everyday use"
+      },
+      "gotcha": "Itoa formats in base 10; use strconv.FormatInt for other bases or bit sizes.",
+      "related": [
+        "strconv-atoi"
+      ],
+      "keywords": [
+        "convert",
+        "string",
+        "number"
+      ],
+      "docUrl": "https://pkg.go.dev/strconv#Itoa"
+    },
+    {
+      "id": "os-read-file",
+      "name": "os.ReadFile",
+      "signature": "func ReadFile(name string) ([]byte, error)",
+      "module": "os",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads the entire contents of a file into a byte slice.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The path of the file to read."
+        }
+      ],
+      "returns": "([]byte, error)",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"os\"\n)\nfunc main() {\n    // Read the entire file into a byte slice.\n    data, err := os.ReadFile(\"notes.txt\")\n    if err != nil {\n        return\n    }\n    // Print the file contents as a string.\n    fmt.Print(string(data))\n}",
+        "output": "hello",
+        "caption": "os.ReadFile in everyday use"
+      },
+      "gotcha": "ReadFile loads the whole file into memory, so avoid it for very large files; always check the error.",
+      "related": [
+        "os-write-file"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "bytes"
+      ],
+      "docUrl": "https://pkg.go.dev/os#ReadFile"
+    },
+    {
+      "id": "os-write-file",
+      "name": "os.WriteFile",
+      "signature": "func WriteFile(name string, data []byte, perm os.FileMode) error",
+      "module": "os",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Writes data to a file, creating it if needed or truncating it if it already exists.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The path of the file to write."
+        },
+        {
+          "name": "data",
+          "type": "[]byte",
+          "description": "The bytes to write to the file."
+        },
+        {
+          "name": "perm",
+          "type": "os.FileMode",
+          "description": "The file permissions to use when creating the file."
+        }
+      ],
+      "returns": "error",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"fmt\"\n    \"os\"\n)\nfunc main() {\n    // Write bytes to a file.\n    err := os.WriteFile(\"notes.txt\", []byte(\"hello\"), 0644)\n    if err != nil {\n        return\n    }\n    // Confirm the write succeeded.\n    fmt.Println(\"written\")\n}",
+        "output": "written",
+        "caption": "os.WriteFile in everyday use"
+      },
+      "gotcha": "WriteFile truncates an existing file before writing, so any previous content is lost.",
+      "related": [
+        "os-read-file"
+      ],
+      "keywords": [
+        "file",
+        "write",
+        "bytes"
+      ],
+      "docUrl": "https://pkg.go.dev/os#WriteFile"
+    },
+    {
+      "id": "json-unmarshal",
+      "name": "json.Unmarshal",
+      "signature": "func Unmarshal(data []byte, v any) error",
+      "module": "encoding/json",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON data into a Go value such as a map or struct.",
+      "params": [
+        {
+          "name": "data",
+          "type": "[]byte",
+          "description": "The JSON data to parse."
+        },
+        {
+          "name": "v",
+          "type": "any",
+          "description": "The pointer to the value receiving the parsed data."
+        }
+      ],
+      "returns": "error",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"encoding/json\"\n    \"fmt\"\n)\nfunc main() {\n    // Create JSON text received from another program.\n    jsonText := `{\"name\":\"Ada\",\"age\":36}`\n    // Decode the text into a map.\n    var data map[string]any\n    json.Unmarshal([]byte(jsonText), &data)\n    // Print the decoded name.\n    fmt.Println(data[\"name\"])\n}",
+        "output": "Ada",
+        "caption": "json.Unmarshal in everyday use"
+      },
+      "gotcha": "Unmarshal requires a pointer to the target and ignores unknown fields unless the target is configured to reject them.",
+      "related": [
+        "os-read-file"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse"
+      ],
+      "docUrl": "https://pkg.go.dev/encoding/json#Unmarshal"
+    },
+    {
+      "id": "errors-is",
+      "name": "errors.Is",
+      "signature": "func Is(err, target error) bool",
+      "module": "errors",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Reports whether an error in a chain matches a target sentinel error.",
+      "params": [
+        {
+          "name": "err",
+          "type": "error",
+          "description": "The error to inspect."
+        },
+        {
+          "name": "target",
+          "type": "error",
+          "description": "The sentinel error to compare against."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "go",
+        "code": "package main\nimport (\n    \"errors\"\n    \"fmt\"\n    \"os\"\n)\nfunc main() {\n    // Try to open a missing file.\n    _, err := os.Open(\"missing.txt\")\n    // Check whether the error is a not-found error.\n    fmt.Println(errors.Is(err, os.ErrNotExist))\n}",
+        "output": "true",
+        "caption": "errors.Is in everyday use"
+      },
+      "gotcha": "errors.Is walks wrapped errors, so it works even when the error is wrapped several layers deep.",
+      "related": [
+        "os-read-file"
+      ],
+      "keywords": [
+        "error",
+        "compare",
+        "sentinel"
+      ],
+      "docUrl": "https://pkg.go.dev/errors#Is"
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "langId": "powershell",
+  "langName": "PowerShell",
+  "shikiLang": "powershell",
+  "officialDocsName": "PowerShell Utility Module",
+  "officialDocsUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/",
+  "beginnerNote": "PowerShell uses # for comments. Commands are verbs-noun pairs like Get-ChildItem. Objects flow through the pipeline, not text lines.",
+  "walkthrough": {
+    "title": "Count the words in a typed sentence",
+    "subtitle": "Read input, clean whitespace, split into words, and count the result.",
+    "code": "# Ask the user to type a sentence.\nWrite-Host \"Sentence: \" -NoNewline\n# Read one line from standard input.\n$answer = Read-Host\n# Trim whitespace from the ends of the answer.\n$clean = $answer.Trim()\n# Split the sentence into separate words.\n$words = $clean -split \"\\s+\"\n# Count the words and show the result.\nWrite-Host \"That sentence has $($words.Count) words.\"",
+    "output": "Sentence: That sentence has 4 words.",
+    "fnIds": [
+      "write-host",
+      "read-host",
+      "trim",
+      "split"
+    ]
+  },
+  "functions": [
+    {
+      "id": "write-host",
+      "name": "Write-Host",
+      "signature": "Write-Host[-String] <Object> [, <PSCustomObject>]",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a string to the console host application and can display output with custom colors.",
+      "params": [
+        {
+          "name": "String",
+          "type": "object",
+          "description": "The text or objects to display. Objects are converted to strings for display.",
+          "optional": true
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create the message to display.\n$message = \"Hello, Tracewise!\"\n# Print the text to the console.\nWrite-Host $message",
+        "output": "Hello, Tracewise!",
+        "caption": "Write-Host in everyday use"
+      },
+      "gotcha": "Write-Host bypasses the output stream for normal objects; for scripts, use Write-Output when other cmdlets need the data.",
+      "related": [
+        "read-host"
+      ],
+      "keywords": [
+        "write-host",
+        "output",
+        "console"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-host"
+    },
+    {
+      "id": "read-host",
+      "name": "Read-Host",
+      "signature": "Read-Host[[-AsSecureString] [, -Prompt <string>]]",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads a string from the console or pipeline and optionally displays a prompt before reading input.",
+      "params": [
+        {
+          "name": "Prompt",
+          "type": "string",
+          "description": "The prompt text displayed to the user before input. Use -AsSecureString for secret input.",
+          "optional": true
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "powershell",
+        "code": "# Display a question for the user.\n# Read one line typed by the user.\n$name = Read-Host -Prompt \"What is your name?\"\n# Greet the person by name.\nWrite-Host \"Hello, $name!\"",
+        "output": "What is your name?: Ada\nHello, Ada!",
+        "caption": "Read-Host in everyday use"
+      },
+      "gotcha": "Read-Host returns a string, not a SecureString by default; use -AsSecureString for passwords.",
+      "related": [
+        "write-host"
+      ],
+      "keywords": [
+        "read-host",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/read-host"
+    },
+    {
+      "id": "trim",
+      "name": "String.Trim",
+      "signature": "String.Trim() -> string",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of a string with leading and trailing whitespace removed while preserving inner spaces.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create text with unwanted edge spaces.\n$text = \"  hello  \"\n# Remove whitespace from both ends.\n$clean = $text.Trim()\n# Show brackets to make the cleanup visible.\nWrite-Host \"[$clean]\"",
+        "output": "[hello]",
+        "caption": "String.Trim in everyday use"
+      },
+      "gotcha": "Trim removes all leading and trailing whitespace; use TrimStart or TrimEnd to control which edges are affected.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/trim"
+    },
+    {
+      "id": "split",
+      "name": "-split operator",
+      "signature": "-split <Pattern> [, <Limit>]",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into an array of substrings using a regex pattern as the delimiter.",
+      "params": [],
+      "returns": "array",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a comma-separated list.\n$text = \"red,green,blue\"\n# Split the text at every comma.\n$colors = $text -split \",\"\n# Display the number of pieces.\nWrite-Host \"Found $($colors.Count) colors\"",
+        "output": "Found 3 colors",
+        "caption": "-split in everyday use"
+      },
+      "gotcha": "-split uses regex by default; use -cregex or -iregex to control case sensitivity.",
+      "related": [
+        "join"
+      ],
+      "keywords": [
+        "split",
+        "explode",
+        "array"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/split"
+    },
+    {
+      "id": "join",
+      "name": "-join operator",
+      "signature": "-join <Array> [, <Separator>]",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins together the elements of an array with a specified separator string and returns the combined string.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create three words to combine.\n$words = @(\"learn\", \"build\", \"ship\")\n# Join the words with a comma and a space.\n$text = $words -join \", \"\n# Display the joined text.\nWrite-Host $text",
+        "output": "learn, build, ship",
+        "caption": "-join in everyday use"
+      },
+      "gotcha": "The default separator is an empty string; always specify the separator when joining with a delimiter.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "array"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/join"
+    },
+    {
+      "id": "count",
+      "name": ".Count property",
+      "signature": "$array.Count",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in an array using the .Count property.",
+      "params": [],
+      "returns": "integer",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a list of three topics.\n$topics = @(\"git\", \"bash\", \"sql\")\n# Count the items using the .Count property.\n$total = $topics.Count\n# Display the count.\nWrite-Host \"Total: $total\"",
+        "output": "Total: 3",
+        "caption": ".Count in everyday use"
+      },
+      "gotcha": "Use .Count on arrays; for objects that don't expose Count, use Measure-Object to count pipeline items.",
+      "related": [
+        "push",
+        "split"
+      ],
+      "keywords": [
+        "count",
+        "size",
+        "length"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem"
+    },
+    {
+      "id": "push",
+      "name": "+= operator",
+      "signature": "$array += $item",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds an element to the end of an array using the += operator.",
+      "params": [],
+      "returns": "array",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a list of tasks.\n$tasks = @(\"read\")\n# Append a second task to the list.\n$tasks += \"write\"\n# Display the updated count.\nWrite-Host \"Total tasks: $($tasks.Count)\"",
+        "output": "Total tasks: 2",
+        "caption": "+= append in everyday use"
+      },
+      "gotcha": "The += operator creates a new array; for large-scale operations, use System.Collections.Generic.List instead.",
+      "related": [
+        "count"
+      ],
+      "keywords": [
+        "push",
+        "append",
+        "array"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators"
+    },
+    {
+      "id": "sort-array",
+      "name": "Sort-Object",
+      "signature": "Sort-Object [-Property] <Object>",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Sorts objects by the specified property or properties and returns the sorted list.",
+      "params": [],
+      "returns": "array",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create values in a random order.\n$values = @(30, 10, 20)\n# Sort the values from low to high.\n$sorted = $values | Sort-Object\n# Display the sorted values.\n$sorted | ForEach-Object { Write-Host $_ }",
+        "output": "10\n20\n30",
+        "caption": "Sort-Object in everyday use"
+      },
+      "gotcha": "Sort-Object creates a new sorted array; it does not modify the original. Use -Descending for reverse order.",
+      "related": [],
+      "keywords": [
+        "sort",
+        "order",
+        "array"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/sort-object"
+    },
+    {
+      "id": "where-object",
+      "name": "Where-Object",
+      "signature": "Where-Object [-FilterScript] <scriptblock>",
+      "module": "Microsoft.PowerShell.Core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Filters a collection based on a condition and returns only the objects that satisfy the filter.",
+      "params": [],
+      "returns": "array",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a mixed list of numbers.\n$numbers = @(3, 8, 5, 12)\n# Keep only values greater than five.\n$large = $numbers | Where-Object { $_ -gt 5 }\n# Display the matching values.\n$large | ForEach-Object { Write-Host $_ }",
+        "output": "8\n12",
+        "caption": "Where-Object in everyday use"
+      },
+      "gotcha": "Where-Object uses $_ to reference the current object; check for nulls before comparison operations.",
+      "related": [
+        "foreach"
+      ],
+      "keywords": [
+        "where",
+        "filter",
+        "select"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/where-object"
+    },
+    {
+      "id": "tostring",
+      "name": "ToString() or cast",
+      "signature": "[string]$value",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a value to its string representation for display or concatenation.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a numeric value.\n$count = 42\n# Convert to string for display.\n$text = [string]$count\n# Display with a label.\nWrite-Host \"Count: $text\"",
+        "output": "Count: 42",
+        "caption": "ToString in everyday use"
+      },
+      "gotcha": "PowerShell has automatic string conversion in many contexts; explicit casting clears ambiguity when needed.",
+      "related": [
+        "to-number"
+      ],
+      "keywords": [
+        "tostring",
+        "convert",
+        "string"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tostring"
+    },
+    {
+      "id": "to-number",
+      "name": "[int] cast",
+      "signature": "[int]$string",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Converts a string or number to an integer, returning null if the conversion fails.",
+      "params": [],
+      "returns": "integer|null",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create numeric text from user input.\n$text = \"42\"\n# Convert the text into a whole number.\n$number = [int]$text\n# Add one using integer arithmetic.\n$result = $number + 1\n# Display the result.\nWrite-Host $result",
+        "output": "43",
+        "caption": "[int] cast in everyday use"
+      },
+      "gotcha": "The -as operator returns $null for invalid input instead of throwing; use explicit [int] for error reporting.",
+      "related": [
+        "tostring"
+      ],
+      "keywords": [
+        "int",
+        "parse",
+        "convert"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/toint32"
+    },
+    {
+      "id": "math-abs",
+      "name": "[math]::Abs",
+      "signature": "[math]::Abs(number)",
+      "module": "System.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number, removing its negative sign if present.",
+      "params": [],
+      "returns": "number",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a negative temperature.\n$temperature = -7.5\n# Find the distance from zero.\n$distance = [math]::Abs($temperature)\n# Display the positive magnitude.\nWrite-Host $distance",
+        "output": "7.5",
+        "caption": "math.Abs in everyday use"
+      },
+      "gotcha": "[math]::Abs is a static method; use the double-colon syntax to call it on the .NET Math class.",
+      "related": [
+        "to-number"
+      ],
+      "keywords": [
+        "abs",
+        "absolute",
+        "magnitude"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.math.abs"
+    },
+    {
+      "id": "file-read",
+      "name": "Get-Content",
+      "signature": "Get-Content [-Path] <string>",
+      "module": "Microsoft.PowerShell.Management",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Gets the content of a file or the contents of the items in a supplied path.",
+      "params": [
+        {
+          "name": "Path",
+          "type": "string",
+          "description": "The path to the file to read."
+        }
+      ],
+      "returns": "string|array",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a small file to read.\n\"hello world\" | Set-Content -Path \"notes.txt\"\n# Read the entire file into a string.\n$contents = Get-Content -Path \"notes.txt\"\n# Display the file contents.\nWrite-Host $contents",
+        "output": "hello world",
+        "caption": "Get-Content in everyday use"
+      },
+      "gotcha": "Get-Content returns an array of lines by default; use -Raw to read the entire file as a single string.",
+      "related": [
+        "file-write"
+      ],
+      "keywords": [
+        "get-content",
+        "file",
+        "read",
+        "slurp"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content"
+    },
+    {
+      "id": "file-write",
+      "name": "Set-Content",
+      "signature": "Set-Content [-Path] <string> [-Value] <object>",
+      "module": "Microsoft.PowerShell.Management",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Writes content to a file, overwriting existing content or creating a new file if it does not exist.",
+      "params": [
+        {
+          "name": "Value",
+          "type": "object",
+          "description": "The content to write to the file."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create the text to save.\n$content = \"saved safely\"\n# Write the text to a local file.\nSet-Content -Path \"notes.txt\" -Value $content\n# Display confirmation.\nWrite-Host \"File written.\"",
+        "output": "File written.",
+        "caption": "Set-Content in everyday use"
+      },
+      "gotcha": "Set-Content overwrites existing files; use Add-Content for appending or -NoNewline for exact output.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "set-content",
+        "file",
+        "write",
+        "save"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-content"
+    },
+    {
+      "id": "json-encode",
+      "name": "ConvertTo-Json",
+      "signature": "ConvertTo-Json [-InputObject] <Object>",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts an object or hash table into a JSON-formatted string for APIs, files, or browser communication.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a hash table to encode.\n$data = @{ name = \"Ada\"; active = $true }\n# Convert to JSON text.\n$json = $data | ConvertTo-Json\n# Display the JSON text.\nWrite-Host $json",
+        "output": "{\n\"name\": \"Ada\"\n\"active\": True\n}\n",
+        "caption": "ConvertTo-Json in everyday use"
+      },
+      "gotcha": "ConvertTo-Json adds a trailing newline by default; use -Compress to remove whitespace.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "convert"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertto-json"
+    },
+    {
+      "id": "json-decode",
+      "name": "ConvertFrom-Json",
+      "signature": "ConvertFrom-Json [-InputObject] <string>",
+      "module": "Microsoft.PowerShell.Utility",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON text into a PowerShell object so an application can work with the decoded data structure.",
+      "params": [],
+      "returns": "object",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create JSON text received from another program.\n$json = '{\"name\":\"Ada\",\"age\":36}'\n# Decode into a PowerShell object.\n$data = $json | ConvertFrom-Json\n# Read one decoded value.\n$name = $data.name\n# Display the decoded value.\nWrite-Host $name",
+        "output": "Ada",
+        "caption": "ConvertFrom-Json in everyday use"
+      },
+      "gotcha": "ConvertFrom-Json can throw on malformed JSON; wrap in try/catch for safe handling.",
+      "related": [
+        "json-encode"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse",
+        "convert"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json"
+    },
+    {
+      "id": "if-else",
+      "name": "if/elseif/else",
+      "signature": "if ($condition) { } elseif ($condition) { } else { }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses which script block to execute based on conditional tests, running exactly one branch.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a number to test.\n$score = 85\n# Check the grade level.\nif ($score -ge 90) {\n  Write-Host \"Excellent\"\n} elseif ($score -ge 60) {\n  Write-Host \"Pass\"\n} else {\n  Write-Host \"Fail\"\n}",
+        "output": "Pass",
+        "caption": "if/elseif in everyday use"
+      },
+      "gotcha": "PowerShell considers $null, $false, 0, empty strings, and empty arrays as false; all other values are true.",
+      "related": [
+        "foreach"
+      ],
+      "keywords": [
+        "if",
+        "else",
+        "condition"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_if"
+    },
+    {
+      "id": "foreach",
+      "name": "foreach",
+      "signature": "foreach ($item in $collection) { }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Iterates over each element in a collection and executes the script block for every item.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "powershell",
+        "code": "# Create a list of colors.\n$colors = @(\"red\", \"green\", \"blue\")\n# Iterate over each color.\nforeach ($color in $colors) {\n  Write-Host $color\n}",
+        "output": "red\ngreen\nblue",
+        "caption": "foreach in everyday use"
+      },
+      "gotcha": "foreach is faster than ForEach-Object for large collections because it avoids pipeline overhead.",
+      "related": [
+        "where-object"
+      ],
+      "keywords": [
+        "foreach",
+        "for",
+        "loop",
+        "iterate"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_foreach"
+    },
+    {
+      "id": "while-loop",
+      "name": "while",
+      "signature": "while ($condition) { }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Repeatedly executes a script block while the condition evaluates to true, checking at the start of each iteration.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "powershell",
+        "code": "# Count down from 5 using a while loop.\n$count = 5\nwhile ($count -gt 0) {\n  Write-Host \"Countdown: $count\"\n  $count--\n}\nWrite-Host \"Blast off!\"",
+        "output": "Countdown: 5\nCountdown: 4\nCountdown: 3\nCountdown: 2\nCountdown: 1\nBlast off!",
+        "caption": "while loop in everyday use"
+      },
+      "gotcha": "Ensure the loop variable changes inside the block; otherwise you will create an infinite loop.",
+      "related": [
+        "for-loop"
+      ],
+      "keywords": [
+        "while",
+        "loop",
+        "condition"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_while"
+    },
+    {
+      "id": "for-loop",
+      "name": "for",
+      "signature": "for ($i = 0; $i -lt 5; $i++) { }",
+      "module": "Core",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Creates a C-style for loop with initialization, condition, and increment expressions for counted loops.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "powershell",
+        "code": "# Count from 1 to 5 using a for loop.\nfor ($i = 1; $i -le 5; $i++) {\n  Write-Host \"Step $i\"\n}",
+        "output": "Step 1\nStep 2\nStep 3\nStep 4\nStep 5",
+        "caption": "for loop in everyday use"
+      },
+      "gotcha": "Use -lt, -le, -gt, -ge for comparisons; use -eq for equality and -ne for inequality.",
+      "related": [
+        "foreach",
+        "while-loop"
+      ],
+      "keywords": [
+        "for",
+        "loop",
+        "iterate",
+        "c-style"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_for"
+    }
+  ]
+}

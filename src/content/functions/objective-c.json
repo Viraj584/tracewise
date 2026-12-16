@@ -1,0 +1,530 @@
+{
+  "langId": "objective-c",
+  "langName": "Objective-C",
+  "shikiLang": "objective-c",
+  "officialDocsName": "Foundation Framework Reference",
+  "officialDocsUrl": "https://developer.apple.com/documentation/foundation",
+  "beginnerNote": "Objective-C uses // for single-line comments and /* */ for block comments. It is the original C superset used for iOS and macOS apps. Methods use a message-sending syntax with square brackets.",
+  "walkthrough": {
+    "title": "Count the words in a typed sentence",
+    "subtitle": "Read input, clean whitespace, split into words, and count the result.",
+    "code": "// Import the Foundation framework for NSString and NSArray.\n#import <Foundation/Foundation.h>\n// Main entry point.\nint main(int argc, const char * argv[]) {\n    @autoreleasepool {\n        // Ask the user to type a sentence.\n        NSLog(@\"Sentence: \");\n        // Read one line from standard input.\n        NSString *answer = [@[stdin] readLine];\n        // Trim whitespace from the ends of the answer.\n        NSString *clean = [answer stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];\n        // Split the sentence into separate words.\n        NSArray *words = [clean componentsSeparatedByString:@\" \\n\"];\n        // Count the words and show the result.\n        NSLog(@\"That sentence has %lu words.\", (unsigned long)[words count]);\n    }\n    return 0;\n}",
+    "output": "Sentence: That sentence has 4 words.",
+    "fnIds": [
+      "nslog",
+      "read-line",
+      "trim",
+      "split-array"
+    ]
+  },
+  "functions": [
+    {
+      "id": "nslog",
+      "name": "NSLog",
+      "signature": "NSLog(NSString *format, ...)",
+      "module": "Foundation",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Logs a formatted message to the console with a timestamp, useful for debugging and standard output.",
+      "params": [
+        {
+          "name": "format",
+          "type": "NSString",
+          "description": "A format string with placeholders like %@, %d, %f."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create the message to display.\nNSString *message = @\"Hello, Tracewise!\";\n// Print the text with a newline.\nNSLog(@\"%@\", message);",
+        "output": "Hello, Tracewise!",
+        "caption": "NSLog in everyday use"
+      },
+      "gotcha": "NSLog adds a timestamp prefix; for simple output without timestamp, use printf instead.",
+      "related": [],
+      "keywords": [
+        "nslog",
+        "output",
+        "console",
+        "log"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1408233-nslog"
+    },
+    {
+      "id": "read-line",
+      "name": "stdin.readLine or fgets",
+      "signature": "fgets(char *buf, int size, FILE *stream)",
+      "module": "Foundation",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads a line of input from standard input, returning it as a string without the trailing newline.",
+      "params": [],
+      "returns": "NSString|nil",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Display a question for the user.\nNSLog(@\"What is your name? \");\n// Read one line typed by the user.\nchar buffer[256];\nfgets(buffer, sizeof(buffer), stdin);\nNSString *name = [NSString stringWithCString:buffer encoding:NSUTF8StringEncoding];\n// Greet the person by name.\nNSLog(@\"Hello, %@!\" , name);",
+        "output": "What is your name? Hello, Ada!",
+        "caption": "fgets in everyday use"
+      },
+      "gotcha": "fgets requires a buffer and size; remove the trailing newline before using the string.",
+      "related": [
+        "nslog"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "stdin",
+        "fgets"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1408233-nslog"
+    },
+    {
+      "id": "trim",
+      "name": "String.trimmingCharactersInSet",
+      "signature": "stringByTrimmingCharactersInSet(NSCharacterSet) -> NSString",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of a string with leading and trailing characters removed that belong to the specified character set.",
+      "params": [
+        {
+          "name": "set",
+          "type": "NSCharacterSet",
+          "description": "The set of characters to remove from the edges of the string."
+        }
+      ],
+      "returns": "NSString",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create text with unwanted edge spaces.\nNSString *text = @\"  hello  \";\n// Remove whitespace and newlines from both ends.\nNSString *clean = [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];\n// Show brackets to make the cleanup visible.\nNSLog(@\"[%@]\", clean);",
+        "output": "[hello]",
+        "caption": "stringByTrimmingCharactersInSet in everyday use"
+      },
+      "gotcha": "The character set defines what to remove; whitespaceAndNewlineCharacterSet is most common for trimming user input.",
+      "related": [
+        "split-array"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean",
+        "NSCharacterSet"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1410604-nsstringstringbytrimmingcharacter"
+    },
+    {
+      "id": "split-array",
+      "name": "String.componentsSeparatedByString",
+      "signature": "componentsSeparatedByString(NSString *) -> NSArray",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns an array of substrings by splitting the string at each occurrence of the given separator.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "NSString",
+          "description": "The string to use as the splitting delimiter."
+        }
+      ],
+      "returns": "NSArray",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create a comma-separated list.\nNSString *text = @\"red,green,blue\";\n// Split the text at every comma.\nNSArray *colors = [text componentsSeparatedByString:@\",\"];\n// Display the number of pieces.\nNSLog(@\"Found %lu colors.\", (unsigned long)[colors count]);",
+        "output": "Found 3 colors.",
+        "caption": "componentsSeparatedByString in everyday use"
+      },
+      "gotcha": "Empty strings between separators create empty array elements; trim the input first for cleaner splits.",
+      "related": [
+        "join"
+      ],
+      "keywords": [
+        "split",
+        "explode",
+        "array",
+        "NSArray"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1412733-nsstringcomponentsseparatedbystring"
+    },
+    {
+      "id": "join",
+      "name": "String.componentsJoinedByString",
+      "signature": "componentsJoinedByString(NSString *) -> NSString",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Combines an array of strings into a single string with the specified separator placed between each value.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "NSString",
+          "description": "The string to place between array elements."
+        }
+      ],
+      "returns": "NSString",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create three words to combine.\nNSArray *words = @[@\"learn\", @\"build\", @\"ship\"];\n// Join the words with a comma and a space.\nNSString *text = [words componentsJoinedByString:@\", \"];\n// Display the joined text.\nNSLog(@\"%@\", text);",
+        "output": "learn, build, ship",
+        "caption": "componentsJoinedByString in everyday use"
+      },
+      "gotcha": "This is a class method on NSArray; use stringByAddingPercentEscapesUsingEncoding: for URL-safe joining.",
+      "related": [
+        "split-array"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "array",
+        "NSArray"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1411574-nsarraycomponentsjoinedbystring"
+    },
+    {
+      "id": "count",
+      "name": "NSArray.count",
+      "signature": "count -> NSUInteger",
+      "module": "Foundation",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in an array using the count property.",
+      "params": [],
+      "returns": "NSUInteger",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create a list of three topics.\nNSArray *topics = @[@\"git\", @\"bash\", @\"sql\"];\n// Count the items using the count property.\nNSUInteger total = [topics count];\n// Display the count.\nNSLog(@\"Total: %lu\", (unsigned long)total);",
+        "output": "Total: 3",
+        "caption": ".count in everyday use"
+      },
+      "gotcha": "Use unsigned long format specifier (%lu) with NSLog for NSUInteger values.",
+      "related": [
+        "push",
+        "split-array"
+      ],
+      "keywords": [
+        "count",
+        "size",
+        "length",
+        "NSArray"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1413670-nsarraycount"
+    },
+    {
+      "id": "push",
+      "name": "NSMutableArray.addObject",
+      "signature": "addObject(id object) -> void",
+      "module": "Foundation",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds an element to the end of a mutable array, modifying it in place.",
+      "params": [
+        {
+          "name": "object",
+          "type": "id",
+          "description": "The object to append to the array."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create a mutable list of tasks.\nNSMutableArray *tasks = [@\"read\"].mutableCopy;\n// Append a second task to the list.\n[tasks addObject:@\"write\"];\n// Display the updated count.\nNSLog(@\"Total tasks: %lu\", (unsigned long)[tasks count]);",
+        "output": "Total tasks: 2",
+        "caption": "addObject in everyday use"
+      },
+      "gotcha": "This requires a mutable array (NSMutableArray); immutable NSArray does not have addObject.",
+      "related": [
+        "count"
+      ],
+      "keywords": [
+        "add",
+        "append",
+        "push",
+        "NSMutableArray"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1414344-nsmutablearrayaddobject"
+    },
+    {
+      "id": "json-encode",
+      "name": "NSJSONSerialization",
+      "signature": "dataWithJSONObject:options:error:",
+      "module": "Foundation",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts Objective-C objects to JSON data or string using NSJSONSerialization or modern Swift Encodable.",
+      "params": [],
+      "returns": "NSData|NSString",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create a dictionary to encode.\nNSDictionary *data = @{@\"name\": @\"Ada\", @\"active\": @YES};\n// Convert to JSON string.\nNSError *error;\nNSData *jsonData = [NSJSONSerialization dataWithJSONObject:data options:0 error:&error];\nNSString *json = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];\n// Display the JSON text.\nNSLog(@\"%@\", json);",
+        "output": "{\"active\":true,\"name\":\"Ada\"}",
+        "caption": "NSJSONSerialization in everyday use"
+      },
+      "gotcha": "NSJSONSerialization requires NSError pointer; Swift's JSONEncoder is recommended for new code.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "NSJSONSerialization"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1414776-nsjsonserializationdatawithjs"
+    },
+    {
+      "id": "json-decode",
+      "name": "NSJSONSerialization JSONObject",
+      "signature": "JSONObjectWithData:options:error:",
+      "module": "Foundation",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON data into Objective-C objects like NSDictionary, NSArray, NSString, or NSNumber.",
+      "params": [],
+      "returns": "id",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create JSON text.\nNSString *json = @\"{\\\"name\\\":\\\"Ada\\\",\\\"age\\\":36}\";\n// Decode into an Objective-C object.\nNSData *data = [json dataUsingEncoding:NSUTF8StringEncoding];\nNSError *error;\nNSDictionary *dataDict = [NSJSONSerialization JSONObjectWithData:data options:0 error:&error];\n// Read one decoded value.\nNSString *name = dataDict[@\"name\"];\n// Display the decoded value.\nNSLog(@\"%@\", name);",
+        "output": "Ada",
+        "caption": "NSJSONSerialization in everyday use"
+      },
+      "gotcha": "JSON object types: objects become NSDictionary, arrays become NSArray, strings become NSString, numbers become NSNumber, true/false become NSNumber with numberValue.",
+      "related": [
+        "json-encode"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse",
+        "NSJSONSerialization"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/1415352-nsjsonserializationjsonobjectwithdata"
+    },
+    {
+      "id": "if-else",
+      "name": "if/else if/else",
+      "signature": "if (condition) { } else if (condition) { } else { }",
+      "module": "Foundation",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses which code block to execute based on conditional tests, running exactly one branch.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create a number to test.\nNSInteger score = 85;\n// Check the grade level.\nif (score >= 90) {\n    NSLog(@\"Excellent\");\n} else if (score >= 60) {\n    NSLog(@\"Pass\");\n} else {\n    NSLog(@\"Fail\");\n}",
+        "output": "Pass",
+        "caption": "if/else if in everyday use"
+      },
+      "gotcha": "C-style comparison operators (==, !=, <, >, <=, >=) work in Objective-C; use isEqualToString: for string comparison.",
+      "related": [
+        "for-loop"
+      ],
+      "keywords": [
+        "if",
+        "else",
+        "condition"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation"
+    },
+    {
+      "id": "for-loop",
+      "name": "for",
+      "signature": "for (TYPE item in COLLECTION) or for (int i = 0; i < n; i++) { }",
+      "module": "Foundation",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Iterates over a collection with fast enumeration or creates a C-style counted loop for repeated operations.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create an array of colors.\nNSArray *colors = @[@\"red\", @\"green\", @\"blue\"];\n// Iterate over each color.\nfor (NSString *color in colors) {\n    NSLog(@\"%@\", color);\n}",
+        "output": "red\ngreen\nblue",
+        "caption": "fast enumeration in everyday use"
+      },
+      "gotcha": "Fast enumeration (for-in) is faster than NSEnumerator; use enumerateObjectsUsingBlock: for blocks.",
+      "related": [
+        "while-loop"
+      ],
+      "keywords": [
+        "for",
+        "loop",
+        "enumerate",
+        "foreach"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation"
+    },
+    {
+      "id": "while-loop",
+      "name": "while",
+      "signature": "while (condition) { }",
+      "module": "Foundation",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Repeatedly executes a code block while the condition evaluates to true, checking at the start of each iteration.",
+      "params": [],
+      "returns": "void",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Count down from 5 using a while loop.\nNSInteger count = 5;\nwhile (count > 0) {\n    NSLog(@\"Countdown: %ld\", (long)count);\n    count--;\n}\nNSLog(@\"Blast off!\");",
+        "output": "Countdown: 5\nCountdown: 4\nCountdown: 3\nCountdown: 2\nCountdown: 1\nBlast off!",
+        "caption": "while loop in everyday use"
+      },
+      "gotcha": "Make sure the loop variable changes inside the block; otherwise you will create an infinite loop.",
+      "related": [
+        "for-loop"
+      ],
+      "keywords": [
+        "while",
+        "loop",
+        "condition"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation"
+    },
+    {
+      "id": "string-with-format",
+      "name": "NSString +stringWithFormat:",
+      "signature": "+ (instancetype)stringWithFormat:(NSString *)format, ...",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Builds a new formatted NSString by substituting values into placeholders like %@ (object), %ld (integer), and %.2f (float).",
+      "params": [
+        {
+          "name": "format",
+          "type": "NSString *",
+          "description": "Template string containing format specifiers such as %@ or %ld."
+        },
+        {
+          "name": "...",
+          "type": "varargs",
+          "optional": true,
+          "description": "Values matching each placeholder in order."
+        }
+      ],
+      "returns": "A newly created formatted NSString instance.",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Store the user name and score\nNSString *name = @\"Ada\";\nNSInteger score = 98;\n// Format them into a single greeting string\nNSString *msg = [NSString stringWithFormat:@\"Hello, %@! Score: %ld\", name, (long)score];\nNSLog(@\"%@\", msg);",
+        "output": "Hello, Ada! Score: 98",
+        "caption": "Build formatted text safely with +stringWithFormat:"
+      },
+      "gotcha": "Use %@ for Objective-C objects (NSString, NSNumber) and %ld with (long) cast for NSInteger so 32-bit and 64-bit builds both stay warning-free.",
+      "related": [
+        "nslog",
+        "trim"
+      ],
+      "keywords": [
+        "format",
+        "interpolate",
+        "template",
+        "nsstring"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/nsstring/1497275-stringwithformat"
+    },
+    {
+      "id": "string-replace",
+      "name": "stringByReplacingOccurrencesOfString:withString:",
+      "signature": "- (NSString *)stringByReplacingOccurrencesOfString:(NSString *)target withString:(NSString *)replacement",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string with every occurrence of a target substring replaced by another string, leaving the original string unchanged.",
+      "params": [
+        {
+          "name": "target",
+          "type": "NSString *",
+          "description": "The exact substring to search for."
+        },
+        {
+          "name": "replacement",
+          "type": "NSString *",
+          "description": "The text to insert wherever target appears."
+        }
+      ],
+      "returns": "A new NSString with all matches replaced.",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Start with a dash-separated slug\nNSString *slug = @\"hello-world-app\";\n// Replace every dash with a space\nNSString *clean = [slug stringByReplacingOccurrencesOfString:@\"-\" withString:@\" \"];\n// Display the cleaned label\nNSLog(@\"%@\", clean);",
+        "output": "hello world app",
+        "caption": "Swap substrings immutably in NSString"
+      },
+      "gotcha": "NSString is immutable, so you must assign the returned string to a variable instead of expecting the original to change.",
+      "related": [
+        "trim",
+        "split-array"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "text",
+        "string"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/nsstring/1412937-stringbyreplacingoccurrencesofst"
+    },
+    {
+      "id": "string-capitalized",
+      "name": "capitalizedString",
+      "signature": "@property (readonly, copy) NSString *capitalizedString",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string with the first letter of each word uppercased and the remaining letters lowercased.",
+      "params": [],
+      "returns": "A new title-cased NSString.",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Raw user input with inconsistent casing\nNSString *raw = @\"  aDa loVeLaCe  \";\n// Trim whitespace first, then capitalize each word\nNSString *trimmed = [raw stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];\nNSString *nice = [trimmed capitalizedString];\nNSLog(@\"hello, %@\", nice);",
+        "output": "hello, Ada Lovelace",
+        "caption": "Normalize messy user names with capitalizedString"
+      },
+      "gotcha": "For user-facing international text, prefer localizedCapitalizedString so locale casing rules (like Turkish i) are respected.",
+      "related": [
+        "trim",
+        "string-with-format"
+      ],
+      "keywords": [
+        "capitalize",
+        "title case",
+        "uppercase",
+        "name"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/nsstring/1416780-capitalizedstring"
+    },
+    {
+      "id": "dict-object-for-key",
+      "name": "NSDictionary -objectForKey:",
+      "signature": "- (ObjectType)objectForKey:(KeyType)aKey",
+      "module": "Foundation",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Looks up the value associated with a given key in an NSDictionary, returning nil if the key is not present.",
+      "params": [
+        {
+          "name": "aKey",
+          "type": "id",
+          "description": "The key to look up (commonly an NSString literal)."
+        }
+      ],
+      "returns": "The stored object for aKey, or nil if no entry exists.",
+      "example": {
+        "lang": "objective-c",
+        "code": "// Create a dictionary mapping language codes to names\nNSDictionary *langs = @{ @\"objc\": @\"Objective-C\", @\"swift\": @\"Swift\" };\n// Look up an existing key using objectForKey: (or subscript langs[@\"objc\"])\nNSString *found = [langs objectForKey:@\"objc\"];\n// Print the result\nNSLog(@\"Language: %@\", found);",
+        "output": "Language: Objective-C",
+        "caption": "Safely look up dictionary keys without crashing on missing keys"
+      },
+      "gotcha": "Sending a message to nil in Objective-C safely returns nil/0 instead of crashing, so always check if found == nil before inserting it into another collection.",
+      "related": [
+        "count",
+        "json-decode"
+      ],
+      "keywords": [
+        "dictionary",
+        "map",
+        "lookup",
+        "get",
+        "key"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/nsdictionary/1407754-objectforkey"
+    }
+  ]
+}

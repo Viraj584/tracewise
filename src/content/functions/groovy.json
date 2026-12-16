@@ -1,0 +1,312 @@
+{
+  "langId": "groovy",
+  "langName": "Groovy",
+  "shikiLang": "groovy",
+  "officialDocsName": "Groovy Documentation",
+  "officialDocsUrl": "https://groovy-lang.org/documentation.html",
+  "beginnerNote": "Groovy looks like Java with less ceremony: semicolons are optional, lists and maps have literals, and every expression produces a value. Comments start with two slashes.",
+  "walkthrough": {
+    "title": "Print a greeting and total a list",
+    "subtitle": "Say hello to the console, then add up numbers with a for loop.",
+    "code": "// Say hello to the console.\nprintln \"Hello, Groovy\"\n// Add up the numbers one at a time.\ntotal = 0\nfor (n in [2, 3, 5]) {\n  total += n\n}\ntotal",
+    "output": "Hello, Groovy\n10",
+    "fnIds": [
+      "println",
+      "for-loop"
+    ]
+  },
+  "functions": [
+    {
+      "id": "println",
+      "name": "println",
+      "signature": "println text",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a line of text to the console and starts a new line.",
+      "returns": "Nothing useful; println prints to the console and returns null.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Say hello to the console.\nprintln \"Hello, Groovy\"\n// println prints the text and starts a new line.",
+        "output": "Hello, Groovy",
+        "caption": "A first program that prints to the console."
+      },
+      "related": [
+        "print"
+      ],
+      "docUrl": "https://groovy-lang.org/documentation.html"
+    },
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print text",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints text to the console without starting a new line.",
+      "returns": "Nothing useful; print prints to the console and returns null.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Print text without starting a new line.\nprint \"Hello, Groovy\"\n// print writes the text and stays on the same line.",
+        "output": "Hello, Groovy",
+        "caption": "Printing text without a line break."
+      },
+      "related": [
+        "println"
+      ],
+      "docUrl": "https://groovy-lang.org/documentation.html"
+    },
+    {
+      "id": "upper-case-string",
+      "name": "upper case string",
+      "signature": "text.toUpperCase()",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts every letter in the string to uppercase.",
+      "returns": "An uppercase copy of the string.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Shout the greeting by converting every letter.\n\"hello\".toUpperCase()\n// toUpperCase returns a new string in uppercase.",
+        "output": "HELLO",
+        "caption": "Shouting a word in uppercase."
+      },
+      "related": [
+        "lower-case-string"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/lang/String.html"
+    },
+    {
+      "id": "lower-case-string",
+      "name": "lower case string",
+      "signature": "text.toLowerCase()",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts every letter in the string to lowercase.",
+      "returns": "A lowercase copy of the string.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Whisper the word by converting every letter.\n\"HELLO\".toLowerCase()\n// toLowerCase returns a new string in lowercase.",
+        "output": "hello",
+        "caption": "Whispering a word in lowercase."
+      },
+      "related": [
+        "upper-case-string"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/lang/String.html"
+    },
+    {
+      "id": "reverse-string",
+      "name": "reverse string",
+      "signature": "text.reverse()",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the characters of the string in the opposite order.",
+      "returns": "A new string with the characters reversed.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Read the word backward.\n\"stressed\".reverse()\n// reverse returns the characters in the opposite order.",
+        "output": "desserts",
+        "caption": "Reversing the characters in a word."
+      },
+      "related": [
+        "upper-case-string"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/lang/String.html"
+    },
+    {
+      "id": "to-integer",
+      "name": "to integer",
+      "signature": "text.toInteger()",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Parses the text as a whole number, or throws when it is not numeric.",
+      "returns": "The number parsed from the text.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Turn the text into a whole number.\n\"42\".toInteger()\n// toInteger parses the text as a number.",
+        "output": "42",
+        "caption": "Turning numeric text into a number."
+      },
+      "related": [],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/lang/String.html"
+    },
+    {
+      "id": "list-size",
+      "name": "list size",
+      "signature": "list.size()",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Reports the number of items in the list.",
+      "returns": "The count of items in the list.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Count how many items are in the list.\n[1, 2, 3].size()\n// size reports the number of items in the list.",
+        "output": "3",
+        "caption": "Counting the items in a list."
+      },
+      "related": [
+        "append-item"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/util/List.html"
+    },
+    {
+      "id": "append-item",
+      "name": "append item",
+      "signature": "list << item",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds an item to the back of a list.",
+      "returns": "The list with the new item at the end.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Add one more number to the end of the list.\n[1, 2, 3] << 4\n// << appends an item to the back of a list.",
+        "output": "[1, 2, 3, 4]",
+        "caption": "Appending an item to a list."
+      },
+      "related": [
+        "list-size"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/util/List.html"
+    },
+    {
+      "id": "each-item",
+      "name": "each item",
+      "signature": "list.each { item -> ... }",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Runs a closure once for every item in a list.",
+      "returns": "The original list.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Print every name on its own line.\n[\"Ada\", \"Grace\"].each { name ->\n  println name\n}\n// each runs the closure once for every item.",
+        "output": "Ada\nGrace",
+        "caption": "Printing every name in a list."
+      },
+      "related": [
+        "find-item"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/util/List.html"
+    },
+    {
+      "id": "find-item",
+      "name": "find item",
+      "signature": "list.find { item -> ... }",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns the first item that matches a condition.",
+      "returns": "The first matching item, or null when none match.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Keep the first number larger than ten.\n[3, 11, 7].find { it > 10 }\n// find returns the first matching item or null.",
+        "output": "11",
+        "caption": "Finding the first number over ten."
+      },
+      "related": [
+        "each-item"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/util/List.html"
+    },
+    {
+      "id": "collect-items",
+      "name": "collect items",
+      "signature": "list.collect { item -> ... }",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Builds a list from the results of a closure.",
+      "returns": "A new list containing each result.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Double every number in the list.\n[1, 2, 3].collect { it * 2 }\n// collect builds a list from the results.",
+        "output": "[2, 4, 6]",
+        "caption": "Doubling every number in a list."
+      },
+      "related": [
+        "find-item"
+      ],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/util/List.html"
+    },
+    {
+      "id": "abs-value",
+      "name": "abs value",
+      "signature": "number.abs()",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Reports the distance of a number from zero.",
+      "returns": "The absolute value of the number.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Drop the minus sign from the temperature.\n(-7).abs()\n// abs reports the distance from zero.",
+        "output": "7",
+        "caption": "Taking the absolute value of a number."
+      },
+      "related": [],
+      "docUrl": "https://docs.groovy-lang.org/latest/html/groovy-jdk/java/lang/Number.html"
+    },
+    {
+      "id": "if-else",
+      "name": "if else",
+      "signature": "condition ? then : else",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Returns the value of the branch that runs.",
+      "returns": "The value of the chosen branch.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Choose a word based on the comparison.\nif (5 > 3) {\n  \"win\"\n} else {\n  \"lose\"\n}\n// if returns the value of the branch that runs.",
+        "output": "win",
+        "caption": "Choosing between two words with if else."
+      },
+      "related": [],
+      "docUrl": "https://groovy-lang.org/documentation.html"
+    },
+    {
+      "id": "for-loop",
+      "name": "for loop",
+      "signature": "for (item in list) { ... }",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Repeats a body once for every item in a list.",
+      "returns": "The value of the last expression in the loop.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Add up the numbers one at a time.\ntotal = 0\nfor (n in [2, 3, 5]) {\n  total += n\n}\ntotal\n// for repeats the body once per item.",
+        "output": "10",
+        "caption": "Totaling a list with a for loop."
+      },
+      "related": [],
+      "docUrl": "https://groovy-lang.org/documentation.html"
+    },
+    {
+      "id": "def-variable",
+      "name": "def variable",
+      "signature": "def name = value",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Creates a variable and assigns a value to it.",
+      "returns": "The assigned value.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Remember a name for later use.\ndef age = 7\nage\n// def creates a variable and assigns a value.",
+        "output": "7",
+        "caption": "Storing a number in a variable."
+      },
+      "related": [],
+      "docUrl": "https://groovy-lang.org/documentation.html"
+    },
+    {
+      "id": "class-name",
+      "name": "class name",
+      "signature": "value.class.simpleName",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reports the type of a value as a simple name.",
+      "returns": "The simple name of the value's class.",
+      "example": {
+        "lang": "groovy",
+        "code": "// Ask what kind of value a piece of text is.\n\"soup\".class.simpleName\n// class names the value's type.",
+        "output": "String",
+        "caption": "Asking for the type of a string."
+      },
+      "related": [],
+      "docUrl": "https://groovy-lang.org/documentation.html"
+    }
+  ]
+}

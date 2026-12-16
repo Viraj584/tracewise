@@ -1,0 +1,616 @@
+{
+  "langId": "apl",
+  "langName": "APL",
+  "shikiLang": "apl",
+  "officialDocsName": "Dyalog APL Documentation",
+  "officialDocsUrl": "https://help.dyalog.com/latest/",
+  "beginnerNote": "Try any example at tryapl.org or in Dyalog RIDE. APL evaluates every expression strictly from right to left with no operator precedence, uses high minus (¯5) for negative numbers, defaults to 1-based indexing (⎕IO←1), and starts comments with ⍝.",
+  "walkthrough": {
+    "title": "Keep passing scores and sort them",
+    "subtitle": "Filter out scores below 60 with a Boolean mask, sort the passing scores from low to high, and compute their average.",
+    "code": "⍝ Start with five exam scores using default 1-based indexing.\nscores ← 52 84 47 76 92\n⍝ Keep only scores of 60 or higher with a 0/1 mask.\npassed ← (scores ≥ 60) / scores\n⍝ Sort the passing scores using Grade Up indices.\nordered ← passed[⍋passed]\n⍝ Divide the sum by the count of passing scores.\navg ← (+/ordered) ÷ ≢ordered\n⍝ Display the sorted passing scores and their average.\n⎕← ordered\n⎕← avg",
+    "output": "76 84 92\n84",
+    "fnIds": [
+      "replicate",
+      "grade-up",
+      "reduce",
+      "tally",
+      "quad-output"
+    ]
+  },
+  "functions": [
+    {
+      "id": "quad-output",
+      "name": "⎕← (Output)",
+      "signature": "⎕← value",
+      "module": "Dyalog System",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Assigns a value to the system quad (⎕) to display it immediately on standard output, even inside a function or script.",
+      "params": [
+        {
+          "name": "value",
+          "type": "any array",
+          "description": "Any scalar, vector, matrix, or string to print."
+        }
+      ],
+      "returns": "The same value that was displayed (allowing chained assignments).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Store a short status message as a character vector.\nmsg ← 'Ready'\n⍝ Assign to quad to print the message explicitly.\n⎕← msg",
+        "output": "Ready",
+        "caption": "Explicit ⎕← works identically in scripts, dfns, and the interactive session."
+      },
+      "gotcha": "Typing a bare expression prints in the interactive session, but inside multi-line functions you need ⎕← to print intermediate values.",
+      "related": [
+        "format",
+        "quad-nget"
+      ],
+      "keywords": [
+        "print",
+        "display",
+        "quad",
+        "output"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "iota",
+      "name": "⍳ (Iota)",
+      "signature": "⍳n  or  haystack ⍳ needles",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Generates the integers 1 through n when given one argument, or finds the first index of each item in a lookup vector when given two.",
+      "params": [
+        {
+          "name": "n",
+          "type": "integer",
+          "description": "Count of sequential indices to generate in monadic form."
+        },
+        {
+          "name": "haystack",
+          "type": "array",
+          "optional": true,
+          "description": "Left argument searched when used dyadically (Index Of)."
+        }
+      ],
+      "returns": "A vector of integers starting at ⎕IO (monadic), or 1-based positions where matches first occur (dyadic).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Generate the first five 1-based integers.\nnums ← ⍳5\n⍝ Print the vector, then find the position of 4 inside nums.\n⎕← nums\n⎕← nums ⍳ 4",
+        "output": "1 2 3 4 5\n4",
+        "caption": "Monadic ⍳ generates ranges; dyadic ⍳ searches for positions."
+      },
+      "gotcha": "When an item is not found in dyadic x ⍳ y, APL returns (≢x)+⎕IO (one past the last valid index) rather than -1.",
+      "related": [
+        "rho",
+        "tally",
+        "membership"
+      ],
+      "keywords": [
+        "range",
+        "sequence",
+        "indexof",
+        "search"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "rho",
+      "name": "⍴ (Shape / Reshape)",
+      "signature": "⍴array  or  shape ⍴ data",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the dimension lengths of an array monadically, or reshapes elements into a matrix or higher-rank array dyadically.",
+      "params": [
+        {
+          "name": "shape",
+          "type": "integer vector",
+          "optional": true,
+          "description": "Target dimension sizes such as 2 3 for two rows and three columns."
+        },
+        {
+          "name": "data",
+          "type": "array",
+          "description": "Array to inspect (monadic) or source values to fill the new shape (dyadic)."
+        }
+      ],
+      "returns": "A vector of axis lengths (monadic), or a new array with the requested shape (dyadic).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Reshape the integers 1 through 6 into a 2-row by 3-column matrix.\ngrid ← 2 3 ⍴ ⍳6\n⍝ Query the shape of grid to see its rows and columns.\n⎕← ⍴ grid",
+        "output": "2 3",
+        "caption": "Dyadic ⍴ fills row by row and cycles back to the start if data is shorter than needed."
+      },
+      "gotcha": "For a plain scalar like 5, ⍴5 is an empty vector (rank 0); use Tally (≢) instead of ⍴ when you simply want a count of items.",
+      "related": [
+        "tally",
+        "iota",
+        "take"
+      ],
+      "keywords": [
+        "shape",
+        "reshape",
+        "matrix",
+        "dimensions"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "tally",
+      "name": "≢ (Tally)",
+      "signature": "≢array",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts the number of major cells (elements in a vector or rows in a matrix) and always returns a single scalar integer.",
+      "params": [
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Any scalar, vector, or multidimensional array."
+        }
+      ],
+      "returns": "A scalar integer equal to the length of the first axis (or 1 for a scalar).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Build a 2-row by 3-column matrix from the integers 1..6.\ngrid ← 2 3 ⍴ ⍳6\n⍝ Tally returns the number of rows as a single scalar.\n⎕← ≢ grid",
+        "output": "2",
+        "caption": "Unlike ⍴, Tally always returns a single number ready for arithmetic like averages."
+      },
+      "related": [
+        "rho",
+        "reduce",
+        "iota"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "size",
+        "rows"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "reduce",
+      "name": "/ (Reduce)",
+      "signature": "fn / array",
+      "module": "APL Operator",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Inserts a two-argument function between neighboring elements of an array, turning +/ into sum, ×/ into product, and ⌈/ into maximum.",
+      "params": [
+        {
+          "name": "fn",
+          "type": "dyadic function",
+          "description": "Function to place between elements, such as +, ×, ⌈, or ⌊."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Values to fold along the trailing axis."
+        }
+      ],
+      "returns": "A scalar for a 1-D vector, or an array with one fewer dimension for matrices.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Store four item prices in a numeric vector.\nprices ← 12 8 15 5\n⍝ Insert addition between every item to compute the total.\n⎕← +/ prices",
+        "output": "40",
+        "caption": "+/ is the standard APL idiom for summing a vector or counting 1s in a Boolean mask."
+      },
+      "gotcha": "Reduce folds from right to left, so -/ 10 3 2 evaluates 10 - (3 - 2) = 9, not (10 - 3) - 2 = 5.",
+      "related": [
+        "tally",
+        "ceiling-floor",
+        "replicate"
+      ],
+      "keywords": [
+        "sum",
+        "fold",
+        "aggregate",
+        "total"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "take",
+      "name": "↑ (Take)",
+      "signature": "n ↑ array",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Extracts the first n elements from an array (or the last |n| elements when n is negative), padding with zeros or spaces if n exceeds the length.",
+      "params": [
+        {
+          "name": "n",
+          "type": "integer",
+          "description": "Positive count to take from the front, or negative count (using ¯) to take from the end."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Source vector or array to slice."
+        }
+      ],
+      "returns": "A new array of length |n| containing the selected elements (plus default fill values if overtaken).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Start with a five-element vector of readings.\nvals ← 10 20 30 40 50\n⍝ Take the first two elements, then take the last two using high minus.\n⎕← 2 ↑ vals\n⎕← ¯2 ↑ vals",
+        "output": "10 20\n40 50",
+        "caption": "Use high minus (¯2) rather than subtraction (-) to take from the right end."
+      },
+      "gotcha": "Asking for more items than exist does not error; APL pads numeric vectors with 0 and text vectors with spaces.",
+      "related": [
+        "drop",
+        "reverse-rotate",
+        "rho"
+      ],
+      "keywords": [
+        "slice",
+        "head",
+        "tail",
+        "pad"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "drop",
+      "name": "↓ (Drop)",
+      "signature": "n ↓ array",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Removes the first n elements from an array when n is positive, or removes the last |n| elements when n is negative.",
+      "params": [
+        {
+          "name": "n",
+          "type": "integer",
+          "description": "Positive count to discard from the front, or negative count (¯n) from the back."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Source array to shorten."
+        }
+      ],
+      "returns": "A shorter array with the requested prefix or suffix removed (or an empty array if |n| exceeds length).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Start with five ordered values.\nvals ← 10 20 30 40 50\n⍝ Drop the first element, then drop the last two elements.\n⎕← 1 ↓ vals\n⎕← ¯2 ↓ vals",
+        "output": "20 30 40 50\n10 20 30",
+        "caption": "Combining 1↓v and ¯1↓v aligns neighboring items for pairwise differences."
+      },
+      "related": [
+        "take",
+        "reverse-rotate"
+      ],
+      "keywords": [
+        "slice",
+        "trim",
+        "skip",
+        "remove"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "replicate",
+      "name": "/ (Replicate / Filter)",
+      "signature": "mask / array",
+      "module": "APL Primitive",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Filters an array by keeping elements where a matching 0/1 Boolean mask has 1 and dropping elements where the mask has 0.",
+      "params": [
+        {
+          "name": "mask",
+          "type": "integer vector",
+          "description": "Counts (usually 0s and 1s from a comparison) specifying how many copies of each item to keep."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Values of matching length to filter or repeat."
+        }
+      ],
+      "returns": "A new array containing only the selected (or repeated) elements in original order.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Store four temperatures in Celsius.\ntemps ← 19 31 24 35\n⍝ Keep only readings above 30 using the 0/1 mask from temps > 30.\n⎕← (temps > 30) / temps",
+        "output": "31 35",
+        "caption": "Because comparisons produce 0 and 1, filtering needs no if statements or loops."
+      },
+      "gotcha": "When the left side of / is a function (like +/), it reduces; when the left side is data (like 1 0 1 / x), it replicates or filters.",
+      "related": [
+        "reduce",
+        "membership",
+        "grade-up"
+      ],
+      "keywords": [
+        "filter",
+        "compress",
+        "mask",
+        "where"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "reverse-rotate",
+      "name": "⌽ (Reverse / Rotate)",
+      "signature": "⌽array  or  k ⌽ array",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Reverses the order of elements along the last axis monadically, or cyclically shifts elements by k positions dyadically.",
+      "params": [
+        {
+          "name": "k",
+          "type": "integer",
+          "optional": true,
+          "description": "Shift count: positive rotates left, negative (¯k) rotates right."
+        },
+        {
+          "name": "array",
+          "type": "array",
+          "description": "Vector or array to reverse or rotate."
+        }
+      ],
+      "returns": "A new array of the same shape with reversed or cyclically shifted elements.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Store four items in sequence.\nitems ← 1 2 3 4\n⍝ Reverse the vector, then shift it left by one slot.\n⎕← ⌽ items\n⎕← 1 ⌽ items",
+        "output": "4 3 2 1\n2 3 4 1",
+        "caption": "Reverse checks palindromes with s≡⌽s, and rotate wraps boundary elements seamlessly."
+      },
+      "related": [
+        "take",
+        "drop",
+        "grade-up"
+      ],
+      "keywords": [
+        "reverse",
+        "rotate",
+        "shift",
+        "cyclic"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "grade-up",
+      "name": "⍋ (Grade Up)",
+      "signature": "⍋array",
+      "module": "APL Primitive",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns the permutation of indices that sorts an array in ascending order so you can reorder the array or parallel columns together.",
+      "params": [
+        {
+          "name": "array",
+          "type": "numeric | char array",
+          "description": "Vector or matrix whose ascending sort order you want."
+        }
+      ],
+      "returns": "An integer vector of 1-based indices that place array in ascending order when used to index it.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Start with four unsorted measurements.\nvals ← 40 15 30 20\n⍝ Find the sorting index order and apply it to vals.\nidx ← ⍋ vals\n⎕← vals[idx]",
+        "output": "15 20 30 40",
+        "caption": "Returning indices lets you sort multiple related vectors by the same key."
+      },
+      "gotcha": "⍋ returns indices rather than sorted values directly; index the vector as v[⍋v] (or use ⍒ for descending order).",
+      "related": [
+        "replicate",
+        "reverse-rotate",
+        "iota"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "argsort",
+        "ascending"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "ceiling-floor",
+      "name": "⌈ and ⌊ (Max / Min)",
+      "signature": "a ⌈ b  or  a ⌊ b",
+      "module": "APL Primitive",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds numbers up (⌈) or down (⌊) monadically, and computes elementwise maximum or minimum dyadically for branchless clamping.",
+      "params": [
+        {
+          "name": "a",
+          "type": "numeric",
+          "optional": true,
+          "description": "Left bound or array in dyadic maximum (⌈) or minimum (⌊)."
+        },
+        {
+          "name": "b",
+          "type": "numeric",
+          "description": "Scalar or array of numbers to round or compare."
+        }
+      ],
+      "returns": "Rounded integers (monadic) or the elementwise larger/smaller values (dyadic).",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Clamp negative sensor readings up to zero without an if loop.\nreadings ← ¯4 3 ¯1 8\n⍝ Compare each item against 0 and keep the larger value.\n⎕← 0 ⌈ readings",
+        "output": "0 3 0 8",
+        "caption": "0 ⌈ x clamps negatives to zero, and 100 ⌊ x caps values at 100."
+      },
+      "related": [
+        "reduce",
+        "replicate"
+      ],
+      "keywords": [
+        "max",
+        "min",
+        "clamp",
+        "ceil",
+        "floor"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "membership",
+      "name": "∈ (Membership)",
+      "signature": "items ∈ pool",
+      "module": "APL Primitive",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Checks each element of the left argument against the right argument and returns a 0/1 Boolean array marking every match.",
+      "params": [
+        {
+          "name": "items",
+          "type": "array",
+          "description": "Characters or values to test individually."
+        },
+        {
+          "name": "pool",
+          "type": "array",
+          "description": "Collection of allowed values to check against."
+        }
+      ],
+      "returns": "A Boolean array with the same shape as items, containing 1 where an element exists in pool and 0 otherwise.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Test which characters in a word are lowercase vowels.\nword ← 'trace'\n⍝ Membership produces 1 for each vowel and 0 for each consonant.\n⎕← word ∈ 'aeiou'",
+        "output": "0 0 1 0 1",
+        "caption": "Combine ∈ with / to filter matching characters, or with +/ to count matches."
+      },
+      "related": [
+        "replicate",
+        "iota",
+        "reduce"
+      ],
+      "keywords": [
+        "in",
+        "contains",
+        "set",
+        "boolean",
+        "vowels"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "format",
+      "name": "⍕ (Format)",
+      "signature": "⍕array  or  width decimals ⍕ numbers",
+      "module": "APL Primitive",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Converts numbers or arrays into character text, with optional total width and decimal-place precision in dyadic form.",
+      "params": [
+        {
+          "name": "width decimals",
+          "type": "integer pair",
+          "optional": true,
+          "description": "Two integers specifying field width and digits after the decimal point."
+        },
+        {
+          "name": "numbers",
+          "type": "numeric array",
+          "description": "Values to convert into formatted character text."
+        }
+      ],
+      "returns": "A character vector or matrix containing the formatted text representation.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Store a floating-point measurement with four decimal digits.\nval ← 12.3456\n⍝ Format it into a 5-character field with 2 digits after the decimal point.\n⎕← 5 2 ⍕ val",
+        "output": "12.35",
+        "caption": "Dyadic Format rounds and aligns numbers into fixed-width text."
+      },
+      "gotcha": "If the requested width is too narrow for the formatted number, APL fills the field with asterisks (*) instead of truncating digits.",
+      "related": [
+        "execute",
+        "quad-output"
+      ],
+      "keywords": [
+        "tostring",
+        "decimal",
+        "round",
+        "text"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "execute",
+      "name": "⍎ (Execute)",
+      "signature": "⍎text",
+      "module": "APL Primitive",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses character text containing numeric literals or an APL expression and returns the evaluated APL value.",
+      "params": [
+        {
+          "name": "text",
+          "type": "character vector",
+          "description": "Text holding numbers or an APL expression to evaluate."
+        }
+      ],
+      "returns": "The evaluated scalar, numeric vector, or array produced by text.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Start with three numbers stored as plain character text.\ntext ← '15 25 10'\n⍝ Parse the text into a numeric vector and sum it right away.\n⎕← +/ ⍎ text",
+        "output": "50",
+        "caption": "Execute parses space-separated numeric strings directly into APL vectors."
+      },
+      "gotcha": "Never pass untrusted user input straight to ⍎ because it executes arbitrary APL expressions; use ⎕VFI for safe numeric parsing.",
+      "related": [
+        "format",
+        "reduce"
+      ],
+      "keywords": [
+        "parse",
+        "eval",
+        "number",
+        "convert"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    },
+    {
+      "id": "quad-nget",
+      "name": "⎕NGET",
+      "signature": "content encoding nl ← ⎕NGET filename flags",
+      "module": "Dyalog System",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads a UTF-8 or plain text file from disk into a character vector or a nested vector of lines in a single call.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "character vector",
+          "description": "Path to the text file to read."
+        },
+        {
+          "name": "flags",
+          "type": "integer",
+          "optional": true,
+          "description": "Pass 1 to split the file automatically into a nested vector of lines."
+        }
+      ],
+      "returns": "A 3-element nested vector of (content encoding newline); use First (⊃) to extract just content.",
+      "example": {
+        "lang": "apl",
+        "code": "⍝ Write two lines to a text file (flag 1 overwrites any existing file).\nbytes ← ('alpha' 'beta') ⎕NPUT 'items.txt' 1\n⍝ Read the lines back as a nested vector and display the first line.\nlines ← ⊃ ⎕NGET 'items.txt' 1\n⎕← ⊃ lines",
+        "output": "alpha",
+        "caption": "Use ⊃ ⎕NGET file 1 to grab the vector of lines directly."
+      },
+      "gotcha": "⎕NGET returns a 3-item triple (content, encoding, line-ending); forgetting ⊃ leaves you inspecting the triple instead of the file text.",
+      "related": [
+        "quad-output",
+        "format"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "lines",
+        "utf8",
+        "nput"
+      ],
+      "docUrl": "https://help.dyalog.com/latest/"
+    }
+  ]
+}

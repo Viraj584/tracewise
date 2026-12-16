@@ -1,0 +1,596 @@
+{
+  "langId": "pascal",
+  "langName": "Pascal",
+  "shikiLang": "pascal",
+  "officialDocsName": "Free Pascal Run-Time Library",
+  "officialDocsUrl": "https://www.freepascal.org/docs-html/rtl/system/index.html",
+  "beginnerNote": "Save one example as demo.pas, compile with fpc demo.pas, and run ./demo. Always start files with {$mode objfpc}{$H+} for modern Object Pascal and unbounded strings. Use := for assignment, = for comparison, and // for comments.",
+  "walkthrough": {
+    "title": "Parse and discount a padded price",
+    "subtitle": "Trim extra spaces from a numeric label, convert it into an integer, apply a 10 percent discount, and print the rounded result.",
+    "code": "program PriceDemo;\n{$mode objfpc}{$H+}\nuses SysUtils;\nvar\n  RawPrice, Clean: string;\n  Cents, FinalCents: Int64;\nbegin\n  // Remove leading and trailing spaces from the label text.\n  RawPrice := '  250  ';\n  Clean := Trim(RawPrice);\n  // Convert the clean digits into an integer price in cents.\n  Cents := StrToInt(Clean);\n  // Apply a 10 percent discount and round to the nearest whole cent.\n  FinalCents := Round(Cents * 0.9);\n  // Build the final summary line and write it to standard output.\n  WriteLn(Format('Total: %d cents', [FinalCents]));\nend.",
+    "output": "Total: 225 cents",
+    "fnIds": [
+      "trim",
+      "strtoint",
+      "round",
+      "format",
+      "writeln"
+    ]
+  },
+  "functions": [
+    {
+      "id": "writeln",
+      "name": "WriteLn",
+      "signature": "WriteLn([F,] Val1, Val2, ...)",
+      "module": "System",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes one or more strings, numbers, or booleans to standard output (or a text file) and finishes the line with a newline.",
+      "params": [
+        {
+          "name": "F",
+          "type": "TextFile",
+          "optional": true,
+          "description": "Optional open text file variable; defaults to standard output."
+        },
+        {
+          "name": "Val1, Val2, ...",
+          "type": "any",
+          "optional": true,
+          "description": "Comma-separated values printed consecutively with no automatic separator."
+        }
+      ],
+      "returns": "Nothing (a built-in procedure that outputs a line).",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Count: Int32;\nbegin\n  // Assign a count using := and print label and number together.\n  Count := 12;\n  WriteLn('Items ready: ', Count);\nend.",
+        "output": "Items ready: 12",
+        "caption": "WriteLn accepts multiple mixed-type arguments separated by commas."
+      },
+      "gotcha": "WriteLn does not insert spaces between arguments automatically, so include trailing spaces inside your string labels.",
+      "related": [
+        "format",
+        "inttostr",
+        "assignfile"
+      ],
+      "keywords": [
+        "print",
+        "console",
+        "output",
+        "stdout"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/writeln.html"
+    },
+    {
+      "id": "length",
+      "name": "Length",
+      "signature": "Length(S): SizeInt",
+      "module": "System",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the current number of characters in a string or the number of elements in a static or dynamic array.",
+      "params": [
+        {
+          "name": "S",
+          "type": "string | array",
+          "description": "The string or array whose element count you want."
+        }
+      ],
+      "returns": "A non-negative integer giving the character or element count.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Code: string;\nbegin\n  // Store an 8-character identifier.\n  Code := 'TRC-2026';\n  // Print the number of characters in Code.\n  WriteLn('Length: ', Length(Code));\nend.",
+        "output": "Length: 8",
+        "caption": "Length works on both strings and arrays in constant time."
+      },
+      "related": [
+        "setlength",
+        "high",
+        "copy"
+      ],
+      "keywords": [
+        "size",
+        "count",
+        "string",
+        "array"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/length.html"
+    },
+    {
+      "id": "setlength",
+      "name": "SetLength",
+      "signature": "SetLength(var A, NewLen)",
+      "module": "System",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Allocates or resizes a dynamic array or string to hold a specific number of elements, zero-initializing newly added array slots.",
+      "params": [
+        {
+          "name": "A",
+          "type": "dynamic array | string",
+          "description": "Variable to allocate or resize in place."
+        },
+        {
+          "name": "NewLen",
+          "type": "SizeInt",
+          "description": "Desired new element count (0 frees all elements)."
+        }
+      ],
+      "returns": "Nothing (a procedure that updates A in place).",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Nums: array of Int32;\nbegin\n  // Allocate a 3-element dynamic array (indexed 0, 1, 2).\n  SetLength(Nums, 3);\n  Nums[0] := 10;\n  Nums[2] := 30;\n  // Print the length and the zero-initialized middle slot.\n  WriteLn(Length(Nums), ' slots, middle=', Nums[1]);\nend.",
+        "output": "3 slots, middle=0",
+        "caption": "Dynamic arrays are always 0-based and automatically managed by reference counting."
+      },
+      "gotcha": "Strings in Pascal are 1-based, while dynamic arrays created with SetLength are always 0-based (indices 0 to Length(A) - 1).",
+      "related": [
+        "length",
+        "high"
+      ],
+      "keywords": [
+        "allocate",
+        "resize",
+        "dynamic",
+        "array"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/setlength.html"
+    },
+    {
+      "id": "high",
+      "name": "High",
+      "signature": "High(Arg): Ordinal",
+      "module": "System",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns the highest valid index of an array or string, or the largest possible value of an ordinal type.",
+      "params": [
+        {
+          "name": "Arg",
+          "type": "array | string | ordinal type",
+          "description": "Array variable or ordinal type whose upper bound you want."
+        }
+      ],
+      "returns": "The maximum valid index (returns -1 for an empty dynamic array).",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Steps: array of Int32;\n  I, Total: Int32;\nbegin\n  // Create a dynamic array and loop safely from Low to High.\n  Steps := [4, 7, 9];\n  Total := 0;\n  for I := Low(Steps) to High(Steps) do\n    Total := Total + Steps[I];\n  WriteLn('Sum: ', Total);\nend.",
+        "output": "Sum: 20",
+        "caption": "Looping from Low(A) to High(A) works safely even when A is empty."
+      },
+      "gotcha": "Avoid looping up to Length(A) - 1 with unsigned counters; Low(A) to High(A) stays safe even when Length(A) is 0.",
+      "related": [
+        "length",
+        "setlength",
+        "inc"
+      ],
+      "keywords": [
+        "upper-bound",
+        "index",
+        "loop",
+        "array"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/high.html"
+    },
+    {
+      "id": "copy",
+      "name": "Copy",
+      "signature": "Copy(S, Index, Count): string",
+      "module": "System",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Extracts a substring starting at a 1-based character position for a given number of characters, or slices a dynamic array.",
+      "params": [
+        {
+          "name": "S",
+          "type": "string | dynamic array",
+          "description": "Source text or array to slice."
+        },
+        {
+          "name": "Index",
+          "type": "SizeInt",
+          "description": "Starting position (1-based for strings, 0-based for dynamic arrays)."
+        },
+        {
+          "name": "Count",
+          "type": "SizeInt",
+          "description": "Maximum number of characters or elements to copy."
+        }
+      ],
+      "returns": "A new string or array containing the extracted slice.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Tag, Prefix: string;\nbegin\n  // Extract the 4-letter prefix starting at 1-based position 1.\n  Tag := 'SHIP-409';\n  Prefix := Copy(Tag, 1, 4);\n  WriteLn(Prefix);\nend.",
+        "output": "SHIP",
+        "caption": "The third argument to Copy is the character count, not an end index."
+      },
+      "gotcha": "The third argument is a count of characters rather than an ending position; Copy('abcdef', 2, 3) returns 'bcd'.",
+      "related": [
+        "pos",
+        "length",
+        "trim"
+      ],
+      "keywords": [
+        "substring",
+        "slice",
+        "extract",
+        "text"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/copy.html"
+    },
+    {
+      "id": "pos",
+      "name": "Pos",
+      "signature": "Pos(SubStr, S): SizeInt",
+      "module": "System",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Searches a string for the first occurrence of a substring and returns its 1-based starting index, or zero if not found.",
+      "params": [
+        {
+          "name": "SubStr",
+          "type": "string",
+          "description": "The needle text to search for (first argument)."
+        },
+        {
+          "name": "S",
+          "type": "string",
+          "description": "The full haystack string to search through (second argument)."
+        }
+      ],
+      "returns": "The 1-based position of the first match, or 0 when SubStr does not appear in S.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Pair: string;\n  ColonAt: SizeInt;\nbegin\n  // Locate the colon separator inside a key:value string.\n  Pair := 'port:5432';\n  ColonAt := Pos(':', Pair);\n  // Print the position and the key text before the colon.\n  WriteLn('Colon at ', ColonAt, ', key=', Copy(Pair, 1, ColonAt - 1));\nend.",
+        "output": "Colon at 5, key=port",
+        "caption": "Pair Pos with Copy to split strings around a delimiter cleanly."
+      },
+      "gotcha": "Pos takes the search pattern first and the target string second: Pos(Needle, Haystack), which is the reverse of many other languages.",
+      "related": [
+        "copy",
+        "length",
+        "uppercase"
+      ],
+      "keywords": [
+        "find",
+        "indexof",
+        "search",
+        "substring"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/pos.html"
+    },
+    {
+      "id": "trim",
+      "name": "Trim",
+      "signature": "Trim(const S: string): string",
+      "module": "SysUtils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes spaces and control characters (such as tabs and line breaks) from both the start and the end of a string.",
+      "params": [
+        {
+          "name": "S",
+          "type": "string",
+          "description": "Input string that may have padding at either end."
+        }
+      ],
+      "returns": "A new string with leading and trailing whitespace removed.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nuses SysUtils;\nvar\n  LabelText: string;\nbegin\n  // Start with a label padded by spaces on both ends.\n  LabelText := '  Rack B  ';\n  // Wrap the trimmed output in brackets to confirm the spaces are gone.\n  WriteLn('[', Trim(LabelText), ']');\nend.",
+        "output": "[Rack B]",
+        "caption": "Include uses SysUtils to call Trim, Format, and StrToInt."
+      },
+      "related": [
+        "uppercase",
+        "strtoint",
+        "copy"
+      ],
+      "keywords": [
+        "strip",
+        "whitespace",
+        "clean",
+        "spaces"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/sysutils/trim.html"
+    },
+    {
+      "id": "uppercase",
+      "name": "UpperCase",
+      "signature": "UpperCase(const S: string): string",
+      "module": "SysUtils",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string with every lowercase ASCII letter from a through z converted to uppercase while leaving other characters unchanged.",
+      "params": [
+        {
+          "name": "S",
+          "type": "string",
+          "description": "Text to convert to uppercase."
+        }
+      ],
+      "returns": "A copy of S with ASCII letters uppercased.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nuses SysUtils;\nvar\n  Code: string;\nbegin\n  // Normalize a mixed-case coupon code before checking it.\n  Code := 'save20';\n  WriteLn(UpperCase(Code));\nend.",
+        "output": "SAVE20",
+        "caption": "UpperCase leaves digits and punctuation untouched."
+      },
+      "gotcha": "UpperCase only transforms ASCII letters a..z; for accented UTF-8 text use UTF8UpperCase from LazUTF8 or UnicodeUpperCase.",
+      "related": [
+        "trim",
+        "pos"
+      ],
+      "keywords": [
+        "upper",
+        "case",
+        "normalize",
+        "text"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/sysutils/uppercase.html"
+    },
+    {
+      "id": "format",
+      "name": "Format",
+      "signature": "Format(const Fmt: string; const Args: array of const): string",
+      "module": "SysUtils",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Builds a formatted string by replacing placeholders like %s, %d, and %.2f with values passed inside a square-bracket array.",
+      "params": [
+        {
+          "name": "Fmt",
+          "type": "string",
+          "description": "Format string containing text and placeholders such as %s or %d."
+        },
+        {
+          "name": "Args",
+          "type": "array of const",
+          "description": "Values enclosed in square brackets matching each placeholder."
+        }
+      ],
+      "returns": "The resulting formatted string.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nuses SysUtils;\nvar\n  Line: string;\nbegin\n  // Fill a string placeholder (%s) and an integer placeholder (%d).\n  Line := Format('Zone %s: %d sensors', ['North', 6]);\n  WriteLn(Line);\nend.",
+        "output": "Zone North: 6 sensors",
+        "caption": "Always wrap the format arguments in square brackets like [Name, Count]."
+      },
+      "gotcha": "Mismatching a placeholder type (such as passing a string for %d) raises an EConvertError at runtime.",
+      "related": [
+        "writeln",
+        "inttostr",
+        "strtoint"
+      ],
+      "keywords": [
+        "sprintf",
+        "interpolate",
+        "template",
+        "string"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/sysutils/format.html"
+    },
+    {
+      "id": "strtoint",
+      "name": "StrToInt",
+      "signature": "StrToInt(const S: string): LongInt",
+      "module": "SysUtils",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a string of digits such as '42' or '-7' into an integer, raising an EConvertError exception if the text is not valid.",
+      "params": [
+        {
+          "name": "S",
+          "type": "string",
+          "description": "Text containing an integer (supports optional leading + or -)."
+        }
+      ],
+      "returns": "The parsed integer value.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nuses SysUtils;\nvar\n  Qty: LongInt;\nbegin\n  // Parse a quantity string and add three extra units.\n  Qty := StrToInt('15') + 3;\n  WriteLn('Updated qty: ', Qty);\nend.",
+        "output": "Updated qty: 18",
+        "caption": "Use TryStrToInt when parsing untrusted user input without raising exceptions."
+      },
+      "gotcha": "StrToInt raises EConvertError on invalid text; use TryStrToInt(S, Value) or StrToIntDef(S, 0) when bad input is expected.",
+      "related": [
+        "inttostr",
+        "trim",
+        "round"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert",
+        "atoi"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/sysutils/strtoint.html"
+    },
+    {
+      "id": "inttostr",
+      "name": "IntToStr",
+      "signature": "IntToStr(Value: Int64): string",
+      "module": "SysUtils",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts an integer into its decimal string representation so it can be concatenated with + or stored in string fields.",
+      "params": [
+        {
+          "name": "Value",
+          "type": "Int64",
+          "description": "Integer number to render as decimal digits."
+        }
+      ],
+      "returns": "A string holding the decimal digits of Value.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nuses SysUtils;\nvar\n  Tag: string;\nbegin\n  // Convert the integer 404 to text so it can be joined with +.\n  Tag := 'ERR-' + IntToStr(404);\n  WriteLn(Tag);\nend.",
+        "output": "ERR-404",
+        "caption": "Pascal does not implicitly turn numbers into strings during + concatenation."
+      },
+      "related": [
+        "strtoint",
+        "format",
+        "writeln"
+      ],
+      "keywords": [
+        "tostring",
+        "convert",
+        "string",
+        "concat"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/sysutils/inttostr.html"
+    },
+    {
+      "id": "abs",
+      "name": "Abs",
+      "signature": "Abs(X): Numeric",
+      "module": "System",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the non-negative magnitude of an integer or floating-point number while preserving the numeric type.",
+      "params": [
+        {
+          "name": "X",
+          "type": "integer | real",
+          "description": "Any signed integer or floating-point value."
+        }
+      ],
+      "returns": "The absolute value of X with the same numeric family.",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Target, Actual, Diff: Int32;\nbegin\n  // Compute the unsigned distance between target and actual readings.\n  Target := 20;\n  Actual := 14;\n  Diff := Abs(Actual - Target);\n  WriteLn('Difference: ', Diff);\nend.",
+        "output": "Difference: 6",
+        "caption": "Abs turns signed differences into non-negative distances."
+      },
+      "related": [
+        "round",
+        "inc"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "distance",
+        "math"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/abs.html"
+    },
+    {
+      "id": "round",
+      "name": "Round",
+      "signature": "Round(D: ValReal): Int64",
+      "module": "System",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds a floating-point number to the nearest Int64 integer, using banker's rounding (to the nearest even integer) on exact halves.",
+      "params": [
+        {
+          "name": "D",
+          "type": "Double",
+          "description": "Floating-point value to round."
+        }
+      ],
+      "returns": "The nearest 64-bit integer (Int64).",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nbegin\n  // 3.6 rounds up to 4, while exact half 2.5 rounds to even (2).\n  WriteLn(Round(3.6), ' and ', Round(2.5));\nend.",
+        "output": "4 and 2",
+        "caption": "Round returns an Int64 and uses round-half-to-even by default."
+      },
+      "gotcha": "On exact .5 ties, Pascal's Round chooses the nearest even number (Round(2.5) = 2, Round(3.5) = 4) to reduce cumulative bias.",
+      "related": [
+        "abs",
+        "strtoint"
+      ],
+      "keywords": [
+        "rounding",
+        "integer",
+        "bankers-rounding",
+        "math"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/round.html"
+    },
+    {
+      "id": "inc",
+      "name": "Inc",
+      "signature": "Inc(var X [, N])",
+      "module": "System",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Increases an integer or ordinal variable in place by 1, or by an optional step N, keeping counters concise and readable.",
+      "params": [
+        {
+          "name": "X",
+          "type": "ordinal variable",
+          "description": "Variable to increment in place."
+        },
+        {
+          "name": "N",
+          "type": "integer",
+          "optional": true,
+          "description": "Amount to add; defaults to 1 when omitted."
+        }
+      ],
+      "returns": "Nothing (a built-in procedure that updates X in place).",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  Points: Int32;\nbegin\n  // Start at 10, increment by 1, then add a 5-point bonus.\n  Points := 10;\n  Inc(Points);\n  Inc(Points, 5);\n  WriteLn('Points: ', Points);\nend.",
+        "output": "Points: 16",
+        "caption": "Inc(X) and Dec(X) also work on characters and enumerated types."
+      },
+      "related": [
+        "high",
+        "abs"
+      ],
+      "keywords": [
+        "increment",
+        "counter",
+        "step",
+        "loop"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/inc.html"
+    },
+    {
+      "id": "assignfile",
+      "name": "AssignFile",
+      "signature": "AssignFile(var F: TextFile; const FileName: string)",
+      "module": "System",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Associates a Pascal TextFile handle with a file path on disk so you can create it with Rewrite or read lines back with Reset.",
+      "params": [
+        {
+          "name": "F",
+          "type": "TextFile",
+          "description": "File variable to bind to the path."
+        },
+        {
+          "name": "FileName",
+          "type": "string",
+          "description": "Path to the file on disk."
+        }
+      ],
+      "returns": "Nothing (binds the filename to F before opening with Rewrite or Reset).",
+      "example": {
+        "lang": "pascal",
+        "code": "program Demo;\n{$mode objfpc}{$H+}\nvar\n  F: TextFile;\n  Line: string;\nbegin\n  // Bind F to note.txt, create it with Rewrite, and write one line.\n  AssignFile(F, 'note.txt');\n  Rewrite(F);\n  WriteLn(F, 'Sensor OK');\n  CloseFile(F);\n  // Reopen the file for reading and display the first line.\n  Reset(F);\n  ReadLn(F, Line);\n  CloseFile(F);\n  WriteLn(Line);\nend.",
+        "output": "Sensor OK",
+        "caption": "Always pair Rewrite or Reset with CloseFile so buffered output is flushed."
+      },
+      "gotcha": "AssignFile only links the path to the variable; the file is not actually opened until you call Rewrite (write) or Reset (read).",
+      "related": [
+        "writeln",
+        "trim"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "write",
+        "textfile",
+        "io"
+      ],
+      "docUrl": "https://www.freepascal.org/docs-html/rtl/system/assignfile.html"
+    }
+  ]
+}

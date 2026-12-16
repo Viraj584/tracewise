@@ -1,0 +1,886 @@
+{
+  "langId": "cpp",
+  "langName": "C++",
+  "shikiLang": "cpp",
+  "officialDocsName": "C++ standard library reference",
+  "officialDocsUrl": "https://en.cppreference.com/w/cpp/header",
+  "beginnerNote": "C++ favors value semantics and RAII, so prefer stack containers and smart pointers over raw pointers and manual memory management.",
+  "walkthrough": {
+    "title": "Read a name and print its first three letters",
+    "subtitle": "Combine standard input, string slicing, and output in one small program.",
+    "code": "// Include input/output and string headers.\n#include <iostream>\n#include <string>\n// Every C++ program begins execution in main.\nint main() {\n    // Ask the person for their name.\n    std::cout << \"Name: \";\n    // Read one whole line of input.\n    std::string name;\n    std::getline(std::cin, name);\n    // Take only the first three characters.\n    std::string short_name = name.substr(0, 3);\n    // Print the shortened name.\n    std::cout << short_name << '\\n';\n    return 0;\n}",
+    "output": "Name: Ada\nAda",
+    "fnIds": [
+      "std-cout",
+      "std-getline",
+      "string-substr"
+    ]
+  },
+  "functions": [
+    {
+      "id": "std-cout",
+      "name": "std::cout",
+      "signature": "ostream& operator<<(ostream&, const T&)",
+      "module": "iostream",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints values to the standard output stream, making it the usual way to show results in C++ programs.",
+      "params": [
+        {
+          "name": "value",
+          "type": "const T&",
+          "description": "The value to insert into the output stream."
+        }
+      ],
+      "returns": "ostream&",
+      "example": {
+        "lang": "cpp",
+        "code": "// Include the input/output stream header.\n#include <iostream>\n// Every C++ program begins execution in main.\nint main() {\n    // Store a whole number in a variable.\n    int score = 42;\n    // Print the score followed by a newline to standard output.\n    std::cout << \"score = \" << score << '\\n';\n    // Return zero to indicate success.\n    return 0;\n}",
+        "output": "score = 42",
+        "caption": "std::cout in everyday use"
+      },
+      "gotcha": "The insertion operator chains multiple values, but you must insert spaces or newlines yourself to separate them.",
+      "related": [
+        "std-getline",
+        "std-format"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "cout",
+        "stream"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/io/basic_ostream/operator_ltlt"
+    },
+    {
+      "id": "std-getline",
+      "name": "std::getline",
+      "signature": "istream& getline(istream&, string&)",
+      "module": "string",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads an entire line of text from an input stream into a string, stopping at a newline.",
+      "params": [
+        {
+          "name": "stream",
+          "type": "istream&",
+          "description": "The input stream to read from, such as std::cin."
+        },
+        {
+          "name": "str",
+          "type": "string&",
+          "description": "The string that receives the line of text."
+        }
+      ],
+      "returns": "istream&",
+      "example": {
+        "lang": "cpp",
+        "code": "// Include input/output and string headers.\n#include <iostream>\n#include <string>\nint main() {\n    // Ask the person to type a line.\n    std::cout << \"Line: \";\n    // Read one whole line into a string.\n    std::string line;\n    std::getline(std::cin, line);\n    // Print the line that was read.\n    std::cout << line << '\\n';\n    return 0;\n}",
+        "output": "Line: hello\nhello",
+        "caption": "std::getline in everyday use"
+      },
+      "gotcha": "After reading a number with >>, a leftover newline can make the next getline return an empty line immediately.",
+      "related": [
+        "std-cout",
+        "string-substr"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "line",
+        "string"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/getline"
+    },
+    {
+      "id": "std-format",
+      "name": "std::format",
+      "signature": "string format(string_view format, Args... args)",
+      "module": "format",
+      "category": "io",
+      "level": "intermediate",
+      "summary": "Builds a formatted string from a format string and arguments in a type-safe way, available since C++20.",
+      "params": [
+        {
+          "name": "format",
+          "type": "string_view",
+          "description": "Format string with placeholders such as {}."
+        },
+        {
+          "name": "args",
+          "type": "Args...",
+          "description": "Values to insert into the placeholders."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "cpp",
+        "code": "// Include format and output headers.\n#include <format>\n#include <iostream>\nint main() {\n    // Store a measurement value.\n    double temperature = 23.5;\n    // Build a formatted message string.\n    std::string message = std::format(\"temp = {:.1f}\\n\", temperature);\n    // Print the formatted message.\n    std::cout << message;\n    return 0;\n}",
+        "output": "temp = 23.5",
+        "caption": "std::format in everyday use"
+      },
+      "gotcha": "std::format requires C++20 and the <format> header, which older compilers may not yet support.",
+      "related": [
+        "std-cout",
+        "std-to-string"
+      ],
+      "keywords": [
+        "format",
+        "string",
+        "text"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/utility/format/format"
+    },
+    {
+      "id": "std-endl",
+      "name": "std::endl",
+      "signature": "ostream& endl(ostream&)",
+      "module": "iostream",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Inserts a newline character into the output stream and flushes the buffer so the text appears immediately.",
+      "params": [],
+      "returns": "ostream&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\nint main() {\n    // Print two lines, flushing after the first.\n    std::cout << \"first\" << std::endl;\n    std::cout << \"second\" << '\\n';\n    return 0;\n}",
+        "output": "first\nsecond",
+        "caption": "std::endl in everyday use"
+      },
+      "gotcha": "std::endl forces a buffer flush, which is slower than inserting a plain '\\n' when flush is not needed.",
+      "related": [
+        "std-cout"
+      ],
+      "keywords": [
+        "newline",
+        "flush",
+        "stream"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/io/manip/endl"
+    },
+    {
+      "id": "std-ifstream",
+      "name": "std::ifstream",
+      "signature": "basic_ifstream<char, traits>& open(const char*, ios_base::openmode)",
+      "module": "fstream",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Opens a file for reading so its contents can be streamed into the program.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "const char*",
+          "description": "Path of the file to open."
+        },
+        {
+          "name": "mode",
+          "type": "ios_base::openmode",
+          "description": "File open mode, defaulting to read mode."
+        }
+      ],
+      "returns": "basic_ifstream&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <fstream>\n#include <iostream>\n#include <string>\nint main() {\n    // Open a text file for reading.\n    std::ifstream file(\"notes.txt\");\n    // Read the first word from the file.\n    std::string word;\n    file >> word;\n    // Print the word that was read.\n    std::cout << word << '\\n';\n    return 0;\n}",
+        "output": "hello",
+        "caption": "std::ifstream in everyday use"
+      },
+      "gotcha": "Always check the stream state after opening because a missing or unreadable file leaves the stream in a failed state.",
+      "related": [
+        "std-getline"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "stream",
+        "ifstream"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/io/basic_ifstream"
+    },
+    {
+      "id": "string-substr",
+      "name": "string::substr",
+      "signature": "string substr(size_type pos, size_type count) const",
+      "module": "string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string containing a substring starting at a given position with a given length.",
+      "params": [
+        {
+          "name": "pos",
+          "type": "size_type",
+          "description": "Position of the first character to include."
+        },
+        {
+          "name": "count",
+          "type": "size_type",
+          "description": "Number of characters to include in the substring."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\nint main() {\n    // Create a full word.\n    std::string word = \"copper\";\n    // Take the first three characters.\n    std::string part = word.substr(0, 3);\n    // Print the extracted part.\n    std::cout << part << '\\n';\n    return 0;\n}",
+        "output": "cop",
+        "caption": "string::substr in everyday use"
+      },
+      "gotcha": "substr throws out_of_range when pos is greater than the string length, so check bounds before calling.",
+      "related": [
+        "string-find",
+        "string-erase"
+      ],
+      "keywords": [
+        "substring",
+        "slice",
+        "string"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/substr"
+    },
+    {
+      "id": "string-find",
+      "name": "string::find",
+      "signature": "size_type find(const string& str, size_type pos = 0) const",
+      "module": "string",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Finds the first position of a substring within a string, returning npos when not found.",
+      "params": [
+        {
+          "name": "str",
+          "type": "const string&",
+          "description": "The substring to search for."
+        },
+        {
+          "name": "pos",
+          "type": "size_type",
+          "description": "The position to start searching from, optional."
+        }
+      ],
+      "returns": "size_type",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\nint main() {\n    // Create a sentence containing a word.\n    std::string text = \"tracewise copper\";\n    // Find the position of the word copper.\n    std::size_t pos = text.find(\"copper\");\n    // Print the found position.\n    std::cout << pos << '\\n';\n    return 0;\n}",
+        "output": "8",
+        "caption": "string::find in everyday use"
+      },
+      "gotcha": "find returns string::npos, not -1, when the substring is absent, so compare against npos.",
+      "related": [
+        "string-substr",
+        "string-erase"
+      ],
+      "keywords": [
+        "find",
+        "search",
+        "string"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/find"
+    },
+    {
+      "id": "string-erase",
+      "name": "string::erase",
+      "signature": "string& erase(size_type pos = 0, size_type count = npos)",
+      "module": "string",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Removes characters from a string starting at a position for a given count, modifying the string in place.",
+      "params": [
+        {
+          "name": "pos",
+          "type": "size_type",
+          "description": "Position of the first character to remove, optional."
+        },
+        {
+          "name": "count",
+          "type": "size_type",
+          "description": "Number of characters to remove, optional."
+        }
+      ],
+      "returns": "string&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\nint main() {\n    // Create a word with an unwanted suffix.\n    std::string word = \"copperhead\";\n    // Remove the last four characters.\n    word.erase(6, 4);\n    // Print the shortened word.\n    std::cout << word << '\\n';\n    return 0;\n}",
+        "output": "copper",
+        "caption": "string::erase in everyday use"
+      },
+      "gotcha": "erase throws out_of_range when pos is greater than the string size, so validate positions first.",
+      "related": [
+        "string-substr",
+        "string-find"
+      ],
+      "keywords": [
+        "erase",
+        "remove",
+        "string"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/erase"
+    },
+    {
+      "id": "vector-push-back",
+      "name": "vector::push_back",
+      "signature": "void push_back(const T& value)",
+      "module": "vector",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds a copy of a value to the end of a vector, growing the container as needed.",
+      "params": [
+        {
+          "name": "value",
+          "type": "const T&",
+          "description": "The value to append to the vector."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <vector>\nint main() {\n    // Create a vector that can grow.\n    std::vector<int> scores;\n    // Add two values to the end.\n    scores.push_back(10);\n    scores.push_back(20);\n    // Print the number of values stored.\n    std::cout << scores.size() << '\\n';\n    return 0;\n}",
+        "output": "2",
+        "caption": "vector::push_back in everyday use"
+      },
+      "gotcha": "push_back copies the value, so for expensive types prefer emplace_back or move semantics to avoid copies.",
+      "related": [
+        "vector-emplace-back",
+        "vector-size"
+      ],
+      "keywords": [
+        "vector",
+        "append",
+        "add"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/container/vector/push_back"
+    },
+    {
+      "id": "vector-emplace-back",
+      "name": "vector::emplace_back",
+      "signature": "template<class... Args> reference emplace_back(Args&&... args)",
+      "module": "vector",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Constructs a new element directly at the end of a vector from constructor arguments, avoiding a temporary copy.",
+      "params": [
+        {
+          "name": "args",
+          "type": "Args&&...",
+          "description": "Arguments forwarded to the element constructor."
+        }
+      ],
+      "returns": "reference",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\n#include <vector>\nint main() {\n    // Create a vector of words.\n    std::vector<std::string> words;\n    // Construct a word directly at the end.\n    words.emplace_back(\"copper\");\n    // Print the number of words stored.\n    std::cout << words.size() << '\\n';\n    return 0;\n}",
+        "output": "1",
+        "caption": "vector::emplace_back in everyday use"
+      },
+      "gotcha": "emplace_back forwards arguments directly, so a constructor that takes those arguments must exist on the element type.",
+      "related": [
+        "vector-push-back"
+      ],
+      "keywords": [
+        "vector",
+        "emplace",
+        "construct"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/container/vector/emplace_back"
+    },
+    {
+      "id": "vector-size",
+      "name": "vector::size",
+      "signature": "size_type size() const noexcept",
+      "module": "vector",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements currently stored in the vector.",
+      "params": [],
+      "returns": "size_type",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <vector>\nint main() {\n    // Create a vector with three values.\n    std::vector<int> values = {1, 2, 3};\n    // Count how many values are stored.\n    std::size_t count = values.size();\n    // Print the count.\n    std::cout << count << '\\n';\n    return 0;\n}",
+        "output": "3",
+        "caption": "vector::size in everyday use"
+      },
+      "gotcha": "size returns the number of elements, not the allocated capacity, so it may be smaller than capacity.",
+      "related": [
+        "vector-push-back"
+      ],
+      "keywords": [
+        "size",
+        "count",
+        "vector"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/container/vector/size"
+    },
+    {
+      "id": "std-sort",
+      "name": "std::sort",
+      "signature": "void sort(RandomIt first, RandomIt last)",
+      "module": "algorithm",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts the elements in a range into ascending order using an efficient comparison-based algorithm.",
+      "params": [
+        {
+          "name": "first",
+          "type": "RandomIt",
+          "description": "Iterator to the first element to sort."
+        },
+        {
+          "name": "last",
+          "type": "RandomIt",
+          "description": "Iterator one past the last element to sort."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nint main() {\n    // Create values in a random order.\n    std::vector<int> values = {30, 10, 20};\n    // Sort the values from low to high.\n    std::sort(values.begin(), values.end());\n    // Print the first sorted value.\n    std::cout << values[0] << '\\n';\n    return 0;\n}",
+        "output": "10",
+        "caption": "std::sort in everyday use"
+      },
+      "gotcha": "sort reorders the original range in place, so make a copy first when the original order must be preserved.",
+      "related": [
+        "std-find",
+        "vector-push-back"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "algorithm"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/sort"
+    },
+    {
+      "id": "std-find",
+      "name": "std::find",
+      "signature": "template<class InputIt, class T> InputIt find(InputIt first, InputIt last, const T& value)",
+      "module": "algorithm",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Searches a range for a value and returns an iterator to the first match, or last when absent.",
+      "params": [
+        {
+          "name": "first",
+          "type": "InputIt",
+          "description": "Iterator to the first element to inspect."
+        },
+        {
+          "name": "last",
+          "type": "InputIt",
+          "description": "Iterator one past the last element to inspect."
+        },
+        {
+          "name": "value",
+          "type": "const T&",
+          "description": "The value to search for."
+        }
+      ],
+      "returns": "InputIt",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nint main() {\n    // Create a list of values.\n    std::vector<int> values = {5, 10, 15};\n    // Search for the value 10.\n    auto it = std::find(values.begin(), values.end(), 10);\n    // Print whether the value was found.\n    std::cout << (it != values.end()) << '\\n';\n    return 0;\n}",
+        "output": "1",
+        "caption": "std::find in everyday use"
+      },
+      "gotcha": "When the value is absent, find returns the end iterator, so always compare against end before dereferencing.",
+      "related": [
+        "std-sort",
+        "unordered-map-find"
+      ],
+      "keywords": [
+        "find",
+        "search",
+        "algorithm"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/find"
+    },
+    {
+      "id": "std-transform",
+      "name": "std::transform",
+      "signature": "template<class InputIt, class OutputIt, class UnaryOperation> OutputIt transform(InputIt first1, InputIt last1, OutputIt d_first, UnaryOperation unary_op)",
+      "module": "algorithm",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a unary operation to every element in a range and writes the results to an output range.",
+      "params": [
+        {
+          "name": "first1",
+          "type": "InputIt",
+          "description": "Iterator to the first input element."
+        },
+        {
+          "name": "last1",
+          "type": "InputIt",
+          "description": "Iterator one past the last input element."
+        },
+        {
+          "name": "d_first",
+          "type": "OutputIt",
+          "description": "Iterator to the start of the output range."
+        },
+        {
+          "name": "unary_op",
+          "type": "UnaryOperation",
+          "description": "Operation applied to each input element."
+        }
+      ],
+      "returns": "OutputIt",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nint main() {\n    // Create prices to transform.\n    std::vector<int> prices = {10, 20, 30};\n    // Double every price into an output vector.\n    std::vector<int> totals(prices.size());\n    std::transform(prices.begin(), prices.end(), totals.begin(), [](int p) { return p * 2; });\n    // Print the first transformed value.\n    std::cout << totals[0] << '\\n';\n    return 0;\n}",
+        "output": "20",
+        "caption": "std::transform in everyday use"
+      },
+      "gotcha": "transform writes into an existing output range that must be large enough to hold all results.",
+      "related": [
+        "std-sort",
+        "std-accumulate"
+      ],
+      "keywords": [
+        "transform",
+        "map",
+        "algorithm"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/transform"
+    },
+    {
+      "id": "std-accumulate",
+      "name": "std::accumulate",
+      "signature": "template<class InputIt, class T> T accumulate(InputIt first, InputIt last, T init)",
+      "module": "numeric",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all elements in a range into one result by repeatedly adding them to an initial value.",
+      "params": [
+        {
+          "name": "first",
+          "type": "InputIt",
+          "description": "Iterator to the first element."
+        },
+        {
+          "name": "last",
+          "type": "InputIt",
+          "description": "Iterator one past the last element."
+        },
+        {
+          "name": "init",
+          "type": "T",
+          "description": "Starting value of the accumulator."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <numeric>\n#include <vector>\nint main() {\n    // Create values to add together.\n    std::vector<int> values = {12, 8, 5};\n    // Start at zero and combine every value.\n    int total = std::accumulate(values.begin(), values.end(), 0);\n    // Print the combined total.\n    std::cout << total << '\\n';\n    return 0;\n}",
+        "output": "25",
+        "caption": "std::accumulate in everyday use"
+      },
+      "gotcha": "The accumulator type is determined by init, so use 0LL for large sums that might overflow int.",
+      "related": [
+        "std-transform",
+        "std-sort"
+      ],
+      "keywords": [
+        "accumulate",
+        "sum",
+        "reduce"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/accumulate"
+    },
+    {
+      "id": "unordered-map-find",
+      "name": "unordered_map::find",
+      "signature": "iterator find(const Key& key)",
+      "module": "unordered_map",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Searches a hash map for a key and returns an iterator to its value, or end when the key is absent.",
+      "params": [
+        {
+          "name": "key",
+          "type": "const Key&",
+          "description": "The key to look up in the map."
+        }
+      ],
+      "returns": "iterator",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\n#include <unordered_map>\nint main() {\n    // Create a map of ports keyed by name.\n    std::unordered_map<std::string, int> ports = {{\"http\", 80}};\n    // Look up the http port.\n    auto it = ports.find(\"http\");\n    // Print the port when the key exists.\n    if (it != ports.end()) std::cout << it->second << '\\n';\n    return 0;\n}",
+        "output": "80",
+        "caption": "unordered_map::find in everyday use"
+      },
+      "gotcha": "find returns end when the key is missing, so compare against end before dereferencing the iterator.",
+      "related": [
+        "std-find"
+      ],
+      "keywords": [
+        "map",
+        "lookup",
+        "hash"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/container/unordered_map/find"
+    },
+    {
+      "id": "std-make-unique",
+      "name": "std::make_unique",
+      "signature": "template<class T, class... Args> unique_ptr<T> make_unique(Args&&... args)",
+      "module": "memory",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Creates an object on the heap and wraps it in a unique_ptr that owns and automatically frees it.",
+      "params": [
+        {
+          "name": "args",
+          "type": "Args&&...",
+          "description": "Arguments forwarded to the object constructor."
+        }
+      ],
+      "returns": "unique_ptr<T>",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <memory>\nint main() {\n    // Create an integer owned by a unique pointer.\n    std::unique_ptr<int> ptr = std::make_unique<int>(7);\n    // Print the value through the pointer.\n    std::cout << *ptr << '\\n';\n    return 0;\n}",
+        "output": "7",
+        "caption": "std::make_unique in everyday use"
+      },
+      "gotcha": "A unique_ptr cannot be copied, only moved, so ownership transfers to a single owner at a time.",
+      "related": [
+        "std-move"
+      ],
+      "keywords": [
+        "unique_ptr",
+        "heap",
+        "memory"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/memory/make_unique"
+    },
+    {
+      "id": "std-move",
+      "name": "std::move",
+      "signature": "template<class T> remove_reference_t<T>&& move(T&& t)",
+      "module": "utility",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Casts its argument to an rvalue reference so resources can be moved instead of copied.",
+      "params": [
+        {
+          "name": "t",
+          "type": "T&&",
+          "description": "The object whose resources should be moved."
+        }
+      ],
+      "returns": "remove_reference_t<T>&&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\n#include <utility>\nint main() {\n    // Create a source string.\n    std::string source = \"copper\";\n    // Move the string into a new variable.\n    std::string target = std::move(source);\n    // Print the moved-to value.\n    std::cout << target << '\\n';\n    return 0;\n}",
+        "output": "copper",
+        "caption": "std::move in everyday use"
+      },
+      "gotcha": "After moving from an object, its contents are in a valid but unspecified state, so do not read from it.",
+      "related": [
+        "std-make-unique"
+      ],
+      "keywords": [
+        "move",
+        "transfer",
+        "ownership"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/utility/move"
+    },
+    {
+      "id": "std-clamp",
+      "name": "std::clamp",
+      "signature": "template<class T> const T& clamp(const T& value, const T& lo, const T& hi)",
+      "module": "algorithm",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns a value restricted to lie between a lower and upper bound.",
+      "params": [
+        {
+          "name": "value",
+          "type": "const T&",
+          "description": "The value to clamp."
+        },
+        {
+          "name": "lo",
+          "type": "const T&",
+          "description": "The lower bound."
+        },
+        {
+          "name": "hi",
+          "type": "const T&",
+          "description": "The upper bound."
+        }
+      ],
+      "returns": "const T&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <algorithm>\n#include <iostream>\nint main() {\n    // Clamp a percentage between zero and one hundred.\n    int level = std::clamp(120, 0, 100);\n    // Print the clamped value.\n    std::cout << level << '\\n';\n    return 0;\n}",
+        "output": "100",
+        "caption": "std::clamp in everyday use"
+      },
+      "gotcha": "clamp requires the lower bound to be less than or equal to the upper bound, otherwise behavior is undefined.",
+      "related": [
+        "std-min",
+        "std-max"
+      ],
+      "keywords": [
+        "clamp",
+        "bound",
+        "limit"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/clamp"
+    },
+    {
+      "id": "std-min",
+      "name": "std::min",
+      "signature": "template<class T> const T& min(const T& a, const T& b)",
+      "module": "algorithm",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Compares two values (or an initializer list) and returns a reference to the smaller value without mutating either input.",
+      "params": [
+        {
+          "name": "a",
+          "type": "const T&",
+          "description": "First value to compare."
+        },
+        {
+          "name": "b",
+          "type": "const T&",
+          "description": "Second value to compare."
+        }
+      ],
+      "returns": "const T&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <algorithm>\n#include <iostream>\nint main() {\n    // Find the smaller of two scores.\n    int lower = std::min(7, 12);\n    // Print the smaller value.\n    std::cout << lower << '\\n';\n    return 0;\n}",
+        "output": "7",
+        "caption": "std::min in everyday use"
+      },
+      "gotcha": "min requires both arguments to have the same type, so mixing int and unsigned needs an explicit cast.",
+      "related": [
+        "std-max",
+        "std-clamp"
+      ],
+      "keywords": [
+        "min",
+        "smaller",
+        "compare"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/min"
+    },
+    {
+      "id": "std-max",
+      "name": "std::max",
+      "signature": "template<class T> const T& max(const T& a, const T& b)",
+      "module": "algorithm",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Compares two values (or an initializer list) and returns a reference to the larger value without mutating either input.",
+      "params": [
+        {
+          "name": "a",
+          "type": "const T&",
+          "description": "First value to compare."
+        },
+        {
+          "name": "b",
+          "type": "const T&",
+          "description": "Second value to compare."
+        }
+      ],
+      "returns": "const T&",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <algorithm>\n#include <iostream>\nint main() {\n    // Find the larger of two scores.\n    int higher = std::max(7, 12);\n    // Print the larger value.\n    std::cout << higher << '\\n';\n    return 0;\n}",
+        "output": "12",
+        "caption": "std::max in everyday use"
+      },
+      "gotcha": "max requires both arguments to have the same type, so mixing signed and unsigned needs care.",
+      "related": [
+        "std-min",
+        "std-clamp"
+      ],
+      "keywords": [
+        "max",
+        "larger",
+        "compare"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/algorithm/max"
+    },
+    {
+      "id": "std-stoi",
+      "name": "std::stoi",
+      "signature": "int stoi(const string& str, size_t* pos = nullptr, int base = 10)",
+      "module": "string",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Converts a numeric string into an integer and throws when the text is not a valid number.",
+      "params": [
+        {
+          "name": "str",
+          "type": "const string&",
+          "description": "The text to convert to an integer."
+        },
+        {
+          "name": "pos",
+          "type": "size_t*",
+          "description": "Receives the position of the first unconverted character."
+        },
+        {
+          "name": "base",
+          "type": "int",
+          "description": "The numeric base used to interpret the text."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\nint main() {\n    // Create numeric text from user input.\n    std::string text = \"42\";\n    // Convert the text into a whole number.\n    int number = std::stoi(text);\n    // Add one using integer arithmetic.\n    int result = number + 1;\n    // Print the calculated result.\n    std::cout << result << '\\n';\n    return 0;\n}",
+        "output": "43",
+        "caption": "std::stoi in everyday use"
+      },
+      "gotcha": "stoi throws invalid_argument or out_of_range for invalid input, so wrap calls in try/catch for untrusted text.",
+      "related": [
+        "std-to-string"
+      ],
+      "keywords": [
+        "parse",
+        "convert",
+        "integer"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/stoi"
+    },
+    {
+      "id": "std-to-string",
+      "name": "std::to_string",
+      "signature": "string to_string(T value)",
+      "module": "string",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a numeric value into its string representation.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "description": "The numeric value to convert."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "cpp",
+        "code": "#include <iostream>\n#include <string>\nint main() {\n    // Convert an integer into text.\n    std::string text = std::to_string(42);\n    // Print the resulting string.\n    std::cout << text << '\\n';\n    return 0;\n}",
+        "output": "42",
+        "caption": "std::to_string in everyday use"
+      },
+      "gotcha": "to_string uses the default locale formatting, which may differ from stream formatting with precision control.",
+      "related": [
+        "std-stoi",
+        "std-format"
+      ],
+      "keywords": [
+        "convert",
+        "string",
+        "number"
+      ],
+      "docUrl": "https://en.cppreference.com/w/cpp/string/basic_string/to_string"
+    }
+  ]
+}

@@ -5,6 +5,18 @@
 import type { Book, Certification, Distro, Track } from './schema'
 export { languageCatalog, type LanguageMeta } from './languages-catalog'
 export { loadAllLanguages, loadLanguage, useLanguage } from './languages-loader'
+export { functionCatalog, functionSearchIndex } from './functions-catalog'
+export { loadAllLanguageFunctions, loadLanguageFunctions, useLanguageFunctions } from './functions-loader'
+export {
+  FUNCTION_CATEGORIES,
+  type FunctionCatalogEntry,
+  type FunctionCategory,
+  type FunctionLevel,
+  type FunctionParam,
+  type FunctionSearchEntry,
+  type LanguageFunction,
+  type LanguageFunctionReference,
+} from './functions-types'
 export { roadmapCatalog, type RoadmapMeta, type RoadmapNodeLite } from './roadmaps-catalog'
 export { loadAllRoadmaps, loadRoadmap, useRoadmap } from './roadmaps-loader'
 

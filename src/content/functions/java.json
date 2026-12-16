@@ -1,0 +1,764 @@
+{
+  "langId": "java",
+  "langName": "Java",
+  "shikiLang": "java",
+  "officialDocsName": "Java SE 21 API Reference",
+  "officialDocsUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/index.html",
+  "beginnerNote": "Java runs inside the Java Virtual Machine, so compile with javac and run with java; prefer immutable data and checked return values.",
+  "walkthrough": {
+    "title": "Read a name and print a formatted greeting",
+    "subtitle": "Combine standard input, string cleanup, and formatted output.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        // Ask the person for their name.\n        Scanner scanner = new Scanner(System.in);\n        System.out.print(\"Name: \");\n        // Read one whole line of input.\n        String name = scanner.nextLine();\n        // Remove accidental whitespace around the name.\n        String clean = name.strip();\n        // Print a formatted greeting.\n        System.out.printf(\"Hello, %s!\\n\", clean);\n    }\n}",
+    "output": "Name: Ada\nHello, Ada!",
+    "fnIds": [
+      "scanner-next-line",
+      "string-strip",
+      "system-out-println"
+    ]
+  },
+  "functions": [
+    {
+      "id": "system-out-println",
+      "name": "System.out.println",
+      "signature": "void println(String x)",
+      "module": "java.io.PrintStream",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a line of text to the standard output stream, ending with a newline so the next output starts on a new line.",
+      "params": [
+        {
+          "name": "x",
+          "type": "String",
+          "description": "The text to print."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    // Every Java application starts in the main method.\n    public static void main(String[] args) {\n        // Store a whole number in a variable.\n        int score = 42;\n        // Print the score followed by a newline.\n        System.out.println(\"score = \" + score);\n    }\n}",
+        "output": "score = 42",
+        "caption": "System.out.println in everyday use"
+      },
+      "gotcha": "println always appends a newline; use print when the next output should stay on the same line.",
+      "related": [
+        "string-format"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "console"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html"
+    },
+    {
+      "id": "scanner-next-line",
+      "name": "Scanner.nextLine",
+      "signature": "String nextLine()",
+      "module": "java.util.Scanner",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads the rest of the current line from the input source and returns it as a string, excluding the line terminator.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        // Read one whole line typed by the person.\n        Scanner scanner = new Scanner(System.in);\n        String line = scanner.nextLine();\n        // Print the line that was read.\n        System.out.println(line);\n    }\n}",
+        "output": "hello\nhello",
+        "caption": "Scanner.nextLine in everyday use"
+      },
+      "gotcha": "Mixing nextLine with nextInt can leave a newline behind and cause an unexpected empty line; stick to one reading style.",
+      "related": [
+        "string-strip"
+      ],
+      "keywords": [
+        "read",
+        "input",
+        "line",
+        "scanner"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Scanner.html"
+    },
+    {
+      "id": "string-strip",
+      "name": "String.strip",
+      "signature": "String strip()",
+      "module": "java.lang.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with leading and trailing whitespace removed based on Unicode code points.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Create text with unwanted edge spaces.\n        String messy = \"  hello  \";\n        // Remove whitespace from both ends.\n        String clean = messy.strip();\n        // Show brackets to make the cleanup visible.\n        System.out.println(\"[\" + clean + \"]\");\n    }\n}",
+        "output": "[hello]",
+        "caption": "String.strip in everyday use"
+      },
+      "gotcha": "strip only removes whitespace at the ends; inner spaces are preserved.",
+      "related": [
+        "string-replace",
+        "string-split"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    },
+    {
+      "id": "string-split",
+      "name": "String.split",
+      "signature": "String[] split(String regex)",
+      "module": "java.lang.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into an array of substrings around matches of the given regular expression.",
+      "params": [
+        {
+          "name": "regex",
+          "type": "String",
+          "description": "The delimiting regular expression."
+        }
+      ],
+      "returns": "String[]",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Create a comma separated list.\n        String text = \"red,green,blue\";\n        // Split the text at every comma.\n        String[] colors = text.split(\",\");\n        // Print the number of resulting pieces.\n        System.out.println(colors.length);\n    }\n}",
+        "output": "3",
+        "caption": "String.split in everyday use"
+      },
+      "gotcha": "split takes a regular expression, so characters like dot or pipe must be escaped when used literally.",
+      "related": [
+        "string-replace",
+        "list-of"
+      ],
+      "keywords": [
+        "split",
+        "separator",
+        "array"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    },
+    {
+      "id": "string-replace",
+      "name": "String.replace",
+      "signature": "String replace(CharSequence target, CharSequence replacement)",
+      "module": "java.lang.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string after replacing every occurrence of a target character sequence with another.",
+      "params": [
+        {
+          "name": "target",
+          "type": "CharSequence",
+          "description": "The text or character sequence to find."
+        },
+        {
+          "name": "replacement",
+          "type": "CharSequence",
+          "description": "The text to insert in place of each match."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Create a sentence containing the old word.\n        String sentence = \"I like cats.\";\n        // Replace every matching word with a new one.\n        String updated = sentence.replace(\"cats\", \"dogs\");\n        // Display the changed sentence.\n        System.out.println(updated);\n    }\n}",
+        "output": "I like dogs.",
+        "caption": "String.replace in everyday use"
+      },
+      "gotcha": "replace replaces every occurrence, not just the first, and treats the target as a literal sequence rather than a regex.",
+      "related": [
+        "string-strip",
+        "string-substring"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    },
+    {
+      "id": "string-substring",
+      "name": "String.substring",
+      "signature": "String substring(int beginIndex)",
+      "module": "java.lang.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string that is a substring of the original, starting at the given index.",
+      "params": [
+        {
+          "name": "beginIndex",
+          "type": "int",
+          "description": "The index of the first character to include, inclusive."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Create a full word.\n        String word = \"copper\";\n        // Take the first three characters.\n        String part = word.substring(0, 3);\n        // Print the extracted part.\n        System.out.println(part);\n    }\n}",
+        "output": "cop",
+        "caption": "String.substring in everyday use"
+      },
+      "gotcha": "substring throws IndexOutOfBoundsException when the index is outside the string range, so validate indexes first.",
+      "related": [
+        "string-split",
+        "string-strip"
+      ],
+      "keywords": [
+        "substring",
+        "slice",
+        "string"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    },
+    {
+      "id": "string-format",
+      "name": "String.format",
+      "signature": "String format(String format, Object... args)",
+      "module": "java.lang.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a formatted string using a format string and arguments, similar to C printf.",
+      "params": [
+        {
+          "name": "format",
+          "type": "String",
+          "description": "Format string with placeholders such as %s and %d."
+        },
+        {
+          "name": "args",
+          "type": "Object...",
+          "description": "Values to insert into the placeholders."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Store a measurement value.\n        double temperature = 23.5;\n        // Build a formatted message string.\n        String message = String.format(\"temp = %.1f\", temperature);\n        // Print the formatted message.\n        System.out.println(message);\n    }\n}",
+        "output": "temp = 23.5",
+        "caption": "String.format in everyday use"
+      },
+      "gotcha": "A mismatch between format specifiers and argument types throws IllegalFormatException at runtime.",
+      "related": [
+        "system-out-println"
+      ],
+      "keywords": [
+        "format",
+        "string",
+        "text"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    },
+    {
+      "id": "list-of",
+      "name": "List.of",
+      "signature": "static <E> List<E> of(E... elements)",
+      "module": "java.util.List",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns an immutable list containing the given elements, which cannot be modified after creation.",
+      "params": [
+        {
+          "name": "elements",
+          "type": "E...",
+          "description": "The elements to place in the list."
+        }
+      ],
+      "returns": "List<E>",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.List;\npublic class Main {\n    public static void main(String[] args) {\n        // Create an immutable list of topics.\n        List<String> topics = List.of(\"git\", \"bash\", \"sql\");\n        // Print how many topics the list holds.\n        System.out.println(topics.size());\n    }\n}",
+        "output": "3",
+        "caption": "List.of in everyday use"
+      },
+      "gotcha": "List.of does not permit null elements and produces an immutable list, so adding or removing throws UnsupportedOperationException.",
+      "related": [
+        "arraylist-add"
+      ],
+      "keywords": [
+        "list",
+        "immutable",
+        "create"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html"
+    },
+    {
+      "id": "arraylist-add",
+      "name": "ArrayList.add",
+      "signature": "boolean add(E e)",
+      "module": "java.util.ArrayList",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends an element to the end of an ArrayList, growing the backing array as needed.",
+      "params": [
+        {
+          "name": "e",
+          "type": "E",
+          "description": "The element to append."
+        }
+      ],
+      "returns": "boolean",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.ArrayList;\npublic class Main {\n    public static void main(String[] args) {\n        // Create a list that can grow.\n        ArrayList<String> tasks = new ArrayList<>();\n        tasks.add(\"read\");\n        tasks.add(\"write\");\n        // Print the updated task count.\n        System.out.println(tasks.size());\n    }\n}",
+        "output": "2",
+        "caption": "ArrayList.add in everyday use"
+      },
+      "gotcha": "ArrayList stores object references, so primitive types must be boxed into their wrapper classes such as Integer.",
+      "related": [
+        "list-of",
+        "arrays-to-string"
+      ],
+      "keywords": [
+        "list",
+        "add",
+        "append"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html"
+    },
+    {
+      "id": "stream-map",
+      "name": "Stream.map",
+      "signature": "Stream<R> map(Function<? super T, ? extends R> mapper)",
+      "module": "java.util.stream.Stream",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Transforms every element with a function and returns a lazy stream of transformed values.",
+      "params": [
+        {
+          "name": "mapper",
+          "type": "Function<? super T, ? extends R>",
+          "description": "A function that converts one input element into one output element."
+        }
+      ],
+      "returns": "Stream<R>",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.List;\nimport java.util.stream.Collectors;\npublic class Main {\n    public static void main(String[] args) {\n        // Create a list of prices.\n        List<Integer> prices = List.of(10, 20, 30);\n        // Double every price in the list.\n        List<Integer> totals = prices.stream().map(p -> p * 2).collect(Collectors.toList());\n        // Print the first transformed value.\n        System.out.println(totals.get(0));\n    }\n}",
+        "output": "20",
+        "caption": "Stream.map in everyday use"
+      },
+      "gotcha": "Stream operations are lazy and do nothing until a terminal operation such as collect is called.",
+      "related": [
+        "stream-filter",
+        "stream-to-list"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "stream"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html"
+    },
+    {
+      "id": "stream-filter",
+      "name": "Stream.filter",
+      "signature": "Stream<T> filter(Predicate<? super T> predicate)",
+      "module": "java.util.stream.Stream",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a stream containing only elements that match the given predicate.",
+      "params": [
+        {
+          "name": "predicate",
+          "type": "Predicate<? super T>",
+          "description": "A test that decides whether each element is kept."
+        }
+      ],
+      "returns": "Stream<T>",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.List;\nimport java.util.stream.Collectors;\npublic class Main {\n    public static void main(String[] args) {\n        // Create a mixed list of numbers.\n        List<Integer> numbers = List.of(3, 8, 5, 12);\n        // Keep only values greater than five.\n        List<Integer> large = numbers.stream().filter(n -> n > 5).collect(Collectors.toList());\n        // Print the first matching value.\n        System.out.println(large.get(0));\n    }\n}",
+        "output": "8",
+        "caption": "Stream.filter in everyday use"
+      },
+      "gotcha": "filter does not modify the original collection; it produces a new stream of matching elements.",
+      "related": [
+        "stream-map",
+        "stream-to-list"
+      ],
+      "keywords": [
+        "filter",
+        "keep",
+        "stream"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html"
+    },
+    {
+      "id": "stream-to-list",
+      "name": "Stream.toList",
+      "signature": "List<T> toList()",
+      "module": "java.util.stream.Stream",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Collects all stream elements into an immutable List.",
+      "params": [],
+      "returns": "List<T>",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.List;\npublic class Main {\n    public static void main(String[] args) {\n        // Create a list of values.\n        List<Integer> numbers = List.of(1, 2, 3);\n        // Collect the stream into an immutable list.\n        List<Integer> copy = numbers.stream().toList();\n        // Print the size of the collected list.\n        System.out.println(copy.size());\n    }\n}",
+        "output": "3",
+        "caption": "Stream.toList in everyday use"
+      },
+      "gotcha": "toList returns an unmodifiable list, so adding or removing elements throws UnsupportedOperationException.",
+      "related": [
+        "stream-map",
+        "list-of"
+      ],
+      "keywords": [
+        "collect",
+        "list",
+        "stream"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html"
+    },
+    {
+      "id": "collections-sort",
+      "name": "Collections.sort",
+      "signature": "static <T extends Comparable<? super T>> void sort(List<T> list)",
+      "module": "java.util.Collections",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts a list into ascending order according to the natural ordering of its elements.",
+      "params": [
+        {
+          "name": "list",
+          "type": "List<T>",
+          "description": "The list to sort."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.ArrayList;\nimport java.util.Collections;\npublic class Main {\n    public static void main(String[] args) {\n        // Create values in a random order.\n        ArrayList<Integer> values = new ArrayList<>(List.of(30, 10, 20));\n        // Sort the values from low to high.\n        Collections.sort(values);\n        // Print the first sorted value.\n        System.out.println(values.get(0));\n    }\n}",
+        "output": "10",
+        "caption": "Collections.sort in everyday use"
+      },
+      "gotcha": "sort rearranges the original list in place, so make a copy first when the original order must be preserved.",
+      "related": [
+        "arraylist-add"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "list"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html"
+    },
+    {
+      "id": "map-get-or-default",
+      "name": "Map.getOrDefault",
+      "signature": "V getOrDefault(Object key, V defaultValue)",
+      "module": "java.util.Map",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns the value mapped to a key, or a default value when the key is absent from the map.",
+      "params": [
+        {
+          "name": "key",
+          "type": "Object",
+          "description": "The key to look up."
+        },
+        {
+          "name": "defaultValue",
+          "type": "V",
+          "description": "The value to return when the key is not present."
+        }
+      ],
+      "returns": "V",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.HashMap;\nimport java.util.Map;\npublic class Main {\n    public static void main(String[] args) {\n        // Create a map of ports keyed by name.\n        Map<String, Integer> ports = new HashMap<>();\n        ports.put(\"http\", 80);\n        // Look up the http port with a fallback.\n        int port = ports.getOrDefault(\"https\", 443);\n        // Print the resolved port.\n        System.out.println(port);\n    }\n}",
+        "output": "443",
+        "caption": "Map.getOrDefault in everyday use"
+      },
+      "gotcha": "getOrDefault returns the default whenever the key maps to null as well as when it is absent, depending on the map implementation.",
+      "related": [
+        "stream-filter"
+      ],
+      "keywords": [
+        "map",
+        "lookup",
+        "default"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html"
+    },
+    {
+      "id": "optional-or-else",
+      "name": "Optional.orElse",
+      "signature": "T orElse(T other)",
+      "module": "java.util.Optional",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Returns the contained value if present, otherwise returns the supplied default value.",
+      "params": [
+        {
+          "name": "other",
+          "type": "T",
+          "description": "The default value to return when no value is present."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.Optional;\npublic class Main {\n    public static void main(String[] args) {\n        // Create an empty optional value.\n        Optional<String> name = Optional.empty();\n        // Provide a friendly default when absent.\n        String greeting = name.orElse(\"guest\");\n        // Print the resolved name.\n        System.out.println(greeting);\n    }\n}",
+        "output": "guest",
+        "caption": "Optional.orElse in everyday use"
+      },
+      "gotcha": "orElse always evaluates the default argument, even when a value is present, so use orElseGet for expensive defaults.",
+      "related": [
+        "stream-to-list"
+      ],
+      "keywords": [
+        "optional",
+        "default",
+        "absent"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html"
+    },
+    {
+      "id": "integer-parse-int",
+      "name": "Integer.parseInt",
+      "signature": "int parseInt(String s)",
+      "module": "java.lang.Integer",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Parses a string as a signed decimal integer and throws NumberFormatException when the text is not valid.",
+      "params": [
+        {
+          "name": "s",
+          "type": "String",
+          "description": "The string to parse as an integer."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Create numeric text from user input.\n        String text = \"42\";\n        // Convert the text into a whole number.\n        int number = Integer.parseInt(text);\n        // Add one using integer arithmetic.\n        int result = number + 1;\n        // Print the calculated result.\n        System.out.println(result);\n    }\n}",
+        "output": "43",
+        "caption": "Integer.parseInt in everyday use"
+      },
+      "gotcha": "parseInt throws NumberFormatException for invalid input, so validate or catch the exception when parsing user text.",
+      "related": [
+        "math-max"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html"
+    },
+    {
+      "id": "math-max",
+      "name": "Math.max",
+      "signature": "int max(int a, int b)",
+      "module": "java.lang.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the greater of two int values.",
+      "params": [
+        {
+          "name": "a",
+          "type": "int",
+          "description": "First value to compare."
+        },
+        {
+          "name": "b",
+          "type": "int",
+          "description": "Second value to compare."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Find the larger of two scores.\n        int higher = Math.max(7, 12);\n        // Print the larger value.\n        System.out.println(higher);\n    }\n}",
+        "output": "12",
+        "caption": "Math.max in everyday use"
+      },
+      "gotcha": "Math.max has overloads for int, long, float, and double; choose the one matching your argument types.",
+      "related": [
+        "math-min",
+        "math-abs"
+      ],
+      "keywords": [
+        "max",
+        "larger",
+        "math"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    },
+    {
+      "id": "math-min",
+      "name": "Math.min",
+      "signature": "int min(int a, int b)",
+      "module": "java.lang.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the smaller of two int values.",
+      "params": [
+        {
+          "name": "a",
+          "type": "int",
+          "description": "First value to compare."
+        },
+        {
+          "name": "b",
+          "type": "int",
+          "description": "Second value to compare."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Find the smaller of two scores.\n        int lower = Math.min(7, 12);\n        // Print the smaller value.\n        System.out.println(lower);\n    }\n}",
+        "output": "7",
+        "caption": "Math.min in everyday use"
+      },
+      "gotcha": "Math.min has overloads for int, long, float, and double; choose the one matching your argument types.",
+      "related": [
+        "math-max"
+      ],
+      "keywords": [
+        "min",
+        "smaller",
+        "math"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    },
+    {
+      "id": "math-abs",
+      "name": "Math.abs",
+      "signature": "int abs(int a)",
+      "module": "java.lang.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of an int, removing its negative sign.",
+      "params": [
+        {
+          "name": "a",
+          "type": "int",
+          "description": "The value whose distance from zero is needed."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        // Create a negative temperature reading.\n        int temperature = -7;\n        // Find the value without its negative sign.\n        int distance = Math.abs(temperature);\n        // Print the positive magnitude.\n        System.out.println(distance);\n    }\n}",
+        "output": "7",
+        "caption": "Math.abs in everyday use"
+      },
+      "gotcha": "Math.abs(Integer.MIN_VALUE) returns Integer.MIN_VALUE because the positive value overflows int.",
+      "related": [
+        "math-max"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "math"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    },
+    {
+      "id": "files-read-string",
+      "name": "Files.readString",
+      "signature": "static String readString(Path path)",
+      "module": "java.nio.file.Files",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Reads the entire contents of a file into a string using UTF-8 decoding.",
+      "params": [
+        {
+          "name": "path",
+          "type": "Path",
+          "description": "The path to the file to read."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "import java.nio.file.Files;\nimport java.nio.file.Paths;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Read the entire file into a string.\n        String text = Files.readString(Paths.get(\"notes.txt\"));\n        // Print the file contents.\n        System.out.println(text);\n    }\n}",
+        "output": "hello",
+        "caption": "Files.readString in everyday use"
+      },
+      "gotcha": "readString reads the whole file into memory, so avoid it for very large files; it also throws checked exceptions that must be handled.",
+      "related": [
+        "scanner-next-line"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "string"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html"
+    },
+    {
+      "id": "objects-require-non-null",
+      "name": "Objects.requireNonNull",
+      "signature": "static <T> T requireNonNull(T obj)",
+      "module": "java.util.Objects",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Checks that a reference is not null and returns it, throwing NullPointerException otherwise.",
+      "params": [
+        {
+          "name": "obj",
+          "type": "T",
+          "description": "The reference to check for null."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.Objects;\npublic class Main {\n    public static void main(String[] args) {\n        // Create a non-null value.\n        String name = Objects.requireNonNull(\"Ada\");\n        // Print the validated value.\n        System.out.println(name);\n    }\n}",
+        "output": "Ada",
+        "caption": "Objects.requireNonNull in everyday use"
+      },
+      "gotcha": "Passing null throws NullPointerException immediately, which is useful for failing fast on invalid arguments.",
+      "related": [
+        "optional-or-else"
+      ],
+      "keywords": [
+        "null",
+        "validate",
+        "require"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Objects.html"
+    },
+    {
+      "id": "arrays-to-string",
+      "name": "Arrays.toString",
+      "signature": "static String toString(int[] a)",
+      "module": "java.util.Arrays",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a string representation of an array's contents, enclosed in square brackets with commas.",
+      "params": [
+        {
+          "name": "a",
+          "type": "int[]",
+          "description": "The array whose string representation is needed."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "java",
+        "code": "import java.util.Arrays;\npublic class Main {\n    public static void main(String[] args) {\n        // Create an array of values.\n        int[] values = {1, 2, 3};\n        // Print a readable representation of the array.\n        System.out.println(Arrays.toString(values));\n    }\n}",
+        "output": "[1, 2, 3]",
+        "caption": "Arrays.toString in everyday use"
+      },
+      "gotcha": "Printing an array directly without toString shows its internal type and hash code rather than its contents.",
+      "related": [
+        "arraylist-add"
+      ],
+      "keywords": [
+        "array",
+        "print",
+        "string"
+      ],
+      "docUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+    }
+  ]
+}

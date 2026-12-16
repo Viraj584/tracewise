@@ -2,7 +2,7 @@ import { ArrowUpRight, Compass, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import { books, certifications, distros, languageCatalog, roadmapCatalog, tracks } from '@/content'
+import { books, certifications, distros, functionCatalog, functionSearchIndex, languageCatalog, roadmapCatalog, tracks } from '@/content'
 import { ALGORITHMS } from '@/content/algorithms/catalog'
 import { repoData } from '@/content/repos'
 import { useProgress } from '@/lib/progress'
@@ -85,6 +85,14 @@ function useProcessorIndexLayers(): { layers: ProcessorIndexLayer[]; totalRoutes
             meta: `${languageCatalog.length} staged languages`,
             prefixes: ['lang:'],
             total: totals.languages,
+          },
+          {
+            code: 'F01',
+            title: 'Function Atlas',
+            to: '/functions',
+            meta: `${functionSearchIndex.length} functions · ${functionCatalog.length} langs`,
+            prefixes: ['fn:'],
+            total: functionSearchIndex.length,
           },
           {
             code: 'U10',

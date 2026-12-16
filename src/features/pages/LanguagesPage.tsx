@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { Search } from 'lucide-react'
+import { ArrowUpRight, Search } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page'
-import { languageCatalog, type LanguageMeta } from '@/content'
+import { functionCatalog, functionSearchIndex, languageCatalog, type LanguageMeta } from '@/content'
 import type { LanguageFamily } from '@/content/schema'
 import { useProgress } from '@/lib/progress'
 import { LithoFiducial } from '@/features/igloo/SiliconDecor'
@@ -72,6 +72,17 @@ export default function LanguagesPage() {
         title="Languages"
         code="DIE-LANG"
         lede={`${languageCatalog.length} languages, each taken from a first program to expert-level internals, with projects to build at every stage.`}
+        aside={
+          <Link
+            to="/functions"
+            className="group inline-flex min-h-[44px] items-center gap-2 border-b-2 border-copper pb-1 font-mono text-[12.5px] text-copper transition-colors hover:text-copper-bright"
+          >
+            <span>
+              Function Atlas · {functionSearchIndex.length} functions / {functionCatalog.length} langs
+            </span>
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+          </Link>
+        }
       />
 
       {!query && (

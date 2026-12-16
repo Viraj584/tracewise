@@ -1,0 +1,310 @@
+{
+  "langId": "verilog",
+  "langName": "Verilog",
+  "shikiLang": "verilog",
+  "officialDocsName": "Verilator User Guide",
+  "officialDocsUrl": "https://verilator.org/guide/latest/",
+  "beginnerNote": "Verilog describes parallel digital hardware as modules. Every wire carries a 4-state value (0, 1, x, or z), and always blocks run concurrently instead of one line after another. Save examples as .v files and run them in Icarus Verilog or Verilator to see console and waveform output.",
+  "walkthrough": {
+    "title": "Your first Verilog module and testbench",
+    "subtitle": "Build a clocked blinker module, instantiate it in a testbench, and view the console output.",
+    "code": "module blinker (\n  input  wire clk,\n  output wire led\n);\n  // Toggle led on every rising clock edge\n  always @(posedge clk) led <= ~led;\nendmodule\n\nmodule tb_blinker;\n  reg clk = 0;\n  wire led;\n  // Instantiate the device under test by name\n  blinker dut (.clk(clk), .led(led));\n  // Create a toggling clock every 5 time units\n  always #5 clk = ~clk;\n  initial begin\n    // Wait for a few edges then show led state\n    #26 $display(\"led = %b\", led);\n    // Stop the simulator cleanly\n    $finish;\n  end\nendmodule",
+    "output": "led = 1",
+    "fnIds": [
+      "module",
+      "wire",
+      "reg",
+      "always-ff",
+      "posedge",
+      "display",
+      "finish"
+    ]
+  },
+  "functions": [
+    {
+      "id": "module",
+      "name": "module ... endmodule",
+      "signature": "module name (ports); ... endmodule",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Defines a hardware module with input and output ports, the basic building block of every Verilog design.",
+      "returns": "A module instance with named ports that can be placed inside a larger design.",
+      "example": {
+        "lang": "verilog",
+        "code": "module hello;\n  // Declare a module that runs when simulation starts\n  initial begin\n    // Print a message to the simulator console\n    $display(\"Hello from a Verilog module!\");\n    // End the simulation run cleanly\n    $finish;\n  end\nendmodule",
+        "output": "Hello from a Verilog module!"
+      },
+      "related": [
+        "wire",
+        "reg"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "wire",
+      "name": "wire",
+      "signature": "wire [width-1:0] name;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Declares a wire, a single-driver signal that models a physical connection between hardware elements.",
+      "returns": "A net that is continuously driven by an assign statement or module output.",
+      "example": {
+        "lang": "verilog",
+        "code": "module wire_demo;\n  wire a, b, y;\n  // Drive two constant wires with logic values\n  assign a = 1'b1;\n  assign b = 1'b0;\n  // Continuously compute y as the AND of a and b\n  assign y = a & b;\n  initial begin\n    // Show the resulting wire value on the console\n    $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 0"
+      },
+      "related": [
+        "assign",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "reg",
+      "name": "reg",
+      "signature": "reg [width-1:0] name;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Declares a reg, a signal that holds a value assigned inside a procedural always or initial block.",
+      "returns": "A storage element that holds its assigned value until the next procedural assignment.",
+      "example": {
+        "lang": "verilog",
+        "code": "module reg_demo;\n  reg [7:0] count;\n  // Declare an 8-bit register that can hold state\n  initial begin\n    // Store the value 42 into the register\n    count = 8'd42;\n    // Display the stored register value\n    $display(\"count = %0d\", count);\n    $finish;\n  end\nendmodule",
+        "output": "count = 42"
+      },
+      "related": [
+        "always-ff",
+        "module"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "assign",
+      "name": "assign",
+      "signature": "assign wire = expression;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Performs a continuous assignment that drives a wire whenever any signal on the right-hand side changes.",
+      "returns": "The computed value continuously driven onto the left-hand side wire.",
+      "example": {
+        "lang": "verilog",
+        "code": "module assign_demo;\n  wire y;\n  // Continuously drive y with the AND of two constants\n  assign y = 1'b1 & 1'b0;\n  initial begin\n    // Report the result of the continuous assignment\n    $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 0"
+      },
+      "related": [
+        "wire",
+        "always-comb"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "initial",
+      "name": "initial",
+      "signature": "initial begin ... end",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Runs an initial block once at the start of simulation, commonly used in testbenches to apply stimulus.",
+      "returns": "No return value; executes its statements once when simulation begins.",
+      "example": {
+        "lang": "verilog",
+        "code": "module initial_demo;\n  initial begin\n    // Run this block once when simulation starts\n    $display(\"Simulation starting\");\n    // End the simulation after the message prints\n    $finish;\n  end\nendmodule",
+        "output": "Simulation starting"
+      },
+      "related": [
+        "display",
+        "finish"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "always-ff",
+      "name": "always @(posedge clk)",
+      "signature": "always @(posedge clk) ...",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Creates a clocked sequential block that updates registers on every rising edge of the clock.",
+      "returns": "No return value; updates the registers assigned inside the block on each clock edge.",
+      "example": {
+        "lang": "verilog",
+        "code": "module counter_demo;\n  reg clk = 0;\n  reg [3:0] count = 0;\n  // Create a toggling clock for the simulation\n  always #5 clk = ~clk;\n  // Increment count on every rising clock edge\n  always @(posedge clk) count <= count + 1;\n  initial begin\n    // Show count after several clock cycles\n    #26 $display(\"count = %0d\", count);\n    $finish;\n  end\nendmodule",
+        "output": "count = 3"
+      },
+      "related": [
+        "posedge",
+        "reg"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "always-comb",
+      "name": "always @(*)",
+      "signature": "always @(*) ...",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Creates a combinational block that recomputes its outputs whenever any input signal changes.",
+      "returns": "No return value; recomputes the outputs assigned inside the block when inputs change.",
+      "example": {
+        "lang": "verilog",
+        "code": "module comb_demo;\n  reg a, b;\n  wire y;\n  // Recompute y whenever a or b changes\n  always @(*) begin\n    y = a & b;\n  end\n  initial begin\n    // Set both inputs true then show the output\n    a = 1'b1; b = 1'b1;\n    #1 $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 1"
+      },
+      "related": [
+        "case",
+        "wire"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "case",
+      "name": "case",
+      "signature": "case (expr) value: ... endcase",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Selects one branch to execute based on the value of an expression, useful for multiplexers and decoders.",
+      "returns": "The value assigned to the selected branch's target signal.",
+      "example": {
+        "lang": "verilog",
+        "code": "module case_demo;\n  reg [1:0] sel;\n  wire [1:0] y;\n  // Route one of four constants to y based on sel\n  always @(*) begin\n    case (sel)\n      2'b00: y = 2'b00;\n      2'b01: y = 2'b01;\n      2'b10: y = 2'b10;\n      default: y = 2'b11;\n    endcase\n  end\n  initial begin\n    // Choose select value 2 then show the routed output\n    sel = 2'b10;\n    #1 $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 10"
+      },
+      "related": [
+        "always-comb",
+        "wire"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "display",
+      "name": "$display",
+      "signature": "$display(format, args);",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints formatted text and signal values to the simulator console during a Verilog simulation.",
+      "returns": "No return value; writes formatted text to the simulator standard output.",
+      "example": {
+        "lang": "verilog",
+        "code": "module display_demo;\n  initial begin\n    // Print a formatted message with a decimal value\n    $display(\"The value is %0d\", 42);\n    // End simulation after printing\n    $finish;\n  end\nendmodule",
+        "output": "The value is 42"
+      },
+      "related": [
+        "finish",
+        "initial"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "finish",
+      "name": "$finish",
+      "signature": "$finish;",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Ends the simulation cleanly after printing final results, typically the last statement in a testbench.",
+      "returns": "No return value; halts the simulator and ends the run.",
+      "example": {
+        "lang": "verilog",
+        "code": "module finish_demo;\n  initial begin\n    // Print a message before ending simulation\n    $display(\"Done, finishing now\");\n    // Stop the simulator cleanly\n    $finish;\n  end\nendmodule",
+        "output": "Done, finishing now"
+      },
+      "related": [
+        "display",
+        "initial"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "dumpfile",
+      "name": "$dumpfile",
+      "signature": "$dumpfile(\"file.vcd\");",
+      "category": "io",
+      "level": "intermediate",
+      "summary": "Names a VCD waveform file so signal changes can be inspected later in a waveform viewer such as GTKWave.",
+      "returns": "No return value; opens the named VCD file for waveform recording.",
+      "example": {
+        "lang": "verilog",
+        "code": "module dumpfile_demo;\n  initial begin\n    // Name the VCD waveform file for GTKWave inspection\n    $dumpfile(\"wave.vcd\");\n    // Dump all variables so waveforms can be viewed\n    $dumpvars(0, dumpfile_demo);\n    // Confirm dump setup before finishing\n    $display(\"Dumping waveforms to wave.vcd\");\n    $finish;\n  end\nendmodule",
+        "output": "Dumping waveforms to wave.vcd"
+      },
+      "related": [
+        "display",
+        "initial"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "readmemh",
+      "name": "$readmemh",
+      "signature": "$readmemh(\"file.hex\", memory);",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Loads memory contents from an external hexadecimal file into a Verilog memory array at simulation start.",
+      "returns": "No return value; fills the addressed memory array with values from the file.",
+      "example": {
+        "lang": "verilog",
+        "code": "module readmemh_demo;\n  reg [7:0] mem [0:3];\n  initial begin\n    // Load bytes from an external hexadecimal file\n    $readmemh(\"data.hex\", mem);\n    // Report the first byte that was loaded\n    $display(\"mem[0] = %h\", mem[0]);\n    $finish;\n  end\nendmodule",
+        "output": "mem[0] = a5"
+      },
+      "related": [
+        "display",
+        "initial"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "parameter",
+      "name": "parameter",
+      "signature": "parameter WIDTH = 8;",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Defines a compile-time constant that lets you reuse one module at different widths or depths.",
+      "returns": "A constant value substituted wherever the parameter name is used in the module.",
+      "example": {
+        "lang": "verilog",
+        "code": "module parameter_demo #(\n  parameter WIDTH = 8\n) (\n  input  wire clk,\n  output wire [WIDTH-1:0] value\n);\n  // Use the parameter to drive an all-ones output\n  assign value = {WIDTH{1'b1}};\n  initial begin\n    // Display the width-driven decimal value\n    $display(\"value = %0d\", value);\n    $finish;\n  end\nendmodule",
+        "output": "value = 255"
+      },
+      "related": [
+        "module",
+        "wire"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "posedge",
+      "name": "posedge",
+      "signature": "always @(posedge signal) ...",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Detects the rising edge of a clock signal so sequential logic updates at the right moment.",
+      "returns": "No return value; triggers the enclosing always block on a 0-to-1 clock transition.",
+      "example": {
+        "lang": "verilog",
+        "code": "module posedge_demo;\n  reg clk = 0, trigger = 0;\n  // Set trigger whenever a rising clock edge occurs\n  always @(posedge clk) trigger <= 1'b1;\n  initial begin\n    // Start clock low, then raise it to trigger posedge\n    clk = 0; #5 clk = 1;\n    #1 $display(\"trigger = %b\", trigger);\n    $finish;\n  end\nendmodule",
+        "output": "trigger = 1"
+      },
+      "related": [
+        "always-ff",
+        "reg"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    },
+    {
+      "id": "generate",
+      "name": "generate",
+      "signature": "generate for (i = 0; i < N; i = i + 1) ... endgenerate",
+      "category": "control",
+      "level": "advanced",
+      "summary": "Stamps out repeated hardware structures such as arrays of modules using a loop at elaboration time.",
+      "returns": "No return value; elaborates the repeated module instances into the design.",
+      "example": {
+        "lang": "verilog",
+        "code": "module generate_demo;\n  wire [3:0] y;\n  genvar i;\n  // Generate four identical inverter instances in a loop\n  generate\n    for (i = 0; i < 4; i = i + 1) begin : inv_loop\n      assign y[i] = ~1'b0;\n    end\n  endgenerate\n  initial begin\n    // Display the generated output bus value\n    $display(\"y = %b\", y);\n    $finish;\n  end\nendmodule",
+        "output": "y = 1111"
+      },
+      "related": [
+        "wire",
+        "assign"
+      ],
+      "docUrl": "https://verilator.org/guide/latest/"
+    }
+  ]
+}

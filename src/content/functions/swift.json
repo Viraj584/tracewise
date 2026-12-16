@@ -1,0 +1,688 @@
+{
+  "langId": "swift",
+  "langName": "Swift",
+  "shikiLang": "swift",
+  "officialDocsName": "Swift Standard Library Reference",
+  "officialDocsUrl": "https://developer.apple.com/documentation/swift/swift-standard-library",
+  "beginnerNote": "Swift declares types before variable names, such as let name: String. Methods use dots, and many conversions are initializers written like Int(\"42\").",
+  "walkthrough": {
+    "title": "Clean and count a typed phrase",
+    "subtitle": "Read a line, remove accidental spaces, split words, and print a count.",
+    "code": "// Ask the person for a short phrase.\nprint(\"Phrase: \", terminator: \"\")\n// Read one line from standard input.\nlet answer = readLine() ?? \"\"\n// Remove whitespace around the complete phrase.\nlet clean = answer.trimmingCharacters(in: .whitespacesAndNewlines)\n// Split the phrase into individual words.\nlet words = clean.split(separator: \" \")\n// Print the number of words.\nprint(\"That phrase has \\(words.count) words.\")",
+    "output": "Phrase: That phrase has 4 words.",
+    "fnIds": [
+      "readline",
+      "trimming-characters",
+      "split",
+      "array-count"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "print(_ items: Any..., separator: String = \" \", terminator: String = \"\\n\")",
+      "module": "Standard Library",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints one or more values to standard output with separators and an optional custom terminator.",
+      "params": [
+        {
+          "name": "items",
+          "type": "Any",
+          "description": "The values to display."
+        },
+        {
+          "name": "separator",
+          "type": "String",
+          "description": "Text placed between values.",
+          "optional": true
+        },
+        {
+          "name": "terminator",
+          "type": "String",
+          "description": "Text appended after the final value.",
+          "optional": true
+        }
+      ],
+      "returns": "Void",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a greeting value.\nlet greeting = \"Hello, Tracewise!\"\n// Add the name of the person being greeted.\nlet name = \"Ada\"\n// Combine the two pieces into one message.\nlet message = \"\\(greeting) \\(name)\"\n// Print the completed message.\nprint(message)",
+        "output": "Hello, Tracewise! Ada",
+        "caption": "print in everyday use"
+      },
+      "gotcha": "print always adds a newline unless you provide a different terminator, and strings are interpolated with \\(...).",
+      "related": [
+        "readline"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "console"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/print(_:separator:terminator:)"
+    },
+    {
+      "id": "readline",
+      "name": "readLine",
+      "signature": "readLine(strippingNewline: Bool = true) -> String?",
+      "module": "Standard Library",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input and returns nil when no more input is available.",
+      "params": [
+        {
+          "name": "strippingNewline",
+          "type": "Bool",
+          "description": "Whether to remove the line-ending newline from the result.",
+          "optional": true
+        }
+      ],
+      "returns": "String?",
+      "example": {
+        "lang": "swift",
+        "code": "// Display a question without a newline.\nprint(\"Name: \", terminator: \"\")\n// Read one line from standard input.\nlet answer = readLine() ?? \"\"\n// Remove extra spaces around the answer.\nlet clean = answer.trimmingCharacters(in: .whitespacesAndNewlines)\n// Greet the person by name.\nprint(\"Hello, \\(clean)!\")",
+        "output": "Name: Hello, Ada!",
+        "caption": "readLine in everyday use"
+      },
+      "gotcha": "readLine returns an optional string and uses the standard input source, so SwiftUI apps should not expect it to read UI text.",
+      "related": [
+        "print",
+        "trimming-characters"
+      ],
+      "keywords": [
+        "readline",
+        "input",
+        "stdin"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/readline(strippingnewline:)"
+    },
+    {
+      "id": "string-count",
+      "name": "String.count",
+      "signature": "string.count -> Int",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the number of characters in a string using Swift grapheme-cluster rules.",
+      "params": [],
+      "returns": "Int",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a short sentence.\nlet sentence = \"C# rocks\"\n// Store the number of characters.\nlet length = sentence.count\n// Display the measured length.\nprint(length)",
+        "output": "7",
+        "caption": "String.count in everyday use"
+      },
+      "gotcha": "Swift counts extended grapheme clusters, so one visible emoji usually counts as one character rather than several code units.",
+      "related": [
+        "array-count",
+        "trimming-characters"
+      ],
+      "keywords": [
+        "count",
+        "length",
+        "characters"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/string/count"
+    },
+    {
+      "id": "trimming-characters",
+      "name": "String.trimmingCharacters",
+      "signature": "string.trimmingCharacters(in: CharacterSet) -> String",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with matching characters removed from its beginning and end.",
+      "params": [
+        {
+          "name": "in",
+          "type": "CharacterSet",
+          "description": "The set of characters that may be trimmed."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "swift",
+        "code": "// Create text with unwanted edge spaces.\nlet messy = \"  hello  \"\n// Remove whitespace and newlines from both ends.\nlet clean = messy.trimmingCharacters(in: .whitespacesAndNewlines)\n// Show brackets to make the cleanup visible.\nprint(\"[\\(clean)]\")",
+        "output": "[hello]",
+        "caption": "String.trimmingCharacters in everyday use"
+      },
+      "gotcha": "This method removes only edge characters from the requested set; whitespace inside the string is unchanged.",
+      "related": [
+        "string-count"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/string/trimmingcharacters(in:)"
+    },
+    {
+      "id": "split",
+      "name": "String.split",
+      "signature": "string.split(separator: Character) -> [Substring]",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into substrings at each occurrence of a separator character.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "Character",
+          "description": "The character on which to split the string."
+        }
+      ],
+      "returns": "[Substring]",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a comma-separated list.\nlet text = \"red,green,blue\"\n// Split the text at every comma.\nlet parts = text.split(separator: \",\")\n// Convert each substring back into a String.\nlet colors = parts.map(String.init)\n// Display the resulting array.\nprint(colors)",
+        "output": "[\"red\", \"green\", \"blue\"]",
+        "caption": "String.split in everyday use"
+      },
+      "gotcha": "Swift omits empty subsequences by default, so a trailing separator does not create a final empty item.",
+      "related": [
+        "joined"
+      ],
+      "keywords": [
+        "split",
+        "substrings",
+        "separator"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/string/split(separator:)"
+    },
+    {
+      "id": "joined",
+      "name": "String.joined",
+      "signature": "collection.joined(separator: String) -> String",
+      "module": "Sequence",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Combines the elements of a sequence into one string with a separator between each item.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "String",
+          "description": "The text placed between values."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "swift",
+        "code": "// Create three words to combine.\nlet words = [\"learn\", \"build\", \"ship\"]\n// Join the words with a comma and a space.\nlet text = words.joined(separator: \", \")\n// Display the combined text.\nprint(text)",
+        "output": "learn, build, ship",
+        "caption": "String.joined in everyday use"
+      },
+      "gotcha": "A sequence of optional strings is flattened while joining, so nil values do not create extra separators.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "joined",
+        "join",
+        "combine"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/string/joined(separator:)"
+    },
+    {
+      "id": "replacing-occurrences",
+      "name": "String.replacingOccurrences",
+      "signature": "string.replacingOccurrences(of: String, with: String) -> String",
+      "module": "Foundation",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Returns a new string after replacing every occurrence of one literal substring with another.",
+      "params": [
+        {
+          "name": "of",
+          "type": "String",
+          "description": "The exact substring to find."
+        },
+        {
+          "name": "with",
+          "type": "String",
+          "description": "The replacement text."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a sentence containing the old word.\nlet sentence = \"I like cats.\"\n// Replace every matching word with a new one.\nlet updated = sentence.replacingOccurrences(of: \"cats\", with: \"dogs\")\n// Display the changed sentence.\nprint(updated)",
+        "output": "I like dogs.",
+        "caption": "String.replacingOccurrences in everyday use"
+      },
+      "gotcha": "This operation is literal and case-sensitive; use RegularExpression or NSRegularExpression for pattern matching.",
+      "related": [
+        "lowercased"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/string/replacingoccurrences(of:with:)"
+    },
+    {
+      "id": "lowercased",
+      "name": "String.lowercased",
+      "signature": "string.lowercased() -> String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of the string with its letters converted to lowercase.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "swift",
+        "code": "// Create mixed-case text.\nlet original = \"TRACEWISE\"\n// Convert the text to lowercase.\nlet normalized = original.lowercased()\n// Display the normalized value.\nprint(normalized)",
+        "output": "tracewise",
+        "caption": "String.lowercased in everyday use"
+      },
+      "gotcha": "The operation uses Unicode-aware casing and can change the number of characters in some languages.",
+      "related": [
+        "replacing-occurrences"
+      ],
+      "keywords": [
+        "lowercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/string/lowercased()"
+    },
+    {
+      "id": "array-append",
+      "name": "Array.append",
+      "signature": "array.append(_ newElement: Element)",
+      "module": "Array",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds a new element to the end of a mutable Swift array.",
+      "params": [
+        {
+          "name": "newElement",
+          "type": "Element",
+          "description": "The value to append to the array."
+        }
+      ],
+      "returns": "Void",
+      "example": {
+        "lang": "swift",
+        "code": "// Create an array that can grow.\nvar tasks = [\"read\"]\n// Append a second task to the array.\ntasks.append(\"write\")\n// Display the updated task count.\nprint(tasks.count)",
+        "output": "2",
+        "caption": "Array.append in everyday use"
+      },
+      "gotcha": "The array must be declared with var because append changes it in place, and its element type is fixed after creation.",
+      "related": [
+        "array-count",
+        "map"
+      ],
+      "keywords": [
+        "array",
+        "append",
+        "add"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/array/append(_:)"
+    },
+    {
+      "id": "array-count",
+      "name": "Collection.count",
+      "signature": "collection.count -> Int",
+      "module": "Collection",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements in a collection such as an array, set, or dictionary.",
+      "params": [],
+      "returns": "Int",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a list of three topics.\nlet topics = [\"git\", \"bash\", \"sql\"]\n// Measure how many topics the collection holds.\nlet count = topics.count\n// Display the measured count.\nprint(count)",
+        "output": "3",
+        "caption": "Collection.count in everyday use"
+      },
+      "gotcha": "Counting a very large collection can be more expensive than keeping a separate count up to date.",
+      "related": [
+        "array-append",
+        "reduce"
+      ],
+      "keywords": [
+        "count",
+        "size",
+        "length"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/collection/count"
+    },
+    {
+      "id": "map",
+      "name": "Sequence.map",
+      "signature": "sequence.map(_ transform: (Element) throws -> T) -> [T]",
+      "module": "Sequence",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a transformation to every element and returns a new sequence of transformed values.",
+      "params": [
+        {
+          "name": "transform",
+          "type": "(Element) throws -> T",
+          "description": "A closure that converts one element into one result."
+        }
+      ],
+      "returns": "[T]",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a list of prices.\nlet prices = [10, 20, 30]\n// Double every price in the list.\nlet totals = prices.map { $0 * 2 }\n// Display the transformed values.\nprint(totals)",
+        "output": "[20, 40, 60]",
+        "caption": "Sequence.map in everyday use"
+      },
+      "gotcha": "The closure shorthand $0 means the first argument and only works when the closure has one argument.",
+      "related": [
+        "filter",
+        "reduce"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "closure"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/sequence/map(_:)"
+    },
+    {
+      "id": "filter",
+      "name": "Sequence.filter",
+      "signature": "sequence.filter(_ isIncluded: (Element) throws -> Bool) -> [Element]",
+      "module": "Sequence",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a new sequence containing only elements for which the supplied closure returns true.",
+      "params": [
+        {
+          "name": "isIncluded",
+          "type": "(Element) throws -> Bool",
+          "description": "A test that decides whether each element is kept."
+        }
+      ],
+      "returns": "[Element]",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a mixed list of numbers.\nlet numbers = [3, 8, 5, 12]\n// Keep only values greater than five.\nlet large = numbers.filter { $0 > 5 }\n// Display the matching values.\nprint(large)",
+        "output": "[8, 12]",
+        "caption": "Sequence.filter in everyday use"
+      },
+      "gotcha": "filter always returns an array; use first(where:) when you only need the first matching element.",
+      "related": [
+        "map",
+        "sorted"
+      ],
+      "keywords": [
+        "filter",
+        "where",
+        "closure"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/sequence/filter(_:)"
+    },
+    {
+      "id": "sorted",
+      "name": "Sequence.sorted",
+      "signature": "sequence.sorted() -> [Element]",
+      "module": "Sequence",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a new sequence with its elements sorted in ascending order.",
+      "params": [],
+      "returns": "[Element]",
+      "example": {
+        "lang": "swift",
+        "code": "// Create values in a random order.\nlet values = [30, 10, 20]\n// Sort the values from low to high.\nlet sorted = values.sorted()\n// Display the sorted array.\nprint(sorted)",
+        "output": "[10, 20, 30]",
+        "caption": "Sequence.sorted in everyday use"
+      },
+      "gotcha": "Elements must be comparable; use sorted(by:) with a closure to sort by a different property or custom rule.",
+      "related": [
+        "filter",
+        "map"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "sorted"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/sequence/sorted()"
+    },
+    {
+      "id": "reduce",
+      "name": "Sequence.reduce",
+      "signature": "sequence.reduce(_ initialResult: T, _ nextPartialResult: (T, Element) throws -> T) -> T",
+      "module": "Sequence",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all sequence elements into one result by repeatedly updating an accumulator value.",
+      "params": [
+        {
+          "name": "initialResult",
+          "type": "T",
+          "description": "The starting accumulator value."
+        },
+        {
+          "name": "nextPartialResult",
+          "type": "(T, Element) throws -> T",
+          "description": "A closure that combines the accumulator and next element."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "swift",
+        "code": "// Create prices to add together.\nlet prices = [12, 8, 5]\n// Start at zero and combine every price.\nlet total = prices.reduce(0) { $0 + $1 }\n// Display the combined total.\nprint(total)",
+        "output": "25",
+        "caption": "Sequence.reduce in everyday use"
+      },
+      "gotcha": "The closure receives the accumulator first and the current element second; swapping them produces a different operation.",
+      "related": [
+        "map",
+        "filter"
+      ],
+      "keywords": [
+        "reduce",
+        "aggregate",
+        "fold"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/sequence/reduce(_:_:)"
+    },
+    {
+      "id": "int-init",
+      "name": "Int.init",
+      "signature": "Int(_ text: String) -> Int?",
+      "module": "Standard Library",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Initializes an integer from a string and returns nil when the text is not a valid whole number.",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "description": "The text to convert to an integer."
+        }
+      ],
+      "returns": "Int?",
+      "example": {
+        "lang": "swift",
+        "code": "// Create numeric text from user input.\nlet text = \"42\"\n// Convert the text, safely unwrapping the optional result.\nlet number = Int(text)!\n// Add one using integer arithmetic.\nlet result = number + 1\n// Display the result.\nprint(result)",
+        "output": "43",
+        "caption": "Int.init in everyday use"
+      },
+      "gotcha": "For untrusted input, handle the optional with if let or guard let instead of force unwrapping it with an exclamation mark.",
+      "related": [
+        "double-init"
+      ],
+      "keywords": [
+        "int",
+        "parse",
+        "convert"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/int/init(_:)"
+    },
+    {
+      "id": "double-init",
+      "name": "Double.init",
+      "signature": "Double(_ text: String) -> Double?",
+      "module": "Standard Library",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Initializes a floating-point value from a string and returns nil when the text cannot be parsed.",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "description": "The text to convert to a floating-point number."
+        }
+      ],
+      "returns": "Double?",
+      "example": {
+        "lang": "swift",
+        "code": "// Create decimal text from user input.\nlet text = \"3.5\"\n// Convert the text and safely unwrap the optional value.\nlet price = Double(text)!\n// Multiply the value by two.\nlet total = price * 2\n// Display the calculated amount.\nprint(total)",
+        "output": "7",
+        "caption": "Double.init in everyday use"
+      },
+      "gotcha": "Floating-point arithmetic is approximate for some decimal fractions, so use Decimal for exact monetary calculations.",
+      "related": [
+        "int-init"
+      ],
+      "keywords": [
+        "double",
+        "parse",
+        "decimal"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/double/init(_:)"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "abs(_ x: Double) -> Double",
+      "module": "Standard Library",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number, removing its negative sign.",
+      "params": [
+        {
+          "name": "x",
+          "type": "Double",
+          "description": "The number whose distance from zero is needed."
+        }
+      ],
+      "returns": "Double",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a negative temperature reading.\nlet temperature = -7.0\n// Find the value without its negative sign.\nlet distance = abs(temperature)\n// Display the positive magnitude.\nprint(distance)",
+        "output": "7.0",
+        "caption": "abs in everyday use"
+      },
+      "gotcha": "Swift provides overloaded versions for several integer and floating-point types, so the result type matches the input type.",
+      "related": [
+        "int-init"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "math"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/swift/abs(_:)"
+    },
+    {
+      "id": "date-now",
+      "name": "Date",
+      "signature": "Date() -> Date",
+      "module": "Foundation",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Creates a Date representing the current instant, which can be formatted or compared with other dates.",
+      "params": [],
+      "returns": "Date",
+      "example": {
+        "lang": "swift",
+        "code": "// Create a value for the current moment.\nlet now = Date()\n// Check that the moment comes after the Unix epoch.\nlet isLater = now.timeIntervalSince1970 > 0\n// Display the comparison.\nprint(isLater)",
+        "output": "true",
+        "caption": "Date in everyday use"
+      },
+      "gotcha": "Date stores an instant rather than a time zone, and its printed description is not a stable human-readable format.",
+      "related": [
+        "json-encoder"
+      ],
+      "keywords": [
+        "date",
+        "now",
+        "time"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/date"
+    },
+    {
+      "id": "json-encoder",
+      "name": "JSONEncoder",
+      "signature": "JSONEncoder.encode(_ value: T) throws -> Data",
+      "module": "Foundation",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Encodes a Codable value into JSON data that can be saved, sent, or decoded later.",
+      "params": [
+        {
+          "name": "value",
+          "type": "T",
+          "description": "The Codable value to encode."
+        }
+      ],
+      "returns": "Data",
+      "example": {
+        "lang": "swift",
+        "code": "// Define a simple value that JSON can represent.\nstruct Person: Codable { let name: String }\n// Create an instance to encode.\nlet person = Person(name: \"Ada\")\n// Encode the instance into JSON data.\nlet data = try! JSONEncoder().encode(person)\n// Convert the data into readable text.\nlet json = String(data: data, encoding: .utf8)!\n// Display the JSON text.\nprint(json)",
+        "output": "{\"name\":\"Ada\"}",
+        "caption": "JSONEncoder in everyday use"
+      },
+      "gotcha": "The value must conform to Codable, and the throwing calls need proper error handling instead of force unwrapping in production code.",
+      "related": [
+        "json-decoder"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "codable"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/jsonencoder"
+    },
+    {
+      "id": "json-decoder",
+      "name": "JSONDecoder",
+      "signature": "JSONDecoder.decode(_ type: T.Type, from: Data) throws -> T",
+      "module": "Foundation",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Decodes JSON data into a strongly typed Swift value that conforms to Codable.",
+      "params": [
+        {
+          "name": "type",
+          "type": "T.Type",
+          "description": "The expected type to decode."
+        },
+        {
+          "name": "from",
+          "type": "Data",
+          "description": "The JSON bytes to parse."
+        }
+      ],
+      "returns": "T",
+      "example": {
+        "lang": "swift",
+        "code": "// Define the expected structure of the JSON.\nstruct Person: Codable { let name: String }\n// Create JSON data received from another program.\nlet data = Data('{\"name\":\"Ada\"}'.utf8)\n// Decode the data into a Person value.\nlet person = try! JSONDecoder().decode(Person.self, from: data)\n// Display one decoded property.\nprint(person.name)",
+        "output": "Ada",
+        "caption": "JSONDecoder in everyday use"
+      },
+      "gotcha": "Mismatched keys, missing properties, or invalid JSON throw a DecodingError that should be handled explicitly.",
+      "related": [
+        "json-encoder"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "codable"
+      ],
+      "docUrl": "https://developer.apple.com/documentation/foundation/jsondecoder"
+    }
+  ]
+}

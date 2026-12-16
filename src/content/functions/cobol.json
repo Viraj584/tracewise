@@ -1,0 +1,324 @@
+{
+  "langId": "cobol",
+  "langName": "COBOL",
+  "shikiLang": "cobol",
+  "officialDocsName": "GnuCOBOL Documentation",
+  "officialDocsUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html",
+  "beginnerNote": "COBOL programs are written in columns. Comments start with *> in free format. Use DISPLAY to output text and ACCEPT to read input. Data divisions define variables before procedures.",
+  "walkthrough": {
+    "title": "Read a name and greet the user",
+    "subtitle": "Combine keyboard input, string cleanup, and formatted output.",
+    "code": "*> Ask for the user's name and greet them\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. Greeter.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  USER-NAME            PIC X(30) VALUE SPACES.\n       PROCEDURE DIVISION.\n           DISPLAY \"What is your name? \".\n           ACCEPT USER-NAME.\n           DISPLAY \"Hello, \" USER-NAME \"!\".\n           STOP RUN.",
+    "output": "What is your name? Ada\nHello, Ada!",
+    "fnIds": [
+      "display",
+      "accept",
+      "string-strip"
+    ]
+  },
+  "functions": [
+    {
+      "id": "display",
+      "name": "DISPLAY",
+      "signature": "DISPLAY expression",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a value to the standard output device, typically the terminal screen.",
+      "returns": "None. The value is printed to the output device.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Display a greeting message\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. Hello.\n       PROCEDURE DIVISION.\n           DISPLAY \"Hello, Tracewise!\".",
+        "output": "Hello, Tracewise!",
+        "caption": "DISPLAY in everyday use"
+      },
+      "gotcha": "DISPLAY adds a newline after each invocation; use DISPLAY WITH NO ADVANCING for continuous output on one line.",
+      "related": [
+        "accept"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#DISPLAY"
+    },
+    {
+      "id": "accept",
+      "name": "ACCEPT",
+      "signature": "ACCEPT expression",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads a value from the standard input device, typically the keyboard, and stores it in a data item.",
+      "returns": "None. The input is stored in the receiving variable.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Read a name from the user\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ReadName.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  USER-NAME            PIC X(30).\n       PROCEDURE DIVISION.\n           DISPLAY \"Enter your name: \".\n           ACCEPT USER-NAME.\n           DISPLAY \"You entered: \" USER-NAME.",
+        "output": "Enter your name: Ada\nYou entered: Ada",
+        "caption": "ACCEPT in everyday use"
+      },
+      "gotcha": "ACCEPT includes the newline in the input; trim trailing spaces from fixed-format input.",
+      "related": [
+        "display"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#ACCEPT"
+    },
+    {
+      "id": "string-strip",
+      "name": "STRING",
+      "signature": "STRING source-1 DELIMITED BY delimiter INTO target",
+      "category": "strings",
+      "level": "intermediate",
+      "summary": "Combines parts of strings into one target variable based on specified delimiters.",
+      "returns": "None. The combined string is stored in the target variable.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Concatenate first and last name\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. FullName.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  FIRST-NAME           PIC X(20) VALUE \"Ada\".\n       01  LAST-NAME            PIC X(20) VALUE \"Lovelace\".\n       01  FULL-NAME            PIC X(42).\n       PROCEDURE DIVISION.\n           STRING FIRST-NAME DELIMITED BY SPACE \" \"\n                   LAST-NAME    DELIMITED BY SIZE\n                   INTO FULL-NAME.\n           DISPLAY \"Full name: \" FULL-NAME.",
+        "output": "Full name: Ada Lovelace",
+        "caption": "STRING in everyday use"
+      },
+      "gotcha": "STRING overwrites the target area completely; initialize with SPACES to avoid leftover characters.",
+      "related": [
+        "display",
+        "accept"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#STRING"
+    },
+    {
+      "id": "move",
+      "name": "MOVE",
+      "signature": "MOVE source TO destination",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Copies a value from one data item to another, performing implicit data conversion between different picture clauses.",
+      "returns": "None. The destination receives the source value.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Move a numeric value to a display field\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. MoveExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  SCORE              PIC 9(3) VALUE 42.\n       01  SCORE-TEXT         PIC X(10) VALUE SPACES.\n       PROCEDURE DIVISION.\n           MOVE SCORE TO SCORE-TEXT.\n           DISPLAY \"Score: \" SCORE-TEXT.",
+        "output": "Score: 042",
+        "caption": "MOVE in everyday use"
+      },
+      "gotcha": "MOVE truncates or pads numeric values to match the target picture clause; unsigned integers cannot hold negative values.",
+      "related": [],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#MOVE"
+    },
+    {
+      "id": "if-conditional",
+      "name": "IF",
+      "signature": "IF condition THEN executable-section END-IF",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Executes one or more statements only when a Boolean condition is true, providing basic conditional logic.",
+      "returns": "None. Execution continues past the END-IF to the next statement.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Test a numeric value\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. IfExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  COUNT              PIC 9(2) VALUE 5.\n       PROCEDURE DIVISION.\n           IF COUNT > 3 THEN\n               DISPLAY \"Count is greater than 3\".\n           DISPLAY \"End of program\".",
+        "output": "Count is greater than 3\nEnd of program",
+        "caption": "IF conditional in everyday use"
+      },
+      "gotcha": "IF without ELSE always evaluates both branches syntactically; use ELSE IF for multiple conditions.",
+      "related": [
+        "perform"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#IF"
+    },
+    {
+      "id": "perform",
+      "name": "PERFORM",
+      "signature": "PERFORM procedure-name THRU procedure-name",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Executes a section or paragraph of code one or more times, typically used for loops and modular code organization.",
+      "returns": "None. Control returns to the statement following the PERFORM.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Loop with PERFORM UNTIL\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. LoopExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  I                  PIC 9(2) VALUE 1.\n       01  RESULT              PIC X(20).\n       PROCEDURE DIVISION.\n           PERFORM UNTIL I > 3\n               MOVE I TO RESULT\n               DISPLAY \"Iteration: \" RESULT\n               ADD 1 TO I\n           END-PERFORM.",
+        "output": "Iteration: 1\nIteration: 2\nIteration: 3",
+        "caption": "PERFORM loop in everyday use"
+      },
+      "gotcha": "PERFORM with a numeric test must modify a variable inside the loop, otherwise the condition never changes.",
+      "related": [
+        "if-conditional"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#PERFORM"
+    },
+    {
+      "id": "add",
+      "name": "ADD",
+      "signature": "ADD source TO destination [ON SIZE ERROR]",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Performs addition on one or more numeric items and stores the result in the receiving field(s).",
+      "returns": "None. The destination receives the sum.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Add two numbers together\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. AddExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  A                  PIC 9(2) VALUE 10.\n       01  B                  PIC 9(2) VALUE 15.\n       01  SUM                PIC 9(3) VALUE 0.\n       PROCEDURE DIVISION.\n           ADD A TO B GIVING SUM.\n           DISPLAY \"Sum: \" SUM.",
+        "output": "Sum: 25",
+        "caption": "ADD in everyday use"
+      },
+      "gotcha": "ADD with GIVING stores only the result; without GIVING it adds to the TO field in place.",
+      "related": [
+        "subtract",
+        "multiply"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#ADD"
+    },
+    {
+      "id": "subtract",
+      "name": "SUBTRACT",
+      "signature": "SUBTRACT source FROM destination [ON SIZE ERROR]",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Performs subtraction by removing the value of one or more numeric items from the receiving field.",
+      "returns": "None. The destination receives the difference.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Subtract one number from another\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. SubtractExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  TOTAL              PIC 9(3) VALUE 50.\n       01  DEDUCT             PIC 9(2) VALUE 12.\n       PROCEDURE DIVISION.\n           SUBTRACT DEDUCT FROM TOTAL.\n           DISPLAY \"Remaining: \" TOTAL.",
+        "output": "Remaining: 38",
+        "caption": "SUBTRACT in everyday use"
+      },
+      "gotcha": "SUBTRACT source FROM destination means destination minus source; the order matters for the result.",
+      "related": [
+        "add",
+        "multiply"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#SUBTRACT"
+    },
+    {
+      "id": "multiply",
+      "name": "MULTIPLY",
+      "signature": "MULTIPLY source BY destination [ON SIZE ERROR]",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Performs multiplication and stores the product in the destination field.",
+      "returns": "None. The destination receives the product.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Multiply two numbers\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. MultiplyExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  FACTOR-1           PIC 9(2) VALUE 6.\n       01  FACTOR-2           PIC 9(2) VALUE 7.\n       PROCEDURE DIVISION.\n           MULTIPLY FACTOR-1 BY FACTOR-2.\n           DISPLAY \"Product: \" FACTOR-2.",
+        "output": "Product: 42",
+        "caption": "MULTIPLY in everyday use"
+      },
+      "gotcha": "MULTIPLY factor BY destination modifies destination in place; copy first if you need both values unchanged.",
+      "related": [
+        "add",
+        "divide"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#MULTIPLY"
+    },
+    {
+      "id": "divide",
+      "name": "DIVIDE",
+      "signature": "DIVIDE source BY destination [INTEGER RESULT]",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Divides one numeric item by another and stores the quotient in the destination.",
+      "returns": "None. The destination receives the quotient.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Divide two numbers\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. DivideExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  NUMERATOR          PIC 9(2) VALUE 84.\n       01  DENOMINATOR        PIC 9(2) VALUE 7.\n       01  QUOTIENT           PIC 9(2) VALUE ZEROS.\n       PROCEDURE DIVISION.\n           DIVIDE NUMERATOR BY DENOMINATOR GIVING QUOTIENT.\n           DISPLAY \"Quotient: \" QUOTIENT.",
+        "output": "Quotient: 12",
+        "caption": "DIVIDE in everyday use"
+      },
+      "gotcha": "DIVIDE by zero triggers ON SIZE ERROR or a runtime error; always validate the divisor first.",
+      "related": [
+        "add",
+        "multiply"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#DIVIDE"
+    },
+    {
+      "id": "move-alphanumeric",
+      "name": "MOVE alphanumeric",
+      "signature": "MOVE alphanumeric-literal TO data-name",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Assigns a literal character string to a data item defined with alphanumeric picture clauses.",
+      "returns": "None. The target receives the literal string.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Assign a literal string\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. LiteralExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  MESSAGE            PIC X(30) VALUE \"Welcome to COBOL\".\n       PROCEDURE DIVISION.\n           DISPLAY MESSAGE.",
+        "output": "Welcome to COBOL",
+        "caption": "Literal string assignment in everyday use"
+      },
+      "gotcha": "Alphanumeric literals without quotes are identifiers; use quotation marks for literal text.",
+      "related": [],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#MOVE"
+    },
+    {
+      "id": "initialize",
+      "name": "INITIALIZE",
+      "signature": "INITIALIZE data-name [REPLACING data-name BY data-name]",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Sets data items to their default values: zeros for numerics, spaces for alphanumerics, and low-values for group items.",
+      "returns": "None. The target receives its default value.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Reset variables to default values\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. InitExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  COUNTER            PIC 9(4) VALUE 1234.\n       01  NAME               PIC X(20) VALUE \"Ada\".\n       PROCEDURE DIVISION.\n           DISPLAY \"Before: \" COUNTER \" \" NAME.\n           INITIALIZE COUNTER NAME.\n           DISPLAY \"After: \" COUNTER \" |NAME|\".",
+        "output": "Before: 1234 Ada\nAfter: 0000 |NAME|",
+        "caption": "INITIALIZE in everyday use"
+      },
+      "gotcha": "INITIALIZE replaces all subordinate fields within a group; use REPLACING for selective reset.",
+      "related": [
+        "move"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#INITIALIZE"
+    },
+    {
+      "id": "goback",
+      "name": "GOBACK",
+      "signature": "GOBACK",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Transfers control back to the calling program or returns from a subroutine with an optional return code.",
+      "returns": "None. Returns control to the caller.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Return from a program\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ReturnExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  RETURN-CODE        PIC 9(2) VALUE 0.\n       PROCEDURE DIVISION.\n           DISPLAY \"Running program\".\n           GOBACK.\n       END PROGRAM ReturnExample.",
+        "output": "Running program",
+        "caption": "GOBACK in everyday use"
+      },
+      "gotcha": "GOBACK is the modern replacement for STOP RUN; use EXIT PROGRAM to return from a subroutine.",
+      "related": [
+        "stop-run"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#GOBACK"
+    },
+    {
+      "id": "stop-run",
+      "name": "STOP RUN",
+      "signature": "STOP RUN",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Terminates a COBOL program and returns control to the operating system or calling program.",
+      "returns": "None. The program terminates.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> End program execution\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. EndExample.\n       PROCEDURE DIVISION.\n           DISPLAY \"This is the final message\".\n           STOP RUN.",
+        "output": "This is the final message",
+        "caption": "STOP RUN in everyday use"
+      },
+      "gotcha": "STOP RUN ends the program immediately; GOBACK allows return codes for inter-program communication.",
+      "related": [
+        "goback"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#STOP-RUN"
+    },
+    {
+      "id": "compute",
+      "name": "COMPUTE",
+      "signature": "COMPUTE destination = expression",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Calculates a mathematical expression and stores the result, supporting complex arithmetic with proper rounding.",
+      "returns": "None. The destination receives the computed result.",
+      "example": {
+        "lang": "cobol",
+        "code": "*> Calculate a formula\n       IDENTIFICATION DIVISION.\n       PROGRAM-ID. ComputeExample.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01  A                  PIC 9(2) VALUE 10.\n       01  B                  PIC 9(2) VALUE 5.\n       01  RESULT             PIC 9(3)V99 VALUE ZEROS.\n       PROCEDURE DIVISION.\n           COMPUTE RESULT = (A * B) + 100 / 4.\n           DISPLAY \"Result: \" RESULT.",
+        "output": "Result: 112.50",
+        "caption": "COMPUTE for arithmetic expressions"
+      },
+      "gotcha": "COMPUTE rounds to the destination's decimal places; use ROUNDED for explicit rounding control.",
+      "related": [
+        "add",
+        "multiply",
+        "divide"
+      ],
+      "docUrl": "https://gnucobol.sourceforge.io/doc/gnucobol.html#COMPUTE"
+    }
+  ]
+}

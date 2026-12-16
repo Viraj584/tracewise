@@ -1,0 +1,616 @@
+{
+  "langId": "matlab",
+  "langName": "MATLAB",
+  "shikiLang": "matlab",
+  "officialDocsName": "MATLAB Documentation",
+  "officialDocsUrl": "https://www.mathworks.com/help/matlab/referencelist.html",
+  "beginnerNote": "Paste any example into the MATLAB Command Window or save it in a .m script and click Run. Ending a line with a semicolon (;) hides automatic output. Arrays are 1-based, and % starts a comment.",
+  "walkthrough": {
+    "title": "Average cleaned sensor readings",
+    "subtitle": "Split a comma-separated line of readings, trim padding, convert text to numbers, skip missing entries, and print the rounded mean.",
+    "code": "% Start with one line of comma-separated sensor readings.\nraw = \" 21.4 , 22.8 , bad , 23.0 \";\n% Split at commas and remove spaces around each piece.\nparts = strtrim(split(raw, \",\"));\n% Convert text to numbers; \"bad\" becomes NaN.\nnums = str2double(parts);\n% Compute the average while skipping NaN values, then round to one decimal place.\navg = round(mean(nums, \"omitnan\"), 1);\n% Print the formatted mean followed by a newline.\nfprintf(\"Mean temp: %.1f C\\n\", avg);",
+    "output": "Mean temp: 22.4 C",
+    "fnIds": [
+      "split",
+      "strtrim",
+      "str2double",
+      "mean",
+      "round",
+      "fprintf"
+    ]
+  },
+  "functions": [
+    {
+      "id": "disp",
+      "name": "disp",
+      "signature": "disp(X)",
+      "module": "MATLAB",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Displays the value of a variable or text string in the Command Window without printing the variable name.",
+      "params": [
+        {
+          "name": "X",
+          "type": "any",
+          "description": "The number, array, or string whose value you want to show."
+        }
+      ],
+      "returns": "Nothing (writes the value directly to the Command Window).",
+      "example": {
+        "lang": "matlab",
+        "code": "% Store a short status message in a string variable.\nstatus = \"Sensor ready\";\n% Print only the value, without showing \"status =\".\ndisp(status);",
+        "output": "Sensor ready",
+        "caption": "disp keeps console output clean compared to omitting a semicolon."
+      },
+      "gotcha": "disp accepts only one argument; join pieces into one string first or use fprintf for mixed values.",
+      "related": [
+        "fprintf",
+        "join"
+      ],
+      "keywords": [
+        "print",
+        "display",
+        "console",
+        "output"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/disp.html"
+    },
+    {
+      "id": "fprintf",
+      "name": "fprintf",
+      "signature": "fprintf(formatSpec, A1, ..., An)",
+      "module": "MATLAB",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Formats text and numbers using placeholders such as %s, %d, and %.2f and prints the result to the screen or a file.",
+      "params": [
+        {
+          "name": "formatSpec",
+          "type": "string | char",
+          "description": "Format template containing literal text and conversion specifiers like %d or %.2f."
+        },
+        {
+          "name": "A1, ..., An",
+          "type": "any",
+          "optional": true,
+          "description": "Values substituted into the placeholders in order."
+        }
+      ],
+      "returns": "Nothing when printing to the screen, or the number of bytes written when assigned to a variable.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Store a trial number and an elapsed time in seconds.\ntrial = 3;\nelapsed = 1.456;\n% Format both values on one line and end with a newline (\\n).\nfprintf(\"Trial %d: %.2f s\\n\", trial, elapsed);",
+        "output": "Trial 3: 1.46 s",
+        "caption": "Add \\n at the end of formatSpec so the next output starts on a fresh line."
+      },
+      "gotcha": "Unlike disp, fprintf does not add a newline automatically, so forgetting \\n leaves the next prompt on the same line.",
+      "related": [
+        "disp",
+        "round"
+      ],
+      "keywords": [
+        "format",
+        "printf",
+        "decimal",
+        "print"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/fprintf.html"
+    },
+    {
+      "id": "strtrim",
+      "name": "strtrim",
+      "signature": "newStr = strtrim(str)",
+      "module": "MATLAB",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes leading and trailing whitespace characters such as spaces and tabs from a string or string array.",
+      "params": [
+        {
+          "name": "str",
+          "type": "string | char",
+          "description": "The text or array of strings to clean at both ends."
+        }
+      ],
+      "returns": "A string or character vector with edge whitespace removed while keeping interior spaces intact.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Hold a label with extra spaces around both ends.\nraw = \"  bay 4  \";\n% Trim the edges and wrap in brackets to show the clean text.\nfprintf(\"[%s]\\n\", strtrim(raw));",
+        "output": "[bay 4]",
+        "caption": "strtrim removes outer spaces without touching spaces inside the text."
+      },
+      "related": [
+        "split",
+        "join",
+        "str2double"
+      ],
+      "keywords": [
+        "trim",
+        "strip",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/strtrim.html"
+    },
+    {
+      "id": "split",
+      "name": "split",
+      "signature": "newStr = split(str, delimiter)",
+      "module": "MATLAB",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Divides a string wherever a chosen delimiter appears and returns the pieces as a string array.",
+      "params": [
+        {
+          "name": "str",
+          "type": "string | char",
+          "description": "The input text to break apart."
+        },
+        {
+          "name": "delimiter",
+          "type": "string | char",
+          "optional": true,
+          "description": "Separator text such as \",\"; defaults to whitespace when omitted."
+        }
+      ],
+      "returns": "A column string array containing each separated piece.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Break a comma-separated list into individual color names.\nparts = split(\"red,green,blue\", \",\");\n% Print the total count and the second item (1-based indexing).\nfprintf(\"%d items: %s\\n\", numel(parts), parts(2));",
+        "output": "3 items: green",
+        "caption": "MATLAB indexes the split result starting at 1."
+      },
+      "gotcha": "Passing a legacy single-quoted char vector returns a cell array of character vectors instead of a string array.",
+      "related": [
+        "join",
+        "strtrim"
+      ],
+      "keywords": [
+        "tokenize",
+        "csv",
+        "delimiter",
+        "parse"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/split.html"
+    },
+    {
+      "id": "join",
+      "name": "join",
+      "signature": "newStr = join(str, delimiter)",
+      "module": "MATLAB",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Combines the elements of a string array into one string with a separator inserted between neighboring items.",
+      "params": [
+        {
+          "name": "str",
+          "type": "string[]",
+          "description": "Array of strings to concatenate together."
+        },
+        {
+          "name": "delimiter",
+          "type": "string | char",
+          "optional": true,
+          "description": "Text placed between each item; defaults to a single space."
+        }
+      ],
+      "returns": "A string array with the joined dimension collapsed into single combined strings.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Create a row array of three shelf labels.\ntags = [\"A1\", \"B2\", \"C3\"];\n% Join the labels with a hyphen surrounded by spaces.\ndisp(join(tags, \" - \"));",
+        "output": "A1 - B2 - C3",
+        "caption": "join reverses split by gluing array elements back into one string."
+      },
+      "related": [
+        "split",
+        "disp",
+        "strtrim"
+      ],
+      "keywords": [
+        "concat",
+        "combine",
+        "glue",
+        "separator"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/join.html"
+    },
+    {
+      "id": "str2double",
+      "name": "str2double",
+      "signature": "X = str2double(str)",
+      "module": "MATLAB",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts numeric text into double-precision floating-point numbers and turns unparseable entries into NaN.",
+      "params": [
+        {
+          "name": "str",
+          "type": "string | char | cell",
+          "description": "A string or array of strings representing numbers."
+        }
+      ],
+      "returns": "A double array of the same shape, with NaN wherever an entry cannot be parsed as a number.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Convert an array containing two valid numbers and one bad entry.\nvals = str2double([\"12.5\", \"oops\", \"7.5\"]);\n% Show both parsed numbers and verify that the second entry is NaN (1).\nfprintf(\"%.1f %d %.1f\\n\", vals(1), isnan(vals(2)), vals(3));",
+        "output": "12.5 1 7.5",
+        "caption": "Invalid strings become NaN instead of crashing the script."
+      },
+      "gotcha": "Prefer str2double over str2num; str2num runs eval under the hood and can execute arbitrary code inside untrusted text.",
+      "related": [
+        "strtrim",
+        "mean"
+      ],
+      "keywords": [
+        "parse",
+        "convert",
+        "number",
+        "double",
+        "nan"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/str2double.html"
+    },
+    {
+      "id": "linspace",
+      "name": "linspace",
+      "signature": "y = linspace(x1, x2, n)",
+      "module": "MATLAB",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Creates a row vector of evenly spaced points between a start value and an end value, including both endpoints.",
+      "params": [
+        {
+          "name": "x1",
+          "type": "double",
+          "description": "Starting value of the sequence."
+        },
+        {
+          "name": "x2",
+          "type": "double",
+          "description": "Ending value of the sequence (always included)."
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "optional": true,
+          "description": "Exact number of points to generate; defaults to 100."
+        }
+      ],
+      "returns": "A 1-by-n row vector of evenly spaced floating-point numbers.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Generate 5 evenly spaced points from 0 to 10 inclusive.\nt = linspace(0, 10, 5);\n% Print all five points on one line.\nfprintf(\"%.1f %.1f %.1f %.1f %.1f\\n\", t);",
+        "output": "0.0 2.5 5.0 7.5 10.0",
+        "caption": "linspace guarantees the exact point count and endpoint value."
+      },
+      "gotcha": "When exact count matters, prefer linspace(a, b, n) over colon steps like a:step:b, where floating-point rounding can drop the last point.",
+      "related": [
+        "zeros",
+        "size"
+      ],
+      "keywords": [
+        "range",
+        "grid",
+        "vector",
+        "samples"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/linspace.html"
+    },
+    {
+      "id": "zeros",
+      "name": "zeros",
+      "signature": "X = zeros(sz1, ..., szN)",
+      "module": "MATLAB",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Creates an array filled with zeros of the requested dimensions, commonly used to preallocate arrays before a loop.",
+      "params": [
+        {
+          "name": "sz1, ..., szN",
+          "type": "integer",
+          "description": "Length along each dimension, such as rows and columns."
+        }
+      ],
+      "returns": "A double array of the specified size with every element initialized to 0.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Preallocate a 2-by-3 matrix filled with zeros.\ngrid = zeros(2, 3);\n% Update row 1, column 2, then print the first row.\ngrid(1, 2) = 5;\nfprintf(\"%d %d %d\\n\", grid(1, :));",
+        "output": "0 5 0",
+        "caption": "Preallocating with zeros avoids slow array resizing inside loops."
+      },
+      "gotcha": "Calling zeros(4) creates a 4-by-4 square matrix, not a 4-element vector; use zeros(1, 4) or zeros(4, 1) for a vector.",
+      "related": [
+        "size",
+        "reshape",
+        "linspace"
+      ],
+      "keywords": [
+        "allocate",
+        "preallocate",
+        "matrix",
+        "init"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/zeros.html"
+    },
+    {
+      "id": "size",
+      "name": "size",
+      "signature": "[rows, cols] = size(A)",
+      "module": "MATLAB",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the lengths of an array along every dimension so you can inspect matrix rows and columns safely.",
+      "params": [
+        {
+          "name": "A",
+          "type": "array",
+          "description": "Any MATLAB vector, matrix, or higher-dimensional array."
+        },
+        {
+          "name": "dim",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional single dimension index (1 for rows, 2 for columns)."
+        }
+      ],
+      "returns": "A row vector of dimension lengths, or separate scalar outputs when unpacked as [rows, cols].",
+      "example": {
+        "lang": "matlab",
+        "code": "% Define a matrix with 2 rows and 3 columns.\nM = [1 2 3; 4 5 6];\n% Unpack the row and column counts into separate variables.\n[rows, cols] = size(M);\nfprintf(\"%d rows x %d cols\\n\", rows, cols);",
+        "output": "2 rows x 3 cols",
+        "caption": "Unpacking [rows, cols] makes dimension checks easy to read."
+      },
+      "related": [
+        "zeros",
+        "reshape"
+      ],
+      "keywords": [
+        "shape",
+        "dimensions",
+        "rows",
+        "columns"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/size.html"
+    },
+    {
+      "id": "reshape",
+      "name": "reshape",
+      "signature": "B = reshape(A, sz1, ..., szN)",
+      "module": "MATLAB",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Rearranges the elements of an array into new dimensions without changing the data, filling down each column first.",
+      "params": [
+        {
+          "name": "A",
+          "type": "array",
+          "description": "Source array whose total element count must match the target shape."
+        },
+        {
+          "name": "sz1, ..., szN",
+          "type": "integer | []",
+          "description": "Target dimension sizes; one dimension may be [] to infer automatically."
+        }
+      ],
+      "returns": "An array with the requested shape containing the same elements in column-major order.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Create the numbers 1 through 6 and reshape them into 2 rows by 3 columns.\nv = 1:6;\nM = reshape(v, 2, 3);\n% Because MATLAB fills columns first, row 1 holds 1, 3, and 5.\nfprintf(\"%d %d %d\\n\", M(1, :));",
+        "output": "1 3 5",
+        "caption": "reshape fills down column 1, then column 2, then column 3."
+      },
+      "gotcha": "MATLAB stores matrices in column-major order; if you expect row-by-row filling like NumPy, transpose after reshaping.",
+      "related": [
+        "size",
+        "zeros"
+      ],
+      "keywords": [
+        "shape",
+        "matrix",
+        "column-major",
+        "dimensions"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/reshape.html"
+    },
+    {
+      "id": "sum",
+      "name": "sum",
+      "signature": "S = sum(A, dim)",
+      "module": "MATLAB",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds the elements of a vector, or adds along a chosen dimension of a matrix such as columns or rows.",
+      "params": [
+        {
+          "name": "A",
+          "type": "numeric | logical",
+          "description": "Vector or matrix of values to add together."
+        },
+        {
+          "name": "dim",
+          "type": "integer | \"all\"",
+          "optional": true,
+          "description": "Dimension to sum along (1 for columns, 2 for rows, or \"all\" for the grand total)."
+        }
+      ],
+      "returns": "The summed scalar or reduced array along the chosen dimension.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Store two rounds of scores across three players.\nscores = [10 20 30; 5 15 25];\n% Sum down dimension 1 to get each column's total.\ncolTotals = sum(scores, 1);\nfprintf(\"%d %d %d\\n\", colTotals);",
+        "output": "15 35 55",
+        "caption": "sum(A, 1) totals each column; sum(A, 2) totals each row."
+      },
+      "gotcha": "On a 2-D matrix, sum(A) sums each column rather than the whole matrix; pass \"all\" when you want a single grand total.",
+      "related": [
+        "mean",
+        "round"
+      ],
+      "keywords": [
+        "total",
+        "add",
+        "aggregate",
+        "reduce"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/sum.html"
+    },
+    {
+      "id": "mean",
+      "name": "mean",
+      "signature": "M = mean(A, dim, nanflag)",
+      "module": "MATLAB",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Computes the arithmetic average of array elements, with an option to ignore missing NaN entries.",
+      "params": [
+        {
+          "name": "A",
+          "type": "numeric",
+          "description": "Vector or matrix of measurements to average."
+        },
+        {
+          "name": "nanflag",
+          "type": "\"includenan\" | \"omitnan\"",
+          "optional": true,
+          "description": "Pass \"omitnan\" to ignore NaN values instead of propagating NaN."
+        }
+      ],
+      "returns": "The mean value as a scalar or reduced array.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Include one missing NaN reading alongside valid values.\nreadings = [10, NaN, 20, 30];\n% Skip the NaN entry so the average reflects the three valid points.\navg = mean(readings, \"omitnan\");\nfprintf(\"%.1f\\n\", avg);",
+        "output": "20.0",
+        "caption": "Passing \"omitnan\" prevents a single missing reading from turning the mean into NaN."
+      },
+      "gotcha": "By default, even one NaN in the input makes mean(A) return NaN unless you pass \"omitnan\".",
+      "related": [
+        "sum",
+        "round",
+        "str2double"
+      ],
+      "keywords": [
+        "average",
+        "statistics",
+        "omitnan",
+        "nan"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/mean.html"
+    },
+    {
+      "id": "round",
+      "name": "round",
+      "signature": "Y = round(X, N)",
+      "module": "MATLAB",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds each number in an array to the nearest integer or to a chosen number of decimal places.",
+      "params": [
+        {
+          "name": "X",
+          "type": "numeric",
+          "description": "Scalar or array of numbers to round."
+        },
+        {
+          "name": "N",
+          "type": "integer",
+          "optional": true,
+          "description": "Decimal places to keep (0 for integers; negative values round to tens, hundreds, etc.)."
+        }
+      ],
+      "returns": "A numeric array of the same size with rounded values.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Start with a value that has five digits after the decimal point.\nx = 3.14159;\n% Round once to the nearest whole number and once to two decimal places.\nfprintf(\"%d and %.2f\\n\", round(x), round(x, 2));",
+        "output": "3 and 3.14",
+        "caption": "The optional second argument controls how many decimal digits to keep."
+      },
+      "related": [
+        "mean",
+        "fprintf"
+      ],
+      "keywords": [
+        "decimal",
+        "precision",
+        "integer",
+        "math"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/round.html"
+    },
+    {
+      "id": "find",
+      "name": "find",
+      "signature": "k = find(X, n)",
+      "module": "MATLAB",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Returns the 1-based indices of nonzero elements or positions where a logical condition evaluates to true.",
+      "params": [
+        {
+          "name": "X",
+          "type": "logical | numeric",
+          "description": "Logical mask or numeric array whose nonzero entries you want to locate."
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "optional": true,
+          "description": "Optional maximum number of matching indices to return."
+        }
+      ],
+      "returns": "A vector of 1-based linear indices (or [row, col] vectors when two outputs are requested).",
+      "example": {
+        "lang": "matlab",
+        "code": "% Store five temperature readings in Celsius.\ntemps = [18 32 25 41 29];\n% Find the 1-based positions of readings above 30 degrees.\nhot = find(temps > 30);\nfprintf(\"%d %d\\n\", hot);",
+        "output": "2 4",
+        "caption": "find locates positions; use logical indexing like temps(temps > 30) when you only need values."
+      },
+      "gotcha": "When you only want to filter or replace matching elements, logical indexing A(A > 30) is faster and cleaner than calling find.",
+      "related": [
+        "size",
+        "sum"
+      ],
+      "keywords": [
+        "filter",
+        "index",
+        "mask",
+        "search",
+        "where"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/find.html"
+    },
+    {
+      "id": "fileread",
+      "name": "fileread",
+      "signature": "text = fileread(filename)",
+      "module": "MATLAB",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads the entire contents of a plain text file into memory as a single character vector without manually opening or closing handles.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string | char",
+          "description": "Path to the text file to read."
+        }
+      ],
+      "returns": "A character vector containing every character in the file, including line breaks.",
+      "example": {
+        "lang": "matlab",
+        "code": "% Write one status line to a temporary text file.\nwritelines(\"status=ok\", \"note.txt\");\n% Read the whole file back and trim the trailing newline.\ntext = fileread(\"note.txt\");\ndisp(strtrim(text));",
+        "output": "status=ok",
+        "caption": "fileread handles opening and closing the file automatically."
+      },
+      "gotcha": "fileread returns a legacy char vector rather than a string scalar; wrap it in string(...) if you want string array methods.",
+      "related": [
+        "strtrim",
+        "split",
+        "disp"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "text",
+        "io"
+      ],
+      "docUrl": "https://www.mathworks.com/help/matlab/ref/fileread.html"
+    }
+  ]
+}

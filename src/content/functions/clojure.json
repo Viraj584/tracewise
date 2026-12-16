@@ -1,0 +1,298 @@
+{
+  "langId": "clojure",
+  "langName": "Clojure",
+  "shikiLang": "clojure",
+  "officialDocsName": "ClojureDocs",
+  "officialDocsUrl": "https://clojuredocs.org/clojure.core",
+  "beginnerNote": "Clojure calls are lists in parentheses: the first item is the function and the rest are its arguments. Comments start with two semicolons, and values are immutable by default.",
+  "walkthrough": {
+    "title": "Print a greeting and build a vector",
+    "subtitle": "Say hello to the console, then add items to a vector one item at a time.",
+    "code": ";; Start by saying hello to the console.\n(println \"Hello, Clojure\")\n;; Build a vector of numbers, one item at a time.\n(conj [1 2] 3)",
+    "output": "Hello, Clojure\n[1 2 3]",
+    "fnIds": [
+      "print",
+      "conj"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "(println text)",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints a line of text to the console and moves to a new line.",
+      "returns": "Nothing useful; println prints to the console and returns nil.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Greet the reader with a line of text.\n(println \"Hello, Clojure\")\n;; println writes the message and starts a new line.",
+        "output": "Hello, Clojure",
+        "caption": "A first program that prints to the console."
+      },
+      "related": [],
+      "docUrl": "https://clojuredocs.org/clojure.core/println"
+    },
+    {
+      "id": "str",
+      "name": "str",
+      "signature": "(str & parts)",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Turns every argument into text and glues them together into one string.",
+      "returns": "One string made by joining the string form of every argument.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Join a first name and last name with a space between them.\n(println (str \"Ada\" \" \" \"Lovelace\"))\n;; str converts each argument to text and concatenates them.",
+        "output": "Ada Lovelace",
+        "caption": "Combining two names into a full name."
+      },
+      "related": [],
+      "docUrl": "https://clojuredocs.org/clojure.core/str"
+    },
+    {
+      "id": "conj",
+      "name": "conj",
+      "signature": "(conj coll item)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds an item to a collection, placing it at the end of a vector.",
+      "returns": "A new collection containing the added item.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Add one more number to the back of a vector.\n(conj [1 2 3] 4)\n;; conj puts the new item at the end of a vector.",
+        "output": "[1 2 3 4]",
+        "caption": "Growing a vector by one item."
+      },
+      "related": [
+        "assoc"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/conj"
+    },
+    {
+      "id": "assoc",
+      "name": "assoc",
+      "signature": "(assoc map key value)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns a map with a key added or replaced with a new value.",
+      "returns": "A new map with the key set to the given value.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Give the map a new key and value.\n(assoc {:name \"Ada\"} :age 36)\n;; assoc returns a map with the key added or replaced.",
+        "output": "{:name \"Ada\", :age 36}",
+        "caption": "Adding a field to a map."
+      },
+      "related": [
+        "conj"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/assoc"
+    },
+    {
+      "id": "inc",
+      "name": "inc",
+      "signature": "(inc number)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds one to a number, stepping it up by exactly one.",
+      "returns": "The number increased by one.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Step the score up by one.\n(inc 41)\n;; inc adds one to its number argument.",
+        "output": "42",
+        "caption": "Increasing a number by one."
+      },
+      "related": [
+        "dec"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/inc"
+    },
+    {
+      "id": "dec",
+      "name": "dec",
+      "signature": "(dec number)",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Subtracts one from a number, stepping it down by exactly one.",
+      "returns": "The number decreased by one.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Count one down from ten.\n(dec 10)\n;; dec subtracts one from its number argument.",
+        "output": "9",
+        "caption": "Decreasing a number by one."
+      },
+      "related": [
+        "inc"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/dec"
+    },
+    {
+      "id": "if",
+      "name": "if",
+      "signature": "(if test then else?)",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Chooses between two branches based on whether the test is true.",
+      "returns": "The value of the chosen branch.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Pick a word based on whether the numbers match.\n(println (if (= 2 2) \"match\" \"no match\"))\n;; if returns the first branch when the test is true.",
+        "output": "match",
+        "caption": "Choosing between two words with if."
+      },
+      "related": [
+        "when"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/if"
+    },
+    {
+      "id": "when",
+      "name": "when",
+      "signature": "(when test body...)",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Runs the body when the test is true, and does nothing otherwise.",
+      "returns": "The value of the last body expression, or nil when the test is false.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Announce the score only when it is positive.\n(when (pos? 5) (println \"above zero\"))\n;; when runs its body if the test is true and returns nil otherwise.",
+        "output": "above zero",
+        "caption": "Printing only when a condition holds."
+      },
+      "related": [
+        "if"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/when"
+    },
+    {
+      "id": "loop-recur",
+      "name": "loop / recur",
+      "signature": "(loop [bindings] body...)",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Repeats a block of code by jumping back to the loop with recur.",
+      "returns": "The value of the final loop iteration.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Count down from three, printing each number.\n(loop [n 3]\n  (when (pos? n)\n    (println n)\n    (recur (dec n))))\n;; loop and recur repeat the block until the test fails.",
+        "output": "3\n2\n1",
+        "caption": "Counting down with loop and recur."
+      },
+      "related": [
+        "dec",
+        "when"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/loop"
+    },
+    {
+      "id": "type",
+      "name": "type",
+      "signature": "(type object)",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reports the Java class of a value so you can inspect its type.",
+      "returns": "The class of the value.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Ask what kind of value a piece of text is.\n(type \"soup\")\n;; type reports the Java class of the value.",
+        "output": "java.lang.String",
+        "caption": "Inspecting the type of a string."
+      },
+      "related": [],
+      "docUrl": "https://clojuredocs.org/clojure.core/type"
+    },
+    {
+      "id": "nil-test",
+      "name": "nil?",
+      "signature": "(nil? value)",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Answers whether a value is nil, Clojure's missing value.",
+      "returns": "true when the value is nil, otherwise false.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Check whether the value is missing.\n(nil? nil)\n;; nil? answers true only for nil.",
+        "output": "true",
+        "caption": "Testing for a missing value."
+      },
+      "related": [],
+      "docUrl": "https://clojuredocs.org/clojure.core/nil%3F"
+    },
+    {
+      "id": "first",
+      "name": "first",
+      "signature": "(first coll)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the first item of a collection.",
+      "returns": "The leading item, or nil when the collection is empty.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Take the first fruit from the basket.\n(first [:apple :banana :cherry])\n;; first yields the leading item of a collection.",
+        "output": ":apple",
+        "caption": "Reading the first item of a vector."
+      },
+      "related": [
+        "rest"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/first"
+    },
+    {
+      "id": "rest",
+      "name": "rest",
+      "signature": "(rest coll)",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the items of a collection after the first one.",
+      "returns": "A sequence of the remaining items.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Keep everything except the first fruit.\n(rest [:apple :banana :cherry])\n;; rest returns the items after the first one.",
+        "output": "(:banana :cherry)",
+        "caption": "Reading everything but the first item."
+      },
+      "related": [
+        "first"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/rest"
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "signature": "(map f coll)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every item and collects the results.",
+      "returns": "A lazy sequence of the results.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Double every number in the list.\n(map #(* % 2) [1 2 3])\n;; map applies the function to each item and collects the results.",
+        "output": "(2 4 6)",
+        "caption": "Transforming every number in a list."
+      },
+      "related": [
+        "filter"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/map"
+    },
+    {
+      "id": "filter",
+      "name": "filter",
+      "signature": "(filter pred coll)",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps only the items for which a predicate returns true.",
+      "returns": "A lazy sequence of the matching items.",
+      "example": {
+        "lang": "clojure",
+        "code": ";; Keep only the even numbers.\n(filter even? [1 2 3 4 5])\n;; filter keeps items for which the predicate returns true.",
+        "output": "(2 4)",
+        "caption": "Selecting the even numbers from a list."
+      },
+      "related": [
+        "map"
+      ],
+      "docUrl": "https://clojuredocs.org/clojure.core/filter"
+    }
+  ]
+}

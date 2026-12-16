@@ -1,0 +1,454 @@
+{
+  "langId": "webassembly",
+  "langName": "WebAssembly",
+  "shikiLang": "wasm",
+  "officialDocsName": "WebAssembly Core Specification Instructions",
+  "officialDocsUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html",
+  "beginnerNote": "Save text examples as demo.wat, then assemble them with wat2wasm demo.wat -o demo.wasm. WebAssembly uses a typed value stack, so each instruction consumes operands and pushes a result in a fixed order.",
+  "walkthrough": {
+    "title": "Add two WebAssembly numbers",
+    "subtitle": "Read two named function parameters and add them on the typed value stack.",
+    "code": "(module\n  ;; Explanation: This exported function accepts two 32 bit integers.\n  (func (export \"add\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: Read both locals and add the values on the stack.\n    (i32.add (local.get $left) (local.get $right))))",
+    "output": "42",
+    "fnIds": [
+      "i32-const",
+      "local-get",
+      "i32-add"
+    ]
+  },
+  "functions": [
+    {
+      "id": "i32-const",
+      "name": "i32.const",
+      "signature": "i32.const value",
+      "module": "Numeric Instructions",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Pushes a fixed signed 32 bit integer onto the WebAssembly value stack for later instructions.",
+      "returns": "The supplied integer as an i32 value on the stack.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The function returns the constant five.\n  (func (export \"answer\") (result i32)\n    ;; Explanation: i32.const pushes five onto the typed stack.\n    (i32.const 5)))",
+        "output": "5"
+      },
+      "gotcha": "Use i32.const for whole numbers and i64.const when a value needs the wider integer type.",
+      "related": [
+        "i32-add",
+        "i32-mul"
+      ],
+      "keywords": [
+        "constant",
+        "literal",
+        "integer",
+        "stack"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "local-get",
+      "name": "local.get",
+      "signature": "local.get local_index",
+      "module": "Variable Instructions",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Reads a function parameter or local variable and pushes its current typed value.",
+      "returns": "The value currently stored in the selected local.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host passes seven through the named parameter.\n  (func (export \"answer\") (param $value i32) (result i32)\n    ;; Explanation: local.get reads the parameter without changing it.\n    (local.get $value)))",
+        "output": "7"
+      },
+      "gotcha": "A local.get of an uninitialized non-defaultable local is invalid and rejected during validation.",
+      "related": [
+        "local-set",
+        "local-tee"
+      ],
+      "keywords": [
+        "local",
+        "read",
+        "variable",
+        "parameter"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "local-set",
+      "name": "local.set",
+      "signature": "local.set local_index",
+      "module": "Variable Instructions",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Stores the value on top of the stack in a local variable and removes that value.",
+      "returns": "No value; the consumed stack value becomes the new local value.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The function receives seven and doubles it.\n  (func (export \"answer\") (param $value i32) (result i32)\n    (local $doubled i32)\n    ;; Explanation: Compute the doubled value before storing it.\n    (local.set $doubled\n      (i32.mul (local.get $value) (i32.const 2)))\n    ;; Explanation: Read the saved local to return it.\n    (local.get $doubled)))",
+        "output": "14"
+      },
+      "gotcha": "Unlike local.tee, local.set consumes the value and leaves nothing on the stack.",
+      "related": [
+        "local-get",
+        "local-tee"
+      ],
+      "keywords": [
+        "local",
+        "write",
+        "assign",
+        "variable"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "local-tee",
+      "name": "local.tee",
+      "signature": "local.tee local_index",
+      "module": "Variable Instructions",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Stores the top stack value in a local while leaving that same value available to the caller.",
+      "returns": "The value on the stack, unchanged in addition to the local assignment.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The function creates and returns a fixed value.\n  (func (export \"answer\") (result i32)\n    (local $value i32)\n    ;; Explanation: local.tee saves twelve and also leaves twelve on the stack.\n    (local.tee $value (i32.const 12))))",
+        "output": "12"
+      },
+      "gotcha": "The operand order places the value before the destination local in folded WAT syntax.",
+      "related": [
+        "local-get",
+        "local-set"
+      ],
+      "keywords": [
+        "local",
+        "write",
+        "assign",
+        "stack"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-add",
+      "name": "i32.add",
+      "signature": "i32.add",
+      "module": "Numeric Instructions",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Adds the two top 32 bit integer values and pushes their sum onto the stack.",
+      "returns": "The wrapped 32 bit sum of the two input values.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies three and four to the function.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: i32.add consumes both values and pushes their sum.\n    (i32.add (local.get $left) (local.get $right))))",
+        "output": "7"
+      },
+      "gotcha": "Integer arithmetic wraps at the 32 bit boundary rather than growing to a larger type.",
+      "related": [
+        "i32-sub",
+        "i32-const"
+      ],
+      "keywords": [
+        "add",
+        "sum",
+        "integer",
+        "arithmetic"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-sub",
+      "name": "i32.sub",
+      "signature": "i32.sub",
+      "module": "Numeric Instructions",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Subtracts the second top 32 bit integer from the first and pushes the difference.",
+      "returns": "The wrapped 32 bit difference of the two input values.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies four and seven to the function.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: The first value is reduced by the second value.\n    (i32.sub (local.get $left) (local.get $right))))",
+        "output": "-3"
+      },
+      "gotcha": "The first stack operand is the minuend and the second operand is the subtrahend.",
+      "related": [
+        "i32-add",
+        "i32-mul"
+      ],
+      "keywords": [
+        "subtract",
+        "difference",
+        "integer",
+        "arithmetic"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-mul",
+      "name": "i32.mul",
+      "signature": "i32.mul",
+      "module": "Numeric Instructions",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Multiplies the two top 32 bit integer values and pushes the product onto the stack.",
+      "returns": "The wrapped 32 bit product of the two input values.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies six and seven to the function.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: i32.mul consumes both operands and pushes their product.\n    (i32.mul (local.get $left) (local.get $right))))",
+        "output": "42"
+      },
+      "gotcha": "The product uses i32 arithmetic and wraps if it is outside the signed 32 bit range.",
+      "related": [
+        "i32-div-s",
+        "i32-add"
+      ],
+      "keywords": [
+        "multiply",
+        "product",
+        "integer",
+        "arithmetic"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-div-s",
+      "name": "i32.div_s",
+      "signature": "i32.div_s",
+      "module": "Numeric Instructions",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Divides two signed 32 bit integers and truncates the result toward zero.",
+      "returns": "The signed integer quotient of the two input values.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies negative seven and positive three.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: Signed division truncates the fraction toward zero.\n    (i32.div_s (local.get $left) (local.get $right))))",
+        "output": "-2"
+      },
+      "gotcha": "Division by zero traps the WebAssembly instance and signed overflow is also trapped.",
+      "related": [
+        "i32-mul",
+        "i32-eq"
+      ],
+      "keywords": [
+        "divide",
+        "quotient",
+        "signed",
+        "integer"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-eq",
+      "name": "i32.eq",
+      "signature": "i32.eq",
+      "module": "Comparison Instructions",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Compares two 32 bit integers for equality and pushes one when they match.",
+      "returns": "The i32 value one for equality or zero for inequality.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies two equal values to the function.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: Equality returns one when both operands match.\n    (i32.eq (local.get $left) (local.get $right))))",
+        "output": "1"
+      },
+      "gotcha": "The comparison result is an i32 number one or zero, not a separate boolean type.",
+      "related": [
+        "i32-lt-s",
+        "br-if"
+      ],
+      "keywords": [
+        "equal",
+        "compare",
+        "boolean",
+        "test"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-lt-s",
+      "name": "i32.lt_s",
+      "signature": "i32.lt_s",
+      "module": "Comparison Instructions",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Checks whether the first signed 32 bit integer is smaller than the second one.",
+      "returns": "The i32 value one when the first operand is smaller or zero otherwise.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies two and seven to the function.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: The signed comparison sees that two is smaller than seven.\n    (i32.lt_s (local.get $left) (local.get $right))))",
+        "output": "1"
+      },
+      "gotcha": "Use i32.lt_u instead when the values should be compared as unsigned integers.",
+      "related": [
+        "i32-eq",
+        "br-if"
+      ],
+      "keywords": [
+        "less",
+        "compare",
+        "signed",
+        "test"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "i32-and",
+      "name": "i32.and",
+      "signature": "i32.and",
+      "module": "Bitwise Instructions",
+      "category": "numbers",
+      "level": "intermediate",
+      "summary": "Applies a bitwise AND to two 32 bit integers and pushes the resulting bit pattern.",
+      "returns": "The i32 value containing the shared set bits of both operands.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies twelve and ten to the function.\n  (func (export \"answer\") (param $left i32) (param $right i32) (result i32)\n    ;; Explanation: The shared bits of twelve and ten produce eight.\n    (i32.and (local.get $left) (local.get $right))))",
+        "output": "8"
+      },
+      "gotcha": "This works on every bit at once and is different from multiplying by one or zero.",
+      "related": [
+        "i32-add",
+        "i32-eq"
+      ],
+      "keywords": [
+        "bitwise",
+        "and",
+        "mask",
+        "bits"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "block",
+      "name": "block",
+      "signature": "block block_type",
+      "module": "Control Instructions",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Creates a structured region that can be exited early with a branch to its label.",
+      "returns": "The values required by the block result type when the block finishes.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The block has one i32 result and a named exit label.\n  (func (export \"answer\") (result i32)\n    (block $result (result i32)\n      ;; Explanation: The branch leaves this block with seven on the stack.\n      (br $result (i32.const 7))\n      ;; Explanation: This fallback is unreachable after the branch.\n      (i32.const 0))))",
+        "output": "7"
+      },
+      "gotcha": "A branch to a block exits that block, while a branch to a loop returns to its start.",
+      "related": [
+        "loop",
+        "br-if"
+      ],
+      "keywords": [
+        "block",
+        "scope",
+        "branch",
+        "structured"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "loop",
+      "name": "loop",
+      "signature": "loop block_type",
+      "module": "Control Instructions",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Creates a structured region that can branch back to its beginning to repeat work.",
+      "returns": "The values required by the loop result type when the loop finishes.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The locals hold the counter and the running total.\n  (func (export \"answer\") (result i32)\n    (local $counter i32) (local $total i32)\n    (loop $again\n      ;; Explanation: Add the counter and advance it for the next turn.\n      (local.set $total (i32.add (local.get $total) (local.get $counter)))\n      (local.set $counter (i32.add (local.get $counter) (i32.const 1)))\n      ;; Explanation: Repeat while the counter remains below four.\n      (br_if $again (i32.lt_s (local.get $counter) (i32.const 4))))\n    ;; Explanation: The completed total is returned to the host.\n    (local.get $total)))",
+        "output": "10"
+      },
+      "gotcha": "A branch to a loop label jumps backward to the loop start rather than leaving it.",
+      "related": [
+        "block",
+        "br-if"
+      ],
+      "keywords": [
+        "loop",
+        "repeat",
+        "iteration",
+        "branch"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "br-if",
+      "name": "br_if",
+      "signature": "br_if label",
+      "module": "Control Instructions",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Branches to a nearby label only when the condition on top of the stack is nonzero.",
+      "returns": "No value; the condition is consumed and control may change to the label.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The host supplies a positive value to the function.\n  (func (export \"answer\") (param $value i32) (result i32)\n    (block $done\n      ;; Explanation: Leave the block when the value is zero or negative.\n      (br_if $done (i32.le_s (local.get $value) (i32.const 0)))\n      ;; Explanation: A positive value returns one immediately.\n      (return (i32.const 1)))\n    ;; Explanation: A value that is not positive reaches this result.\n    (i32.const 0)))",
+        "output": "1"
+      },
+      "gotcha": "The condition is the top stack value and a zero condition means the branch is skipped.",
+      "related": [
+        "block",
+        "loop",
+        "i32-lt-s"
+      ],
+      "keywords": [
+        "branch",
+        "condition",
+        "conditional",
+        "label"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "call",
+      "name": "call",
+      "signature": "call function_index",
+      "module": "Control Instructions",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Invokes another WebAssembly function with the values required by its declared signature.",
+      "returns": "The result values declared by the called function.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The private helper doubles the value it receives.\n  (func $double (param $value i32) (result i32)\n    (i32.mul (local.get $value) (i32.const 2)))\n  ;; Explanation: The exported function calls the helper with twenty one.\n  (func (export \"answer\") (result i32)\n    (call $double (i32.const 21))))",
+        "output": "42"
+      },
+      "gotcha": "The stack values passed to call must exactly match the called function parameter types.",
+      "related": [
+        "local-get",
+        "i32-const"
+      ],
+      "keywords": [
+        "call",
+        "function",
+        "invoke",
+        "helper"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    },
+    {
+      "id": "memory-load",
+      "name": "i32.load",
+      "signature": "i32.load memory_address",
+      "module": "Memory Instructions",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Reads four little endian bytes from linear memory and pushes them as an i32 value.",
+      "returns": "The i32 value assembled from the four bytes at the memory address.",
+      "example": {
+        "lang": "wasm",
+        "code": "(module\n  ;; Explanation: The module owns one page of linear memory.\n  (memory (export \"memory\") 1)\n  ;; Explanation: Store the bytes for forty two at address sixteen.\n  (data (i32.const 16) \"\\2a\\00\\00\\00\")\n  ;; Explanation: Load the four bytes and return the resulting number.\n  (func (export \"answer\") (result i32)\n    (i32.load (i32.const 16))))",
+        "output": "42"
+      },
+      "gotcha": "A load outside the current memory size traps instead of reading an adjacent host address.",
+      "related": [
+        "i32-const",
+        "i32-add"
+      ],
+      "keywords": [
+        "memory",
+        "load",
+        "read",
+        "bytes"
+      ],
+      "docUrl": "https://webassembly.github.io/spec/core/syntax/instructions.html"
+    }
+  ]
+}

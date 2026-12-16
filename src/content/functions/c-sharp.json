@@ -1,0 +1,636 @@
+{
+  "langId": "c-sharp",
+  "langName": "C#",
+  "shikiLang": "csharp",
+  "officialDocsName": "Microsoft Learn .NET API Reference",
+  "officialDocsUrl": "https://learn.microsoft.com/en-us/dotnet/api/",
+  "beginnerNote": "C# functions often come from .NET classes. Read a signature from left to right: the type before the name is the return type, and values in parentheses are inputs.",
+  "walkthrough": {
+    "title": "Read, clean, and format a user message",
+    "subtitle": "Combine console input, string cleanup, and formatted output in one small program.",
+    "code": "// Ask the person for their favorite topic.\nConsole.Write(\"What do you like to learn? \");\n// Read one line of keyboard input.\nstring topic = Console.ReadLine() ?? \"\";\n// Remove spaces from both ends of the answer.\nstring cleanTopic = topic.Trim();\n// Use a format string to build the final message.\nstring message = $\"Welcome to the {cleanTopic} lesson!\";\n// Display the personalized message.\nConsole.WriteLine(message);",
+    "output": "What do you like to learn? Welcome to the C# lesson!",
+    "fnIds": [
+      "console-readline",
+      "string-trim",
+      "console-writeline"
+    ]
+  },
+  "functions": [
+    {
+      "id": "console-writeline",
+      "name": "Console.WriteLine",
+      "signature": "Console.WriteLine(string? value)",
+      "module": "System.Console",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes text to standard output and then starts a new line, which makes it the usual way to display program results.",
+      "params": [
+        {
+          "name": "value",
+          "type": "string?",
+          "description": "The text to display; null is treated as an empty line."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a greeting value.\nstring greeting = \"Hello, Tracewise!\";\n// Add a name for the person being greeted.\nstring name = \"Ada\";\n// Combine both pieces into one message.\nstring message = $\"{greeting} {name}\";\n// Display the completed message.\nConsole.WriteLine(message);",
+        "output": "Hello, Tracewise! Ada",
+        "caption": "Console.WriteLine in everyday use"
+      },
+      "gotcha": "WriteLine adds a newline; use Console.Write when you need the next output on the same line.",
+      "related": [
+        "console-readline"
+      ],
+      "keywords": [
+        "output",
+        "print",
+        "console"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.console.writeline?view=net-8.0"
+    },
+    {
+      "id": "console-readline",
+      "name": "Console.ReadLine",
+      "signature": "Console.ReadLine()",
+      "module": "System.Console",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Reads one line from standard input so a program can respond to text typed by the user.",
+      "params": [],
+      "returns": "string?",
+      "example": {
+        "lang": "csharp",
+        "code": "// Ask the user to type a city name.\nConsole.Write(\"City: \");\n// Read the typed line from standard input.\nstring? city = Console.ReadLine();\n// Convert a possible missing value into an empty string.\nstring safeCity = city ?? \"\";\n// Show what the program received.\nConsole.WriteLine($\"Welcome to {safeCity}!\");",
+        "output": "City: Welcome to Lisbon!",
+        "caption": "Console.ReadLine in everyday use"
+      },
+      "gotcha": "At the end of input, ReadLine can return null, so nullable or a fallback value is often useful.",
+      "related": [
+        "console-writeline"
+      ],
+      "keywords": [
+        "input",
+        "read",
+        "keyboard"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.console.readline?view=net-8.0"
+    },
+    {
+      "id": "string-length",
+      "name": "String.Length",
+      "signature": "string.Length",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the number of UTF-16 code units in a string and is useful for quick size checks.",
+      "params": [],
+      "returns": "int",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a short sentence.\nstring sentence = \"C# rocks\";\n// Store the sentence length in a readable variable.\nint length = sentence.Length;\n// Display the measured length.\nConsole.WriteLine(length);",
+        "output": "7",
+        "caption": "String.Length in everyday use"
+      },
+      "gotcha": "Length counts UTF-16 code units, not always visible characters, so emoji and some symbols can count as two.",
+      "related": [
+        "string-trim"
+      ],
+      "keywords": [
+        "length",
+        "characters",
+        "size"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.length?view=net-8.0"
+    },
+    {
+      "id": "string-trim",
+      "name": "String.Trim",
+      "signature": "string.Trim()",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from the beginning and end of a string without changing letters inside it.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create text with unwanted spaces around it.\nstring messy = \"  hello  \";\n// Remove whitespace from both ends.\nstring clean = messy.Trim();\n// Display the cleaned text with visible separators.\nConsole.WriteLine($\"[{clean}]\");",
+        "output": "[hello]",
+        "caption": "String.Trim in everyday use"
+      },
+      "gotcha": "Trim removes only edge whitespace; spaces between words remain until you explicitly replace or split them.",
+      "related": [
+        "string-replace"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.trim?view=net-8.0"
+    },
+    {
+      "id": "string-split",
+      "name": "String.Split",
+      "signature": "string.Split(char separator)",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into an array of parts using a chosen separator such as a comma or space.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "char",
+          "description": "The character on which the text should be split."
+        }
+      ],
+      "returns": "string[]",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a comma-separated list of colors.\nstring list = \"red,green,blue\";\n// Split the list at every comma.\nstring[] colors = list.Split(',');\n// Count the resulting parts.\nConsole.WriteLine(colors.Length);",
+        "output": "3",
+        "caption": "String.Split in everyday use"
+      },
+      "gotcha": "A trailing separator can produce an empty final element, so inspect the result when inputs may be imperfect.",
+      "related": [
+        "string-join"
+      ],
+      "keywords": [
+        "split",
+        "array",
+        "separator"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.split?view=net-8.0"
+    },
+    {
+      "id": "string-join",
+      "name": "String.Join",
+      "signature": "String.Join(string separator, IEnumerable<string?> values)",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Combines many strings into one text value, placing a separator such as a comma between each item.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "string",
+          "description": "The text placed between values."
+        },
+        {
+          "name": "values",
+          "type": "IEnumerable<string?>",
+          "description": "The strings to combine."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create three words to combine.\nstring[] words = { \"learn\", \"build\", \"ship\" };\n// Join the words with a comma and a space.\nstring sentence = string.Join(\", \", words);\n// Display the combined text.\nConsole.WriteLine(sentence);",
+        "output": "learn, build, ship",
+        "caption": "String.Join in everyday use"
+      },
+      "gotcha": "A null string in the collection is treated as empty by this overload, so the result may contain an empty slot.",
+      "related": [
+        "string-split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "separator"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.join?view=net-8.0"
+    },
+    {
+      "id": "string-replace",
+      "name": "String.Replace",
+      "signature": "string.Replace(string oldValue, string newValue)",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Creates a new string by replacing every occurrence of one exact piece of text with another.",
+      "params": [
+        {
+          "name": "oldValue",
+          "type": "string",
+          "description": "The exact text to find."
+        },
+        {
+          "name": "newValue",
+          "type": "string",
+          "description": "The text used as the replacement."
+        }
+      ],
+      "returns": "string",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a sentence containing the old word.\nstring sentence = \"I like cats.\";\n// Replace every matching word with a new one.\nstring updated = sentence.Replace(\"cats\", \"dogs\");\n// Display the changed sentence.\nConsole.WriteLine(updated);",
+        "output": "I like dogs.",
+        "caption": "String.Replace in everyday use"
+      },
+      "gotcha": "Replacement is literal and case-sensitive; it does not interpret patterns unless you use a regular expression.",
+      "related": [
+        "string-trim"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "edit"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.replace?view=net-8.0"
+    },
+    {
+      "id": "string-contains",
+      "name": "String.Contains",
+      "signature": "string.Contains(string value)",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Checks whether a string contains another string and returns a true or false Boolean answer.",
+      "params": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The text to search for."
+        }
+      ],
+      "returns": "bool",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a searchable sentence.\nstring sentence = \"Welcome to C#\";\n// Ask whether a word occurs in the sentence.\nbool found = sentence.Contains(\"C#\");\n// Display the Boolean result.\nConsole.WriteLine(found);",
+        "output": "True",
+        "caption": "String.Contains in everyday use"
+      },
+      "gotcha": "The comparison is normally case-sensitive; use the overload that accepts StringComparison when needed.",
+      "related": [
+        "string-split"
+      ],
+      "keywords": [
+        "contains",
+        "search",
+        "boolean"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.contains?view=net-8.0"
+    },
+    {
+      "id": "string-tolower",
+      "name": "String.ToLower",
+      "signature": "string.ToLower()",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Converts a string to lowercase using the current culture, which is handy for consistent comparisons.",
+      "params": [],
+      "returns": "string",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create text with uppercase letters.\nstring original = \"TRACEWISE\";\n// Convert the text to lowercase.\nstring normalized = original.ToLower();\n// Display the normalized value.\nConsole.WriteLine(normalized);",
+        "output": "tracewise",
+        "caption": "String.ToLower in everyday use"
+      },
+      "gotcha": "This overload depends on the current culture; use ToLowerInvariant for culture-independent text such as identifiers.",
+      "related": [
+        "string-contains"
+      ],
+      "keywords": [
+        "lowercase",
+        "case",
+        "normalize"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.tolower?view=net-8.0"
+    },
+    {
+      "id": "list-add",
+      "name": "List<T>.Add",
+      "signature": "List<T>.Add(T item)",
+      "module": "System.Collections.Generic.List<T>",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds one item to the end of a mutable list and returns no value.",
+      "params": [
+        {
+          "name": "item",
+          "type": "T",
+          "description": "The value to append to the list."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a list that can grow.\nList<string> tasks = new();\n// Add the first task.\ntasks.Add(\"Read docs\");\n// Add a second task.\ntasks.Add(\"Write code\");\n// Display the list count after both additions.\nConsole.WriteLine(tasks.Count);",
+        "output": "2",
+        "caption": "List<T>.Add in everyday use"
+      },
+      "gotcha": "Add throws when a fixed-size array is used, so choose List<T> when the number of items is not known in advance.",
+      "related": [
+        "list-select",
+        "list-where"
+      ],
+      "keywords": [
+        "list",
+        "add",
+        "append"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.add?view=net-8.0"
+    },
+    {
+      "id": "list-select",
+      "name": "Enumerable.Select",
+      "signature": "IEnumerable<TSource>.Select<TSource,TResult>(Func<TSource,TResult> selector)",
+      "module": "System.Linq.Enumerable",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Transforms every item in a sequence into a new value, which is the functional form of a map operation.",
+      "params": [
+        {
+          "name": "selector",
+          "type": "Func<TSource,TResult>",
+          "description": "A function that converts one source item into one result item."
+        }
+      ],
+      "returns": "IEnumerable<TResult>",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a list of prices.\nint[] prices = { 10, 20, 30 };\n// Convert every price into a price with tax.\nvar totals = prices.Select(price => price * 2);\n// Print each transformed value.\nforeach (int total in totals) Console.WriteLine(total);",
+        "output": "20\n40\n60",
+        "caption": "Enumerable.Select in everyday use"
+      },
+      "gotcha": "Select is lazy, so the selector runs as values are enumerated rather than when Select is called.",
+      "related": [
+        "list-where",
+        "list-sum"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "linq"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.select?view=net-8.0"
+    },
+    {
+      "id": "list-where",
+      "name": "Enumerable.Where",
+      "signature": "IEnumerable<TSource>.Where(Func<TSource,bool> predicate)",
+      "module": "System.Linq.Enumerable",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Keeps only the items for which a condition returns true, providing a readable filter operation.",
+      "params": [
+        {
+          "name": "predicate",
+          "type": "Func<TSource,bool>",
+          "description": "A test that returns true for items that should be kept."
+        }
+      ],
+      "returns": "IEnumerable<TSource>",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a mixed list of numbers.\nint[] numbers = { 3, 8, 5, 12 };\n// Keep only numbers greater than five.\nvar large = numbers.Where(number => number > 5);\n// Print each matching number.\nforeach (int number in large) Console.WriteLine(number);",
+        "output": "8\n12",
+        "caption": "Enumerable.Where in everyday use"
+      },
+      "gotcha": "The predicate must return bool; a method that returns a nullable value needs an explicit true or false decision.",
+      "related": [
+        "list-select"
+      ],
+      "keywords": [
+        "filter",
+        "where",
+        "linq"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.where?view=net-8.0"
+    },
+    {
+      "id": "list-orderby",
+      "name": "Enumerable.OrderBy",
+      "signature": "IEnumerable<TSource>.OrderBy<TSource,TKey>(Func<TSource,TKey> keySelector)",
+      "module": "System.Linq.Enumerable",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Creates a sorted sequence using a key extracted from each item.",
+      "params": [
+        {
+          "name": "keySelector",
+          "type": "Func<TSource,TKey>",
+          "description": "A function that chooses the value used for sorting."
+        }
+      ],
+      "returns": "IOrderedEnumerable<TSource>",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create names to sort.\nstring[] names = { \"Zara\", \"Ada\", \"Milo\" };\n// Sort names alphabetically by their text value.\nvar sorted = names.OrderBy(name => name);\n// Print the names in sorted order.\nforeach (string name in sorted) Console.WriteLine(name);",
+        "output": "Ada\nMilo\nZara",
+        "caption": "Enumerable.OrderBy in everyday use"
+      },
+      "gotcha": "OrderBy uses a stable sort; Add a ThenBy clause when several items share the same first sorting key.",
+      "related": [
+        "list-where"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "linq"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.orderby?view=net-8.0"
+    },
+    {
+      "id": "list-sum",
+      "name": "Enumerable.Sum",
+      "signature": "IEnumerable<int>.Sum(selector)",
+      "module": "System.Linq.Enumerable",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Adds numeric values in a sequence, optionally calculating each item before adding it.",
+      "params": [
+        {
+          "name": "selector",
+          "type": "Func<TSource,int>",
+          "description": "A function that produces the number to add for each item."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a list of item prices.\nint[] prices = { 12, 8, 5 };\n// Add every price together.\nint total = prices.Sum();\n// Display the total cost.\nConsole.WriteLine(total);",
+        "output": "25",
+        "caption": "Enumerable.Sum in everyday use"
+      },
+      "gotcha": "Sum can overflow for very large integer totals; decimal and checked arithmetic are safer for money in many cases.",
+      "related": [
+        "list-select"
+      ],
+      "keywords": [
+        "sum",
+        "total",
+        "aggregate"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.sum?view=net-8.0"
+    },
+    {
+      "id": "int-parse",
+      "name": "Int32.Parse",
+      "signature": "int.Parse(string? s)",
+      "module": "System.Int32",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts text such as \"42\" into the integer value 42 for arithmetic and numeric comparisons.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string?",
+          "description": "The text to convert to an integer."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create numeric text from keyboard-style input.\nstring text = \"42\";\n// Convert the text into a whole number.\nint number = int.Parse(text);\n// Add one to prove the value is numeric.\nint result = number + 1;\n// Display the numeric result.\nConsole.WriteLine(result);",
+        "output": "43",
+        "caption": "Int32.Parse in everyday use"
+      },
+      "gotcha": "Parse throws FormatException for text that is not a valid integer and OverflowException when the value is too large.",
+      "related": [
+        "double-parse"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.parse?view=net-8.0"
+    },
+    {
+      "id": "double-parse",
+      "name": "Double.Parse",
+      "signature": "double.Parse(string? s)",
+      "module": "System.Double",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts text into a floating-point number, allowing decimal fractions in the result.",
+      "params": [
+        {
+          "name": "s",
+          "type": "string?",
+          "description": "The text to convert to a double-precision number."
+        }
+      ],
+      "returns": "double",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create decimal text from input.\nstring text = \"3.5\";\n// Convert the text into a floating-point value.\ndouble price = double.Parse(text);\n// Multiply the value by two.\ndouble total = price * 2;\n// Display the calculated amount.\nConsole.WriteLine(total);",
+        "output": "7",
+        "caption": "Double.Parse in everyday use"
+      },
+      "gotcha": "Floating-point values are approximate for some fractions, so avoid them for exact decimal accounting.",
+      "related": [
+        "int-parse"
+      ],
+      "keywords": [
+        "parse",
+        "double",
+        "decimal"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.double.parse?view=net-8.0"
+    },
+    {
+      "id": "math-abs",
+      "name": "Math.Abs",
+      "signature": "Math.Abs(int value)",
+      "module": "System.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number, turning a negative value into its positive magnitude.",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "description": "The number whose distance from zero is needed."
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a negative temperature reading.\nint temperature = -7;\n// Find the value without its negative sign.\nint distance = Math.Abs(temperature);\n// Display the positive magnitude.\nConsole.WriteLine(distance);",
+        "output": "7",
+        "caption": "Math.Abs in everyday use"
+      },
+      "gotcha": "Math.Abs has overloads for several numeric types; an unchecked operation can still overflow for the minimum integer value.",
+      "related": [
+        "math-round"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "math"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.math.abs?view=net-8.0"
+    },
+    {
+      "id": "math-round",
+      "name": "Math.Round",
+      "signature": "Math.Round(double value)",
+      "module": "System.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds a decimal number to the nearest whole number using the standard midpoint rule.",
+      "params": [
+        {
+          "name": "value",
+          "type": "double",
+          "description": "The number to round."
+        }
+      ],
+      "returns": "double",
+      "example": {
+        "lang": "csharp",
+        "code": "// Create a number with a fractional part.\ndouble price = 12.6;\n// Round it to the nearest whole number.\ndouble rounded = Math.Round(price);\n// Display the rounded value.\nConsole.WriteLine(rounded);",
+        "output": "13",
+        "caption": "Math.Round in everyday use"
+      },
+      "gotcha": "Math.Round uses bankers rounding, so exact .5 values can round toward an even integer rather than upward.",
+      "related": [
+        "math-abs"
+      ],
+      "keywords": [
+        "round",
+        "nearest",
+        "math"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.math.round?view=net-8.0"
+    },
+    {
+      "id": "task-delay",
+      "name": "Task.Delay",
+      "signature": "Task.Delay(TimeSpan delay)",
+      "module": "System.Threading.Tasks",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Returns a task that completes after the specified delay, allowing an asynchronous program to pause without blocking a worker thread.",
+      "params": [
+        {
+          "name": "delay",
+          "type": "TimeSpan",
+          "description": "How long the operation should wait."
+        }
+      ],
+      "returns": "Task",
+      "example": {
+        "lang": "csharp",
+        "code": "// Choose a short delay in milliseconds.\nint milliseconds = 50;\n// Start an asynchronous delay.\nawait Task.Delay(milliseconds);\n// Print a message after the delay finishes.\nConsole.WriteLine(\"Done waiting\");",
+        "output": "Done waiting",
+        "caption": "Task.Delay in everyday use"
+      },
+      "gotcha": "Task.Delay pauses asynchronously rather than blocking the thread; call and await it inside an async method.",
+      "related": [
+        "console-writeline"
+      ],
+      "keywords": [
+        "async",
+        "delay",
+        "await"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.delay?view=net-8.0"
+    }
+  ]
+}

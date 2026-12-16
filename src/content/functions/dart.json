@@ -1,0 +1,698 @@
+{
+  "langId": "dart",
+  "langName": "Dart",
+  "shikiLang": "dart",
+  "officialDocsName": "Dart API Reference",
+  "officialDocsUrl": "https://api.dart.dev/",
+  "beginnerNote": "Dart is strongly typed. Most collection operations use method chains, and pub.dev packages add extra features when the core library is not enough.",
+  "walkthrough": {
+    "title": "Count the words in a typed sentence",
+    "subtitle": "Combine standard input, string cleanup, splitting, and collection length.",
+    "code": "// Ask the person for a short phrase.\nprint('Phrase: ');\n// Read one line from standard input.\nfinal answer = stdin.readLineSync() ?? '';\n// Remove whitespace around the complete phrase.\nfinal clean = answer.trim();\n// Split the phrase into individual words.\nfinal words = clean.split(' ');\n// Print the number of words.\nprint('That phrase has ${words.length} words.');",
+    "output": "Phrase: That phrase has 4 words.",
+    "fnIds": [
+      "stdin-read-line-sync",
+      "trim",
+      "split",
+      "list-length"
+    ]
+  },
+  "functions": [
+    {
+      "id": "print",
+      "name": "print",
+      "signature": "void print(Object? object)",
+      "module": "dart:core",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints an object to standard output followed by a newline, making it the usual way to display results.",
+      "params": [
+        {
+          "name": "object",
+          "type": "Object?",
+          "description": "The value or object to display; null is printed as null."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a greeting value.\nfinal greeting = 'Hello, Tracewise!';\n// Add the name of the person being greeted.\nfinal name = 'Ada';\n// Combine the two pieces into one message.\nfinal message = '$greeting $name';\n// Print the completed message.\nprint(message);",
+        "output": "Hello, Tracewise! Ada",
+        "caption": "print in everyday use"
+      },
+      "gotcha": "print always adds a newline; use stdout.write when the next output should remain on the same line.",
+      "related": [
+        "stdin-read-line-sync"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "console"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/print.html"
+    },
+    {
+      "id": "stdin-read-line-sync",
+      "name": "Stdin.readLineSync",
+      "signature": "String? readLineSync({Encoding encoding = systemEncoding})",
+      "module": "dart:io",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Synchronously reads one line from standard input and returns null when no more input is available.",
+      "params": [
+        {
+          "name": "encoding",
+          "type": "Encoding",
+          "description": "The encoding used to decode the input bytes.",
+          "optional": true
+        }
+      ],
+      "returns": "String?",
+      "example": {
+        "lang": "dart",
+        "code": "// Display a question for the person using the program.\nstdout.write('Name: ');\n// Read one line typed by the user.\nfinal name = stdin.readLineSync() ?? '';\n// Remove accidental spaces around the answer.\nfinal clean = name.trim();\n// Greet the person by name.\nprint('Hello, $clean!');",
+        "output": "Name: Hello, Ada!",
+        "caption": "Stdin.readLineSync in everyday use"
+      },
+      "gotcha": "The synchronous call blocks the current isolate until a line arrives, so avoid it in latency-sensitive event handlers.",
+      "related": [
+        "print",
+        "trim"
+      ],
+      "keywords": [
+        "stdin",
+        "read",
+        "input"
+      ],
+      "docUrl": "https://api.dart.dev/dart-io/stdin/readLineSync.html"
+    },
+    {
+      "id": "trim",
+      "name": "String.trim",
+      "signature": "String trim()",
+      "module": "dart:core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with leading and trailing whitespace removed while preserving inner spaces.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "dart",
+        "code": "// Create text with unwanted edge spaces.\nfinal messy = '  hello  ';\n// Remove whitespace from both ends.\nfinal clean = messy.trim();\n// Show brackets to make the cleanup visible.\nprint('[$clean]');",
+        "output": "[hello]",
+        "caption": "String.trim in everyday use"
+      },
+      "gotcha": "trim changes only the outer edges; use replaceAll or another transformation for whitespace inside the string.",
+      "related": [
+        "replace-all",
+        "to-lower-case"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/String/trim.html"
+    },
+    {
+      "id": "to-lower-case",
+      "name": "String.toLowerCase",
+      "signature": "String toLowerCase()",
+      "module": "dart:core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a copy of the string with its letters converted to lowercase.",
+      "params": [],
+      "returns": "String",
+      "example": {
+        "lang": "dart",
+        "code": "// Create mixed-case text.\nfinal original = 'TRACEWISE';\n// Convert the text to lowercase.\nfinal normalized = original.toLowerCase();\n// Display the normalized value.\nprint(normalized);",
+        "output": "tracewise",
+        "caption": "String.toLowerCase in everyday use"
+      },
+      "gotcha": "The operation is Unicode-aware but can change string length in some languages, so avoid fixed-width assumptions.",
+      "related": [
+        "trim"
+      ],
+      "keywords": [
+        "lowercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/String/toLowerCase.html"
+    },
+    {
+      "id": "split",
+      "name": "String.split",
+      "signature": "List<String> split(Pattern pattern, [int limit = 0])",
+      "module": "dart:core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into a list of substrings using a literal string or regular-expression pattern.",
+      "params": [
+        {
+          "name": "pattern",
+          "type": "Pattern",
+          "description": "The delimiter used to split the text."
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "description": "The maximum number of items; zero means no limit.",
+          "optional": true
+        }
+      ],
+      "returns": "List<String>",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a comma-separated list.\nfinal text = 'red,green,blue';\n// Split the text at every comma.\nfinal colors = text.split(',');\n// Count the resulting pieces.\nprint(colors.length);",
+        "output": "3",
+        "caption": "String.split in everyday use"
+      },
+      "gotcha": "A trailing delimiter can create an empty final element, and a regular-expression pattern has different matching rules.",
+      "related": [
+        "join"
+      ],
+      "keywords": [
+        "split",
+        "list",
+        "separator"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/String/split.html"
+    },
+    {
+      "id": "join",
+      "name": "List.join",
+      "signature": "String join([String separator = \"\"])",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Combines list elements into one string with an optional separator between each value.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "String",
+          "description": "The text placed between values.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "dart",
+        "code": "// Create three words to combine.\nfinal words = ['learn', 'build', 'ship'];\n// Join the words with a comma and a space.\nfinal text = words.join(', ');\n// Display the combined text.\nprint(text);",
+        "output": "learn, build, ship",
+        "caption": "List.join in everyday use"
+      },
+      "gotcha": "A null element is converted to the string null, unlike many other languages that use an empty value.",
+      "related": [
+        "split"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "list"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/List/join.html"
+    },
+    {
+      "id": "replace-all",
+      "name": "String.replaceAll",
+      "signature": "String replaceAll(Pattern from, String replace)",
+      "module": "dart:core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a new string after replacing every occurrence of a literal substring or regular-expression match.",
+      "params": [
+        {
+          "name": "from",
+          "type": "Pattern",
+          "description": "The text or pattern to find."
+        },
+        {
+          "name": "replace",
+          "type": "String",
+          "description": "The replacement text."
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a sentence containing the old word.\nfinal sentence = 'I like cats.';\n// Replace every matching word with a new one.\nfinal updated = sentence.replaceAll('cats', 'dogs');\n// Display the changed sentence.\nprint(updated);",
+        "output": "I like dogs.",
+        "caption": "String.replaceAll in everyday use"
+      },
+      "gotcha": "Replacement text is literal, so dollar signs and backslashes are not treated as regular-expression substitutions.",
+      "related": [
+        "trim"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "string"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/String/replaceAll.html"
+    },
+    {
+      "id": "string-length",
+      "name": "String.length",
+      "signature": "int get length",
+      "module": "dart:core",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns the number of UTF-16 code units in a Dart string for a quick size check.",
+      "params": [],
+      "returns": "int",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a short sentence.\nfinal sentence = 'Dart rocks';\n// Store the number of code units.\nfinal length = sentence.length;\n// Display the measured length.\nprint(length);",
+        "output": "10",
+        "caption": "String.length in everyday use"
+      },
+      "gotcha": "Length counts UTF-16 code units, so some emoji and symbols can count as two rather than one visible character.",
+      "related": [
+        "list-length"
+      ],
+      "keywords": [
+        "length",
+        "characters",
+        "size"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/String/length.html"
+    },
+    {
+      "id": "list-add",
+      "name": "List.add",
+      "signature": "void add(E value)",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Adds one element to the end of a growable Dart list.",
+      "params": [
+        {
+          "name": "value",
+          "type": "E",
+          "description": "The value to append to the list."
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a list that can grow.\nfinal tasks = <String>['read'];\n// Add a second task to the list.\ntasks.add('write');\n// Display the updated task count.\nprint(tasks.length);",
+        "output": "2",
+        "caption": "List.add in everyday use"
+      },
+      "gotcha": "Calling add on a fixed-length list throws an UnsupportedError, so use the growable list syntax shown here when size may change.",
+      "related": [
+        "list-length",
+        "map"
+      ],
+      "keywords": [
+        "list",
+        "add",
+        "append"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/List/add.html"
+    },
+    {
+      "id": "list-length",
+      "name": "List.length",
+      "signature": "int get length",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Returns the number of elements currently stored in a Dart list.",
+      "params": [],
+      "returns": "int",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a list of three topics.\nfinal topics = ['git', 'bash', 'sql'];\n// Measure how many topics the list holds.\nfinal count = topics.length;\n// Display the measured count.\nprint(count);",
+        "output": "3",
+        "caption": "List.length in everyday use"
+      },
+      "gotcha": "Length describes the current collection size and does not count bytes or the memory used to store the items.",
+      "related": [
+        "list-add",
+        "reduce"
+      ],
+      "keywords": [
+        "length",
+        "count",
+        "size"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/List/length.html"
+    },
+    {
+      "id": "map",
+      "name": "Iterable.map",
+      "signature": "Iterable<T> map<T>(T Function(E) toElement)",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Transforms every element with a callback and returns a lazy iterable of transformed values.",
+      "params": [
+        {
+          "name": "toElement",
+          "type": "T Function(E)",
+          "description": "A function that converts one input element into one output element."
+        }
+      ],
+      "returns": "Iterable<T>",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a list of prices.\nfinal prices = [10, 20, 30];\n// Double every price in the list.\nfinal totals = prices.map((price) => price * 2).toList();\n// Display the transformed values.\nprint(totals);",
+        "output": "[20, 40, 60]",
+        "caption": "Iterable.map in everyday use"
+      },
+      "gotcha": "The mapped iterable is lazy; call toList when you need to compute it repeatedly or work with a concrete list.",
+      "related": [
+        "where",
+        "reduce"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "callback"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/Iterable/map.html"
+    },
+    {
+      "id": "where",
+      "name": "Iterable.where",
+      "signature": "Iterable<T> where(bool Function(E) test)",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns a lazy iterable containing only elements for which the supplied test returns true.",
+      "params": [
+        {
+          "name": "test",
+          "type": "bool Function(E)",
+          "description": "A test that decides whether each element is kept."
+        }
+      ],
+      "returns": "Iterable<T>",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a mixed list of numbers.\nfinal numbers = [3, 8, 5, 12];\n// Keep only values greater than five.\nfinal large = numbers.where((number) => number > 5).toList();\n// Display the matching values.\nprint(large);",
+        "output": "[8, 12]",
+        "caption": "Iterable.where in everyday use"
+      },
+      "gotcha": "where returns an iterable rather than a list, and calling it again re-runs the test because it is lazy.",
+      "related": [
+        "map",
+        "sort"
+      ],
+      "keywords": [
+        "where",
+        "filter",
+        "callback"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/Iterable/where.html"
+    },
+    {
+      "id": "sort",
+      "name": "List.sort",
+      "signature": "void sort([int Function(E, E)? compare])",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Sorts a list in place, using natural ordering unless a custom comparison function is provided.",
+      "params": [
+        {
+          "name": "compare",
+          "type": "int Function(E, E)?",
+          "description": "A comparison function returning negative, zero, or positive.",
+          "optional": true
+        }
+      ],
+      "returns": "void",
+      "example": {
+        "lang": "dart",
+        "code": "// Create values in a random order.\nfinal values = [30, 10, 20];\n// Sort the values from low to high.\nvalues.sort();\n// Display the sorted list.\nprint(values);",
+        "output": "[10, 20, 30]",
+        "caption": "List.sort in everyday use"
+      },
+      "gotcha": "sort changes the original list and can throw if elements cannot be compared; use a custom compare function when needed.",
+      "related": [
+        "where",
+        "map"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "list"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/List/sort.html"
+    },
+    {
+      "id": "reduce",
+      "name": "Iterable.reduce",
+      "signature": "E reduce(E Function(E value, E element) combine)",
+      "module": "dart:core",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all elements into one result by repeatedly updating an accumulator with each item.",
+      "params": [
+        {
+          "name": "combine",
+          "type": "E Function(E value, E element)",
+          "description": "A function that combines the accumulator and next element."
+        }
+      ],
+      "returns": "E",
+      "example": {
+        "lang": "dart",
+        "code": "// Create prices to add together.\nfinal prices = [12, 8, 5];\n// Start at zero and combine every price.\nfinal total = prices.reduce<int>((sum, price) => sum + price);\n// Display the combined total.\nprint(total);",
+        "output": "25",
+        "caption": "Iterable.reduce in everyday use"
+      },
+      "gotcha": "The callback receives the accumulator before the current item, and an empty iterable throws unless another initial value is used.",
+      "related": [
+        "map"
+      ],
+      "keywords": [
+        "reduce",
+        "aggregate",
+        "fold"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/Iterable/reduce.html"
+    },
+    {
+      "id": "int-parse",
+      "name": "int.parse",
+      "signature": "int parse(String source, {int? radix})",
+      "module": "dart:core",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a numeric string into an integer and throws a FormatException for invalid text.",
+      "params": [
+        {
+          "name": "source",
+          "type": "String",
+          "description": "The text to convert to an integer."
+        },
+        {
+          "name": "radix",
+          "type": "int?",
+          "description": "The numeric base used to interpret the text.",
+          "optional": true
+        }
+      ],
+      "returns": "int",
+      "example": {
+        "lang": "dart",
+        "code": "// Create numeric text from user input.\nfinal text = '42';\n// Convert the text into a whole number.\nfinal number = int.parse(text);\n// Add one using integer arithmetic.\nfinal result = number + 1;\n// Display the result.\nprint(result);",
+        "output": "43",
+        "caption": "int.parse in everyday use"
+      },
+      "gotcha": "parse throws for invalid input; use int.tryParse when invalid text should become null instead of an exception.",
+      "related": [
+        "double-parse"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/int/parse.html"
+    },
+    {
+      "id": "double-parse",
+      "name": "double.parse",
+      "signature": "double parse(String source)",
+      "module": "dart:core",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a numeric string into a double-precision floating-point value.",
+      "params": [
+        {
+          "name": "source",
+          "type": "String",
+          "description": "The text to convert to a floating-point number."
+        }
+      ],
+      "returns": "double",
+      "example": {
+        "lang": "dart",
+        "code": "// Create decimal text from user input.\nfinal text = '3.5';\n// Convert the text into a floating-point value.\nfinal price = double.parse(text);\n// Multiply the value by two.\nfinal total = price * 2;\n// Display the calculated amount.\nprint(total);",
+        "output": "7.0",
+        "caption": "double.parse in everyday use"
+      },
+      "gotcha": "parse throws FormatException for invalid text and floating-point arithmetic may be approximate for some decimal fractions.",
+      "related": [
+        "int-parse"
+      ],
+      "keywords": [
+        "parse",
+        "double",
+        "decimal"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/double/parse.html"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "num abs(num n)",
+      "module": "dart:math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number, removing its negative sign.",
+      "params": [
+        {
+          "name": "n",
+          "type": "num",
+          "description": "The number whose distance from zero is needed."
+        }
+      ],
+      "returns": "num",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a negative temperature reading.\nfinal temperature = -7;\n// Find the value without its negative sign.\nfinal distance = temperature.abs();\n// Display the positive magnitude.\nprint(distance);",
+        "output": "7",
+        "caption": "abs in everyday use"
+      },
+      "gotcha": "The result type follows the numeric input type, and integer operations remain integers rather than becoming doubles.",
+      "related": [
+        "double-parse"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "math"
+      ],
+      "docUrl": "https://api.dart.dev/dart-math/abs.html"
+    },
+    {
+      "id": "json-encode",
+      "name": "jsonEncode",
+      "signature": "String jsonEncode(Object? object, {Object? toEncodable})",
+      "module": "dart:core",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Converts Dart maps, lists, and compatible objects into JSON text.",
+      "params": [
+        {
+          "name": "object",
+          "type": "Object?",
+          "description": "The value to represent as JSON."
+        },
+        {
+          "name": "toEncodable",
+          "type": "Object?",
+          "description": "A callback for converting unsupported objects.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "dart",
+        "code": "// Create data to represent in JSON.\nfinal data = {'name': 'Ada', 'active': true};\n// Convert the data into JSON text.\nfinal json = jsonEncode(data);\n// Display the JSON text.\nprint(json);",
+        "output": "{\"name\":\"Ada\",\"active\":true}",
+        "caption": "jsonEncode in everyday use"
+      },
+      "gotcha": "Unsupported values cause a JsonUnsupportedObjectError unless a toEncodable callback is provided.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "json",
+        "encode",
+        "serialize"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/jsonEncode.html"
+    },
+    {
+      "id": "json-decode",
+      "name": "jsonDecode",
+      "signature": "dynamic jsonDecode(String source, {Object? reviver})",
+      "module": "dart:core",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses JSON text into Dart maps, lists, strings, numbers, booleans, and null.",
+      "params": [
+        {
+          "name": "source",
+          "type": "String",
+          "description": "The JSON text to parse."
+        },
+        {
+          "name": "reviver",
+          "type": "Object?",
+          "description": "A callback that can transform decoded values.",
+          "optional": true
+        }
+      ],
+      "returns": "dynamic",
+      "example": {
+        "lang": "dart",
+        "code": "// Create JSON text received from another program.\nfinal json = '{\"name\":\"Ada\",\"age\":36}';\n// Decode the text into a Dart map.\nfinal data = jsonDecode(json) as Map<String, dynamic>;\n// Read one decoded value.\nfinal name = data['name'];\n// Display the decoded value.\nprint(name);",
+        "output": "Ada",
+        "caption": "jsonDecode in everyday use"
+      },
+      "gotcha": "Malformed JSON throws a FormatException, and the dynamic result usually needs a cast before typed properties can be accessed.",
+      "related": [
+        "json-encode"
+      ],
+      "keywords": [
+        "json",
+        "decode",
+        "parse"
+      ],
+      "docUrl": "https://api.dart.dev/dart-core/jsonDecode.html"
+    },
+    {
+      "id": "file-read-as-string-sync",
+      "name": "File.readAsStringSync",
+      "signature": "String readAsStringSync({Encoding encoding = utf8})",
+      "module": "dart:io",
+      "category": "files",
+      "level": "beginner",
+      "summary": "Synchronously reads the entire contents of a file into a string using the requested encoding.",
+      "params": [
+        {
+          "name": "encoding",
+          "type": "Encoding",
+          "description": "The character encoding used to decode the bytes.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "dart",
+        "code": "// Create a small file to read.\nFile('notes.txt').writeAsStringSync('hello');\n// Read the entire file into a string.\nfinal text = File('notes.txt').readAsStringSync();\n// Display the file contents.\nprint(text);",
+        "output": "hello",
+        "caption": "File.readAsStringSync in everyday use"
+      },
+      "gotcha": "The call throws a FileSystemException when the file is missing or unreadable, and it blocks the current isolate while reading.",
+      "related": [
+        "json-decode"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "filesystem"
+      ],
+      "docUrl": "https://api.dart.dev/dart-io/File/readAsStringSync.html"
+    }
+  ]
+}

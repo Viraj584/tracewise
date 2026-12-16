@@ -1,0 +1,678 @@
+{
+  "langId": "elixir",
+  "langName": "Elixir",
+  "shikiLang": "elixir",
+  "officialDocsName": "Elixir Kernel Reference",
+  "officialDocsUrl": "https://hexdocs.pm/elixir/Kernel.html",
+  "beginnerNote": "Elixir is a dynamic language built on the Erlang virtual machine. Module names begin with a capital letter, function calls use dot syntax, and comments start with a hash symbol.",
+  "walkthrough": {
+    "title": "Count words in a typed sentence",
+    "subtitle": "Read a line, clean its edges, split it into words, and count the result.",
+    "code": "# Ask the user to type a sentence.\nanswer = IO.gets(\"Sentence: \")\n# Remove accidental spaces around the complete sentence.\nclean = String.trim(answer)\n# Split the sentence into separate words.\nfound_words = String.split(clean)\n# Count the words and show the result.\nIO.puts(\"That sentence has #{Enum.count(found_words)} words.\")",
+    "output": "Sentence: That sentence has 3 words.",
+    "fnIds": [
+      "gets",
+      "trim",
+      "split",
+      "count"
+    ]
+  },
+  "functions": [
+    {
+      "id": "puts",
+      "name": "IO.puts",
+      "signature": "IO.puts(device \\ :stdio, item) :: :ok",
+      "module": "IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes text to an output device and appends a newline after the displayed value.",
+      "params": [
+        {
+          "name": "device",
+          "type": "IO.device",
+          "description": "The output device; it defaults to standard output.",
+          "optional": true
+        },
+        {
+          "name": "item",
+          "type": "term",
+          "description": "The value to display, usually a string or character list."
+        }
+      ],
+      "returns": ":ok",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create the greeting text to display.\nmessage = \"Hello, Tracewise!\"\n# Write the message and a newline to standard output.\nIO.puts(message)",
+        "output": "Hello, Tracewise!",
+        "caption": "IO.puts in everyday use"
+      },
+      "gotcha": "Use IO.write instead when the next output must remain on the same line instead of receiving a newline.",
+      "related": [
+        "gets"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "newline"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/IO.html#puts/2"
+    },
+    {
+      "id": "gets",
+      "name": "IO.gets",
+      "signature": "IO.gets(device \\ :stdio, prompt \\ \"\") :: String",
+      "module": "IO",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Displays an optional prompt and reads one complete line from standard input.",
+      "params": [
+        {
+          "name": "device",
+          "type": "IO.device",
+          "description": "The input device; it defaults to standard input.",
+          "optional": true
+        },
+        {
+          "name": "prompt",
+          "type": "String",
+          "description": "Text displayed before the user types; it defaults to an empty prompt.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "elixir",
+        "code": "# Show a prompt and read one line from the user.\nname = IO.gets(\"Name: \")\n# Display a greeting that uses the entered name.\nIO.puts(\"Hello, #{name}!\")",
+        "output": "Name: Hello, Ada!",
+        "caption": "IO.gets in everyday use"
+      },
+      "gotcha": "IO.gets includes the trailing newline in its result, so trim it before comparing or splitting the text.",
+      "related": [
+        "puts",
+        "trim"
+      ],
+      "keywords": [
+        "input",
+        "read",
+        "prompt"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/IO.html#gets/2"
+    },
+    {
+      "id": "trim",
+      "name": "String.trim",
+      "signature": "String.trim(string, trim \\ nil) :: String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes whitespace from the beginning and end of a string while keeping its middle unchanged.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The text whose edge whitespace should be removed."
+        },
+        {
+          "name": "trim",
+          "type": "String.t() | nil",
+          "description": "Custom trim characters; nil removes standard whitespace.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create text with unwanted spaces around it.\ntext = \"  hello  \"\n# Remove whitespace from both edges of the text.\nclean = String.trim(text)\n# Show brackets so the cleanup is visible.\nIO.puts(\"[#{clean}]\")",
+        "output": "[hello]",
+        "caption": "String.trim in everyday use"
+      },
+      "gotcha": "String.trim removes only edge whitespace; spaces inside the complete string remain exactly where they were.",
+      "related": [
+        "split",
+        "gets"
+      ],
+      "keywords": [
+        "trim",
+        "whitespace",
+        "clean"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/String.html#trim/2"
+    },
+    {
+      "id": "upcase",
+      "name": "String.upcase",
+      "signature": "String.upcase(string, mode \\ :default) :: String",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Returns a string with its letters converted to uppercase using Unicode-aware text rules.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The text whose letter case should be changed."
+        },
+        {
+          "name": "mode",
+          "type": ":default | :ascii | :ascii | :greek | :turkic",
+          "description": "The casing mode used for special Unicode scripts.",
+          "optional": true
+        }
+      ],
+      "returns": "String",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create text with mixed letter case.\ntext = \"Tracewise\"\n# Convert all letters to uppercase.\nloud = String.upcase(text)\n# Display the converted text.\nIO.puts(loud)",
+        "output": "TRACEWISE",
+        "caption": "String.upcase in everyday use"
+      },
+      "gotcha": "Unicode casing rules can behave differently from simple ASCII conversion for some languages and scripts.",
+      "related": [
+        "trim",
+        "split"
+      ],
+      "keywords": [
+        "uppercase",
+        "case",
+        "string"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/String.html#upcase/2"
+    },
+    {
+      "id": "split",
+      "name": "String.split",
+      "signature": "String.split(string, pattern \\ nil, options \\ []) :: [String.t()]",
+      "module": "String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits a string into a list of pieces at matching separators or whitespace by default.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "The text to split into separate pieces."
+        },
+        {
+          "name": "pattern",
+          "type": "String.t() | Regex.t() | nil",
+          "description": "The separator to match; nil splits on whitespace.",
+          "optional": true
+        },
+        {
+          "name": "options",
+          "type": "keyword",
+          "description": "Options such as trim, trim_all, or parts.",
+          "optional": true
+        }
+      ],
+      "returns": "[String.t()]",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a comma-separated list of colors.\ntext = \"red,green,blue\"\n# Split the text at every comma.\ncolors = String.split(text, \",\")\n# Display the list of separate colors.\nIO.inspect(colors)",
+        "output": "[\"red\", \"green\", \"blue\"]",
+        "caption": "String.split in everyday use"
+      },
+      "gotcha": "A trailing separator produces a final empty string unless the trim or parts option is used.",
+      "related": [
+        "trim",
+        "join",
+        "count"
+      ],
+      "keywords": [
+        "split",
+        "separator",
+        "words"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/String.html#split/3"
+    },
+    {
+      "id": "map",
+      "name": "Enum.map",
+      "signature": "Enum.map(enumerable, fun) :: list",
+      "module": "Enum",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a function to every item in an enumerable and returns a list of transformed values.",
+      "params": [
+        {
+          "name": "enumerable",
+          "type": "Enumerable.t()",
+          "description": "The collection whose items should be transformed."
+        },
+        {
+          "name": "fun",
+          "type": "(term -> term)",
+          "description": "The function applied to each item."
+        }
+      ],
+      "returns": "list",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a list of prices to transform.\nprices = [10, 20, 30]\n# Double every price and collect the results.\ntotals = Enum.map(prices, fn price -> price * 2 end)\n# Display the transformed list.\nIO.inspect(totals)",
+        "output": "[20, 40, 60]",
+        "caption": "Enum.map in everyday use"
+      },
+      "gotcha": "Enum.map always builds a list, even when the input enumerable produces many items that would be better streamed.",
+      "related": [
+        "filter",
+        "reduce",
+        "count"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "collection"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Enum.html#map/2"
+    },
+    {
+      "id": "filter",
+      "name": "Enum.filter",
+      "signature": "Enum.filter(enumerable, fun) :: list",
+      "module": "Enum",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns only the enumerable items for which the supplied function returns a truthy value.",
+      "params": [
+        {
+          "name": "enumerable",
+          "type": "Enumerable.t()",
+          "description": "The collection whose items should be tested."
+        },
+        {
+          "name": "fun",
+          "type": "(term -> term)",
+          "description": "The test that decides whether each item is kept."
+        }
+      ],
+      "returns": "list",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a list containing even and odd numbers.\nnumbers = [3, 8, 5, 12]\n# Keep only values greater than five.\nlarge = Enum.filter(numbers, fn number -> number > 5 end)\n# Display the matching values.\nIO.inspect(large)",
+        "output": "[8, 12]",
+        "caption": "Enum.filter in everyday use"
+      },
+      "gotcha": "Elixir treats every value except false and nil as truthy, so a filter function can accidentally accept zero or an empty string.",
+      "related": [
+        "map",
+        "count",
+        "sort"
+      ],
+      "keywords": [
+        "filter",
+        "select",
+        "predicate"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Enum.html#filter/2"
+    },
+    {
+      "id": "reduce",
+      "name": "Enum.reduce",
+      "signature": "Enum.reduce(enumerable, acc, fun) :: acc",
+      "module": "Enum",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Combines all enumerable items into one final value by repeatedly updating an accumulator.",
+      "params": [
+        {
+          "name": "enumerable",
+          "type": "Enumerable.t()",
+          "description": "The collection whose items should be combined."
+        },
+        {
+          "name": "acc",
+          "type": "term",
+          "description": "The initial accumulator value."
+        },
+        {
+          "name": "fun",
+          "type": "(term, term -> term)",
+          "description": "The function that combines the accumulator and current item."
+        }
+      ],
+      "returns": "term",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a list of numbers to add together.\nnumbers = [12, 8, 5]\n# Combine each number with the running total.\ntotal = Enum.reduce(numbers, 0, fn number, sum -> number + sum end)\n# Display the final combined total.\nIO.inspect(total)",
+        "output": "25",
+        "caption": "Enum.reduce in everyday use"
+      },
+      "gotcha": "The callback receives the accumulator first and the current item second, so their order matters.",
+      "related": [
+        "map",
+        "filter",
+        "count"
+      ],
+      "keywords": [
+        "reduce",
+        "accumulator",
+        "fold"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Enum.html#reduce/3"
+    },
+    {
+      "id": "count",
+      "name": "Enum.count",
+      "signature": "Enum.count(enumerable, fun \\ nil) :: non_neg_integer",
+      "module": "Enum",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Counts the items in an enumerable, optionally counting only items that satisfy a function.",
+      "params": [
+        {
+          "name": "enumerable",
+          "type": "Enumerable.t()",
+          "description": "The collection whose items should be counted."
+        },
+        {
+          "name": "fun",
+          "type": "(term -> term) | nil",
+          "description": "An optional test used to count matching items.",
+          "optional": true
+        }
+      ],
+      "returns": "non_neg_integer",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a list of four study topics.\ntopics = [\"git\", \"bash\", \"sql\", \"haskell\"]\n# Count every topic in the list.\ncount = Enum.count(topics)\n# Display the measured count.\nIO.inspect(count)",
+        "output": "4",
+        "caption": "Enum.count in everyday use"
+      },
+      "gotcha": "Counting a large stream traverses it completely, so consider a streaming approach when the source is unbounded.",
+      "related": [
+        "filter",
+        "map",
+        "split"
+      ],
+      "keywords": [
+        "count",
+        "size",
+        "length"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Enum.html#count/2"
+    },
+    {
+      "id": "sort",
+      "name": "Enum.sort",
+      "signature": "Enum.sort(enumerable, sorter \\ &<=/2) :: list",
+      "module": "Enum",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Returns enumerable items in ascending order using the default or a custom comparison function.",
+      "params": [
+        {
+          "name": "enumerable",
+          "type": "Enumerable.t()",
+          "description": "The collection whose items should be ordered."
+        },
+        {
+          "name": "sorter",
+          "type": "(term, term -> term)",
+          "description": "The comparison used to order items; it defaults to natural ordering.",
+          "optional": true
+        }
+      ],
+      "returns": "list",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create numbers in a mixed order.\nvalues = [30, 10, 20]\n# Sort the numbers from smallest to largest.\nsorted = Enum.sort(values)\n# Display the ordered list.\nIO.inspect(sorted)",
+        "output": "[10, 20, 30]",
+        "caption": "Enum.sort in everyday use"
+      },
+      "gotcha": "Enum.sort loads the full collection into memory, while Enum.sort_by can use a key function for structured values.",
+      "related": [
+        "filter",
+        "map",
+        "join"
+      ],
+      "keywords": [
+        "sort",
+        "order",
+        "ascending"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Enum.html#sort/2"
+    },
+    {
+      "id": "join",
+      "name": "Enum.join",
+      "signature": "Enum.join(enumerable, joiner \\ \"\", fun \\ & &1) :: String.t()",
+      "module": "Enum",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Combines enumerable items into one string with text placed between neighboring values.",
+      "params": [
+        {
+          "name": "enumerable",
+          "type": "Enumerable.t()",
+          "description": "The collection whose items should be joined."
+        },
+        {
+          "name": "joiner",
+          "type": "String.t()",
+          "description": "The text placed between items; it defaults to an empty string.",
+          "optional": true
+        },
+        {
+          "name": "fun",
+          "type": "(term -> String.t())",
+          "description": "The function that converts each item into text.",
+          "optional": true
+        }
+      ],
+      "returns": "String.t()",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create three strings to combine.\nparts = [\"learn\", \"elixir\", \"today\"]\n# Join the strings with a separator between each one.\nmessage = Enum.join(parts, \" | \")\n# Display the joined text.\nIO.puts(message)",
+        "output": "learn | elixir | today",
+        "caption": "Enum.join in everyday use"
+      },
+      "gotcha": "Every item must be converted to a string by the optional function before it can be joined.",
+      "related": [
+        "split",
+        "map",
+        "sort"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "string"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Enum.html#join/3"
+    },
+    {
+      "id": "abs",
+      "name": "abs",
+      "signature": "abs(number) :: number",
+      "module": "Kernel",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Returns the absolute value of a number by removing its negative sign from the result.",
+      "params": [
+        {
+          "name": "number",
+          "type": "number",
+          "description": "The integer or floating-point value whose magnitude is needed."
+        }
+      ],
+      "returns": "number",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a negative temperature reading.\ntemperature = -7\n# Find the value without its negative sign.\ndistance = abs(temperature)\n# Display the positive magnitude.\nIO.inspect(distance)",
+        "output": "7",
+        "caption": "abs in everyday use"
+      },
+      "gotcha": "The result keeps the numeric type of the input, so an integer stays an integer and a float stays a float.",
+      "related": [
+        "parse"
+      ],
+      "keywords": [
+        "absolute",
+        "magnitude",
+        "number"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Kernel.html#abs/1"
+    },
+    {
+      "id": "parse",
+      "name": "Integer.parse",
+      "signature": "Integer.parse(string, base \\ 10) :: {integer, binary} | :error",
+      "module": "Integer",
+      "category": "core",
+      "level": "intermediate",
+      "summary": "Parses the beginning of a string as an integer and returns the number with its unused remainder.",
+      "params": [
+        {
+          "name": "string",
+          "type": "String.t()",
+          "description": "The text that begins with an integer."
+        },
+        {
+          "name": "base",
+          "type": "10..36",
+          "description": "The numeric base used to interpret the text; it defaults to ten.",
+          "optional": true
+        }
+      ],
+      "returns": "{integer, binary} | :error",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create text containing a whole number.\ntext = \"42\"\n# Parse the beginning of the text as an integer.\n{answer, \"\"} = Integer.parse(text)\n# Add one to the parsed number.\nresult = answer + 1\n# Display the calculated result.\nIO.inspect(result)",
+        "output": "43",
+        "caption": "Integer.parse in everyday use"
+      },
+      "gotcha": "The second tuple element is the unparsed remainder, so parse succeeds even when extra text follows the number.",
+      "related": [
+        "abs",
+        "gets"
+      ],
+      "keywords": [
+        "parse",
+        "integer",
+        "convert"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Integer.html#parse/2"
+    },
+    {
+      "id": "map-get",
+      "name": "Map.get",
+      "signature": "Map.get(map, key, default \\ nil) :: term",
+      "module": "Map",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Looks up a key in a map and returns its value or a default when the key is absent.",
+      "params": [
+        {
+          "name": "map",
+          "type": "map",
+          "description": "The map containing the requested key and value."
+        },
+        {
+          "name": "key",
+          "type": "term",
+          "description": "The key to look up in the map."
+        },
+        {
+          "name": "default",
+          "type": "term",
+          "description": "The value returned when the key does not exist; it defaults to nil.",
+          "optional": true
+        }
+      ],
+      "returns": "term",
+      "example": {
+        "lang": "elixir",
+        "code": "# Create a map that stores one answer.\ndata = %{\"answer\" => 42}\n# Look up the answer using its key.\nvalue = Map.get(data, \"answer\")\n# Display the stored value.\nIO.inspect(value)",
+        "output": "42",
+        "caption": "Map.get in everyday use"
+      },
+      "gotcha": "Map.get returns nil for a missing key, which can be confused with a key that deliberately stores nil.",
+      "related": [
+        "parse",
+        "count"
+      ],
+      "keywords": [
+        "map",
+        "lookup",
+        "key"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Map.html#get/3"
+    },
+    {
+      "id": "file-read",
+      "name": "File.read",
+      "signature": "File.read(path, modes \\\\ []) :: {:ok, binary} | {:error, File.posix()}",
+      "module": "File",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads a whole file as binary data and returns a success tuple or a detailed error tuple.",
+      "params": [
+        {
+          "name": "path",
+          "type": "Path.t()",
+          "description": "The path of the file to read."
+        },
+        {
+          "name": "modes",
+          "type": "[:read | :read_all | File.open_mode() | File.open_option()]",
+          "description": "Optional modes and settings for opening the file.",
+          "optional": true
+        }
+      ],
+      "returns": "{:ok, binary} | {:error, File.posix()}",
+      "example": {
+        "lang": "elixir",
+        "code": "# Write a small local file to read.\nFile.write!(\"notes.txt\", \"saved\")\n# Read the entire file into a binary string.\n{:ok, contents} = File.read(\"notes.txt\")\n# Display the file contents.\nIO.puts(contents)",
+        "output": "saved",
+        "caption": "File.read in everyday use"
+      },
+      "gotcha": "File.read returns an error tuple for a missing or unreadable path, while File.read! raises an exception.",
+      "related": [
+        "task-await"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "contents"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/File.html#read/2"
+    },
+    {
+      "id": "task-await",
+      "name": "Task.await",
+      "signature": "Task.await(task, timeout \\\\ 5000) :: term",
+      "module": "Task",
+      "category": "async",
+      "level": "advanced",
+      "summary": "Waits for an asynchronous task to finish and returns the value produced by that task.",
+      "params": [
+        {
+          "name": "task",
+          "type": "Task.t()",
+          "description": "The task started with Task.async or Task.async_stream."
+        },
+        {
+          "name": "timeout",
+          "type": "timeout",
+          "description": "The maximum time to wait; it defaults to five thousand milliseconds."
+        }
+      ],
+      "returns": "term",
+      "example": {
+        "lang": "elixir",
+        "code": "# Start a calculation in a separate task.\ntask = Task.async(fn -> 21 * 2 end)\n# Wait for the task and receive its result.\nresult = Task.await(task)\n# Display the value returned by the task.\nIO.inspect(result)",
+        "output": "42",
+        "caption": "Task.await in everyday use"
+      },
+      "gotcha": "A task that raises exits the caller, and waiting beyond the timeout also exits unless the await is wrapped safely.",
+      "related": [
+        "file-read"
+      ],
+      "keywords": [
+        "async",
+        "task",
+        "await"
+      ],
+      "docUrl": "https://hexdocs.pm/elixir/Task.html#await/2"
+    }
+  ]
+}

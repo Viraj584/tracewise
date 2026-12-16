@@ -1,0 +1,581 @@
+{
+  "langId": "visual-basic",
+  "langName": "Visual Basic",
+  "shikiLang": "vb",
+  "officialDocsName": "Microsoft Learn — Visual Basic Language Reference",
+  "officialDocsUrl": "https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/functions/",
+  "beginnerNote": "Create a console project with dotnet new console -lang VB and place any example inside Sub Main() of Program.vb, with Imports System.IO and Imports System.Linq when using files or LINQ. Keep Option Strict On so Visual Basic catches type mistakes at compile time.",
+  "walkthrough": {
+    "title": "Filter passing test scores",
+    "subtitle": "A raw score line includes stray spaces and one unreadable entry. Split the line, parse valid integers safely, keep scores of 70 or higher, and print a clean summary.",
+    "code": "' Split a comma-separated line of raw score entries.\nDim parts As String() = \" 85 , bad , 62 , 91 \".Split(\",\"c)\n' Create a typed list to collect only valid numbers.\nDim scores As New List(Of Integer)()\nFor Each part In parts\n    Dim value As Integer\n    ' Trim spaces and parse without throwing on bad input.\n    If Integer.TryParse(part.Trim(), value) Then\n        scores.Add(value)\n    End If\nNext\n' Keep only passing scores of 70 or above.\nDim passing = scores.Where(Function(n) n >= 70)\n' Join the passing numbers into one line and print it.\nConsole.WriteLine(\"Passing: \" & String.Join(\", \", passing))",
+    "output": "Passing: 85, 91",
+    "fnIds": [
+      "string-split",
+      "list-add",
+      "string-trim",
+      "integer-tryparse",
+      "enumerable-where",
+      "string-join",
+      "console-writeline"
+    ]
+  },
+  "functions": [
+    {
+      "id": "console-writeline",
+      "name": "Console.WriteLine",
+      "signature": "Console.WriteLine(value As Object)",
+      "module": "System",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes a string or formatted value to standard output and finishes the line with a platform newline.",
+      "params": [
+        {
+          "name": "value",
+          "type": "Object",
+          "optional": true,
+          "description": "Value or interpolated string to print. Omit to print a blank line."
+        }
+      ],
+      "returns": "Nothing (a Sub procedure that writes to standard output).",
+      "example": {
+        "lang": "vb",
+        "code": "' Store a bay label and item count in typed variables.\nDim bay As String = \"North\"\nDim count As Integer = 6\n' Print an interpolated message followed by a newline.\nConsole.WriteLine($\"{bay} bay has {count} crates\")",
+        "output": "North bay has 6 crates"
+      },
+      "related": [
+        "string-join",
+        "cstr"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "console",
+        "stdout",
+        "log"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.console.writeline"
+    },
+    {
+      "id": "string-split",
+      "name": "String.Split",
+      "signature": "text.Split(separator As Char)",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Divides a string into an array of substrings at every occurrence of a separator character or string.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "Char",
+          "description": "Character marking where to split the text (use \"c\" suffix like \",\"c)."
+        }
+      ],
+      "returns": "A String() array containing each separated piece in order.",
+      "example": {
+        "lang": "vb",
+        "code": "' Split a colon-delimited route into individual station names.\nDim stations As String() = \"Dock:Mill:Park\".Split(\":\"c)\n' Print the total number of stations found.\nConsole.WriteLine(stations.Length)\n' Print the second station (arrays are 0-based).\nConsole.WriteLine(stations(1))",
+        "output": "3\nMill"
+      },
+      "gotcha": "Under Option Strict On, pass a Char literal such as \",\"c instead of a String literal \",\" to call the Char overload cleanly.",
+      "related": [
+        "string-join",
+        "string-trim"
+      ],
+      "keywords": [
+        "split",
+        "tokenize",
+        "parse",
+        "csv",
+        "array"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.split"
+    },
+    {
+      "id": "string-trim",
+      "name": "String.Trim",
+      "signature": "text.Trim()",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Removes leading and trailing whitespace characters from a string and returns a fresh cleaned copy.",
+      "returns": "A new String with outer whitespace stripped away.",
+      "example": {
+        "lang": "vb",
+        "code": "' Hold a user-entered code padded with extra spaces.\nDim raw As String = \"  A-14  \"\n' Remove spaces at both ends without altering the middle.\nDim clean As String = raw.Trim()\n' Show brackets around the result to prove the edges are clean.\nConsole.WriteLine($\"[{clean}]\")",
+        "output": "[A-14]"
+      },
+      "related": [
+        "string-split",
+        "string-replace"
+      ],
+      "keywords": [
+        "trim",
+        "strip",
+        "whitespace",
+        "spaces",
+        "clean"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.trim"
+    },
+    {
+      "id": "string-join",
+      "name": "String.Join",
+      "signature": "String.Join(separator As String, values As IEnumerable(Of T))",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Concatenates every item in an array or collection into one string with a chosen separator placed between neighbors.",
+      "params": [
+        {
+          "name": "separator",
+          "type": "String",
+          "description": "Text placed between adjacent elements."
+        },
+        {
+          "name": "values",
+          "type": "IEnumerable(Of T)",
+          "description": "Array or sequence of items to combine."
+        }
+      ],
+      "returns": "A single String containing all elements separated by separator.",
+      "example": {
+        "lang": "vb",
+        "code": "' Store three tag labels in an array.\nDim tags As String() = {\"Ada\", \"Mei\", \"Jo\"}\n' Place \" / \" between neighboring names.\nDim line As String = String.Join(\" / \", tags)\n' Print the combined line.\nConsole.WriteLine(line)",
+        "output": "Ada / Mei / Jo"
+      },
+      "related": [
+        "string-split",
+        "console-writeline"
+      ],
+      "keywords": [
+        "join",
+        "combine",
+        "concat",
+        "csv",
+        "format"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.join"
+    },
+    {
+      "id": "string-replace",
+      "name": "String.Replace",
+      "signature": "text.Replace(oldValue As String, newValue As String)",
+      "module": "System.String",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Creates a new string in which every occurrence of a target substring is replaced with a replacement string.",
+      "params": [
+        {
+          "name": "oldValue",
+          "type": "String",
+          "description": "Substring to search for."
+        },
+        {
+          "name": "newValue",
+          "type": "String",
+          "description": "Replacement text inserted in its place."
+        }
+      ],
+      "returns": "A new String with all matches replaced; the original string stays unchanged.",
+      "example": {
+        "lang": "vb",
+        "code": "' Start with a draft file name containing spaces.\nDim draft As String = \"weekly report 2026\"\n' Replace every space with a hyphen.\nDim slug As String = draft.Replace(\" \", \"-\")\n' Print the updated file name.\nConsole.WriteLine(slug)",
+        "output": "weekly-report-2026"
+      },
+      "gotcha": "Strings are immutable in .NET, so calling draft.Replace(...) without saving the return value has no effect.",
+      "related": [
+        "string-trim",
+        "string-split"
+      ],
+      "keywords": [
+        "replace",
+        "substitute",
+        "edit",
+        "text",
+        "substring"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/functions/string-functions"
+    },
+    {
+      "id": "list-add",
+      "name": "List(Of T).Add",
+      "signature": "list.Add(item As T)",
+      "module": "System.Collections.Generic",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Appends a strongly typed item to the end of a resizable List(Of T) without needing to resize an array manually.",
+      "params": [
+        {
+          "name": "item",
+          "type": "T",
+          "description": "Element to append to the end of the list."
+        }
+      ],
+      "returns": "Nothing (a Sub procedure that grows the list in place).",
+      "example": {
+        "lang": "vb",
+        "code": "' Create an empty resizable list of strings.\nDim queue As New List(Of String)()\n' Append two tasks in order.\nqueue.Add(\"Inspect\")\nqueue.Add(\"Ship\")\n' Print the item count and joined task names.\nConsole.WriteLine($\"{queue.Count}: {String.Join(\" -> \", queue)}\")",
+        "output": "2: Inspect -> Ship"
+      },
+      "related": [
+        "enumerable-where",
+        "enumerable-select",
+        "string-join"
+      ],
+      "keywords": [
+        "list",
+        "append",
+        "push",
+        "collection",
+        "generic"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.add"
+    },
+    {
+      "id": "enumerable-where",
+      "name": "Enumerable.Where",
+      "signature": "source.Where(predicate As Func(Of T, Boolean))",
+      "module": "System.Linq",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Filters a sequence lazily with LINQ, yielding only elements for which the given lambda function returns True.",
+      "params": [
+        {
+          "name": "predicate",
+          "type": "Func(Of T, Boolean)",
+          "description": "Lambda function that returns True for items to keep."
+        }
+      ],
+      "returns": "A deferred IEnumerable(Of T) containing only matching elements.",
+      "example": {
+        "lang": "vb",
+        "code": "' Start with four inventory quantities.\nDim stock As Integer() = {4, 12, 7, 19}\n' Keep only quantities of 10 or greater.\nDim plentiful = stock.Where(Function(n) n >= 10)\n' Join and print the matching quantities.\nConsole.WriteLine(String.Join(\", \", plentiful))",
+        "output": "12, 19"
+      },
+      "gotcha": "Where uses deferred execution: it runs each time you iterate it unless you materialize it with .ToList() or .ToArray().",
+      "related": [
+        "enumerable-select",
+        "list-add"
+      ],
+      "keywords": [
+        "filter",
+        "linq",
+        "where",
+        "query",
+        "sequence"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.where"
+    },
+    {
+      "id": "enumerable-select",
+      "name": "Enumerable.Select",
+      "signature": "source.Select(selector As Func(Of TSource, TResult))",
+      "module": "System.Linq",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Projects every element in a collection into a new value using a LINQ lambda expression without mutating the source.",
+      "params": [
+        {
+          "name": "selector",
+          "type": "Func(Of TSource, TResult)",
+          "description": "Lambda function transforming each input item into its output value."
+        }
+      ],
+      "returns": "A deferred IEnumerable(Of TResult) holding the transformed items.",
+      "example": {
+        "lang": "vb",
+        "code": "' Store three unit prices.\nDim prices As Integer() = {5, 8, 12}\n' Double each price using a LINQ lambda.\nDim doubled = prices.Select(Function(p) p * 2)\n' Print the transformed values on one line.\nConsole.WriteLine(String.Join(\", \", doubled))",
+        "output": "10, 16, 24"
+      },
+      "related": [
+        "enumerable-where",
+        "list-add"
+      ],
+      "keywords": [
+        "map",
+        "select",
+        "linq",
+        "transform",
+        "project"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.select"
+    },
+    {
+      "id": "dictionary-trygetvalue",
+      "name": "Dictionary.TryGetValue",
+      "signature": "dict.TryGetValue(key As TKey, ByRef value As TValue) As Boolean",
+      "module": "System.Collections.Generic",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Looks up a key in a Dictionary safely in one step, returning True and filling the output variable only when the key exists.",
+      "params": [
+        {
+          "name": "key",
+          "type": "TKey",
+          "description": "Key to search for in the dictionary."
+        },
+        {
+          "name": "value",
+          "type": "TValue",
+          "description": "Variable populated with the matching value if found."
+        }
+      ],
+      "returns": "True if the key was found; False otherwise without throwing KeyNotFoundException.",
+      "example": {
+        "lang": "vb",
+        "code": "' Create a dictionary mapping port names to numbers.\nDim ports As New Dictionary(Of String, Integer) From {{\"http\", 80}, {\"https\", 443}}\nDim port As Integer = 0\n' Safely check whether \"https\" exists before reading it.\nIf ports.TryGetValue(\"https\", port) Then\n    Console.WriteLine($\"HTTPS port: {port}\")\nEnd If",
+        "output": "HTTPS port: 443"
+      },
+      "gotcha": "Indexing dict(key) directly throws KeyNotFoundException when the key is missing; TryGetValue avoids both exceptions and double lookups.",
+      "related": [
+        "if-operator",
+        "integer-tryparse"
+      ],
+      "keywords": [
+        "dictionary",
+        "lookup",
+        "map",
+        "key",
+        "safe"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2"
+    },
+    {
+      "id": "math-round",
+      "name": "Math.Round",
+      "signature": "Math.Round(value As Decimal, digits As Integer, mode As MidpointRounding)",
+      "module": "System.Math",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Rounds a Decimal or Double to the nearest whole number or chosen decimal place, with explicit control over halfway ties.",
+      "params": [
+        {
+          "name": "value",
+          "type": "Decimal",
+          "description": "Number to round."
+        },
+        {
+          "name": "digits",
+          "type": "Integer",
+          "optional": true,
+          "description": "Number of fractional digits to keep (defaults to 0)."
+        },
+        {
+          "name": "mode",
+          "type": "MidpointRounding",
+          "optional": true,
+          "description": "Rule for halfway values such as 2.5 (AwayFromZero or ToEven)."
+        }
+      ],
+      "returns": "The rounded numeric value.",
+      "example": {
+        "lang": "vb",
+        "code": "' Use Decimal with the D suffix for exact base-10 rounding.\nDim total As Decimal = 12.345D\n' Round to two decimal places using standard schoolbook rounding.\nDim rounded As Decimal = Math.Round(total, 2, MidpointRounding.AwayFromZero)\n' Print the rounded amount.\nConsole.WriteLine(rounded)",
+        "output": "12.35"
+      },
+      "gotcha": "By default Math.Round uses banker's rounding (ToEven), so Math.Round(2.5D) returns 2 instead of 3 unless you specify MidpointRounding.AwayFromZero.",
+      "related": [
+        "integer-tryparse",
+        "cstr"
+      ],
+      "keywords": [
+        "round",
+        "math",
+        "decimal",
+        "currency",
+        "precision"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.math.round"
+    },
+    {
+      "id": "integer-tryparse",
+      "name": "Integer.TryParse",
+      "signature": "Integer.TryParse(s As String, ByRef result As Integer) As Boolean",
+      "module": "System.Int32",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Attempts to parse a text string into a 32-bit Integer without throwing an exception when the text is invalid.",
+      "params": [
+        {
+          "name": "s",
+          "type": "String",
+          "description": "Text expected to represent an integer."
+        },
+        {
+          "name": "result",
+          "type": "Integer",
+          "description": "Variable that receives the parsed integer, or 0 on failure."
+        }
+      ],
+      "returns": "True when parsing succeeded; False when the text was not a valid integer.",
+      "example": {
+        "lang": "vb",
+        "code": "' Parse user input safely without crashing on non-numeric text.\nDim qty As Integer = 0\nDim ok As Boolean = Integer.TryParse(\"48\", qty)\n' Print both the success flag and the parsed number.\nConsole.WriteLine($\"Valid={ok}, Qty={qty}\")",
+        "output": "Valid=True, Qty=48"
+      },
+      "related": [
+        "cstr",
+        "dictionary-trygetvalue"
+      ],
+      "keywords": [
+        "parse",
+        "int",
+        "integer",
+        "convert",
+        "validation"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse"
+    },
+    {
+      "id": "cstr",
+      "name": "CStr",
+      "signature": "CStr(expression)",
+      "module": "Microsoft.VisualBasic",
+      "category": "core",
+      "level": "beginner",
+      "summary": "Converts a numeric, boolean, or date expression explicitly into a String using Visual Basic's built-in conversion operator.",
+      "params": [
+        {
+          "name": "expression",
+          "type": "Object",
+          "description": "Value to convert into a String."
+        }
+      ],
+      "returns": "A String representation of expression.",
+      "example": {
+        "lang": "vb",
+        "code": "' Hold an integer badge number.\nDim badge As Integer = 109\n' Convert the integer explicitly to a String before concatenating with &.\nDim label As String = \"Badge #\" & CStr(badge)\n' Print the final badge label.\nConsole.WriteLine(label)",
+        "output": "Badge #109"
+      },
+      "gotcha": "Use & rather than + for string concatenation in Visual Basic so numeric addition never clashes with joining strings.",
+      "related": [
+        "integer-tryparse",
+        "console-writeline"
+      ],
+      "keywords": [
+        "convert",
+        "string",
+        "cast",
+        "tostring",
+        "type"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/functions/type-conversion-functions"
+    },
+    {
+      "id": "if-operator",
+      "name": "If(...)",
+      "signature": "If(condition, truePart, falsePart)",
+      "module": "Visual Basic Language",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Evaluates a condition and returns one of two values while short-circuiting so only the chosen branch ever runs.",
+      "params": [
+        {
+          "name": "condition",
+          "type": "Boolean",
+          "description": "Boolean expression deciding which value to evaluate."
+        },
+        {
+          "name": "truePart",
+          "type": "T",
+          "description": "Expression evaluated and returned when condition is True."
+        },
+        {
+          "name": "falsePart",
+          "type": "T",
+          "description": "Expression evaluated and returned when condition is False."
+        }
+      ],
+      "returns": "The value of truePart when condition is True, or falsePart when condition is False.",
+      "example": {
+        "lang": "vb",
+        "code": "' Check whether a shipment qualifies for free shipping.\nDim subtotal As Decimal = 60D\n' Pick the shipping fee inline using the short-circuiting If operator.\nDim fee As String = If(subtotal >= 50D, \"Free\", \"$7\")\n' Print the chosen shipping label.\nConsole.WriteLine($\"Shipping: {fee}\")",
+        "output": "Shipping: Free"
+      },
+      "gotcha": "Prefer the If(...) operator over legacy IIf(...), because IIf evaluates both branches even when one would throw an error.",
+      "related": [
+        "dictionary-trygetvalue",
+        "console-writeline"
+      ],
+      "keywords": [
+        "ternary",
+        "conditional",
+        "if",
+        "coalesce",
+        "branch"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/operators/if-operator"
+    },
+    {
+      "id": "file-readalltext",
+      "name": "File.ReadAllText",
+      "signature": "File.ReadAllText(path As String) As String",
+      "module": "System.IO",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Opens a UTF-8 text file, reads its entire contents into one string, and closes the file handle automatically.",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "description": "Relative or absolute path to the text file."
+        }
+      ],
+      "returns": "A String containing the complete text of the file.",
+      "example": {
+        "lang": "vb",
+        "code": "' Write a short note to disk so the example is self-contained.\nFile.WriteAllText(\"status.txt\", \"All systems green\")\n' Read the entire text file back into a single string.\nDim content As String = File.ReadAllText(\"status.txt\")\n' Print the file contents.\nConsole.WriteLine(content)",
+        "output": "All systems green"
+      },
+      "gotcha": "For very large files, prefer File.ReadLines(path) so lines stream one at a time instead of loading everything into memory.",
+      "related": [
+        "string-split",
+        "console-writeline"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "io",
+        "disk",
+        "text"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.readalltext"
+    },
+    {
+      "id": "task-delay",
+      "name": "Task.Delay",
+      "signature": "Task.Delay(millisecondsDelay As Integer) As Task",
+      "module": "System.Threading.Tasks",
+      "category": "async",
+      "level": "intermediate",
+      "summary": "Creates a task that completes after a specified pause without blocking the current thread when used with Async and Await.",
+      "params": [
+        {
+          "name": "millisecondsDelay",
+          "type": "Integer",
+          "description": "Number of milliseconds to wait before the task completes."
+        }
+      ],
+      "returns": "A Task that transitions to completed once the timer elapses.",
+      "example": {
+        "lang": "vb",
+        "code": "' Run inside an Async Function or Async Sub.\nConsole.WriteLine(\"Starting check\")\n' Pause non-blockingly for 100 milliseconds.\nAwait Task.Delay(100)\n' Continue once the timer finishes.\nConsole.WriteLine(\"Check complete\")",
+        "output": "Starting check\nCheck complete"
+      },
+      "gotcha": "Use Await Task.Delay(...) instead of Thread.Sleep(...) inside Async methods so you do not freeze UI or thread-pool threads.",
+      "related": [
+        "console-writeline",
+        "if-operator"
+      ],
+      "keywords": [
+        "async",
+        "await",
+        "sleep",
+        "delay",
+        "timer"
+      ],
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.delay"
+    }
+  ]
+}

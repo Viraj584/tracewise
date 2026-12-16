@@ -1,0 +1,629 @@
+{
+  "langId": "prolog",
+  "langName": "Prolog",
+  "shikiLang": "prolog",
+  "officialDocsName": "SWI-Prolog Reference Manual",
+  "officialDocsUrl": "https://www.swi-prolog.org/pldoc/man?section=builtin",
+  "beginnerNote": "Start SWI-Prolog by running swipl in your terminal, then type queries after the ?- prompt and end each query with a period. Lowercase names like east are constant atoms, uppercase names like Count are logical variables, and commas mean logical AND.",
+  "walkthrough": {
+    "title": "Clean and count unique guests",
+    "subtitle": "A raw signup string has extra spaces and a duplicate guest. Split and trim the names, sort and deduplicate them, count the result, and print one summary line.",
+    "code": "% Split the raw line on commas and strip spaces around each name.\n?- split_string(\" mei , jo , mei , ada \", \",\", \" \", Raw),\n% Sort alphabetically and remove duplicates in one step.\n   sort(Raw, Guests),\n% Count how many distinct guests remain.\n   length(Guests, Count),\n% Join the names with a slash separator.\n   atomics_to_string(Guests, \" / \", BadgeLine),\n% Print the final count and guest line.\n   format(\"~d guests: ~s~n\", [Count, BadgeLine]).",
+    "output": "3 guests: ada / jo / mei",
+    "fnIds": [
+      "split-string",
+      "sort",
+      "length",
+      "atomics-to-string",
+      "format"
+    ]
+  },
+  "functions": [
+    {
+      "id": "writeln",
+      "name": "writeln/1",
+      "signature": "writeln(+Term)",
+      "module": "system",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Writes any Prolog term to standard output in human-readable form and appends a newline automatically.",
+      "params": [
+        {
+          "name": "Term",
+          "description": "Atom, string, number, list, or compound term to print."
+        }
+      ],
+      "returns": "Succeeds deterministically once after writing the line.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Bind Label to a string and print it on its own line.\n?- Label = \"Rack 2 ready\",\n   writeln(Label).",
+        "output": "Rack 2 ready"
+      },
+      "related": [
+        "format",
+        "atomics-to-string"
+      ],
+      "keywords": [
+        "print",
+        "output",
+        "write",
+        "newline",
+        "console"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=writeln/1"
+    },
+    {
+      "id": "format",
+      "name": "format/2",
+      "signature": "format(+Format, +Arguments)",
+      "module": "system",
+      "category": "io",
+      "level": "beginner",
+      "summary": "Prints formatted text by substituting values from a list into tilde directives such as ~w, ~d, ~s, and ~n.",
+      "params": [
+        {
+          "name": "Format",
+          "description": "Format template string containing tilde placeholders."
+        },
+        {
+          "name": "Arguments",
+          "description": "List of values matched left-to-right with the placeholders."
+        }
+      ],
+      "returns": "Succeeds once after writing the formatted text to the current output stream.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Use ~w for a general term, ~d for an integer, and ~n for a newline.\n?- format(\"Bay ~w holds ~d crates~n\", [east, 4]).",
+        "output": "Bay east holds 4 crates"
+      },
+      "gotcha": "Always pass arguments inside a list like [east, 4], even when there is only one value.",
+      "related": [
+        "writeln",
+        "atomics-to-string"
+      ],
+      "keywords": [
+        "format",
+        "printf",
+        "interpolate",
+        "output",
+        "print"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=format/2"
+    },
+    {
+      "id": "split-string",
+      "name": "split_string/4",
+      "signature": "split_string(+String, +SepChars, +PadChars, -SubStrings)",
+      "module": "system",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Splits text into a list of strings at any separator character while also trimming specified padding characters from each piece.",
+      "params": [
+        {
+          "name": "String",
+          "description": "Input string or atom to split."
+        },
+        {
+          "name": "SepChars",
+          "description": "Characters that separate fields."
+        },
+        {
+          "name": "PadChars",
+          "description": "Characters stripped from the start and end of every piece."
+        },
+        {
+          "name": "SubStrings",
+          "description": "Output variable unified with the resulting list of strings."
+        }
+      ],
+      "returns": "Unifies SubStrings with a list of trimmed substrings and succeeds once.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Split on commas and trim spaces around each station in one call.\n?- split_string(\" Dock , Mill , Park \", \",\", \" \", Stops),\n% Print the resulting list of strings.\n   writeln(Stops).",
+        "output": "[Dock,Mill,Park]"
+      },
+      "related": [
+        "atomics-to-string",
+        "atom-concat",
+        "length"
+      ],
+      "keywords": [
+        "split",
+        "trim",
+        "tokenize",
+        "csv",
+        "string"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=split_string/4"
+    },
+    {
+      "id": "atomics-to-string",
+      "name": "atomics_to_string/3",
+      "signature": "atomics_to_string(+List, +Separator, -String)",
+      "module": "system",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Joins a list of atoms, strings, or numbers into one string with a chosen separator placed between adjacent elements.",
+      "params": [
+        {
+          "name": "List",
+          "description": "List of atomic values (strings, atoms, or numbers) to join."
+        },
+        {
+          "name": "Separator",
+          "description": "String or atom placed between items."
+        },
+        {
+          "name": "String",
+          "description": "Output variable unified with the combined string."
+        }
+      ],
+      "returns": "Unifies String with the joined text and succeeds once.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Join three bin codes with a comma and a space.\n?- atomics_to_string([\"A2\", \"B4\", \"C1\"], \", \", Line),\n% Display the joined line.\n   writeln(Line).",
+        "output": "A2, B4, C1"
+      },
+      "related": [
+        "split-string",
+        "atom-concat",
+        "format"
+      ],
+      "keywords": [
+        "join",
+        "concat",
+        "string",
+        "combine",
+        "separator"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=atomics_to_string/3"
+    },
+    {
+      "id": "atom-concat",
+      "name": "atom_concat/3",
+      "signature": "atom_concat(?Atom1, ?Atom2, ?Atom3)",
+      "module": "system",
+      "category": "strings",
+      "level": "beginner",
+      "summary": "Relates two atoms and their concatenation, so it can either join two atoms together or split an existing atom into prefix and suffix.",
+      "params": [
+        {
+          "name": "Atom1",
+          "description": "Prefix atom or unbound variable."
+        },
+        {
+          "name": "Atom2",
+          "description": "Suffix atom or unbound variable."
+        },
+        {
+          "name": "Atom3",
+          "description": "Combined atom or unbound variable."
+        }
+      ],
+      "returns": "Unifies the missing atom (or backtracks over all splits if only Atom3 is given).",
+      "example": {
+        "lang": "prolog",
+        "code": "% Join a prefix and suffix into one atom.\n?- atom_concat(bay_, east, Full),\n% Strip a known prefix by leaving the suffix as a variable.\n   atom_concat(bay_, Side, bay_west),\n   format(\"~w / ~w~n\", [Full, Side]).",
+        "output": "bay_east / west"
+      },
+      "related": [
+        "atomics-to-string",
+        "split-string"
+      ],
+      "keywords": [
+        "concat",
+        "atom",
+        "prefix",
+        "suffix",
+        "reversible"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=atom_concat/3"
+    },
+    {
+      "id": "member",
+      "name": "member/2",
+      "signature": "member(?Elem, ?List)",
+      "module": "lists",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Tests whether an element belongs to a list, or generates every element of the list one by one during backtracking.",
+      "params": [
+        {
+          "name": "Elem",
+          "description": "Value to test or variable to bind to each list element."
+        },
+        {
+          "name": "List",
+          "description": "List to search or enumerate."
+        }
+      ],
+      "returns": "Succeeds once for each matching position in List.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Check whether mill appears in the route list.\n?- member(mill, [dock, mill, park]),\n% Print a confirmation when the goal succeeds.\n   writeln(\"Found mill\").",
+        "output": "Found mill"
+      },
+      "gotcha": "When Elem is unbound, member(X, [a, b]) leaves a choice point and yields each element on backtracking.",
+      "related": [
+        "append",
+        "findall",
+        "include"
+      ],
+      "keywords": [
+        "contains",
+        "in",
+        "list",
+        "search",
+        "backtrack"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=member/2"
+    },
+    {
+      "id": "append",
+      "name": "append/3",
+      "signature": "append(?List1, ?List2, ?List1AndList2)",
+      "module": "lists",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Relates two lists to their concatenation, allowing you to combine lists forward or split a list into prefix and suffix backward.",
+      "params": [
+        {
+          "name": "List1",
+          "description": "First list (prefix)."
+        },
+        {
+          "name": "List2",
+          "description": "Second list (suffix)."
+        },
+        {
+          "name": "List1AndList2",
+          "description": "Combined list containing List1 followed by List2."
+        }
+      ],
+      "returns": "Succeeds with the unified list relation (and can enumerate splits via backtracking).",
+      "example": {
+        "lang": "prolog",
+        "code": "% Concatenate two short queues into one combined list.\n?- append([10, 20], [30, 40], Combined),\n% Print the resulting list.\n   writeln(Combined).",
+        "output": "[10,20,30,40]"
+      },
+      "related": [
+        "member",
+        "length",
+        "sort"
+      ],
+      "keywords": [
+        "concat",
+        "list",
+        "merge",
+        "split",
+        "prefix"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=append/3"
+    },
+    {
+      "id": "length",
+      "name": "length/2",
+      "signature": "length(?List, ?Int)",
+      "module": "system",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Relates a list to its number of elements, either counting an existing list or constructing a fresh list of unbound variables of a given size.",
+      "params": [
+        {
+          "name": "List",
+          "description": "List to measure or template list to generate."
+        },
+        {
+          "name": "Int",
+          "description": "Non-negative integer length of the list."
+        }
+      ],
+      "returns": "Unifies Int with the list length, or generates List of length Int.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Count the elements in a three-item list.\n?- length([a, b, c], Count),\n% Print the resulting integer.\n   writeln(Count).",
+        "output": "3"
+      },
+      "related": [
+        "append",
+        "sort",
+        "between"
+      ],
+      "keywords": [
+        "size",
+        "count",
+        "list",
+        "length",
+        "measure"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=length/2"
+    },
+    {
+      "id": "sort",
+      "name": "sort/2",
+      "signature": "sort(+List, -Sorted)",
+      "module": "system",
+      "category": "collections",
+      "level": "beginner",
+      "summary": "Orders a list in standard Prolog term order while removing duplicate elements at the same time.",
+      "params": [
+        {
+          "name": "List",
+          "description": "Input list to sort."
+        },
+        {
+          "name": "Sorted",
+          "description": "Output variable unified with the sorted, deduplicated list."
+        }
+      ],
+      "returns": "Unifies Sorted with a sorted list containing each distinct element once.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Sort a list containing repeated numbers.\n?- sort([9, 2, 5, 2, 9], UniqueSorted),\n% Print the deduplicated sorted list.\n   writeln(UniqueSorted).",
+        "output": "[2,5,9]"
+      },
+      "gotcha": "sort/2 removes duplicates! Use msort/2 instead whenever you want to keep duplicate elements.",
+      "related": [
+        "length",
+        "include",
+        "findall"
+      ],
+      "keywords": [
+        "sort",
+        "unique",
+        "deduplicate",
+        "order",
+        "list"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=sort/2"
+    },
+    {
+      "id": "include",
+      "name": "include/3",
+      "signature": "include(:Goal, +List1, ?List2)",
+      "module": "apply",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Filters a list by calling a predicate Goal on each element and keeping only elements for which the call succeeds.",
+      "params": [
+        {
+          "name": "Goal",
+          "description": "Predicate applied to each list element as an extra final argument."
+        },
+        {
+          "name": "List1",
+          "description": "Source list of elements to test."
+        },
+        {
+          "name": "List2",
+          "description": "Output list holding only the elements that succeeded."
+        }
+      ],
+      "returns": "Unifies List2 with all items from List1 that satisfy Goal.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Define a one-argument predicate that checks for numbers over 5.\nover_five(N) :- N > 5.\n\n% Keep only values where over_five/1 succeeds.\n?- include(over_five, [2, 7, 4, 9], High),\n   writeln(High).",
+        "output": "[7,9]"
+      },
+      "related": [
+        "maplist",
+        "findall",
+        "member"
+      ],
+      "keywords": [
+        "filter",
+        "higher-order",
+        "predicate",
+        "select",
+        "list"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=include/3"
+    },
+    {
+      "id": "maplist",
+      "name": "maplist/3",
+      "signature": "maplist(:Goal, ?List1, ?List2)",
+      "module": "apply",
+      "category": "collections",
+      "level": "intermediate",
+      "summary": "Applies a two-argument relation pairwise across two lists, commonly transforming every element of an input list into an output list.",
+      "params": [
+        {
+          "name": "Goal",
+          "description": "Two-argument predicate relating each element of List1 to List2."
+        },
+        {
+          "name": "List1",
+          "description": "Input list of items."
+        },
+        {
+          "name": "List2",
+          "description": "Output list of transformed items."
+        }
+      ],
+      "returns": "Succeeds when Goal holds for every corresponding pair of elements.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Define a predicate that doubles an integer.\ndouble(X, Y) :- Y is X * 2.\n\n% Transform every number in the list with maplist/3.\n?- maplist(double, [3, 5, 8], Doubled),\n   writeln(Doubled).",
+        "output": "[6,10,16]"
+      },
+      "related": [
+        "include",
+        "is",
+        "findall"
+      ],
+      "keywords": [
+        "map",
+        "transform",
+        "higher-order",
+        "list",
+        "apply"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=maplist/3"
+    },
+    {
+      "id": "findall",
+      "name": "findall/3",
+      "signature": "findall(+Template, :Goal, -Bag)",
+      "module": "system",
+      "category": "control",
+      "level": "intermediate",
+      "summary": "Runs a goal through every backtracking solution and collects a copy of Template for each success into one list.",
+      "params": [
+        {
+          "name": "Template",
+          "description": "Term shape to record for each solution of Goal."
+        },
+        {
+          "name": "Goal",
+          "description": "Query evaluated across all its backtracking solutions."
+        },
+        {
+          "name": "Bag",
+          "description": "Output list of all collected Template instances."
+        }
+      ],
+      "returns": "Always succeeds, unifying Bag with [] when Goal has no solutions.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Collect every integer from 1 to 5 that is greater than 2.\n?- findall(N, (between(1, 5, N), N > 2), Big),\n% Print all collected solutions in one list.\n   writeln(Big).",
+        "output": "[3,4,5]"
+      },
+      "gotcha": "Wrap compound goals inside parentheses like (between(1, 5, N), N > 2) so commas stay inside the second argument of findall/3.",
+      "related": [
+        "between",
+        "member",
+        "sort"
+      ],
+      "keywords": [
+        "collect",
+        "all-solutions",
+        "backtracking",
+        "query",
+        "bag"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=findall/3"
+    },
+    {
+      "id": "is",
+      "name": "is/2",
+      "signature": "-Number is +Expr",
+      "module": "system",
+      "category": "numbers",
+      "level": "beginner",
+      "summary": "Evaluates an arithmetic expression on the right-hand side and unifies the resulting number with the left-hand side.",
+      "params": [
+        {
+          "name": "Number",
+          "description": "Variable or number unified with the evaluated result."
+        },
+        {
+          "name": "Expr",
+          "description": "Ground arithmetic expression to calculate."
+        }
+      ],
+      "returns": "Succeeds when Number unifies with the numeric result of Expr.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Evaluate arithmetic with is/2 (plain = does not calculate).\n?- Total is 3 * 4 + 2,\n% Print the computed number.\n   writeln(Total).",
+        "output": "14"
+      },
+      "gotcha": "Writing Total = 3 * 4 + 2 unifies Total with the symbolic term 3*4+2 instead of computing 14; always use is/2 for math.",
+      "related": [
+        "between",
+        "maplist"
+      ],
+      "keywords": [
+        "math",
+        "arithmetic",
+        "calculate",
+        "number",
+        "eval"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=is/2"
+    },
+    {
+      "id": "between",
+      "name": "between/3",
+      "signature": "between(+Low, +High, ?Value)",
+      "module": "system",
+      "category": "control",
+      "level": "beginner",
+      "summary": "Checks whether an integer falls inside an inclusive range, or generates every integer from Low to High one by one on backtracking.",
+      "params": [
+        {
+          "name": "Low",
+          "description": "Inclusive lower integer bound."
+        },
+        {
+          "name": "High",
+          "description": "Inclusive upper integer bound (or inf for unbounded)."
+        },
+        {
+          "name": "Value",
+          "description": "Integer to test or variable bound to each value in the range."
+        }
+      ],
+      "returns": "Succeeds once for each integer Value satisfying Low =< Value =< High.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Generate integers 10 through 12 and collect them with findall/3.\n?- findall(X, between(10, 12, X), Range),\n% Print the generated range list.\n   writeln(Range).",
+        "output": "[10,11,12]"
+      },
+      "related": [
+        "findall",
+        "is",
+        "length"
+      ],
+      "keywords": [
+        "range",
+        "loop",
+        "generate",
+        "integers",
+        "bounds"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=between/3"
+    },
+    {
+      "id": "read-file-to-string",
+      "name": "read_file_to_string/3",
+      "signature": "read_file_to_string(+File, -String, +Options)",
+      "module": "readutil",
+      "category": "files",
+      "level": "intermediate",
+      "summary": "Reads the entire contents of a file into a Prolog string in one call and closes the file stream automatically.",
+      "params": [
+        {
+          "name": "File",
+          "description": "Path to the file to read."
+        },
+        {
+          "name": "String",
+          "description": "Output variable unified with the file text."
+        },
+        {
+          "name": "Options",
+          "description": "List of stream options such as [] or [encoding(utf8)]."
+        }
+      ],
+      "returns": "Unifies String with the full file contents and succeeds once.",
+      "example": {
+        "lang": "prolog",
+        "code": "% Write a short text file safely using setup_call_cleanup/3.\n?- setup_call_cleanup(open('note.txt', write, S), write(S, 'Ready'), close(S)),\n% Read the whole file back into a string and display it.\n   read_file_to_string('note.txt', Content, []),\n   writeln(Content).",
+        "output": "Ready"
+      },
+      "related": [
+        "split-string",
+        "writeln"
+      ],
+      "keywords": [
+        "file",
+        "read",
+        "io",
+        "text",
+        "stream"
+      ],
+      "docUrl": "https://www.swi-prolog.org/pldoc/doc_for?object=read_file_to_string/3"
+    }
+  ]
+}
